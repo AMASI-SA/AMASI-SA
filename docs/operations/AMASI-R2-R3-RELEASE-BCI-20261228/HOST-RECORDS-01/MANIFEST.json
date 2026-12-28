@@ -1,0 +1,34 @@
+{
+  "fingerprint_rule": "sha256 of JSON(sorted(path), sort_keys=True, separators=(comma,colon), ensure_ascii=False, allow_nan=False), UTF8; modes/kind/bytes/sha/path unchanged original audit rows",
+  "records": [
+    {
+      "B": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "Host": "20.20.2",
+      "excluded396th": "release/release-intent-v5.json",
+      "generated395_canonical_record_fingerprint": "be3bb83c4189e8415f79c55835abadc743d07a6004c3f69acb99851803645dac",
+      "generated395_file_sha256": "1e079f55d19aa5784764b5d748b8b1d8030ae8c62c9a5753651ffa9fd701928e",
+      "generated395_path": "D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\HOST-RECORDS-01\\HOST-20.20.2-GENERATED395.json",
+      "original_audit_path": "D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\audits\\20261228T054335666478Z-20261228T054532791841Z\\HOST-20.20.2-GENERATED.json",
+      "original_audit_sha256": "e769c5a8a3615c7a2ec96da00f9dfb4d4ead93426afb4e4cc522ef597556f096",
+      "regular396_canonical_record_fingerprint": "d2b29b07595ab2ce8cfa67a872138b4fb79e2ef678184dca4d11d29b4f60c6df",
+      "regular396_file_sha256": "ede46bd02f19a21761ddf0a1077a7e7d9981252489d48d55343f5402b64dc01e",
+      "regular396_path": "D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\HOST-RECORDS-01\\HOST-20.20.2-REGULAR396.json",
+      "source_A4": "1406e1c0a6c762122e64a8628f1acea51a9ac97c"
+    },
+    {
+      "B": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "Host": "24.19.0",
+      "excluded396th": "release/release-intent-v5.json",
+      "generated395_canonical_record_fingerprint": "be3bb83c4189e8415f79c55835abadc743d07a6004c3f69acb99851803645dac",
+      "generated395_file_sha256": "1e079f55d19aa5784764b5d748b8b1d8030ae8c62c9a5753651ffa9fd701928e",
+      "generated395_path": "D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\HOST-RECORDS-01\\HOST-24.19.0-GENERATED395.json",
+      "original_audit_path": "D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\audits\\20261228T054335666478Z-20261228T054532791841Z\\HOST-24.19.0-GENERATED.json",
+      "original_audit_sha256": "631c94dd7adc45a29fee3130ff0e1e05daf2fb3eabb05aca526ca7d1123313d6",
+      "regular396_canonical_record_fingerprint": "d2b29b07595ab2ce8cfa67a872138b4fb79e2ef678184dca4d11d29b4f60c6df",
+      "regular396_file_sha256": "ede46bd02f19a21761ddf0a1077a7e7d9981252489d48d55343f5402b64dc01e",
+      "regular396_path": "D:\\CodexTaskEvidence\\AMASI\\R2_R3_RELEASE_BCI_20261228\\r11_port_after_guard\\HOST-RECORDS-01\\HOST-24.19.0-REGULAR396.json",
+      "source_A4": "1406e1c0a6c762122e64a8628f1acea51a9ac97c"
+    }
+  ],
+  "role": "Appendix derived after sealed Host packet; never mutates sealed original raw/manifest"
+}
