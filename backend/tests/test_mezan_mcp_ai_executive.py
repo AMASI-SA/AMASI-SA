@@ -285,6 +285,237 @@ async def _view_fingerprint(db):
     return result
 
 
+def _r4_saved_worker_proof(owner, release, *, sampled=None):
+    sampled = sampled or datetime.now(timezone.utc) - timedelta(seconds=1)
+    return {"schema_version": 1, "user_id": owner,
+        "source_git_sha": release["source_git_sha"], "release_id": release["release_id"],
+        "job_name": "mezan-ai-team-saved-evidence", "running": True,
+        "sampled_at": sampled, "stored_at": sampled,
+        "expires_at": sampled + timedelta(seconds=45)}
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("view", ["full", "financial_and_team"])
+async def test_r4_positive_native_observation_public_views_preserve_financials_and_private_boundaries(h, view_clock, view):
+    from mezan_mcp import finance_read
+    arguments = {"view": view, "period": "custom", "from_date": "2026-12-25", "to_date": "2026-12-25", "limit": 1, "compare_previous": False}
+    before_packet = await _view_call(h, arguments)
+    assert before_packet["result"]["isError"] is False
+    before = before_packet["result"]["structuredContent"]
+    assert before["team"]["worker_is_running"] is None
+    release = finance_read.release_identity()
+    await h.db.background_worker_status.insert_one({"_id": "private-parent-id", "jobs": {"private-generic-job": True},
+        "qoyod_pipeline": {"token": "private-pipeline-value"},
+        "ai_team_saved_review": _r4_saved_worker_proof(h.identity.tenant_id, release)})
+    source_before = await _view_fingerprint(h.db)
+    packet = await _view_call(h, arguments)
+    assert packet["result"]["isError"] is False, packet
+    result = packet["result"]["structuredContent"]
+    assert result["team"]["worker_is_running"] is True
+    assert result["team"]["worker_liveness_gap"] is None
+    assert result["data_completeness"]["sections"]["worker_liveness"] is True
+    assert result["financials"] == before["financials"]
+    assert result["operational_balances"] == before["operational_balances"]
+    assert not any(value in json.dumps(result) for value in ["private-parent-id", "private-generic-job", "private-pipeline-value"])
+    assert result["paid_model_calls"] is result["financial_writes"] is result["provider_writes"] is False
+    assert result["data_completeness"]["complete"] is False
+    assert await _view_fingerprint(h.db) == source_before
+
+
+@pytest.mark.asyncio
+async def test_r4_nested_collection_owner_release_fence_projection_and_aggregate_denial(db):
+    owner = OWNER
+    proof = _r4_saved_worker_proof(owner, RELEASE)
+    proof["private_extra"] = "private-extra-value"
+    await db.background_worker_status.insert_one({"_id": "private-parent", "user_id": "foreign-owner",
+        "jobs": {"private-generic": True}, "qoyod_pipeline": {"secret": "private-pipeline"}, "ai_team_saved_review": proof})
+    scoped = DecisionDatabase(db, owner, release=RELEASE)
+    query = {"ai_team_saved_review.user_id": owner, "ai_team_saved_review.source_git_sha": RELEASE["source_git_sha"],
+        "ai_team_saved_review.release_id": RELEASE["release_id"]}
+    row = await scoped["background_worker_status"].find_one(query, {"jobs": 1, "qoyod_pipeline": 1})
+    assert set(row) == {"ai_team_saved_review"}
+    assert set(row["ai_team_saved_review"]) == set(_r4_saved_worker_proof(owner, RELEASE))
+    assert "private" not in repr(row)
+    assert scoped.rows == 1 and scoped.bytes > 0
+    for mutation in [{"ai_team_saved_review.user_id": "foreign-owner"},
+                     {"ai_team_saved_review.source_git_sha": "c" * 40},
+                     {"ai_team_saved_review.release_id": "rg5-" + "c" * 64}]:
+        with pytest.raises(HTTPException) as denied:
+            await scoped["background_worker_status"].find_one({**query, **mutation})
+        assert denied.value.status_code == 403
+    with pytest.raises(HTTPException) as denied:
+        scoped["background_worker_status"].aggregate([{"$match": query}, {"$project": {"jobs": 1}}])
+    assert denied.value.status_code == 403
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("mutation", ["missing", "foreign_owner", "foreign_release", "foreign_source", "false_replica",
+    "missing_sample", "old_sample", "old_stored", "future_sample", "future_stored", "string_sample", "schema_bool",
+    "running_int", "wrong_job", "bad_expiry", "private_corrupt_sample", "partial"])
+async def test_r4_unknown_heartbeat_is_never_a_global_false_or_private_payload(h, view_clock, mutation):
+    from mezan_mcp import finance_read
+    sample = datetime.now(timezone.utc) - timedelta(seconds=1)
+    proof = _r4_saved_worker_proof(h.identity.tenant_id, finance_read.release_identity(), sampled=sample)
+    if mutation == "foreign_owner": proof["user_id"] = "r4-other-owner"
+    if mutation == "foreign_release": proof["release_id"] = "rg5-" + "c" * 64
+    if mutation == "foreign_source": proof["source_git_sha"] = "c" * 40
+    if mutation == "false_replica": proof["running"] = False
+    if mutation == "missing_sample": proof.pop("sampled_at")
+    if mutation == "old_sample": proof["sampled_at"] = sample - timedelta(seconds=50)
+    if mutation == "old_stored": proof["sampled_at"] = proof["stored_at"] = sample - timedelta(seconds=50)
+    if mutation == "future_sample": proof["sampled_at"] = sample + timedelta(seconds=10)
+    if mutation == "future_stored": proof["stored_at"] = sample + timedelta(seconds=10)
+    if mutation == "string_sample": proof["sampled_at"] = sample.isoformat()
+    if mutation == "schema_bool": proof["schema_version"] = True
+    if mutation == "running_int": proof["running"] = 1
+    if mutation == "wrong_job": proof["job_name"] = "some-other-job"
+    if mutation == "bad_expiry": proof["expires_at"] = sample + timedelta(seconds=90)
+    if mutation == "private_corrupt_sample": proof["sampled_at"] = {"customer_email": "private@example.test"}
+    if mutation != "missing":
+        await h.db.background_worker_status.insert_many([{"_id": f"private-parent-{i}", "jobs": {"private-job": True},
+            "qoyod_pipeline": {"private_token": "never-return"}, "ai_team_saved_review": deepcopy(proof)}
+            for i in range(11 if mutation == "partial" else 1)])
+    before = await _view_fingerprint(h.db)
+    packet = await _view_call(h, {"view": "financial_and_team", "period": "custom", "from_date": "2026-12-25", "to_date": "2026-12-25", "limit": 1})
+    assert packet["result"]["isError"] is False, packet
+    result = packet["result"]["structuredContent"]
+    assert result["team"]["worker_is_running"] is None
+    assert result["team"]["worker_observation"] is None
+    assert isinstance(result["team"]["worker_liveness_gap"], str)
+    assert not any(secret in json.dumps(result) for secret in ["private-parent", "private-job", "private@example.test", "never-return"])
+    assert await _view_fingerprint(h.db) == before
+
+
+@pytest.mark.asyncio
+async def test_r4_one_positive_replica_is_an_observation_not_all_replica_or_completion_proof(db):
+    proof = _r4_saved_worker_proof(OWNER, RELEASE)
+    await db.background_worker_status.insert_many([{"_id": "one", "ai_team_saved_review": proof},
+        {"_id": "another", "ai_team_saved_review": {**proof, "running": False}}])
+    scoped = DecisionDatabase(db, OWNER, release=RELEASE)
+    result = await executive._worker_observation(scoped, OWNER, RELEASE)
+    assert result["worker_is_running"] is True
+    assert result["worker_observation"]["continuous_execution_guaranteed"] is False
+    assert result["worker_observation"]["task_completion_proven"] is False
+    assert scoped.rows == 2
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("guard", ["rows", "bytes", "deadline_after_await", "tenant"])
+async def test_r4_observation_never_swallows_shared_source_guards(db, monkeypatch, guard):
+    from mezan_mcp.ads_decision_sources import DecisionCursor
+    proof = _r4_saved_worker_proof(OWNER, RELEASE)
+    await db.background_worker_status.insert_one({"_id": "r4-guard-parent", "ai_team_saved_review": proof})
+    scoped = DecisionDatabase(db, OWNER, release=RELEASE)
+    owner = OWNER
+    callback = []
+    if guard == "rows": scoped.rows = 20000
+    if guard == "bytes": scoped.bytes = 16 * 1024 * 1024
+    if guard == "tenant": owner = "r4-foreign-owner"
+    if guard == "deadline_after_await":
+        original = DecisionCursor.to_list
+        async def expire(cursor, *args, **kwargs):
+            rows = await original(cursor, *args, **kwargs)
+            callback.append(True)
+            scoped.deadline = time.monotonic() - 1
+            return rows
+        monkeypatch.setattr(DecisionCursor, "to_list", expire)
+    with pytest.raises(HTTPException) as stopped:
+        await executive._worker_observation(scoped, owner, RELEASE)
+    if guard == "deadline_after_await": assert callback == [True]
+    assert stopped.value.detail["code"].endswith("tenant_query_denied" if guard == "tenant" else "read_timeout" if guard == "deadline_after_await" else "source_capacity")
+
+
+@pytest.mark.asyncio
+async def test_r4_observation_expiry_uses_read_time_after_native_await(db, monkeypatch):
+    from mezan_mcp.ads_decision_sources import DecisionCursor
+    proof = _r4_saved_worker_proof(OWNER, RELEASE)
+    await db.background_worker_status.insert_one({"_id": "r4-clock-parent", "ai_team_saved_review": proof})
+    scoped = DecisionDatabase(db, OWNER, release=RELEASE)
+    callback = []
+    original = DecisionCursor.to_list
+    async def observed(cursor, *args, **kwargs):
+        rows = await original(cursor, *args, **kwargs)
+        callback.append(True)
+        return rows
+    monkeypatch.setattr(DecisionCursor, "to_list", observed)
+    def late_clock():
+        assert callback == [True]
+        return proof["expires_at"] + timedelta(seconds=1)
+    monkeypatch.setattr(executive, "_worker_now", late_clock)
+    result = await executive._worker_observation(scoped, OWNER, RELEASE)
+    assert result["worker_is_running"] is None and result["worker_observation"] is None
+
+
+@pytest.mark.asyncio
+async def test_r4_optional_database_unavailability_is_unknown_but_expired_budget_still_fails(db, monkeypatch):
+    from mezan_mcp.ads_decision_sources import DecisionCursor
+    from pymongo.errors import AutoReconnect
+    scoped = DecisionDatabase(db, OWNER, release=RELEASE)
+    called = []
+    async def unavailable(*args, **kwargs):
+        called.append(True)
+        raise AutoReconnect("synthetic optional heartbeat read unavailable")
+    monkeypatch.setattr(DecisionCursor, "to_list", unavailable)
+    result = await executive._worker_observation(scoped, OWNER, RELEASE)
+    assert called == [True] and result["worker_is_running"] is None
+    scoped.deadline = time.monotonic() - 1
+    with pytest.raises(HTTPException) as stopped:
+        await executive._worker_observation(scoped, OWNER, RELEASE)
+    assert stopped.value.detail["code"].endswith("read_timeout")
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("release", [None, {}, {"source_git_sha": "bad", "release_id": "rg5-" + "a" * 64},
+    {"source_git_sha": "a" * 40, "release_id": "bad"}, {"source_git_sha": True, "release_id": 1}])
+async def test_r4_unverified_release_context_never_reads_heartbeat(db, release):
+    scoped = DecisionDatabase(db, OWNER, release=release)
+    result = await executive._worker_observation(scoped, OWNER, release)
+    assert result["worker_is_running"] is None and result["worker_observation"] is None
+    assert scoped.rows == scoped.bytes == 0 and executive.WORKER_STATUS not in scoped.evidence
+    query = {"ai_team_saved_review.user_id": OWNER, "ai_team_saved_review.source_git_sha": (release or {}).get("source_git_sha"),
+        "ai_team_saved_review.release_id": (release or {}).get("release_id")}
+    with pytest.raises(HTTPException) as denied:
+        await scoped[executive.WORKER_STATUS].find_one(query)
+    assert denied.value.status_code == 403
+
+
+@pytest.mark.asyncio
+async def test_r4_actual_native_producer_row_is_read_by_public_consumer_in_the_same_owner_snapshot(h, view_clock, monkeypatch):
+    from tests.test_mezan_ai_team_worker_hook import _r4_actual_review_task, _r4_pulse
+    async with _r4_actual_review_task(monkeypatch, h.db) as task:
+        row = await _r4_pulse(monkeypatch, h.db, [task])
+        native = row["ai_team_saved_review"]
+        assert native["user_id"] == h.identity.tenant_id and native["running"] is True
+        before = await _view_fingerprint(h.db)
+        packet = await _view_call(h, {"view": "financial_and_team", "period": "custom",
+            "from_date": "2026-12-25", "to_date": "2026-12-25", "compare_previous": False, "limit": 1})
+        assert packet["result"]["isError"] is False, packet
+        result = packet["result"]["structuredContent"]
+        observed = result["team"]["worker_observation"]
+        assert result["team"]["worker_is_running"] is True
+        assert result["team"]["worker_liveness_gap"] is None
+        assert datetime.fromisoformat(observed["sampled_at"]) == native["sampled_at"].replace(tzinfo=timezone.utc)
+        assert datetime.fromisoformat(observed["stored_at"]) == native["stored_at"].replace(tzinfo=timezone.utc)
+        assert datetime.fromisoformat(observed["expires_at"]) == native["expires_at"].replace(tzinfo=timezone.utc)
+        assert result["data_completeness"]["sections"]["worker_liveness"] is True
+        assert result["data_completeness"]["complete"] is False and observed["continuous_execution_guaranteed"] is False
+        assert not any(value in json.dumps(result) for value in [row["_id"], "qoyod_pipeline", "finance-oauth"])
+        assert await _view_fingerprint(h.db) == before
+
+
+@pytest.mark.asyncio
+async def test_r4_corrupt_native_bson_datetime_is_unknown_without_mutating_or_bypassing_budget(db):
+    from bson.datetime_ms import DatetimeMS
+    proof = _r4_saved_worker_proof(OWNER, RELEASE)
+    proof["sampled_at"] = DatetimeMS(2**63 - 1)
+    await db.background_worker_status.insert_one({"_id": "r4-corrupt-native-date", "ai_team_saved_review": proof})
+    scoped = DecisionDatabase(db, OWNER, release=RELEASE)
+    result = await executive._worker_observation(scoped, OWNER, RELEASE)
+    assert result["worker_is_running"] is None and result["worker_observation"] is None
+    assert await db.background_worker_status.count_documents({}) == 1
+    assert scoped.rows == scoped.bytes == 0
+
+
 @pytest.fixture
 def view_clock(monkeypatch):
     from mezan_mcp import ads_decision_read as reader

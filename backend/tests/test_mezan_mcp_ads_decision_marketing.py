@@ -653,3 +653,199 @@ async def test_snapchat_weekly_native_snapshot_stays_consistent_across_windows(m
     finally:
         await client.drop_database(name)
         client.close()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("attribution_mode", ["unattributed", "ambiguous", "matched_unknown_cost_control"])
+async def test_r2_unresolved_attribution_keeps_campaign_financial_row_unknown(attribution_mode, tmp_path):
+    """Conservative R2 contract probe; all amounts and identities are synthetic."""
+    import json
+
+    fact = {**order("r2-one"), "complete": False, "profit_before_ads_sar": None,
+            "product_cost_sar": None, "execution_cost_sar": None}
+    attribution_rows = []
+    if attribution_mode != "unattributed":
+        attribution_row = ledger("r2-one")
+        if attribution_mode == "ambiguous":
+            attribution_row["attribution"].update(quality="ambiguous", decision_safe=False)
+        attribution_rows.append(attribution_row)
+    db = DB(mezan_integration_accounts_v2=[account()],
+            mezan_attribution_order_ledger_v1=attribution_rows,
+            mezan_meta_campaign_performance_daily_v2=[{
+                "ad_account_id": "a", "campaign_id": "c", "date": "2026-12-26",
+                "currency_native": "SAR", "spend_native": 30, "purchases": 4,
+                "purchase_value_native": 1000, "clicks": 20,
+                "observed_at": NOW.isoformat()}])
+    result = await campaign_profitability(db, "owner", PERIOD, [fact], scopes=SCOPES)
+    assert len(result["items"]) == 1
+    row = result["items"][0]
+    observation = {
+        "synthetic_only": True, "attribution_mode": attribution_mode,
+        "source_orders": result["attribution_coverage"]["source_orders"],
+        "ambiguous_orders": result["attribution_coverage"]["ambiguous_orders"],
+        "unattributed_orders": result["attribution_coverage"]["unattributed_orders"],
+        "top_complete": result["complete"], "row_complete": row["complete"],
+        "eligible_to_scale": row["eligible_to_scale"],
+        "profitability_status_token": row["profitability_status"],
+        "confirmed_orders_in_entity_bucket": row["salla"]["confirmed_orders"],
+        "provider_complete": row["platform_attribution"]["complete"],
+        "provider_spend_is_null": row["spend_sar"] is None,
+        "profit_before_is_null": row["profit_before_advertising_sar"] is None,
+        "profit_after_is_null": row["profit_after_advertising_sar"] is None,
+        "product_cost_is_null": row["salla"]["product_cost_sar"] is None,
+        "execution_cost_is_null": row["salla"]["execution_cost_sar"] is None,
+        "read_collections": [name for name, *_ in db.reads],
+    }
+    (tmp_path / "r2-observation.json").write_text(json.dumps(observation, indent=2) + "\n", encoding="utf-8")
+    assert result["read_only"] is True and result["unknown_is_zero"] is False
+    assert result["attribution_coverage"]["source_orders"] == 1
+    assert row["platform_attribution"]["complete"] is True and row["spend_sar"] is not None
+    assert result["complete"] is False and row["eligible_to_scale"] is False
+    assert "never-emit" not in str(result)
+    if attribution_mode == "unattributed":
+        assert result["attribution_coverage"]["unattributed_orders"] == 1
+    elif attribution_mode == "ambiguous":
+        assert result["attribution_coverage"]["ambiguous_orders"] == 1
+    else:
+        assert result["attribution_coverage"]["unattributed_orders"] == 0
+        assert result["attribution_coverage"]["ambiguous_orders"] == 0
+        assert row["salla"]["confirmed_orders"] == 1
+    assert row["complete"] is False
+    assert row["profit_before_advertising_sar"] is None
+    assert row["profit_after_advertising_sar"] is None
+    assert row["profitability_status"] == "unknown"
+
+
+def _r2_campaign_coverage_db(attribution_rows, currency="SAR"):
+    return DB(mezan_integration_accounts_v2=[account(currency=currency)],
+              mezan_attribution_order_ledger_v1=attribution_rows,
+              mezan_meta_campaign_performance_daily_v2=[{
+                  "ad_account_id": "a", "campaign_id": "c", "date": "2026-12-26",
+                  "currency_native": currency, "spend_native": 30, "purchases": 4,
+                  "purchase_value_native": 1000, "clicks": 20,
+                  "observed_at": NOW.isoformat()}])
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("case", ["matched_complete", "zero_source_orders", "matched_pending", "known_other_campaign"])
+async def test_r2_complete_attribution_preserves_known_and_true_empty_results(case):
+    facts, attribution_rows, arguments = [], [], None
+    if case != "zero_source_orders":
+        facts = [order("r2-known", confirmed=case != "matched_pending")]
+        attribution_rows = [ledger("r2-known")]
+    if case == "known_other_campaign":
+        facts.append(order("r2-other"))
+        attribution_rows.append(ledger("r2-other", campaign="other"))
+        arguments = {"campaign_id": "c"}
+    result = await campaign_profitability(_r2_campaign_coverage_db(attribution_rows),
+                                         "owner", PERIOD, facts, arguments=arguments, scopes=SCOPES)
+    row = result["items"][0]
+    assert result["complete"] is True and row["complete"] is True
+    assert row["platform_attribution"]["purchases"] == 4 and row["spend_sar"] == 30
+    assert "order_attribution_incomplete" not in row["gaps"]
+    assert result["attribution_coverage"]["ambiguous_orders"] == 0
+    assert result["attribution_coverage"]["unattributed_orders"] == 0
+    if case in {"matched_complete", "known_other_campaign"}:
+        assert row["salla"]["confirmed_orders"] == 1
+        assert row["salla"]["revenue_sar"] == 200
+        assert row["salla"]["product_cost_sar"] == 60
+        assert row["salla"]["execution_cost_sar"] == 40
+        assert row["profit_before_advertising_sar"] == 100
+        assert row["profit_after_advertising_sar"] == 70
+        assert row["eligible_to_scale"] is True
+        assert row["purchased_products"][0]["quantity"] == 2
+    else:
+        assert row["salla"]["confirmed_orders"] == 0
+        assert row["salla"]["revenue_sar"] == 0
+        assert row["salla"]["product_cost_sar"] == 0
+        assert row["salla"]["execution_cost_sar"] == 0
+        assert row["profit_before_advertising_sar"] == 0
+        assert row["profit_after_advertising_sar"] == -row["spend_sar"]
+        assert row["eligible_to_scale"] is False
+        assert row["salla"]["pending_orders"] == int(case == "matched_pending")
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("gap", ["unattributed", "inferred", "ambiguous", "duplicate_ledger", "duplicate_facts", "unavailable_account", "missing_identity"])
+async def test_r2_attribution_gaps_keep_known_facts_without_final_campaign_profit(gap):
+    known = {**order("r2-known"), "native_order_margin_complete": True,
+             "order_margin_before_shared_operating_expenses_sar": 100}
+    unknown = {**order("r2-gap"), "complete": False, "profit_before_ads_sar": None,
+               "product_cost_sar": None, "execution_cost_sar": None}
+    facts = [known, unknown]
+    attribution_rows = [ledger("r2-known")]
+    if gap in {"inferred", "ambiguous"}:
+        attribution_row = ledger("r2-gap")
+        attribution_row["attribution"].update(quality=gap, decision_safe=False)
+        attribution_rows.append(attribution_row)
+    elif gap == "duplicate_ledger":
+        attribution_rows.extend([ledger("r2-gap"), ledger("r2-gap", "tiktok")])
+    elif gap == "duplicate_facts":
+        attribution_rows.append(ledger("r2-gap"))
+        facts.append(deepcopy(unknown))
+    elif gap == "unavailable_account":
+        attribution_row = ledger("r2-gap")
+        attribution_row["attribution"]["account_id"] = "unavailable"
+        attribution_rows.append(attribution_row)
+    elif gap == "missing_identity":
+        unknown["order_key"] = ""
+    result = await campaign_profitability(_r2_campaign_coverage_db(attribution_rows),
+                                         "owner", PERIOD, facts, scopes=SCOPES)
+    row = result["items"][0]
+    assert result["read_only"] is True and result["unknown_is_zero"] is False
+    assert result["complete"] is False and row["complete"] is False
+    assert row["eligible_to_scale"] is False and row["profitability_status"] == "unknown"
+    assert "order_attribution_incomplete" in row["gaps"]
+    assert "confirmed_order_costs_incomplete" not in row["gaps"]
+    assert row["profit_before_advertising_sar"] is None
+    assert row["profit_after_advertising_sar"] is None
+    assert row["order_margin_before_shared_operating_expenses_sar"] is None
+    assert row["order_margin_after_ads_before_unallocated_expenses_sar"] is None
+    assert row["native_order_margin_complete"] is False
+    assert row["known_order_margin_before_shared_operating_expenses_subtotal_sar"] == 100
+    assert row["salla"]["confirmed_orders"] == 1
+    assert row["salla"]["revenue_sar"] == 200
+    assert row["salla"]["product_cost_sar"] == 60
+    assert row["salla"]["execution_cost_sar"] == 40
+    assert row["purchased_products"][0]["quantity"] == 2
+    assert row["spend_sar"] == 30 and row["platform_attribution"]["purchases"] == 4
+    assert row["roas"] is None and row["roi"] is None
+    assert row["cost_per_confirmed_order_sar"] is None and row["conversion_rate"] is None
+    coverage = result["attribution_coverage"]
+    assert coverage["source_orders"] == len(facts)
+    assert sum(coverage[key] for key in ("unattributed_orders", "ambiguous_orders", "scope_or_account_unavailable_orders")) == 1
+    assert "never-emit" not in str(result)
+
+
+@pytest.mark.asyncio
+async def test_r2_missing_campaign_fx_does_not_invent_an_exchange_rate():
+    result = await campaign_profitability(_r2_campaign_coverage_db([ledger("r2-known")], currency="USD"),
+                                         "owner", PERIOD, [order("r2-known")], scopes=SCOPES)
+    row = result["items"][0]
+    assert row["spend_sar"] is None and row["profit_after_advertising_sar"] is None
+    assert row["profit_before_advertising_sar"] == 100
+    assert row["complete"] is False and row["eligible_to_scale"] is False
+    assert row["profitability_status"] == "unknown"
+    assert "order_attribution_incomplete" not in row["gaps"]
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("ambiguous", [False, True])
+async def test_r2_unresolved_empty_entity_bucket_does_not_zero_fill_financial_facts(ambiguous):
+    attribution_rows = []
+    if ambiguous:
+        attribution_row = ledger("r2-gap")
+        attribution_row["attribution"].update(quality="ambiguous", decision_safe=False)
+        attribution_rows.append(attribution_row)
+    fact = {**order("r2-gap"), "complete": False, "profit_before_ads_sar": None,
+            "product_cost_sar": None, "execution_cost_sar": None}
+    result = await campaign_profitability(_r2_campaign_coverage_db(attribution_rows),
+                                         "owner", PERIOD, [fact], scopes=SCOPES)
+    row = result["items"][0]
+    assert row["salla"]["confirmed_orders"] == 0
+    for name in ("revenue_sar", "revenue_ex_vat_sar", "product_cost_sar", "execution_cost_sar"):
+        assert row["salla"][name] is None
+    assert row["profit_before_advertising_sar"] is None
+    assert row["profit_after_advertising_sar"] is None
+    assert row["spend_sar"] == 30 and row["platform_attribution"]["complete"] is True
+    assert row["complete"] is False and row["profitability_status"] == "unknown"

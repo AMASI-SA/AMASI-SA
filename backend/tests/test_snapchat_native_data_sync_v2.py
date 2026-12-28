@@ -573,3 +573,348 @@ async def test_refreshed_access_token_is_reused_across_request_headers(
         "Bearer refreshed-access",
         "Bearer refreshed-access",
     ]
+
+
+# Captured-catalogue metadata is optional and never saved-inventory or money proof.
+def _captured_catalog_packets(campaigns=1, squads=1):
+    def packet(rows):
+        return {"rows": rows, "coverage": {"status": "complete",
+            "data_state": "confirmed_data" if rows else "confirmed_no_data",
+            "expected_requests": 1, "completed_requests": 1, "rows_received": len(rows)}}
+    parents = [{"ad_account_id": "account-1", "entity_type": "campaign", "external_id": f"campaign-{i}",
+        "campaign_id": None, "ad_squad_id": None, "status": "ACTIVE", "raw": {"daily_budget_micro": 1000000}}
+        for i in range(campaigns)]
+    children = [{"ad_account_id": "account-1", "entity_type": "ad_squad", "external_id": f"squad-{i}",
+        "campaign_id": "campaign-0", "ad_squad_id": None, "status": "ACTIVE", "raw": {"lifetime_budget_micro": 1000000}}
+        for i in range(squads)]
+    return {"campaign": packet(parents), "ad_squad": packet(children), "ad": packet([])}
+
+
+def _assert_captured_catalog_limits(value):
+    assert value["meaning"] == "captured_catalog_generation_only"
+    for key in ("persisted_inventory_complete", "provider_atomicity_proven", "all_account_completeness_proven",
+                "budget_ownership_complete", "authority_eligible"):
+        assert value[key] is False
+    assert value["committed_remaining_native"] is None
+    assert value["reporting_lag_buffer_native"] is None
+    assert "complete" not in value
+
+
+async def _invoke_captured_catalog(monkeypatch, packets=None, *, api_failure=None, save_failure=None,
+                                   overwrite=False, cancel_at=None):
+    import asyncio
+    from types import SimpleNamespace
+    from snapchat_v2 import sync_pipeline as pipeline
+    packets = packets if packets is not None else _captured_catalog_packets()
+    events, stored = [], {}
+
+    async def stage(*args, **kwargs):
+        events.append(("stage", args[2]))
+
+    async def save(db, **kwargs):
+        kind = kwargs["entity_type"]
+        events.append(("save", kind))
+        if cancel_at == "save" and kind == "campaign":
+            raise asyncio.CancelledError()
+        if kind == save_failure:
+            stored[kind] = "partially_written"
+            raise RuntimeError("synthetic_save_failure")
+        stored[kind] = kwargs["rows"]
+        if overwrite and kind == "campaign":
+            kwargs["rows"][0]["raw"]["daily_budget_micro"] = 9999999
+            stored[kind] = [{"external_id": "other-run"}]
+        return {"rows_received": len(kwargs["rows"]), "rows_saved": len(kwargs["rows"]), "rows_staled": 0}
+
+    async def level(*args, **kwargs):
+        events.append(("status", args[3]))
+
+    class Client:
+        async def fetch_entities(self, account_id, kind):
+            assert account_id == "account-1"
+            events.append(("fetch", kind))
+            if cancel_at == "fetch" and kind == "campaign":
+                raise asyncio.CancelledError()
+            if kind == api_failure:
+                raise ValueError("synthetic_api_failure")
+            # No deepcopy before the product seam; poisoned input belongs to it.
+            return packets[kind]
+
+    monkeypatch.setattr(pipeline, "update_sync_stage", stage)
+    monkeypatch.setattr(pipeline, "sync_entities", save)
+    monkeypatch.setattr(pipeline, "set_level_status", level)
+    worker = SimpleNamespace(db=stored, now=lambda: NOW)
+    result = await pipeline.SnapchatV2SyncPipeline._sync_identities(worker, Client(),
+        user_id="owner-1", account_id="account-1", sync_run_id="run-1")
+    return result, events, stored
+
+
+@pytest.mark.asyncio
+async def test_captured_catalog_preserves_original_sequence_and_non_authority(monkeypatch):
+    (summary, errors), events, _ = await _invoke_captured_catalog(monkeypatch)
+    assert not errors
+    assert [event for event in events if event[0] in {"fetch", "save"}] == [
+        ("fetch", "campaign"), ("save", "campaign"), ("fetch", "ad_squad"),
+        ("save", "ad_squad"), ("fetch", "ad"), ("save", "ad")]
+    assert summary["campaign"]["rows_saved"] == summary["ad_squad"]["rows_saved"] == 1
+    value = summary["captured_catalog_generation"]
+    _assert_captured_catalog_limits(value)
+    assert value["api_capture"]["status"] == "captured"
+    assert value["scope"] == {"user_id": "owner-1", "ad_account_id": "account-1",
+        "sync_run_id": "run-1", "required_entity_types": ["campaign", "ad_squad"]}
+    assert value["hierarchy_structure_status"] == "validated"
+    assert len(value["api_capture"]["generation_digest"]) == 64
+
+
+@pytest.mark.asyncio
+async def test_captured_catalog_separates_capture_from_partial_persistence(monkeypatch):
+    (summary, errors), _, stored = await _invoke_captured_catalog(monkeypatch, save_failure="campaign")
+    assert stored["campaign"] == "partially_written" and errors[0]["level"] == "campaign"
+    assert summary["campaign"] == {"rows_saved": 0,
+        "coverage": {"status": "incomplete", "data_state": "unknown_incomplete"}}
+    value = summary["captured_catalog_generation"]
+    _assert_captured_catalog_limits(value)
+    assert value["api_capture"]["entity_types"]["campaign"]["status"] == "captured"
+    assert value["persistence"]["entity_types"]["campaign"]["status"] == "failed"
+
+
+@pytest.mark.asyncio
+async def test_captured_catalog_digest_is_frozen_before_that_response_save(monkeypatch):
+    (normal, _), _, _ = await _invoke_captured_catalog(monkeypatch)
+    (changed, _), _, stored = await _invoke_captured_catalog(monkeypatch, overwrite=True)
+    assert stored["campaign"] == [{"external_id": "other-run"}]
+    assert normal["captured_catalog_generation"]["api_capture"]["generation_digest"] == changed["captured_catalog_generation"]["api_capture"]["generation_digest"]
+    assert changed["captured_catalog_generation"]["persisted_inventory_complete"] is False
+
+
+@pytest.mark.asyncio
+async def test_captured_catalog_later_api_failure_cannot_publish_positive_prefix(monkeypatch):
+    (summary, errors), _, _ = await _invoke_captured_catalog(monkeypatch, api_failure="ad_squad")
+    assert errors[0]["level"] == "ad_squad"
+    value = summary["captured_catalog_generation"]
+    _assert_captured_catalog_limits(value)
+    assert value["api_capture"]["status"] == "partial"
+    assert value["api_capture"]["generation_digest"] is None
+    assert value["api_capture"]["entity_types"]["campaign"]["canonical_digest"] is not None
+    assert value["api_capture"]["entity_types"]["ad_squad"]["row_count"] is None
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("cancel_at", ["fetch", "save"])
+async def test_captured_catalog_keeps_original_cancellation(monkeypatch, cancel_at):
+    import asyncio
+    with pytest.raises(asyncio.CancelledError):
+        await _invoke_captured_catalog(monkeypatch, cancel_at=cancel_at)
+
+
+@pytest.mark.parametrize("case", ["empty", "missing_coverage", "wrong_count", "boolean_count",
+    "duplicate", "orphan", "account", "run", "malformed", "campaign_with_squad", "overflow"])
+def test_captured_catalog_complete_empty_and_invalid_generation_boundaries(case):
+    from snapchat_v2 import sync_pipeline as pipeline
+    packets = _captured_catalog_packets(0, 0) if case == "empty" else _captured_catalog_packets()
+    if case == "missing_coverage":
+        packets["campaign"].pop("coverage")
+    elif case == "wrong_count":
+        packets["campaign"]["coverage"]["rows_received"] = 2
+    elif case == "boolean_count":
+        packets["campaign"]["coverage"]["expected_requests"] = True
+    elif case == "duplicate":
+        packets["campaign"]["rows"].append(packets["campaign"]["rows"][0])
+        packets["campaign"]["coverage"]["rows_received"] = 2
+    elif case == "orphan":
+        packets["ad_squad"]["rows"][0]["campaign_id"] = "missing-parent"
+    elif case == "account":
+        packets["campaign"]["rows"][0]["ad_account_id"] = "other-account"
+    elif case == "run":
+        packets["campaign"]["sync_run_id"] = "other-run"
+    elif case == "malformed":
+        packets["campaign"]["rows"][0] = None
+    elif case == "campaign_with_squad":
+        packets["campaign"]["rows"][0]["ad_squad_id"] = "unexpected-child"
+    elif case == "overflow":
+        packets = _captured_catalog_packets(500, 1)
+    capture = pipeline._CapturedCatalogGeneration("owner-1", "account-1", "run-1")
+    for kind in ("campaign", "ad_squad"):
+        capture.capture(kind, packets[kind])
+    value = capture.snapshot()
+    _assert_captured_catalog_limits(value)
+    if case == "empty":
+        assert value["api_capture"]["status"] == "captured"
+        assert all(part["row_count"] == 0 for part in value["api_capture"]["entity_types"].values())
+    else:
+        assert value["api_capture"]["status"] != "captured"
+        assert value["api_capture"]["generation_digest"] is None
+
+
+@pytest.mark.parametrize("bad", ["large", "nan", "inf", "nested", "opaque", "bool"])
+def test_captured_catalog_rejects_input_before_copy_or_serialization(monkeypatch, bad):
+    from snapchat_v2 import sync_pipeline as pipeline
+
+    class Poison:
+        def __deepcopy__(self, memo):
+            raise AssertionError("Optional capture must not copy arbitrary input")
+        def __repr__(self):
+            raise AssertionError("Optional capture must not stringify arbitrary input")
+
+    packet = _captured_catalog_packets()["campaign"]
+    raw = packet["rows"][0]["raw"]
+    raw["daily_budget_micro"] = {"large": "1" * 131073, "nan": float("nan"), "inf": float("inf"),
+        "nested": {"nested": [0]}, "opaque": Poison(), "bool": True}[bad]
+    capture = pipeline._CapturedCatalogGeneration("owner-1", "account-1", "run-1")
+    calls = []
+    def forbidden(*args, **kwargs):
+        calls.append(True)
+        raise AssertionError("Canonical serializer reached malformed input")
+    with monkeypatch.context() as scoped:
+        scoped.setattr(pipeline.json, "dumps", forbidden)
+        capture.capture("campaign", packet)
+    assert not calls
+    assert capture.snapshot()["api_capture"]["generation_digest"] is None
+
+
+def test_captured_catalog_ignores_unselected_extras_and_binds_missing_zero_and_run():
+    from snapchat_v2 import sync_pipeline as pipeline
+    def result(packets, run="run-1"):
+        capture = pipeline._CapturedCatalogGeneration("owner-1", "account-1", run)
+        for kind in ("campaign", "ad_squad"):
+            capture.capture(kind, packets[kind])
+        return capture.snapshot()
+    packets = _captured_catalog_packets()
+    baseline = result(packets)
+    packets["campaign"]["rows"][0]["ignored_provider_extra"] = object()
+    assert baseline == result(packets)
+    assert baseline["api_capture"]["generation_digest"] != result(packets, "run-2")["api_capture"]["generation_digest"]
+    packets["campaign"]["rows"][0]["raw"].pop("daily_budget_micro")
+    missing = result(packets)["api_capture"]["generation_digest"]
+    packets["campaign"]["rows"][0]["raw"]["daily_budget_micro"] = 0
+    assert result(packets)["api_capture"]["generation_digest"] != missing
+
+
+def test_captured_catalog_bounded_maximum_rows_and_output():
+    import json
+    from snapchat_v2 import sync_pipeline as pipeline
+    capture = pipeline._CapturedCatalogGeneration("owner-1", "account-1", "run-1")
+    packets = _captured_catalog_packets(250, 250)
+    for kind in ("campaign", "ad_squad"):
+        capture.capture(kind, packets[kind])
+    value = capture.snapshot()
+    assert value["api_capture"]["status"] == "captured"
+    assert len(json.dumps(value).encode()) <= 65536
+
+
+@pytest.mark.parametrize("field", ["entity_type", "campaign_id", "ad_squad_id", "status"])
+def test_captured_catalog_checks_identity_types_before_equality(field):
+    from snapchat_v2 import sync_pipeline as pipeline
+    class PoisonEquality:
+        def __eq__(self, other):
+            raise AssertionError("Unvalidated input equality was evaluated")
+    packet = _captured_catalog_packets()["campaign"]
+    packet["rows"][0][field] = PoisonEquality()
+    capture = pipeline._CapturedCatalogGeneration("owner-1", "account-1", "run-1")
+    capture.capture("campaign", packet)
+    assert capture.snapshot()["api_capture"]["status"] == "invalid"
+
+
+@pytest.mark.parametrize("boundary", ["canonical_bytes", "nodes"])
+def test_captured_catalog_checks_cumulative_input_budget_before_serialization(monkeypatch, boundary):
+    from snapchat_v2 import sync_pipeline as pipeline
+    packet = _captured_catalog_packets(500, 0)["campaign"]
+    if boundary == "canonical_bytes":
+        for index, row in enumerate(packet["rows"]):
+            row["external_id"] = (f"campaign-{index}-" + "x" * 128)[:128]
+            row["status"] = "S" * 128
+            row["raw"] = {key: "1" * 128 for key in pipeline._CapturedCatalogGeneration.RAW_FIELDS}
+    else:
+        monkeypatch.setattr(pipeline._CapturedCatalogGeneration, "MAX_NODES", 100)
+    capture = pipeline._CapturedCatalogGeneration("owner-1", "account-1", "run-1")
+    def forbidden(*args, **kwargs):
+        raise AssertionError("Serializer reached an over-budget input")
+    with monkeypatch.context() as scoped:
+        scoped.setattr(pipeline.json, "dumps", forbidden)
+        capture.capture("campaign", packet)
+    assert capture.snapshot()["api_capture"]["status"] == "capacity_unavailable"
+
+
+@pytest.mark.asyncio
+async def test_captured_catalog_optional_unavailable_does_not_prevent_original_saves(monkeypatch):
+    from snapchat_v2 import sync_pipeline as pipeline
+    packets = _captured_catalog_packets()
+    packets["campaign"]["rows"][0]["raw"]["daily_budget_micro"] = float("nan")
+    original = pipeline.json.dumps
+    def guarded(value, *args, **kwargs):
+        assert not (type(value) is dict and "rows" in value), "Invalid generation was serialized"
+        return original(value, *args, **kwargs)
+    with monkeypatch.context() as scoped:
+        scoped.setattr(pipeline.json, "dumps", guarded)
+        (summary, errors), events, _ = await _invoke_captured_catalog(scoped, packets)
+    assert not errors and summary["campaign"]["rows_saved"] == 1
+    assert [e[1] for e in events if e[0] == "save"] == ["campaign", "ad_squad", "ad"]
+    assert summary["captured_catalog_generation"]["api_capture"]["status"] == "invalid"
+
+
+@pytest.mark.parametrize("text", ['"\\', "\x7f", "é", "😀"])
+def test_captured_catalog_json_string_escape_budget_matches_canonical_output(text):
+    from snapchat_v2 import sync_pipeline as pipeline
+    packets = _captured_catalog_packets()
+    packets["campaign"]["rows"][0]["raw"]["start_time"] = text * 8
+    capture = pipeline._CapturedCatalogGeneration("owner-1", "account-1", "run-1")
+    for kind in ("campaign", "ad_squad"):
+        capture.capture(kind, packets[kind])
+    assert capture.snapshot()["api_capture"]["status"] == "captured"
+
+
+@pytest.mark.asyncio
+async def test_captured_catalog_output_capacity_keeps_original_save_results(monkeypatch):
+    from snapchat_v2 import sync_pipeline as pipeline
+    monkeypatch.setattr(pipeline._CapturedCatalogGeneration, "MAX_OUTPUT_BYTES", 1)
+    (summary, errors), events, _ = await _invoke_captured_catalog(monkeypatch)
+    assert not errors and summary["campaign"]["rows_saved"] == 1
+    assert len([event for event in events if event[0] == "save"]) == 3
+    value = summary["captured_catalog_generation"]
+    _assert_captured_catalog_limits(value)
+    assert value["api_capture"]["status"] == "capacity_unavailable"
+    assert value["api_capture"]["generation_digest"] is None
+
+
+@pytest.mark.asyncio
+async def test_captured_catalog_serialization_failure_is_optional(monkeypatch):
+    from snapchat_v2 import sync_pipeline as pipeline
+    original = pipeline.json.dumps
+    def failed_packet(value, *args, **kwargs):
+        if type(value) is dict and "rows" in value:
+            raise TypeError("synthetic serialization failure")
+        return original(value, *args, **kwargs)
+    monkeypatch.setattr(pipeline.json, "dumps", failed_packet)
+    (summary, errors), events, _ = await _invoke_captured_catalog(monkeypatch)
+    assert not errors and summary["campaign"]["rows_saved"] == 1
+    assert len([event for event in events if event[0] == "save"]) == 3
+    assert summary["captured_catalog_generation"]["api_capture"]["status"] == "invalid"
+
+
+@pytest.mark.asyncio
+async def test_captured_catalog_metadata_does_not_change_original_empty_hierarchy_proof(monkeypatch):
+    from snapchat_v2.empty_hierarchy import empty_hierarchy_proof
+    packets = _captured_catalog_packets(0, 0)
+    (summary, errors), _, _ = await _invoke_captured_catalog(monkeypatch, packets)
+    assert not errors
+    account = {"ad_account_id": "account-1", "currency": "SAR", "timezone": "Asia/Riyadh"}
+    old = {kind: summary[kind] for kind in ("campaign", "ad_squad", "ad")}
+    before = empty_hierarchy_proof(account, [NOW.date()], "conversion", packets["campaign"], old)
+    after = empty_hierarchy_proof(account, [NOW.date()], "conversion", packets["campaign"], summary)
+    assert before is not None and before == after
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("capture_status", ["captured", "invalid", "capacity_unavailable"])
+async def test_captured_catalog_status_is_not_a_fourth_sync_entity(capture_status):
+    from snapchat_v2.sync_runs import LEVEL_STATUS_FIELDS, SNAPCHAT_SYNC_RUNS_COLLECTION, complete_sync_run
+    class RunCollection:
+        update = None
+        async def find_one(self, query, projection):
+            return {field: "complete" for field in LEVEL_STATUS_FIELDS.values()}
+        async def update_one(self, query, update):
+            self.update = update
+    collection = RunCollection()
+    summary = {"identity": {"captured_catalog_generation": {"api_capture": {"status": capture_status}}}}
+    await complete_sync_run({SNAPCHAT_SYNC_RUNS_COLLECTION: collection}, "run-1", summary=summary, now=lambda: NOW)
+    assert collection.update["$set"]["status"] == "complete"
+    assert collection.update["$set"]["summary"] == summary

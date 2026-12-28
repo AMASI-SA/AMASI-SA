@@ -8,6 +8,7 @@ from __future__ import annotations
 import asyncio
 from calendar import monthrange
 from collections.abc import Mapping
+from dataclasses import dataclass
 from datetime import datetime, timedelta, timezone
 from hashlib import sha256
 import json
@@ -33,6 +34,46 @@ MAX_ATTEMPTS = 3
 LEASE_SECONDS = 60
 RIYADH = ZoneInfo("Asia/Riyadh")
 NATIVE_READ_TIMEOUT_CODES = frozenset({"finance_mcp_read_timeout", "finance_mcp_decision_read_timeout"})
+SAVED_REVIEW_JOB_NAME = "mezan-ai-team-saved-evidence"
+
+
+@dataclass(frozen=True, slots=True)
+class _SavedReviewContext:
+    principal: object
+    user_id: str
+    source_git_sha: str
+    release_id: str
+
+
+def saved_review_context(task):
+    """Private observation context from the actual coroutine, never configuration alone."""
+    if not isinstance(task, asyncio.Task) or task.done() or task.get_name() != SAVED_REVIEW_JOB_NAME:
+        return None
+    value = getattr(task, "_mezan_saved_review_context", None)
+    return value if type(value) is _SavedReviewContext else None
+
+
+def _capture_saved_review_context(identity, owner):
+    # Optional diagnostics must not change whether the existing loop can run.
+    task = asyncio.current_task()
+    if task is None:
+        return
+    task._mezan_saved_review_context = None
+    try:
+        from mezan_mcp import finance_read
+        release = finance_read.release_identity()
+        if (type(owner) is not str or not 1 <= len(owner) <= 512
+                or identity.tenant_id != owner
+                or type(release.get("source_git_sha")) is not str
+                or not re.fullmatch(r"[a-f0-9]{40}", release["source_git_sha"])
+                or type(release.get("release_id")) is not str
+                or not re.fullmatch(r"rg5-[a-f0-9]{64}", release["release_id"])):
+            return
+        task._mezan_saved_review_context = _SavedReviewContext(identity, owner,
+            release["source_git_sha"], release["release_id"])
+    except Exception:
+        # No provider/configuration values or exception messages are exposed.
+        return
 
 
 def now():
@@ -516,7 +557,9 @@ async def default_handler(db, row):
 
 async def run(db):
     from operational_finance_read_model import configured_identity
-    owner = configured_identity().tenant_id
+    identity = configured_identity()
+    owner = identity.tenant_id
+    _capture_saved_review_context(identity, owner)
     while worker_enabled():
         try:
             if await owner_available(db, owner):
