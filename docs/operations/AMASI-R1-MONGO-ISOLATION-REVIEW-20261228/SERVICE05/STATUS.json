@@ -1,0 +1,10 @@
+{
+  "first_failed_attempt_distinct": true,
+  "next": "Root alone decides any new controlled invocation against these exact05/Plan03/manifest06 pins after harness/peer review, retaining the original failed04 attempt and all actual first outcomes.",
+  "plan_sha256": "c6e1a4c26759cbd15b7e830b2333381fe82d73644dd2d08bb4089dd15a99572b",
+  "report": "REPORT.json",
+  "reviewer_runs": 0,
+  "source04_review_unchanged": true,
+  "state": "SERVICE05_PLAN03_QUALIFIED_STATIC_REVIEW_CLOSED_NO_EXECUTION_BY_REVIEWER",
+  "verdict": "QUALIFIED_STATIC_ISOLATION_LIFECYCLE_PASS_SERVICE05_PLAN03_ONLY"
+}

@@ -1,0 +1,50 @@
+{
+  "all_other_plan_fields_equal": true,
+  "fresh_paths_observed_absent_by_file_metadata_only": [
+    {
+      "absent": true,
+      "role": "service_root"
+    },
+    {
+      "absent": true,
+      "role": "replica_dbpath"
+    },
+    {
+      "absent": true,
+      "role": "standalone_dbpath"
+    }
+  ],
+  "no_existing_data_or_process_touched": true,
+  "original04_first_attempt_kept_distinct": {
+    "Source": "Root/author custody report read only; no reviewer execution or repeated OS query",
+    "classification": "Local Windows CLI/setup failure, not R1 product RED or MQL evidence",
+    "exit": 2,
+    "fixture_client_connections": 0,
+    "native_cases": 0,
+    "one_Root_authorized_spawn": true,
+    "report_sha256": "73f0678f1c901083308a6c7392d6afb238c18d6a7ac0a904456e0797d26f51d4"
+  },
+  "plan_delta_only": [
+    "Fresh UUID-derived service root, fixture DB, phase DB paths and replica-set identity",
+    "Remove unsupported --nounixsocket from common argv; update replica-set argument to new derived set name"
+  ],
+  "recorded_utc": "2026-12-28T14:34:37.992346+00:00",
+  "reviewer_service_script_server_client_or_native_runs": 0,
+  "scripts": [
+    {
+      "all_lifecycle_identity_listener_cleanup_bounds_byte_unchanged": true,
+      "current05_sha256": "78636d29052bad7358d4cf764a0c2f733db064186042f5818edd3d849db74f6e",
+      "only_17_byte_literal_argv_token_removed": true,
+      "prior04_sha256": "6968128b1b794d257022a841a1185204971980ed84a1c69abcebf2d3ad9871ca",
+      "script": "START"
+    },
+    {
+      "all_lifecycle_identity_listener_cleanup_bounds_byte_unchanged": true,
+      "current05_sha256": "ac59b115fc3a2874ffaa15a89e44bc81929d5af67ed0a3de785ba04b3db2c3e5",
+      "only_17_byte_literal_argv_token_removed": true,
+      "prior04_sha256": "370c3dfb9b1fbe093892098b830b1c5d3c74b5920c51152498e658f6547044f5",
+      "script": "STOP"
+    }
+  ],
+  "synthetic_owner_subject_issuer_and_case_source_budgets_unchanged": true
+}

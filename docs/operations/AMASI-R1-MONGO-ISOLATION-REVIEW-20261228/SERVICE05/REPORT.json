@@ -1,0 +1,81 @@
+{
+  "START05_sha256": "78636d29052bad7358d4cf764a0c2f733db064186042f5818edd3d849db74f6e",
+  "STOP05_sha256": "ac59b115fc3a2874ffaa15a89e44bc81929d5af67ed0a3de785ba04b3db2c3e5",
+  "all_other_plan_fields_equal": true,
+  "first04_runtime_attempt_separate": {
+    "Source": "Root/author custody report read only; no reviewer execution or repeated OS query",
+    "classification": "Local Windows CLI/setup failure, not R1 product RED or MQL evidence",
+    "exit": 2,
+    "fixture_client_connections": 0,
+    "native_cases": 0,
+    "one_Root_authorized_spawn": true,
+    "report_sha256": "73f0678f1c901083308a6c7392d6afb238c18d6a7ac0a904456e0797d26f51d4"
+  },
+  "fresh_namespace": {
+    "new_UUID_derived_root_DB_and_replica_set": true,
+    "new_service_and_both_phase_paths_observed_absent": true,
+    "observation_time": "2026-12-28T14:34:37.992346+00:00",
+    "scope": "Read-only file existence observation, not a perpetual slot lease. Actual start must recheck. Prior failed paths are retained and not reused."
+  },
+  "limitations": [
+    "Static reading/hash equality/PSparse only; no proof that every remaining CLI flag starts this Windows binary successfully.",
+    "Root/author's04 child exit2 and cleanup/empty-port evidence is an original setup/CLI event, not an R1 product RED, native MQL proof or case execution; reviewer did not repeat it.",
+    "Shared owns actual harness/case coverage. PlannedN01/N20/conditionalN18 and other cases are not accepted by this review.",
+    "No service-start authority, current port vacancy, source runtime identity, production/Code/guard/lease/provider/financial/advertising/publication or activation acceptance follows."
+  ],
+  "manifest06_sha256": "c60220f77e776dcf75fbe2008a61cabb01e0f58f333f2fb7b361fe052705fd57",
+  "next": "Root alone decides any new controlled invocation against these exact05/Plan03/manifest06 pins after harness/peer review, retaining the original failed04 attempt and all actual first outcomes.",
+  "plan03_sha256": "c6e1a4c26759cbd15b7e830b2333381fe82d73644dd2d08bb4089dd15a99572b",
+  "plan_delta": [
+    "Fresh UUID-derived service root, fixture DB, phase DB paths and replica-set identity",
+    "Remove unsupported --nounixsocket from common argv; update replica-set argument to new derived set name"
+  ],
+  "private_raw_policy": "Plans, target scripts, namespace identities and first-failure raw logs remain privately on D. Public review contains only hashes and bounded metadata.",
+  "quality_verdict": "Qualified static successor pass. Remove only the empirically rejected Windows CLI argument and use fresh owned storage; preserve all ownership/error boundaries and first failure.",
+  "recorded_utc": "2026-12-28T14:37:49.140004+00:00",
+  "script_delta": [
+    {
+      "all_lifecycle_identity_listener_cleanup_bounds_byte_unchanged": true,
+      "current05_sha256": "78636d29052bad7358d4cf764a0c2f733db064186042f5818edd3d849db74f6e",
+      "only_17_byte_literal_argv_token_removed": true,
+      "prior04_sha256": "6968128b1b794d257022a841a1185204971980ed84a1c69abcebf2d3ad9871ca",
+      "script": "START"
+    },
+    {
+      "all_lifecycle_identity_listener_cleanup_bounds_byte_unchanged": true,
+      "current05_sha256": "ac59b115fc3a2874ffaa15a89e44bc81929d5af67ed0a3de785ba04b3db2c3e5",
+      "only_17_byte_literal_argv_token_removed": true,
+      "prior04_sha256": "370c3dfb9b1fbe093892098b830b1c5d3c74b5920c51152498e658f6547044f5",
+      "script": "STOP"
+    }
+  ],
+  "source04_static_review": {
+    "commit": "7366aa9150a43279652a822f43db65b387d9f646",
+    "report_sha256": "75d051517e2c35d5ea502a3f6fe5da4490dfa481bd09d81a3a4040636d81b7ee",
+    "scope": "Static service lifecycle/isolation only, not executable CLI compatibility. This original report remains unchanged."
+  },
+  "source_pin_from_plan_not_runtime_attestation": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
+  "specification_verdict": "No remaining material isolation/lifecycle finding within reviewed05 delta and inherited04 guards.",
+  "unchanged_boundaries": [
+    "Source and binary pins",
+    "Literal127.0.0.1/port27837 and explicit direct URI; no27509/default/env fallback",
+    "Hidden launch, private stdout/stderr/log and no blind retry",
+    "Original child handle cleanup before failure-receipt write",
+    "Valid-SPAWN fallback for missing/malformed/incomplete READY; conflicting/redirected READY refuses",
+    "Kernel creation/exe/actual full argv/hash on held process object before same-object kill",
+    "Successful .NET empty-port proof and error-stopping positive owner mapping",
+    "Data/binary ancestor reparse rejection and exact fresh phase layout",
+    "Separate standalone path and verified replica-stop gate",
+    "No broad stop, data deletion, other DB/service restore or source modification"
+  ],
+  "verdict": "QUALIFIED_STATIC_ISOLATION_LIFECYCLE_PASS_SERVICE05_PLAN03_ONLY",
+  "verification": {
+    "actual_OS_listener_or_process_queries": 0,
+    "byte_deltas_verified": 2,
+    "independent_PSparse_scripts": 2,
+    "parse_errors": 0,
+    "private_input_hashes_verified": 7,
+    "reviewer_target_script_server_client_native_case_runs": 0,
+    "whole_plan_structural_comparison": true
+  }
+}

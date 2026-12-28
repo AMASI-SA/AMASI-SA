@@ -1,0 +1,31 @@
+{
+  "private_raw_uploaded": false,
+  "public_metadata_only": true,
+  "rows": [
+    {
+      "bytes": 5243,
+      "path": "REPORT.json",
+      "sha256": "ccfb662b9b32d46c469210de96bec930b64befaaa24f1b17c42cb8ba0897e926"
+    },
+    {
+      "bytes": 597,
+      "path": "STATUS.json",
+      "sha256": "d056d085dcb4729cd01ffb27f42fc09d780b3b8001c57f315be9bf9e60004e0b"
+    },
+    {
+      "bytes": 1461,
+      "path": "INPUT-PINS.json",
+      "sha256": "a6f513f959911ae62c5eb8ee575de7294374215bc2faa50cc42a1b1f0404166a"
+    },
+    {
+      "bytes": 1992,
+      "path": "INDEPENDENT-DELTA-PROOF.json",
+      "sha256": "1dde58bba5ab1884550dbace850451ed1dadb3ea4a73987727597116b0672921"
+    },
+    {
+      "bytes": 1443,
+      "path": "PSPARSE-SUMMARY.json",
+      "sha256": "c17ee72861303aad498f7c1ec7e798d3b9386a41f2f84e1dd7932753694ee118"
+    }
+  ]
+}

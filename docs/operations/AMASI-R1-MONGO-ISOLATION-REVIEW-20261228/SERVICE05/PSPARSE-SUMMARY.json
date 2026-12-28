@@ -1,0 +1,59 @@
+{
+  "embedded_CSharp_compiled_or_invoked": false,
+  "parse_error_count": 0,
+  "scripts": [
+    {
+      "commands": [
+        "Add-Type",
+        "Assert-R1BinaryAncestors",
+        "ConvertFrom-Json",
+        "ConvertTo-Json",
+        "Get-CimInstance",
+        "Get-Content",
+        "Get-FileHash",
+        "Get-Item",
+        "Get-NetTCPConnection",
+        "Get-R1OwnedCreationFileTime",
+        "Get-R1TcpListenersStrict",
+        "git",
+        "Join-Path",
+        "New-Item",
+        "Out-Null",
+        "Set-Content",
+        "Start-Process",
+        "Start-Sleep",
+        "Test-Path",
+        "Where-Object",
+        "Write-Error"
+      ],
+      "name": "START-OWNED-MONGO-05.ps1",
+      "parse_errors": [],
+      "target_script_invoked": false
+    },
+    {
+      "commands": [
+        "Add-Type",
+        "Assert-R1BinaryAncestors",
+        "ConvertFrom-Json",
+        "ConvertTo-Json",
+        "ForEach-Object",
+        "Get-CimInstance",
+        "Get-Content",
+        "Get-FileHash",
+        "Get-Item",
+        "Get-NetTCPConnection",
+        "Get-Process",
+        "Get-R1OwnedCreationFileTime",
+        "Get-R1TcpListenersStrict",
+        "Join-Path",
+        "Set-Content",
+        "Split-Path",
+        "Test-Path",
+        "Where-Object"
+      ],
+      "name": "STOP-OWNED-MONGO-05.ps1",
+      "parse_errors": [],
+      "target_script_invoked": false
+    }
+  ]
+}

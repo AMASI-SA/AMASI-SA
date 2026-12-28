@@ -1,0 +1,47 @@
+{
+  "files": [
+    {
+      "bytes": 11706,
+      "path": "START-OWNED-MONGO-05.ps1",
+      "private_D_only": true,
+      "sha256": "78636d29052bad7358d4cf764a0c2f733db064186042f5818edd3d849db74f6e"
+    },
+    {
+      "bytes": 8124,
+      "path": "STOP-OWNED-MONGO-05.ps1",
+      "private_D_only": true,
+      "sha256": "ac59b115fc3a2874ffaa15a89e44bc81929d5af67ed0a3de785ba04b3db2c3e5"
+    },
+    {
+      "bytes": 17251,
+      "path": "NATIVE-PLAN-03.json",
+      "private_D_only": true,
+      "sha256": "c6e1a4c26759cbd15b7e830b2333381fe82d73644dd2d08bb4089dd15a99572b"
+    },
+    {
+      "bytes": 2007,
+      "path": "PRIVATE-SMOKE-INPUT-MANIFEST-06.json",
+      "private_D_only": true,
+      "sha256": "c60220f77e776dcf75fbe2008a61cabb01e0f58f333f2fb7b361fe052705fd57"
+    },
+    {
+      "bytes": 1512,
+      "path": "SUCCESSOR-DELTA-PROOF-05.json",
+      "private_D_only": true,
+      "sha256": "b964813c8d85cb84c9e33e603956d0050eed509d67438b05cc17a0ec3fe6e0d4"
+    },
+    {
+      "bytes": 854,
+      "path": "SERVICE-SCRIPTS-MANIFEST-05.json",
+      "private_D_only": true,
+      "sha256": "bfb3d97ccea6f7681ea4224ef40b5a33671c7fece78073e6f0f7385d26d8bf25"
+    },
+    {
+      "bytes": 2440,
+      "path": "FIRST-START-FAILURE-CUSTODY-01/REPORT.json",
+      "private_D_only": true,
+      "sha256": "73f0678f1c901083308a6c7392d6afb238c18d6a7ac0a904456e0797d26f51d4"
+    }
+  ],
+  "private_raw_uploaded": false
+}
