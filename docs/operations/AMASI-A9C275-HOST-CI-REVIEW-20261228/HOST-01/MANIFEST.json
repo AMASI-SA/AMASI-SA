@@ -1,0 +1,27 @@
+{
+  "B": "a9c275e24193614cf4c6c34c9aef347f4d32a3c9",
+  "payload_rows": [
+    {
+      "bytes": 18744,
+      "path": "audit_current_host.py",
+      "sha256": "8476219de5132383d7dcc2a945787af238cc6fca4885b240b42284052c2d2890"
+    },
+    {
+      "bytes": 4045,
+      "path": "HOST-EXECUTION-QUALIFICATIONS.json",
+      "sha256": "853d4e3767bd7db99d18d7f357932eb4f41d2c86a249c6fdd5807dfd876640e1"
+    },
+    {
+      "bytes": 18202,
+      "path": "HOST-PROOF-01.json",
+      "sha256": "987636ab17503179af46053fb30ac1d1bf84ac9cc1f3855ad6cd3f2477dec125"
+    },
+    {
+      "bytes": 14810,
+      "path": "HOST-REVIEW-REPORT.json",
+      "sha256": "4825e15eef857cad1d12a9433ff2b52ab4d60667cc9b96e45c5e7e442ea8a833"
+    }
+  ],
+  "rows": 4,
+  "scope": "Current Host subset only, no globalBCI/native/publication acceptance"
+}
