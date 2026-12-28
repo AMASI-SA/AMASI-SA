@@ -1,0 +1,324 @@
+{
+  "B": "a9c275e24193614cf4c6c34c9aef347f4d32a3c9",
+  "B_tree": "b66bf67cec8e754d755ae6ff621172df418425e9",
+  "Draft_PR": 2618,
+  "RG": "rg5-c8e99bbc322703727a922a77746140f48ed18ba31d90f4d4e88507f956893e47",
+  "XML_denominators": {
+    "files": 15,
+    "header_surplus_not_extra_parent_nodes": 483,
+    "header_tests": 21397,
+    "parent_case_observations": {
+      "cases": 20914,
+      "errors": 0,
+      "failures": 0,
+      "skips": 0
+    },
+    "unique_global_test_or_experiment_total_claim": false
+  },
+  "base_at_original_snapshot": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "current_Host_layer": {
+    "closed_own_review_commit": "22c9080bed6805977fa31c1717010831d1f73280",
+    "counts_derived_in_closed_Host_review": {
+      "TAR": 402,
+      "backend_package": 1760,
+      "build_meta_rows": 392,
+      "frontend_build": 393,
+      "frontend_package": 1899,
+      "generated_excluding_intent": 395,
+      "public": 390,
+      "regular": 396
+    },
+    "current_positive_Host_payload_API_and_ZIP_custody_reauthenticated_here": true,
+    "prebuild_missing_identity_diagnostics_and_HTTP_raw_response_limits_retained": true,
+    "report_sha256": "4825e15eef857cad1d12a9433ff2b52ab4d60667cc9b96e45c5e7e442ea8a833",
+    "same_current_B20_24_content_review_not_reexecuted_in_this_rollup": true
+  },
+  "fresh_current_coverage": {
+    "A4_new_XML_nodes_passed": 75,
+    "AMASI_XML_parent_nodes": 1449,
+    "Meta106_current_XML_passed": true,
+    "R4_new_XML_nodes_passed": 57,
+    "Snap42": "Current source-bound unfiltered whole-module quiet209P and161P3SKIP contexts; no individual XML and other3skips retained",
+    "attribution19": "Current immutable A6 static case inventory, actual current B unfiltered whole-module native TikTok946P command; no individual XML, not inferred from old GREEN16/COMPAT38 or gateway38",
+    "charge_whole_fixture_XML_nodes_passed": 71,
+    "descriptor_XML_nodes_passed": 1,
+    "generation_race_XML_nodes_passed": 2,
+    "native86MiB_current_XML_passed": true,
+    "unittest_native163": "Current B original Readiness whole five-module command/163tests OK; no individual XML retained. Not actual shared Code/Cloud evidence"
+  },
+  "future_boundary": {
+    "actual_merchant_attribution_profit_fee_COGS_FX_or_data_repair_proof": false,
+    "actual_shared_Code_native_or_Cloud_or_owner_publication_or_activation_acceptance": false,
+    "continuous_worker_or_monetary_hardcap_proof": false,
+    "fresh_main_owner_guard_and_original_publication_gates_remain_separate": true,
+    "original_snapshot_base_not_future_freshness_promise": true,
+    "owner_publication_authorization": "NOT_REQUESTED"
+  },
+  "governed_source_A6": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+  "material_findings_in_reviewed_CI_scope": [],
+  "old_Host_B_SourceCI_component_or_local_passes_adopted_as_current_BCI": false,
+  "original_capsule_custody": {
+    "B": "a9c275e24193614cf4c6c34c9aef347f4d32a3c9",
+    "archive": {
+      "all_member_CRC_bytes_hashes_and_internal_manifest_exact": true,
+      "bytes": 41515864,
+      "manifest_rows": 1329,
+      "members": 1330,
+      "sha256": "52b1012cb8836be5e9d1f2a6e13d5ff4c813b8e8ea9fa4168c567e0d319ec5e7"
+    },
+    "collector_seal_pins": {
+      "B-A9C275-CI-01.zip": "52b1012cb8836be5e9d1f2a6e13d5ff4c813b8e8ea9fa4168c567e0d319ec5e7",
+      "FINAL-MANIFEST.json": "0cc83db856755351df7c4d11162a2a1753ac9699ed59e8830197b2de68805101",
+      "FINAL-REPORT.json": "5098570dd0e0cbd1a7564a1d97aff7a0e8c1ba3b5681d25af6f913fe25547478",
+      "FINAL-RISK.json": "bd129b2cb78ba7d7ecea25f16298756709313e475f0b5befab1f691a8025e000",
+      "PUBLIC-REDACTION-MANIFEST.json": "4a3442a906ae4ec544ca3f50802da84f2019b2427f233e525c12de8b869e1eaa"
+    },
+    "collector_summary_matches_own_current_API_logs_artifact_XML_derivation": true,
+    "full_upstream_remote_transfer_at_review_freeze": "pending collector transfer, not assumed complete",
+    "listed_public_local_files_changed_since_seal": [],
+    "no_Actions_GET_or_source_Rootdocs_Code_tests_build_loader_or_business_execution": true,
+    "redaction": {
+      "known_original_private_signed_URL_query_and_stderr_absent_from_all_public_members": true,
+      "original_negative_exit_and_empty_stdout_failures_not_changed": true,
+      "original_private_count": 1,
+      "private_original_never_copied_to_own_public_artifacts": true,
+      "proofs": [
+        {
+          "only_query_changed_all_other_bytes_exact": true,
+          "original_bytes": 543,
+          "original_sha256": "7cae759f013de5bec0c48d279880f4d35028c3292d57b791c80fc1933dd89352",
+          "original_signed_URL_and_query_NOT_in_this_review": true,
+          "private_original_path": "original-get/job-161714628035.bin.stderr",
+          "published_bytes": 241,
+          "published_path": "public-redacted/original-get/job-161714628035.bin.stderr",
+          "published_sha256": "facce70fde8d17e94cd2530001d4d867683ee0a53aedd2c7af13f4874347249d"
+        }
+      ]
+    },
+    "source_A6": "6323a799bcc342a6b681d1fd81355c8bbcc97e38"
+  },
+  "original_terminal_gates": {
+    "PR_merge": "c9b883ffab1a88ab285b8898d95d6664cb3a0335",
+    "actual_equal_tree_PRmerge_checkouts_not_literalB": 18,
+    "all_required4_success": true,
+    "checks": {
+      "count": 44,
+      "states": {
+        "skipped": 6,
+        "success": 38
+      }
+    },
+    "jobs": {
+      "count": 43,
+      "states": {
+        "skipped": 6,
+        "success": 37
+      }
+    },
+    "literal_B_checkouts": 19,
+    "merge_parents": [
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+      "a9c275e24193614cf4c6c34c9aef347f4d32a3c9"
+    ],
+    "merge_tree": "b66bf67cec8e754d755ae6ff621172df418425e9",
+    "no_original_current_attempt_failure_cancel_or_rerun_in_captured_attempt1_metadata": true,
+    "original_artifact_ZIPs_API_digest_size_CRC_verified": 20,
+    "original_joblogs": 37,
+    "original_run_ZIPs": 18,
+    "required4": {
+      "Backend preflight": [
+        {
+          "check_id": 161714627532,
+          "conclusion": "success",
+          "details_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52291105375/job/161714627532",
+          "status": "completed"
+        }
+      ],
+      "Backend security contracts": [
+        {
+          "check_id": 161714628051,
+          "conclusion": "success",
+          "details_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52291105855/job/161714628051",
+          "status": "completed"
+        }
+      ],
+      "Frontend build": [
+        {
+          "check_id": 161714627367,
+          "conclusion": "success",
+          "details_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52291105375/job/161714627367",
+          "status": "completed"
+        }
+      ],
+      "Frontend dependency and CSP checks": [
+        {
+          "check_id": 161714628601,
+          "conclusion": "success",
+          "details_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52291105855/job/161714628601",
+          "status": "completed"
+        }
+      ]
+    },
+    "skipped_jobs_no_execution_proof": [
+      {
+        "job": 161714868963,
+        "name": "Backend settings and zero-write regressions",
+        "reason": "original conditional skipped job; no log invented",
+        "run": 52291105346
+      },
+      {
+        "job": 161714869741,
+        "name": "Frontend Snapchat settings tests and build",
+        "reason": "original conditional skipped job; no log invented",
+        "run": 52291105346
+      },
+      {
+        "job": 161716883234,
+        "name": "Emergent manual redeploy required",
+        "reason": "original conditional skipped job; no log invented",
+        "run": 52291105375
+      },
+      {
+        "job": 161714630552,
+        "name": "reviewed-candidate",
+        "reason": "original skipped workflow/job metadata only; no execution, log or checkout proof",
+        "run": 52291105445
+      },
+      {
+        "job": 161715613663,
+        "name": "Publication frontend and existing media flow",
+        "reason": "original conditional skipped job; no log invented",
+        "run": 52291105472
+      },
+      {
+        "job": 161715614290,
+        "name": "Publication backend and existing write guards",
+        "reason": "original conditional skipped job; no log invented",
+        "run": 52291105472
+      }
+    ],
+    "workflows": {
+      "attempts": [
+        1
+      ],
+      "count": 19,
+      "states": {
+        "skipped": 1,
+        "success": 18
+      }
+    }
+  },
+  "prior_R4_and_integration_authorship_disclosed": true,
+  "recorded_utc": "2026-12-28T12:48:00.337792+00:00",
+  "retained_qualifications": {
+    "CodeQL_specific_annotations": 0,
+    "actual_process_module_origin_or_source_only_import_attestation": false,
+    "fixture_performance": "cold1673.2444450001367ms/first_useful_target_met=true, ready_p95=46.634040000071764ms and all current fixture target flags true; parity/source_unchanged=true/reduction0.95. No production or historical PERF-1 resolution claim",
+    "global_zero_skip_or_no_warning_claim": false,
+    "private_data": "Only query-redacted negative stderr241B is public; original543B signed URL stderr remains on D. All nonquery bytes exact, known private capabilities absent from every public raw member",
+    "quiet_nonzero_skips_and_deselection": [
+      {
+        "counts": {
+          "passed": 161,
+          "skipped": 3
+        },
+        "job": 161714626378,
+        "line": 365,
+        "run": 52291105367,
+        "summary": "2026-12-28T12:05:32.7144215Z 161 passed, 3 skipped, 2 warnings in 7.32s",
+        "workflow": "Snapchat Integrations V2"
+      },
+      {
+        "counts": {
+          "passed": 481,
+          "skipped": 29
+        },
+        "job": 161714626661,
+        "line": 393,
+        "run": 52291105451,
+        "summary": "2026-12-28T12:05:10.8383074Z 481 passed, 29 skipped, 6 warnings in 8.32s",
+        "workflow": "Snapchat MCP native management"
+      },
+      {
+        "counts": {
+          "deselected": 1,
+          "passed": 88
+        },
+        "job": 161714628051,
+        "line": 884,
+        "run": 52291105855,
+        "summary": "2026-12-28T12:06:43.9102134Z 88 passed, 1 deselected, 6 warnings in 6.70s",
+        "workflow": "Security Gate"
+      },
+      {
+        "counts": {
+          "passed": 57,
+          "skipped": 104
+        },
+        "job": 161714628051,
+        "line": 1016,
+        "run": 52291105855,
+        "summary": "2026-12-28T12:07:03.2968605Z 57 passed, 104 skipped in 1.44s",
+        "workflow": "Security Gate"
+      }
+    ],
+    "same_CodeQL_check_NEUTRAL_to_SUCCESS": {
+      "attempt1_not_a_CI_rerun": true,
+      "current": "success",
+      "current_title": "No new alerts in code changed by this pull request",
+      "first": "neutral",
+      "first_title": "1 configuration not found",
+      "id": 161715490416,
+      "specific_annotations": 0
+    },
+    "source_reader_first_metadata_run_assumption_refusal": "CI-REVIEWER-REFUSALS.json retained. Local StopIteration before report, corrected from original owning run/job; no original CI/test/acquisition repeated",
+    "two_distinct_original_transport_recoveries": {
+      "HTTP1_complete_original_ZIP": {
+        "all_original_runZIP_members_and_joblog_equality_verified_by_own_payload_reader": true,
+        "bytes": 1465846,
+        "exit": 0,
+        "sha256": "8627cb7bbaf509a3b34d6ab9ce8ec2a1b762ebe95f951860881717bbb7f5d1c0"
+      },
+      "HTTP1_receipt_sha256": "7ee4d9747a0669646b2d1af146a341bc134154cdedef11188c07437158fdec26",
+      "complete_original_runZIP_member": {
+        "bound_to_original_job_metadata_and_full_runZIP": true,
+        "bytes": 3046974,
+        "individual_partial_matches_complete_prefix": null,
+        "original_failed_job_has_zero_bytes": true,
+        "path": "1_google-read-write-boundary.txt",
+        "sha256": "0b18248b8a56348e79012c15aa9db7f5bbfba3c892971adafe5039741e492838",
+        "zero_byte_prefix_is_not_partial_content_authentication": true
+      },
+      "failed_ZIP_transfer": {
+        "bytes": 997294,
+        "exit": 1,
+        "original_partial_is_prefix_of_successful_HTTP1_ZIP": true,
+        "private_original_stderr_sha256": "e07007b39afb8a93beedec3ecc655222f0615a73ed8316a2a1d0c63699cf7441",
+        "raw_argv_endpoint_signed_URL_stderr_NOT_in_this_public_review": true,
+        "sha256": "9679498c54897d5840a7a691dd546c01f1e4a560520bb201bfc12f3e0385014a"
+      },
+      "individual_job_failure": {
+        "exit": 1,
+        "job": 161714628035,
+        "partial_bytes": 0,
+        "partial_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "private_original_stderr_sha256": "7cae759f013de5bec0c48d279880f4d35028c3292d57b791c80fc1933dd89352",
+        "run": 52291105608
+      },
+      "no_original_failure_renamed_success": true,
+      "no_successful_GET_repeated_or_CI_retry": true,
+      "original_recovery_file_sha256": "2d2026212c83680e9a607c54b749fadb2697c05576810c1e23e7e1a6a5c72f8e",
+      "run": 52291105512,
+      "same_original_attempt1": true,
+      "signed_URL_private_originals_stay_on_D_only": true
+    },
+    "upstream_full_current_BCI_raw_remote_at_review_freeze": "Pending collector transfer, not assumed complete; local sealed41,515,864-byte capsule fully authenticated",
+    "warning_annotations": 39,
+    "zero_byte_failed_job_is_not_a_partial_content_prefix_proof": true
+  },
+  "reviewer_no_Actions_GET_download_tests_collection_build_loader_artifact_code_Source_Rootdocs_Code_flags_lease_provider_or_business_operations": true,
+  "scope": "Independent original current BCI custody, checkout/tree binding, coverage and retained qualifications only",
+  "semantic_self_approval": false,
+  "source_A6_tree": "d511f9cee0f23fa3720c26c1a4bc6bc776ef2830",
+  "verdict": "QUALIFIED_PASS_CURRENT_A9C275_GLOBAL_BCI_EVIDENCE_ONLY"
+}

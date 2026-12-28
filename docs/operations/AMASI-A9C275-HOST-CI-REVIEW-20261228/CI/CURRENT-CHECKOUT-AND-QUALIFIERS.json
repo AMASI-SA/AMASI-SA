@@ -1,0 +1,349 @@
+{
+  "B": "a9c275e24193614cf4c6c34c9aef347f4d32a3c9",
+  "Host_content_review_is_separate_closed_current_stage_not_reexecuted": true,
+  "actual_source_Git_binding": {
+    "B_API_sha256": "c866b4dea8bf520e98f8caa4a4cf3a8c34d6101f17b5970aaf1837bc787893df",
+    "B_parent": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+    "PR_merge": "c9b883ffab1a88ab285b8898d95d6664cb3a0335",
+    "actual_checkout_counts": {
+      "a9c275e24193614cf4c6c34c9aef347f4d32a3c9": 19,
+      "c9b883ffab1a88ab285b8898d95d6664cb3a0335": 18
+    },
+    "all_actual_checkouts_exact_B_or_same_tree_PRmerge": true,
+    "merge_API_sha256": "b3dd09dfb895aa8676069741362c09c784b5ef0e0d10825a8462485ca1ac510c",
+    "merge_parents": [
+      "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+      "a9c275e24193614cf4c6c34c9aef347f4d32a3c9"
+    ],
+    "merge_tree": "b66bf67cec8e754d755ae6ff621172df418425e9"
+  },
+  "all_terminal": true,
+  "annotations": {
+    "levels": {
+      "warning": 39
+    },
+    "no_global_no_warning_or_no_existing_alert_claim": true,
+    "original_files": [
+      {
+        "check": 161716883234,
+        "count": 0,
+        "file_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "name": "Emergent manual redeploy required"
+      },
+      {
+        "check": 161715614290,
+        "count": 0,
+        "file_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "name": "Publication backend and existing write guards"
+      },
+      {
+        "check": 161715613663,
+        "count": 0,
+        "file_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "name": "Publication frontend and existing media flow"
+      },
+      {
+        "check": 161715490416,
+        "count": 0,
+        "file_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "name": "CodeQL"
+      },
+      {
+        "check": 161715233207,
+        "count": 1,
+        "file_sha256": "3da5817b13e4106d9ccd807a9d10cdeefbe5a0c3e65ac767039060fff70a2702",
+        "name": "Emergent Host Node 24.19.0 clean-clone adapter rehearsal"
+      },
+      {
+        "check": 161715233203,
+        "count": 1,
+        "file_sha256": "3da5817b13e4106d9ccd807a9d10cdeefbe5a0c3e65ac767039060fff70a2702",
+        "name": "Emergent Host Node 20.20.2 clean-clone adapter rehearsal"
+      },
+      {
+        "check": 161715125418,
+        "count": 1,
+        "file_sha256": "39837fc2a2fdee271c2237186d77dff747ab89159d65f977a7dae7e09a22cb11",
+        "name": "Snapchat frontend test and build"
+      },
+      {
+        "check": 161714869741,
+        "count": 0,
+        "file_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "name": "Frontend Snapchat settings tests and build"
+      },
+      {
+        "check": 161714868963,
+        "count": 0,
+        "file_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "name": "Backend settings and zero-write regressions"
+      },
+      {
+        "check": 161714630552,
+        "count": 0,
+        "file_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+        "name": "reviewed-candidate"
+      },
+      {
+        "check": 161714628601,
+        "count": 1,
+        "file_sha256": "39837fc2a2fdee271c2237186d77dff747ab89159d65f977a7dae7e09a22cb11",
+        "name": "Frontend dependency and CSP checks"
+      },
+      {
+        "check": 161714628279,
+        "count": 1,
+        "file_sha256": "34aea9a5ec1fde7f7e63eebbb6a8ab67f071c31339bf9ac121b351e22739acb7",
+        "name": "scope"
+      },
+      {
+        "check": 161714628139,
+        "count": 1,
+        "file_sha256": "fe467b2622de1dcd4c23a082e32d01745cf1b2ded70ccd78b444847082db422f",
+        "name": "read-only-boundary"
+      },
+      {
+        "check": 161714628051,
+        "count": 1,
+        "file_sha256": "fe467b2622de1dcd4c23a082e32d01745cf1b2ded70ccd78b444847082db422f",
+        "name": "Backend security contracts"
+      },
+      {
+        "check": 161714628035,
+        "count": 1,
+        "file_sha256": "fe467b2622de1dcd4c23a082e32d01745cf1b2ded70ccd78b444847082db422f",
+        "name": "google-read-write-boundary"
+      },
+      {
+        "check": 161714627933,
+        "count": 1,
+        "file_sha256": "39837fc2a2fdee271c2237186d77dff747ab89159d65f977a7dae7e09a22cb11",
+        "name": "Snapchat attribution details UI"
+      },
+      {
+        "check": 161714627917,
+        "count": 1,
+        "file_sha256": "94e094311c973cda99e235f172390a6f6cbaa4c7a96ac1b1d7fb1665e8db3581",
+        "name": "isolated-real-mongo"
+      },
+      {
+        "check": 161714627815,
+        "count": 1,
+        "file_sha256": "94e094311c973cda99e235f172390a6f6cbaa4c7a96ac1b1d7fb1665e8db3581",
+        "name": "Canonical worker excludes operational balance jobs"
+      },
+      {
+        "check": 161714627767,
+        "count": 1,
+        "file_sha256": "fe467b2622de1dcd4c23a082e32d01745cf1b2ded70ccd78b444847082db422f",
+        "name": "products-boundary"
+      },
+      {
+        "check": 161714627726,
+        "count": 1,
+        "file_sha256": "3da5817b13e4106d9ccd807a9d10cdeefbe5a0c3e65ac767039060fff70a2702",
+        "name": "Operational balances browser, mobile and visibility acceptance"
+      },
+      {
+        "check": 161714627613,
+        "count": 1,
+        "file_sha256": "10aed4e2b80e0fe954c1223b3bc94c30b66d6142ffab2ffdb71c1c7acd57e470",
+        "name": "Operational Balance Frontend"
+      },
+      {
+        "check": 161714627532,
+        "count": 1,
+        "file_sha256": "fe467b2622de1dcd4c23a082e32d01745cf1b2ded70ccd78b444847082db422f",
+        "name": "Backend preflight"
+      },
+      {
+        "check": 161714627409,
+        "count": 1,
+        "file_sha256": "34aea9a5ec1fde7f7e63eebbb6a8ab67f071c31339bf9ac121b351e22739acb7",
+        "name": "Fail-closed settings and multi-account scope guard"
+      },
+      {
+        "check": 161714627367,
+        "count": 1,
+        "file_sha256": "14f1da3a91ae2c286a346b8ec40c8bce1deab0305850858097a3c5a684e2709e",
+        "name": "Frontend build"
+      },
+      {
+        "check": 161714627365,
+        "count": 1,
+        "file_sha256": "d71bd99340c64c44f2950e5f690d7fc5453fc8b03c684bbf3d650e4df114abc1",
+        "name": "Host Node 20.20.2 engine and dispatcher contract"
+      },
+      {
+        "check": 161714627234,
+        "count": 1,
+        "file_sha256": "39837fc2a2fdee271c2237186d77dff747ab89159d65f977a7dae7e09a22cb11",
+        "name": "native-workspace-contract"
+      },
+      {
+        "check": 161714627233,
+        "count": 1,
+        "file_sha256": "94e094311c973cda99e235f172390a6f6cbaa4c7a96ac1b1d7fb1665e8db3581",
+        "name": "G47 real Mongo purchase, payment, opening and component lifecycle"
+      },
+      {
+        "check": 161714627138,
+        "count": 1,
+        "file_sha256": "94e094311c973cda99e235f172390a6f6cbaa4c7a96ac1b1d7fb1665e8db3581",
+        "name": "Operational Balance Backend"
+      },
+      {
+        "check": 161714627081,
+        "count": 1,
+        "file_sha256": "fe467b2622de1dcd4c23a082e32d01745cf1b2ded70ccd78b444847082db422f",
+        "name": "Snapchat reporting V2 foundation"
+      },
+      {
+        "check": 161714627074,
+        "count": 1,
+        "file_sha256": "fe467b2622de1dcd4c23a082e32d01745cf1b2ded70ccd78b444847082db422f",
+        "name": "real-mongo-tracking"
+      },
+      {
+        "check": 161714626994,
+        "count": 1,
+        "file_sha256": "94e094311c973cda99e235f172390a6f6cbaa4c7a96ac1b1d7fb1665e8db3581",
+        "name": "Stock eligibility, reservation and consumption on isolated Mongo"
+      },
+      {
+        "check": 161714626882,
+        "count": 1,
+        "file_sha256": "fe467b2622de1dcd4c23a082e32d01745cf1b2ded70ccd78b444847082db422f",
+        "name": "backend-contract"
+      },
+      {
+        "check": 161714626832,
+        "count": 1,
+        "file_sha256": "39837fc2a2fdee271c2237186d77dff747ab89159d65f977a7dae7e09a22cb11",
+        "name": "manual-job-ui"
+      },
+      {
+        "check": 161714626800,
+        "count": 1,
+        "file_sha256": "d71bd99340c64c44f2950e5f690d7fc5453fc8b03c684bbf3d650e4df114abc1",
+        "name": "Host Node 24.19.0 engine and dispatcher contract"
+      },
+      {
+        "check": 161714626766,
+        "count": 2,
+        "file_sha256": "f85e08376e97c0b3a946132f4207d6811ef1415fd2ec6d239ca4b1d16f8e697c",
+        "name": "CodeQL (python)"
+      },
+      {
+        "check": 161714626720,
+        "count": 1,
+        "file_sha256": "10aed4e2b80e0fe954c1223b3bc94c30b66d6142ffab2ffdb71c1c7acd57e470",
+        "name": "G47 purchase and receiving UI tests and build"
+      },
+      {
+        "check": 161714626668,
+        "count": 1,
+        "file_sha256": "fe467b2622de1dcd4c23a082e32d01745cf1b2ded70ccd78b444847082db422f",
+        "name": "native-reporting-contract"
+      },
+      {
+        "check": 161714626661,
+        "count": 1,
+        "file_sha256": "fe467b2622de1dcd4c23a082e32d01745cf1b2ded70ccd78b444847082db422f",
+        "name": "backend"
+      },
+      {
+        "check": 161714626557,
+        "count": 1,
+        "file_sha256": "39837fc2a2fdee271c2237186d77dff747ab89159d65f977a7dae7e09a22cb11",
+        "name": "frontend-manual-spend"
+      },
+      {
+        "check": 161714626502,
+        "count": 1,
+        "file_sha256": "94e094311c973cda99e235f172390a6f6cbaa4c7a96ac1b1d7fb1665e8db3581",
+        "name": "backend-unit"
+      },
+      {
+        "check": 161714626378,
+        "count": 1,
+        "file_sha256": "fe467b2622de1dcd4c23a082e32d01745cf1b2ded70ccd78b444847082db422f",
+        "name": "Snapchat native backend tests"
+      },
+      {
+        "check": 161714626250,
+        "count": 1,
+        "file_sha256": "94e094311c973cda99e235f172390a6f6cbaa4c7a96ac1b1d7fb1665e8db3581",
+        "name": "native-contracts"
+      },
+      {
+        "check": 161714626192,
+        "count": 1,
+        "file_sha256": "39837fc2a2fdee271c2237186d77dff747ab89159d65f977a7dae7e09a22cb11",
+        "name": "frontend"
+      },
+      {
+        "check": 161714626141,
+        "count": 2,
+        "file_sha256": "f85e08376e97c0b3a946132f4207d6811ef1415fd2ec6d239ca4b1d16f8e697c",
+        "name": "CodeQL (javascript-typescript)"
+      }
+    ],
+    "total": 39
+  },
+  "global_verdict": "WITHHELD_UNTIL_ORIGINAL_TERMINAL_SEAL",
+  "no_Actions_GET_tests_build_loader_Code_or_business_operations": true,
+  "prior_R4_and_integration_authorship_disclosed_no_semantic_self_approval": true,
+  "same_CodeQL_check_transition": {
+    "attempt1_not_a_CI_rerun": true,
+    "current": "success",
+    "current_title": "No new alerts in code changed by this pull request",
+    "first": "neutral",
+    "first_title": "1 configuration not found",
+    "id": 161715490416,
+    "specific_annotations": 0
+  },
+  "scope": "Current BCI original metadata/checkout/transport qualifiers only",
+  "source_A6": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+  "transport": {
+    "HTTP1_complete_original_ZIP": {
+      "all_original_runZIP_members_and_joblog_equality_verified_by_own_payload_reader": true,
+      "bytes": 1465846,
+      "exit": 0,
+      "sha256": "8627cb7bbaf509a3b34d6ab9ce8ec2a1b762ebe95f951860881717bbb7f5d1c0"
+    },
+    "HTTP1_receipt_sha256": "7ee4d9747a0669646b2d1af146a341bc134154cdedef11188c07437158fdec26",
+    "complete_original_runZIP_member": {
+      "bound_to_original_job_metadata_and_full_runZIP": true,
+      "bytes": 3046974,
+      "individual_partial_matches_complete_prefix": null,
+      "original_failed_job_has_zero_bytes": true,
+      "path": "1_google-read-write-boundary.txt",
+      "sha256": "0b18248b8a56348e79012c15aa9db7f5bbfba3c892971adafe5039741e492838",
+      "zero_byte_prefix_is_not_partial_content_authentication": true
+    },
+    "failed_ZIP_transfer": {
+      "bytes": 997294,
+      "exit": 1,
+      "original_partial_is_prefix_of_successful_HTTP1_ZIP": true,
+      "private_original_stderr_sha256": "e07007b39afb8a93beedec3ecc655222f0615a73ed8316a2a1d0c63699cf7441",
+      "raw_argv_endpoint_signed_URL_stderr_NOT_in_this_public_review": true,
+      "sha256": "9679498c54897d5840a7a691dd546c01f1e4a560520bb201bfc12f3e0385014a"
+    },
+    "individual_job_failure": {
+      "exit": 1,
+      "job": 161714628035,
+      "partial_bytes": 0,
+      "partial_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "private_original_stderr_sha256": "7cae759f013de5bec0c48d279880f4d35028c3292d57b791c80fc1933dd89352",
+      "run": 52291105608
+    },
+    "no_original_failure_renamed_success": true,
+    "no_successful_GET_repeated_or_CI_retry": true,
+    "original_recovery_file_sha256": "2d2026212c83680e9a607c54b749fadb2697c05576810c1e23e7e1a6a5c72f8e",
+    "run": 52291105512,
+    "same_original_attempt1": true,
+    "signed_URL_private_originals_stay_on_D_only": true
+  },
+  "tree": "b66bf67cec8e754d755ae6ff621172df418425e9"
+}

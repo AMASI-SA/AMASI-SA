@@ -1,0 +1,10 @@
+{
+  "B": "a9c275e24193614cf4c6c34c9aef347f4d32a3c9",
+  "archive_bytes": 52201,
+  "archive_members": 17,
+  "archive_sha256": "d509adf07d3067492d0e253e22470a1595f0bbf07273b89589b06cf7102b967d",
+  "hash_rows": 16,
+  "manifest_sha256": "3e1f3b8e1aece545f82e0406ceceebf6bdfd6c924bdb2d90c74e9a2b09744cc1",
+  "only_current_CI_evidence_acceptance_no_native_or_publication": true,
+  "report_sha256": "d8af5c7b2f7f571d5e46a1768069593ab33cd598051f7d1a04b6f821d3ca7600"
+}

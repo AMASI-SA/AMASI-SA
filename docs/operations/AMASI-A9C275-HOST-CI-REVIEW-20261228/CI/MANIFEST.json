@@ -1,0 +1,88 @@
+{
+  "B": "a9c275e24193614cf4c6c34c9aef347f4d32a3c9",
+  "payload_rows": [
+    {
+      "bytes": 14073,
+      "path": "CI-REVIEW-REPORT.json",
+      "sha256": "d8af5c7b2f7f571d5e46a1768069593ab33cd598051f7d1a04b6f821d3ca7600"
+    },
+    {
+      "bytes": 49288,
+      "path": "CURRENT-BCI-ORIGINALS-VERIFIED.json",
+      "sha256": "758965ce0bfb7171b31b67626341f6eb1c31e8119a14737ede55c9e475695b87"
+    },
+    {
+      "bytes": 13191,
+      "path": "CURRENT-CHECKOUT-AND-QUALIFIERS.json",
+      "sha256": "657cfd7cb2b660af466b3a19c4683c73315b4e13758e04e0da6b40fd8d94b5a1"
+    },
+    {
+      "bytes": 49734,
+      "path": "CURRENT-COVERAGE.json",
+      "sha256": "57bf8382918528f0368d89b49e1ce43550cbbb53566620e5217624f7e7f2e750"
+    },
+    {
+      "bytes": 5751,
+      "path": "FIXTURE-AND-JEST-METRICS.json",
+      "sha256": "bd48eb644277e352781d1e2e15446ce65732d9cbb0c56ed70b1b0725bdd844be"
+    },
+    {
+      "bytes": 1400,
+      "path": "NATIVE-AND-META-BOUNDARIES.json",
+      "sha256": "e1768160f30fd32a3c0747b67297972ef9dfa2636c0caf360d2581a53eacc6a5"
+    },
+    {
+      "bytes": 2104,
+      "path": "ORIGINAL-CAPSULE-CUSTODY.json",
+      "sha256": "9329908d5fd6e595675c2b5d760f28f0dda23f0cbe8d9a02060224fe4586e290"
+    },
+    {
+      "bytes": 2517,
+      "path": "REVIEW-CONTRACT.json",
+      "sha256": "b3614904055ec670e016cbaebc96a032c782b68f4ab7d4d997682492911eb355"
+    },
+    {
+      "bytes": 1101,
+      "path": "REVIEWER-REFUSALS.json",
+      "sha256": "eb2037578d88be4daf9bd5b47d93379386af75438a741b00087a9999550a3124"
+    },
+    {
+      "bytes": 6630,
+      "path": "verify_ci_archive_custody.py",
+      "sha256": "a1ffebecab0d948bc0d651fd4b78dc79438bfa6a451589631a42e93f3fc1b8f7"
+    },
+    {
+      "bytes": 9229,
+      "path": "verify_ci_coverage.py",
+      "sha256": "f9f29f8293df2ffdc1799c07ba2689a4a8d5628ee3e1b85127fb52d7284b6501"
+    },
+    {
+      "bytes": 5276,
+      "path": "verify_ci_details.py",
+      "sha256": "024509049b102e83afd5b489765d88187d1a9b55d0b85ab40773748432e13d05"
+    },
+    {
+      "bytes": 2949,
+      "path": "verify_ci_metrics.py",
+      "sha256": "430ea2842a69e54855bf294fe572ba7d455a44f32d092e823edfdaf408b253f1"
+    },
+    {
+      "bytes": 12147,
+      "path": "verify_ci_payloads.py",
+      "sha256": "1df4e103476b599c70c6a2c14c81f757fa01bed2a1b50d2b112d210009befcdb"
+    },
+    {
+      "bytes": 7910,
+      "path": "verify_ci_qualifiers.py",
+      "sha256": "7be96445914799b61393ca3019b1a4d27bc96a55ba6ebece18cdb746ce880483"
+    },
+    {
+      "bytes": 10878,
+      "path": "XML-DENOMINATORS-AND-IDENTITIES.json",
+      "sha256": "be176750d9064c24c5b91dbb6c0919138967d27f43d29161ac566cd8e6ef5548"
+    }
+  ],
+  "rows": 16,
+  "scope": "Compact qualified current BCI review; no raw private signed capability or business data",
+  "source_A6": "6323a799bcc342a6b681d1fd81355c8bbcc97e38"
+}
