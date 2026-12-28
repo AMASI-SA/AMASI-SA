@@ -1,0 +1,61 @@
+{
+  "state": "FIRST_NATIVE_SERVICE_SETUP_FAILED_BEFORE_CLIENT_SUCCESSOR_PREPARATION",
+  "recorded_utc": "2026-12-28T14:28:30.762764+00:00",
+  "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
+  "tree": "36ca1d08b6126df1facbbdd7705f7be8b900a4d3",
+  "excluded_from_current_release_B": true,
+  "current_A6": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+  "current_B": "a9c275e24193614cf4c6c34c9aef347f4d32a3c9",
+  "preparation_commit": "8c0bbc7d2593dfbce81bfe7078d061bd2b98b813",
+  "harness04_static_review_commit": "040a7c0a78a7364b25e33e510308e7bafcc332d0",
+  "harness04_report_sha256": "11959a35d6358d9e2898f5c17d6e17eef6a2841c659e237e207e4102aa15a51a",
+  "root_start_decision_sha256": "83baab2c43a101b72a9a543872c64a027922673f394aa870d57109d52e259bae",
+  "private_input_manifest05_sha256": "b5d5ddab5836ef70c2d0593b090ee9b2879b1e8cf7fe2860bd715ea59607b82e",
+  "attempt01": {
+    "counts": {
+      "START_script": 1,
+      "spawned_child": 1,
+      "outer": 0,
+      "fixture_client": 0,
+      "native_cases": 0,
+      "STOP_script": 0
+    },
+    "script_exit": 1,
+    "child_exit": 2,
+    "cause": "Pinned native MongoDB8.0.12 rejected --nounixsocket before DB readiness. Test-service setup failure; not a product RED.",
+    "actual_mongod_stderr_bytes": 182,
+    "actual_mongod_stderr_sha256": "b7a84adfbbe6a9ed6cf990423ef5d36f3c070fc957809ed9089054fadc2b434b",
+    "START_catch_cleanup": {
+      "exact_owned_child_exited": true,
+      "port_empty": true,
+      "cleanup_errors": 0
+    },
+    "independent_fresh_DOTNET_listener_empty": true,
+    "source_clean_after": true,
+    "result_sanitized_sha256": "598ef041f161c0917ff1d41f12bbcb16a5c7ffc9e07d82b1280946fab1e818ef",
+    "classification_sha256": "ef2b859b12a4cd5bf6a55937b740a139221a83a9bb04a081a8d0b0c8d348eba6",
+    "private_original_ZIP": {
+      "bytes": 65706,
+      "members": 70,
+      "member_hashes": 69,
+      "sha256": "b34c2f71b633b35e748853040c44a2f3af68aeb956954265e092487398931c8c"
+    },
+    "originals_preserved_no_blind_retry": true
+  },
+  "next_safe_action": "Prepare minimal START05/STOP05 deleting only unsupported argument, with new Plan03 owned fixture namespace/data paths. Keep source/harness04/outer03/fixture02 exact. Re-review successor pins/delta and obtain Root technical start decision before any new local start/client.",
+  "local_case_scope": {
+    "replica": [
+      "N01",
+      "N20"
+    ],
+    "standalone": [
+      "N18"
+    ],
+    "other18": "NOT_IMPLEMENTED_NOT_RUN"
+  },
+  "native_acceptance": false,
+  "full21_or_concurrent_isolation_acceptance": false,
+  "Code_or_current_release_or_production_acceptance": false,
+  "production_changed_by_this_milestone": false,
+  "privacy": "Private fixture UUID/database/tenant and raw OS/runtime/collection logs remain only on D; sanitized evidence does not substitute for native case execution."
+}

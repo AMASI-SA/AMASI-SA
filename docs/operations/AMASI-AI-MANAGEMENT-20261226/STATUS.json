@@ -2107,7 +2107,7 @@
     "waiting_Qoyod_and_inventory": "No longer blocked by this lease; their owners must follow original protocol and existing approvals",
     "next": "Do not prepare another lease or republish for this closure. Preserve all original evidence; permit waiting releases. Reconcile R2/R3/R4 with fresh origin after their production advances. Ordinary native report/export financial acceptance remains pending a fully verified running release; read-only financial tool discovery can be checked separately."
   },
-  "last_updated_utc": "2026-12-28T13:29:10.742908+00:00",
+  "last_updated_utc": "2026-12-28T14:28:30.762764+00:00",
   "R1_authenticated_tools8_surface": {
     "document": "R1-AUTHENTICATED-TOOLS8-SURFACE.json",
     "called": 8,
@@ -3005,8 +3005,8 @@
     "independent_review": "5460aa7cef8c350954fb60c841eea1fffda39ac0",
     "original_final_CI_evidence": "2114a9db5de67c958f1462f4272602d361ce8b51"
   },
-  "checkpoint_parent_sha": "08ffcea10e7c4535333256a6c1c67293d4e7265f",
-  "checkpoint_recorded_utc": "2026-12-28T01:33:30.926043+00:00",
+  "checkpoint_parent_sha": "1e06bd1cdf0959c5dce96d15cb1a82e6a5f28af3",
+  "checkpoint_recorded_utc": "2026-12-28T14:28:30.762764+00:00",
   "executive_capacity_followup": {
     "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
     "evidence_commit": "effddb04bd09797548bbe2387197bab2b6dc4c6c",
@@ -4211,11 +4211,12 @@
     }
   },
   "active_agents_observed": {
-    "count_including_lead": 3,
-    "lead": "CurrentB closed-gate checkpoint and later Code owner handoff",
-    "r11_port_after_guard": "COMPLETED currentB original custody267333; idle, not counted active",
-    "shared_memory": "R1 source-input peer review and native plan, no executions",
-    "metadata_capture_ff": "R1 next native fixture/service plan, no currentB edits",
+    "count_including_lead": 4,
+    "recorded_utc": "2026-12-28T14:28:30.762764+00:00",
+    "lead": "Root native-smoke technical review, first-failure diagnosis and durable checkpoint; currentB awaits explicit Code handback",
+    "r11_port_after_guard": "Owned Mongo lifecycle static review and minimal Windows-argv successor review; no service execution",
+    "shared_memory": "Independent source/harness/input review; native evidence pending",
+    "metadata_capture_ff": "R1 sole writer/operator; preserved first START failure, preparing minimal fresh-namespace successor without restart authority",
     "observation_only_not_background_liveness_guarantee": true
   },
   "R4_worker_liveness_source_work": {
@@ -5541,7 +5542,7 @@
     "R2_hold_resolution_scope": "Fix is closed on component249 and reconciled source6323; this frozen B remains unchanged and not publication ready."
   },
   "R1_physical_read_surface_future": {
-    "state": "SOURCE0B915_MIXED_FIX_FAKE28PASS_NATIVE_PLAN_PENDING_NOT_IN_A9C",
+    "state": "SOURCE0B915_FAKE28PASS_FIRST_NATIVE_SETUP_FAILED_BEFORE_CLIENT",
     "branch": "codex/amasi-r1-physical-evidence-reader-20261228",
     "reported_WIP_head": "5d500d4e5b7b280b28c53ed78c2fccc32f3d8104",
     "contract": "d92f625e55e5d43eabe69de0a2773aa733958153",
@@ -5566,7 +5567,41 @@
       "original_native_cases_deselected": 3,
       "not_MQL_or_native_acceptance": true
     },
-    "native_plan": "NOT_RUN; old27509 absent; new27837/D-owned local service plan under review, no start or client",
-    "source_excluded_from_currentB": true
+    "native_plan": "First START04 failed child exit2 on unsupported --nounixsocket. Original catch cleanup and fresh empty-port proof PASS;0outer/client/nativecases. Minimal fresh-namespace successor05 preparing, not run.",
+    "source_excluded_from_currentB": true,
+    "native_smoke_status_document": "R1-NATIVE-SMOKE-STATUS.json",
+    "harness04_static_review": "040a7c0a78a7364b25e33e510308e7bafcc332d0",
+    "first_native_setup_failure": {
+      "counts": {
+        "START_script": 1,
+        "spawned_child": 1,
+        "outer": 0,
+        "fixture_client": 0,
+        "native_cases": 0,
+        "STOP_script": 0
+      },
+      "script_exit": 1,
+      "child_exit": 2,
+      "cause": "Pinned native MongoDB8.0.12 rejected --nounixsocket before DB readiness. Test-service setup failure; not a product RED.",
+      "actual_mongod_stderr_bytes": 182,
+      "actual_mongod_stderr_sha256": "b7a84adfbbe6a9ed6cf990423ef5d36f3c070fc957809ed9089054fadc2b434b",
+      "START_catch_cleanup": {
+        "exact_owned_child_exited": true,
+        "port_empty": true,
+        "cleanup_errors": 0
+      },
+      "independent_fresh_DOTNET_listener_empty": true,
+      "source_clean_after": true,
+      "result_sanitized_sha256": "598ef041f161c0917ff1d41f12bbcb16a5c7ffc9e07d82b1280946fab1e818ef",
+      "classification_sha256": "ef2b859b12a4cd5bf6a55937b740a139221a83a9bb04a081a8d0b0c8d348eba6",
+      "private_original_ZIP": {
+        "bytes": 65706,
+        "members": 70,
+        "member_hashes": 69,
+        "sha256": "b34c2f71b633b35e748853040c44a2f3af68aeb956954265e092487398931c8c"
+      },
+      "originals_preserved_no_blind_retry": true
+    },
+    "native_case_acceptance": false
   }
 }
