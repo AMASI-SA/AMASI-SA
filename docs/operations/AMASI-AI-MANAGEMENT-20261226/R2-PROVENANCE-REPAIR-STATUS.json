@@ -1,5 +1,5 @@
 {
-  "state": "SOURCE249_INPUTS_QUALIFIED_CLOSED_RECONCILED_A6_6323_FRESH_CI_PENDING",
+  "state": "FIX_INCLUDED_IN_FROZEN_A6_B_A9C_NOT_PUBLISHED",
   "source_under_test": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
   "baseline": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
   "responsible_eight_product_files_inherited_blob_mode_type_exact": true,
@@ -67,7 +67,7 @@
   "current_release_2616": "FROZEN_BASELINE_QUALIFIED_CI_HOST_NOT_PUBLICATION_READY_R2_HOLD",
   "frozen_source_or_intent_edited": false,
   "Code_native_or_lease_or_publish_or_activation_or_live_backfill": false,
-  "next": "Finish actual composition review and original SourceCI6323/candidate custody plus independent reviews. Only after closing current source gates freeze a new intent-only B and collect its own BCI/Host proofs. Await user Code handback before CUA/original App status and clone-only native rehearsal. No publication or activation is authorized.",
+  "next": "Close exactB a9c Host/BCI originals and independent reviews plus new pinned native input static review. Await explicit user Code handback before CUA or original App status/Main/origin preflight and clone-only native rehearsal. Compare complete native maps to both currentB Host packages. No publish authorization or activation.",
   "independent_RED_02_provider_review": {
     "commit": "a44fe025e97a9750fd569e6db57c9a3d540e85f8",
     "report_sha256": "ef69228d3f3c289bde5f9095f071febd3833eb7295439f25597e3f471733e531",
@@ -125,6 +125,8 @@
     "tree": "d511f9cee0f23fa3720c26c1a4bc6bc776ef2830",
     "sole_parent": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
     "PR": 2617,
-    "fresh_CI": "PENDING_NOT_SOURCE249_ACCEPTANCE_TRANSFER"
+    "fresh_CI": "CLOSED_QUALIFIED_18SUCCESS",
+    "B": "a9c275e24193614cf4c6c34c9aef347f4d32a3c9",
+    "B_PR": 2618
   }
 }

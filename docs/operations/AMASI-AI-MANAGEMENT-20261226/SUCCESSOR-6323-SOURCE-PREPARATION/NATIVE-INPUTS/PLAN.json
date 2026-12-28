@@ -1,0 +1,26 @@
+{
+  "state": "PREPARED_NOT_RUN_WAITING_CODE_HANDBACK_AND_CURRENT_B_HOST_BCI",
+  "source_A6": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+  "base_D465": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "B": "a9c275e24193614cf4c6c34c9aef347f4d32a3c9",
+  "runtime_release_id": "rg5-c8e99bbc322703727a922a77746140f48ed18ba31d90f4d4e88507f956893e47",
+  "candidate_sha256": "dc7125c7eedd5ff28d59133c9d85f103363d0de06d3ef22bf413a189cb480c52",
+  "reused_helper_commit": "08f8f8622b8ec73d110f536ed43cb7471b02ea52",
+  "baseline_input_commit": "e73594c859124d91c6fc9d7535dbb978eeb1c359",
+  "baseline_input_review": "6e8ed20f0a08ca506f4cb94b8c5497163b17947d",
+  "approved_control_origin": "238382eefa0753ce93384b77b2ef6e75fd4f0128",
+  "control_delta": "Only exact source/B/RG/candidate/owned-launch/archive/summary-label pins and bound bootstrap hash; normalized full bytes/AST equal baseline.",
+  "baseline_mock_fixtures": {
+    "author_cases": 7,
+    "current_reexecution": 0,
+    "scope": "Mock controls unchanged; historical fixtures are not new native/Code success."
+  },
+  "current_Code_or_guard_or_helper_execution": 0,
+  "source_only_or_full_NTFS_claim": false,
+  "fresh_original_guard_Main_origin_required": true,
+  "no_lease_publish_flags_or_business_calls": true,
+  "failure_custody": "Retain original first failure and streams; no blind retry/overwrite. Success capture requires original completion and both stream byte/hash bindings.",
+  "package_comparison": "After actual original success compare complete generated/intent maps with both current a9c Host packages; derive current count rather than transfer old396.",
+  "independent_static_input_review": "PENDING",
+  "manual_takeover": "PENDING_NO_CUA_UNTIL_USER_HANDBACK"
+}

@@ -1,5 +1,5 @@
 {
-  "state": "NEW_A6_SOURCE_CI_WIP_CANDIDATE_AND_B_NOT_CREATED",
+  "state": "SOURCE_CI_AND_INPUT_GATES_CLOSED_NEW_B_A9C_FROZEN",
   "head": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
   "tree": "d511f9cee0f23fa3720c26c1a4bc6bc776ef2830",
   "sole_parent": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
@@ -46,23 +46,50 @@
   "source_PR_url": "https://github.com/AMASI-SA/AMASI-SA/pull/2617",
   "source_PR_draft": true,
   "original_SourceCI": {
-    "collector": "r11_port_after_guard",
-    "state": "ORIGINAL_COLLECTION_RUNNING_NOT_ACCEPTED",
-    "old_source_or_B_CI_not_transferred": true,
-    "snapshot_utc": "2026-12-28T10:51:59Z",
-    "actual_workflows": 18,
-    "workflow_success": 11,
-    "workflow_in_progress": 7,
-    "jobs_at_snapshot": 41,
-    "checks_at_snapshot": 42,
-    "all_attempt1": true,
-    "no_failure_reported_at_snapshot": true,
-    "Creator_SKIP_not_assumed": true,
-    "readiness_run": 52279114496,
-    "canonical_frontend_job": 161674674960,
-    "canonical_frontend_job_state": "SUCCESS_CANDIDATE_ORIGINAL_ACQUISITION_PENDING"
+    "state": "CLOSED_QUALIFIED_CURRENT_A6_SOURCE_CI_ONLY",
+    "source": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+    "workflow_success": 18,
+    "attempt": 1,
+    "required_success": 4,
+    "jobs": {
+      "success": 35,
+      "skipped": 6
+    },
+    "checks": {
+      "success": 36,
+      "skipped": 6
+    },
+    "actual_checkouts": {
+      "literal": 17,
+      "merge_tree_equal": 18
+    },
+    "XML": {
+      "files": 15,
+      "parent_observations": 20914,
+      "FES": [
+        0,
+        0,
+        0
+      ],
+      "header_surplus": 483
+    },
+    "new19_attribution_cases": "Fresh946Pwhole-module, no per-nodeXML; not importedCOMPAT38",
+    "quiet_warning_deselection_CodeQL_and_transport_qualifiers_retained": true,
+    "warnings": 37,
+    "raw_original_commit": "d2b55d3a5021418e09c05287868b3d5271d57f1c",
+    "metadata": "e0fa61c39922855e3f775422110517afa1e2d47c",
+    "handoff": "829ca7dfe79ac9babdae5d0a540346cc56b6b7fd",
+    "raw_sha256": "740fcfa5f8504cde5fd9e749ee94fb31b777a2ef7a06b9ac45a340873bbcae7d",
+    "raw_bytes": 25118653,
+    "raw_members": 1042,
+    "raw_hashrows": 1041,
+    "remote_outer_files": 31,
+    "parts": 24,
+    "remote_receipt_sha256": "3c02c3f111cfa709cad7e536f0cebbaf2aa9825dac20e9c68dfdf7ba867c7e3b",
+    "independent_review": "b5f237a530d60c78dead9f263a40b4079763ccd7",
+    "independent_report_sha256": "515fb9b8352b3aab1ba87f2e5361e04e064fd1eec6f1f347f9cbd9eedb7cbae6"
   },
-  "actual_composition_review": "PENDING_METADATA_MECHANICAL_ONLY_NOT_SOURCE_LOGIC_SELF_APPROVAL",
+  "actual_composition_review": "20decc97096293e9e5f75fd474062fccffd6f62d",
   "source249_final_independent_review": {
     "commit": "36efa395667c2345ee27ddfbcce0a0c049ae27ad",
     "report_sha256": "9bfe38e7d3d2d40629425445243d68445b06d3aa4567a0d69bc575de241e1ee8",
@@ -100,5 +127,10 @@
   "current_original_App_guard_state": "NOT_OBSERVED_FOR_THIS_SOURCE",
   "actual_App_rehearsal": "NOT_RUN",
   "candidate_B_or_new_lease": "NOT_CREATED",
-  "next_safe_action": "Finish actual composition review and original SourceCI6323/candidate custody plus independent reviews. Only after closing current source gates freeze a new intent-only B and collect its own BCI/Host proofs. Await user Code handback before CUA/original App status and clone-only native rehearsal. No publication or activation is authorized."
+  "next_safe_action": "Close exactB a9c Host/BCI originals and independent reviews plus new pinned native input static review. Await explicit user Code handback before CUA or original App status/Main/origin preflight and clone-only native rehearsal. Compare complete native maps to both currentB Host packages. No publish authorization or activation.",
+  "candidate_input_review": "bd9cb6ca4a438cd7dad3ba0e390a0aff13db43da",
+  "freeze_program_review": "9ed6045eb496c21450500441781bf552ffeab2a1",
+  "new_B": "a9c275e24193614cf4c6c34c9aef347f4d32a3c9",
+  "new_B_PR": 2618,
+  "current_B_status": "../A6-A9C-RELEASE-PREPARATION/STATUS.json"
 }

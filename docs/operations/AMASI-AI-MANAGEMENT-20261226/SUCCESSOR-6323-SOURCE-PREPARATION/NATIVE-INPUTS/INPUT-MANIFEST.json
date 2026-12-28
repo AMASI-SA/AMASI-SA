@@ -1,0 +1,28 @@
+{
+  "state": "PREPARED_NOT_RUN",
+  "files": [
+    {
+      "path": "BOOTSTRAP.py",
+      "bytes": 8593,
+      "sha256": "9918e983f3efa3aad54127b1384720dc4489a65400692eb5748062e3dc4c9b68"
+    },
+    {
+      "path": "CAPTURE.py",
+      "bytes": 5068,
+      "sha256": "bdcb2f6cf7620a0781845bcb793b5407ab887a241e26b83a09caa7717843f34b"
+    },
+    {
+      "path": "CONTROL-DELTA-PROOF.json",
+      "bytes": 1599,
+      "sha256": "3e9ee0276ec5feb8539e2a70e5249ea5a719b5a06973b5391e94f4f089b8e21a"
+    },
+    {
+      "path": "PLAN.json",
+      "bytes": 1725,
+      "sha256": "db729a376616d7d5f54923d19609bee0a2cf1cfefa2cb453a4473ca9ec9beb41"
+    }
+  ],
+  "independent_input_review": "PENDING",
+  "current_Code_or_native_commands": 0,
+  "baseline_7_mock_cases_not_rerun": true
+}
