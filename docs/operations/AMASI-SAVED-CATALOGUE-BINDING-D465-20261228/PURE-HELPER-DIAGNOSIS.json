@@ -1,0 +1,38 @@
+{
+  "source": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "original_helper_sha256": "edcab5394bf135b4f190242b6bb7b6d463f5a219dc3724796975761ac979300e",
+  "controls": {
+    "exact_identity": true,
+    "ambiguous_denied": true,
+    "absent_membership_denied": true
+  },
+  "cases": [
+    {
+      "case": "case_1",
+      "variants_present": true,
+      "all_present_variants_unresolved": true,
+      "original_helper_does_not_invent_selection": true,
+      "internal_raw_snapshot_available": false
+    },
+    {
+      "case": "case_2",
+      "variants_present": true,
+      "all_present_variants_unresolved": true,
+      "original_helper_does_not_invent_selection": true,
+      "internal_raw_snapshot_available": false
+    },
+    {
+      "case": "case_3",
+      "variants_present": false,
+      "all_present_variants_unresolved": null,
+      "original_helper_does_not_invent_selection": true,
+      "internal_raw_snapshot_available": false
+    }
+  ],
+  "audit": {
+    "network_attempts": 0,
+    "dotenv_attempts": 0
+  },
+  "executed_scope": "Only original pure _option_index/provider_selections/normalize_variants on copied saved public payload; not full inventory projection, DB query or provider call.",
+  "exit": 0
+}

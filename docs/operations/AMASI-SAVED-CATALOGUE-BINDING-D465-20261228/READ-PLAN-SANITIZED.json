@@ -1,0 +1,15 @@
+{
+  "status": "PLAN_ONLY_NOT_EXECUTED",
+  "first_step": "One authoritative-owner-bound point-set read of only the three existing catalog rows, with identity and source-generation fields from row/raw_salla/raw_salla_details. Actual IDs/query remain on private D.",
+  "fields": "Product/option/value/variant IDs, related references, SKU identities and source timestamps/count/completeness markers only; no amounts or stock quantities.",
+  "bounds": {
+    "max_rows": 3,
+    "query_overflow_sentinel": 4,
+    "max_total_projected_bytes": 1572864,
+    "no_truncation": true
+  },
+  "decision": "Use existing stock_option_source/provider_selections on an original complete matched snapshot. Compare current row and raw snapshots before inferring generation cause. Keep missing/conflicting identities unresolved.",
+  "provider_fallback": "Only if stored snapshots cannot establish original binding and root later authorizes it: existing live details and paginated variants tools for these products only; maximum initial6 calls, no refresh/cache/business writes, retain incomplete pagination.",
+  "patch_gate": "A failing deterministic source behavior plus original matching identity evidence and isolated RED must exist before a product patch. Names, positions, historic test fixtures or parent stock are not authority.",
+  "current_color_test": "NOT_RUN; no mapping invented."
+}

@@ -1,0 +1,39 @@
+{
+  "task": "SAVED_CATALOGUE_OPTION_BINDING_DIAGNOSIS",
+  "source": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "verdict": "BINDING_UNRESOLVED_FROM_SUPPLIED_SAVED_PUBLIC_SNAPSHOTS",
+  "product_patch": false,
+  "material_confirmed_source_bug": false,
+  "confirmed": [
+    "All three saved requests bind to the returned product identity; response content.text and structuredContent are equal and success/source flags are consistent.",
+    "Two cases have embedded variant references with no displayed option/value identity intersection after int/string normalization, including the explicit alternative attribute-ID fields. The third has no embedded variants. skus is empty in all three.",
+    "Identity fields are native integers; no float precision loss or redacted identity string was observed.",
+    "The original D465 pure identity resolver returns unresolved for the present references, keeps empty selections, and passes exact/ambiguous/missing identity controls. No relationship was inferred from labels or position.",
+    "The public saved response omits the internal raw snapshots needed for existing guarded recovery. Its details_complete flag is not a proof of variant association; embedded_variants_complete is explicitly false."
+  ],
+  "source_mechanism": {
+    "exists": "public_product can select detailed raw options independently from row variants updated/preserved by light product sync.",
+    "causality_for_these_saved_cases": "unproven without internal projected raw snapshots and source-generation markers",
+    "existing_reusable_logic": "salla_stock_opening.stock_option_source and provider_selections already perform strict same-product/variant/catalog identity recovery. Do not create a second mapping engine."
+  },
+  "why_no_patch": "The supplied saved public graphs contain no original identity bridge. Replacing IDs or choosing a color by order/name would invent association; changing source now could hide a provider or stored-generation inconsistency.",
+  "next_safe_action": "Root reviews the private bounded read plan. Read only original identity/source fields for the three authorized rows, then reuse the existing guarded helper if its proofs hold. Do not refresh Salla/cache or activate anything as part of this diagnosis.",
+  "evidence_limits": [
+    "D465 is the immutable source named by the root acceptance context. Product payloads themselves do not embed a release identity and do not independently prove deployment provenance.",
+    "Existing source tests are historical contract documentation, not live identity or quantity proof. No existing suite or CI was rerun.",
+    "Pure helper execution used copied public saved payloads; it is not the full inventory projection against internal stored records.",
+    "No claims about current stock quantities, balances, complete variant inventory or color availability are made."
+  ],
+  "privacy": "Original request/response files, business identifiers, product texts, amounts, stock quantities and concrete query identities remain on D only. Published checkpoint, if any, contains sanitized diagnosis/source anchors only.",
+  "actions": {
+    "live_calls": false,
+    "DB_calls": false,
+    "provider_calls": false,
+    "refresh": false,
+    "data_writes": false,
+    "source_edits": false,
+    "worktree_or_PR_created": false,
+    "merge_or_publish": false
+  },
+  "production_changed": false
+}

@@ -1,0 +1,68 @@
+{
+  "source": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "anchors": [
+    {
+      "path": "backend/mezan_mcp/products.py",
+      "line": 258,
+      "behavior": "Owner-bound stored product lookup; saved source path passes row to public_product."
+    },
+    {
+      "path": "backend/mezan_mcp/products.py",
+      "line": 272,
+      "behavior": "public_product takes row fields then missing raw_salla_details/raw_salla fallbacks; current detail options may replace only options."
+    },
+    {
+      "path": "backend/mezan_mcp/products.py",
+      "line": 324,
+      "behavior": "details_current checks details_loaded and detail stamp versus content publish/projection; does not compare list-sync stamp."
+    },
+    {
+      "path": "backend/mezan_mcp/products.py",
+      "line": 432,
+      "behavior": "Saved get reports embedded_variants_complete=false; separate paginated variants tool exists and would be a live provider GET."
+    },
+    {
+      "path": "backend/mezan_mcp/products.py",
+      "line": 208,
+      "behavior": "safe_output preserves native identity keys and integers; generic free-text redaction does not manufacture IDs."
+    },
+    {
+      "path": "backend/mezan_mcp/gateway.py",
+      "line": 166,
+      "behavior": "Original product safe_output feeds the same payload to content.text and structuredContent."
+    },
+    {
+      "path": "backend/product_v2_routes.py",
+      "line": 106,
+      "behavior": "List normalization saves raw provider snapshot and variants from variants/skus/product_variants."
+    },
+    {
+      "path": "backend/product_v2_routes.py",
+      "line": 237,
+      "behavior": "Light list sync updates raw_salla/variants; retains previous variants when list payload supplies none and preserves detail snapshot fields not updated."
+    },
+    {
+      "path": "backend/product_v2_details_routes.py",
+      "line": 168,
+      "behavior": "Details patch stores raw_salla_details, normalized options and variants; normalize_variants recovers provider relationships only via stored stable IDs."
+    },
+    {
+      "path": "backend/salla_stock_opening.py",
+      "line": 35,
+      "behavior": "provider_selections requires each related value to have exactly one catalog owner and declared related_options equality; never array position."
+    },
+    {
+      "path": "backend/salla_stock_opening.py",
+      "line": 55,
+      "behavior": "Existing stock_option_source can replace stale detail definitions only from complete product-bound raw SKU/options snapshot with equal variant IDs and count/selection proofs."
+    },
+    {
+      "path": "backend/salla_stock_opening.py",
+      "line": 104,
+      "behavior": "Normalizer recovers original related IDs only from exact stable variant IDs; conflicting/unresolved evidence yields empty selections."
+    }
+  ],
+  "confirmed_observation": "Saved public association graph has no bridge from variant references to displayed option/value identities in two cases; the third has no embedded variants.",
+  "possible_mechanism": "The saved public projection can combine detail options and separately synced/preserved variants. That mechanism exists in source; these payloads omit raw sources and do not prove it caused this particular mismatch.",
+  "not_a_confirmed_source_bug": "No deterministic current binding or failing original source contract was established from these payloads alone."
+}

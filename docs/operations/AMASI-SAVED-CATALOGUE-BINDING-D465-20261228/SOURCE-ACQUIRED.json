@@ -1,0 +1,102 @@
+[
+  {
+    "path": "backend/mezan_mcp/products.py",
+    "bytes": 33333,
+    "sha256": "1573e9c092f8a84b8b7463ca8e997d2c71566684c311e3618dd7c124c8422d07"
+  },
+  {
+    "path": "backend/mezan_mcp/products_provider.py",
+    "bytes": 19812,
+    "sha256": "a86d5134a4f5abb13d64009b8038e548d001302dc9b597ef81c615a741f13c9a"
+  },
+  {
+    "path": "backend/salla_inventory_sync_rules.py",
+    "bytes": 25170,
+    "sha256": "fe4942ada87f7722e88d7208b33600bf8c660b92403eaf447c010bf646a7a061"
+  },
+  {
+    "path": "backend/operational_inventory_projection.py",
+    "bytes": 25535,
+    "sha256": "fa0d102e31d325556be2acc528ff9b98d3918223b6eff0f5892ef70017c8a8de"
+  },
+  {
+    "path": "backend/product_v2_routes.py",
+    "bytes": 20859,
+    "sha256": "a6ccac50935816c4816c7f26f5e9224d0ed76dd97cd785e319f774adfabc20eb",
+    "Git_source": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "AST_parses": true,
+    "read_snapshot_equal_git": true
+  },
+  {
+    "path": "backend/product_v2_details_routes.py",
+    "bytes": 21814,
+    "sha256": "cf93f30c10a8d590e36d39bba13808559c8ff169b0b0197789b7c4d4f3b4a561",
+    "Git_source": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "AST_parses": true,
+    "read_snapshot_equal_git": true
+  },
+  {
+    "path": "backend/salla_stock_opening.py",
+    "bytes": 14255,
+    "sha256": "edcab5394bf135b4f190242b6bb7b6d463f5a219dc3724796975761ac979300e",
+    "Git_source": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "AST_parses": true,
+    "read_snapshot_equal_git": true
+  },
+  {
+    "path": "backend/operational_opening_options.py",
+    "bytes": 1809,
+    "sha256": "9882c0b739d1d336a2a86884db2a982b236c250426a9a8613461ac1dea507f2e",
+    "Git_source": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "AST_parses": true,
+    "read_snapshot_equal_git": true
+  },
+  {
+    "path": "backend/inventory_option_configuration.py",
+    "bytes": 10785,
+    "sha256": "1b99c39441c58056403992d6ee9d5440a9d73f5bf6b6ddfc3444d8c3d8ff5d2b",
+    "Git_source": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "AST_parses": true,
+    "read_snapshot_equal_git": true
+  },
+  {
+    "path": "backend/mezan_mcp/gateway.py",
+    "bytes": 25401,
+    "sha256": "3b1ebef55e5589376e770fa827936a2ac1afcb8819b3fffaab7149c0ab1101ee",
+    "Git_source": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "AST_parses": true,
+    "read_snapshot_equal_git": true
+  },
+  {
+    "path": "backend/product_inventory_proof.py",
+    "bytes": 7246,
+    "sha256": "50667b2625b1de654a8208d3af59a650650c78bb695020b31bdcbbbc6cbe1721",
+    "Git_source": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "AST_parses": true,
+    "read_snapshot_equal_git": true
+  },
+  {
+    "path": "backend/tests/test_salla_stock_opening.py",
+    "bytes": 11874,
+    "sha256": "bd47e407778efda558a47220cb367edf0bfd548ea6350d595369a2720fa47973",
+    "Git_source": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "AST_parses": true,
+    "read_snapshot_equal_git": false
+  },
+  {
+    "path": "backend/tests/test_mezan_mcp_products.py",
+    "bytes": 15998,
+    "sha256": "bc436da536abd9c4c3c21749d9eece1326ab2db452fa989fd8a2806b5b2da282",
+    "Git_source": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "AST_parses": true,
+    "read_snapshot_equal_git": false
+  },
+  {
+    "path": "backend/tests/test_mezan_mcp_products_provider.py",
+    "bytes": 14068,
+    "sha256": "753cb77f3f34f26408815ad27f59088ed285a8970a2b38f029fff52ea0bd9932",
+    "Git_source": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "AST_parses": true,
+    "read_snapshot_equal_git": false
+  }
+]

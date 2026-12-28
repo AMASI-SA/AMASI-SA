@@ -1,0 +1,19 @@
+{
+  "task": "SAVED_CATALOGUE_OPTION_BINDING_DIAGNOSIS",
+  "status": "DIAGNOSIS_COMPLETE_NO_DETERMINISTIC_BINDING_NO_PATCH",
+  "source": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "completed": [
+    "All three saved requests bind to the returned product identity; response content.text and structuredContent are equal and success/source flags are consistent.",
+    "Two cases have embedded variant references with no displayed option/value identity intersection after int/string normalization, including the explicit alternative attribute-ID fields. The third has no embedded variants. skus is empty in all three.",
+    "Identity fields are native integers; no float precision loss or redacted identity string was observed.",
+    "The original D465 pure identity resolver returns unresolved for the present references, keeps empty selections, and passes exact/ambiguous/missing identity controls. No relationship was inferred from labels or position.",
+    "The public saved response omits the internal raw snapshots needed for existing guarded recovery. Its details_complete flag is not a proof of variant association; embedded_variants_complete is explicitly false."
+  ],
+  "source_changed": false,
+  "PR": "none",
+  "CI": "not requested; no source patch",
+  "production_changed": false,
+  "remaining": "Original internal snapshot/identity projection needed before causal source diagnosis or deterministic repair.",
+  "next_safe_action": "Root reviews the private bounded read plan. Read only original identity/source fields for the three authorized rows, then reuse the existing guarded helper if its proofs hold. Do not refresh Salla/cache or activate anything as part of this diagnosis.",
+  "private_read_plan": "D-only task file PRIVATE-READ-PLAN.json"
+}

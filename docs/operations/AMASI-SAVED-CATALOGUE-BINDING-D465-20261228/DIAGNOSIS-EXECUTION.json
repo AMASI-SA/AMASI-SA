@@ -1,0 +1,38 @@
+{
+  "commands": [
+    {
+      "script": "ACQUIRE-01.py",
+      "exit": 0,
+      "tool_chunk": "e4829d"
+    },
+    {
+      "script": "CHECK-IDENTITIES.py",
+      "exit": 0,
+      "tool_chunk": "ac9c0c"
+    },
+    {
+      "script": "TRACE-AND-BIND.py",
+      "exit": 0,
+      "tool_chunk": "9c1779"
+    },
+    {
+      "script": "CHECK-IDENTITIES-02.py",
+      "exit": 0,
+      "tool_chunk": "4f76b8"
+    },
+    {
+      "script": "PURE-HELPER-DIAGNOSIS.py",
+      "exit": 0,
+      "tool_chunk": "590feb"
+    }
+  ],
+  "scope": "Saved JSON/source reads and original pure lookup helper only; no suite, provider, DB or cache call.",
+  "analysis_correction": "First identity summary used all(empty) for absent variants. The retained version2 correctly marks the absent-variant parent check not applicable; no product or source behavior changed.",
+  "read_search_limitations": "Windows literal-wildcard rg path searches and excluded fixture test directory were unavailable. Recovered by explicit Git paths. These were read-only search failures, not failing product tests.",
+  "source_files_pinned": 14,
+  "network_calls_by_pure_helper": 0,
+  "dotenv_reads_by_pure_helper": 0,
+  "source_tests_edited": false,
+  "source_tests_run": false,
+  "source_patch": false
+}

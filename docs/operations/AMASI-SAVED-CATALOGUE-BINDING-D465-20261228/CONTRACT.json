@@ -1,0 +1,13 @@
+{
+  "source": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "task": "SAVED_CATALOGUE_OPTION_BINDING_STATIC_DIAGNOSIS",
+  "authorized_inputs": 3,
+  "private_input_directory": "D-only existing acceptance evidence",
+  "no_live_calls": true,
+  "no_provider_or_cache_refresh": true,
+  "no_data_writes": true,
+  "no_ID_inference_from_order_or_color_names": true,
+  "source_fix_only_if_deterministic_original_binding_proven": true,
+  "preserve_frozen_other_branches": true,
+  "status": "STARTED"
+}

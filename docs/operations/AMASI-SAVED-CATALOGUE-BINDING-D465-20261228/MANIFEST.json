@@ -1,0 +1,47 @@
+{
+  "scope": "SANITIZED_SAVED_CATALOGUE_BINDING_DIAGNOSIS_ONLY",
+  "source": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "private_business_evidence_excluded": true,
+  "files": [
+    {
+      "path": "CONTRACT.json",
+      "bytes": 491,
+      "sha256": "c0159e70f53c50eb79e1d9ed8fa1dd918d1355a439b0987fb551cf489ea9587f"
+    },
+    {
+      "path": "REPORT.json",
+      "bytes": 3383,
+      "sha256": "efa8febd85e4fcc91f1891eb7c8b01e7129e905e37e90892e9f119faec8f9fa3"
+    },
+    {
+      "path": "SOURCE-TRACE.json",
+      "bytes": 3367,
+      "sha256": "bfb107018f499ed4205f1563b68b58588bb19188aed75a655118b5bf8105ae7e"
+    },
+    {
+      "path": "READ-PLAN-SANITIZED.json",
+      "bytes": 1373,
+      "sha256": "0342742eeeb1ddea2bea9cf3f612e8f44f45cd8d3f898d8dd233bfc8e2b265f7"
+    },
+    {
+      "path": "PURE-HELPER-DIAGNOSIS.json",
+      "bytes": 1217,
+      "sha256": "69072238e932e6c4ceeec1e45cf464d2e07c1861b2da65c04454728b72827fee"
+    },
+    {
+      "path": "SOURCE-ACQUIRED.json",
+      "bytes": 3510,
+      "sha256": "97b893823762606b38948a1b65ceade977b32e71d77f24d2bcb61e1be09e0414"
+    },
+    {
+      "path": "DIAGNOSIS-EXECUTION.json",
+      "bytes": 1254,
+      "sha256": "c152383e7091b9d5fcaa2e4fdaf1d0d07ac75b2ebb4bbda48edab40582260a28"
+    },
+    {
+      "path": "STATUS.json",
+      "bytes": 1763,
+      "sha256": "3c0f677cd96b4e99834e06c3c93418c3aeecb85de7e1d63ae516d72ec6e29f04"
+    }
+  ]
+}
