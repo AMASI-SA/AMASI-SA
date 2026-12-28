@@ -559,3 +559,106 @@ async def test_stored_budget_proof_absent_current_evidence_still_blocks_reservat
     assert error_code(error) == "ai_ads_budget_coverage_incomplete"
     after = await db[authority.CONTROLS].find_one({"_id": authority._control_id("owner"), "user_id": "owner"})
     assert before == after
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("missing_field", [
+    "actual_high_water_halalas", "committed_remaining_halalas", "lag_buffer_halalas", "source_digest",
+])
+@pytest.mark.parametrize("seam", ["load", "accounts", "cas_retry", "cas_committed"])
+async def test_combined_missing_witness_and_clock_boundary_preserve_reserved_claim(
+        db, monkeypatch, missing_field, seam):
+    start, later, operation, value, claim = await _clock_boundary_claim(db, "native_policy")
+    query = {"_id": authority._control_id("owner"), "user_id": "owner"}
+    day = claim["day"]
+    changed = await db[authority.CONTROLS].update_one(
+        query, {"$unset": {"days." + day + "." + missing_field: ""}})
+    assert changed.modified_count == 1
+    before = await db[authority.CONTROLS].find_one(query)
+    original = before["days"][day]["claims"][claim["reservation_id"]]
+    fired = _delay_clock_boundary(monkeypatch, db, start, later, seam)
+    with pytest.raises(HTTPException) as error:
+        await authority.enforce_native_dispatch(db, "owner", platform="snapchat",
+            proposal_id=value.proposal_id, operation=operation, automated=True)
+    # Read/account awaits expire first. A malformed witness refuses before
+    # either CAS seam is entered, so those seams must not advance time/state.
+    expired = seam in {"load", "accounts"}
+    assert error_code(error) == ("ai_ads_native_authorization_expired" if expired
+                                 else "ai_ads_budget_coverage_incomplete")
+    assert fired[0] is expired
+    after = await db[authority.CONTROLS].find_one(query)
+    stored = after["days"][day]["claims"][claim["reservation_id"]]
+    assert after["sequence"] == before["sequence"]
+    assert missing_field not in after["days"][day]
+    assert stored == original and stored["state"] == "reserved"
+    assert stored["reserved_halalas"] > 0
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("missing_field", [
+    "actual_high_water_halalas", "committed_remaining_halalas", "lag_buffer_halalas", "source_digest",
+])
+async def test_combined_expiry_after_real_cas_and_concurrent_witness_loss_retains_uncertainty(
+        db, monkeypatch, missing_field):
+    from bson import Int64
+    start, later, operation, value, claim = await _clock_boundary_claim(db, "native_policy")
+    query = {"_id": authority._control_id("owner"), "user_id": "owner"}
+    day = claim["day"]
+    keys = ("actual_high_water_halalas", "committed_remaining_halalas", "lag_buffer_halalas")
+    initial = await db[authority.CONTROLS].find_one(query)
+    await db[authority.CONTROLS].update_one(query, {"$set": {
+        "days." + day + "." + key: Int64(initial["days"][day][key]) for key in keys}})
+    before = await db[authority.CONTROLS].find_one(query)
+    assert all(isinstance(before["days"][day][key], Int64) for key in keys)
+    original_clock, native_cas = authority._now, authority._cas
+    clock, committed = [start], [False]
+    monkeypatch.setattr(authority, "_now", lambda current=None:
+                        original_clock(clock[0] if current is None else current))
+
+    async def delayed_cas(data, owner, previous, updated):
+        result = await native_cas(data, owner, previous, updated)
+        if result and not committed[0]:
+            # The genuine CAS accepted a complete Int64 witness. Inject a
+            # subsequent concurrent loss, then cross the native expiry.
+            changed = await data[authority.CONTROLS].update_one(
+                {**query, "sequence": before["sequence"] + 1,
+                 "days." + day + ".claims." + claim["reservation_id"] + ".state": "dispatch_claimed"},
+                {"$unset": {"days." + day + "." + missing_field: ""}})
+            assert changed.modified_count == 1
+            committed[0], clock[0] = True, later
+        return result
+
+    monkeypatch.setattr(authority, "_cas", delayed_cas)
+    with pytest.raises(HTTPException) as error:
+        await authority.enforce_native_dispatch(db, "owner", platform="snapchat",
+            proposal_id=value.proposal_id, operation=operation, automated=True)
+    assert committed[0] and error_code(error) == "ai_ads_native_authorization_expired"
+    after = await db[authority.CONTROLS].find_one(query)
+    stored = after["days"][day]["claims"][claim["reservation_id"]]
+    assert after["sequence"] == before["sequence"] + 1  # the one genuine claim CAS
+    assert stored["state"] == "dispatch_claimed"
+    assert stored["reserved_halalas"] == before["days"][day]["claims"][claim["reservation_id"]]["reserved_halalas"] > 0
+    assert missing_field not in after["days"][day]
+    for key in keys:
+        if key != missing_field:
+            assert after["days"][day][key] == before["days"][day][key]
+            assert isinstance(after["days"][day][key], Int64)
+
+
+@pytest.mark.asyncio
+async def test_combined_complete_witness_cas_miss_then_expiry_never_claims_or_refunds(db, monkeypatch):
+    start, later, operation, value, claim = await _clock_boundary_claim(db, "native_policy")
+    query = {"_id": authority._control_id("owner"), "user_id": "owner"}
+    before = await db[authority.CONTROLS].find_one(query)
+    fired = _delay_clock_boundary(monkeypatch, db, start, later, "cas_retry")
+    with pytest.raises(HTTPException) as error:
+        await authority.enforce_native_dispatch(db, "owner", platform="snapchat",
+            proposal_id=value.proposal_id, operation=operation, automated=True)
+    assert fired[0] and error_code(error) == "ai_ads_native_authorization_expired"
+    after = await db[authority.CONTROLS].find_one(query)
+    # The sole sequence increment was the injected concurrent writer which
+    # caused a genuine CAS miss, rather than a successful native claim.
+    assert after["sequence"] == before["sequence"] + 1
+    stored = after["days"][claim["day"]]["claims"][claim["reservation_id"]]
+    assert stored == before["days"][claim["day"]]["claims"][claim["reservation_id"]]
+    assert stored["state"] == "reserved" and stored["reserved_halalas"] > 0
