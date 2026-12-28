@@ -432,3 +432,112 @@ async def test_r1_product_evidence_requires_explicit_section_and_single_selector
         await reads.invoke(db, 'mezan_inventory_snapshot', principal, {'section': 'product_evidence',
             'sku': 'SYN-R1-001', 'product_id': 'native-product-1', 'expected_generation': R1_GENERATION})
     assert raised.value.detail == {'code': 'finance_mcp_inventory_evidence_selector_invalid'}
+
+
+# Root review regression cases; external RED preserved independently.
+import pytest
+from fastapi import HTTPException
+from mezan_mcp import inventory_evidence_read as helper
+
+@pytest.mark.parametrize('salla_id',['501',501])
+async def test_product_evidence_review_documented_salla_only_item(monkeypatch,salla_id):
+    db,principal=r1_seeded(monkeypatch)
+    item=db.location_bodies[0]['occupancy']['items'][0]
+    item.pop('mezan_product_id');item['product_id']=salla_id
+    receipt=db.receipts[0]
+    receipt.pop('mezan_product_id');receipt['product_id']=salla_id
+    result=await r1_evidence(db,principal)
+    evidence=result['evidence']
+    assert evidence['native_witness_scope_complete'],evidence
+    assert evidence['native_item_count']==evidence['receipt_header_count']==evidence['linked_stocktake_count']==1
+    assert evidence['inventory_coverage_proven'] is False
+    assert all(evidence[k] is None for k in ('physical','reserved','held','available'))
+    assert db.forbidden==[]
+
+async def test_product_evidence_review_large_saved_scope_does_not_block_native(monkeypatch):
+    db,principal=r1_seeded(monkeypatch)
+    pages=helper.MAX_CANONICAL_PAGES+1
+    db.meta['ready'].update(count=pages*inventory.PAGE_SIZE,page_count=pages)
+    result=await r1_evidence(db,principal)
+    evidence=result['evidence']
+    assert evidence['native_witness_scope_complete'],evidence
+    assert evidence['native_snapshot_proven'] is True
+    assert evidence['selected_snapshot_scope_complete'] is False
+    assert evidence['selected_snapshot_row_count'] is None
+    assert evidence['diagnostic_enumeration_complete'] is False
+    assert evidence['reason']=='canonical_page_scope_incomplete'
+    assert evidence['inventory_coverage_proven'] is False
+    assert all(evidence[k] is None for k in ('physical','reserved','held','available'))
+    assert not any(row['collection']==inventory.PAGES for row in db.calls)
+    assert any(row['collection']=='warehouse_locations' for row in db.calls)
+    assert db.forbidden==[]
+
+@pytest.mark.parametrize('conflict',['undeclared_product','conflicting_native'])
+async def test_product_evidence_review_unbound_product_is_not_borrowed(monkeypatch,conflict):
+    db,principal=r1_seeded(monkeypatch)
+    item=db.location_bodies[0]['occupancy']['items'][0]
+    item.pop('mezan_product_id');item['product_id']='undeclared-product'
+    if conflict=='conflicting_native':
+        item['product_id']=501;item['mezan_product_id']='different-native'
+    result=await r1_evidence(db,principal)
+    assert not result['evidence']['native_witness_scope_complete']
+    assert result['evidence']['native_item_count'] is None
+    assert db.forbidden==[]
+
+async def test_product_evidence_review_saved_financial_capacity_still_refuses(monkeypatch):
+    db,principal=r1_seeded(monkeypatch)
+    async def capacity_failure(*args,**kwargs):
+        helper.fail('source_capacity')
+    monkeypatch.setattr(helper,'_saved_rows',capacity_failure)
+    with pytest.raises(HTTPException) as raised:
+        await r1_evidence(db,principal)
+    assert raised.value.detail=={'code':'finance_mcp_decision_source_capacity'}
+    assert not any(row['collection']=='warehouse_locations' for row in db.calls)
+    assert db.forbidden==[]
+
+async def test_product_evidence_review_original_native_fixture_control(monkeypatch):
+    db,principal=r1_seeded(monkeypatch)
+    result=await r1_evidence(db,principal)
+    assert result['evidence']['native_witness_scope_complete']
+    assert result['evidence']['selected_snapshot_scope_complete']
+    assert db.forbidden==[]
+
+
+async def test_product_evidence_review_contradictory_product_fields_are_unproven(monkeypatch):
+    db,principal=r1_seeded(monkeypatch)
+    db.location_bodies[0]['occupancy']['items'][0]['product_id']='not-in-native-crosswalk'
+    result=await r1_evidence(db,principal)
+    assert result['evidence']['native_witness_scope_complete'] is False
+    assert result['evidence']['native_item_count'] is None
+    assert db.forbidden==[]
+
+async def test_product_evidence_review_large_saved_scope_preserves_post_commit_deadline(monkeypatch):
+    db,principal=r1_seeded(monkeypatch)
+    pages=helper.MAX_CANONICAL_PAGES+1
+    db.meta['ready'].update(count=pages*inventory.PAGE_SIZE,page_count=pages)
+    original=helper.DecisionDatabase
+    class CapturedBudget(original):
+        def __init__(self,*args,**kwargs):
+            super().__init__(*args,**kwargs)
+            db.captured_budget=self
+    monkeypatch.setattr(helper,'DecisionDatabase',CapturedBudget)
+    db.expire_at_commit=True
+    with pytest.raises(HTTPException) as raised:
+        await r1_evidence(db,principal)
+    assert raised.value.detail=={'code':'finance_mcp_decision_read_timeout'}
+    assert any(row['collection']=='warehouse_locations' for row in db.calls)
+    assert not any(row['collection']==inventory.PAGES for row in db.calls)
+    assert db.forbidden==[]
+
+async def test_product_evidence_review_large_saved_scope_preserves_native_byte_capacity(monkeypatch):
+    from mezan_mcp import ads_decision_sources as source
+    db,principal=r1_seeded(monkeypatch)
+    pages=helper.MAX_CANONICAL_PAGES+1
+    db.meta['ready'].update(count=pages*inventory.PAGE_SIZE,page_count=pages)
+    monkeypatch.setattr(source,'MAX_BYTES',512)
+    with pytest.raises(HTTPException) as raised:
+        await r1_evidence(db,principal)
+    assert raised.value.detail=={'code':'finance_mcp_decision_source_capacity'}
+    assert any(row['collection']=='warehouse_locations' for row in db.calls)
+    assert not any(row['collection']==inventory.PAGES for row in db.calls)
+    assert db.forbidden==[]

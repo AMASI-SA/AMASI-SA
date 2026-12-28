@@ -183,7 +183,7 @@ def _variant_key(row):
     return values[0] if values and len(set(values)) == 1 else None if not values else _INVALID_VARIANT
 
 
-def _item_matches(item, product_id, variant):
+def _item_matches(item, product_id, variant, product_keys):
     if not isinstance(item, dict) or item.get("resource_id") or item.get("item_type") == "stock_component":
         return False
     values = [item.get(field) for field in ("mezan_product_id", "product_id")
@@ -192,7 +192,8 @@ def _item_matches(item, product_id, variant):
     native = item.get("mezan_product_id")
     if None in keys or native is not None and native != "" and _key(native) != product_id:
         return False
-    return product_id in keys and _variant_key(item) == variant
+    bound_keys = {_key(value) for value in product_keys}
+    return bool(keys) and all(key in bound_keys for key in keys) and _variant_key(item) == variant
 
 
 async def _catalogue(reader, arguments):
@@ -311,7 +312,7 @@ async def _native_links(reader, pid, variant, product_keys):
         if not isinstance(items, list) or len(items) != locations[location_id]["item_count"]:
             raise _Unproven("native_item_scope_unproven")
         for item in items:
-            if not _item_matches(item, pid, variant):
+            if not _item_matches(item, pid, variant, product_keys):
                 continue
             ref = _key(item.get("receipt_id") or item.get("lot_id"))
             if ref is None:
@@ -399,6 +400,7 @@ async def inspect_product(raw_db, owner, arguments, *, status, deadline, release
         "quantity_evidence_inspected": False, "observation_equivalence_proven": False,
         "reason": "deeper_native_proof_required"}
     budget = DecisionDatabase(raw_db, owner, deadline=deadline, release=release)
+    matching = saved_reason = None
     try:
         async with await raw_db.client.start_session() as session:
             async with session.start_transaction(read_concern=ReadConcern("snapshot")):
@@ -406,14 +408,18 @@ async def inspect_product(raw_db, owner, arguments, *, status, deadline, release
                 budget.remaining_ms()
                 reader = _WitnessReads(budget)
                 pid, variant, keys = await _catalogue(reader, arguments)
-                matching = await _saved_rows(reader, owner, status, pid, variant)
-                evidence.update(selected_snapshot_scope_complete=True, selected_snapshot_row_count=matching)
-                # Absence of selected saved rows never short-circuits native IDs.
+                try:
+                    matching = await _saved_rows(reader, owner, status, pid, variant)
+                    evidence.update(selected_snapshot_scope_complete=True, selected_snapshot_row_count=matching)
+                except _Unproven as exc:
+                    # A bounded optional saved scope does not cancel native IDs.
+                    saved_reason = exc.reason
+                # Absence or incomplete saved scope never short-circuits native IDs.
                 native = await _native_links(reader, pid, variant, keys)
         budget.remaining_ms()
-        evidence.update(diagnostic_enumeration_complete=True, native_witness_scope_complete=True,
+        evidence.update(diagnostic_enumeration_complete=matching is not None, native_witness_scope_complete=True,
             native_snapshot_proven=True, native_item_count=native[0], receipt_header_count=native[1],
-            linked_stocktake_count=native[2], reason="native_and_saved_observations_not_equivalent" if matching == 0 else "deeper_native_proof_required")
+            linked_stocktake_count=native[2], reason=saved_reason or ("native_and_saved_observations_not_equivalent" if matching == 0 else "deeper_native_proof_required"))
     except _Unproven as exc:
         budget.remaining_ms()
         evidence["reason"] = exc.reason
