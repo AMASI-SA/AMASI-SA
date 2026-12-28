@@ -1,0 +1,81 @@
+{
+  "state": "CURRENT_READINESS_BLOCKED_FLAGS_OFF_NO_PLAN_NO_WORKER_LIVENESS_CLAIM",
+  "calls": [
+    {
+      "case_id": "TEAM_ACTIVITY",
+      "transport": "returned",
+      "is_error": false,
+      "raw_proof": {
+        "bytes": 3400,
+        "sha256": "c9e7452311b9b9a2a6ee3a675375b5b056278cf23d0fe256d8fc555625382290"
+      },
+      "elapsed_ms": 3907,
+      "top_level_keys": [
+        "records",
+        "next_offset",
+        "source",
+        "permission_changed",
+        "native_executions",
+        "native_executions_next_offset",
+        "causal_profit_effect_proven",
+        "read_only",
+        "release",
+        "generated_at",
+        "accounting_changed",
+        "provider_changed"
+      ]
+    },
+    {
+      "case_id": "SCHEDULES",
+      "transport": "returned",
+      "is_error": false,
+      "raw_proof": {
+        "bytes": 1616,
+        "sha256": "5f83439cb79c7394c58f935cfe429bfdcb008681b82a2ecb3dea2a616307b9e7"
+      },
+      "elapsed_ms": 3396,
+      "top_level_keys": [
+        "schedules",
+        "next_offset",
+        "worker_enabled",
+        "source",
+        "read_only",
+        "release",
+        "generated_at",
+        "permission_changed",
+        "accounting_changed",
+        "provider_changed"
+      ]
+    }
+  ],
+  "actual_connected_reads": 2,
+  "automatic_retries": 0,
+  "source_A3": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+  "release_id": "rg5-6110c624e84245b116a4c4950eb128e6ae5ac012cffa480220561cb4c8ccd124",
+  "activity_records_returned": 0,
+  "native_executions_sample_returned": 2,
+  "native_executions_are_preexisting_not_our_actions": true,
+  "activity_next_offset": null,
+  "schedules_returned": 0,
+  "schedules_next_offset": null,
+  "worker_enabled": false,
+  "worker_is_running_proven": false,
+  "owner_UI_observation": {
+    "url": "https://mezansalla.com/ai/amasi-management",
+    "worker_stopped_visible": true,
+    "memory_writes_disabled_visible": true,
+    "continuous_ad_delegation_disabled_visible": true,
+    "proposed_default_plan_prepared": false,
+    "prepare_button_disabled": true,
+    "registered_tasks_visible": 0,
+    "original_owner_goals_visible": true,
+    "goals_changed": false,
+    "no_write_control_clicked": true,
+    "raw_owner_API_request_response_custody": false,
+    "meaning": "Official page independently confirms flags/readiness. Page display is not a worker heartbeat."
+  },
+  "acceptance_writes": 0,
+  "permission_changes": 0,
+  "paid_model_or_ad_authority_changes": 0,
+  "next": "Prepare source-bound phased configuration/owner-plan review from existing engine. Preserve disabled controls; no invented IDs/revisions or automatic activation."
+}

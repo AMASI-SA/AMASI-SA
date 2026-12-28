@@ -21,10 +21,10 @@
     "legacy_day_omitted": "ACTUAL_SUCCESS_CORRECT_RELEASE",
     "legacy_day_explicit_full": "ACTUAL_SUCCESS_CORRECT_RELEASE",
     "default_explicit_full_parity": "INCONCLUSIVE_RAW_STRICT_DIFFERENCES_RETAINED_NOT_NORMALIZED",
-    "narrow_day_and_week": "ACTUAL_SUCCESS_CORRECT_VIEW_RELEASE_AND_READ_ONLY_FLAGS_STRUCTURAL_REVIEW_PENDING",
+    "narrow_day_and_week": "QUALIFIED_CONTRACT_PASS_ACTUAL_NATIVE_TRANSPORT; original exposure gate unmet",
     "dense_week_full_control": "ORIGINAL_FINANCE_MCP_DECISION_SOURCE_CAPACITY_REFUSAL_RETAINED",
     "invalid_view_enum": "CONNECTOR_SCHEMA_REJECTION_RETAINED",
-    "view_on_other_tool": "UNEXPECTED_SUCCESS_EXPECTED_REJECTION_NOT_OBSERVED; DELIVERY_OF_EXTRA_PROPERTY_TO_SERVER_UNPROVEN",
+    "view_on_other_tool": "FAIL_UNLOCALIZED_EXPECTED_REJECTION_NOT_OBSERVED_DELIVERY_TO_SERVER_UNPROVEN",
     "entire_original_frozen_plan": "NOT_UNCONDITIONALLY_PASSED"
   },
   "independent_comparison_preliminary": {
@@ -32,7 +32,10 @@
     "qualified_per_call_clock_differences": 30,
     "strict_differences_retained": 222,
     "drift_explanation_not_proven": true,
-    "no_regression_claim_from_separate_snapshot_differences": true
+    "no_regression_claim_from_separate_snapshot_differences": true,
+    "review_final": true,
+    "matched_budget_entity_amounts_unchanged": true,
+    "other_strict_differences_not_normalized": true
   },
   "no_acceptance_production_writes_or_permission_changes": true,
   "native_seven_control_transport_cases": [
@@ -162,5 +165,12 @@
         "sha256": "bba8b6d1b37a27527d82cb1bb7459b30027ade391142e4ed7f8deefacaeb871e"
       }
     }
-  ]
+  ],
+  "independent_review_commit": "79827ab8927d0c9caec455e5cd55ff7478acc792",
+  "independent_contract_checks": {
+    "detail_schemas": 34,
+    "per_call_aware_clocks": 126,
+    "positive_identities": 5,
+    "positive_text_structured_equal": 5
+  }
 }

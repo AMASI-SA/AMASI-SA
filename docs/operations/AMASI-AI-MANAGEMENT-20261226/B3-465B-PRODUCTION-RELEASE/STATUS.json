@@ -27,7 +27,7 @@
   "deployed_runtime_changed_by_this_task": true,
   "last_Main_state_is_historical": "Original verify/status finished03:55:06Z forD465 with root lease inactive; later shared /app operations always require a fresh original status.",
   "release_actor": "AMASI-AI-MANAGEMENT-20261226-root",
-  "next_safe_action": "Do not repeat PR2607 publication or successful original verify. Preserve ChatGPT draft. Finish offline review of the exact seven qualified native transport controls and the unresolved negative result; continue independent source work. Any future release needs its own reviewed artifact/authorization and fresh gates.",
+  "next_safe_action": "No repeat of PR2607 merge/publication/successful originalverify or financial cases. Preserve ChatGPT draft. Finish five-path R2/R3/description source candidate on fresh production, originalnative/CI and independentreview; prepare reviewed successor artifacts before any new publication approval. Prepare existing R4 configuration/owner-plan review without enabling flags or inventing native IDs/revisions.",
   "main_rehearsal_plan": {
     "state": "WIP_AUTHORIZED_EXACT_D_MAIN_UPDATE_AND_BUILD_NOT_EXECUTED",
     "deployment_D": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
@@ -276,10 +276,11 @@
       "690615b70f18aa6994aed08b135aabe2e339943e200ba2d7322cc631a1346062",
       "d529c6f8e149e88969331d52d4d20f0bb30b2cb6858dd7323bb8eea142a3eca6"
     ],
-    "next_safe_action": "Do not repeat PR2607 publication or successful original verify. Preserve ChatGPT draft. Finish offline review of the exact seven qualified native transport controls and the unresolved negative result; continue independent source work. Any future release needs its own reviewed artifact/authorization and fresh gates.",
+    "next_safe_action": "No repeat of PR2607 merge/publication/successful originalverify or financial cases. Preserve ChatGPT draft. Finish five-path R2/R3/description source candidate on fresh production, originalnative/CI and independentreview; prepare reviewed successor artifacts before any new publication approval. Prepare existing R4 configuration/owner-plan review without enabling flags or inventing native IDs/revisions.",
     "actual_core_financial_method": "Exact frozen arguments once under371040bf explicit transport addendum; original descriptor precondition unmet",
     "separate_financial_diagnostic_calls": 1,
-    "independent_inventory_review": "1a8334d95533ddba87bf739e8095d5e7fbc6f224"
+    "independent_inventory_review": "1a8334d95533ddba87bf739e8095d5e7fbc6f224",
+    "financial_independent_review": "79827ab8927d0c9caec455e5cd55ff7478acc792"
   },
   "chatgpt_host_smoke": {
     "state": "CHATGPT_HOST_SMOKE_UI_QUALIFIED_PASS_NOT_COMPLETE_RAW_CONTROL_SUITE",
@@ -356,10 +357,10 @@
       "legacy_day_omitted": "ACTUAL_SUCCESS_CORRECT_RELEASE",
       "legacy_day_explicit_full": "ACTUAL_SUCCESS_CORRECT_RELEASE",
       "default_explicit_full_parity": "INCONCLUSIVE_RAW_STRICT_DIFFERENCES_RETAINED_NOT_NORMALIZED",
-      "narrow_day_and_week": "ACTUAL_SUCCESS_CORRECT_VIEW_RELEASE_AND_READ_ONLY_FLAGS_STRUCTURAL_REVIEW_PENDING",
+      "narrow_day_and_week": "QUALIFIED_CONTRACT_PASS_ACTUAL_NATIVE_TRANSPORT; original exposure gate unmet",
       "dense_week_full_control": "ORIGINAL_FINANCE_MCP_DECISION_SOURCE_CAPACITY_REFUSAL_RETAINED",
       "invalid_view_enum": "CONNECTOR_SCHEMA_REJECTION_RETAINED",
-      "view_on_other_tool": "UNEXPECTED_SUCCESS_EXPECTED_REJECTION_NOT_OBSERVED; DELIVERY_OF_EXTRA_PROPERTY_TO_SERVER_UNPROVEN",
+      "view_on_other_tool": "FAIL_UNLOCALIZED_EXPECTED_REJECTION_NOT_OBSERVED_DELIVERY_TO_SERVER_UNPROVEN",
       "entire_original_frozen_plan": "NOT_UNCONDITIONALLY_PASSED"
     },
     "independent_comparison_preliminary": {
@@ -367,7 +368,10 @@
       "qualified_per_call_clock_differences": 30,
       "strict_differences_retained": 222,
       "drift_explanation_not_proven": true,
-      "no_regression_claim_from_separate_snapshot_differences": true
+      "no_regression_claim_from_separate_snapshot_differences": true,
+      "review_final": true,
+      "matched_budget_entity_amounts_unchanged": true,
+      "other_strict_differences_not_normalized": true
     },
     "no_acceptance_production_writes_or_permission_changes": true,
     "native_seven_control_transport_cases": [
@@ -497,6 +501,94 @@
           "sha256": "bba8b6d1b37a27527d82cb1bb7459b30027ade391142e4ed7f8deefacaeb871e"
         }
       }
-    ]
+    ],
+    "independent_review_commit": "79827ab8927d0c9caec455e5cd55ff7478acc792",
+    "independent_contract_checks": {
+      "detail_schemas": 34,
+      "per_call_aware_clocks": 126,
+      "positive_identities": 5,
+      "positive_text_structured_equal": 5
+    }
+  },
+  "R4_actual_readiness": {
+    "state": "CURRENT_READINESS_BLOCKED_FLAGS_OFF_NO_PLAN_NO_WORKER_LIVENESS_CLAIM",
+    "calls": [
+      {
+        "case_id": "TEAM_ACTIVITY",
+        "transport": "returned",
+        "is_error": false,
+        "raw_proof": {
+          "bytes": 3400,
+          "sha256": "c9e7452311b9b9a2a6ee3a675375b5b056278cf23d0fe256d8fc555625382290"
+        },
+        "elapsed_ms": 3907,
+        "top_level_keys": [
+          "records",
+          "next_offset",
+          "source",
+          "permission_changed",
+          "native_executions",
+          "native_executions_next_offset",
+          "causal_profit_effect_proven",
+          "read_only",
+          "release",
+          "generated_at",
+          "accounting_changed",
+          "provider_changed"
+        ]
+      },
+      {
+        "case_id": "SCHEDULES",
+        "transport": "returned",
+        "is_error": false,
+        "raw_proof": {
+          "bytes": 1616,
+          "sha256": "5f83439cb79c7394c58f935cfe429bfdcb008681b82a2ecb3dea2a616307b9e7"
+        },
+        "elapsed_ms": 3396,
+        "top_level_keys": [
+          "schedules",
+          "next_offset",
+          "worker_enabled",
+          "source",
+          "read_only",
+          "release",
+          "generated_at",
+          "permission_changed",
+          "accounting_changed",
+          "provider_changed"
+        ]
+      }
+    ],
+    "actual_connected_reads": 2,
+    "automatic_retries": 0,
+    "source_A3": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+    "release_id": "rg5-6110c624e84245b116a4c4950eb128e6ae5ac012cffa480220561cb4c8ccd124",
+    "activity_records_returned": 0,
+    "native_executions_sample_returned": 2,
+    "native_executions_are_preexisting_not_our_actions": true,
+    "activity_next_offset": null,
+    "schedules_returned": 0,
+    "schedules_next_offset": null,
+    "worker_enabled": false,
+    "worker_is_running_proven": false,
+    "owner_UI_observation": {
+      "url": "https://mezansalla.com/ai/amasi-management",
+      "worker_stopped_visible": true,
+      "memory_writes_disabled_visible": true,
+      "continuous_ad_delegation_disabled_visible": true,
+      "proposed_default_plan_prepared": false,
+      "prepare_button_disabled": true,
+      "registered_tasks_visible": 0,
+      "original_owner_goals_visible": true,
+      "goals_changed": false,
+      "no_write_control_clicked": true,
+      "raw_owner_API_request_response_custody": false,
+      "meaning": "Official page independently confirms flags/readiness. Page display is not a worker heartbeat."
+    },
+    "acceptance_writes": 0,
+    "permission_changes": 0,
+    "paid_model_or_ad_authority_changes": 0,
+    "next": "Prepare source-bound phased configuration/owner-plan review from existing engine. Preserve disabled controls; no invented IDs/revisions or automatic activation."
   }
 }
