@@ -26,6 +26,7 @@ _OWNED = frozenset({
     "mezan_preparation_piece_events_v1", "mezan_stock_preparation_orders_v2",
     "warehouse_location_events", "unified_orders",
 })
+_STOCK_PDFS = "stock_preparation_documents_v1"
 _PROFILES = {
     "warehouse_lifecycle": frozenset({"warehouse_locations_cabinets", "warehouse_locations", "warehouse_location_events"}),
     "purchase_receiving": frozenset({"mz2_inventory_purchase_receipts_v1", "warehouse_locations", "mezan_inventory_receipts_v2", "warehouse_location_events", "operational_balance_states_v1"}),
@@ -45,7 +46,7 @@ _PROFILES = {
         "unified_orders", "users",
     }),
     "physical_receipt": frozenset({"warehouse_locations", "mezan_inventory_receipts_v2", "warehouse_location_events"}),
-    "fulfillment": _OWNED | {"warehouse_locations", "mezan_inventory_receipts_v2", "products", "payment_transactions", "tamara_attribution_log", "order_review_auth_sessions_v2"},
+    "fulfillment": _OWNED | {_STOCK_PDFS, "warehouse_locations", "mezan_inventory_receipts_v2", "products", "payment_transactions", "tamara_attribution_log", "order_review_auth_sessions_v2"},
     "salla_status_snapshot": frozenset({"unified_orders", "integration_inbox"}),
     "employee_setup": frozenset({
         "mezan_employees_v2", "mezan_employee_salary_contracts_v2",
@@ -328,6 +329,14 @@ class _Collection:
                                 or not isinstance(query.get("user_id"), str)
                                 or not query["user_id"].strip()):
                             _reject(self.__state, "operational_owner_scope_conflict")
+                    elif self.__state["profile"] in {"physical_receipt", "fulfillment"} and self.__collection.name == "mezan_role_assignments_v2":
+                        # Employee id is the subject, never the merchant. Only the two exact
+                        # find_role_assignment selectors are admitted, read-only.
+                        subject = query.get("user_id")
+                        if (method != "find_one" or not isinstance(subject, str) or not subject.strip()
+                                or query not in ({"owner_user_id": self.__owner, "user_id": subject},
+                                                 {"owner_user_id": None, "created_by": self.__owner, "user_id": subject})):
+                            _reject(self.__state, "operational_owner_scope_conflict")
                     elif self.__state["profile"] in {"employee_setup", "employee_lifecycle"} and self.__collection.name in {
                             "mezan_role_assignments_v2", "mezan_mobile_app_access_v1"}:
                         # Here user_id is the employee's login, not the tenant.
@@ -352,6 +361,29 @@ class _Collection:
             name = self.__collection.name
             if name not in _PROFILES[self.__state["profile"]]:
                 _reject(self.__state)
+            if name == _STOCK_PDFS:
+                # Only the immutable document bound to the workflow in this
+                # transaction. Keep PDFs out of the general _OWNED write set.
+                if method != "insert_one" or len(args) != 1 or kwargs:
+                    _reject(self.__state)
+                doc = args[0]
+                if (not isinstance(doc, dict)
+                        or set(doc) != {"_id", "user_id", "order_number", "stock_route", "file_number", "pdf"}
+                        or doc["user_id"] != self.__owner
+                        or doc["stock_route"] not in ("full", "mixed")
+                        or not all(isinstance(doc[k], str) and doc[k].strip()
+                                   for k in ("_id", "order_number", "file_number"))
+                        or not re.fullmatch(r"[0-9a-f]{32}", doc["_id"])
+                        or not isinstance(doc["pdf"], bytes) or not doc["pdf"].startswith(b"%PDF-")
+                        or len(doc["pdf"]) > 15_000_000):
+                    _reject(self.__state)
+                linked = await self.__state["db"].order_review_workflows.find_one({
+                    "user_id": self.__owner, "order_number": doc["order_number"],
+                    "stock_route": doc["stock_route"], "stock_file.batch_id": doc["_id"],
+                    "stock_file.file_number": doc["file_number"],
+                }, {"_id": 1})
+                if not linked:
+                    _reject(self.__state)
             if self.__state["profile"] == "warehouse_lifecycle":
                 expected = "insert_one" if name == "warehouse_location_events" else "update_one"
                 if method != expected or kwargs or len(args) != (1 if expected == "insert_one" else 2):

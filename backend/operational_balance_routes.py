@@ -335,7 +335,15 @@ class SupplierAdjustmentLine(Input):
     quantity: int = Field(gt=0, le=100000)
 
 
+class ConfirmedPurchaseValues(Input):
+    net: str = Field(pattern=r"^[0-9]{1,15}\.[0-9]{2}$")
+    tax: str = Field(pattern=r"^[0-9]{1,15}\.[0-9]{2}$")
+    gross: str = Field(pattern=r"^[0-9]{1,15}\.[0-9]{2}$")
+
+
 class SupplierAdjustment(Request):
+    physical_return_id: str | None = Field(default=None,pattern=r"^[a-f0-9]{64}$")
+    confirmed_values: ConfirmedPurchaseValues | None = None
     expected_session_scope: str = Field(min_length=64, max_length=64)
     invoice_id: str = Field(min_length=1, max_length=200)
     kind: Literal["discount", "return"]
@@ -856,6 +864,17 @@ def make_operational_balance_router(db, current_user):
     async def inventory_receiving_save(invoice_id: str, payload: ReceiptApproval, user=Depends(current_user)):
         from operational_inventory_purchase_receipts import save
         return await save(db,user,invoice_id,payload.model_dump())
+
+    from operational_inventory_purchase_returns import ReturnRequest, ReturnApproval, execute
+    return_path = '/inventory-purchases/{invoice_id}/receipts/{receipt_id}/returns'
+
+    @router.post(return_path + '/preview')
+    async def return_preview(invoice_id: str, receipt_id: str, payload: ReturnRequest, user=Depends(current_user)):
+        return await execute(db,user,invoice_id,receipt_id,payload.model_dump(),save=False)
+
+    @router.post(return_path + '/save')
+    async def return_save(invoice_id: str, receipt_id: str, payload: ReturnApproval, user=Depends(current_user)):
+        return await execute(db,user,invoice_id,receipt_id,payload.model_dump(),save=True)
 
     def entry_case(case, kind):
         # Write-only users get the minimum case state required to enter/continue

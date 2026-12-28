@@ -337,6 +337,9 @@ async def _approve_and_receive(db, *, user, invoice_id, payload):
             if prior["request_hash"] != request_hash:
                 fail("purchase_approval_payload_conflict")
             return prior
+        from operational_physical_receipts import request_is_supplier_invoice
+        if any(request_is_supplier_invoice(v) for v in (invoice_id, invoice.get("invoice_number"))):
+            fail("supplier_invoice_already_posted")
         if invoice["state"] != "draft":
             fail("purchase_approval_state_conflict")
         lines = {line["id"]: line for line in invoice["lines"]}

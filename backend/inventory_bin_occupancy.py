@@ -128,6 +128,14 @@ async def verified_bin_lots(db, owner, location, *, allow_standalone=True):
                 return False
             if projected_evidence(location,item,proof):
                 continue
+            if source == 'standalone_inventory_purchase_receipt':
+                from operational_inventory_purchase_returns import residual_evidence
+                key = (str(location['id']), rid)
+                evidence = {key: proof}
+                await residual_evidence(db,owner,{key[0]:location},evidence)
+                if projected_evidence(location,item,evidence[key]):
+                    continue
+                return False
             # Salla may already have a consumed residual; never fabricate
             # a changed receipt quantity or override the original cost.
         elif source == PHYSICAL:
