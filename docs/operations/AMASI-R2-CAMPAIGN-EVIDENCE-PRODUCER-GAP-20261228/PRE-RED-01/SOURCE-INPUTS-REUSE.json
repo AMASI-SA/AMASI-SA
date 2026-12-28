@@ -1,0 +1,47 @@
+{
+  "ref": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+  "records": [
+    {
+      "path": "backend/integrations_control_center/snapchat_ads_manager_attribution.py",
+      "mode": "100644",
+      "kind": "blob",
+      "oid": "f59e9f214c94cff0d8410678ba0c0bee7d53e938",
+      "bytes": 1423,
+      "sha256": "8406da85b9bdee5b73a58e117b513fc935dc5f81d0948a18060df6e41ed8d238"
+    },
+    {
+      "path": "backend/integrations_control_center/snapchat_campaign_profitability.py",
+      "mode": "100644",
+      "kind": "blob",
+      "oid": "7dcf54c0f307e876901ad9f6d545f7eea36d72b0",
+      "bytes": 29299,
+      "sha256": "3bfee149823be25df2181f8ea89f4166bdbf95e5252faaf3d20fb177bf9df53b"
+    },
+    {
+      "path": "backend/integrations_control_center/snapchat_campaign_profitability_exact_reuse.py",
+      "mode": "100644",
+      "kind": "blob",
+      "oid": "73d2a637033a7e5928907482e817e9e761d85127",
+      "bytes": 9318,
+      "sha256": "ea8f4e16389714b78a05d88124cd86e6c4d4da3261c85d5eac6e8330d4fc162a"
+    },
+    {
+      "path": "backend/tests/test_snapchat_clickid_attribution.py",
+      "mode": "100644",
+      "kind": "blob",
+      "oid": "5447b494eb0838e88128102e4c4c9fb7715354eb",
+      "bytes": 2394,
+      "sha256": "2952e79350d597b312e1046e125826f55bbcd209efd70b1cf60cc3dcd955ad54"
+    },
+    {
+      "path": "backend/tests/test_snapchat_reporting_v2_attribution_readiness.py",
+      "mode": "100644",
+      "kind": "blob",
+      "oid": "14a06994b9ddba74515a11d8ee3df38b7b09a975",
+      "bytes": 5079,
+      "sha256": "cb3ff5302707bbe03d13962496a723818de926c06dc11ef1b12d0d7c33d03491"
+    }
+  ],
+  "missing_blob_hydration_only": [],
+  "no_source_refs_or_shared_index_written": true
+}

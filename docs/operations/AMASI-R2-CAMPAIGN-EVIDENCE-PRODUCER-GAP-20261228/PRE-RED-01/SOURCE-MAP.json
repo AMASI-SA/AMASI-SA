@@ -1,0 +1,82 @@
+{
+  "source": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+  "routes": [
+    {
+      "path": "backend/salla_integration/webhook_order_sync.py",
+      "lines": [
+        519,
+        528,
+        541,
+        548,
+        603
+      ],
+      "fact": "Canonical ledger call precedes first-party link; both results are returned, with no subsequent canonical re-read or re-sync."
+    },
+    {
+      "path": "backend/first_party_attribution/core.py",
+      "lines": [
+        228,
+        246,
+        321,
+        467,
+        540,
+        551,
+        562
+      ],
+      "fact": "Event records contain account_id/provider_ids_verified/event_id. Touch projection drops them; original order-link result stores confidence and writes flat campaign_id/ad_platform_source into unified_orders."
+    },
+    {
+      "path": "backend/mezan_attribution_ledger_sync.py",
+      "lines": [
+        120,
+        132
+      ],
+      "fact": "Existing producer reads TikTok native evidence; otherwise campaign identities come from verified owner product links, then the original canonical matcher is called."
+    },
+    {
+      "path": "backend/mezan_attribution_order_ledger.py",
+      "lines": [
+        104,
+        247,
+        262,
+        273,
+        320,
+        357
+      ],
+      "fact": "Matcher uses candidate campaign IDs and identity uniqueness. First-party mezan_attribution provenance/confidence is not consulted before canonical confirmed/decision_safe."
+    },
+    {
+      "path": "backend/mezan_attribution_profit_bridge.py",
+      "lines": [
+        208,
+        230
+      ],
+      "fact": "Existing backfill reads unified_orders and invokes the same safe ledger-sync producer, so a later flat field can be reconsidered."
+    },
+    {
+      "path": "backend/mezan_mcp/ads_decision_marketing.py",
+      "lines": [
+        637,
+        658,
+        685
+      ],
+      "fact": "Current MCP consumes only canonical ledger attribution and preserves the accepted conservative attribution-coverage gates."
+    }
+  ],
+  "Salla_fields_available_by_source": [
+    "raw_by_source.salla_direct",
+    "source_details",
+    "utm_source",
+    "utm_campaign",
+    "campaign_id",
+    "source_campaign_id",
+    "utm_campaign_id",
+    "ad_campaign_id",
+    "campaign_name",
+    "sc_click_id",
+    "fbclid",
+    "gclid",
+    "ttclid"
+  ],
+  "evidence_limit": "Available saved profitability controls contain no original raw Salla marketing fields. They cannot prove present merchant coverage or impact; no actual identifiers or financial data are copied."
+}

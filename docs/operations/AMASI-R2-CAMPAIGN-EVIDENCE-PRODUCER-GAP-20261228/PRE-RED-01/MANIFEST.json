@@ -1,0 +1,45 @@
+{
+  "state": "PRE_RED_SOURCE_ONLY_CHECKPOINT",
+  "files": [
+    {
+      "path": "REPORT-WIP.json",
+      "bytes": 737,
+      "sha256": "0eb892c1af55b1814ac99b0d053d1c84f78254ba2272921154c7de39ae38ddcc"
+    },
+    {
+      "path": "TRUST-CONTRACT.json",
+      "bytes": 2212,
+      "sha256": "58665752b0ebad87c10b19f307fce8eeab052f942dc74d5368d3055f8ee51815"
+    },
+    {
+      "path": "SOURCE-MAP.json",
+      "bytes": 2534,
+      "sha256": "8590cf073c596eec96e4d14e9b8f1f4b7b628e913ff4cbc2dcb33f6a4e568a9f"
+    },
+    {
+      "path": "STATUS.json",
+      "bytes": 466,
+      "sha256": "d3cc97b70424d0ebea3e9c48f5a6eadb11a29d3676fdee083781b3507b8ef81b"
+    },
+    {
+      "path": "SOURCE-INPUTS.json",
+      "bytes": 8038,
+      "sha256": "c1d0869aea8602964cce10e66425159f363f73c6b176a66d913f8751d414c0ef"
+    },
+    {
+      "path": "SOURCE-INPUTS-EXTRA.json",
+      "bytes": 1619,
+      "sha256": "b8d661c1ba9562fccc6eab7584e86917c70657e351ccd1ccc21494dc8575d19b"
+    },
+    {
+      "path": "SOURCE-INPUTS-REUSE.json",
+      "bytes": 1691,
+      "sha256": "270a1b4903935fb2d15a25fef678c8323689c0819fb1201633fbfed5778992bb"
+    },
+    {
+      "path": "SAVED-INPUT-SHAPES.json",
+      "bytes": 2076,
+      "sha256": "d43929fdd7963c55e02cef8f98f9a8a84dcd3971b971fd2b5f68e31df87603c3"
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "state": "PROPOSED_TRUST_CONTRACT_BEFORE_RED_NOT_SOURCE_PATCHED",
+  "base": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+  "required_behavior": [
+    "A first-party journey confidence label is not canonical financial decision_safe evidence.",
+    "A flat campaign_id written by first-party enrichment cannot acquire stronger provenance merely because backfill later sees a unique campaign identity.",
+    "Preserve the existing canonical route: independent explicit Salla raw marketing campaign evidence plus the existing owner-bound unique identity graph remains eligible under its current matcher.",
+    "Missing or ambiguous account/provider/original order evidence remains unconfirmed; no new ID lookup, inference, allocation, zero fill, provider request or authority flag.",
+    "Do not change webhook ordering, first-party confidence, cost arithmetic, scope/owner gates or existing native financial evidence contracts."
+  ],
+  "proposed_RED": {
+    "negative": "Use original first-party order-link producer with in-memory fixture events whose original confidence is strong/deterministic and no independent Salla campaign evidence, then original backfill bridge. Require canonical ledger decision_safe to stay false; observe whether original source promotes the flat campaign_id.",
+    "positive": "Same owner-bound unique campaign graph and independent Salla raw source_details/campaign ID must still produce confirmed + decision_safe using the unchanged matcher.",
+    "isolation": "Synthetic only; original FakeDB or narrowly completed fake cursor protocol, no Mongo/DB client/network/Code/provider/dotenv/flags. Exact source and import bindings retained.",
+    "claim_until_execution": "RED proposed only; no reproduced product bug or current merchant impact yet."
+  },
+  "scope_after_confirmed_RED": [
+    "backend/mezan_attribution_order_ledger.py or the smallest original ledger-sync passage shown responsible",
+    "the corresponding existing attribution test file"
+  ],
+  "not_in_scope": [
+    "B/source freeze mutations",
+    "webhook order reordering",
+    "new attribution engine",
+    "financial amount calculations",
+    "native first-party activation or retrospective live backfill"
+  ]
+}

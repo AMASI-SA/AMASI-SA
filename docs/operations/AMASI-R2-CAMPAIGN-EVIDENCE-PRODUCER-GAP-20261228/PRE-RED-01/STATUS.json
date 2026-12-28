@@ -1,0 +1,9 @@
+{
+  "task": "R2_CAMPAIGN_EVIDENCE_PRODUCER_GAP_20261228",
+  "state": "STATIC_PRODUCER_GAP_ISOLATED_TRUST_CONTRACT_AND_RED_PENDING",
+  "source": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+  "source_or_test_changes": false,
+  "checks_run": "Immutable source/AGENTS and prior reports only; no product execution.",
+  "next": "Prove or reject the specified negative backfill case with a canonical positive control, before source edits.",
+  "production_changed": false
+}

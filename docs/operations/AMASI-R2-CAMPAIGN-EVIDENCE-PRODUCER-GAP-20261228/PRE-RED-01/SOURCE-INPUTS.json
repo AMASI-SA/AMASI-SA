@@ -1,0 +1,231 @@
+{
+  "ref": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+  "records": [
+    {
+      "path": "AGENTS.md",
+      "mode": "100644",
+      "kind": "blob",
+      "oid": "0e0bbff4d9625f9323affae84b620a0cf12eb209",
+      "bytes": 11119,
+      "sha256": "4f32267f74505dc424f7a55af396ca817014d611b0752e0f76832bb1daab5461"
+    },
+    {
+      "path": "backend/mezan_mcp/ads_decision_marketing.py",
+      "mode": "100644",
+      "kind": "blob",
+      "oid": "459172d2e124d60bbefe5ea38279ce01549c8a88",
+      "bytes": 48477,
+      "sha256": "a91403408a3dd8f8524f789ae0208b9bdc2b25cced9ebddde5e4a3d319f08d02"
+    },
+    {
+      "path": "backend/mezan_mcp/ads_decision_profit.py",
+      "mode": "100644",
+      "kind": "blob",
+      "oid": "92a7c6f09be61df386928219f73ac6355c5b363e",
+      "bytes": 31525,
+      "sha256": "2fdbcb79f960b5a616c5ba0d60a2c684842b73f386e395f7c464ac746ac8364d"
+    },
+    {
+      "path": "backend/mezan_mcp/ads_decision_sources.py",
+      "mode": "100644",
+      "kind": "blob",
+      "oid": "28f576f6666ed09160c85fe5d8040495684ee3a9",
+      "bytes": 19821,
+      "sha256": "8538684c65cb156f6be2bd5a03b1bcee80757b492ba457bd17b0f6c96413c5cd"
+    },
+    {
+      "path": "backend/mezan_mcp/ads_order_cost_evidence.py",
+      "mode": "100644",
+      "kind": "blob",
+      "oid": "b0009154f4fa08d9861801bc100d162e562f99a0",
+      "bytes": 46007,
+      "sha256": "ff13e0b0be7ec31713aed9d4d1e185c224add362fda5d692684a70c936b75aee"
+    },
+    {
+      "path": "backend/mezan_attribution_ledger_sync.py",
+      "mode": "100644",
+      "kind": "blob",
+      "oid": "0952d247abfa2d63b9bdbc4f82d63efe07e07d68",
+      "bytes": 5884,
+      "sha256": "3d2f958186b86db240cd1194a098ba55de2c656abbf04e102157ee1791d2d3d9"
+    },
+    {
+      "path": "backend/mezan_attribution_order_ledger.py",
+      "mode": "100644",
+      "kind": "blob",
+      "oid": "6d337f04c300fba1fdb662a401550dddd4cd464b",
+      "bytes": 14921,
+      "sha256": "993dfd119b6f6cb615e6f3deb3bfb1f19d10e92725d2b59ff8fb00a25a0afe11"
+    },
+    {
+      "path": "backend/mezan_attribution_profit_bridge.py",
+      "mode": "100644",
+      "kind": "blob",
+      "oid": "a7c84ca26a29ee0324bf7d15842cc2572e458bec",
+      "bytes": 21476,
+      "sha256": "f9b5326016f816eea6f4e1107203dd23ada672059bb88f55c46b99145b636767"
+    },
+    {
+      "path": "backend/mezan_attribution_owner_routes.py",
+      "mode": "100644",
+      "kind": "blob",
+      "oid": "8ee4f48ef629a16ae6743c1ea12ca1e71e6d5fff",
+      "bytes": 12742,
+      "sha256": "9727a2037c583e9cba6f4fc9ab0f008e74f877d56c165a6e651e653358509209"
+    },
+    {
+      "path": "backend/salla_marketing_attribution.py",
+      "mode": "100644",
+      "kind": "blob",
+      "oid": "5df0bf29e8be2b4a429444a3fa44fd29187a4451",
+      "bytes": 18863,
+      "sha256": "e8ab474222e35c69ad5cbd5d69cb5701c97881c3b409888496781dc0c93e2dd0"
+    },
+    {
+      "path": "backend/salla_integration/order_commerce_enrichment.py",
+      "mode": "100644",
+      "kind": "blob",
+      "oid": "179caf6b026777a741237f4632af84e75abb0c26",
+      "bytes": 6378,
+      "sha256": "49d93be1ba59ce7ddd9a9e03b1e2a1e068f3d11a67bd56d819ce30eb95242df3"
+    },
+    {
+      "path": "backend/salla_integration/order_items_snapshot.py",
+      "mode": "100644",
+      "kind": "blob",
+      "oid": "b273223965d2eb1d7d089ffaedb04c797601b11b",
+      "bytes": 10363,
+      "sha256": "80b8cdfa9f92f83ed0e78a54441ad4d16ffb0559bd148e49412c258b51dcc1df"
+    },
+    {
+      "path": "backend/salla_integration/sync.py",
+      "mode": "100644",
+      "kind": "blob",
+      "oid": "69fcb3a452bc026731cb09c92be3e28e1df70023",
+      "bytes": 105745,
+      "sha256": "a1379e4c0c1771b486ddbc8c7d24cb072e79f55765a127769a592c507c545613"
+    },
+    {
+      "path": "backend/salla_integration/webhook_order_sync.py",
+      "mode": "100644",
+      "kind": "blob",
+      "oid": "fbd33f68a2c1ad47515bcb7b58510153da23b106",
+      "bytes": 29299,
+      "sha256": "558287c235971f66f38aefa43abef2fb4556604910e74630e614cdeb7ec1b50d"
+    },
+    {
+      "path": "backend/order_cost_authority.py",
+      "mode": "100644",
+      "kind": "blob",
+      "oid": "8710aa4a3296b6bfb7f913b9fcfa87167a22ca51",
+      "bytes": 65638,
+      "sha256": "9bdb41a96834848d80171e557de4ac0097c5f0d356b46c23cb2c734464b488a1"
+    },
+    {
+      "path": "backend/order_cost_reporting_repair.py",
+      "mode": "100644",
+      "kind": "blob",
+      "oid": "9f44b20f7bd1f50f5da1bfd69414f4d7b4013fb2",
+      "bytes": 34502,
+      "sha256": "e4745ff7535cf6148f41c88041d33d48ea75e369012ade2aa6e2c14b88d9fd00"
+    },
+    {
+      "path": "backend/order_option_cost_snapshot_routes.py",
+      "mode": "100644",
+      "kind": "blob",
+      "oid": "cedbe216a7ecd2509792e22792737422f8518e48",
+      "bytes": 17258,
+      "sha256": "032dfd19ebddf024511ab2a8edbd36d6ca7f42a8791a9ae6a86ec76d5cab58fa"
+    },
+    {
+      "path": "backend/order_engine/attribution.py",
+      "mode": "100644",
+      "kind": "blob",
+      "oid": "7c27ee128c03898f043785fecfbc6f68afaa87e8",
+      "bytes": 3780,
+      "sha256": "116477c2e51aba509584e5551f682c3235c92ad42d1667f94318df893b41f3f9"
+    },
+    {
+      "path": "backend/first_party_attribution/core.py",
+      "mode": "100644",
+      "kind": "blob",
+      "oid": "c128501c82cd91f15ef17db2b46f1395063d08c4",
+      "bytes": 22909,
+      "sha256": "5bc921084fdc5b5253552e1c613f953e02a9b757637560e6593871f41f74108e"
+    },
+    {
+      "path": "backend/first_party_attribution/routes.py",
+      "mode": "100644",
+      "kind": "blob",
+      "oid": "90c8bd7d813d0c709027947744ab67cca97122a7",
+      "bytes": 5484,
+      "sha256": "0d245887fa82b94aa477501755744fc6fa9877b8a7026137e71c66631a96ec5f"
+    },
+    {
+      "path": "backend/first_party_attribution/live_sources.py",
+      "mode": "100644",
+      "kind": "blob",
+      "oid": "695fd91d347137c02e2852cf907b48ff3b0dc551",
+      "bytes": 6675,
+      "sha256": "029c1aaa1ae3e5acb4582e4142d6cb383701870c7efc5757b76f456bde87064d"
+    },
+    {
+      "path": "backend/tests/test_mezan_attribution_ledger_sync.py",
+      "mode": "100644",
+      "kind": "blob",
+      "oid": "b836c9e5773f09a6d68ad4c57090232c3f13d4ce",
+      "bytes": 1975,
+      "sha256": "1ee2e4823093b0df68e2656f4dac136dac0e7b8dda527e4a9b4be8f30f74ea1f"
+    },
+    {
+      "path": "backend/tests/test_mezan_attribution_order_ledger.py",
+      "mode": "100644",
+      "kind": "blob",
+      "oid": "55db38ee126d7223d087347730d2a008ec59c73d",
+      "bytes": 4538,
+      "sha256": "5d4d38ea41db522a9e20427fd9fc9e6de462749d8fdba3d12d9b9fe1cfbcebea"
+    },
+    {
+      "path": "backend/tests/test_salla_marketing_attribution_recovery.py",
+      "mode": "100644",
+      "kind": "blob",
+      "oid": "1ce3922a08e053404ef74a4f1b2b464a08141a8a",
+      "bytes": 22152,
+      "sha256": "b219c87251480ef3d128cd1863af3a04b9de5c4a25d0108dee8c3a3e41966728"
+    },
+    {
+      "path": "backend/tests/test_first_party_attribution_v1.py",
+      "mode": "100644",
+      "kind": "blob",
+      "oid": "2194d7643a31397ead6032ffa456122be5b80a56",
+      "bytes": 14073,
+      "sha256": "e149abfcf739e89981e92bdda9ee1bce9d041c754c560c7a4ac5d186136258c3"
+    },
+    {
+      "path": "backend/tests/test_order_cost_authority.py",
+      "mode": "100644",
+      "kind": "blob",
+      "oid": "53f1d501184055325ab9f49231a172ca92d8ccde",
+      "bytes": 10078,
+      "sha256": "970aa4ada555ffcd147646b4013cd4406b3c39c6286cfb6dded083d98e476a9e"
+    },
+    {
+      "path": "backend/tests/test_order_option_cost_snapshots.py",
+      "mode": "100644",
+      "kind": "blob",
+      "oid": "1a22f4f909b14f0f2cba438602772234a8592e76",
+      "bytes": 2243,
+      "sha256": "312eb3bf58f9d3f7cf96c0f002f60e4e9befffc7547c3a7c91ae46df748bfd6d"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ads_decision_marketing.py",
+      "mode": "100644",
+      "kind": "blob",
+      "oid": "c852623f242623577f7eb61f37738f5baf405759",
+      "bytes": 46148,
+      "sha256": "6d1293c2e44ff3c8cc1541e17fd015bbe70bd6da983e2b754677a8aef43b1d66"
+    }
+  ],
+  "missing_blob_hydration_only": [],
+  "no_source_refs_or_shared_index_written": true
+}

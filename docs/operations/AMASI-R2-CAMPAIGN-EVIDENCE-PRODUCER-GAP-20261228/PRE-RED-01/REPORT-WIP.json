@@ -1,0 +1,13 @@
+{
+  "verdict": "SOURCE_ONLY_GAP_CANDIDATE_NO_REPRODUCED_BUG_YET",
+  "candidate": "First-party order enrichment and canonical ledger have a freshness/provenance handoff gap. A simple reorder is not authorized as a fix.",
+  "prior_closed_scopes": [
+    "R2 conservative attribution-row quality correction remains closed and is not reimplemented.",
+    "Historical actual-versus-expected COGS qualification remains as previously established; no current catalogue fallback is introduced."
+  ],
+  "contract": "TRUST-CONTRACT.json",
+  "map": "SOURCE-MAP.json",
+  "private_saved_input_shapes": "SAVED-INPUT-SHAPES.json contains hashes/field names only, no values.",
+  "source_files_read": 38,
+  "no_live_DB_provider_or_source_mutation": true
+}
