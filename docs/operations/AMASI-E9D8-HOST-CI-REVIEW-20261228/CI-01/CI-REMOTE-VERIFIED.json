@@ -1,0 +1,50 @@
+{
+  "utc": "2026-12-28T09:19:46.255516+00:00",
+  "commit": "7ff115dc4ccd2e86684bf3310cc37aaf2efbd46b",
+  "tree": "3d2106387b58b7e4a261a4ec18cee65256450de0",
+  "branch": "codex/amasi-e9d8-host-ci-review-20261228",
+  "rows": [
+    {
+      "path": "docs/operations/AMASI-E9D8-HOST-CI-REVIEW-20261228/CI-01/CI-REVIEW-REPORT.json",
+      "local": "CI-REVIEW-REPORT.json",
+      "bytes": 10057,
+      "sha256": "dd17188253beb8438248585be2128c40f5af9d006790b25c6e4e18ba86ead0a3",
+      "git_blob": "bc8171dae5e5a01d766a0e2b8c6542b95123e6b3",
+      "remote_exact": true,
+      "API_response_sha256": "b335f6e0db4a58137df1ef46fe9acd89120c7ee8ba50a618ed60ac71b26a59c3"
+    },
+    {
+      "path": "docs/operations/AMASI-E9D8-HOST-CI-REVIEW-20261228/CI-01/CI-REVIEW-MANIFEST.json",
+      "local": "CI-REVIEW-MANIFEST.json",
+      "bytes": 4340,
+      "sha256": "d0eb9ee56c530adeff352e7f5efbc7fe9c8c13b7b38f1163b7dfff66ce040e96",
+      "git_blob": "ccc606dee524b257b4af0570c56dd76f47dc8fb5",
+      "remote_exact": true,
+      "API_response_sha256": "70f862f66f5ca334e2d9b71a490170314b4ae5726f25ca38f8e6708892f63f08"
+    },
+    {
+      "path": "docs/operations/AMASI-E9D8-HOST-CI-REVIEW-20261228/CI-01/CI-REVIEW-01.zip",
+      "local": "CI-REVIEW-01.zip",
+      "bytes": 82430,
+      "sha256": "341a5ed6cce07b3c2f221c259ce4a1c608f79309db57dda0d5cf0e9306c56360",
+      "git_blob": "ec9aa71129f358bc9763f36b1620f3d3b4978ca8",
+      "remote_exact": true,
+      "API_response_sha256": "3e10d54bb7b76ceac47bb35073305d09e9bcc31b13b0ac886518eec707ec340e"
+    },
+    {
+      "path": "docs/operations/AMASI-E9D8-HOST-CI-REVIEW-20261228/CI-01/CI-REVIEW-STATUS.json",
+      "local": "CI-REVIEW-STATUS.json",
+      "bytes": 362,
+      "sha256": "cd50b400139e3b7bb87b72df95300be5133b531b0541904c9a084118856bbf5c",
+      "git_blob": "0cc530153ff1b163dd9c485c02d8dee2e8fa0cd5",
+      "remote_exact": true,
+      "API_response_sha256": "48b1ebe547a971c14fd750eeb977d4c7d1e1d169547b0e0449892b17ce52d6a0"
+    }
+  ],
+  "verdict": "PASS_EXACT_REMOTE_CURRENT_BCI_REVIEW_PACKET",
+  "four_files_exact_bytes_sizes_Gitblobs": true,
+  "review_ZIP25members24hashrows_CRC": true,
+  "only_own_GitHub_docs_file_GETs": true,
+  "no_Actions_GET_or_test_build": true,
+  "native_Cloud_publication_activation_acceptance": false
+}

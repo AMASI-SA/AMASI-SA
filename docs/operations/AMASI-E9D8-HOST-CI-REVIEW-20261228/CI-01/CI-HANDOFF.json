@@ -1,0 +1,78 @@
+{
+  "utc": "2026-12-28T09:20:09.553662+00:00",
+  "verdict": "QUALIFIED_PASS_CURRENT_E9D8_BCI_AND_HOST_INPUTS_ONLY",
+  "B": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+  "B_tree": "acd8920057a5a2fabe487adf6ce11bbc3f143806",
+  "source_A": "7893bd5328ae004617b9ee33ba721feda57ba447",
+  "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "RG": "rg5-e41739cca2f0e8ce7c8e07043bd92a5609aba3a1c462d37f8623b3f32a36c11e",
+  "PR": 2616,
+  "own_review_packet_commit": "7ff115dc4ccd2e86684bf3310cc37aaf2efbd46b",
+  "report_sha256": "dd17188253beb8438248585be2128c40f5af9d006790b25c6e4e18ba86ead0a3",
+  "manifest_sha256": "d0eb9ee56c530adeff352e7f5efbc7fe9c8c13b7b38f1163b7dfff66ce040e96",
+  "own_archive": {
+    "all_CRC_hashes_verified": true,
+    "bytes": 82430,
+    "file": "CI-REVIEW-01.zip",
+    "hashrows": 24,
+    "members": 25,
+    "sha256": "341a5ed6cce07b3c2f221c259ce4a1c608f79309db57dda0d5cf0e9306c56360"
+  },
+  "original_archive": {
+    "all_CRC_hashes_sizes_paths_and_internal_manifest_verified": true,
+    "bytes": 35559506,
+    "file": "B-E9D8-CI-01.zip",
+    "hashrows": 1074,
+    "members": 1075,
+    "sha256": "80d32c43707eb12c5fa1fe4bf7e839013e15a8b8485a94fd88606656c980695e"
+  },
+  "readback_sha256": "8a27ca9b7f4d86714e0e8d5b5d1281b9a4d55f21c53e537858f9adac3ca89954",
+  "four_remote_files_exact": true,
+  "counts": {
+    "workflow": "18original =17SUCCESS+CreatorSKIP, attempt1 only",
+    "jobs": "41 =35SUCCESS+6originalSKIP",
+    "checks": "42 =36SUCCESS+6originalSKIP including CodeQLaggregate",
+    "required4": "SUCCESS, exact original strict contexts/app15368",
+    "coverage": {
+      "A4new_individual_current_XML_PASS": 75,
+      "Meta_current_native_XML_nodes_PASS": 106,
+      "R4new_individual_current_XML_PASS": 57,
+      "Readiness_native163": "original current Linux unfiltered five modules/OK; no per-node XML",
+      "Snap_new42": "Expected current source-bound42 cases within whole52-module command209P0SKIP; no per-node Snap CI XML. Separate161P3SKIP context remains unlocalized.",
+      "XML_FES": "0/0/0",
+      "XML_files": 15,
+      "XML_parent_testcase_nodes": 20914,
+      "charge_whole_fixture71_descriptor1_generation_race2": "fresh current AMASI XML PASS",
+      "header_surplus_subtest_outcomes": 483,
+      "main_AMASI_XML": 1449,
+      "native86MiB_child_export": "fresh current AMASI XML PASS",
+      "no_component_or_local661_results_transferred": true,
+      "not_unique_global_experiment_count": true,
+      "suite_header_tests": 21397
+    }
+  },
+  "Host_HTTP_rawresponses_requestcount_retained": false,
+  "native_Cloud_publication_activation_acceptance": false,
+  "previous_source_authorship_disclosed": true,
+  "SourceCI_oldB_components_not_adopted_as_current_BCI_pass": true,
+  "material_findings": [],
+  "current_Host_stage": {
+    "all_four_original_artifact_and_two_joblog_hashes_match_global_packet": true,
+    "commit": "e1843fb63b107f7901ac9e82df0ee24834f55679",
+    "counts": {
+      "backend_package_records_each": 1760,
+      "build_meta_file_rows_each": 392,
+      "directories_each": 6,
+      "frontend_build_regular_each": 393,
+      "frontend_package_records_each": 1899,
+      "generated_regular_excluding_tracked_intent": 395,
+      "public_rows_each": 390,
+      "regular_each": 396,
+      "tar_members_each": 402
+    },
+    "manifest_sha256": "38697dd65da07684361fc3a59eda5ac3ccb6fb2438eb4b31d066c9776ba429ec",
+    "report_sha256": "e3b675837b016b7f9d656e30bdd2f3cc28ae061d977dd7f334b2478378d2fd81"
+  },
+  "original_collector_report_sha256": "d9ef77f8360d47328b0280b2ecccd7bc4717f4573859dab8e984f6a39c5758e5",
+  "original_collector_manifest_sha256": "525e0f7fc8080cd64e5215fef9b7ee64180bc81cb379911260b82192fc2daaaf"
+}
