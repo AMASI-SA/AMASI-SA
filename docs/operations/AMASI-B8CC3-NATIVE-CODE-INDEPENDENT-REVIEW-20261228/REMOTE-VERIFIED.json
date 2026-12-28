@@ -1,0 +1,116 @@
+{
+  "utc": "2026-12-28T19:13:24.474Z",
+  "scope": "Own sanitized current native evidence review metadata readback only",
+  "commit": "9f776aa1be39134877cd0eda663495680dfb89c6",
+  "tree": "0b7a81833886152474050e228c94c7618255c1cf",
+  "parent": "ec8b5f0d449790c5ebd80adc0930dcee26bbab07",
+  "prefix": "docs/operations/AMASI-B8CC3-NATIVE-CODE-INDEPENDENT-REVIEW-20261228/",
+  "all8files_byte_GitOID_exact": true,
+  "files": [
+    {
+      "name": "REPORT.json",
+      "ok": true,
+      "bytes": 8777,
+      "sha256": "5eef4e7695dea71ef81df841af7e6e1dfeb915f1bc3516d70864477207c57cb7",
+      "oid": "b63f554504188d83e956e2aa86b454bea4917974"
+    },
+    {
+      "name": "NATIVE-DERIVATION.json",
+      "ok": true,
+      "bytes": 3143,
+      "sha256": "147c5972aab2cb160ba41c203d64c7a03d4d5a7f4f54badef4909cf85941ee94",
+      "oid": "c5d6cc13792824acae51a83fb418ac06fac33391"
+    },
+    {
+      "name": "CONTROL-SUPPLEMENT.json",
+      "ok": true,
+      "bytes": 1126,
+      "sha256": "e8538f26fb945aaf82bbbaad86d7a6c1c4bc994da4d0291c5afea7ef6758fa6d",
+      "oid": "53caf5ab6d25ca94ae1d9bc4dd2ba166965bee5b"
+    },
+    {
+      "name": "CRITICAL-COMMAND-CROSSCHECK.json",
+      "ok": true,
+      "bytes": 9864,
+      "sha256": "2616aef38f7429d39cbb49f9f647c3447c3104e1e585b1c282b2d008aa508fb4",
+      "oid": "3a4909235089b5ac8a94fcb355d13f4954fdfb9b"
+    },
+    {
+      "name": "REVIEWER-PARSER-QUALIFICATION.json",
+      "ok": true,
+      "bytes": 1173,
+      "sha256": "9b95595c0c4b6babfb75a9f863ae74363751ac1c709bd86ba4772b4d1da10d3e",
+      "oid": "089e22bc3c9a6a6cacdc0eaeeee1bc398e235a76"
+    },
+    {
+      "name": "audit_native_current-01.py",
+      "ok": true,
+      "bytes": 14151,
+      "sha256": "933c9aa17217f22e2b99b5dae8ed03c24fc8c3319d7ed5499da43c69086be216",
+      "oid": "6f2c460f24244c64ceabbc1d4dbd8a19e4212e40"
+    },
+    {
+      "name": "audit_native_current.py",
+      "ok": true,
+      "bytes": 14186,
+      "sha256": "fbe5d316c8622c39f2cb925eb09204b619bb2291329a1635a514eece5bb6fceb",
+      "oid": "daa96f5ed79aa54b5fcf01256625881f673de9d9"
+    },
+    {
+      "name": "MANIFEST.json",
+      "ok": true,
+      "bytes": 1334,
+      "sha256": "3d2daf56f9583636a14fc817571d3ca5ccec8c863c73e0c872805f2f22bec37a",
+      "oid": "4b075545843b5298043b4357fe1644470155acc7"
+    }
+  ],
+  "compare": {
+    "ok": true,
+    "status": "ahead",
+    "ahead_by": 1,
+    "files": [
+      {
+        "path": "docs/operations/AMASI-B8CC3-NATIVE-CODE-INDEPENDENT-REVIEW-20261228/CONTROL-SUPPLEMENT.json",
+        "status": "added",
+        "oid": "53caf5ab6d25ca94ae1d9bc4dd2ba166965bee5b"
+      },
+      {
+        "path": "docs/operations/AMASI-B8CC3-NATIVE-CODE-INDEPENDENT-REVIEW-20261228/CRITICAL-COMMAND-CROSSCHECK.json",
+        "status": "added",
+        "oid": "3a4909235089b5ac8a94fcb355d13f4954fdfb9b"
+      },
+      {
+        "path": "docs/operations/AMASI-B8CC3-NATIVE-CODE-INDEPENDENT-REVIEW-20261228/MANIFEST.json",
+        "status": "added",
+        "oid": "4b075545843b5298043b4357fe1644470155acc7"
+      },
+      {
+        "path": "docs/operations/AMASI-B8CC3-NATIVE-CODE-INDEPENDENT-REVIEW-20261228/NATIVE-DERIVATION.json",
+        "status": "added",
+        "oid": "c5d6cc13792824acae51a83fb418ac06fac33391"
+      },
+      {
+        "path": "docs/operations/AMASI-B8CC3-NATIVE-CODE-INDEPENDENT-REVIEW-20261228/REPORT.json",
+        "status": "added",
+        "oid": "b63f554504188d83e956e2aa86b454bea4917974"
+      },
+      {
+        "path": "docs/operations/AMASI-B8CC3-NATIVE-CODE-INDEPENDENT-REVIEW-20261228/REVIEWER-PARSER-QUALIFICATION.json",
+        "status": "added",
+        "oid": "089e22bc3c9a6a6cacdc0eaeeee1bc398e235a76"
+      },
+      {
+        "path": "docs/operations/AMASI-B8CC3-NATIVE-CODE-INDEPENDENT-REVIEW-20261228/audit_native_current-01.py",
+        "status": "added",
+        "oid": "6f2c460f24244c64ceabbc1d4dbd8a19e4212e40"
+      },
+      {
+        "path": "docs/operations/AMASI-B8CC3-NATIVE-CODE-INDEPENDENT-REVIEW-20261228/audit_native_current.py",
+        "status": "added",
+        "oid": "daa96f5ed79aa54b5fcf01256625881f673de9d9"
+      }
+    ]
+  },
+  "ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8161372843",
+  "no_subject_execution_or_publication_authority": true
+}

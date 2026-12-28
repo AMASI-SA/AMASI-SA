@@ -1,0 +1,19 @@
+{
+  "state": "CLOSED_QUALIFIED_CURRENT_NATIVE_DATA_CUSTODY_CONTROL_PASS",
+  "packet_commit": "9f776aa1be39134877cd0eda663495680dfb89c6",
+  "prefix": "docs/operations/AMASI-B8CC3-NATIVE-CODE-INDEPENDENT-REVIEW-20261228/",
+  "report_path": "docs/operations/AMASI-B8CC3-NATIVE-CODE-INDEPENDENT-REVIEW-20261228/REPORT.json",
+  "report_sha256": "5eef4e7695dea71ef81df841af7e6e1dfeb915f1bc3516d70864477207c57cb7",
+  "manifest_sha256": "3d2daf56f9583636a14fc817571d3ca5ccec8c863c73e0c872805f2f22bec37a",
+  "material_findings": 0,
+  "prior_R4_author_not_helper_author_no_semantic_self_approval": true,
+  "current_native_RAW5339146_all724CRC723capture691nativehashes": true,
+  "native_both_current_Hosts402tar396regular_byte_mode_equal": true,
+  "full_package1900_1765_equal_both_current_Hosts": true,
+  "commands337_Mainobservations44_qualified": true,
+  "native_HTTP": "NOT_RUN",
+  "operationlock_sourcebody_Gitless_nonatomic_qualifications_preserved": true,
+  "publication_owner_live_or_lease_acceptance": false,
+  "H09_R1_failedobserver_separate": true,
+  "ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8161372843"
+}
