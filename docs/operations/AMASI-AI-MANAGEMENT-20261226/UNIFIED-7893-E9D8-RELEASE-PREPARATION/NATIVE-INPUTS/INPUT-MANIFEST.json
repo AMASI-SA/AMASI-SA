@@ -1,0 +1,36 @@
+{
+  "files": [
+    {
+      "path": "BOOTSTRAP.py",
+      "bytes": 8595,
+      "sha256": "adc55d0603da3c6f9aa9f55b9d6c687c4102b0ed243a66916aedcc31d7e69216"
+    },
+    {
+      "path": "CAPTURE.py",
+      "bytes": 5075,
+      "sha256": "d31b2938e793e026ca7f4c6ab6f5e57dd23a05738438df4aec9f814bf3f7eaa2"
+    },
+    {
+      "path": "PLAN.json",
+      "bytes": 1247,
+      "sha256": "1519114112a602f8efad5cadc1ba2d740e95b3f95eecff0f47fbeae6911a8c5e"
+    },
+    {
+      "path": "VERIFY-STATIC-FIXTURES-REPORT.json",
+      "bytes": 1376,
+      "sha256": "63327cbf14c72ea0f5a3cb7bc0d94d066addebdcccb64e5f8c3e1c675b353b44"
+    },
+    {
+      "path": "VERIFY-STATIC-FIXTURES.py",
+      "bytes": 5559,
+      "sha256": "d10dbc529c3fb49b777edd05080bf9976dfa45fa69017e4f99d7bcde583c4332"
+    }
+  ],
+  "state": "PREPARED_NOT_RUN",
+  "control_logic_identical_after_declared_pin_and_owned_path_replacements": true,
+  "generic_helper08_unchanged": true,
+  "fixtures_passed": 7,
+  "actual_Code_or_guard_commands": 0,
+  "independent_input_review": "PENDING",
+  "frozen_B": "e9d8b1b3e9d399d006d64559496d56ab0068e487"
+}

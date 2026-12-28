@@ -1,0 +1,18 @@
+{
+  "state": "PREPARED_NOT_RUN_WAITING_CODE_MANUAL_HANDBACK",
+  "source_A5": "7893bd5328ae004617b9ee33ba721feda57ba447",
+  "base_D465": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "intent_B": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+  "runtime_release_id": "rg5-e41739cca2f0e8ce7c8e07043bd92a5609aba3a1c462d37f8623b3f32a36c11e",
+  "candidate_sha256": "73d043ddad98e6154a3140aaa7c2fc2935976a1c1b6855c4903600113417b437",
+  "reused_helper_commit": "08f8f8622b8ec73d110f536ed43cb7471b02ea52",
+  "reused_reviewed_input_commit": "238382eefa0753ce93384b77b2ef6e75fd4f0128",
+  "changes": "Exact source/B/RG/candidate pins and owned launcher/archive labels; controls, monitor and generic helper unchanged.",
+  "fresh_original_guard_and_Main_origin_required": true,
+  "no_Code_native_command_executed": true,
+  "no_new_lease_publish_flags_or_business_calls": true,
+  "no_PYC_or_full_NTFS_source_only_claim": true,
+  "failure_preservation": "Preserve first original preflight/native failure and all streams; no automatic rerun or archive overwrite.",
+  "native_package_compare": "After original success compare all generated/intent records to both current B Host packages; derive count from originals.",
+  "independent_static_input_review": "PENDING"
+}
