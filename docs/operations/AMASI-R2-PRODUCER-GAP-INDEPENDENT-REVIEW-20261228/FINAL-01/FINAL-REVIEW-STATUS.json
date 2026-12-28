@@ -1,0 +1,7 @@
+{
+  "material_findings": [],
+  "native_CI_B_publication_acceptance": false,
+  "report_sha256": "9bfe38e7d3d2d40629425445243d68445b06d3aa4567a0d69bc575de241e1ee8",
+  "source": "249e029a9d1e1037c84bf8464f6ea4d5f35cdce1",
+  "verdict": "QUALIFIED_SOURCE_FIX_INPUT_PASS_NOT_RELEASE_ACCEPTANCE"
+}

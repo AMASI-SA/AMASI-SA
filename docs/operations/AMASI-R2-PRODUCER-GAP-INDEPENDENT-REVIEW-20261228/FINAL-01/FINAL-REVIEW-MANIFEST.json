@@ -1,0 +1,68 @@
+{
+  "row_count": 12,
+  "rows": [
+    {
+      "bytes": 1350,
+      "path": "REVIEW-CONTRACT.json",
+      "sha256": "9f9c6dc86f64e1bb6c342e36d261004f04d25de201a7f45a95053c7b142bc64c"
+    },
+    {
+      "bytes": 5517,
+      "path": "RED-INDEPENDENT-PROOF.json",
+      "sha256": "86a1e591b59c114c57121a466811b198de5aea9e611d42f52a7c1270c59f0740"
+    },
+    {
+      "bytes": 2757,
+      "path": "RED-ADDENDUM-INDEPENDENT-PROOF.json",
+      "sha256": "940d845eaa35e70578f491ae6ef8cb08bbfe11ff4ee7b459c33c5b8eeb2ccaef"
+    },
+    {
+      "bytes": 5166,
+      "path": "STATIC-SOURCE-249-PROOF.json",
+      "sha256": "e21751743a17d3bc9783a0f5d6a2a60ffc674e4c351e81fcf447d5da27859665"
+    },
+    {
+      "bytes": 20433,
+      "path": "GREEN-INDEPENDENT-PROOF.json",
+      "sha256": "6150802622f86c3992a865a544d0e543bbb28a67492637364f3e10015d56daf5"
+    },
+    {
+      "bytes": 15609,
+      "path": "FINAL-LOCAL-CUSTODY-PROOF.json",
+      "sha256": "089b8856a3e658033896779df8e3f49d3fd2f08cebac75f7db7ae6102f4955e8"
+    },
+    {
+      "bytes": 1432,
+      "path": "FINAL-INPUT-REFERENCES.json",
+      "sha256": "7e8f60679a54ecd2a2696d2b6b3fcb1d50a5d5aaa5b96e434457d3b665ef49c3"
+    },
+    {
+      "bytes": 759,
+      "path": "GREEN-REVIEWER-QUALIFICATION.json",
+      "sha256": "0b32be738006edeafb0f35c710e6e41cfc3b225d8459d190dfff6d542ac7332e"
+    },
+    {
+      "bytes": 8692,
+      "path": "verify_green_inputs.py",
+      "sha256": "dab57d368929e605b50b0d2c0ce0225499a4d69bed43ecb863650442ff1f6ae2"
+    },
+    {
+      "bytes": 8636,
+      "path": "GREEN-READER-01-before-focused-binding-key.py",
+      "sha256": "2e437368eca7888b4938b5b2077bacad0d053d18e24872d686f3d3361ac94ecc"
+    },
+    {
+      "bytes": 4517,
+      "path": "verify_final_custody.py",
+      "sha256": "b857fca20e571010194a991af8d6fa5d0b4a8e195527d32feff063f1c18b1b6f"
+    },
+    {
+      "bytes": 9570,
+      "path": "seal_final_review.py",
+      "sha256": "83b912c290869e72d69d33d79ab9c51c75cf2e64a7ee379a984a455568c1b6ea"
+    }
+  ],
+  "source": "249e029a9d1e1037c84bf8464f6ea4d5f35cdce1",
+  "stage": "Independent source fix input review with qualified original local GREEN custody; not release acceptance",
+  "tree": "48cedc51594dd7a7754f0af1c56bd32a86e5c6f7"
+}

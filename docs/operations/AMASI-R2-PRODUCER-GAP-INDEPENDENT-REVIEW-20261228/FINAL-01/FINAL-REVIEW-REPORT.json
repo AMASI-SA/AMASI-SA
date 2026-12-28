@@ -1,0 +1,143 @@
+{
+  "GREEN": {
+    "actual_source_bindings": "Focused7 imports; COMPAT02 17source/test imports+17unique exec paths. Raw physical CRLF, normalized LF and Git blobs separately checked against immutable249. File/path attestation, not source-only cache or code-object byte proof.",
+    "compatibility38": "Three whole original modules PASS0FES, no selectors. Same38IDs and test bytes as COMPAT01, not extra unique cases.",
+    "compatibility_source_mapping": {
+      "ledger": 28,
+      "ledger_sync": 4,
+      "profit_bridge": 6,
+      "qualification": "JUnit classname empty; module inference from unique source test names and actual imports/exec bindings, not invented XML labels."
+    },
+    "driver_observation": "COMPAT02 loads103PyMongo definitions modules; actual synchronous+asynchronous MongoClient constructors guarded before target execution,0construction attempts, guards remain installed,0socket/network/dotenv refusals. Not zero-driver claim.",
+    "environment": "WindowsPython3.13.15, pure coroutine/FakeDB tests without native event loop. Namespace package startup omitted. mezan_profit_engine sentinel only for original unit monkeypatch boundary; engine/native money not exercised.",
+    "focused16": "Original same16REDcase union PASS0FES; all function bodies/decorators preserved, CORE setup header changed to physical C worktree, no whole-file equality claim for CORE.",
+    "no_unique54_native_or_CI_test_claim": true,
+    "original_COMPAT01": "37P1F retained: static PyMongo import blocked by observer before client/network. COMPAT02 permits definitions while guarding actual client constructors. No source/test assertion changes."
+  },
+  "RED": {
+    "RED01_observer_refusal": "retained incomplete, not relabeled completed counts",
+    "markers": "6F, defensive synthetic shapes",
+    "primary": "3F3P",
+    "provider": "1F6deselected",
+    "routing": "2F1P, spy only",
+    "unreached_assertions": "Not counted as executed RED gates; the same test bodies complete in GREEN within pure FakeDB limits."
+  },
+  "correctness": "Shared rawSalla marketing view prevents first-party flat/nested journey metadata from becoming canonical confirmed/decision_safe. Provider/source/campaign IDs/names/hierarchy and original TikTok routing/loader all use that same qualified view. Missing/invalid retained raw yields empty evidence; no-marker original behavior stays exact. Existing matcher and verified-identity contracts are unchanged.",
+  "created_utc": "2026-12-28T10:46:19.235117+00:00",
+  "engineering_evidence_axis": "PASS within qualified immutable source + local Windows FakeDB/spy observation; actual runtime/DB/data/CI gates remain unproved",
+  "history_and_impact": "Defect source path inherited exactD465. No actual current merchant impact, actual campaign profitability or historical canonical-row repair established/performed. The fix withholds journey-only confidence, not a new qualified first-party financial producer.",
+  "independent_verifiers": {
+    "GREEN_sha256": "6150802622f86c3992a865a544d0e543bbb28a67492637364f3e10015d56daf5",
+    "final_custody_sha256": "089b8856a3e658033896779df8e3f49d3fd2f08cebac75f7db7ae6102f4955e8",
+    "static_sha256": "e21751743a17d3bc9783a0f5d6a2a60ffc674e4c351e81fcf447d5da27859665"
+  },
+  "material_findings": [],
+  "native_TikTok_static": {
+    "bytes": 4070,
+    "git_blob": "2dbfbe96ddc927c1ee56d8f8a626adef739cad11",
+    "native_timeout_limits_queries_accounts_unmodified": true,
+    "only_order_reads": [
+      "canonical_ad_platform(order)",
+      "campaign_id_candidates(order)"
+    ],
+    "owner_is_separate_user_id_parameter": true,
+    "path": "backend/integrations_control_center/tiktok_native_attribution.py",
+    "sha256": "10403867997d763576caae931483cdeea2df5de1efa55d3e98fdb60294de8ef2",
+    "static_only_no_native_loader_execution_by_reviewer": true
+  },
+  "next_safe_action": "Root may use these exact3reviewed source/test blobs as inputs to an independently reconciled successor source and fresh original CI; no release acceptance transferred.",
+  "original_final_custody": {
+    "all_CRC_hashes_names": true,
+    "bytes": 94747,
+    "hashrows": 61,
+    "members": 62,
+    "sha256": "33b745fee674b654383536eccc8bd660c5c5f24d550005ddd0c95f2f539e738f"
+  },
+  "original_final_manifest_sha256": "93bf3642e5ce93f23b535386bd995674314a37cfc860853ee1f1004ce82631be",
+  "original_final_report_sha256": "f8ce59f497651f360c12b4c4fc647a0d0636f9f6fdf5c02709aba4f110ca4414",
+  "own_archive": {
+    "all_CRC_hashes": true,
+    "bytes": 30523,
+    "file": "FINAL-REVIEW-01.zip",
+    "hashrows": 12,
+    "members": 13,
+    "sha256": "2d6a5924105ece2e0f1f2afa7bc2f6fa805e4fe4f5dbf0928b8a42f5fd2d9b36"
+  },
+  "own_manifest_sha256": "27fa2d4793fc52046920547b7055bf1855de594d3e8a661f7bae36477ea009f8",
+  "own_reader_refusals": "Focused START schema key assumption and one apply_patch header typo retained as reviewer-only corrections, no original execution/data changes.",
+  "preservation": "Original first-party storage/confidence/webhook ordering, owner parameter/query fences, order key/time/lines/product facts and original order profit input preserved. Whole-module AST exact after declared helper/import/view-argument delta only. No financial arithmetic or authority/flags/client/limits change.",
+  "production_changed_by_review": false,
+  "release_limits": [
+    "Development source249has parent oldB e9d8 and historical7893intent. Reconcile exact reviewed blobs onto fresh authoritative production/current source and create a proper new source/intent handoff only under Root coordination.",
+    "No new CI/candidate/B/native package/Cloud/merge/lease/activation/publication or postpublish acceptance here. Old release branches and Root docs unchanged.",
+    "Native TikTok loader/accounts/DB not executed by routing spies; original interface and unchanged implementation inspected statically.",
+    "No actual store/account/provider attribution attestation or COGS/fees/FX/monetary truth inferred; no ratios/profit invented.",
+    "Existing historical ledger rows not automatically repaired by this diff; no live backfill run."
+  ],
+  "reviewer_operations": "Consumed originals and immutable Git/AST/hash/XML/ZIP data only; zero reviewer tests/collection/Actions/native/DB/provider/model/Code/livecalls or product/source/Rootdocs changes. Own docs publication separate.",
+  "source": {
+    "all_other7690records_exact": true,
+    "branch": "codex/amasi-r2-attribution-provenance-20261228",
+    "head": "249e029a9d1e1037c84bf8464f6ea4d5f35cdce1",
+    "intent_delta_history_empty": true,
+    "intent_historical7893_not_this_fix": true,
+    "sole_parent": "e9d8b1b3e9d399d006d64559496d56ab0068e487",
+    "three_modify_only_paths": [
+      {
+        "base_git_blob": "6d337f04c300fba1fdb662a401550dddd4cd464b",
+        "base_sha256": "993dfd119b6f6cb615e6f3deb3bfb1f19d10e92725d2b59ff8fb00a25a0afe11",
+        "mode": "100644",
+        "new_bytes": 15682,
+        "new_git_blob": "879c3c7963fe5489b56fde67d936f3a16d7784fa",
+        "new_sha256": "cc6e51187c17dac9194737e5c10f15449e5f7c1fa635b67f7a3d50f2bdc1a4e4",
+        "path": "backend/mezan_attribution_order_ledger.py"
+      },
+      {
+        "base_git_blob": "0952d247abfa2d63b9bdbc4f82d63efe07e07d68",
+        "base_sha256": "3d2f958186b86db240cd1194a098ba55de2c656abbf04e102157ee1791d2d3d9",
+        "mode": "100644",
+        "new_bytes": 5999,
+        "new_git_blob": "1a87061ad06c17ca6bbdae4749f47e13bc9e3032",
+        "new_sha256": "a394657a05f3a5aaeb47b74ba75ba4ee98321511cf3fe439ecdd0f5a93531e36",
+        "path": "backend/mezan_attribution_ledger_sync.py"
+      },
+      {
+        "base_git_blob": "55db38ee126d7223d087347730d2a008ec59c73d",
+        "base_sha256": "5d4d38ea41db522a9e20427fd9fc9e6de462749d8fdba3d12d9b9fe1cfbcebea",
+        "mode": "100644",
+        "new_bytes": 14140,
+        "new_git_blob": "ddc7439faaa342934de82ca0aad12cdfc35917ae",
+        "new_sha256": "6860385926a7ac6220b43804b740d446111566efa34677c065a1bf938b789321",
+        "path": "backend/tests/test_mezan_attribution_order_ledger.py"
+      }
+    ],
+    "tree": "48cedc51594dd7a7754f0af1c56bd32a86e5c6f7"
+  },
+  "specification_axis": "PASS within narrow first-party/canonical provenance contract with existing matcher unchanged",
+  "upstream_doc_references": {
+    "RED_review_checkpoint": "a44fe025e97a9750fd569e6db57c9a3d540e85f8",
+    "author_RED": "5782279b442ec94ecc46b751f81be6a7268f0e92",
+    "author_RED_addendum": "1eb2d2e42e83fdb7267a83739e3f263c8391fc4f",
+    "author_final_manifest_sha256": "93bf3642e5ce93f23b535386bd995674314a37cfc860853ee1f1004ce82631be",
+    "author_final_original_raw": {
+      "all_CRC_hashes_names": true,
+      "bytes": 94747,
+      "hashrows": 61,
+      "members": 62,
+      "sha256": "33b745fee674b654383536eccc8bd660c5c5f24d550005ddd0c95f2f539e738f"
+    },
+    "author_final_report_sha256": "f8ce59f497651f360c12b4c4fc647a0d0636f9f6fdf5c02709aba4f110ca4414",
+    "author_local_final": "0569fe134ef7d6a37047df97a405d92b169d4961",
+    "author_local_final_prefix": "docs/operations/AMASI-R2-CAMPAIGN-EVIDENCE-PRODUCER-GAP-20261228/LOCAL-FINAL-01/",
+    "privacy": "Original XML/machine metadata not duplicated into own compact review; hashes, flags, counts and source/test identifiers only.",
+    "static_WIP_checkpoint": "f0486f5bd2a8f11bd819d349651e5614836ca11a",
+    "static_raw": {
+      "bytes": 581206,
+      "hashrows": 33,
+      "members": 34,
+      "sha256": "ec1bfde9b760e3cad29e3f124fb5f86fbf926bb3b311bc342f6db0f6ea9219df"
+    },
+    "temporal_qualification": "Earlier immutable RED/static/Green-input proofs retain their pending fields at their actual observation time. Final sealed custody resolves aggregate-pending here, without rewriting earlier packets."
+  },
+  "verdict": "QUALIFIED_SOURCE_FIX_INPUT_PASS_NOT_RELEASE_ACCEPTANCE"
+}
