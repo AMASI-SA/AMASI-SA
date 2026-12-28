@@ -1,0 +1,194 @@
+{
+  "phase": "B_HOST_01_FINAL_SUBSET_REVIEW",
+  "report_SHA256": "18514a8afee0069ebc9a4e5024dce2c3b1f2ae5929de7908f119046c29a18533",
+  "members": [
+    {
+      "path": "audit_B_host_artifacts.py",
+      "bytes": 7049,
+      "sha256": "771e62d0312be1b4c55d7138f2418c13042f14d417db9dbe0d83b69b8120ad3e"
+    },
+    {
+      "path": "audit_B_host_artifacts_ATTEMPT01.py",
+      "bytes": 7005,
+      "sha256": "fe17824b85d2dc9d865036ccc65090152fac55d3efc7613ac075012bf2b1ec75"
+    },
+    {
+      "path": "audit_B_host_execution.py",
+      "bytes": 7092,
+      "sha256": "69ae04f65c74484d24ac5768662bd38eaf472ed186a8f6e4701b9dd795743226"
+    },
+    {
+      "path": "audit_B_host_execution_ATTEMPT01.py",
+      "bytes": 6898,
+      "sha256": "3db91a1cc9eed42c0143756a712dabaf976e759c6c34d5b95448ca8457039cf7"
+    },
+    {
+      "path": "audit_B_host_execution_ATTEMPT02.py",
+      "bytes": 6897,
+      "sha256": "e885ca99e218f168d77719e0b3e2238c068b99f543bf592a72b7c23fd774e4bd"
+    },
+    {
+      "path": "B-HOST-20.20.2-ORIGINAL-COMMANDS.json",
+      "bytes": 12008,
+      "sha256": "b599395bda4569627da27bfe715ee404dc93729680e878a30a6a67dce61beba7"
+    },
+    {
+      "path": "B-HOST-24.19.0-ORIGINAL-COMMANDS.json",
+      "bytes": 12008,
+      "sha256": "b599395bda4569627da27bfe715ee404dc93729680e878a30a6a67dce61beba7"
+    },
+    {
+      "path": "B-HOST-ARCHIVE-INTEGRITY.json",
+      "bytes": 541,
+      "sha256": "130ad6a5f5e33a159c4e3ae7dc1fe12f7d1ceb565c75d76a74bb1820697c2b63"
+    },
+    {
+      "path": "B-HOST-ARTIFACTS-DERIVED.json",
+      "bytes": 11033,
+      "sha256": "5711018463e49bc0b5de1f2ab7362fb1e1f485d2947d11dac351eae168b3c42c"
+    },
+    {
+      "path": "B-HOST-AUDIT-01.stderr",
+      "bytes": 439,
+      "sha256": "e0edd664f452a0a03c80d140c28467798dd5be38e4e598c6e6a0d661549cf9ab"
+    },
+    {
+      "path": "B-HOST-AUDIT-01.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "B-HOST-AUDIT-02.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "B-HOST-AUDIT-02.stdout",
+      "bytes": 242,
+      "sha256": "614f962dae36a5fef5b1874a5e5ef2ae85c252039379003b8c7e7c79696ec76a"
+    },
+    {
+      "path": "B-HOST-EXECUTION-AUDIT-01.stderr",
+      "bytes": 319,
+      "sha256": "05c74a22496fcd63474e914f37a4d080248f38f5049dc038e54f07a78ca18208"
+    },
+    {
+      "path": "B-HOST-EXECUTION-AUDIT-01.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "B-HOST-EXECUTION-AUDIT-02.stderr",
+      "bytes": 325,
+      "sha256": "4b53977ed60e1309e2dc9c1d01710fbe1c379a96fde9754df8cba8d51eb8eee1"
+    },
+    {
+      "path": "B-HOST-EXECUTION-AUDIT-02.stdout",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "B-HOST-EXECUTION-AUDIT-03.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "B-HOST-EXECUTION-AUDIT-03.stdout",
+      "bytes": 168,
+      "sha256": "0e3a5afaf1095310c593211ad314a3575448d0a3a829230cdc61911433f6a725"
+    },
+    {
+      "path": "B-HOST-EXECUTION-DERIVED.json",
+      "bytes": 14128,
+      "sha256": "2d89e51daf31159f1622891e4da28a1c9b5da5a038e47ade584e8c6dd612c9ce"
+    },
+    {
+      "path": "B-HOST-GENERATED-RECORDS.json",
+      "bytes": 78213,
+      "sha256": "b69e08be0c92bc6d52896030ee6558a9c03a90305d25be65c518257adf062aa7"
+    },
+    {
+      "path": "B-READINESS-JOBS-API.json",
+      "bytes": 21837,
+      "sha256": "fca2a4772d1a39acf892be7b2f8d1a2933200448f1a7a4a1fe226882f638bd90"
+    },
+    {
+      "path": "B-READINESS-WORKFLOW-GIT.yml",
+      "bytes": 33985,
+      "sha256": "68ec9e4760b56a40d36aacc82f4ff3842b690d28b4c80b61e5b7164671f8306c"
+    },
+    {
+      "path": "original-artifact-APIs/18006309362.json",
+      "bytes": 857,
+      "sha256": "0295e63a747b872ad448c41ab4dab081470d82f32b72dea68de7dfe891fac2d4"
+    },
+    {
+      "path": "original-artifact-APIs/18007057550.json",
+      "bytes": 857,
+      "sha256": "47430ec6214a724b27004fde934e9c517bed2b7d381dc7f73be1b9202f4d1677"
+    },
+    {
+      "path": "original-artifact-APIs/18007107831.json",
+      "bytes": 858,
+      "sha256": "10df4ef4e2efbe094efe7a4ade09e17f6b1250389f90623217b5531d33dd8c27"
+    },
+    {
+      "path": "original-artifact-APIs/18007631166.json",
+      "bytes": 858,
+      "sha256": "c19d0ab75cff2c7443f53bfee13b145454cfce9c495ec6b5f66aeb752bfd65f8"
+    },
+    {
+      "path": "original-logs/161380035654.log",
+      "bytes": 16807,
+      "sha256": "ebfee0dba1948f07cc0713f871c854db83de12a7147359f1215f15b00ea88190"
+    },
+    {
+      "path": "original-logs/161380035862.log",
+      "bytes": 886463,
+      "sha256": "4e324ac7f175fb7faaa9f04e43adc7f76b868733a8cd0bfb6ffd0b0fd3c0780a"
+    },
+    {
+      "path": "original-logs/161382754529.log",
+      "bytes": 1155000,
+      "sha256": "4e31cbf0d5703f3a40a771888f98ab89bf2eee43096f2b30e61de0b9c7b15eba"
+    },
+    {
+      "path": "original-logs/161382754558.log",
+      "bytes": 1155353,
+      "sha256": "026f625253f6e4e93890d218c6071a662efdfeace6f2e3e10bd1f29ea90cc3a1"
+    },
+    {
+      "path": "peer-inputs/HOST-01-MANIFEST.json",
+      "bytes": 160651,
+      "sha256": "02e4f235e6a4d22f2789b1df31ae6a0a3d815242812ea8b62984e2b2aa4385fd"
+    },
+    {
+      "path": "peer-inputs/HOST-01-REPORT.json",
+      "bytes": 20926,
+      "sha256": "500fd4c21cfcd23093be7c01c984f0d3ca278fe15367437b985548dda7ef293a"
+    },
+    {
+      "path": "REPORT.json",
+      "bytes": 4061,
+      "sha256": "18514a8afee0069ebc9a4e5024dce2c3b1f2ae5929de7908f119046c29a18533"
+    },
+    {
+      "path": "REVIEWER-HOST-LOOSE-ORACLE-01.json",
+      "bytes": 294,
+      "sha256": "ec4991a65addccf10d4b06168f979e6b29887875a30e9dd43f8cef6a60408250"
+    },
+    {
+      "path": "REVIEWER-ORACLES.json",
+      "bytes": 1256,
+      "sha256": "2eed98e61acf9e65ec1294cb3fc68c6a9fd3a6f54513d16e7611f4cd2a915d0e"
+    },
+    {
+      "path": "STATUS.md",
+      "bytes": 158,
+      "sha256": "e43d8ee6420d36c82e027bab02bff5615a182c37423fe9221aa562a21a058006"
+    }
+  ],
+  "member_count": 37,
+  "member_bytes": 3624586,
+  "scope": "Only files listed here; raw original Host full ZIP is independently verified and pinned by digest and remote commit, not repacked into this review."
+}
