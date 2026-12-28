@@ -1,0 +1,48 @@
+{
+  "clock_joint_acceptance": false,
+  "findings": [],
+  "matrix": [
+    {
+      "evidence": "8 missing-field native cases RED8F ->GREEN13P controls; independent missing/type/digest probes assert zero sum/CAS calls after all earlier setup gates pass; static source guard line precedes exposure/CAS",
+      "requirement": "Missing or malformed risk-increasing stored witness rejects before exposure sum and final CAS",
+      "result": "PASS_BOUNDED"
+    },
+    {
+      "evidence": "Author realMongo int/Int64 controls; reviewer8 complete controls preserve exact types in updated row and return native floor marker; current original CI all13 new cases pass",
+      "requirement": "Valid complete native int/BSON Int64/zero witnesses preserve values and native submission floor",
+      "result": "PASS_WITH_SEPARATE_UNIT_NATIVE_CONTEXTS"
+    },
+    {
+      "evidence": "Original _validate_budget/_apply_observation/reserve_native_action AST unchanged; reviewer canonical 500/600/700 storage and None denial before reads/CAS; actual collector unchanged still returns evidence=None",
+      "requirement": "Existing full-source witness and evidence=None remain conservative",
+      "result": "PASS_NO_PRODUCER_UPGRADE"
+    },
+    {
+      "evidence": "7691 records outside2 exact; all other module AST/constants and original tests unchanged; over-cap deniesCAS, defensive pause unchanged; MCP tool names/owner routes and native floors untouched",
+      "requirement": "Do not weaken cap/owner/grants/native permission/defensive semantics or add activation",
+      "result": "PASS_PRESERVATION"
+    },
+    {
+      "evidence": "Independent verification of b38 targeted64rows65CRC and45a2 final235rows236CRC; all12 terminal source workflowsSUCCESS; actual literal9c AMASI and tree-equivalent PR merge4bb gateway logs",
+      "requirement": "Original first-attempt CI custody reused without duplicate acquisition",
+      "result": "PASS_REUSED_RAW_BYTES_NO_REVIEWER_CI_GET"
+    },
+    {
+      "evidence": "No clock patch/clock tests in this source; old clock AST identicalD465. Actual native producer remainsNone and diagnostic bounds non-authoritative. Future same-file composition requires new joint source/tests.",
+      "requirement": "Clock#2608 integration and native global hard-cap remain separate",
+      "result": "EXPLICITLY_NOT_ESTABLISHED_NOT_A_RELEASE_ACCEPTANCE"
+    }
+  ],
+  "native_producer_and_hardcap_acceptance": false,
+  "publication_authorization": false,
+  "residual_limits": [
+    "Stored-witness risk-increasing final dispatch only; defensive pause/create-paused/reduction semantics remain as before. No automatic refund/recovery is added; denied claims stay reserved before CAS.",
+    "Reviewer units isolate the real function body using synthetic valid row, read/accounts/CAS and installed-fence/feature setup seams. These are not real owner activation, native CAS, account coverage or provider tests. Nativeauthor and originalCI contexts remain separate.",
+    "Author13 is subset of24 related. CI13 is subset of39authority;39/18/31/21/64 are subsets of first1330XML.1476 totalXML is observations in the retained attempt, not unique tests across all workflows.",
+    "Raw sourceCI acquisition is limited to targeted4logs/1artifactZIP/4XML plus all terminal APIs;6conditional job/check skips remain explicit. No claim that skipped Host/manual/Snapchat suites executed.",
+    "All original CI data were read from frozen collector packets with independent size/hash/CRC/checkout/cohort rederivation; reviewer performed no duplicate CI GET/download or mutation.",
+    "The optional missing localSTATUS and first reviewer data-checker mapping error are preserved and corrected as data qualifications, not product/test/CI failures. No tests were repeated to hide them.",
+    "No actual current-owner/Production corrupted witness occurrence is established. No native hard spending cap, complete producer, activation, SDK dispatch, actual-account/lag/future mutation proof, SourceA/B release or deployment is accepted by this review."
+  ],
+  "source": "9c2aa5193bdc3d87727ca23b013ed5dad75af3e6"
+}

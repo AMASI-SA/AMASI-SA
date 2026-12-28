@@ -1,0 +1,175 @@
+{
+  "RED_parent": "6b009666e02cc2195068effa19837f82a2982dea",
+  "author_native": {
+    "GREEN": "13P",
+    "RED": "8F5P",
+    "actual_HEADs": "RED onD465 dirtytests; GREEN/related onRED dirtyproduct; exact bytes equal final9c, not literal9c orLinuxCI",
+    "commit": "c27e48104ff5c480d47efd5d2e88cb123874a85e",
+    "fixture_limits": "Owned realMongo UUID fault injection, fixedNOW, fixture-enabled feature and declared fences; no actual current owner/provider ability proved.",
+    "members": 39,
+    "raw_bytes": 38769,
+    "raw_sha256": "d61c71283fb6b643757c865ec174aa330b35a3fc7e4c00dddd7fb1b812fc644b",
+    "related": "24P;13 subset not37distinct",
+    "verified_rows": 38
+  },
+  "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "clock_dependency": "Source#2608/fe107 is unchanged and absent from this D465-based source. Both edits affect the same function/test file; explicit future composition and fresh joint source verification are required. No clock tests rerun.",
+  "created_utc": "2026-12-28T04:15:46.624259+00:00",
+  "digest_scope": "Only stored presence/type/canonical64lowerhex syntax is checked here; no recomputation/authentication of a producer digest or native financial source completeness is introduced.",
+  "engineering_quality_verdict": "Qualified PASS: narrow single-function runtime change, old controls preserved, independent isolated probes plus authenticated original native and Linux CI evidence. No native-producer, clock-combination, actuation or release acceptance.",
+  "independent_local": {
+    "FES": [
+      0,
+      0,
+      0
+    ],
+    "IO_CAS_enabled_installed_fence_setup_spies": true,
+    "clock_tests_executed": false,
+    "dotenv_DNS_external_socket_attempts": 0,
+    "execution": "Exact Git9c product blob materialized onD and imported as standalone module alias; no literalGitcheckout/nativeMongo",
+    "invalid_witness_sum_and_CAS_attempts": 0,
+    "passed": 82,
+    "python": "3.13.15 (tags/v3.13.15:4061bc4, Aug  5 2026, 13:05:39) [MSC v.1944 64 bit (AMD64)]",
+    "stdlib_IPC": 81,
+    "sum_spy_calls_real_builtin": true
+  },
+  "material_findings": [],
+  "matrix": [
+    {
+      "evidence": "8 missing-field native cases RED8F ->GREEN13P controls; independent missing/type/digest probes assert zero sum/CAS calls after all earlier setup gates pass; static source guard line precedes exposure/CAS",
+      "requirement": "Missing or malformed risk-increasing stored witness rejects before exposure sum and final CAS",
+      "result": "PASS_BOUNDED"
+    },
+    {
+      "evidence": "Author realMongo int/Int64 controls; reviewer8 complete controls preserve exact types in updated row and return native floor marker; current original CI all13 new cases pass",
+      "requirement": "Valid complete native int/BSON Int64/zero witnesses preserve values and native submission floor",
+      "result": "PASS_WITH_SEPARATE_UNIT_NATIVE_CONTEXTS"
+    },
+    {
+      "evidence": "Original _validate_budget/_apply_observation/reserve_native_action AST unchanged; reviewer canonical 500/600/700 storage and None denial before reads/CAS; actual collector unchanged still returns evidence=None",
+      "requirement": "Existing full-source witness and evidence=None remain conservative",
+      "result": "PASS_NO_PRODUCER_UPGRADE"
+    },
+    {
+      "evidence": "7691 records outside2 exact; all other module AST/constants and original tests unchanged; over-cap deniesCAS, defensive pause unchanged; MCP tool names/owner routes and native floors untouched",
+      "requirement": "Do not weaken cap/owner/grants/native permission/defensive semantics or add activation",
+      "result": "PASS_PRESERVATION"
+    },
+    {
+      "evidence": "Independent verification of b38 targeted64rows65CRC and45a2 final235rows236CRC; all12 terminal source workflowsSUCCESS; actual literal9c AMASI and tree-equivalent PR merge4bb gateway logs",
+      "requirement": "Original first-attempt CI custody reused without duplicate acquisition",
+      "result": "PASS_REUSED_RAW_BYTES_NO_REVIEWER_CI_GET"
+    },
+    {
+      "evidence": "No clock patch/clock tests in this source; old clock AST identicalD465. Actual native producer remainsNone and diagnostic bounds non-authoritative. Future same-file composition requires new joint source/tests.",
+      "requirement": "Clock#2608 integration and native global hard-cap remain separate",
+      "result": "EXPLICITLY_NOT_ESTABLISHED_NOT_A_RELEASE_ACCEPTANCE"
+    }
+  ],
+  "next_safe_action": "Root may assess this SourceDraft only. Keep clock integration as explicit future dependency and native producer/authority goal blocked until complete evidence exists; future release needs its own exact source/intent/original gates and concrete owner authorization.",
+  "original_CI": {
+    "AMASI_actual_checkout": "9c2aa5193bdc3d87727ca23b013ed5dad75af3e6",
+    "AMASI_environment": "Ubuntu22.04.5/Python3.12.16/Mongo image8.0.26",
+    "AMASI_job": 161481440636,
+    "AMASI_run": 52219380675,
+    "authority_module": 39,
+    "budget_evidence": 21,
+    "collector_owner": "metadata_capture_ff",
+    "conditional_skips": [
+      {
+        "conclusion": "skipped",
+        "id": 161481616780,
+        "name": "Frontend Snapchat settings tests and build",
+        "run_id": 52219380717
+      },
+      {
+        "conclusion": "skipped",
+        "id": 161481616951,
+        "name": "Backend settings and zero-write regressions",
+        "run_id": 52219380717
+      },
+      {
+        "conclusion": "skipped",
+        "id": 161481638243,
+        "name": "Publication backend and existing write guards",
+        "run_id": 52219380708
+      },
+      {
+        "conclusion": "skipped",
+        "id": 161481638462,
+        "name": "Publication frontend and existing media flow",
+        "run_id": 52219380708
+      },
+      {
+        "conclusion": "skipped",
+        "id": 161481903633,
+        "name": "Emergent manual redeploy required",
+        "run_id": 52219380679
+      },
+      {
+        "conclusion": "skipped",
+        "id": 161481903796,
+        "name": "Emergent Host Node ${{ matrix.host-node }} clean-clone adapter rehearsal",
+        "run_id": 52219380679
+      }
+    ],
+    "counts": {
+      "checks": {
+        "skipped": 6,
+        "success": 25
+      },
+      "jobs": {
+        "skipped": 6,
+        "success": 24
+      },
+      "workflows": {
+        "success": 12
+      }
+    },
+    "environment_exception": "Gateway job161481441437 Ubuntu26.04.1/Python3.11.18, distinct from AMASI; all job-specific observations preserved in targeted independent audit.",
+    "exposure_evidence": 64,
+    "four_XML_FES": [
+      0,
+      0,
+      0
+    ],
+    "four_XML_total": 1476,
+    "gateway_actual_checkout": "4bb0a3444b9b50084bd9d123034d30fbe0d9c962",
+    "gateway_tree_equal_source": true,
+    "native_hooks": 18,
+    "new13_subset39": true,
+    "original_attempts": 1,
+    "owner_routes": 31,
+    "raw551847bytes_235rows236members_CRC_verified": true,
+    "required4": "SUCCESS",
+    "reviewer_CI_GET_or_rerun_dispatch_cancel": false,
+    "upstream_final_commit": "45a2a91cf6070deb24756083f9b29d88643f38f5"
+  },
+  "qualifications": [
+    "Stored-witness risk-increasing final dispatch only; defensive pause/create-paused/reduction semantics remain as before. No automatic refund/recovery is added; denied claims stay reserved before CAS.",
+    "Reviewer units isolate the real function body using synthetic valid row, read/accounts/CAS and installed-fence/feature setup seams. These are not real owner activation, native CAS, account coverage or provider tests. Nativeauthor and originalCI contexts remain separate.",
+    "Author13 is subset of24 related. CI13 is subset of39authority;39/18/31/21/64 are subsets of first1330XML.1476 totalXML is observations in the retained attempt, not unique tests across all workflows.",
+    "Raw sourceCI acquisition is limited to targeted4logs/1artifactZIP/4XML plus all terminal APIs;6conditional job/check skips remain explicit. No claim that skipped Host/manual/Snapchat suites executed.",
+    "All original CI data were read from frozen collector packets with independent size/hash/CRC/checkout/cohort rederivation; reviewer performed no duplicate CI GET/download or mutation.",
+    "The optional missing localSTATUS and first reviewer data-checker mapping error are preserved and corrected as data qualifications, not product/test/CI failures. No tests were repeated to hide them.",
+    "No actual current-owner/Production corrupted witness occurrence is established. No native hard spending cap, complete producer, activation, SDK dispatch, actual-account/lag/future mutation proof, SourceA/B release or deployment is accepted by this review."
+  ],
+  "source": "9c2aa5193bdc3d87727ca23b013ed5dad75af3e6",
+  "source_or_production_changed_by_reviewer": false,
+  "source_pr": 2610,
+  "source_producer_limit": "Original combined collector still returns BudgetCollection(evidence=None); native complete remaining commitments/monetary-lag proofs and activation bridge are absent. Diagnostic Google lifetime ceilings stay non-atomic/non-authoritative.",
+  "source_scope": {
+    "all_other_module_AST_constants_and_original_tests_preserved": true,
+    "intent_net_and_full_history_afterD_unchanged": true,
+    "outside_two_exact": 7691,
+    "paths": [
+      "backend/mezan_mcp/ai_ads_authority.py",
+      "backend/tests/test_mezan_mcp_ai_ads_authority.py"
+    ],
+    "records_total": 7693,
+    "runtime_function": "require_native_write"
+  },
+  "specification_verdict": "PASS missing/type/digest-format stored witness rejection before risk-increasing exposure sums/CAS and required compatibility controls",
+  "tree": "5114ceb62f6ebdce9ecb4bd2101bf61a20bb7f50",
+  "verdict": "QUALIFIED_PASS_9C2_STORED_NATIVE_BUDGET_WITNESS_FIX_INDEPENDENT_REVIEW"
+}

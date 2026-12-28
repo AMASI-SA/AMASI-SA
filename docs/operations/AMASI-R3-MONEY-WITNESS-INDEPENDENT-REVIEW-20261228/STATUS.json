@@ -1,9 +1,8 @@
 {
-  "CI_owner": "metadata_capture_ff; reuse immutable raw bytes, no reviewer CI GET",
-  "local": "82P0FES, data/read/CAS setup seams; no clock tests/nativeDB",
-  "next_safe_action": "Persist bounded source/local checkpoint; consume original CI collector frozen packet when available, without duplicate GET or rerun. Future clock composition requires new joint verification.",
-  "phase": "SOURCE_AND_INDEPENDENT_UNIT_REVIEW_PASS_CI_COLLECTOR_PENDING",
-  "pr": 2610,
+  "next_safe_action": "Root may assess this SourceDraft only. Keep clock integration as explicit future dependency and native producer/authority goal blocked until complete evidence exists; future release needs its own exact source/intent/original gates and concrete owner authorization.",
+  "phase": "INDEPENDENT_REVIEW_COMPLETE_FINAL_REMOTE_CHECKPOINT_PENDING",
   "source": "9c2aa5193bdc3d87727ca23b013ed5dad75af3e6",
-  "source_or_production_changed_by_reviewer": false
+  "source_or_production_changed_by_reviewer": false,
+  "source_pr": 2610,
+  "verdict": "QUALIFIED_PASS_9C2_STORED_NATIVE_BUDGET_WITNESS_FIX_INDEPENDENT_REVIEW"
 }
