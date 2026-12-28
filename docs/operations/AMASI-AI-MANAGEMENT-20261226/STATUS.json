@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "ONE_AUTHORIZED_PUBLICATION_STARTED_OFFICIAL_COMPLETION_NOT_YET_OBSERVED",
+  "status": "CURRENT982_NEW_UI_FINISHED_EVENT_ORIGINAL_VERIFY_ONCE_STILL_RUNNING",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
@@ -146,10 +146,10 @@
     "Net profit, valuation, productionPERF1 under2s, hardSAR15000 delivery cap and continuous ChatGPT execution remain uncertified.",
     "New B095 publication/merge and worker/ad/owner-plan activation are not authorized."
   ],
-  "next_safe_action": "Monitor the one running publication. Do not click publish again or clear the lease. After newer explicit Deployment Succeeded, run original verify --url https://mezansalla.com once (its internal3 consecutive probes) and confirm statusinactive, retaining all raw streams and exact prepared identity.",
+  "next_safe_action": "Do not invoke verify again, republish, abort or clear the lease. Read the existing VERIFY01-RESULT.json/streams and Code Terminal3 until that one command ends; inspect its original result and status-after-verify. Preserve first outcome. UI literal-success qualification remains separate; no full completion or irreversible business action claim.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2607",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "15d06e1c78aead617c760e31d4beaa289d12c448",
+  "last_remote_checkpoint": "ca994a5876003c20d32fdaf3b8f5d234a3531dd0",
   "production_advance_cc98": {
     "pull_request": 2569,
     "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
@@ -309,7 +309,7 @@
     "v5_release_readiness": "BLOCKED WIP lineage contains inherited intent merge; final source A requires a clean reviewed lineage from current production with task delta excluding inherited intent",
     "dashboard_runtime_gate": "FAILURE historical JSON metadata mismatch; baseline under independent verification; no golden update or gate waiver"
   },
-  "current_checkpoint": "CURRENT982_ONE_PUBLICATION_STARTED_ROOT_OWNED_PREPARED_IDENTITY_RECORDED",
+  "current_checkpoint": "CURRENT982_NEW_UI_FINISHED_EVENT_ORIGINAL_VERIFIER_ALREADY_RUNNING_DO_NOT_REPEAT",
   "production_git_update_observed": {
     "head": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
     "preserve_changes": [
@@ -2107,7 +2107,7 @@
     "waiting_Qoyod_and_inventory": "No longer blocked by this lease; their owners must follow original protocol and existing approvals",
     "next": "Do not prepare another lease or republish for this closure. Preserve all original evidence; permit waiting releases. Reconcile R2/R3/R4 with fresh origin after their production advances. Ordinary native report/export financial acceptance remains pending a fully verified running release; read-only financial tool discovery can be checked separately."
   },
-  "last_updated_utc": "2026-12-28T21:38:04.505687+00:00",
+  "last_updated_utc": "2026-12-28T22:02:00.470055+00:00",
   "R1_authenticated_tools8_surface": {
     "document": "R1-AUTHENTICATED-TOOLS8-SURFACE.json",
     "called": 8,
@@ -2390,7 +2390,7 @@
     "Codex advertised declaration lacks view despite actual dispatch/enum validation. Original fresh-schema gate not met; other-tool expected rejection FAIL_UNLOCALIZED and default/full parityINCONCLUSIVE retained.",
     "Saved catalogue option/variant references disagree. Later official live reads prove two color IDs; both native physical/reserved/held/available results remain null with completenessfalse. No physical availability or valuation proof.",
     "Worker and memory writes disabled, owner plan unprepared. Source-bound phased proposal reviewed; queue0 observation and schedules0 do not certify future emptiness, stop=false or runningworker.",
-    "Current982 main build/current package and execution reviews closed; original prepare1 and prepublish2 passed. One final Publish changes click yielded Publishing/Deployment Started. Root owns exact preparedD/RG. New explicit Deployment Succeeded and original verify/internal3 then inactive not yet observed. Never republish or clear the lease while this publication runs.",
+    "Current982 new platformed7f47c and green Deployment finished event observed. Literal Deployment Succeeded not observed. Original verifier already started ONCE on exact own prepared lease and remains running at22:00UTC, no result/stdout/stderr yet. Do not repeat verify or publication and do not clear/abort lease. Follow saved process/result; completion/lease closure/financial acceptance not yet claimed.",
     "Financial source completeness, productionPERF1 under2s and hardcombinedSAR15000deliverycap remain unproven."
   ],
   "R6_current_independent_work": {
@@ -3005,8 +3005,8 @@
     "independent_review": "5460aa7cef8c350954fb60c841eea1fffda39ac0",
     "original_final_CI_evidence": "2114a9db5de67c958f1462f4272602d361ce8b51"
   },
-  "checkpoint_parent_sha": "15d06e1c78aead617c760e31d4beaa289d12c448",
-  "checkpoint_recorded_utc": "2026-12-28T21:38:04.505687+00:00",
+  "checkpoint_parent_sha": "ca994a5876003c20d32fdaf3b8f5d234a3531dd0",
+  "checkpoint_recorded_utc": "2026-12-28T22:02:00.470055+00:00",
   "executive_capacity_followup": {
     "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
     "evidence_commit": "effddb04bd09797548bbe2387197bab2b6dc4c6c",
@@ -7152,8 +7152,8 @@
     "next_safe_action": "Run only original reviewed main-control build phase ONCE against the same evidence root, after its fresh original inactive status; preserve first failure. Do not repeat successful update or preservation. Compare395generated+intent against current396 maps before prepare/publish."
   },
   "current_release_982": {
-    "state": "ONE_AUTHORIZED_PUBLICATION_STARTED_OFFICIAL_COMPLETION_NOT_YET_OBSERVED",
-    "recorded_utc": "2026-12-28T21:38:04.505687+00:00",
+    "state": "CURRENT982_NEW_UI_FINISHED_EVENT_ORIGINAL_VERIFY_ONCE_STILL_RUNNING",
+    "recorded_utc": "2026-12-28T22:02:00.470055+00:00",
     "pins": {
       "D": "982f3b7492ab8863963275a6c98ec95ba4b556cd",
       "J": "9849058d6adee3ccbc99c2e92decf06c365c263e",
@@ -7243,10 +7243,11 @@
       "prepare": 1,
       "prepublish": 2,
       "publish_final_click": 1,
-      "verify": 0
+      "verify_started": 1,
+      "verify_finished": false
     },
     "live_current_release_acceptance": false,
-    "next_safe_action": "Monitor the one running publication. Do not click publish again or clear the lease. After newer explicit Deployment Succeeded, run original verify --url https://mezansalla.com once (its internal3 consecutive probes) and confirm statusinactive, retaining all raw streams and exact prepared identity.",
+    "next_safe_action": "Do not invoke verify again, republish, abort or clear the lease. Read the existing VERIFY01-RESULT.json/streams and Code Terminal3 until that one command ends; inspect its original result and status-after-verify. Preserve first outcome. UI literal-success qualification remains separate; no full completion or irreversible business action claim.",
     "excluded": [
       "PR2627 stock-PDF source",
       "PR2624 Qoyod WIP",
@@ -7359,7 +7360,7 @@
       "next_safe_action": "Run original prepare with Root actor only after fresh inactive/source checks, then original prepublish immediately before one authorized Republish. Preserve raw outputs and prepared identity; require newer literal Deployment Succeeded and original verify internal3 then inactive status."
     },
     "publication": {
-      "state": "ONE_AUTHORIZED_PUBLICATION_STARTED_OFFICIAL_COMPLETION_NOT_YET_OBSERVED",
+      "state": "NEW_UI_FINISHED_EVENT_ORIGINAL_VERIFIER_RUNNING_NOT_COMPLETION_ACCEPTED",
       "recorded_utc": "2026-12-28T21:38:04.505687+00:00",
       "actor": "AMASI-AI-MANAGEMENT-20261226-root",
       "prepared_at": "2026-12-28T21:32:14.860168+00:00",
@@ -7399,9 +7400,74 @@
         "platform_publish_number_not_completion_proof": true,
         "authority": "Direct human current publication authority verified before attempt"
       },
-      "original_verify_invocations": 0,
+      "original_verify_invocations": 1,
       "business_writes_or_worker_memory_ad_activation": 0,
-      "next_safe_action": "Monitor the one running publication. Do not click publish again or clear the lease. After newer explicit Deployment Succeeded, run original verify --url https://mezansalla.com once (its internal3 consecutive probes) and confirm statusinactive, retaining all raw streams and exact prepared identity."
+      "next_safe_action": "Do not invoke verify again, republish, abort or clear the lease. Read the existing VERIFY01-RESULT.json/streams and Code Terminal3 until that one command ends; inspect its original result and status-after-verify. Preserve first outcome. UI literal-success qualification remains separate; no full completion or irreversible business action claim.",
+      "UI_after_publish": {
+        "new_platform_id": "ed7f47c",
+        "new_event_after_refresh": "Deployment finished Dec 29, 12:49 AM",
+        "event_color_observed": "green",
+        "current_version_counter": 100,
+        "counter_qualification": "Overview lists at most100 entries; old83738de moved to99th while newed7f47c is current100th. The same counter is not completion proof.",
+        "literal_Deployment_Succeeded_observed": false,
+        "literal_requirement_not_relabelled_as_satisfied": true,
+        "runtime_logs_view": "Current runtime request logs only, not Cloud Build argv/transcript; raw business identifiers must not be copied to Git."
+      },
+      "original_verify_result": "RUNNING_NOT_YET_REPORTED"
+    },
+    "verify_running": {
+      "state": "CURRENT982_NEW_UI_FINISHED_EVENT_ORIGINAL_VERIFY_ONCE_STILL_RUNNING",
+      "recorded_utc": "2026-12-28T22:02:00.470055+00:00",
+      "UI": {
+        "new_platform_id": "ed7f47c",
+        "new_event_after_refresh": "Deployment finished Dec 29, 12:49 AM",
+        "event_color_observed": "green",
+        "current_version_counter": 100,
+        "counter_qualification": "Overview lists at most100 entries; old83738de moved to99th while newed7f47c is current100th. The same counter is not completion proof.",
+        "literal_Deployment_Succeeded_observed": false,
+        "literal_requirement_not_relabelled_as_satisfied": true,
+        "runtime_logs_view": "Current runtime request logs only, not Cloud Build argv/transcript; raw business identifiers must not be copied to Git."
+      },
+      "original_verify": {
+        "invocations": 1,
+        "owned_prepared_lease_matched_before_dispatch": [
+          "actor",
+          "release_id",
+          "deployment_git_sha",
+          "source_git_sha",
+          "prepared_at"
+        ],
+        "command": [
+          "python",
+          "-B",
+          "scripts/production_release_guard.py",
+          "verify",
+          "--url",
+          "https://mezansalla.com"
+        ],
+        "result_path": "/tmp/amasi-order2626-982f-release-79gf1dkb/VERIFY01-RESULT.json",
+        "started_marker": "/tmp/amasi-order2626-982f-release-79gf1dkb/VERIFY-STARTED-01.json",
+        "last_readonly_observation_utc": "2026-12-28T22:00:22.922821+00:00",
+        "result_exists": false,
+        "stdout_bytes": 0,
+        "stderr_bytes": 0,
+        "Code_Terminal3_foreground_python_observed": true,
+        "successful_internal_probes": "UNKNOWN_UNTIL_ORIGINAL_RESULT",
+        "lease_after_verify": "NOT_YET_OBSERVED",
+        "do_not_rerun_or_start_another_verifier": true
+      },
+      "gateway_health_during_publish": {
+        "ok": true,
+        "service": "mezan-mcp-gateway",
+        "environment": "production",
+        "access": "read-only",
+        "qoyod_network_access": false,
+        "server_time": "2026-12-28T21:44:53.653688+00:00",
+        "not_release_identity_or_financial_acceptance": true
+      },
+      "verification_runtime_or_lease_closure_acceptance": false,
+      "no_additional_publication": true,
+      "next_safe_action": "Do not invoke verify again, republish, abort or clear the lease. Read the existing VERIFY01-RESULT.json/streams and Code Terminal3 until that one command ends; inspect its original result and status-after-verify. Preserve first outcome. UI literal-success qualification remains separate; no full completion or irreversible business action claim."
     }
   }
 }

@@ -1,0 +1,54 @@
+{
+  "state": "CURRENT982_NEW_UI_FINISHED_EVENT_ORIGINAL_VERIFY_ONCE_STILL_RUNNING",
+  "recorded_utc": "2026-12-28T22:02:00.470055+00:00",
+  "UI": {
+    "new_platform_id": "ed7f47c",
+    "new_event_after_refresh": "Deployment finished Dec 29, 12:49 AM",
+    "event_color_observed": "green",
+    "current_version_counter": 100,
+    "counter_qualification": "Overview lists at most100 entries; old83738de moved to99th while newed7f47c is current100th. The same counter is not completion proof.",
+    "literal_Deployment_Succeeded_observed": false,
+    "literal_requirement_not_relabelled_as_satisfied": true,
+    "runtime_logs_view": "Current runtime request logs only, not Cloud Build argv/transcript; raw business identifiers must not be copied to Git."
+  },
+  "original_verify": {
+    "invocations": 1,
+    "owned_prepared_lease_matched_before_dispatch": [
+      "actor",
+      "release_id",
+      "deployment_git_sha",
+      "source_git_sha",
+      "prepared_at"
+    ],
+    "command": [
+      "python",
+      "-B",
+      "scripts/production_release_guard.py",
+      "verify",
+      "--url",
+      "https://mezansalla.com"
+    ],
+    "result_path": "/tmp/amasi-order2626-982f-release-79gf1dkb/VERIFY01-RESULT.json",
+    "started_marker": "/tmp/amasi-order2626-982f-release-79gf1dkb/VERIFY-STARTED-01.json",
+    "last_readonly_observation_utc": "2026-12-28T22:00:22.922821+00:00",
+    "result_exists": false,
+    "stdout_bytes": 0,
+    "stderr_bytes": 0,
+    "Code_Terminal3_foreground_python_observed": true,
+    "successful_internal_probes": "UNKNOWN_UNTIL_ORIGINAL_RESULT",
+    "lease_after_verify": "NOT_YET_OBSERVED",
+    "do_not_rerun_or_start_another_verifier": true
+  },
+  "gateway_health_during_publish": {
+    "ok": true,
+    "service": "mezan-mcp-gateway",
+    "environment": "production",
+    "access": "read-only",
+    "qoyod_network_access": false,
+    "server_time": "2026-12-28T21:44:53.653688+00:00",
+    "not_release_identity_or_financial_acceptance": true
+  },
+  "verification_runtime_or_lease_closure_acceptance": false,
+  "no_additional_publication": true,
+  "next_safe_action": "Do not invoke verify again, republish, abort or clear the lease. Read the existing VERIFY01-RESULT.json/streams and Code Terminal3 until that one command ends; inspect its original result and status-after-verify. Preserve first outcome. UI literal-success qualification remains separate; no full completion or irreversible business action claim."
+}
