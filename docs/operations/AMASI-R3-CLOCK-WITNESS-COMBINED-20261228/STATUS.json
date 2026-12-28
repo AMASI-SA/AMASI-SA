@@ -1,0 +1,10 @@
+{
+  "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "interaction_tests": "pending",
+  "next_safe_action": "Commit/push early two-path WIP, then append native interaction probes and run owned Mongo checks; no intent/B/app/guard.",
+  "original_new_cases": 37,
+  "phase": "WIP_COMPOSED_COMPONENTS_NOT_YET_TESTED",
+  "production_changed": false,
+  "source_branch": "codex/amasi-r3-clock-witness-combined-20261228",
+  "worktree": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-r3-clock-witness-combined-20261228\\AMASI-SA"
+}

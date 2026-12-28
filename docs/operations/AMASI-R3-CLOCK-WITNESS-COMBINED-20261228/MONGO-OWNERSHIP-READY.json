@@ -1,0 +1,11 @@
+{
+  "URI": "mongodb://127.0.0.1:27509/?replicaSet=nativeChargeRecovery",
+  "owner": "shared_memory",
+  "PID_observed": 51568,
+  "bind": "127.0.0.1",
+  "dbpath": "D:\\CodexTaskEvidence\\AMASI\\NATIVE_CHARGE_RECOVERY_20261227\\shared_memory\\mongo-native-27509",
+  "replicaSet": "nativeChargeRecovery",
+  "isWritablePrimary": true,
+  "version": "8.0.12",
+  "usage": "One pytest process, original fixture UUID databases only; no server/config/otherDB changes or shutdown"
+}

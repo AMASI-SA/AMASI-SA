@@ -1,0 +1,69 @@
+{
+  "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "baseD_two_blobs_exact_clock_base8b": true,
+  "base_tree": "9cb29e1376b03fb0f2381a6db14e51b5db7ba93e",
+  "candidate_requires_fresh_latest_production_reconciliation_before_A_B": true,
+  "clock_input": "fe107a42da8c8c47d2048800253d9ed822ef5a9b",
+  "diff_check_exit": 0,
+  "expected_only_paths": [
+    "backend/mezan_mcp/ai_ads_authority.py",
+    "backend/tests/test_mezan_mcp_ai_ads_authority.py"
+  ],
+  "input_blobs": {
+    "D": {
+      "backend/mezan_mcp/ai_ads_authority.py": {
+        "Git_blob": "b375f66fb3d19700b65a12aa922f8c0ed70479f1",
+        "bytes": 42744,
+        "sha256": "8f091f061c346b9cb01aef13d87b68cb0c10f585fb0161be08a3ee8681fc9b89"
+      },
+      "backend/tests/test_mezan_mcp_ai_ads_authority.py": {
+        "Git_blob": "59e3c2c67d39a8ac23ea1c127d6528e8df2c7739",
+        "bytes": 18721,
+        "sha256": "568ef7329bd7e12ea3e71d49ac867497129e95f83653bc4fa683c5ee7e9590f7"
+      }
+    },
+    "clock": {
+      "backend/mezan_mcp/ai_ads_authority.py": {
+        "Git_blob": "e54df6ae600312aa9ee079d116c2aec8edf5a057",
+        "bytes": 43515,
+        "sha256": "5e50c86b33e8aa335403b102bd3730df69906fe0e92b928b46929cc5ee8fa46d"
+      },
+      "backend/tests/test_mezan_mcp_ai_ads_authority.py": {
+        "Git_blob": "a98b5cf9a9f3f65cbc5db8ee121c7660bc19dd0a",
+        "bytes": 25182,
+        "sha256": "5d74e5e7a528de179700c0d4f770c4086d5aeca69801843dc20bd2bec9ef8adb"
+      }
+    },
+    "clock_base": {
+      "backend/mezan_mcp/ai_ads_authority.py": {
+        "Git_blob": "b375f66fb3d19700b65a12aa922f8c0ed70479f1",
+        "bytes": 42744,
+        "sha256": "8f091f061c346b9cb01aef13d87b68cb0c10f585fb0161be08a3ee8681fc9b89"
+      },
+      "backend/tests/test_mezan_mcp_ai_ads_authority.py": {
+        "Git_blob": "59e3c2c67d39a8ac23ea1c127d6528e8df2c7739",
+        "bytes": 18721,
+        "sha256": "568ef7329bd7e12ea3e71d49ac867497129e95f83653bc4fa683c5ee7e9590f7"
+      }
+    },
+    "witness": {
+      "backend/mezan_mcp/ai_ads_authority.py": {
+        "Git_blob": "20db21e201abd8fd5c72d8d29426f2ba190d40e7",
+        "bytes": 43127,
+        "sha256": "e2f52f4b89910bdf49277604f7567bd39aac036f2bb95396980269915eee5410"
+      },
+      "backend/tests/test_mezan_mcp_ai_ads_authority.py": {
+        "Git_blob": "537a0ca210364b5b85d94f3a018cea48ae299d84",
+        "bytes": 23057,
+        "sha256": "7422bbb8df4ede77a1a8d4984fe173d6d70144d6f0646dfe889bf827739fa01f"
+      }
+    }
+  },
+  "new_interaction_tests": "not yet added",
+  "original_heads_or_evidence_rewritten": false,
+  "runtime_replay": "Exact clock product blob over identicalD path, plus only the exact approved witness guard/indexed-sum block. Removing witness block returns byte-exact clock product.",
+  "runtime_sha256": "236f62f2bc2dba8403a308215dbc07f1f80fc171045c6fbe18dafba879fd2510",
+  "test_replay": "Exact append-only clock and witness deltas; all component test/helper ASTs preserved.37 original new cases retained.",
+  "test_sha256": "081ded23ee36d3a41065b0848fb3a18f6b168e7b4260cc48bfd67d5394227c42",
+  "witness_input": "9c2aa5193bdc3d87727ca23b013ed5dad75af3e6"
+}

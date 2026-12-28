@@ -1,0 +1,23 @@
+{
+  "all_outside_two_records_must_equal_D": true,
+  "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "branch": "codex/amasi-r3-clock-witness-combined-20261228",
+  "clock": "fe107a42da8c8c47d2048800253d9ed822ef5a9b",
+  "clock_RED": "ea2a4255ac1fae0b9fea0bf0e726ccbc77fc7eee",
+  "clock_base": "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
+  "future_A_B_candidate_requires_latest_production_reconciliation": true,
+  "input_commits": {
+    "D": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9 9cb29e1376b03fb0f2381a6db14e51b5db7ba93e 8b5569ae2e08ea9294215f5b9b6843aee44ed5a8 fca5c691189f9c5e70117a56cd1122a1452320dd",
+    "clock": "fe107a42da8c8c47d2048800253d9ed822ef5a9b f933a6fc53550ef53705d09dc478045b8d90aa92 ea2a4255ac1fae0b9fea0bf0e726ccbc77fc7eee",
+    "clock_RED": "ea2a4255ac1fae0b9fea0bf0e726ccbc77fc7eee 61f878ecdbf9f88fe4b145c9d8c54d6880643534 8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
+    "clock_base": "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8 074e915dbc3b06b60124e1eb3c7c72aba9111759 82c0f8a123b215d04ea5b9e2f2c7de4cef44c75f 6201a1d94773d77e9023e74ffce00217fb9f6bf3",
+    "witness": "9c2aa5193bdc3d87727ca23b013ed5dad75af3e6 5114ceb62f6ebdce9ecb4bd2101bf61a20bb7f50 6b009666e02cc2195068effa19837f82a2982dea",
+    "witness_RED": "6b009666e02cc2195068effa19837f82a2982dea 8236552aea069f7ca55743620e5d2febac9597bf 465bbdf65f34fec318e53338edc4eeaac5a3c1e9"
+  },
+  "origin_production_observed": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "store": "D:\\CodexTaskEvidence\\AMASI\\R3_CLOCK_WITNESS_COMBINED_20261228\\r11_port_after_guard\\source.git",
+  "task": "R3_CLOCK_WITNESS_COMBINED_20261228",
+  "witness": "9c2aa5193bdc3d87727ca23b013ed5dad75af3e6",
+  "witness_RED": "6b009666e02cc2195068effa19837f82a2982dea",
+  "worktree": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-r3-clock-witness-combined-20261228\\AMASI-SA"
+}

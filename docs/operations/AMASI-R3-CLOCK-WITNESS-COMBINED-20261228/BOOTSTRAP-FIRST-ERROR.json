@@ -1,0 +1,7 @@
+{
+  "tool_chunk": "6ed493",
+  "exception": "SyntaxError: unterminated raw string at trailing-backslash prefix assertion",
+  "stage": "Own bootstrap script compile, before any Git/repository/worktree operation",
+  "no_Git_source_or_production_mutation_before_parse_failure": true,
+  "correction": "Exact resolved parent Path comparison, without trailing raw backslash"
+}
