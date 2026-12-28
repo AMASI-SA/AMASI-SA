@@ -1,0 +1,88 @@
+{
+  "actual_execution_HEAD": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "cases": [
+    {
+      "first_failure_line": null,
+      "name": "test_disabled_worker_hook_does_not_access_database_or_change_native_task_list",
+      "state": "passed"
+    },
+    {
+      "first_failure_line": null,
+      "name": "test_failed_opt_in_initialization_preserves_native_tasks",
+      "state": "passed"
+    },
+    {
+      "first_failure_line": null,
+      "name": "test_real_runner_supervises_review_failure_and_drains_all_tasks",
+      "state": "passed"
+    },
+    {
+      "first_failure_line": "AssertionError: Native named Task has no owner/release-bound heartbeat proof",
+      "name": "test_r4_actual_task_native_owner_produces_one_bounded_proof_and_preserves_generic_heartbeat",
+      "state": "failed"
+    },
+    {
+      "first_failure_line": null,
+      "name": "test_r4_unbound_task_and_disabled_hook_never_invent_owner_proof",
+      "state": "passed"
+    },
+    {
+      "first_failure_line": "AttributeError: module 'mezan_ai_team_runtime' has no attribute 'saved_review_context'",
+      "name": "test_r4_actual_run_captures_immutable_context_without_requiring_optional_release[True]",
+      "state": "failed"
+    },
+    {
+      "first_failure_line": "AttributeError: module 'mezan_ai_team_runtime' has no attribute 'saved_review_context'",
+      "name": "test_r4_actual_run_captures_immutable_context_without_requiring_optional_release[False]",
+      "state": "failed"
+    },
+    {
+      "first_failure_line": "assert None is True",
+      "name": "test_r4_positive_native_observation_public_views_preserve_financials_and_private_boundaries[full]",
+      "state": "failed"
+    },
+    {
+      "first_failure_line": "assert None is True",
+      "name": "test_r4_positive_native_observation_public_views_preserve_financials_and_private_boundaries[financial_and_team]",
+      "state": "failed"
+    },
+    {
+      "first_failure_line": "fastapi.exceptions.HTTPException: 403: {'code': 'finance_mcp_decision_collection_denied'}",
+      "name": "test_r4_nested_collection_owner_release_fence_projection_and_aggregate_denial",
+      "state": "failed"
+    }
+  ],
+  "commit_qualification": "Same original product and literal executed test bytes, later committed after capture; not an assertion HEAD was fe5 during execution.",
+  "created_utc": "2026-12-28T06:32:31.570282+00:00",
+  "dotenv_attempts": 0,
+  "external_or_other_port_attempts": 0,
+  "limits": [
+    "Owned loopback Mongo8 replica and actual run context/public ASGI seams; native release fixture is synthetic, no signed deployment or actual worker-liveness proof.",
+    "Missing optional proof is truthful current unknown, this is enhancement RED not evidence a production worker failed.",
+    "Three original worker controls plus unbound/disabled negative passed;6 new-feature assertions fail with no collection/setup errors/skips."
+  ],
+  "native_UUID_database_count": 7,
+  "native_background_worker_or_production_activation": false,
+  "next": "Implement only approved4 runtime paths then focused GREEN, expand invariant/race/malformed/shared-budget cases and relevant original regressions.",
+  "no_foreign_or_unclean_UUID_database": true,
+  "original_product_files_changed": 0,
+  "result": {
+    "counts": {
+      "cases": 10,
+      "error": 0,
+      "failure": 6,
+      "passed": 4,
+      "skip": 0
+    },
+    "exit": 1,
+    "finished_utc": "2026-12-28T06:30:32.667825+00:00",
+    "fresh_pycache_prefix_never_created": true,
+    "source_unchanged_during_run": true,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "7df8e7d841fa2f5d0e1eda99a92206266e82022b284b6104519c4b5761816b40",
+    "wall_seconds": 16.670492000004742
+  },
+  "role": "ORIGINAL_OWN_NATIVE_RED_FEATURE_GAP",
+  "source_branch": "codex/amasi-r4-worker-liveness-source-20261228",
+  "test_commit_saved_after_capture": "fe5da432a76b2c200063950b1730a0f360e6137d"
+}

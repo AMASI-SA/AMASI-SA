@@ -1,0 +1,24 @@
+{
+  "files": [
+    {
+      "path": "RED-REPORT.json",
+      "bytes": 4029,
+      "sha256": "4dc6217e1da9379edbc1d51d44691dcfeb9d57af7e005f2d307c5a9adae53bdc"
+    },
+    {
+      "path": "RED-MANIFEST.json",
+      "bytes": 3302,
+      "sha256": "6cf5b8c0bdac7fa3f3f9499a901e95a19b0218d5e994a7e5e45d857ddb037cbf"
+    },
+    {
+      "path": "R4-OWN-NATIVE-RED-01.zip",
+      "bytes": 62692,
+      "sha256": "ccd89c9efbdf23a74d8c883e44a59d56a717571c02880503795ff3c276662c3b"
+    },
+    {
+      "path": "RED-SOURCE-COMMIT.json",
+      "bytes": 931,
+      "sha256": "f7db43e59d31c75fd53611df7b7b25e577e4dd73c5573053dafec3ba4b0d02ea"
+    }
+  ]
+}

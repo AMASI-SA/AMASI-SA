@@ -1,0 +1,100 @@
+{
+  "files": [
+    {
+      "path": "MONGO-OWNERSHIP-OBSERVED.json",
+      "bytes": 351,
+      "sha256": "004bfa17f76bd3b3d27709a08e18c645dd418cd7952bcc09527a8807d0774ff6"
+    },
+    {
+      "path": "native_test_launcher.py",
+      "bytes": 4318,
+      "sha256": "9461fd0900e6bbdc141808325c0fb28857b016e79b09440e2256ac7f61d57562"
+    },
+    {
+      "path": "RED-01/AUDIT.json",
+      "bytes": 3181,
+      "sha256": "7fb72cbed52701e478db4c6fba21f0d2170771b972b1d3b3f8488e94cf988b92"
+    },
+    {
+      "path": "RED-01/NATIVE-SERVICE.json",
+      "bytes": 155,
+      "sha256": "f81136f0bed70d098d0bfec137bb550119cd46ced107755436cf1b3a0befe9bf"
+    },
+    {
+      "path": "RED-01/pytest.xml",
+      "bytes": 4550,
+      "sha256": "b7199fba4268031e57d0e8e243346a3129ea21abd0b0e40f67e1a66fe03f2b6a"
+    },
+    {
+      "path": "RED-01/RESULT.json",
+      "bytes": 484,
+      "sha256": "e8a1b96742363b195fb01c924e9d7821b606b0cb661ab00e18cdc380ac2ee2d9"
+    },
+    {
+      "path": "RED-01/START.json",
+      "bytes": 3888,
+      "sha256": "eba314b9d039ce26c8dab92a0738785a64d3f60ea442b65a20a6a7f776a7e801"
+    },
+    {
+      "path": "RED-01/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "RED-01/stdout.txt",
+      "bytes": 5486,
+      "sha256": "7df8e7d841fa2f5d0e1eda99a92206266e82022b284b6104519c4b5761816b40"
+    },
+    {
+      "path": "RED-01/tested-source/ads_decision_sources.py",
+      "bytes": 19311,
+      "sha256": "10fb4e7f8ad57d52810973f09954661782d8a201c9fa5336de45d2181ecd149b"
+    },
+    {
+      "path": "RED-01/tested-source/ai_executive.py",
+      "bytes": 23132,
+      "sha256": "32a3fbd7c129360ef8943a145293f86818a7829334ba1df78abea15156e9b8cd"
+    },
+    {
+      "path": "RED-01/tested-source/background_worker_runner.py",
+      "bytes": 5800,
+      "sha256": "3f2d401b1f24d6e5f504bd6488a3a624034e94398531532d222b6922dd656234"
+    },
+    {
+      "path": "RED-01/tested-source/mezan_ai_team_runtime.py",
+      "bytes": 30352,
+      "sha256": "4b57e2a8f9e4c28f28a73faf59da06d43b211a87ff850661e106f2a164aeedad"
+    },
+    {
+      "path": "RED-01/tested-source/test_mezan_ai_team_runtime.py",
+      "bytes": 46657,
+      "sha256": "e1cb4f104e18717e831fd7037b2370555710121f929d5c54277123a2a1fcd937"
+    },
+    {
+      "path": "RED-01/tested-source/test_mezan_ai_team_worker_hook.py",
+      "bytes": 7156,
+      "sha256": "525fc3b493d54ff330e42ac5e2a5fd8bf7cffd823786e376cd15cc1a5b7c6dbd"
+    },
+    {
+      "path": "RED-01/tested-source/test_mezan_mcp_ai_executive.py",
+      "bytes": 39163,
+      "sha256": "3dec40a234058850f047406f74fe431c1f9f70d10088ea2c5ea6ea64d11533c9"
+    },
+    {
+      "path": "RED-SOURCE-COMMIT.json",
+      "bytes": 931,
+      "sha256": "f7db43e59d31c75fd53611df7b7b25e577e4dd73c5573053dafec3ba4b0d02ea"
+    },
+    {
+      "path": "RED-TESTS-ONLY.patch",
+      "bytes": 10855,
+      "sha256": "b4d0442a1ef2e91ff87741998703b38d1b7477f47ef6be127f4b5b7886d0c43b"
+    },
+    {
+      "path": "run_tests.py",
+      "bytes": 4298,
+      "sha256": "297f5eb6b0e7b793fb54f6384df3d2e3a4f9616f9919fe2ed84761efbdd52c2e"
+    }
+  ],
+  "role": "Original own native RED, no product patch"
+}

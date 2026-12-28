@@ -1,0 +1,27 @@
+{
+  "created_utc": "2026-12-28T06:31:51.437647+00:00",
+  "source_RED_test_commit": "fe5da432a76b2c200063950b1730a0f360e6137d",
+  "source_base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "changed_paths": [
+    "backend/tests/test_mezan_ai_team_worker_hook.py",
+    "backend/tests/test_mezan_ai_team_runtime.py",
+    "backend/tests/test_mezan_mcp_ai_executive.py"
+  ],
+  "product_edits": 0,
+  "RED_counts": {
+    "cases": 10,
+    "failure": 6,
+    "error": 0,
+    "skip": 0,
+    "passed": 4
+  },
+  "original_definition_bodies_unchanged": {
+    "backend/tests/test_mezan_ai_team_worker_hook.py": 3,
+    "backend/tests/test_mezan_ai_team_runtime.py": 33,
+    "backend/tests/test_mezan_mcp_ai_executive.py": 31
+  },
+  "no_dotenv_external_or_foreign_DB": true,
+  "UUID_cleanup_verified": true,
+  "state": "RED_FEATURE_GAP_NOT_IMPLEMENTED",
+  "no_native_background_process_or_production_activation": true
+}
