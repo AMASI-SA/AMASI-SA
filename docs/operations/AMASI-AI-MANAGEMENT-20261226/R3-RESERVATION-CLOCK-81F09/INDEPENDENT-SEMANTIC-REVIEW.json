@@ -1,0 +1,222 @@
+{
+  "verdict": "QUALIFIED_INDEPENDENT_SCOPED_SEMANTIC_PASS_NO_MATERIAL_FINDING",
+  "utc": "2026-12-28T23:41:43.914022+00:00",
+  "PR": 2628,
+  "head": "81f09d4ac38a36f14dea657eaca84f1eb7de776d",
+  "tree": "0de285f0116a529d48344c60a859cff32a33a766",
+  "sole_parent": "982f3b7492ab8863963275a6c98ec95ba4b556cd",
+  "worktree_frozen_head_and_clean_status_original_reads": true,
+  "runtime_diff": "8 changed runtime lines:7 additions and1 removal within reserve_native_action, including comments/docstring; no other runtime function changes.",
+  "source_composition": {
+    "head": "81f09d4ac38a36f14dea657eaca84f1eb7de776d",
+    "base": "982f3b7492ab8863963275a6c98ec95ba4b556cd",
+    "tree": "0de285f0116a529d48344c60a859cff32a33a766",
+    "base_records": 7711,
+    "head_records": 7712,
+    "changed_paths": [
+      "backend/mezan_mcp/ai_ads_authority.py",
+      "backend/tests/test_mezan_mcp_ai_ads_authority.py",
+      "docs/operations/AMASI-AI-RESERVATION-CLOCK-20261229/STATUS.json"
+    ],
+    "unchanged_base_records": 7709,
+    "only_runtime_definition_changed": [
+      "reserve_native_action"
+    ],
+    "all_other_runtime_AST_including_helpers_imports_constants_exact": true,
+    "existing_test_definitions_AST_preserved": 44,
+    "new_tests": [
+      {
+        "name": "test_reservation_clock_protocol_denies_late_admission",
+        "line": 770,
+        "instances": 8,
+        "parameters": [
+          {
+            "parameter": "boundary",
+            "values": [
+              "budget_stale",
+              "riyadh_day"
+            ]
+          },
+          {
+            "parameter": "seam",
+            "values": [
+              "accounts",
+              "load",
+              "cas_retry",
+              "cas_committed"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "test_reservation_clock_protocol_preserves_explicit_time",
+        "line": 787,
+        "instances": 4,
+        "parameters": [
+          {
+            "parameter": "seam",
+            "values": [
+              "accounts",
+              "load",
+              "cas_retry",
+              "cas_committed"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "test_reservation_clock_protocol_denies_late_reserved_refresh",
+        "line": 798,
+        "instances": 6,
+        "parameters": [
+          {
+            "parameter": "boundary",
+            "values": [
+              "budget_stale",
+              "riyadh_day"
+            ]
+          },
+          {
+            "parameter": "seam",
+            "values": [
+              "accounts",
+              "cas_retry",
+              "cas_committed"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "test_reservation_clock_protocol_same_execution_and_terminal_replay_stay_read_only",
+        "line": 813,
+        "instances": 1,
+        "parameters": []
+      },
+      {
+        "name": "test_reservation_clock_protocol_missing_evidence_still_denies",
+        "line": 827,
+        "instances": 1,
+        "parameters": []
+      },
+      {
+        "name": "test_reservation_clock_protocol_defensive_zero_needs_no_budget",
+        "line": 836,
+        "instances": 2,
+        "parameters": [
+          {
+            "parameter": "action",
+            "values": [
+              "pause",
+              "reduce_budget"
+            ]
+          }
+        ]
+      },
+      {
+        "name": "test_reservation_clock_protocol_existing_shared_cap_is_not_per_agent",
+        "line": 845,
+        "instances": 1,
+        "parameters": []
+      }
+    ],
+    "new_test_instances": 23,
+    "physical_GitLF_qualification": [
+      {
+        "path": "backend/mezan_mcp/ai_ads_authority.py",
+        "GitLF_bytes": 44473,
+        "GitLF_sha256": "461d43ff7de60faee138d698dc9a9a03ca129ef1b4832377ffb4cae2d9e3f929",
+        "physical_bytes": 45341,
+        "physical_sha256": "9d0dfcc5308517992713ee81ab21d1992eaecc17a385753769802fc26c4b2a28",
+        "physical_CRLF_to_GitLF_exact": true
+      },
+      {
+        "path": "backend/tests/test_mezan_mcp_ai_ads_authority.py",
+        "GitLF_bytes": 45491,
+        "GitLF_sha256": "22a894aa756a878e4b1aa17e83d72fb46676940b2d65e1778b4da15d5f8a14e6",
+        "physical_bytes": 46348,
+        "physical_sha256": "ce42488d2d109ef13929e34db52bb4f0ac6813e6e292462b472ab30e7868e799",
+        "physical_CRLF_to_GitLF_exact": true
+      }
+    ],
+    "release_intent_record_exact": true
+  },
+  "specification_review": [
+    {
+      "requirement": "Fresh time after awaited budget/accounts and control load",
+      "evidence": "reserve599\u2013615: entry day is captured once; _verified_budget261\u2013265 validates full immutable evidence/accounts, then _load is awaited and _recheck725\u2013737 samples _now and revalidates permit, active policy, grant, same day and observation age before any claim branch.",
+      "verdict": "PASS_STATIC"
+    },
+    {
+      "requirement": "New acknowledged CAS cannot return late admission",
+      "evidence": "reserve669\u2013671 calls unchanged clock helper after acknowledged true CAS. Exceptions propagate without rollback, refund or dispatch; durable reserved claim remains conservative. Failed CAS loops and receives a fresh check after the next load.",
+      "verdict": "PASS_STATIC"
+    },
+    {
+      "requirement": "Reserved idempotent refresh rechecks and retains uncertainty",
+      "evidence": "reserve616\u2013631 retains identity/day guards and exactly one existing claim. Observation refresh/native_permit CAS is followed by fresh helper check630. Late error does not remove the claim, change its original day or mark dispatch. Terminal replay remains read-only.",
+      "verdict": "PASS_STATIC"
+    },
+    {
+      "requirement": "Expiry/day boundary strictness",
+      "evidence": "Unchanged helper725\u2013737 reuses _validate_permit273\u2013302 (aware native/FX observation0<=age<90, expiry>now), _require_active356\u2013362 and _grant_for365\u2013373 (policy/grant expiry), then exact entry Riyadh day and budget age0<=age<90. No rebase to a new day or old proof.",
+      "verdict": "PASS_STATIC"
+    },
+    {
+      "requirement": "Defensive actions retain zero/evidence semantics",
+      "evidence": "DEFENSIVE_ACTIONS and _validate_permit remain exact. pause/reduce_budget/create_paused still require zero commitment and native authorization; create_paused verification remains required. They skip only monetary observation freshness, not permit/policy/grant/day validity. No budget evidence is invented.",
+      "verdict": "PASS_STATIC"
+    },
+    {
+      "requirement": "No authority, money reducer, owner/query/CAS formula or scope weakening",
+      "evidence": "Only reserve_native_action AST changes. All classes/constants/queries/activation/collector hooks/native final fence/claim summary/halala and exposure formulas remain exactly the base AST. Public claims still native_dispatch_authorized=false; final native fence remains mandatory. Owner+sequence CAS stays unchanged.",
+      "verdict": "PASS_STATIC"
+    },
+    {
+      "requirement": "Useful regression tests with honest evidence level",
+      "evidence": "Seven new parameterized tests expand to23 cases:8 delayed admission+4 explicit-clock+6 delayed reserved replay+1 terminal/idempotency+1 absent evidence+2 zero defensive+1 shared global cap. Tests use real reserve/_verified_budget/_load/_cas against a storage boundary double; time/budget reduction is not mirrored in a fake reducer.",
+      "verdict": "PASS_STATIC_TEST_DESIGN_NOT_EXECUTION"
+    }
+  ],
+  "quality_and_security_review": "No concrete introduced regression, authority bypass, over-spend formula change, unbound owner/CAS write, double reservation or early native dispatch grant found in this bounded static patch review.",
+  "findings": [],
+  "risks_and_limits": [
+    {
+      "topic": "Explicit now override",
+      "assessment": "Existing trusted internal now=timestamp seam intentionally stays fixed, as four new controls assert. Wall-clock advancement claims apply to production/default now=None, not an explicitly supplied fixed test clock. No public now parameter is added by this patch.",
+      "blocking": false
+    },
+    {
+      "topic": "Acknowledged late reservation",
+      "assessment": "An exception can occur after a real write was acknowledged; reservation/refresh remains committed. That is deliberate conservative behavior, not a transactional rollback or refund. Callers must continue treating it as no dispatch authorization. Final fence and public claim flags remain unchanged.",
+      "blocking": false
+    },
+    {
+      "topic": "Race boundary",
+      "assessment": "CAS binds owner and previous sequence. Reusing previous row after acknowledged CAS does not freshly reread a later revoke; it rechecks clocks only, matching existing final-fence semantics. Reservation return never authorizes provider dispatch; require_native_write still revalidates state/revision/accounts before claiming dispatch. No global atomic clock/writer exclusion is claimed.",
+      "blocking": false
+    },
+    {
+      "topic": "Test scope",
+      "assessment": "New23 are deterministic protocol/storage-double cases, not native Mongo CAS, provider delivery, actual activation or hardSAR15000 proof. Direct reserve native/grant/authority expiry thresholds are statically inherited through the unchanged helper; the new parametrizations specifically exercise stale-budget/day seams. Existing native suite/Root23 run/current107 authority CI are separate provenance owned by Root/CI collector, not independently executed here.",
+      "blocking": false
+    },
+    {
+      "topic": "Source and deployment",
+      "assessment": "Source81f sole parent982 was independently read locally; no remote production freshness, merge/publication/activation/collector readiness is asserted. Third changed path is the required task continuity STATUS only, with release intent unchanged.",
+      "blocking": false
+    }
+  ],
+  "authorship": "Reviewer is not the author of this81f patch; prior authority-source composition/review and inherited helper/R11/Snap work are disclosed and not presented as new independent execution evidence.",
+  "author_report_sha256": "3881a9e84396dd7f5f0aa9d784cba98599d5b6287b2bd93004955b911a529f0f",
+  "reported_external_execution_context": "Root reports independent23 protocol pass; current nativeCI1472 includes authority107=23newprotocol+84existing. Shared owns current original CI capture. This semantic review makes no new CI/Native execution claim.",
+  "method_qualifications": "METHOD-QUALIFICATIONS.json retains read-only missing guessed hook path and first physical-vs-GitLF assumption refusal; canonical captured Git blobs and CRLF-normalized/AST equality establish exact Source, with no Source/file edits or fetching.",
+  "reviewer_activity": {
+    "tests_or_Source_SDK_native_or_client_or_provider_execution": 0,
+    "Code_guard_release_business_actions": 0,
+    "Git_writes_or_Source_edits": 0,
+    "read_only_Git_show_diff_tree_status_calls": "Saved original streams only; no lazy fetch"
+  },
+  "next": "Root may use this bounded semantic review with separately captured current-head CI. No merge/publication/activation or R1 source acceptance is granted by this report.",
+  "initial_private_report_sha256": "939a3290c0a88797b93b3999a891d89e551d1ab40d129d6ec911c9cc009d0374",
+  "annotation_correction": "Initial private report used an incorrect additions count in one descriptive string. Exact saved diff is7+/1-; all semantics, checks, limits and findings unchanged. Initial report retained."
+}

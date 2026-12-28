@@ -1,0 +1,12 @@
+{
+  "state": "ROOT_ORIGINAL_CI_ARCHIVE_AND_FOCUS_XML_VERIFIED",
+  "source": "81f09d4ac38a36f14dea657eaca84f1eb7de776d",
+  "bytes": 1602022,
+  "sha256": "be8218a28236c6e93b09c16356760a91e1e6fbced4ccb143d0729cf179e6dffb",
+  "CRC_members": 87,
+  "hash_rows": 86,
+  "nested_artifact_ZIPs_CRC": 4,
+  "main_XML1472_includes_authority107": true,
+  "not_per_case_native_wire_or_unique_global_test_proof": true,
+  "no_test_rerun_or_native_or_provider_call": true
+}

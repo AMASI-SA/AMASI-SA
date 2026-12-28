@@ -1,0 +1,39 @@
+{
+  "state": "EXACT81F09_ALL12_CI_SUCCESS_AND_INDEPENDENT_SEMANTIC_REVIEW_CLOSED_DRAFT_NOT_DEPLOYED",
+  "source": "81f09d4ac38a36f14dea657eaca84f1eb7de776d",
+  "PR": 2628,
+  "draft": true,
+  "workflow_attempt1_success": 12,
+  "jobs": {
+    "success": 24,
+    "skipped": 6
+  },
+  "checks": {
+    "success": 25,
+    "skipped": 6
+  },
+  "required4_success": true,
+  "native_AMASI": {
+    "run": 52407141409,
+    "job": 162109857552,
+    "main1472_includes_authority107": true,
+    "authority107": {
+      "new_protocol": 23,
+      "preexisting_direct_db_fixture": 83,
+      "preexisting_schema_only": 1
+    },
+    "other_XML_case_observations": [
+      33,
+      20,
+      93
+    ],
+    "not_additive_subsets_or_global_unique_case_claim": true
+  },
+  "collector_report_sha256": "9563a2040894b2c70bfc1a0db0b3fbd96461cc189c36b674a404a870fffc448e",
+  "semantic_peer_sha256": "e78eb056eee28b756171b1ce2de8b7f2cf7fea4a408a0d38e581d5f3d1a4bcf9",
+  "Root_original_archive": "87CRC86hash and4nestedZIPCRC exact; Source0metadata reader01 keyerror qualified, no CI rerun.",
+  "production_changed": false,
+  "hard_combined_delivery_cap_proven": false,
+  "activation": false,
+  "next_safe_action": "Keep Draft source frozen; compose with independently reviewed R1 source for the next unified source/CI/native preparation. No merge into production or publish/activation without a new concrete release handoff."
+}

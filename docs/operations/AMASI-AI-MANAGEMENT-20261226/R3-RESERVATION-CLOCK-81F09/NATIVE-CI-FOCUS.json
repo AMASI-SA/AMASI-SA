@@ -1,0 +1,127 @@
+{
+  "source": "81f09d4ac38a36f14dea657eaca84f1eb7de776d",
+  "run": 52407141409,
+  "attempt": 1,
+  "job": 162109857552,
+  "status": "success",
+  "actual_literal_checkout": [
+    {
+      "command_line": 130,
+      "value_line": 131,
+      "sha": "81f09d4ac38a36f14dea657eaca84f1eb7de776d"
+    }
+  ],
+  "job_all_steps_success": true,
+  "artifact": {
+    "id": 18096739152,
+    "bytes": 31083,
+    "sha256": "d222cc164667fe364e3d67693c3d6c58668353ad6a3cbb820e9fb1063102c9bd",
+    "API_digest_size_head_run_exact": true,
+    "CRC": true
+  },
+  "XML": [
+    {
+      "member": "amasi-ai-contracts.xml",
+      "bytes": 253651,
+      "sha256": "5fd055c62f4b75329ece00af4490426dfe897011b0b4fe482938ec313479311e",
+      "testcase_nodes": 1472,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "header_tests_sum": 1472
+    },
+    {
+      "member": "amasi-fee-contracts.xml",
+      "bytes": 6439,
+      "sha256": "1747d748fc326e8711e78cad900341f86e38b132f67ceda61b803af5bfebdd58",
+      "testcase_nodes": 33,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "header_tests_sum": 33
+    },
+    {
+      "member": "amasi-owner-navigation.xml",
+      "bytes": 3290,
+      "sha256": "87fc4892106317dacb79313262a11a254599e2fe377f0d2ee69af1c07457658a",
+      "testcase_nodes": 20,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "header_tests_sum": 20
+    },
+    {
+      "member": "amasi-native-inventory.xml",
+      "bytes": 16648,
+      "sha256": "56bc365253f51973043b9a05ef7d7db1bc8548388646b08a817bd2367bfb5076",
+      "testcase_nodes": 93,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "header_tests_sum": 93
+    }
+  ],
+  "full4XML_testcase_observations": 1618,
+  "not_unique_or_additive_subsets": true,
+  "duplicate_classname_name_observations": 0,
+  "main_suite_nodes": 1472,
+  "authority_subset": {
+    "total": 107,
+    "new_protocol": 23,
+    "preexisting": 84,
+    "preexisting_direct_db_fixture": 83,
+    "preexisting_schema_only": 1,
+    "new23_IDs_equal_exact_committed_local23_identity_not_pass_transfer": true
+  },
+  "quiet_original_lines": [
+    {
+      "line": 502,
+      "text": "2026-12-28T23:26:09.7877084Z 1472 passed, 5 warnings in 339.50s (0:05:39)"
+    },
+    {
+      "line": 521,
+      "text": "2026-12-28T23:26:11.2854420Z 33 passed in 0.63s"
+    },
+    {
+      "line": 540,
+      "text": "2026-12-28T23:26:17.1443305Z 20 passed in 5.43s"
+    },
+    {
+      "line": 560,
+      "text": "2026-12-28T23:26:32.3019710Z 93 passed in 14.59s"
+    }
+  ],
+  "configured_Mongo_version_and_no_conftest_original_anchors": {
+    "Mongo": [
+      {
+        "line": 364,
+        "kind": "configured_mongo8.0.26"
+      },
+      {
+        "line": 390,
+        "kind": "configured_mongo8.0.26"
+      },
+      {
+        "line": 391,
+        "kind": "configured_mongo8.0.26"
+      },
+      {
+        "line": 429,
+        "kind": "configured_mongo8.0.26"
+      }
+    ],
+    "no_conftest": [
+      442,
+      443,
+      503,
+      504,
+      522,
+      523,
+      541,
+      542
+    ]
+  },
+  "not_independent_per_case_DB_wire_or_binary_hash_proof": true,
+  "collector_is_patch_author_not_semantic_peer": true,
+  "no_dispatch_rerun_source_change_or_credential_read": true
+}

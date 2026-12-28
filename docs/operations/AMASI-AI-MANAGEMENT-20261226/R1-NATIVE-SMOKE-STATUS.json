@@ -1,6 +1,6 @@
 {
-  "state": "QUALIFIED_N19_LOCAL_SOURCE_SCOPE_CONTRACT_FAILURE_2PASS_1FAIL_18NOTRUN_OWNED_LIFECYCLE_CLOSED",
-  "recorded_utc": "2026-12-28T23:26:48.654971+00:00",
+  "state": "FRESH982_R1_MINIMUM_ARRAY_SCOPE_REPAIR_PURE46_GREEN_SOURCE_CHECKPOINT_PENDING_NATIVE21_NOT_RUN",
+  "recorded_utc": "2026-12-28T23:57:45.285930+00:00",
   "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
   "tree": "36ca1d08b6126df1facbbdd7705f7be8b900a4d3",
   "excluded_from_current_release_B": true,
@@ -41,7 +41,7 @@
     "originals_preserved_no_blind_retry": true,
     "public_custody_commit": "50ba92a454118573058f69e85ea16e37af5bff29"
   },
-  "next_safe_action": "After this failure checkpoint is remotely confirmed/logged, implement minimum _item_relation regression/fix in an isolated task branch preserving current production source. Root and independent review then fresh source/pins/plan/unused namespace/decision/checkpoint must precede any full21 run. Old CALL02/namespace are consumed; never retry/resume them. Current982 publish/verify remain complete and are not repeated.",
+  "next_safe_action": "Finish independent actual code review/source commit, then combine source with verified81f09 before fresh native source/plan/unused namespace/pins/Rootdecision/peer/checkpoint/RUN. Preserve all old79input pins/oracles; no existingservice reuse or oldCALL02 retry.",
   "local_case_scope": {
     "replica": [
       "N01",
@@ -735,5 +735,25 @@
     "Source_repair_authorized_by_Root_after_this_checkpoint": true,
     "new_native_attempt_authorized": false,
     "next_safe_action": "After this failure checkpoint is remotely confirmed/logged, implement minimum _item_relation regression/fix in an isolated task branch preserving current production source. Root and independent review then fresh source/pins/plan/unused namespace/decision/checkpoint must precede any full21 run. Old CALL02/namespace are consumed; never retry/resume them. Current982 publish/verify remain complete and are not repeated."
+  },
+  "fresh982_array_scope_pure_repair": {
+    "state": "FRESH982_R1_MINIMUM_ARRAY_SCOPE_REPAIR_PURE46_GREEN_SOURCE_CHECKPOINT_PENDING_NATIVE21_NOT_RUN",
+    "branch": "codex/mezan-r1-native-array-scope",
+    "base": "982f3b7492ab8863963275a6c98ec95ba4b556cd",
+    "writer_report_sha256": "30ae284237e24d72c5d5d4bb552df0ca2d0cea2693d252fea1bb9395f96b3628",
+    "genuine_RED": "5FAIL41PASS",
+    "same46_GREEN": "46PASS/0FAILERRORSKIP,3native fixtures deselected",
+    "Root_independent_same46": {
+      "exit": 0,
+      "seconds": 9.520553300040774,
+      "stdout_sha256": "0aca142375be059e41b327bc0d8f545dc2c3431d31ed97992101a37d2442a432",
+      "XML_sha256": "8b0a13c8fbbe73c8e33ce0d0baf56dcfdb0e72adf3a9b37bdc30281ce287d5a4",
+      "source_unchanged": true,
+      "not_additive92_unique_tests": true
+    },
+    "old0b_native_failure_and_qualified_reply_retention_preserved": true,
+    "no_new_native_attempt_authorized": true,
+    "next_source_recipe_private_sha256": "85f01884a4f9914bb46128eb08c7e47a595ad1739322db51f38c4fa60c2e7758",
+    "next_safe_action": "Finish independent actual code review/source commit, then combine source with verified81f09 before fresh native source/plan/unused namespace/pins/Rootdecision/peer/checkpoint/RUN. Preserve all old79input pins/oracles; no existingservice reuse or oldCALL02 retry."
   }
 }

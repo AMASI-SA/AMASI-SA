@@ -1,0 +1,8 @@
+{
+  "state": "ROOT_METADATA_READER01_KEYERROR_NOT_SOURCE_OR_CI_TEST_FAILURE",
+  "tool_chunk": "0d44a6",
+  "cause": "Reader assumed files key; actual manifest uses records.",
+  "original_transcript_retained": true,
+  "separately_saved_original_streams": false,
+  "repair": "Reader02 checks observed records schema; no source/test/CI rerun."
+}
