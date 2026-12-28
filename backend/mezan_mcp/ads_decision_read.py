@@ -61,7 +61,9 @@ def descriptors(factory):
          "Scaling requires complete profit, attribution, inventory and unified spending evidence.", {**period, **page}),
         ("mezan_ai_executive_dashboard", "AMASI executive decision dashboard",
          "Start here for a compact native financial, advertising, stock and team-status summary. Follow detailed tool links and coverage gaps. "
-         "Unknown net profit/forecast/cash capacity never authorizes expansion or an experiment.", {**period, **page}),
+         "Unknown net profit/forecast/cash capacity never authorizes expansion or an experiment. "
+         "Optional financial_and_team returns financial and team summaries with advertising/stock details explicitly not requested.",
+         {**period, **page, "view": {"type": "string", "enum": ["full", "financial_and_team"], "default": "full"}}),
     ]
     result = []
     for name, title, description, properties in specs:
@@ -145,6 +147,46 @@ def product_rows(facts, args, products):
     return rows
 
 
+def _financial_and_team_sections(period, previous, arguments):
+    """Presentation metadata only; canonical financial/team readers own all numbers."""
+    detail = {"period": "custom", "from_date": period["from_date"], "to_date": period["to_date"],
+              "compare_previous": bool(arguments.get("compare_previous"))}
+    if previous is not None:
+        detail.update(comparison_from_date=previous["from_date"], comparison_to_date=previous["to_date"])
+    page = {**detail, "limit": arguments.get("limit", 10), "offset": arguments.get("offset", 0)}
+
+    def not_requested(tool, values):
+        return {"requested": False, "status": "not_requested", "complete": False,
+                "detail_tool": tool, "detail_arguments": dict(values)}
+
+    selected = {**not_requested("mezan_ads_decision_dashboard", page), "items": None, "total_entities": None}
+    campaigns = {**not_requested("mezan_campaign_profitability", page), "read_only": True,
+        "currency": "SAR", "timezone": "Asia/Riyadh", "level": "campaign",
+        "period": {"from": period["from_date"], "to": period["to_date"]},
+        "items": None, "total_entities": None, "next_offset": None, "page_complete": False,
+        "attribution_coverage": None, "unknown_is_zero": False}
+    inventory = {**not_requested("mezan_inventory_availability", page), "items": None,
+        "snapshot_complete": False, "snapshot_generation": None, "availability_proven": False,
+        "unknown_is_zero": False}
+    budget = {**not_requested("mezan_ads_budget_monitor", {}), "total_spend_sar": None,
+        "remaining_sar": None, "daily_cap_sar": None, "platforms": None, "alerts": None,
+        "budgets": None, "unknown_is_zero": False}
+    unavailable_lists = ("most_profitable_products", "loss_making_products", "scale_eligible_campaigns",
+                         "budget_wasting_campaigns", "missing_cost_products", "profitability_opportunities")
+    coverage = {name: not_requested("mezan_ads_decision_dashboard", page) for name in unavailable_lists}
+    coverage.update(selected_period_decision=selected, campaigns=not_requested("mezan_campaign_profitability", page),
+        inventory=not_requested("mezan_inventory_availability", page), budget=not_requested("mezan_ads_budget_monitor", {}))
+    return {"view": "financial_and_team", "complete": False, "authority_granted_by_this_view": False,
+        "source_consistency": "native_mongo_read_only_snapshot;campaign_inventory_details:not_requested",
+        "executive_source_consistency": "financial_and_saved_context:caller_owner_bound_snapshot;campaign_inventory_details:not_requested;no_live_provider_reads",
+        "selected_period_decision": selected, "campaigns": campaigns, "inventory": inventory, "budget": budget,
+        **dict.fromkeys(unavailable_lists), "section_availability": coverage,
+        "scale_gate": "complete_actual_profit_attribution_stock_current_hourly_spend_and_current_commitment_catalogue;proposal_still_requires_native_authority",
+        "scale_readiness": {"requested": False, "status": "not_requested", "eligible_to_scale": None,
+                            "authority_granted_by_this_view": False},
+        "detail_arguments": {"sales_and_profit": detail, "advertising": page, "inventory": dict(page)}}
+
+
 async def invoke(raw_db, name, principal, arguments):
     if name not in NAMES:
         raise ValueError("Unknown decision tool")
@@ -201,11 +243,16 @@ async def invoke(raw_db, name, principal, arguments):
                         result.update(await inventory_availability(raw_db, db, owner, principal, arguments, period, products, facts))
                         result["next_offset"] = arguments.get("offset", 0) + limit if more else None
                     else:
-                        selected_dashboard = await dashboard(raw_db, db, owner, principal, arguments, period, facts)
-                        result.update(selected_dashboard)
-                        if executive:
+                        if executive and arguments.get("view") == "financial_and_team":
                             result.update(await executive_summary(db, owner, principal, facts=all_facts, source_gaps=issues,
-                                clock=period["now"], release=release, selected_dashboard=selected_dashboard))
+                                clock=period["now"], release=release, selected_dashboard=None))
+                            result.update(_financial_and_team_sections(period, previous, arguments))
+                        else:
+                            selected_dashboard = await dashboard(raw_db, db, owner, principal, arguments, period, facts)
+                            result.update(selected_dashboard)
+                            if executive:
+                                result.update(await executive_summary(db, owner, principal, facts=all_facts, source_gaps=issues,
+                                    clock=period["now"], release=release, selected_dashboard=selected_dashboard))
                     if arguments.get("compare_previous"):
                         if executive:
                             old, old_issues = facts_in_period(all_facts, previous), issues
@@ -226,6 +273,9 @@ async def invoke(raw_db, name, principal, arguments):
                                     rising.append({"product_id": row["product_id"], "sku": row["sku"], "variant_id": row["variant_id"],
                                         "current_confirmed_units": row["quantity"], "previous_confirmed_units": prior["quantity"]})
                             result["rising_products"] = sorted(rising, key=lambda row: row["previous_confirmed_units"] - row["current_confirmed_units"])[:5]
+                    if executive and arguments.get("view") == "financial_and_team" and arguments.get("compare_previous"):
+                        # Product detail is not requested; retain actual order/quantity comparisons above.
+                        result["comparison"]["products"] = None
                     if issues:
                         result["source_gaps"] = issues
                         result["complete"] = False

@@ -530,17 +530,25 @@ async def _performance(db, owner, period, accounts, settings, level, arguments, 
             for arg, field in (("campaign_id", "campaign_id"), ("group_id", "ad_squad_id"), ("ad_id", "ad_id")):
                 if arguments.get(arg):
                     query[field] = arguments[arg]
-            rows = await _read(db, SNAP_HOURS, owner, query)
-            for row in rows:
-                identity = {"campaign_id": row.get("campaign_id") or (row.get("external_id") if level == "campaign" else None),
-                            "ad_group_id": row.get("ad_squad_id"), "ad_id": row.get("ad_id")}
-                key = _entity_key(platform, aid, identity, level)
-                if not key:
-                    continue
-                bucket = result.setdefault(key, [])
-                rate = _rate(account, settings, row.get("currency"))
-                bucket.append({**row, "_rate": rate, "_point": _instant(row.get("hour_start_utc")),
-                               "_coverage": (row.get("coverage") or {}).get("status") == "complete"})
+            # A dense week can exceed the per-read cap even when every day
+            # fits. Keep the same snapshot, shared budget and row guard for
+            # each disjoint window; never page by dropping source facts.
+            point, cutoff = start, min(end, now)
+            while point < cutoff:
+                window_end = min(point + timedelta(days=1), cutoff)
+                rows = await _read(db, SNAP_HOURS, owner, {**query,
+                    "hour_start_utc": {"$gte": point, "$lt": window_end}})
+                for row in rows:
+                    identity = {"campaign_id": row.get("campaign_id") or (row.get("external_id") if level == "campaign" else None),
+                                "ad_group_id": row.get("ad_squad_id"), "ad_id": row.get("ad_id")}
+                    key = _entity_key(platform, aid, identity, level)
+                    if not key:
+                        continue
+                    bucket = result.setdefault(key, [])
+                    rate = _rate(account, settings, row.get("currency"))
+                    bucket.append({**row, "_rate": rate, "_point": _instant(row.get("hour_start_utc")),
+                                   "_coverage": (row.get("coverage") or {}).get("status") == "complete"})
+                point = window_end
         elif platform == "meta" and level == "campaign":
             query = {"ad_account_id": aid, "date": {"$gte": first, "$lte": last}}
             if arguments.get("campaign_id"):
