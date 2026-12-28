@@ -1,0 +1,14 @@
+{
+  "files": [
+    {
+      "bytes": 24793,
+      "path": "RAW-DELIVERY-VERIFIED-ADDENDUM.json",
+      "sha256": "58c41692475c1da28cec0308c555b506551c53107d9e57181108d22915603a1d"
+    },
+    {
+      "bytes": 4768,
+      "path": "FINAL-HANDOFF.json",
+      "sha256": "0d2e7de785c53b32546481b1e5926b803db0ccef6d54e8b6851b384a21b0fdfa"
+    }
+  ]
+}

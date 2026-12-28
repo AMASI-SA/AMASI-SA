@@ -1,0 +1,99 @@
+{
+  "B_Host_Code_native_owner_or_publication_accepted": false,
+  "SourceCI_raw": {
+    "branch": "codex/amasi-a23-source-ci-evidence-20261228",
+    "bytes": 23617716,
+    "git_commit": "9f469bbb68507b899851f0c32d22b0237348a2e1",
+    "git_tree": "db2a0f9ed20ab09d5c28f147b2d6e79fafb562fa",
+    "manifest_rows": 1099,
+    "original_nested_ZIPs": 35,
+    "outer_members": 1100,
+    "parts": 46,
+    "prefix": "docs/operations/AMASI-A23-ORIGINAL-SOURCECI-20261228/",
+    "receipt_sha256": "4dc08cb6123ff92531e14127389d8b7ee76fd33768f5a52f54e76fe7c227a607",
+    "remote_readback_complete": true,
+    "sha256": "a2d0b76d6a7616a455e66b2f5db2ba3a8446c54c84c086c66c385b4fcaa14a93"
+  },
+  "canonical_candidate_input": {
+    "JSON_bytes": 1795097,
+    "JSON_sha256": "3cbfbff3efd507f2c6a504a6d755179741e15c7cc64f957ec7de941786137964",
+    "RG": "rg5-e12e0ceebe007455d889c1c5efa61e5a5946c9b315cf775d26504828fc2f2a05",
+    "artifact": 18063295608,
+    "independent_input_peer": "e4acea0ec40060cfc3150f3006267becf76c3553",
+    "job": 161831237693,
+    "qualification": "INPUT_ONLY; all3643 OID/mode/manifest bindings,3611 body rehashes and32 unavailable cached bodies explicitly qualified; no loader/build rerun or oldCI transfer",
+    "run": 52325626680
+  },
+  "current_SourceCI": {
+    "XML_FES": [
+      0,
+      0,
+      0
+    ],
+    "XML_case_instances": 20954,
+    "XML_files": 15,
+    "XML_header_difference": 505,
+    "actual_checkouts": {
+      "LITERAL_SOURCE_EXACT_TREE": 17,
+      "NO_EXECUTION_LOG_PROOF_PENDING_OR_SKIPPED": 6,
+      "PR_MERGE_OR_OTHER_TREE_EQUIVALENT_NOT_LITERAL_SOURCE": 18
+    },
+    "all_attempt1": true,
+    "annotation_levels": {
+      "warning": 37
+    },
+    "annotations": 37,
+    "artifact_ZIPs": 17,
+    "checks": {
+      "skipped": 6,
+      "success": 36
+    },
+    "current_acquisition_errors": 0,
+    "direct_logs_equal_original_runZIP": 35,
+    "jobs": {
+      "skipped": 6,
+      "success": 35
+    },
+    "new_current_A4_XML_nodes": 75,
+    "new_current_R4_XML_nodes": 57,
+    "quiet_skips_deselection_and_sourceBootstrap_vs_Host_qualifications": "All retained in frozen FINAL-RISK and raw originals",
+    "required4": true,
+    "run_ZIPs": 18,
+    "workflow_conclusions": {
+      "success": 18
+    },
+    "workflow_count": 18
+  },
+  "first_transport_and_observer_failures": "Composition identity/drift/path/promisor/privacy/401/ref422 plus current metadata CRLF normalization are retained separately; they are not current SourceCI execution failures. Correct successors use new commits and exact byte verification.",
+  "independent_current_SourceCI_peer": "de9d71d221e21a47f1d024931d94b8158302f3f1",
+  "next_safe_action": "Root reviews the closed qualified SourceCI/input layers and fresh current production/source lineage before deciding later reconciliation or a new intent-only B. Actual B Host/native Code and concrete owner publication approval remain separate; do not reuse old A6/B acceptance or assume production still equals the last observed EC pin.",
+  "no_environment_identity_or_auth_or_guard_or_source_policy_changes": true,
+  "no_provider_MCP_model_paid_business_DB_worker_or_application_operations": true,
+  "phase": "SOURCE_FROZEN_REMOTE_EXACT_ORIGINAL_SOURCECI_PEER_AND_RAW_CUSTODY_CLOSED",
+  "production_changed_by_this_task": false,
+  "recorded_utc": "2026-12-28T16:24:22.377547+00:00",
+  "repository": "AMASI-SA/AMASI-SA",
+  "source": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+  "source_PR": 2623,
+  "source_PR_URL": "https://github.com/AMASI-SA/AMASI-SA/pull/2623",
+  "source_branch": "codex/amasi-after-stock-receipts-source-20261228",
+  "source_composition_metadata_commit": "3bd5e2379deab649c59cecb618d0777789f519ce",
+  "source_composition_public_subset_raw_remote": false,
+  "source_composition_raw_qualification": "Separate sealed D archive/public subset remained local at this handoff; not represented as part of the current SourceCI raw Git mirror.",
+  "source_fresh_remote_exact": true,
+  "source_reconciliation": {
+    "current_EC_intent_unchanged": true,
+    "empty_source_intent_full_history_after_EC": true,
+    "full_tree_index_records": 7709,
+    "old_A7_staged_bf45_and_first_failures_preserved": true,
+    "other_EC_records_preserved": 7691,
+    "protected_paths": 14,
+    "protected_roles": 17,
+    "source18_exact_reviewed_A6": true,
+    "sparse_physical_literal_files": 35
+  },
+  "source_sole_parent": "ec1c0e62de825a292f2e156717ec5b3f61449630",
+  "source_tree": "ee791a9b2ad314245796f16daafe98df8c0b3f80",
+  "source_worktree": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-amasi-after-stock-receipts-source-20261228\\AMASI-SA",
+  "task": "AFTER_STOCK_RECEIPTS_A23_ORIGINAL_SOURCECI_20261228"
+}
