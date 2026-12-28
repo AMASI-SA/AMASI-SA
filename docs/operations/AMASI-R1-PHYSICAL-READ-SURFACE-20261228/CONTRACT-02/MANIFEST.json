@@ -1,0 +1,36 @@
+{
+  "scope": "R1_CONTRACT_WIP_ONLY_NO_IMPLEMENTATION",
+  "source": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+  "files": [
+    {
+      "path": "CONTRACT-WIP-02.json",
+      "bytes": 10033,
+      "sha256": "3eed784ce7492fc883be092e65525cc918b222436585084b5cb178f627448464"
+    },
+    {
+      "path": "R1-READ-SURFACE-CONTRACT-RAW-02.zip",
+      "bytes": 98490,
+      "sha256": "ecec0546b2fe38db139f800fddb7bd60df2f4133e77f8c1f4c9389650abf5208"
+    },
+    {
+      "path": "RAW-MANIFEST.json",
+      "bytes": 3939,
+      "sha256": "2f409ef96bf1aa76807f20d417a7b4f13edf8adade331225174a1d047f698e5d"
+    },
+    {
+      "path": "REPORT.json",
+      "bytes": 1857,
+      "sha256": "93ad4c54e8a0fd92e4c15a3cb8481304e006d92a754e2d2633a2ea05c82ec052"
+    },
+    {
+      "path": "SOURCE-PINS.json",
+      "bytes": 3027,
+      "sha256": "3438200b02fabaa65c63e91d47f8e8db9671d526351c106aa2a06593150abafc"
+    },
+    {
+      "path": "STATUS.json",
+      "bytes": 381,
+      "sha256": "63ce0689187d3f04b42c5f8f52cada7e636c4926fa43dcdba8c98d5b01151055"
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "state": "SOURCE_ONLY_CONTRACT_WIP_NOT_IMPLEMENTED",
+  "source": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+  "product_edits": 0,
+  "worktree_created": false,
+  "tests_run": 0,
+  "native_or_live_calls": 0,
+  "next": "Focused original-source RED FakeDB; product scope review before expansion. Interrupt immediately for actual B review.",
+  "contract": "CONTRACT-WIP-02.json"
+}

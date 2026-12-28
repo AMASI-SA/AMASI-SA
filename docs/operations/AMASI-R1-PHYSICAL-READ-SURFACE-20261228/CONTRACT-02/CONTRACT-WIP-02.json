@@ -1,0 +1,140 @@
+{
+  "schema_version": 1,
+  "state": "SOURCE_ONLY_CONTRACT_WIP_NOT_IMPLEMENTED",
+  "inspection_source": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+  "inspection_base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "reuse": {
+    "prior_plan_commit": "a5d87bf129b64caf073a2c2a022d71a07ef57c6d",
+    "prior_plan_path": "docs/operations/AMASI-R1-AMS11889-ORIGINAL-READ-PLAN-20261228/READ-PLAN.json",
+    "root_surface_check": "R1-READ-SURFACE-SOURCE-CHECK.json",
+    "existing_public_chain": [
+      "gateway tools/call with request raw_db",
+      "finance_read.invoke(mezan_inventory_snapshot)",
+      "inventory_read.read_ready",
+      "finance_read.authorize + release_identity + existing inventory generation fences"
+    ],
+    "reason_for_extension": "Current status/items expose only saved generation/pages. Strict narrow native product/location/receipt/count witness surface is absent; excluded native GETs still build indexes, scan broadly or return unrelated bodies. This is a missing read feature, not a proven inventory or business-data defect."
+  },
+  "proposed_public_delta": {
+    "tool_count_change": 0,
+    "existing_tool": "mezan_inventory_snapshot",
+    "section_addition": "product_evidence",
+    "selectors": {
+      "exactly_one_of": [
+        "sku",
+        "product_id"
+      ],
+      "variant_id": "Optional exact native variant, required to disambiguate a product with multiple native variants",
+      "expected_generation": "Required existing original generation; never invented",
+      "identifier_shape": "Reuse existing bounded literal product identifier contract; no regex/query/pipeline supplied by caller"
+    },
+    "defaults_unchanged": [
+      "status",
+      "items",
+      "offset",
+      "limit",
+      "existing response shapes outside opt-in section"
+    ],
+    "semantics": "Diagnostic structural reasons only; no quantity computation, stock guarantee, repair or available-to-sell authority."
+  },
+  "proposed_owned_paths": [
+    "backend/mezan_mcp/inventory_read.py",
+    "backend/mezan_mcp/inventory_evidence_read.py (new thin diagnostic helper)",
+    "backend/tests/test_mezan_mcp_inventory_snapshot.py (existing registered module)"
+  ],
+  "excluded_paths": [
+    "finance_read.authorize/security/gateway permission logic",
+    "operational_inventory_projection producer/eligibility/compiler",
+    "stocktake/receipt/warehouse writers",
+    "Root docs/A6/B/release intent/current PRs"
+  ],
+  "reader_contract": {
+    "handle": "Only authenticated request raw_db; reuse its existing client/session for a read-only snapshot. No MongoClient/AsyncMongoClient/Motor creation, env URI, server/startup import or service bootstrap.",
+    "authorization": "Original finance+inventory flags and both original scopes. Same explicit owner from finance_read.authorize before reads and at close; no email/tenant-label/native-alias inference.",
+    "tenant_fences": "Every native query includes user_id=authorized owner. Derived pages/meta use exact owner_id and original canonical keys. No global query or other-owner fallback.",
+    "release_and_generation": "Original verified release; requested generation must equal current valid ready generation. Validate canonical saved page keys/checksums/rows with original helpers and lower bounds from prior plan. Fresh release/owner/ready recheck after awaits; drift/expiry is rejection, no merging generations.",
+    "native_snapshot": "Native witness reads share one existing request-client read-only Mongo snapshot. Native current evidence and saved inventory observed_at remain separate observations; no shared revision or causal producer-defect inference.",
+    "reuse_bounds": {
+      "deadline_seconds": 15,
+      "max_time_ms_per_native_query": 500,
+      "shared_budget": "Original DecisionDatabase row/byte admission and cancellation/close behavior; smaller diagnostic caps only",
+      "product_docs_with_sentinel": 2,
+      "variant_ids_after_header_cap": 8,
+      "locations_with_sentinel": 3,
+      "accepted_locations": 2,
+      "items_per_location": 8,
+      "receipt_headers_with_sentinel": 5,
+      "accepted_receipt_headers": 4,
+      "canonical_page_headers_with_sentinel": 6,
+      "accepted_canonical_pages": 5,
+      "selected_page_headers_with_sentinel": 3,
+      "accepted_selected_pages": 2,
+      "max_selected_page_bytes_total": 1048576,
+      "max_other_projected_bytes_total": 262144
+    },
+    "native_collections": [
+      "mezan_products_v2",
+      "warehouse_locations",
+      "warehouse_locations_warehouses",
+      "mezan_inventory_receipts_v2",
+      "mz2_inventory_stocktakes only from exact inventory_adjustment receipt source witness"
+    ],
+    "query_policy": "Fixed owner-bound same-element product/variant predicates and native receipt all-status/adoption reference shape from original _inventory_evidence_queries contract. No full _load_inventory_evidence/projection/build_once/service execution. Stocktake follows exact _id owner/source-line witness only; no guessed alias, similar count or list-wide scan.",
+    "privacy": "Use bounded shape/header projections before nested arrays; no names/free text/specifications/notes/audit/customer/order data or images. Actual native keys remain internal and never copied into public diagnostic result. No loss of existing redaction or resource admission.",
+    "eligibility_limit": "Lossy header/item projections never enter full eligibility or cost compiler. A needed omitted proof yields deeper_native_proof_required, not missing-source-evidence or ineligibility.",
+    "ambiguity": "Duplicate/malformed IDs, foreign/unbound references, parent/other-variant rows, absent/partial proofs, sentinel/cap/timeout keep unknown or original fail-closed error. No first-row or color/order-based choice.",
+    "native_factory": {
+      "location": "Private helper in inventory_evidence_read.py; no mutation of DecisionDatabase allowlist or methods",
+      "returns": "Only fixed named read operations returning bounded data/proof; never raw_db, a generic collection, cursor, find/aggregate API, query or projection builder",
+      "operation_names": [
+        "catalog_header",
+        "catalog_variants",
+        "canonical_page_headers",
+        "selected_page_headers",
+        "selected_page_contents",
+        "location_headers",
+        "location_items",
+        "warehouse_headers",
+        "receipt_headers",
+        "linked_stocktake_header",
+        "linked_stocktake_line"
+      ],
+      "operation_policy": "Each operation fixes its collection, owner predicate, fields, max row limit/sentinel and maxTimeMS; caller supplies only previously validated typed linked IDs. No arbitrary query/field/collection/pipeline.",
+      "budget_reuse": "Use the existing DecisionDatabase row/byte/deadline accounting and DecisionCursor cancellation/close behavior internally. The generic DecisionDatabase and its NATIVE_COLLECTIONS stay unchanged."
+    },
+    "late_fences": "Recheck original generation/release and remaining deadline after awaits and before any positive structural result. Stable saved generation is not atomicity of current native witnesses or equivalence to their observation times.",
+    "linked_IDs": "Read native location/item/receipt/stocktake only via exact source identity/crosswalk and linked IDs proved by preceding bounded steps; missing link returns unknown/reason. No global warehouse/count/receipt scans or alias guess.",
+    "partial_positive": "Original financial source_capacity/read_timeout and authorization failures propagate unchanged; any sentinel/truncation/ambiguous witness stops that branch without positive coverage, quantity or partial proof promotion."
+  },
+  "result_contract": {
+    "allowed": "read_only, current release, original generation/observed_at, native read snapshot time, structural counts/shape flags/reason enums and diagnostic scope completion",
+    "not_allowed": "Raw IDs, quantities/costs, customer/free text or provider tokens; source_current/revision/coverage/authority claims inferred from structural success",
+    "unknown_is_zero": false,
+    "physical_quantities": "Not computed or promoted by this reader; existing null quantities remain unknown. No-match or completed diagnostic enumeration is not zero business stock or physical coverage.",
+    "reason_categories": [
+      "catalog_identity_unresolved",
+      "selected_variant_unresolved",
+      "saved_observation_not_ready_or_changed",
+      "canonical_page_scope_incomplete",
+      "selected_snapshot_rows_absent",
+      "native_item_scope_unproven",
+      "native_receipt_header_unproven",
+      "native_stocktake_link_unproven",
+      "native_and_saved_observations_not_equivalent",
+      "deeper_native_proof_required"
+    ],
+    "completion": "Separate diagnostic_enumeration_complete from inventory_coverage_proven. The latter is never granted by this diagnostic."
+  },
+  "evidence_plan": {
+    "RED": "Two small original public-seam FakeDB cases: new product_evidence request should expose the structural result but original gateway rejects unsupported selector/section; an unchanged status control remains valid. Authorization/release seams are synthetic and explicitly qualified; no native DB/client.",
+    "GREEN": "Focused FakeDB public seam proves positive structure plus owner/foreign/duplicate/missing/variant/page/generation/release/deadline/byte/sentinel failures and zero writers/clients/provider/producer calls. Existing status/items and scope tests remain unchanged and pass.",
+    "limits": "Pure/FakeDB is not native Mongo query-expression/transaction execution, Linux CI, live data proof or deployment."
+  },
+  "continuity": {
+    "priority": "Yield immediately for Root actual B freeze review; no A6/B/source edits or tests during that review.",
+    "next": "Publish this contract. Prepare focused original-source RED FakeDB only; await Root scope review before widening product source. Yield immediately for actual B review.",
+    "production_changed": false
+  },
+  "contract_revision": 2,
+  "supersedes": "CONTRACT-WIP-01.json"
+}

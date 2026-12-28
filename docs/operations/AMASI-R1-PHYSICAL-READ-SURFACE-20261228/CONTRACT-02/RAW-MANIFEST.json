@@ -1,0 +1,121 @@
+{
+  "scope": "R1_CONTRACT_WIP_ONLY_NO_IMPLEMENTATION",
+  "source": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+  "files": [
+    {
+      "path": "REPORT.json",
+      "bytes": 1857,
+      "sha256": "93ad4c54e8a0fd92e4c15a3cb8481304e006d92a754e2d2633a2ea05c82ec052"
+    },
+    {
+      "path": "STATUS.json",
+      "bytes": 381,
+      "sha256": "63ce0689187d3f04b42c5f8f52cada7e636c4926fa43dcdba8c98d5b01151055"
+    },
+    {
+      "path": "CONTRACT-WIP-01.json",
+      "bytes": 8201,
+      "sha256": "d90370d7b5df9e1cd28c202d29d9a74ed60a4070b95b973ed131a9024b0550d4"
+    },
+    {
+      "path": "CONTRACT-WIP-02.json",
+      "bytes": 10033,
+      "sha256": "3eed784ce7492fc883be092e65525cc918b222436585084b5cb178f627448464"
+    },
+    {
+      "path": "SOURCE-PINS.json",
+      "bytes": 3027,
+      "sha256": "3438200b02fabaa65c63e91d47f8e8db9671d526351c106aa2a06593150abafc"
+    },
+    {
+      "path": "ACQUIRE-SOURCE-01.py",
+      "bytes": 1951,
+      "sha256": "6443d16e2bf640cfdba729d11b4c4ea952cb183038e02ea8bc10c07fb4860b7e"
+    },
+    {
+      "path": "ACQUIRE-SOURCE-02.py",
+      "bytes": 2035,
+      "sha256": "a3124e84bf5224cc78ebdab9816c1f4911894b7d6915e151e57547c788cfe57a"
+    },
+    {
+      "path": "ACQUISITION-01-CLASSIFICATION.json",
+      "bytes": 283,
+      "sha256": "d8412e83477f30fe627b69b5ee2570263a57577a2875ba063ba2057f70eade44"
+    },
+    {
+      "path": "ACQUIRE-02-GIT-COMMANDS.json",
+      "bytes": 5948,
+      "sha256": "cff7e63cdb330e1d95e2803a6e7aab4fd717b4318e08b91eb441e8429b9bae39"
+    },
+    {
+      "path": "ACQUIRE-GIT-COMMANDS.json",
+      "bytes": 5948,
+      "sha256": "cff7e63cdb330e1d95e2803a6e7aab4fd717b4318e08b91eb441e8429b9bae39"
+    },
+    {
+      "path": "prior-plan/MANIFEST.json",
+      "bytes": 755,
+      "sha256": "56bdb434e77ac7a254e4f8846ada1c915c83e84266ed2f516e25690cb3ad6945"
+    },
+    {
+      "path": "prior-plan/READ-PLAN.json",
+      "bytes": 19057,
+      "sha256": "53cf6b4339007a6b8e667d74fd3ab4d4b3a53cbd9107ea09dfc9858a07d3e092"
+    },
+    {
+      "path": "prior-plan/SOURCE-REFERENCES.json",
+      "bytes": 1490,
+      "sha256": "2a40df65b33404f29c1d8e399d9c79694e95209d51126a652edb93abf3ab78ef"
+    },
+    {
+      "path": "prior-plan/STATUS.json",
+      "bytes": 376,
+      "sha256": "c1524bf527488b6c3f04d7abeb46a96fd9bd89e4728b8a27b02d855fa092a7e4"
+    },
+    {
+      "path": "root-inputs/R1-AMS11889-READ-PLAN-ROOT-REVIEW.json",
+      "bytes": 2240,
+      "sha256": "5d01773325b387e056fc3274c36b8caf6522381fad83123b5a8abbbaa4170fc0"
+    },
+    {
+      "path": "root-inputs/R1-READ-SURFACE-SOURCE-CHECK.json",
+      "bytes": 3602,
+      "sha256": "1a118855eea37d2bb688832db9354bc061064e44a161cb3cc0421ee05a633949"
+    },
+    {
+      "path": "source/backend/fulfillment_v2_routes.py",
+      "bytes": 160050,
+      "sha256": "8ee71bafcde102257a51756d46897e87afb6da74d2392c050528215e28ed8d0a"
+    },
+    {
+      "path": "source/backend/mezan_mcp/ads_decision_read.py",
+      "bytes": 21610,
+      "sha256": "6bd6e66f4e029db97fa993b589d38ebd0d02dd53f2b62621e28073573c7d7a73"
+    },
+    {
+      "path": "source/backend/mezan_mcp/ads_decision_sources.py",
+      "bytes": 19821,
+      "sha256": "8538684c65cb156f6be2bd5a03b1bcee80757b492ba457bd17b0f6c96413c5cd"
+    },
+    {
+      "path": "source/backend/mezan_mcp/gateway.py",
+      "bytes": 25401,
+      "sha256": "3b1ebef55e5589376e770fa827936a2ac1afcb8819b3fffaab7149c0ab1101ee"
+    },
+    {
+      "path": "source/backend/mezan_mcp/inventory_read.py",
+      "bytes": 23915,
+      "sha256": "5ad7582ad41e62a259227a24775ec1635d614d4035b4c7feafb0402e947e1214"
+    },
+    {
+      "path": "source/backend/mezan_mcp/security.py",
+      "bytes": 18132,
+      "sha256": "669a3c157374698cc35ae2b13528a57a3a8ee1f85d3894b3820dfd5595600a83"
+    },
+    {
+      "path": "source/backend/operational_inventory_projection.py",
+      "bytes": 25535,
+      "sha256": "fa0d102e31d325556be2acc528ff9b98d3918223b6eff0f5892ef70017c8a8de"
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "state": "CONTRACT_CHECKPOINT_ONLY_NO_PRODUCT_IMPLEMENTATION",
+  "inspection_source": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+  "prior_closed_plan": "a5d87bf129b64caf073a2c2a022d71a07ef57c6d",
+  "result": "Existing request-scoped status/items reader is trusted but has no bounded current native witness diagnostic. Proposed opt-in section only, with a closed operation/field factory and existing budgets; no new tool or stock engine.",
+  "contract": "CONTRACT-WIP-02.json",
+  "contract_sha256": "3eed784ce7492fc883be092e65525cc918b222436585084b5cb178f627448464",
+  "proposed_runtime_paths": 2,
+  "source_and_worktree_edits": 0,
+  "live_DB_Code_provider_client_calls": 0,
+  "tests_executed": 0,
+  "unmodified_invariants": [
+    "Original scopes/flags/owner authorization",
+    "Default/status/items and tool count",
+    "Original generic DecisionDatabase allowlist",
+    "Producer/stocktake/receipt/eligibility/cost logic and stored quantities",
+    "A6/B/release intent/Root ownership"
+  ],
+  "source_only_basis": [
+    "inventory_read:334..431 original authorize/release/generation/status/items",
+    "finance_read.invoke:188..193 original request-db dispatch",
+    "ads_decision_sources:21..33 collections and37..198 owner/budget/cursors",
+    "operational_inventory_projection:49..81 identity and234+ row eligibility",
+    "fulfillment_v2_routes:202..216 exact native receipt query shape",
+    "Root READ-SURFACE-SOURCE-CHECK exclusions remain constraints"
+  ],
+  "not_claimed": [
+    "Native item absence, production inventory defect or business zero",
+    "Implemented/RED/GREEN/native query correctness/CI/deployment",
+    "Current DB binding or any owner authorization beyond synthetic future test seams"
+  ],
+  "next": "Focused original-source RED FakeDB; product scope review before expansion. Interrupt immediately for actual B review."
+}
