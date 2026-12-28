@@ -1,0 +1,35 @@
+{
+  "files": [
+    {
+      "path": "B3-STRUCTURAL-DERIVED.json",
+      "bytes": 3055,
+      "sha256": "0e7e95d03097cc704d46373d626943980b24b61215ac10cecd299513f27c2faa"
+    },
+    {
+      "path": "B3-STRUCTURE-01.stderr",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "B3-STRUCTURE-01.stdout",
+      "bytes": 2831,
+      "sha256": "22d5c43e708a16c66db23b3a219a96a8cd7ff636c99971f300424fd9597a2d0a"
+    },
+    {
+      "path": "REPORT.json",
+      "bytes": 3042,
+      "sha256": "f87bee1112868c94bf2f5f996ae48659c967bfda494cf901ce85ed09534496b9"
+    },
+    {
+      "path": "review_B3_structure.py",
+      "bytes": 5029,
+      "sha256": "ab92965d148a37683d86aa5a0a48b4c786e8ef8c6e57599c7a388cb99c2d826a"
+    },
+    {
+      "path": "STATUS.md",
+      "bytes": 139,
+      "sha256": "6c7e9550fc81f93c99fa7e3ca6564bda987b9d89c96cd9b1f94e2925083aef3a"
+    }
+  ],
+  "REPORT_SHA256": "f87bee1112868c94bf2f5f996ae48659c967bfda494cf901ce85ed09534496b9"
+}
