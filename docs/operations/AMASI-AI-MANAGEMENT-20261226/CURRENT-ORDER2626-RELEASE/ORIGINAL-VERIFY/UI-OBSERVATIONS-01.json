@@ -1,0 +1,13 @@
+{
+  "state": "RETROSPECTIVE_UI_OBSERVATION_NOT_PLATFORM_API_BODY",
+  "new_platform_id": "ed7f47c",
+  "new_event": "Deployment finished Dec 29, 12:49 AM",
+  "green_new_event_observed": true,
+  "literal_Deployment_Succeeded_observed": false,
+  "baseline_platform_id": "83738de",
+  "baseline_became_99th_after_new_current_version": true,
+  "final_publish_changes_clicks": 1,
+  "current_version_counter_observed": 100,
+  "counter_limit_reason": "NOT_ESTABLISHED",
+  "domain": "https://mezansalla.com"
+}

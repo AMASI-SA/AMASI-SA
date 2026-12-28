@@ -1,0 +1,17 @@
+{
+  "argv": [
+    "python",
+    "-B",
+    "scripts/production_release_guard.py",
+    "prepublish"
+  ],
+  "exit": 0,
+  "started_utc": "2026-12-28T21:34:50.090737+00:00",
+  "finished_utc": "2026-12-28T21:34:54.573442+00:00",
+  "stdout_bytes": 333,
+  "stdout_sha256": "bef5b2df66d5d0196ae8a2dbf11746f08fe1e2380f14251281fb03d963cb6371",
+  "stderr_bytes": 0,
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "prepared_D": "982f3b7492ab8863963275a6c98ec95ba4b556cd",
+  "prepared_RG": "rg5-45da53fcfea37e30246251f88ff4fb8359eb6433a766a41785df9bc419f342c2"
+}

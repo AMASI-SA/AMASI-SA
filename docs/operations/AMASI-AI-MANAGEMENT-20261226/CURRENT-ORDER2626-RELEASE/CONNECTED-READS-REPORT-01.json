@@ -1,0 +1,88 @@
+{
+  "state": "CURRENT_CONNECTED_READS_SCOPED_PASS_NOT_FULL_RELEASE_OR_FINANCIAL_COMPLETENESS",
+  "observed_source": "ba2c586f1e83e7a7c7a5f4822fd46393f1b83a07",
+  "observed_runtime_release_id": "rg5-45da53fcfea37e30246251f88ff4fb8359eb6433a766a41785df9bc419f342c2",
+  "operational_merge_D_not_returned_by_these_tools": true,
+  "read_calls": 9,
+  "all_returned_without_tool_error": true,
+  "all_bound_to_current_runtime_identity": true,
+  "finance": {
+    "manifest_available": true,
+    "balance_status_ready_and_current_for_its_revision": true,
+    "parties_page_returned": 1,
+    "summaries_page_returned": 1,
+    "large_native_audit_pages_returned": 2,
+    "rows_per_page": 1,
+    "cursor_forwarded_opaque_without_offset": true,
+    "same_revision_across_pages": true,
+    "returned_offsets": [
+      0,
+      1
+    ],
+    "next_offset_after_second": 2,
+    "total_native_audit_count_unknown": true,
+    "selected_page_content_verified": true,
+    "whole_native_root_verified": false,
+    "complete_aggregate": false,
+    "native_logical_state_verified": false,
+    "financial_coverage_complete": false,
+    "production_beyond100000_cursor_boundary": "NOT_RUN"
+  },
+  "inventory": {
+    "status_and_bound_generation_items_returned": true,
+    "items_page_rows": 1,
+    "observation_complete": true,
+    "snapshot_complete": true,
+    "source_current": null,
+    "data_complete": false,
+    "cost_coverage_incomplete": true,
+    "entire_catalogue_or_target_gold_silver_mapping_not_proved": true
+  },
+  "performance": {
+    "observed_connector_elapsed_ms": [
+      {
+        "name": "finance_manifest",
+        "elapsed_ms": 4168
+      },
+      {
+        "name": "inventory_status",
+        "elapsed_ms": 3503
+      },
+      {
+        "name": "finance_balances_status",
+        "elapsed_ms": 2053
+      },
+      {
+        "name": "finance_large_audit_first_page",
+        "elapsed_ms": 2977
+      },
+      {
+        "name": "inventory_status_for_items",
+        "elapsed_ms": 2445
+      },
+      {
+        "name": "inventory_items_page",
+        "elapsed_ms": 2612
+      },
+      {
+        "name": "finance_audit_cursor_page2",
+        "elapsed_ms": 3418
+      },
+      {
+        "name": "finance_parties_page",
+        "elapsed_ms": 2729
+      },
+      {
+        "name": "finance_summaries_page",
+        "elapsed_ms": 3418
+      }
+    ],
+    "qualification": "Whole connector roundtrip timing, not isolated native PERF1. Under2s production target remains unproved."
+  },
+  "producer_flags": "Native financial/inventory read-model automatic updates reported enabled. No producer, AI worker, memory or advertising activation performed by these reads.",
+  "ChatGPT_UI_current_discovery": "NOT_YET_CHECKED",
+  "original_release_verification": "ALREADY_RUNNING_ONCE_NO_FINAL_RESULT_YET",
+  "UI_literal_Deployment_Succeeded": "NOT_OBSERVED",
+  "privacy": "Original amounts, aliases, opaque cursors and complete payloads remain private D only; this report carries no raw business rows.",
+  "operations": "Read-only calls; no financial posting, inventory update, sync, rebuild, provider write or campaign action invoked."
+}

@@ -1,0 +1,44 @@
+[
+  {
+    "name": "status-before-prepare",
+    "argv": [
+      "python",
+      "-B",
+      "scripts/production_release_guard.py",
+      "status"
+    ],
+    "exit": 0,
+    "started_utc": "2026-12-28T21:32:12.334252+00:00",
+    "finished_utc": "2026-12-28T21:32:12.451723+00:00",
+    "stdout": {
+      "bytes": 22,
+      "sha256": "595219792dd54a38a8ace80a6a7fc33b928ea74f0dd1bdfac6a2b708dbe0dd1e"
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "name": "prepare-01",
+    "argv": [
+      "python",
+      "-B",
+      "scripts/production_release_guard.py",
+      "prepare",
+      "--actor",
+      "AMASI-AI-MANAGEMENT-20261226-root"
+    ],
+    "exit": 0,
+    "started_utc": "2026-12-28T21:32:12.452158+00:00",
+    "finished_utc": "2026-12-28T21:32:16.415773+00:00",
+    "stdout": {
+      "bytes": 792277,
+      "sha256": "66b70b024a879938e3f5cf3b1e2d8b1f80e58080a08cb343c83539d72bd85cc2"
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+]

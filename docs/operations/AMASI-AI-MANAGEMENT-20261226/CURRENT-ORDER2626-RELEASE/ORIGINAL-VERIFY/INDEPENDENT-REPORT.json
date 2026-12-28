@@ -1,0 +1,122 @@
+{
+  "verdict": "QUALIFIED_ORIGINAL_GUARD_VERIFY_PASS_EXACT_OWN_LEASE_CLOSED_UI_LITERAL_SUCCESS_UNPROVEN",
+  "source_A": "ba2c586f1e83e7a7c7a5f4822fd46393f1b83a07",
+  "deployment_D": "982f3b7492ab8863963275a6c98ec95ba4b556cd",
+  "source_base_J": "9849058d6adee3ccbc99c2e92decf06c365c263e",
+  "RG": "rg5-45da53fcfea37e30246251f88ff4fb8359eb6433a766a41785df9bc419f342c2",
+  "protocol_version": 5,
+  "archive": "D:\\CodexTaskEvidence\\AMASI\\CURRENT982_ORIGINAL_VERIFY_20261228\\root\\ORIGINAL-01\\CURRENT982-PUBLISH-VERIFY-RAW-01.zip",
+  "archive_bytes": 500949,
+  "archive_sha256": "f5c30c73a5c7dfe0c107679790577c576a9dbb66ae17e5275954be53c7962d40",
+  "manifest_sha256": "e2daafbfdbc23aa40460bc96738c7f57ce2ada7ac2dec3e7d99094f9f8497405",
+  "namespace_and_CRC_members": 25,
+  "manifest_hash_rows": 24,
+  "all_manifest_hashes_and_CRC_verified": true,
+  "prepare_invocations": 1,
+  "prepublish_invocations": 2,
+  "verify_invocations": 1,
+  "all7_retained_command_exit_codes": 0,
+  "all14_referenced_stream_hashes_verified": true,
+  "before_prepare_active": false,
+  "prepared_actor": "AMASI-AI-MANAGEMENT-20261226-root",
+  "prepared_at": "2026-12-28T21:32:14.860168+00:00",
+  "status_before_verify_full_lease_exact_prepare": true,
+  "prepared_runtime_identity_exact_current_reviewed_intent": true,
+  "critical_six_hashes_schema_frontend_proof_exact_lease": true,
+  "prepublish_both_ready_exact_A_D_RG": true,
+  "verify_exit": 0,
+  "verify_stdout_bytes": 44121,
+  "verify_stdout_sha256": "bacd5d904794add6857f54bae5ddf15da2c978e7904740a797b499bd0b42e458",
+  "verify_stderr_bytes": 0,
+  "verified": true,
+  "checks": 3,
+  "verify_started_utc": "2026-12-28T21:54:24.731179+00:00",
+  "verify_finished_utc": "2026-12-28T22:09:43.607450+00:00",
+  "verify_elapsed_seconds": 918.876271,
+  "boot_observations": [
+    "2026-12-28T21:48:27.792969+00:00",
+    "2026-12-28T21:48:27.426176+00:00"
+  ],
+  "boot_clock_skew_validation": "Both aware distinct boots after prepared-minus5min and before even verify-start-plus5min; identical replica boots not required.",
+  "retained_frontend_descriptors": 788,
+  "retained_descriptors_exact_expected_one_round": true,
+  "GETs_inferred_from_pinned_guard_successful3rounds": 2367,
+  "inference_is_not_retained2367_raw_HTTP_logs": true,
+  "raw_per_request_HTTP_bodies_or_headers_retained": false,
+  "JSON_MIME_cachebust_evidence": "Actual verified/checks3 and788 exact retained labels include all4 build-meta Accept/canonical-cachebust combinations. Pinned guard4e56f1f... validates JSON object/MIME and exact bytes every combination; per-response raw HTTP bodies are not independently retained here.",
+  "health_flag_evidence": "Pinned guard requires verified_identity_available/backend_runtime_source_verified/release_control_source_bound/critical_file_hashes_match/frontend_build_verified and exact identity at each of3 health checks. These flags are not separate returned CLI top-level fields; no invented output fields or new request used.",
+  "frontend_artifact_tree_sha256": "910d8bfb69b3832348e88d64520dd0bb208a2fdf3fb6581f2d1ae0f01f3e1192",
+  "retained_shell_cache_records": [
+    {
+      "path": "/index.html",
+      "cache_control": "no-cache, no-store, must-revalidate",
+      "etag": "\"2a594d7cb152cd7bd141cb32d728878a\"",
+      "age": null,
+      "cf_cache_status": null,
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/",
+      "cache_control": "no-cache, no-store, must-revalidate",
+      "etag": "\"2a594d7cb152cd7bd141cb32d728878a\"",
+      "age": null,
+      "cf_cache_status": null,
+      "content_type": "text/html; charset=utf-8"
+    },
+    {
+      "path": "/snapchat-accounts",
+      "cache_control": "no-cache, no-store, must-revalidate",
+      "etag": null,
+      "age": null,
+      "cf_cache_status": null,
+      "content_type": "text/html; charset=utf-8"
+    }
+  ],
+  "retained_service_worker_records": [
+    {
+      "path": "/service-worker.js",
+      "state": "retirement_payload_present",
+      "cache_control": "no-cache, no-store, must-revalidate, max-age=0",
+      "etag": "\"28bfda7be2133fb6650e9bd67f2dffd1\"",
+      "age": null,
+      "cf_cache_status": null,
+      "content_type": "application/javascript; charset=utf-8"
+    },
+    {
+      "path": "/sw.js",
+      "state": "retirement_payload_present",
+      "cache_control": "no-cache, no-store, must-revalidate, max-age=0",
+      "etag": "\"28bfda7be2133fb6650e9bd67f2dffd1\"",
+      "age": null,
+      "cf_cache_status": null,
+      "content_type": "application/javascript; charset=utf-8"
+    }
+  ],
+  "after_verify_original_status_active": false,
+  "final_export_status_active": false,
+  "lease_close_conclusion": "Original success path closes only the exact re-read lease under mutex, and original postverify status independently reports inactive. No abort or manual clear by this reviewer.",
+  "UI": {
+    "state": "RETROSPECTIVE_UI_OBSERVATION_NOT_PLATFORM_API_BODY",
+    "new_platform_id": "ed7f47c",
+    "new_event": "Deployment finished Dec 29, 12:49 AM",
+    "green_new_event_observed": true,
+    "literal_Deployment_Succeeded_observed": false,
+    "baseline_platform_id": "83738de",
+    "baseline_became_99th_after_new_current_version": true,
+    "final_publish_changes_clicks": 1,
+    "current_version_counter_observed": 100,
+    "counter_limit_reason": "NOT_ESTABLISHED",
+    "domain": "https://mezansalla.com"
+  },
+  "UI_literal_Deployment_Succeeded_condition": "NOT_OBSERVED_NOT_ACCEPTED_AS_LITERAL_MATCH",
+  "UI_evidence_type": "Root-authored retrospective observation JSON, not a platform API response or independent screenshot in this archive.",
+  "full_release_completion_acceptance": "NOT_CLAIMED_UI_LITERAL_CONDITION_SEPARATE",
+  "current_artifact_or_guard_result_material_finding": null,
+  "qualification": [
+    "Offline data review only; no Code/guard/HTTP/SDK/source execution, reverify, lease or Source changes.",
+    "Current package/nativeMain proofs remain their separately bound artifacts; this archive directly proves prepared identity plus original production guard result, not a retained deployment package snapshot.",
+    "No raw runtime business request logs or private connected-read payloads copied to Git; all this task evidence stays privateD.",
+    "Inherited helper/R11/Snap authorship disclosed; source semantic self-approval is not claimed.",
+    "No automatic retry or recommendation to republish from the unresolved UI wording."
+  ]
+}

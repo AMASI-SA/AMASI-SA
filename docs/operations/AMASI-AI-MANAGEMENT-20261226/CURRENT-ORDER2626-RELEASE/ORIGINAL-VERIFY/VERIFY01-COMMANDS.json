@@ -1,0 +1,64 @@
+[
+  {
+    "name": "status-before-verify",
+    "argv": [
+      "python",
+      "-B",
+      "scripts/production_release_guard.py",
+      "status"
+    ],
+    "exit": 0,
+    "started_utc": "2026-12-28T21:54:24.595371+00:00",
+    "finished_utc": "2026-12-28T21:54:24.726602+00:00",
+    "stdout": {
+      "bytes": 792295,
+      "sha256": "6a8354cde7f2f3997e0e86d10e15cd8ee8dae4ed8fd3eb5e42fdd936528aa525"
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "name": "verify-01",
+    "argv": [
+      "python",
+      "-B",
+      "scripts/production_release_guard.py",
+      "verify",
+      "--url",
+      "https://mezansalla.com"
+    ],
+    "exit": 0,
+    "started_utc": "2026-12-28T21:54:24.731179+00:00",
+    "finished_utc": "2026-12-28T22:09:43.607450+00:00",
+    "stdout": {
+      "bytes": 44121,
+      "sha256": "bacd5d904794add6857f54bae5ddf15da2c978e7904740a797b499bd0b42e458"
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  },
+  {
+    "name": "status-after-verify",
+    "argv": [
+      "python",
+      "-B",
+      "scripts/production_release_guard.py",
+      "status"
+    ],
+    "exit": 0,
+    "started_utc": "2026-12-28T22:09:43.607922+00:00",
+    "finished_utc": "2026-12-28T22:09:43.716881+00:00",
+    "stdout": {
+      "bytes": 22,
+      "sha256": "595219792dd54a38a8ace80a6a7fc33b928ea74f0dd1bdfac6a2b708dbe0dd1e"
+    },
+    "stderr": {
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  }
+]

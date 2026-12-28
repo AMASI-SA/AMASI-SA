@@ -1,6 +1,6 @@
 {
-  "state": "CURRENT982_NEW_UI_FINISHED_EVENT_ORIGINAL_VERIFY_ONCE_STILL_RUNNING",
-  "recorded_utc": "2026-12-28T22:02:00.470055+00:00",
+  "state": "ORIGINAL_RUNTIME_VERIFY3_PASS_EXACT_OWN_LEASE_CLOSED_UI_LITERAL_UNPROVEN",
+  "recorded_utc": "2026-12-28T22:26:35.860511+00:00",
   "pins": {
     "D": "982f3b7492ab8863963275a6c98ec95ba4b556cd",
     "J": "9849058d6adee3ccbc99c2e92decf06c365c263e",
@@ -91,10 +91,11 @@
     "prepublish": 2,
     "publish_final_click": 1,
     "verify_started": 1,
-    "verify_finished": false
+    "verify_finished": true,
+    "verified_internal_checks": 3
   },
   "live_current_release_acceptance": false,
-  "next_safe_action": "Do not invoke verify again, republish, abort or clear the lease. Read the existing VERIFY01-RESULT.json/streams and Code Terminal3 until that one command ends; inspect its original result and status-after-verify. Preserve first outcome. UI literal-success qualification remains separate; no full completion or irreversible business action claim.",
+  "next_safe_action": "Do not repeat the successful publish or original verification. Our exact lease is closed. Complete current ChatGPT UI tool discovery/read-only smoke and preserve the UI wording qualification; continue independent authorized work. Never clear a later actor lease.",
   "excluded": [
     "PR2627 stock-PDF source",
     "PR2624 Qoyod WIP",
@@ -207,7 +208,7 @@
     "next_safe_action": "Run original prepare with Root actor only after fresh inactive/source checks, then original prepublish immediately before one authorized Republish. Preserve raw outputs and prepared identity; require newer literal Deployment Succeeded and original verify internal3 then inactive status."
   },
   "publication": {
-    "state": "NEW_UI_FINISHED_EVENT_ORIGINAL_VERIFIER_RUNNING_NOT_COMPLETION_ACCEPTED",
+    "state": "ORIGINAL_RUNTIME_VERIFY3_PASS_EXACT_OWN_LEASE_CLOSED_UI_LITERAL_UNPROVEN",
     "recorded_utc": "2026-12-28T21:38:04.505687+00:00",
     "actor": "AMASI-AI-MANAGEMENT-20261226-root",
     "prepared_at": "2026-12-28T21:32:14.860168+00:00",
@@ -219,8 +220,11 @@
     "original_prepare": {
       "invocations": 1,
       "exit": 0,
-      "stdout_sha256": "66b70b024a9838e3f5cf3b1e2d8b1f80e58080a08cb343c83539d72bd85cc2",
-      "qualification": "Summary transcribed from actual Code original output; raw remains in Code until final custody export."
+      "stdout_sha256": "66b70b024a879938e3f5cf3b1e2d8b1f80e58080a08cb343c83539d72bd85cc2",
+      "qualification": "Exact original stdout exported and hash verified. Earlier provisional UI transcription was not exact.",
+      "stdout_bytes": 792277,
+      "previous_provisional_transcribed_sha256": "66b70b024a9838e3f5cf3b1e2d8b1f80e58080a08cb343c83539d72bd85cc2",
+      "provisional_transcription_corrected": true
     },
     "original_prepublish": {
       "invocations": 2,
@@ -249,18 +253,21 @@
     },
     "original_verify_invocations": 1,
     "business_writes_or_worker_memory_ad_activation": 0,
-    "next_safe_action": "Do not invoke verify again, republish, abort or clear the lease. Read the existing VERIFY01-RESULT.json/streams and Code Terminal3 until that one command ends; inspect its original result and status-after-verify. Preserve first outcome. UI literal-success qualification remains separate; no full completion or irreversible business action claim.",
+    "next_safe_action": "Do not repeat the successful publish or original verification. Our exact lease is closed. Complete current ChatGPT UI tool discovery/read-only smoke and preserve the UI wording qualification; continue independent authorized work. Never clear a later actor lease.",
     "UI_after_publish": {
+      "state": "RETROSPECTIVE_UI_OBSERVATION_NOT_PLATFORM_API_BODY",
       "new_platform_id": "ed7f47c",
-      "new_event_after_refresh": "Deployment finished Dec 29, 12:49 AM",
-      "event_color_observed": "green",
-      "current_version_counter": 100,
-      "counter_qualification": "Overview lists at most100 entries; old83738de moved to99th while newed7f47c is current100th. The same counter is not completion proof.",
+      "new_event": "Deployment finished Dec 29, 12:49 AM",
+      "green_new_event_observed": true,
       "literal_Deployment_Succeeded_observed": false,
-      "literal_requirement_not_relabelled_as_satisfied": true,
-      "runtime_logs_view": "Current runtime request logs only, not Cloud Build argv/transcript; raw business identifiers must not be copied to Git."
+      "baseline_platform_id": "83738de",
+      "baseline_became_99th_after_new_current_version": true,
+      "final_publish_changes_clicks": 1,
+      "current_version_counter_observed": 100,
+      "counter_limit_reason": "NOT_ESTABLISHED",
+      "domain": "https://mezansalla.com"
     },
-    "original_verify_result": "RUNNING_NOT_YET_REPORTED"
+    "original_verify_result": "PASSED_CHECKS3_OWN_LEASE_CLOSED"
   },
   "verify_running": {
     "state": "CURRENT982_NEW_UI_FINISHED_EVENT_ORIGINAL_VERIFY_ONCE_STILL_RUNNING",
@@ -315,5 +322,156 @@
     "verification_runtime_or_lease_closure_acceptance": false,
     "no_additional_publication": true,
     "next_safe_action": "Do not invoke verify again, republish, abort or clear the lease. Read the existing VERIFY01-RESULT.json/streams and Code Terminal3 until that one command ends; inspect its original result and status-after-verify. Preserve first outcome. UI literal-success qualification remains separate; no full completion or irreversible business action claim."
-  }
+  },
+  "actual_original_verification": {
+    "state": "ORIGINAL_RUNTIME_VERIFY3_PASS_EXACT_OWN_LEASE_CLOSED_UI_LITERAL_UNPROVEN",
+    "recorded_utc": "2026-12-28T22:26:35.860511+00:00",
+    "D": "982f3b7492ab8863963275a6c98ec95ba4b556cd",
+    "A": "ba2c586f1e83e7a7c7a5f4822fd46393f1b83a07",
+    "J": "9849058d6adee3ccbc99c2e92decf06c365c263e",
+    "RG": "rg5-45da53fcfea37e30246251f88ff4fb8359eb6433a766a41785df9bc419f342c2",
+    "verified": true,
+    "checks": 3,
+    "verify_invocations": 1,
+    "prepare_invocations": 1,
+    "prepublish_invocations": 2,
+    "final_publish_changes_clicks": 1,
+    "prepared_actor": "AMASI-AI-MANAGEMENT-20261226-root",
+    "prepared_at": "2026-12-28T21:32:14.860168+00:00",
+    "verify_started_utc": "2026-12-28T21:54:24.731179+00:00",
+    "verify_finished_utc": "2026-12-28T22:09:43.607450+00:00",
+    "original_status_after_verify_active": false,
+    "original_own_lease_closed_without_abort_or_manual_clear": true,
+    "boot_observations": [
+      "2026-12-28T21:48:27.792969+00:00",
+      "2026-12-28T21:48:27.426176+00:00"
+    ],
+    "aware_boot_skew_and_healthy_replica_difference_validated": true,
+    "frontend_artifact_tree_sha256": "910d8bfb69b3832348e88d64520dd0bb208a2fdf3fb6581f2d1ae0f01f3e1192",
+    "retained_frontend_request_descriptors": 788,
+    "GETs_inferred_from_successful_original3rounds": 2367,
+    "all2367_raw_HTTP_bodies_or_headers_retained": false,
+    "JSON_MIME_canonical_cachebust_acceptance": "Original guard checks3/verifiedtrue plus exact788 descriptors and immutable guard semantics; no separate invented response bodies.",
+    "critical_backend_source_control_frontend_identity_matches_exact_prepared_lease": true,
+    "original_raw": {
+      "state": "LOCAL_BASE64_ORIGINAL_ARCHIVE_STAGED_REMOTE_READBACK_PENDING",
+      "encoded_path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/CURRENT-ORDER2626-RELEASE/ORIGINAL-VERIFY-RAW/CURRENT982-PUBLISH-VERIFY-RAW-01.zip.b64",
+      "encoded_bytes": 667933,
+      "encoded_sha256": "5b81bbaa1f6f2e83eeff55d5d4ca5d0a5f2fd5b731d0339d2a641acd2a7a69b6",
+      "encoded_git_blob_sha": "caaac069870fdea7049a90cf3418bfcdb121c0a7",
+      "decoded_bytes": 500949,
+      "decoded_sha256": "f5c30c73a5c7dfe0c107679790577c576a9dbb66ae17e5275954be53c7962d40",
+      "CRC_members": 25,
+      "manifest_hashes": 24,
+      "manifest_sha256": "e2daafbfdbc23aa40460bc96738c7f57ce2ada7ac2dec3e7d99094f9f8497405",
+      "archive_scope": "Original technical guard streams and Root UI observation only; no runtime business request logs or connected financial payloads. Exact secret-key field scan passed."
+    },
+    "peer_report_sha256": "d9fb21577f552f535ecb7367eeb3d236646ea25c4f05881c5b2346dc511629e2",
+    "UI": {
+      "state": "RETROSPECTIVE_UI_OBSERVATION_NOT_PLATFORM_API_BODY",
+      "new_platform_id": "ed7f47c",
+      "new_event": "Deployment finished Dec 29, 12:49 AM",
+      "green_new_event_observed": true,
+      "literal_Deployment_Succeeded_observed": false,
+      "baseline_platform_id": "83738de",
+      "baseline_became_99th_after_new_current_version": true,
+      "final_publish_changes_clicks": 1,
+      "current_version_counter_observed": 100,
+      "counter_limit_reason": "NOT_ESTABLISHED",
+      "domain": "https://mezansalla.com"
+    },
+    "full_release_protocol_completion_claim": false,
+    "UI_literal_Deployment_Succeeded_not_observed": true,
+    "no_republish_or_reverify_to_resolve_UI_wording": true,
+    "next_safe_action": "Do not repeat the successful publish or original verification. Our exact lease is closed. Complete current ChatGPT UI tool discovery/read-only smoke and preserve the UI wording qualification; continue independent authorized work. Never clear a later actor lease."
+  },
+  "connected_read_smoke": {
+    "state": "CURRENT_CONNECTED_READS_SCOPED_PASS_NOT_FULL_RELEASE_OR_FINANCIAL_COMPLETENESS",
+    "observed_source": "ba2c586f1e83e7a7c7a5f4822fd46393f1b83a07",
+    "observed_runtime_release_id": "rg5-45da53fcfea37e30246251f88ff4fb8359eb6433a766a41785df9bc419f342c2",
+    "operational_merge_D_not_returned_by_these_tools": true,
+    "read_calls": 9,
+    "all_returned_without_tool_error": true,
+    "all_bound_to_current_runtime_identity": true,
+    "finance": {
+      "manifest_available": true,
+      "balance_status_ready_and_current_for_its_revision": true,
+      "parties_page_returned": 1,
+      "summaries_page_returned": 1,
+      "large_native_audit_pages_returned": 2,
+      "rows_per_page": 1,
+      "cursor_forwarded_opaque_without_offset": true,
+      "same_revision_across_pages": true,
+      "returned_offsets": [
+        0,
+        1
+      ],
+      "next_offset_after_second": 2,
+      "total_native_audit_count_unknown": true,
+      "selected_page_content_verified": true,
+      "whole_native_root_verified": false,
+      "complete_aggregate": false,
+      "native_logical_state_verified": false,
+      "financial_coverage_complete": false,
+      "production_beyond100000_cursor_boundary": "NOT_RUN"
+    },
+    "inventory": {
+      "status_and_bound_generation_items_returned": true,
+      "items_page_rows": 1,
+      "observation_complete": true,
+      "snapshot_complete": true,
+      "source_current": null,
+      "data_complete": false,
+      "cost_coverage_incomplete": true,
+      "entire_catalogue_or_target_gold_silver_mapping_not_proved": true
+    },
+    "performance": {
+      "observed_connector_elapsed_ms": [
+        {
+          "name": "finance_manifest",
+          "elapsed_ms": 4168
+        },
+        {
+          "name": "inventory_status",
+          "elapsed_ms": 3503
+        },
+        {
+          "name": "finance_balances_status",
+          "elapsed_ms": 2053
+        },
+        {
+          "name": "finance_large_audit_first_page",
+          "elapsed_ms": 2977
+        },
+        {
+          "name": "inventory_status_for_items",
+          "elapsed_ms": 2445
+        },
+        {
+          "name": "inventory_items_page",
+          "elapsed_ms": 2612
+        },
+        {
+          "name": "finance_audit_cursor_page2",
+          "elapsed_ms": 3418
+        },
+        {
+          "name": "finance_parties_page",
+          "elapsed_ms": 2729
+        },
+        {
+          "name": "finance_summaries_page",
+          "elapsed_ms": 3418
+        }
+      ],
+      "qualification": "Whole connector roundtrip timing, not isolated native PERF1. Under2s production target remains unproved."
+    },
+    "producer_flags": "Native financial/inventory read-model automatic updates reported enabled. No producer, AI worker, memory or advertising activation performed by these reads.",
+    "ChatGPT_UI_current_discovery": "NOT_YET_CHECKED",
+    "original_release_verification": "ALREADY_RUNNING_ONCE_NO_FINAL_RESULT_YET",
+    "UI_literal_Deployment_Succeeded": "NOT_OBSERVED",
+    "privacy": "Original amounts, aliases, opaque cursors and complete payloads remain private D only; this report carries no raw business rows.",
+    "operations": "Read-only calls; no financial posting, inventory update, sync, rebuild, provider write or campaign action invoked."
+  },
+  "our_release_lease": "CLOSED_BY_ORIGINAL_VERIFY"
 }

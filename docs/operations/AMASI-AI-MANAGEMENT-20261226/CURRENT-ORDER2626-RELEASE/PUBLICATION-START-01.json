@@ -1,5 +1,5 @@
 {
-  "state": "NEW_UI_FINISHED_EVENT_ORIGINAL_VERIFIER_RUNNING_NOT_COMPLETION_ACCEPTED",
+  "state": "ORIGINAL_RUNTIME_VERIFY3_PASS_EXACT_OWN_LEASE_CLOSED_UI_LITERAL_UNPROVEN",
   "recorded_utc": "2026-12-28T21:38:04.505687+00:00",
   "actor": "AMASI-AI-MANAGEMENT-20261226-root",
   "prepared_at": "2026-12-28T21:32:14.860168+00:00",
@@ -11,8 +11,11 @@
   "original_prepare": {
     "invocations": 1,
     "exit": 0,
-    "stdout_sha256": "66b70b024a9838e3f5cf3b1e2d8b1f80e58080a08cb343c83539d72bd85cc2",
-    "qualification": "Summary transcribed from actual Code original output; raw remains in Code until final custody export."
+    "stdout_sha256": "66b70b024a879938e3f5cf3b1e2d8b1f80e58080a08cb343c83539d72bd85cc2",
+    "qualification": "Exact original stdout exported and hash verified. Earlier provisional UI transcription was not exact.",
+    "stdout_bytes": 792277,
+    "previous_provisional_transcribed_sha256": "66b70b024a9838e3f5cf3b1e2d8b1f80e58080a08cb343c83539d72bd85cc2",
+    "provisional_transcription_corrected": true
   },
   "original_prepublish": {
     "invocations": 2,
@@ -41,16 +44,19 @@
   },
   "original_verify_invocations": 1,
   "business_writes_or_worker_memory_ad_activation": 0,
-  "next_safe_action": "Do not invoke verify again, republish, abort or clear the lease. Read the existing VERIFY01-RESULT.json/streams and Code Terminal3 until that one command ends; inspect its original result and status-after-verify. Preserve first outcome. UI literal-success qualification remains separate; no full completion or irreversible business action claim.",
+  "next_safe_action": "Do not repeat the successful publish or original verification. Our exact lease is closed. Complete current ChatGPT UI tool discovery/read-only smoke and preserve the UI wording qualification; continue independent authorized work. Never clear a later actor lease.",
   "UI_after_publish": {
+    "state": "RETROSPECTIVE_UI_OBSERVATION_NOT_PLATFORM_API_BODY",
     "new_platform_id": "ed7f47c",
-    "new_event_after_refresh": "Deployment finished Dec 29, 12:49 AM",
-    "event_color_observed": "green",
-    "current_version_counter": 100,
-    "counter_qualification": "Overview lists at most100 entries; old83738de moved to99th while newed7f47c is current100th. The same counter is not completion proof.",
+    "new_event": "Deployment finished Dec 29, 12:49 AM",
+    "green_new_event_observed": true,
     "literal_Deployment_Succeeded_observed": false,
-    "literal_requirement_not_relabelled_as_satisfied": true,
-    "runtime_logs_view": "Current runtime request logs only, not Cloud Build argv/transcript; raw business identifiers must not be copied to Git."
+    "baseline_platform_id": "83738de",
+    "baseline_became_99th_after_new_current_version": true,
+    "final_publish_changes_clicks": 1,
+    "current_version_counter_observed": 100,
+    "counter_limit_reason": "NOT_ESTABLISHED",
+    "domain": "https://mezansalla.com"
   },
-  "original_verify_result": "RUNNING_NOT_YET_REPORTED"
+  "original_verify_result": "PASSED_CHECKS3_OWN_LEASE_CLOSED"
 }

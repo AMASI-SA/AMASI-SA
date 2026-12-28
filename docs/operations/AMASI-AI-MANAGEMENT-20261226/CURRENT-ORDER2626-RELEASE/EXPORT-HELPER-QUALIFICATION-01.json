@@ -1,0 +1,7 @@
+{
+  "state": "EXPORT_METADATA_HELPER_PARSE_REFUSAL_BEFORE_EXECUTION_ONLY",
+  "first_helper": "One missing colon in Root retrospective UI dictionary caused Python SyntaxError before all statements.",
+  "corrected": "Metadata colon fixed; original guard/Source/verify not rerun.",
+  "first_original_stderr_custody": "Original UI terminal/tool transcript only, not an originally redirected file.",
+  "product_or_original_guard_failure": false
+}
