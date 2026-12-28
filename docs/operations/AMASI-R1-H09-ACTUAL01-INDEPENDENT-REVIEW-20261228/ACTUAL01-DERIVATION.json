@@ -1,0 +1,164 @@
+{
+  "scope": "Existing actual raw evidence read-only; no subject/SDK/client/service execution",
+  "raw_bytes": 395946,
+  "raw_sha256": "4d7f9faebb67a153e6d54972ed87677f4daa9bb2f336d530f7fd683a50a60540",
+  "raw_members": 204,
+  "raw_rows": 203,
+  "all_hashes_CRC": true,
+  "planned_unique_cases": 21,
+  "actual_cases": 1,
+  "PASS": 0,
+  "FAIL": 1,
+  "XML_case_nodes": 2,
+  "XML_failures": 1,
+  "XML_errors": 1,
+  "not_run": 20,
+  "standalone_not_run": true,
+  "source_call_attempts": 1,
+  "source_return_bytes": 1866,
+  "source_return_sha256": "e32230afbb24863859513dea6deffed8eff02e36b1ea71ae1da8b6f6fff20cd8",
+  "source_functional_body_kept_but_no_case_PASS": true,
+  "observer_errors": 7,
+  "observer_error_kind": "listener_started/HarnessFailure/Duplicate monitor request key",
+  "source_API_and_wire_business_writes": 0,
+  "source_started_commands": 18,
+  "business_collections_equal": 9,
+  "source_modules": 24,
+  "source_exec_files": 24,
+  "source_byte_bindings": [
+    {
+      "path": "backend/mezan_ai_team_runtime.py",
+      "physical_sha256": "6107caebf1be2a16a1b8df732c97c571ea878bd8eaf470512a70b52cc1248a58",
+      "GitLF_sha256": "6107caebf1be2a16a1b8df732c97c571ea878bd8eaf470512a70b52cc1248a58"
+    },
+    {
+      "path": "backend/mezan_mcp/__init__.py",
+      "physical_sha256": "75dee08e9c13d4aa10390d03c1049f4b7a5cd85d7759e10408f5b049f30daf3b",
+      "GitLF_sha256": "75dee08e9c13d4aa10390d03c1049f4b7a5cd85d7759e10408f5b049f30daf3b"
+    },
+    {
+      "path": "backend/mezan_mcp/ads_decision_profit.py",
+      "physical_sha256": "2fdbcb79f960b5a616c5ba0d60a2c684842b73f386e395f7c464ac746ac8364d",
+      "GitLF_sha256": "2fdbcb79f960b5a616c5ba0d60a2c684842b73f386e395f7c464ac746ac8364d"
+    },
+    {
+      "path": "backend/mezan_mcp/ads_decision_read.py",
+      "physical_sha256": "6bd6e66f4e029db97fa993b589d38ebd0d02dd53f2b62621e28073573c7d7a73",
+      "GitLF_sha256": "6bd6e66f4e029db97fa993b589d38ebd0d02dd53f2b62621e28073573c7d7a73"
+    },
+    {
+      "path": "backend/mezan_mcp/ads_decision_sources.py",
+      "physical_sha256": "8538684c65cb156f6be2bd5a03b1bcee80757b492ba457bd17b0f6c96413c5cd",
+      "GitLF_sha256": "8538684c65cb156f6be2bd5a03b1bcee80757b492ba457bd17b0f6c96413c5cd"
+    },
+    {
+      "path": "backend/mezan_mcp/ads_platforms.py",
+      "physical_sha256": "0516b319bbdcf366ce3c81073095a743fd0f0354ca904066cac247e6ad76f0fa",
+      "GitLF_sha256": "0516b319bbdcf366ce3c81073095a743fd0f0354ca904066cac247e6ad76f0fa"
+    },
+    {
+      "path": "backend/mezan_mcp/ai_ads_authority.py",
+      "physical_sha256": "236f62f2bc2dba8403a308215dbc07f1f80fc171045c6fbe18dafba879fd2510",
+      "GitLF_sha256": "236f62f2bc2dba8403a308215dbc07f1f80fc171045c6fbe18dafba879fd2510"
+    },
+    {
+      "path": "backend/mezan_mcp/ai_market.py",
+      "physical_sha256": "6ccdc2aaf6636f2723a1946887c2753afd21774c4a5f48b9d1c043633a97d002",
+      "GitLF_sha256": "6ccdc2aaf6636f2723a1946887c2753afd21774c4a5f48b9d1c043633a97d002"
+    },
+    {
+      "path": "backend/mezan_mcp/ai_team.py",
+      "physical_sha256": "227aaa8eea2f2303025ffd8ad6db325811bf9a5b7007d79e8cea7eeba78c60dc",
+      "GitLF_sha256": "227aaa8eea2f2303025ffd8ad6db325811bf9a5b7007d79e8cea7eeba78c60dc"
+    },
+    {
+      "path": "backend/mezan_mcp/finance_projection.py",
+      "physical_sha256": "99b78e43df040685da7f4932282d949fee3c1a2f7886470ba50e986ebbeba188",
+      "GitLF_sha256": "99b78e43df040685da7f4932282d949fee3c1a2f7886470ba50e986ebbeba188"
+    },
+    {
+      "path": "backend/mezan_mcp/finance_read.py",
+      "physical_sha256": "7e96d8b5ce1afcedf95ef5aa325725d75498be15374ac13838a587b6a9eb69a4",
+      "GitLF_sha256": "7e96d8b5ce1afcedf95ef5aa325725d75498be15374ac13838a587b6a9eb69a4"
+    },
+    {
+      "path": "backend/mezan_mcp/gateway.py",
+      "physical_sha256": "3b1ebef55e5589376e770fa827936a2ac1afcb8819b3fffaab7149c0ab1101ee",
+      "GitLF_sha256": "3b1ebef55e5589376e770fa827936a2ac1afcb8819b3fffaab7149c0ab1101ee"
+    },
+    {
+      "path": "backend/mezan_mcp/google_ads.py",
+      "physical_sha256": "622df3554dd433b30793c103280c07c66aa2d4eed16a13f2194e40a848e2182d",
+      "GitLF_sha256": "622df3554dd433b30793c103280c07c66aa2d4eed16a13f2194e40a848e2182d"
+    },
+    {
+      "path": "backend/mezan_mcp/google_ads_write.py",
+      "physical_sha256": "66d17a3ffdc6dabb6d1aaea7839272b19d65127830d2f33e8ae41b207fc8e193",
+      "GitLF_sha256": "66d17a3ffdc6dabb6d1aaea7839272b19d65127830d2f33e8ae41b207fc8e193"
+    },
+    {
+      "path": "backend/mezan_mcp/inventory_evidence_read.py",
+      "physical_sha256": "cecf77e7f379f10682a83b01235fde6e0d73cee7ef29bc1ef4d98c9e71f87553",
+      "GitLF_sha256": "cecf77e7f379f10682a83b01235fde6e0d73cee7ef29bc1ef4d98c9e71f87553"
+    },
+    {
+      "path": "backend/mezan_mcp/inventory_read.py",
+      "physical_sha256": "b95d89a06e979282ef44f79af5c4e7bcce4e6010c0b528e6e20b8d7c035ef99a",
+      "GitLF_sha256": "b95d89a06e979282ef44f79af5c4e7bcce4e6010c0b528e6e20b8d7c035ef99a"
+    },
+    {
+      "path": "backend/mezan_mcp/products.py",
+      "physical_sha256": "1573e9c092f8a84b8b7463ca8e997d2c71566684c311e3618dd7c124c8422d07",
+      "GitLF_sha256": "1573e9c092f8a84b8b7463ca8e997d2c71566684c311e3618dd7c124c8422d07"
+    },
+    {
+      "path": "backend/mezan_mcp/purchases.py",
+      "physical_sha256": "2f96cf6ad621eca58bb8b682bf327047834941983a11c735900d7fc711328317",
+      "GitLF_sha256": "2f96cf6ad621eca58bb8b682bf327047834941983a11c735900d7fc711328317"
+    },
+    {
+      "path": "backend/mezan_mcp/security.py",
+      "physical_sha256": "669a3c157374698cc35ae2b13528a57a3a8ee1f85d3894b3820dfd5595600a83",
+      "GitLF_sha256": "669a3c157374698cc35ae2b13528a57a3a8ee1f85d3894b3820dfd5595600a83"
+    },
+    {
+      "path": "backend/mezan_mcp/services.py",
+      "physical_sha256": "c67ad2fc2e08f7d014f573235a96b8c8b1d840d30982e291078ba326bf167e52",
+      "GitLF_sha256": "c67ad2fc2e08f7d014f573235a96b8c8b1d840d30982e291078ba326bf167e52"
+    },
+    {
+      "path": "backend/mezan_mcp/snapchat.py",
+      "physical_sha256": "68d1c834da14edc4f802e26f03d2718365ab5daca843f189a0300fb1e7c060a0",
+      "GitLF_sha256": "68d1c834da14edc4f802e26f03d2718365ab5daca843f189a0300fb1e7c060a0"
+    },
+    {
+      "path": "backend/operational_balance_archive.py",
+      "physical_sha256": "529110e204a4e9b2134398363f191f9eede5baf5d9f825fa2f00a53de3714e1a",
+      "GitLF_sha256": "529110e204a4e9b2134398363f191f9eede5baf5d9f825fa2f00a53de3714e1a"
+    },
+    {
+      "path": "backend/operational_balance_store.py",
+      "physical_sha256": "fea451c191de14a49e83b86c414516c1882073948be7ce6313b58c9a3db418c6",
+      "GitLF_sha256": "fea451c191de14a49e83b86c414516c1882073948be7ce6313b58c9a3db418c6"
+    },
+    {
+      "path": "backend/operational_financial_activity_runtime.py",
+      "physical_sha256": "48e7635e8e2515b87e4ffb83fa99a804791d43fec41d1a5a5231f7b5bad90af2",
+      "GitLF_sha256": "48e7635e8e2515b87e4ffb83fa99a804791d43fec41d1a5a5231f7b5bad90af2"
+    }
+  ],
+  "existing_same_source_GitLF_body_receipt_reused_not_old_outcome": true,
+  "SDK_runtime_bundle_sha256": "1142250470fc871cfb63e734715550ae57b0ea943eb75c647c62f503588c6369",
+  "SDK_bundle_equals_pinned114225": true,
+  "roles_each1_closed_receipted_liveMax1_sourcectors0": true,
+  "exact_UUID_drop_empty": true,
+  "exact_STOP_fresh_OS_empty": true,
+  "source_before_after_head_tree_clean": true,
+  "passive_source_observer_complete_restored_no_exception_events": true,
+  "actual_controller_start_outer_stop_each1": true,
+  "actual_failed_attempt_preserved": true,
+  "no_Source_MQL_RED_established": true,
+  "no_prior_failure_cause_or_driver_normality_inference": true,
+  "private_RAW_keys_replies_UUID_tenant_issuer_database_PID_or_session_not_published": true,
+  "subject_or_network_actions_by_reviewer": 0
+}

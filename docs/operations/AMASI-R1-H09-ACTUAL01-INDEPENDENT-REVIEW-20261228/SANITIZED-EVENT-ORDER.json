@@ -1,0 +1,85 @@
+{
+  "scope": "Counters/order only; no raw request/session/connection/database keys",
+  "wire_sha256": "8f371799123a111aabf08c73a9dbb4f11484512832413555d3514d9e4d5b3f44",
+  "events": 168,
+  "starts": 84,
+  "successes": 84,
+  "historical_keys": 77,
+  "sequential_reuses": 7,
+  "overlap": 0,
+  "orphan_terminals": 0,
+  "pending_after_replay": 0,
+  "pairs": [
+    {
+      "pair_index": 1,
+      "earlier_start_sequence": 57,
+      "earlier_terminal_sequence": 58,
+      "later_start_sequence": 139,
+      "prior_completed_before_later_start": true,
+      "earlier_later_command_names_differ": true,
+      "later_case_is_N01": true,
+      "later_phase": "source_read"
+    },
+    {
+      "pair_index": 2,
+      "earlier_start_sequence": 61,
+      "earlier_terminal_sequence": 62,
+      "later_start_sequence": 143,
+      "prior_completed_before_later_start": true,
+      "earlier_later_command_names_differ": true,
+      "later_case_is_N01": true,
+      "later_phase": "source_read"
+    },
+    {
+      "pair_index": 3,
+      "earlier_start_sequence": 65,
+      "earlier_terminal_sequence": 66,
+      "later_start_sequence": 147,
+      "prior_completed_before_later_start": true,
+      "earlier_later_command_names_differ": true,
+      "later_case_is_N01": true,
+      "later_phase": "fixture_audit"
+    },
+    {
+      "pair_index": 4,
+      "earlier_start_sequence": 69,
+      "earlier_terminal_sequence": 70,
+      "later_start_sequence": 151,
+      "prior_completed_before_later_start": true,
+      "earlier_later_command_names_differ": true,
+      "later_case_is_N01": true,
+      "later_phase": "fixture_audit"
+    },
+    {
+      "pair_index": 5,
+      "earlier_start_sequence": 73,
+      "earlier_terminal_sequence": 74,
+      "later_start_sequence": 155,
+      "prior_completed_before_later_start": true,
+      "earlier_later_command_names_differ": true,
+      "later_case_is_N01": true,
+      "later_phase": "fixture_audit"
+    },
+    {
+      "pair_index": 6,
+      "earlier_start_sequence": 77,
+      "earlier_terminal_sequence": 78,
+      "later_start_sequence": 159,
+      "prior_completed_before_later_start": true,
+      "earlier_later_command_names_differ": true,
+      "later_case_is_N01": true,
+      "later_phase": "fixture_audit"
+    },
+    {
+      "pair_index": 7,
+      "earlier_start_sequence": 29,
+      "earlier_terminal_sequence": 30,
+      "later_start_sequence": 167,
+      "prior_completed_before_later_start": true,
+      "earlier_later_command_names_differ": true,
+      "later_case_is_N01": false,
+      "later_phase": "fixture_close"
+    }
+  ],
+  "qualification": "Only this recorded order is proven. No statement that key reuse is SDK-normal, random, caused by a driver, or universally safe."
+}

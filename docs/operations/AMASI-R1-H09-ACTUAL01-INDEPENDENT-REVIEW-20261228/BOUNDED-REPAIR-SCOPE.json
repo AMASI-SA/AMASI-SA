@@ -1,0 +1,19 @@
+{
+  "state": "BOUNDED_OBSERVER_REPAIR_SCOPE_FEASIBLE_NOT_IMPLEMENTED_OR_AUTHORIZED_TO_RUN",
+  "target": "Harness event accounting/correlation only; no Source0b, driver/session/query/result/client/role/deadline changes.",
+  "rules": [
+    "Keep every raw started/succeeded/failed event in the immutable private journal with a unique monotonic start/event sequence. Never discard historical journal data or suppress recorded observer errors.",
+    "Use a separate outstanding-request map keyed by the current exact case/role/connection/request tuple. A new start may reuse a key only after the prior request has a recorded terminal event. A second start while pending remains an observer failure.",
+    "For each succeeded or failed terminal event, locate exactly one outstanding start, correlate the terminal to that startSequence, and atomically retire only that outstanding entry. Preserve completed history keyed by startSequence. Orphan/duplicate terminal and ambiguous overlapping start must fail.",
+    "Capture the exact correlated start reference under the short metadata lock. Reply capture and coordination must use that captured start, not a later historical lookup that could point at a reused key. No lock may be held while waiting for a callback future or writer session.",
+    "Final correlation incompleteness or pending requests must remain harness/observer failure. Do not relabel the original failed attempt or waive malformed/missing observations.",
+    "Keep the existing role/SDK/endpoint/source read guards, actual MQL, sessions and snapshot criteria, 20s/15s clocks, limits, active callback/ACK/settlement/cleanup and stop-at-first-failure controls unchanged."
+  ],
+  "preparation_controls_before_any_future_native_decision": [
+    "Small pure journal controls for sequential same-key reuse after completion and exact preserved startSequence history.",
+    "True overlapping starts, orphan terminals, repeated terminals, and both failed/succeeded terminal correlation remain fail-closed.",
+    "A later reused key cannot misattribute a reply or synchronization target. Verify all journal entries remain and no source call/driver is used by these pure controls.",
+    "Freeze a separate successor plus matching manifest/plan and static delta review. Any later native run needs a new explicit Root decision and fresh owned setup; no retry is authorized by this report."
+  ],
+  "old_attempt_and_source_must_remain_unchanged": true
+}

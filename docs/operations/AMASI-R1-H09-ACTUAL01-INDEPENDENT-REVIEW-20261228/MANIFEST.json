@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "scope": "Sanitized actual failed H09 attempt01 review; private raw/session/identity payloads excluded; manifest excludes itself.",
+  "members": 5,
+  "bytes": 30204,
+  "rows": [
+    {
+      "path": "REPORT.json",
+      "bytes": 6535,
+      "sha256": "664a806e8ab529949386ac5730516bc78c6850a71a746bd37770ce33dfd4cdae"
+    },
+    {
+      "path": "BOUNDED-REPAIR-SCOPE.json",
+      "bytes": 2453,
+      "sha256": "1a4308569d94306e800748c6ddee2981d27746a3daa782fe6259cb98c1fef11e"
+    },
+    {
+      "path": "ACTUAL01-DERIVATION.json",
+      "bytes": 7721,
+      "sha256": "95fcd324e853c41873b49fdd4f3fc374be33eb251f90cb5699379c161a311b16"
+    },
+    {
+      "path": "SANITIZED-EVENT-ORDER.json",
+      "bytes": 2720,
+      "sha256": "9aae5853b75d647073d7624c04e2fb5620a98f0afab71030692b23023a9cf6f8"
+    },
+    {
+      "path": "audit_actual01.py",
+      "bytes": 10775,
+      "sha256": "cf8455472bc12e517dd5c90cf4109bffe79644be7dd6996370dce3e61f38f922"
+    }
+  ]
+}

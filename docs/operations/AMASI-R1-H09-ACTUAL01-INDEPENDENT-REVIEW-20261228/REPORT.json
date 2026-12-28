@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "utc": "2026-12-28T19:03:02.838549+00:00",
+  "verdict": "QUALIFIED_REVIEW_OF_FAILED_H09_ACTUAL01_OBSERVER_ATTEMPT_NOT_SOURCE_RED",
+  "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
+  "source_tree": "36ca1d08b6126df1facbbdd7705f7be8b900a4d3",
+  "separate_future_R1_not_current_A23_B8cc3_release": true,
+  "original_inputs": {
+    "collector_REPORT_sha256": "731e021bcb0ab9361bee636f6b9249396a78f1d69dc3dcaf4a3506d5c69c87e0",
+    "collector_MANIFEST_sha256": "bc1d3c51e207a31b8b04782f568250693c568033b9920c8bc433672235f97e1d",
+    "harness03_sha256": "93a5e90b13f5b7f313b8872e6ef1c6cf8e3c7eb99829f0883ea57f0110c8d8a9",
+    "plan03_sha256": "882f285a9ec87d3b1daa8c84fb0ef1825113725908b584a5ab7d5f6e78220e3d",
+    "manifest12_sha256": "738492c9a98235e631fbf473c9f6e9253c5b68172b6f0ef77d5df9d034df3fe4",
+    "actual_controller_sha256": "1f84eabb89e03931da24eb4c4641552c3855b53e3f863c6116f59347b1aaa557",
+    "Root_decision_sha256": "9b3c631bd8b58b4c965c9c04b774494bf3b2bd0fc43f03b32438ca453df8a6ac",
+    "private_RAW_bytes": 395946,
+    "private_RAW_sha256": "4d7f9faebb67a153e6d54972ed87677f4daa9bb2f336d530f7fd683a50a60540",
+    "members": 204,
+    "hash_rows": 203,
+    "all_hashes_and_CRC_verified": true,
+    "private_RAW_not_published": true
+  },
+  "actual_results": {
+    "planned_unique_cases": 21,
+    "actual_executed_IDs": [
+      "N01"
+    ],
+    "case_PASS": 0,
+    "case_FAIL": 1,
+    "XML_nodes": 2,
+    "XML_failed_case_nodes": 1,
+    "XML_fatal_error_nodes": 1,
+    "XML_skips": 0,
+    "fatal": {
+      "type": "ObserverFailure",
+      "stage": "OBSERVER"
+    },
+    "other20_including_N19_N18": "NOT_RUN",
+    "replica_remaining19": "NOT_RUN",
+    "standalone": "NOT_RUN",
+    "source_call_attempts": 1,
+    "original_source_return_captured": true,
+    "return_bytes": 1866,
+    "return_sha256": "e32230afbb24863859513dea6deffed8eff02e36b1ea71ae1da8b6f6fff20cd8",
+    "return_qualification": "Functional original N01 body retained before observer override. It is not a case PASS, and no full21 or Source/MQL outcome follows from it.",
+    "source_body_flags_only": {
+      "read_only": true,
+      "complete": false,
+      "native_scope": true,
+      "native_snapshot": true,
+      "quantities_all_null": true,
+      "coverage_proven": false
+    }
+  },
+  "material_finding": {
+    "id": "H09-ACTUAL01-OBSERVER-F01",
+    "classification": "HARNESS_EVENT_CORRELATION_DEFECT",
+    "file": "NATIVE-HARNESS-09-03.py",
+    "lines": [
+      539,
+      549,
+      550,
+      561,
+      974,
+      975,
+      1043
+    ],
+    "mechanism": "record_wire retains started_events entries after their terminal events. The next start with a historically used key is rejected even when the earlier request is already complete. The journal append occurs before the refusal, so actual order is still preserved and inspectable.",
+    "actual_observer_records": 7,
+    "actual_error_kind": "listener_started/HarnessFailure/Duplicate monitor request key",
+    "actual_wire_events": 168,
+    "started": 84,
+    "succeeded": 84,
+    "historical_keys": 77,
+    "sequential_reuses_after_recorded_completion": 7,
+    "earlier_completed_before_later_start_for_all7": true,
+    "same_recorded_outstanding_ledger_replay": {
+      "overlapping_start_keys": 0,
+      "orphan_terminals": 0,
+      "pending_after_last_terminal": 0
+    },
+    "six_reuses_with_case_N01_and_one_fixture_close": true,
+    "N01_case_observer_records_before_close": 6,
+    "final_fatal_observer_records_including_close": 7,
+    "no_driver_normality_or_random_internal_cause_claim": true,
+    "scope_of_evidence": "This exact recorded sequence only. No Source0b/MQL RED is established and no normal-SDK behavior is inferred."
+  },
+  "execution_and_cleanup_proofs": {
+    "source_started_commands": 18,
+    "source_API_business_writes": 0,
+    "source_wire_business_writes": 0,
+    "source_native_snapshot_find_count": 11,
+    "actual_commit_observed": true,
+    "nine_collection_before_after_expected_snapshots_equal": true,
+    "source_module_records": 24,
+    "source_exec_file_records": 24,
+    "all_recorded_raw_and_LF_hashes_equal_existing_same0b_Git_body_bindings": true,
+    "same_source_body_receipt_reuse_is_not_prior_native_outcome_transfer": true,
+    "SDK_runtime_JSON_bundle_equals_frozen114225": true,
+    "bootstrap_and_fixture_each_one_constructor_then_verified_close_receipt": true,
+    "max_live_clients": 1,
+    "source_constructors": 0,
+    "exact_owned_UUID_drop_empty": true,
+    "exact_owned_STOP_exit0_and_independent_fresh_OS_query_empty": true,
+    "source_before_after_HEAD_tree_and_status_exact_clean": true,
+    "controller_start_outer_stop_each1_stop_first_failure": true,
+    "passive_source_exception_observer_complete_restored_and_exception_events0": true
+  },
+  "bounded_repair_scope": "BOUNDED-REPAIR-SCOPE.json",
+  "repair_scope_verdict": "A separate outstanding-request ledger plus immutable history/journal and exact terminal startSequence correlation is a bounded observer-only remedy. Prepare/review a separate successor before any future Root run decision; do not patch Source0b or waive overlapping/ambiguous events.",
+  "preserved_qualifications": [
+    "Actual attempt01 remains failed. Seven observer records are not seven tests. The original returned value and exact cleanup evidence do not upgrade N01 to PASS.",
+    "N19 malformed-array native probe/source call and all later cases did not run. No Source array hypothesis, cap, tenant, generation, release, revocation or real deadline case is accepted from this attempt.",
+    "Public evidence contains counts/hashes/sequence order and flags only. Raw UUID/database/tenant/issuer/subject/set/process/request/session values, commands/replies, exception text and private RAW stay on D.",
+    "Source/module and SDK evidence is bounded recorded file provenance, not source-only cache or full-process-origin proof. Reused same-source GitLF body receipts do not transfer earlier attempt outcomes.",
+    "No retrospective cause is assigned to the five earlier failures or the current SDK. This diagnostic failure is separate from A23/B8cc3 native Code, CI or publication evidence."
+  ],
+  "reviewer_actions": {
+    "source_or_SDK_imports": 0,
+    "harness_helper_or_native_runs": 0,
+    "clients_services_DB_network": 0,
+    "Source_or_harness_patches": 0,
+    "work": "Read existing original files with standard-library JSON/ZIP/hash/XML readers; reconstruct event ordering from immutable journal only."
+  },
+  "native_retry_or_start_authority": false
+}
