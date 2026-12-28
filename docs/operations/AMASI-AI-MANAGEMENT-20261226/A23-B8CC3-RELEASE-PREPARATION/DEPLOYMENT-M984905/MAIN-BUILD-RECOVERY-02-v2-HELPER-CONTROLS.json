@@ -1,0 +1,35 @@
+{
+  "state": "V2_FAILURE_RETENTION_HELPER_CONTROLS_PASS_NOT_RELEASE_EXECUTION",
+  "utc": "2026-12-28T20:22:42.771669+00:00",
+  "source_bytes": 9548,
+  "source_sha256": "c4193a2decfdf7f1f05a358575c12411c507f58ef969177f301c398ec1bf531e",
+  "cases": [
+    {
+      "case": "success_original_bytes",
+      "PASS": true
+    },
+    {
+      "case": "nonzero_retains_both_original_streams",
+      "PASS": true
+    },
+    {
+      "case": "real_local_timeout_retains_partial_original_bytes",
+      "PASS": true,
+      "timeout_seconds": 3
+    },
+    {
+      "case": "real_spawn_failure_recorded_with_zero_byte_streams",
+      "PASS": true
+    },
+    {
+      "case": "after_rename_failure_falls_back_to_known_old_root_with_progress",
+      "PASS": true
+    }
+  ],
+  "PASS": 5,
+  "FAIL": 0,
+  "execution_scope": "Only extracted control now/run/record_failure helpers in private D fixtures and harmless stdlib Python child processes. main(), /app, guard, release build, SDK, service, Actions, lease and publication executions are zero.",
+  "no_application_Source_or_H09_test_result_transferred": true,
+  "no_hard_process_tree_or_fatal_storage_survival_claim": true,
+  "all_fixtures_retained": true
+}

@@ -1,6 +1,6 @@
 {
-  "state": "CURRENT_APPROVED_M984905_ORIGINAL_CI_PASS_APP_UPDATED_PRESERVED_CANONICAL_PASS_BUILD_NEXT",
-  "recorded_utc": "2026-12-28T20:01:18.821953+00:00",
+  "state": "APPROVED_M984905_FIRST_BUILD_REFUSAL_PRESERVED_RECOVERY02_V2_READY_ONE_ATTEMPT_AUTHORIZED",
+  "recorded_utc": "2026-12-28T20:17:04.740124+00:00",
   "source_A23": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
   "base": "ec1c0e62de825a292f2e156717ec5b3f61449630",
   "source_tree": "ee791a9b2ad314245796f16daafe98df8c0b3f80",
@@ -71,12 +71,12 @@
   },
   "BCI_Host_current": "CURRENT_BCI_AND_HOST_PEERS_CLOSED_QUALIFIED",
   "actual_Code_rehearsal": "PASS_ONCE_CURRENT_PACKAGE_MAPS_AND_BOTH_PEERS_CLOSED_QUALIFIED",
-  "current_App_guard_state": "Original status inactive at latest post-preservation19:55UTC; MainM/trackedclean and canonical load/fullGit source1507/1764/372 passed. Temporal observations, no lease.",
+  "current_App_guard_state": "MainM previously canonical validated after preservation; newbytecode recreated19:57 and original firstbuild refused20:04. No current lease/publish. Recovery02 must freshly recheck originalguard/source before any preservation/build.",
   "manual_browser_takeover": "EXPLICIT_USER_HANDBACK_RECEIVED_CODE_NEW_TAB_CONNECTED",
   "new_lease_publish_activation_business_write": false,
   "owner_publication_authorization": "OWNER_EXPLICITLY_APPROVED_NORMAL_MERGE_PUBLICATION_AND_ORIGINAL_VERIFICATION_EXACT_A23_B8CC3",
   "R1_future_scope": "Separate source0b915;3localnative smokePASS not acceptance for this B, stockquantity authority or production.",
-  "next_safe_action": "Run only original reviewed main-control build phase ONCE against the same evidence root, after its fresh original inactive status; preserve first failure. Do not repeat successful update or preservation. Compare395generated+intent against current396 maps before prepare/publish.",
+  "next_safe_action": "Execute only pinned recovery02-v2 ONCE under ROOT-RECOVERY02-V2-START-DECISION.json. Fresh source/original inactive gates and immediate bounded cache preservation before unchanged builder; preserve failure. No successful update rerun/lease/pub before package validation.",
   "current_Host_acceptance": {
     "state": "QUALIFIED_CURRENT_B8CC3_ORIGINAL_HOST20_24_PASS",
     "closure_commit": "e64302d59490254bacda0a6d39f7152d8e92b412",
@@ -400,5 +400,134 @@
     "lease_prepare_prepub_publish_verify": "NOT_RUN_FOR_CURRENT_M",
     "live_application_release_acceptance": "NOT_PROVED",
     "next_safe_action": "Run only original reviewed main-control build phase ONCE against the same evidence root, after its fresh original inactive status; preserve first failure. Do not repeat successful update or preservation. Compare395generated+intent against current396 maps before prepare/publish."
+  },
+  "actual_main_build01_and_recovery02": {
+    "state": "V1_STATIC_F1_PRESERVED_V2_REVIEW_AND_CONTROLS_CLOSED_ROOT_ONE_BUILD_ATTEMPT_AUTHORIZED",
+    "recorded_utc": "2026-12-28T20:17:04.740124+00:00",
+    "M": "9849058d6adee3ccbc99c2e92decf06c365c263e",
+    "owner_approval_A23_B8cc3_unchanged": true,
+    "first_original_main_build": {
+      "attempts": 1,
+      "started_utc": "2026-12-28T20:04:21.751089+00:00",
+      "finished_utc": "2026-12-28T20:04:22.452963+00:00",
+      "passed": false,
+      "commands": 5,
+      "refused_command": {
+        "argv": [
+          "yarn",
+          "build"
+        ],
+        "cwd": "/app/frontend",
+        "exit": 1,
+        "stdout_bytes": 1300,
+        "stdout_sha256": "4f0fb54026fcd6020bda34fbcef2749393861476d5671d1625cd1ea85fca9562",
+        "stderr_bytes": 352,
+        "stderr_sha256": "69b3ab66053b42d01223b2ca5f87ccb8c74b8454f952fecfcca8efb5fd4ae470"
+      },
+      "original_reason": "release source manifests are invalid: Backend runtime source contains prepackaged bytecode: __pycache__",
+      "stage": "Original Emergent adapter canonical load before governed toolchain install/build; not a generated-artifact success",
+      "original_result_and_streams": "Preserved in /tmp/amasi-b8cc-m984905-release-z_p7n1zc; not overwritten/recast/retried yet",
+      "new_lease_publish_business_write": false
+    },
+    "actual_recreated_cache_observation": {
+      "utc": "2026-12-28T20:09:25.050022+00:00",
+      "current_observer_dont_write_bytecode": true,
+      "files": [
+        {
+          "name": "frontend_build_identity.cpython-311.pyc",
+          "bytes": 39622,
+          "mtime_utc": "2026-12-28T19:57:11.719231+00:00",
+          "sha256": "489ba93d9df88a1e4f9a7e703f5ab838f93cf60e5f6f60fe10b7eee45361b67b"
+        },
+        {
+          "name": "release_protocol_v5.cpython-311.pyc",
+          "bytes": 81278,
+          "mtime_utc": "2026-12-28T19:57:11.731231+00:00",
+          "sha256": "0f0d878a937676f7840913555a53dc4816aa58d4a34e33128851264fced9ed05"
+        }
+      ],
+      "actual_writer_or_cause": "NOT_PROVED",
+      "first_preservation_and_canonical02_pass_remain_true_temporal_observations": true
+    },
+    "grounded_possible_entrypoint_not_actual_writer_attribution": {
+      "source_A_B_M_same_relevant_blobs": true,
+      "production_release_guard_backend_imports_before_CLI": [
+        31,
+        41
+      ],
+      "verify_frontend_build_identity_import_before_CLI": 18,
+      "plain_documented_python_without_bytecode_suppression_can_generate_cache": true,
+      "adapter_suppresses_before_backend_import_and_governed_children": true,
+      "operational_advice": "Every shared-workspace guard/verifier/inspection interpreter should use PYTHONDONTWRITEBYTECODE=1 python -B; do not relax source bytecode rejection or change security monitors. No source patch to current pair."
+    },
+    "recovery02": {
+      "script": "docs/operations/AMASI-AI-MANAGEMENT-20261226/A23-B8CC3-RELEASE-PREPARATION/DEPLOYMENT-M984905/MAIN-BUILD-RECOVERY-02-v2.py",
+      "bytes": 9548,
+      "sha256": "c4193a2decfdf7f1f05a358575c12411c507f58ef969177f301c398ec1bf531e",
+      "subject_execution": 0,
+      "independent_static_review": {
+        "state": "R11_ACTUAL_V2_BYTES_QUALIFIED_STATIC_PASS_F1_CLOSED",
+        "source_bytes": 9548,
+        "source_sha256": "c4193a2decfdf7f1f05a358575c12411c507f58ef969177f301c398ec1bf531e",
+        "original_operational_assertions_AST_equal": 28,
+        "original_os_rename_execve_AST_equal": true,
+        "original6380_ebf334_builder_unchanged": true,
+        "fixture_hashes_independently_validated": 17,
+        "helper_controls": {
+          "PASS": 5,
+          "FAIL": 0,
+          "timeout_partial_original_streams_each_bytes": 11,
+          "failed_spawn_each_bytes": 0,
+          "fallback_after_fixture_rename": true
+        },
+        "subject_or_main_or_Code_execution_by_reviewer": 0,
+        "material_findings_remaining": 0,
+        "v1_F1_preserved": true,
+        "final_private_report": "Technical verdict received; final private written report pointer/hash pending, no subject-result claim"
+      },
+      "technical_scope": "Fresh original inactive/branch/clean/head/fetch/origin/tree/parents/intent checks; atomic preserve of only observed untracked2file cache; immediately exec original unchanged6380/ebf334 builder in fresh owned evidence root. No intervening long wait.",
+      "original_successful_update_result_copy": "Byte-exact provenance-tagged original datum, not a new update execution",
+      "exclusive_recovery_marker_and_fresh_root": true,
+      "first_failure_and_old_preservation_never_overwritten_or_deleted": true,
+      "no_source_envfile_lease_prepare_pub_or_business_action": true,
+      "no_operation_lock_or_external_writer_exclusion_claim": true,
+      "v1_F1_preserved_and_addressed_in_successor": true,
+      "all_original_gate_assertions_and_os_rename_execve_AST_equal": true,
+      "failure_custody_changes": [
+        "Early newroot pointer andprintedlocator",
+        "Open original streamfiles before spawn; record timeout/spawn/partials and rethrow",
+        "Pre-exec failure receipt with rename progress to newroot and oldroot plusstderr fallback",
+        "No fatalOS or complete-storage survival guarantee"
+      ],
+      "local_helper_controls": {
+        "PASS": 5,
+        "FAIL": 0,
+        "report_sha256": "aaa3eb309eba735e3f989457e8fb766cc73ee103842499176e7c8eca5fa54f65",
+        "manifest_sha256": "42083c0a260813c34139f6f62040add7b9c35e4a571b93fac3e6320bdf44c865",
+        "scope": "Extracted controller helpers in privateD fixtures + harmless stdlib children; no main/app/guard/release build/SDK/Source/Actions/lease/pub execution"
+      },
+      "Root_start_decision": "docs/operations/AMASI-AI-MANAGEMENT-20261226/A23-B8CC3-RELEASE-PREPARATION/DEPLOYMENT-M984905/ROOT-RECOVERY02-V2-START-DECISION.json"
+    },
+    "custody": "Original app raw remains at explicit Code root pending later retrieval. This is a durable sanitized UI observation/plan, not full raw custody. Frozen control/source/approval are recoverable in GitHub.",
+    "next_safe_action": "Execute only pinned recovery02-v2 ONCE under ROOT-RECOVERY02-V2-START-DECISION.json. Fresh source/original inactive gates and immediate bounded cache preservation before unchanged builder; preserve failure. No successful update rerun/lease/pub before package validation.",
+    "recovery02_v1_static_blocker": {
+      "sha256": "bf43a82da4377025ba5fa7acbc3386a591d919a8e82cb42fc339cfa964887d8f",
+      "bytes": 6414,
+      "state": "NEVER_EXECUTED_STATIC_F1_BLOCKED",
+      "review_report_sha256": "688bbb7776ec3624a292e11989a756ba8333c01ba52d0798b28b1af9726bc1f5",
+      "finding": "Timeout/spawn or pre-exec failure could bypass original-stream/terminal failure retention; new root locator too late. Corrected only in distinctv2."
+    }
+  },
+  "current_M_independent_CI_acceptance": {
+    "state": "QUALIFIED_PASS_CURRENT_M_ORIGINAL_CI_HOST_STRUCTURE_CUSTODY",
+    "closure": "d92c101a1592a61085399883a70dadee662742d5",
+    "path": "docs/operations/AMASI-M9849058-INDEPENDENT-CI-REVIEW-20261228/REPORT.json",
+    "sha256": "3c711b98701d112d31011fa814f837f86b9c0392ffeee902e4f3c6cfb67c6c18",
+    "Gitblob": "b5c661d9499de7699709326f67698ea481c14360",
+    "Root_fresh_remote_bytes_SHA_GitOID_verified": true,
+    "metadata_full_raw_mirror_later_than_peer": "Collector separately reports0cff20f88f6a9174b71041bd0a37d6abae663f04/46parts/23988625B/368CRC367hash7nestedZIP verified; peer freezeD-only unchanged, not peer confirmation of later mirror",
+    "collector_final_handoff": "9fd9e683a85c2050406305be7cc01615e646e3ef",
+    "collector_mirror_receipt_sha256": "e0146cb627c8e00aada2dd0264539c33ba4533f63651dcf5a57b89db2aa90a6c",
+    "source_body_prior_authorship_no_XML_skips_and_no_Code_acceptance_qualifications_retained": true
   }
 }

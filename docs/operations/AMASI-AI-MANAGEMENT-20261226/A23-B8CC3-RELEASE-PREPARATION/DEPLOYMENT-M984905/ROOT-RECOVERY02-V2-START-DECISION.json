@@ -1,0 +1,36 @@
+{
+  "state": "ROOT_AUTHORIZES_ONE_CURRENT_RECOVERY02_V2_MAIN_BUILD_ATTEMPT_UNDER_EXISTING_EXACT_OWNER_RELEASE_APPROVAL",
+  "recorded_utc": "2026-12-28T20:27:42.501669+00:00",
+  "M": "9849058d6adee3ccbc99c2e92decf06c365c263e",
+  "source_A23": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+  "B": "8cc3bf068ae6eda9285c3d2f63b57e0ee6f00a2e",
+  "script": "docs/operations/AMASI-AI-MANAGEMENT-20261226/A23-B8CC3-RELEASE-PREPARATION/DEPLOYMENT-M984905/MAIN-BUILD-RECOVERY-02-v2.py",
+  "script_bytes": 9548,
+  "script_sha256": "c4193a2decfdf7f1f05a358575c12411c507f58ef969177f301c398ec1bf531e",
+  "independent_actual_byte_review": {
+    "state": "R11_ACTUAL_V2_BYTES_QUALIFIED_STATIC_PASS_F1_CLOSED",
+    "source_bytes": 9548,
+    "source_sha256": "c4193a2decfdf7f1f05a358575c12411c507f58ef969177f301c398ec1bf531e",
+    "original_operational_assertions_AST_equal": 28,
+    "original_os_rename_execve_AST_equal": true,
+    "original6380_ebf334_builder_unchanged": true,
+    "fixture_hashes_independently_validated": 17,
+    "helper_controls": {
+      "PASS": 5,
+      "FAIL": 0,
+      "timeout_partial_original_streams_each_bytes": 11,
+      "failed_spawn_each_bytes": 0,
+      "fallback_after_fixture_rename": true
+    },
+    "subject_or_main_or_Code_execution_by_reviewer": 0,
+    "material_findings_remaining": 0,
+    "v1_F1_preserved": true,
+    "final_private_report": "Technical verdict received; final private written report pointer/hash pending, no subject-result claim"
+  },
+  "local_helper_report_sha256": "aaa3eb309eba735e3f989457e8fb766cc73ee103842499176e7c8eca5fa54f65",
+  "existing_owner_approval_unchanged": true,
+  "first_main_build_and_v1_static_failures_preserved": true,
+  "allowed": "Only v2 once: fresh inactive/currentM gates, preserve exact recreated untracked2file cache, immediately unchanged originalbuilder in newroot; all failed gates stop without waiver. Root sole Code/release operator.",
+  "no_new_H09_native_or_worker_memory_ad_activation_or_business_authority": true,
+  "lease_publish_permission": "Owner-approved publish remains conditional on successful exact current package/identity, originalprepare/prepublish, onepublish/newliteralUI success/originalverify3; no lease during this build."
+}

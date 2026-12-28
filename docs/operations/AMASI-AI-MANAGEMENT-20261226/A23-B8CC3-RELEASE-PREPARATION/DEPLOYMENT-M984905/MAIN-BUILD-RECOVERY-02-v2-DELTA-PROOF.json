@@ -1,0 +1,19 @@
+{
+  "state": "V2_METADATA_FAILURE_RETENTION_FIX_PREPARED_NO_SUBJECT_EXECUTION",
+  "original_v1_bytes": 6414,
+  "original_v1_sha256": "bf43a82da4377025ba5fa7acbc3386a591d919a8e82cb42fc339cfa964887d8f",
+  "v2_bytes": 9548,
+  "v2_sha256": "c4193a2decfdf7f1f05a358575c12411c507f58ef969177f301c398ec1bf531e",
+  "all_original_gate_assertions_AST_equal": true,
+  "original_os_rename_and_execve_AST_equal": true,
+  "original_builder_6380_ebf334_unchanged": true,
+  "changes": [
+    "Early evidence root pointer and printed locator before any original gate command",
+    "Original stdout/stderr files opened before child spawn; timeout/spawn exception metadata recorded before rethrow",
+    "Top-level pre-exec exception receipt to newroot and knownoldroot, includes rename progress, stderr fallback",
+    "No unconditional fatal-OS or complete-storage-failure retention claim"
+  ],
+  "v1_native_executions": 0,
+  "v2_native_executions": 0,
+  "validation": "Meaningful isolated timeout/spawn/fallback controls pending; Source/SDK/Code/guard not executed"
+}

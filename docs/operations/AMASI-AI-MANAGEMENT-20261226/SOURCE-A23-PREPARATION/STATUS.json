@@ -1,6 +1,6 @@
 {
-  "state": "SOURCE_A23_APPROVED_M984905_CURRENT_CI_PASS_APP_FF_AND_CANONICAL_PASS_BUILD_PENDING",
-  "recorded_utc": "2026-12-28T20:01:18.821953+00:00",
+  "state": "SOURCE_A23_M984905_CI_CLOSED_APP_RECOVERY02_V2_REVIEWED_ONE_BUILD_AUTHORIZED",
+  "recorded_utc": "2026-12-28T20:17:04.740124+00:00",
   "source": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
   "tree": "ee791a9b2ad314245796f16daafe98df8c0b3f80",
   "sole_parent": "ec1c0e62de825a292f2e156717ec5b3f61449630",
@@ -62,7 +62,7 @@
     "historical_snapshot_only": true,
     "current_authoritative_state": "Current A23 sourceCI closed, fullraw9f469 verified; intentB8cc3 created/recovered and Draft2625. See current_source_and_release_gates and currentBstatus; original historical snapshot fields are retained unchanged."
   },
-  "next_safe_action": "Run only original reviewed main-control build phase ONCE against the same evidence root, after its fresh original inactive status; preserve first failure. Do not repeat successful update or preservation. Compare395generated+intent against current396 maps before prepare/publish.",
+  "next_safe_action": "Execute only pinned recovery02-v2 ONCE under ROOT-RECOVERY02-V2-START-DECISION.json. Fresh source/original inactive gates and immediate bounded cache preservation before unchanged builder; preserve failure. No successful update rerun/lease/pub before package validation.",
   "source_R1_future_excluded": true,
   "new_B_created": true,
   "new_owner_publication_authorization": true,
@@ -165,7 +165,8 @@
     "actual_Code": "PASS_ONCE_CURRENT402_396_AND1900_1765_MAPS_BOTH_PEERS_CLOSED; native HTTP NOT_RUN",
     "owner_publication_authorization": "OWNER_APPROVED_EXACT_A23_B8CC3_M_NORMAL_MERGE",
     "M_original_CI": "3WF_11JOBS_11CHECKS_ALL_SUCCESS_REQUIRED4_SUCCESS_NO_B_RESULT_TRANSFER",
-    "current_app": "FF_M_PRESERVED_CANONICAL_SOURCE_AND_FULLGIT_PASS_BUILD_NOT_RUN"
+    "current_app": "FF_M_CANONICAL02_PASS_THEN_RECREATED_CACHE_FIRST_BUILD_REFUSAL_PRESERVED_RECOVERY02_PREPARED",
+    "M_independent_CI": "d92c101a1592a61085399883a70dadee662742d5 QUALIFIED_PASS"
   },
   "actual_native_acceptance": {
     "state": "QUALIFIED_CURRENT_B8CC3_ACTUAL_CODE_BUILD_PACKAGE_AND_CUSTODY_CLOSED",
