@@ -1,5 +1,5 @@
 {
-  "state": "AUTHORIZED_MERGED_MAIN_BUILD_PASSED_NOT_PREPARED_NOT_PUBLISHED",
+  "state": "ORIGINAL_PREPARED_NOT_PREPUBLISHED_NOT_PUBLISHED",
   "PR": 2607,
   "source_A3": "e460a10f014370d74519b512d5fa9bdb356e8c12",
   "source_J": "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
@@ -98,5 +98,25 @@
   "publication_baseline": {
     "ui_publish_number": 100,
     "ui_version": "ea8afe3"
+  },
+  "original_prepare": {
+    "state": "ORIGINAL_PREPARE_EXIT0_NOT_PUBLISHED",
+    "protocol_version": 5,
+    "deployment_D": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "source_A3": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+    "runtime_release_id": "rg5-6110c624e84245b116a4c4950eb128e6ae5ac012cffa480220561cb4c8ccd124",
+    "actor": "AMASI-AI-MANAGEMENT-20261226-root",
+    "prepared_at": "2026-12-28T03:19:07.495190+00:00",
+    "original_prepare_exit_code": 0,
+    "prepare_command_started_utc": "2026-12-28T03:19:04.180324+00:00",
+    "prepare_command_finished_utc": "2026-12-28T03:19:08.945795+00:00",
+    "custody": "Actual Chrome Code original prepare stdout/receipt observation; full raw prepare streams remain in owned evidence root pending guard packet capture. No reconstruction or new verification.",
+    "evidence_root": "/tmp/amasi-b3-d465-release-m_j4pelj",
+    "publication_baseline": {
+      "number": 100,
+      "version": "ea8afe3"
+    },
+    "final_ui_action": "Publish changes button is visible; has not been clicked. Original prepublish is required immediately before the one authorized click.",
+    "other_conversations_must_not_clear_this_lease": true
   }
 }
