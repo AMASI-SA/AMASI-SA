@@ -1,0 +1,13 @@
+{
+  "method": "Public raw.githubusercontent.com at the already-published immutable commit; four workers; no retry, authentication change, or repush",
+  "no_Actions_GET_or_CI_source_production_action": true,
+  "original_failed_readback": {
+    "bytes": 581979,
+    "exit": 1,
+    "sha256": "980cea6d795b587ecc2ba8c8296de93bf526317a799d2d7d99e9bef546375a81",
+    "stderr": "stream error: stream ID 1; CANCEL; received from peer\n",
+    "stderr_sha256": "e07007b39afb8a93beedec3ecc655222f0615a73ed8316a2a1d0c63699cf7441"
+  },
+  "published_commit": "d2b55d3a5021418e09c05287868b3d5271d57f1c",
+  "recorded_utc": "2026-12-28T11:53:36.051787+00:00"
+}

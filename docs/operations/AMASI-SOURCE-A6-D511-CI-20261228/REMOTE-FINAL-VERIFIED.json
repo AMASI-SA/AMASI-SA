@@ -1,0 +1,26 @@
+{
+  "addendum_sha256": "2fe6d6def0e4836063c697f69f9523ed6b7db5900967d0d932af9b5377e9ebf7",
+  "all1042members1041hashes_CRC_exact": true,
+  "all24parts_reassembled_exact": true,
+  "all31remote_files_exact": true,
+  "independent_report_sha256": "515fb9b8352b3aab1ba87f2e5361e04e064fd1eec6f1f347f9cbd9eedb7cbae6",
+  "independent_review": "b5f237a530d60c78dead9f263a40b4079763ccd7",
+  "metadata_commit": "e0fa61c39922855e3f775422110517afa1e2d47c",
+  "method": "Already-fetched immutable GitHub rawresponses reassembled and independently hashed locally; no further GET",
+  "no_CI_rerun_source_B_native_or_production_action": true,
+  "original_report_risk_raw_unchanged": true,
+  "prefix": "docs/operations/AMASI-SOURCE-A6-D511-CI-20261228/",
+  "raw_bytes": 25118653,
+  "raw_commit": "d2b55d3a5021418e09c05287868b3d5271d57f1c",
+  "raw_readback_transport_recovery": {
+    "method": "Immutable public GitHub raw HTTPS; original Contents stream-CANCEL failure and exact partial prefix retained unchanged",
+    "original_failure_preserved": true,
+    "original_partial_bytes": 581979,
+    "recovery_receipts": "D:\\CodexTaskEvidence\\AMASI\\INTEGRATED_A6_D511_SOURCE_CI_20261228\\r11_port_after_guard\\transport\\FINAL-RAW-READBACK-RECOVERY-01\\RECEIPTS.json"
+  },
+  "raw_sha256": "740fcfa5f8504cde5fd9e749ee94fb31b777a2ef7a06b9ac45a340873bbcae7d",
+  "recorded_utc": "2026-12-28T11:55:14.376464+00:00",
+  "scope": "CurrentA6SourceCI qualified only; not futureB/native/publication/paidapproval",
+  "source": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+  "tree": "d511f9cee0f23fa3720c26c1a4bc6bc776ef2830"
+}

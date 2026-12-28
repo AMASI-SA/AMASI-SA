@@ -1,5 +1,6 @@
 {
   "PR": 2617,
+  "all31_files_24parts_1042CRC_1041hashes_verified": true,
   "current_candidate": {
     "RG": "rg5-c8e99bbc322703727a922a77746140f48ed18ba31d90f4d4e88507f956893e47",
     "actual_checkouts": [
@@ -30,14 +31,23 @@
     "tree": "d511f9cee0f23fa3720c26c1a4bc6bc776ef2830"
   },
   "final_report": "FINAL-REPORT.json",
+  "independent_candidate_input_review": "bd9cb6ca4a438cd7dad3ba0e390a0aff13db43da: qualified INPUT ONLY.",
+  "independent_sourceCI_review": "b5f237a530d60c78dead9f263a40b4079763ccd7",
   "latest_snapshot": "D:\\CodexTaskEvidence\\AMASI\\INTEGRATED_A6_D511_SOURCE_CI_20261228\\r11_port_after_guard\\snapshots\\20261228T112308839068Z",
-  "next": "Complete independent currentA6CI rollup/raw remote custody; root alone decides futureB and actualnative after ownerhandback/currentbase/explicitreleaseapproval.",
+  "metadata_remote_commit": "e0fa61c39922855e3f775422110517afa1e2d47c",
+  "next": "No further current-source Actions GET or test execution is needed. Root alone evaluates current production, future B composition/testing, owner browser handback, and any separately authorized concrete publication.",
   "no_App_lease_native_pub_flags": true,
   "owner_Actions_GET": "r11_port_after_guard only",
-  "phase": "FRESH_A6_SOURCECI_TERMINAL_QUALIFIED_PASS_RAW_SEALED",
+  "phase": "FRESH_A6_ORIGINAL_SOURCECI_CUSTODY_AND_INDEPENDENT_REVIEW_CLOSED",
   "production_changed": false,
+  "quiet_wording_correction": "Separate frozen addendum: Snapchat MCP 481P29SKIP; Security 57P104SKIP. Original archive/report/risk unchanged.",
+  "raw_bytes": 25118653,
+  "raw_remote_commit": "d2b55d3a5021418e09c05287868b3d5271d57f1c",
+  "raw_sha256": "740fcfa5f8504cde5fd9e749ee94fb31b777a2ef7a06b9ac45a340873bbcae7d",
+  "recorded_utc": "2026-12-28T11:55:55.310349+00:00",
   "reviewers": "metadata_capture_ff currentcandidate input; shared_memory currentCI data rollup; no duplicate Actions GETs",
   "source": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+  "source_or_production_changed": false,
   "task": "INTEGRATED-A6-D511-SOURCE-CI-20261228",
   "tree": "d511f9cee0f23fa3720c26c1a4bc6bc776ef2830"
 }

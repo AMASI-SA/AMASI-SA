@@ -1,0 +1,474 @@
+[
+  {
+    "argv": [
+      "C:\\Program Files\\GitHub CLI\\gh.exe",
+      "api",
+      "--method",
+      "GET",
+      "--allow-escape-sequences",
+      "repos/AMASI-SA/AMASI-SA/git/ref/heads/codex/amasi-source-a6-d511-ci-evidence-20261228"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "a4bc902b33d9f91c8446e760898cadedbb87a6cbebd24b3d4358e6d69e27f36d"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\GitHub CLI\\gh.exe",
+      "api",
+      "--method",
+      "GET",
+      "--allow-escape-sequences",
+      "repos/AMASI-SA/AMASI-SA/git/commits/e0fa61c39922855e3f775422110517afa1e2d47c"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "3ef9d215cbab9fd05a073f9e8da0e0f1c869dea9ab13bd84492857ae67f39c3c"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\GitHub CLI\\gh.exe",
+      "api",
+      "--method",
+      "POST",
+      "--allow-escape-sequences",
+      "repos/AMASI-SA/AMASI-SA/git/blobs",
+      "--input",
+      "D:\\CodexTaskEvidence\\AMASI\\INTEGRATED_A6_D511_SOURCE_CI_20261228\\r11_port_after_guard\\transport\\FINAL-RAW-01\\blob-0.input.json"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "0af3c530f87bb0bfbb11ac2a01bfcfeec887e1841b5fbdfd538be4bd34afc21b"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\GitHub CLI\\gh.exe",
+      "api",
+      "--method",
+      "POST",
+      "--allow-escape-sequences",
+      "repos/AMASI-SA/AMASI-SA/git/blobs",
+      "--input",
+      "D:\\CodexTaskEvidence\\AMASI\\INTEGRATED_A6_D511_SOURCE_CI_20261228\\r11_port_after_guard\\transport\\FINAL-RAW-01\\blob-1.input.json"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "20a92ff7c344e8ea74f7d2240297fe77793b5a389042f547be061baf29104007"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\GitHub CLI\\gh.exe",
+      "api",
+      "--method",
+      "POST",
+      "--allow-escape-sequences",
+      "repos/AMASI-SA/AMASI-SA/git/blobs",
+      "--input",
+      "D:\\CodexTaskEvidence\\AMASI\\INTEGRATED_A6_D511_SOURCE_CI_20261228\\r11_port_after_guard\\transport\\FINAL-RAW-01\\blob-2.input.json"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "a4ad00253758fc46e8a417aa91c16fc5e03bbae3e0b4f80a07126417d78c5371"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\GitHub CLI\\gh.exe",
+      "api",
+      "--method",
+      "POST",
+      "--allow-escape-sequences",
+      "repos/AMASI-SA/AMASI-SA/git/blobs",
+      "--input",
+      "D:\\CodexTaskEvidence\\AMASI\\INTEGRATED_A6_D511_SOURCE_CI_20261228\\r11_port_after_guard\\transport\\FINAL-RAW-01\\blob-3.input.json"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "b77603575e42fd19801b99f72876f5c04ac7049de255ef48d38f7a49b8c89125"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\GitHub CLI\\gh.exe",
+      "api",
+      "--method",
+      "POST",
+      "--allow-escape-sequences",
+      "repos/AMASI-SA/AMASI-SA/git/blobs",
+      "--input",
+      "D:\\CodexTaskEvidence\\AMASI\\INTEGRATED_A6_D511_SOURCE_CI_20261228\\r11_port_after_guard\\transport\\FINAL-RAW-01\\blob-4.input.json"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "b824a42917cc314651da8b94a98d77f57d22b9b055ea6b0dbff3b767c0c4551a"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\GitHub CLI\\gh.exe",
+      "api",
+      "--method",
+      "POST",
+      "--allow-escape-sequences",
+      "repos/AMASI-SA/AMASI-SA/git/blobs",
+      "--input",
+      "D:\\CodexTaskEvidence\\AMASI\\INTEGRATED_A6_D511_SOURCE_CI_20261228\\r11_port_after_guard\\transport\\FINAL-RAW-01\\blob-5.input.json"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "04d837e37c936fb5cf9ad204e5aa00cee5c78a7fbfdad8ad5cf7a676ad5593ef"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\GitHub CLI\\gh.exe",
+      "api",
+      "--method",
+      "POST",
+      "--allow-escape-sequences",
+      "repos/AMASI-SA/AMASI-SA/git/blobs",
+      "--input",
+      "D:\\CodexTaskEvidence\\AMASI\\INTEGRATED_A6_D511_SOURCE_CI_20261228\\r11_port_after_guard\\transport\\FINAL-RAW-01\\blob-6.input.json"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "8cda4836438f635275bd0875e86f5f147d95d1ed0af3a826f7a324b5192a347d"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\GitHub CLI\\gh.exe",
+      "api",
+      "--method",
+      "POST",
+      "--allow-escape-sequences",
+      "repos/AMASI-SA/AMASI-SA/git/blobs",
+      "--input",
+      "D:\\CodexTaskEvidence\\AMASI\\INTEGRATED_A6_D511_SOURCE_CI_20261228\\r11_port_after_guard\\transport\\FINAL-RAW-01\\blob-7.input.json"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "a6c36c38c5c8bc9547216878935b2c902ce0d1b2afe597a6bfa34c6ead6749ad"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\GitHub CLI\\gh.exe",
+      "api",
+      "--method",
+      "POST",
+      "--allow-escape-sequences",
+      "repos/AMASI-SA/AMASI-SA/git/blobs",
+      "--input",
+      "D:\\CodexTaskEvidence\\AMASI\\INTEGRATED_A6_D511_SOURCE_CI_20261228\\r11_port_after_guard\\transport\\FINAL-RAW-01\\blob-8.input.json"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "dd0b5e1cce2648bff6a68856c41d11427b6766dcdfb0d3ff08ebd1e3418e7291"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\GitHub CLI\\gh.exe",
+      "api",
+      "--method",
+      "POST",
+      "--allow-escape-sequences",
+      "repos/AMASI-SA/AMASI-SA/git/blobs",
+      "--input",
+      "D:\\CodexTaskEvidence\\AMASI\\INTEGRATED_A6_D511_SOURCE_CI_20261228\\r11_port_after_guard\\transport\\FINAL-RAW-01\\blob-9.input.json"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "223c189573aebd43b795ab38c17fa423cc8c63471402cdf29803b6c6db1db130"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\GitHub CLI\\gh.exe",
+      "api",
+      "--method",
+      "POST",
+      "--allow-escape-sequences",
+      "repos/AMASI-SA/AMASI-SA/git/blobs",
+      "--input",
+      "D:\\CodexTaskEvidence\\AMASI\\INTEGRATED_A6_D511_SOURCE_CI_20261228\\r11_port_after_guard\\transport\\FINAL-RAW-01\\blob-10.input.json"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "9805ed761638ffff67ffb08cfbdd73db2d9c302bf5a05eb8b99d0f6374f8f01a"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\GitHub CLI\\gh.exe",
+      "api",
+      "--method",
+      "POST",
+      "--allow-escape-sequences",
+      "repos/AMASI-SA/AMASI-SA/git/blobs",
+      "--input",
+      "D:\\CodexTaskEvidence\\AMASI\\INTEGRATED_A6_D511_SOURCE_CI_20261228\\r11_port_after_guard\\transport\\FINAL-RAW-01\\blob-11.input.json"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "89ce7aad212e777f30e0122782b0e60cf60aef38536d7a9de52980c2cf8d7e65"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\GitHub CLI\\gh.exe",
+      "api",
+      "--method",
+      "POST",
+      "--allow-escape-sequences",
+      "repos/AMASI-SA/AMASI-SA/git/blobs",
+      "--input",
+      "D:\\CodexTaskEvidence\\AMASI\\INTEGRATED_A6_D511_SOURCE_CI_20261228\\r11_port_after_guard\\transport\\FINAL-RAW-01\\blob-12.input.json"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "220fea17d512ba2f96b32ee6514aedf99ab83a4a44b755e09ff1a24a27af6436"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\GitHub CLI\\gh.exe",
+      "api",
+      "--method",
+      "POST",
+      "--allow-escape-sequences",
+      "repos/AMASI-SA/AMASI-SA/git/blobs",
+      "--input",
+      "D:\\CodexTaskEvidence\\AMASI\\INTEGRATED_A6_D511_SOURCE_CI_20261228\\r11_port_after_guard\\transport\\FINAL-RAW-01\\blob-13.input.json"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "1a324f5019a1af2c85a5d1612d8544245ebd2b52ab051d059e0eb27f828b6b7d"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\GitHub CLI\\gh.exe",
+      "api",
+      "--method",
+      "POST",
+      "--allow-escape-sequences",
+      "repos/AMASI-SA/AMASI-SA/git/blobs",
+      "--input",
+      "D:\\CodexTaskEvidence\\AMASI\\INTEGRATED_A6_D511_SOURCE_CI_20261228\\r11_port_after_guard\\transport\\FINAL-RAW-01\\blob-14.input.json"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "472f26e214f385f2556b038576ac9e29f0d0094266760c8a90ce25dbab476a71"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\GitHub CLI\\gh.exe",
+      "api",
+      "--method",
+      "POST",
+      "--allow-escape-sequences",
+      "repos/AMASI-SA/AMASI-SA/git/blobs",
+      "--input",
+      "D:\\CodexTaskEvidence\\AMASI\\INTEGRATED_A6_D511_SOURCE_CI_20261228\\r11_port_after_guard\\transport\\FINAL-RAW-01\\blob-15.input.json"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "8066984438d46b625c4f67233f764df1989bdf7c3a6fef00bc9d9954c6addabd"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\GitHub CLI\\gh.exe",
+      "api",
+      "--method",
+      "POST",
+      "--allow-escape-sequences",
+      "repos/AMASI-SA/AMASI-SA/git/blobs",
+      "--input",
+      "D:\\CodexTaskEvidence\\AMASI\\INTEGRATED_A6_D511_SOURCE_CI_20261228\\r11_port_after_guard\\transport\\FINAL-RAW-01\\blob-16.input.json"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "139a9aa0c369035b393b2e757c5894beefcd1456d75d6675378819723e47f034"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\GitHub CLI\\gh.exe",
+      "api",
+      "--method",
+      "POST",
+      "--allow-escape-sequences",
+      "repos/AMASI-SA/AMASI-SA/git/blobs",
+      "--input",
+      "D:\\CodexTaskEvidence\\AMASI\\INTEGRATED_A6_D511_SOURCE_CI_20261228\\r11_port_after_guard\\transport\\FINAL-RAW-01\\blob-17.input.json"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "fdec723899275b61787c2fc1a53f6f46e884742aeb135389b748203c1e54e2dc"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\GitHub CLI\\gh.exe",
+      "api",
+      "--method",
+      "POST",
+      "--allow-escape-sequences",
+      "repos/AMASI-SA/AMASI-SA/git/blobs",
+      "--input",
+      "D:\\CodexTaskEvidence\\AMASI\\INTEGRATED_A6_D511_SOURCE_CI_20261228\\r11_port_after_guard\\transport\\FINAL-RAW-01\\blob-18.input.json"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "0fb3fa8c7c626d6638bee3d9f1a6304b2c6466ea1341411d4642404f2b22f8f0"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\GitHub CLI\\gh.exe",
+      "api",
+      "--method",
+      "POST",
+      "--allow-escape-sequences",
+      "repos/AMASI-SA/AMASI-SA/git/blobs",
+      "--input",
+      "D:\\CodexTaskEvidence\\AMASI\\INTEGRATED_A6_D511_SOURCE_CI_20261228\\r11_port_after_guard\\transport\\FINAL-RAW-01\\blob-19.input.json"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "b936a307f0dd90f59cffbfe06c93b3fb88319daf37493e65107acf83cb064744"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\GitHub CLI\\gh.exe",
+      "api",
+      "--method",
+      "POST",
+      "--allow-escape-sequences",
+      "repos/AMASI-SA/AMASI-SA/git/blobs",
+      "--input",
+      "D:\\CodexTaskEvidence\\AMASI\\INTEGRATED_A6_D511_SOURCE_CI_20261228\\r11_port_after_guard\\transport\\FINAL-RAW-01\\blob-20.input.json"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "2f3a8a4712213506a83a14f367d4619ec303e3b1f91d009bf215f1536760786b"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\GitHub CLI\\gh.exe",
+      "api",
+      "--method",
+      "POST",
+      "--allow-escape-sequences",
+      "repos/AMASI-SA/AMASI-SA/git/blobs",
+      "--input",
+      "D:\\CodexTaskEvidence\\AMASI\\INTEGRATED_A6_D511_SOURCE_CI_20261228\\r11_port_after_guard\\transport\\FINAL-RAW-01\\blob-21.input.json"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "1c7e96cf75127701d1b7e24cae5a111c51d7cd7462cc1b69557f9863960209e5"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\GitHub CLI\\gh.exe",
+      "api",
+      "--method",
+      "POST",
+      "--allow-escape-sequences",
+      "repos/AMASI-SA/AMASI-SA/git/blobs",
+      "--input",
+      "D:\\CodexTaskEvidence\\AMASI\\INTEGRATED_A6_D511_SOURCE_CI_20261228\\r11_port_after_guard\\transport\\FINAL-RAW-01\\blob-22.input.json"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "266d930d721c3930317a0eb4089bac98281d2bc5f2eb68f554bd406f856bd2af"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\GitHub CLI\\gh.exe",
+      "api",
+      "--method",
+      "POST",
+      "--allow-escape-sequences",
+      "repos/AMASI-SA/AMASI-SA/git/blobs",
+      "--input",
+      "D:\\CodexTaskEvidence\\AMASI\\INTEGRATED_A6_D511_SOURCE_CI_20261228\\r11_port_after_guard\\transport\\FINAL-RAW-01\\blob-23.input.json"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "5a081c919ff16ca536e3bdd27351588c1eb2f85c58a1dcd668f33f3c5a7cf108"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\GitHub CLI\\gh.exe",
+      "api",
+      "--method",
+      "POST",
+      "--allow-escape-sequences",
+      "repos/AMASI-SA/AMASI-SA/git/trees",
+      "--input",
+      "D:\\CodexTaskEvidence\\AMASI\\INTEGRATED_A6_D511_SOURCE_CI_20261228\\r11_port_after_guard\\transport\\FINAL-RAW-01\\tree.input.json"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "dd5daaaaf7ecbb9fd7217ac863d7ac7d3eba6f21987fe32bb0a5e9cc5a803d9a"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\GitHub CLI\\gh.exe",
+      "api",
+      "--method",
+      "POST",
+      "--allow-escape-sequences",
+      "repos/AMASI-SA/AMASI-SA/git/commits",
+      "--input",
+      "D:\\CodexTaskEvidence\\AMASI\\INTEGRATED_A6_D511_SOURCE_CI_20261228\\r11_port_after_guard\\transport\\FINAL-RAW-01\\commit.input.json"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "e852cb54fd0f7fe5ecdfd2cf73916af56bef195460e601c197dd5f09ae573fa1"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\GitHub CLI\\gh.exe",
+      "api",
+      "--method",
+      "GET",
+      "--allow-escape-sequences",
+      "repos/AMASI-SA/AMASI-SA/git/ref/heads/codex/amasi-source-a6-d511-ci-evidence-20261228"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "a4bc902b33d9f91c8446e760898cadedbb87a6cbebd24b3d4358e6d69e27f36d"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\GitHub CLI\\gh.exe",
+      "api",
+      "--method",
+      "PATCH",
+      "--allow-escape-sequences",
+      "repos/AMASI-SA/AMASI-SA/git/refs/heads/codex/amasi-source-a6-d511-ci-evidence-20261228",
+      "--input",
+      "D:\\CodexTaskEvidence\\AMASI\\INTEGRATED_A6_D511_SOURCE_CI_20261228\\r11_port_after_guard\\transport\\FINAL-RAW-01\\ref-write.input.json"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "4101682afc0c171dedb5b91cd0559b9d8a933199ccf8b4c85fbbccbf622e4c30"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\GitHub CLI\\gh.exe",
+      "api",
+      "--method",
+      "GET",
+      "--allow-escape-sequences",
+      "repos/AMASI-SA/AMASI-SA/git/ref/heads/codex/amasi-source-a6-d511-ci-evidence-20261228"
+    ],
+    "exit": 0,
+    "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "stdout_sha256": "4101682afc0c171dedb5b91cd0559b9d8a933199ccf8b4c85fbbccbf622e4c30"
+  },
+  {
+    "argv": [
+      "C:\\Program Files\\GitHub CLI\\gh.exe",
+      "api",
+      "--method",
+      "GET",
+      "--allow-escape-sequences",
+      "repos/AMASI-SA/AMASI-SA/contents/docs/operations/AMASI-SOURCE-A6-D511-CI-20261228/FINAL-RAW-PARTS/SOURCE-A6.part001?ref=d2b55d3a5021418e09c05287868b3d5271d57f1c",
+      "-H",
+      "Accept: application/vnd.github.raw"
+    ],
+    "exit": 1,
+    "stderr_sha256": "e07007b39afb8a93beedec3ecc655222f0615a73ed8316a2a1d0c63699cf7441",
+    "stdout_sha256": "980cea6d795b587ecc2ba8c8296de93bf526317a799d2d7d99e9bef546375a81"
+  }
+]
