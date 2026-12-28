@@ -1,0 +1,71 @@
+{
+  "schema_version": 1,
+  "task": "A6_COMPOSITION_MECHANICAL_REVIEW_20261228",
+  "verdict": "QUALIFIED_MECHANICAL_A6_TRANSFER_AND_CUSTODY_PASS",
+  "semantic_review_or_test_approval": false,
+  "source": {
+    "head": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+    "tree": "d511f9cee0f23fa3720c26c1a4bc6bc776ef2830",
+    "sole_parent": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "fixed_input249": "249e029a9d1e1037c84bf8464f6ea4d5f35cdce1",
+    "branch": "codex/amasi-management-attribution-source-20261228",
+    "PR_context": "Root-reported Draft2617; no PR/Actions state queried by this audit."
+  },
+  "original_execution": {
+    "program01_sha256": "4cd8dfa4668c27830ec02442778c64855f74b2035bab05b953a87eafbf7b6e52",
+    "program01_exit": 1,
+    "program01_stderr_bytes": 374,
+    "program01_stderr_sha256": "1479b701bbbbc4e587c509fab03cb95f8fff48cdafb63971b08c136e092cb936",
+    "first_calls": 27,
+    "first_failure": "After creating the frozen commit/task worktree, --no-checkout left an empty index. The final ls-files assertion refused before any push. One earlier show-ref exit1 is the expected branch-absence control, not an extra unhandled failure.",
+    "program02_sha256": "ef1127b2152c9d022d34819e92bd3baa6f775624064f96086e43da9bdcdf59b4",
+    "program02_exit": 0,
+    "continuation_calls": 38,
+    "continuation": "Checked original failure/commit/empty index/empty files and task ref absence. Only owned read-tree -mu HEAD initialized the index/physical source, without new commit or SHA change. Then22 physical files and clean/full index were checked before task-only push.",
+    "Git_streams_size_SHA_verified": 130,
+    "same_head_before_after": true,
+    "only_push": "origin HEAD:refs/heads/codex/amasi-management-attribution-source-20261228",
+    "original_fresh_production_receipts": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "Root_stdout_RESULT_SOURCE_FROZEN_equal": true
+  },
+  "mechanical_contract": {
+    "total_records": 7693,
+    "modify_only_paths": 18,
+    "A5_paths15_and_fix_paths3_disjoint": true,
+    "other_D465_records_mode_type_blob_exact": 7675,
+    "all_source249_records_except_intent_exact": 7692,
+    "intent_raw_blob_mode_exact_D465": true,
+    "intent_full_history_D465_to_A6_empty": true,
+    "source249_not_rebased_or_squashed": true,
+    "entrypoint_paths": 14,
+    "entrypoint_role_entries": 17,
+    "entrypoint_D465_249_A6_matches": 42,
+    "original_tree_streams_match_independent_immutable_Git": true,
+    "current_Root_readonly_snapshot": "HEAD/branch/physical22/full index7693/mode-blobs/clean independently matched without optional locks or writes."
+  },
+  "evidence_scope": {
+    "Root_original_files_frozen": 144,
+    "binary_source_index": "Not copied or executed. Index effects proved from original commands/streams and separate readonly full index mapping.",
+    "source249_GREEN16_COMPAT38": "Only exact previously frozen proof copies are bound; no semantic re-evaluation, rerun or literal A6 test claim.",
+    "source249_independent_peer": "36efa395667c2345ee27ddfbcce0a0c049ae27ad qualified SOURCE INPUT PASS, recorded separately without semantic self-approval.",
+    "A6_native_local_tests": "Original receipt explicitly NOT_RUN; prior249 results are not relabeled as A6 execution.",
+    "original_snapshot_SourceCI": "PENDING in the composition receipt. Current CI state not queried or asserted."
+  },
+  "reviewer_actions": {
+    "Root_operator_scripts_executed": 0,
+    "source_modules_or_helpers_imported": 0,
+    "tests_build_loader_or_native_runs": 0,
+    "Actions_GET_or_Cua_Code_DB_provider_flags_lease_publish_calls": 0,
+    "Root_source_index_config_or_refs_mutated": 0,
+    "own_isolated_Git_object_fetch_reads_and_evidence_only": true
+  },
+  "qualifications": [
+    "This review verifies transfer, lineage, records and custody only; it does not approve semantics of the author’s own249 code or infer actual financial/provider evidence.",
+    "The first reviewer predicate mistakenly classified branch --show-current as a mutation; its failed metadata check/empty Git command record and classification are retained. Original Root inputs were never changed.",
+    "Original operator hashes and emitted Git stream bindings are checked; this is not a complete process/module-origin attestation.",
+    "The readonly current worktree snapshot is separately labeled from original execution receipts; neither proves Cloud/package/runtime/lease state.",
+    "No current A/B, candidate/Host/native CI or publication acceptance. The source keeps historical D465 intent and requires its own fresh source gates and original candidate."
+  ],
+  "next": "After closing this mechanical packet, review the original A6 candidate supplied by R11 without duplicate Actions GET or rerunning any loader/build.",
+  "production_changed_by_reviewer": false
+}

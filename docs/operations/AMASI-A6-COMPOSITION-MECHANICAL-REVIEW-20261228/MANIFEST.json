@@ -1,0 +1,59 @@
+{
+  "source": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+  "files": [
+    {
+      "path": "A6-MECHANICAL-RAW-01.part01.bin",
+      "bytes": 700000,
+      "sha256": "7e863a4d1d6fbe0c76e96058419b076499c2c4851bc3e2e93430dfa5d320abd6"
+    },
+    {
+      "path": "A6-MECHANICAL-RAW-01.part02.bin",
+      "bytes": 700000,
+      "sha256": "9681b721908668940e5e2867506a5004c9b9d084c9ff498008d791573fad9c8a"
+    },
+    {
+      "path": "A6-MECHANICAL-RAW-01.part03.bin",
+      "bytes": 693931,
+      "sha256": "a291271286895d4d40639b944be48399d4d25a043d78a071ae67e644a10fd59b"
+    },
+    {
+      "path": "MECHANICAL-PROOF.json",
+      "bytes": 1694,
+      "sha256": "5bf9b78dab2d94b0d4e630b39a653cb375fda4770abb948ea7120939bf380189"
+    },
+    {
+      "path": "RAW-MANIFEST.json",
+      "bytes": 26748,
+      "sha256": "120ce6660afa8a23e7c2e4791a13f8e094471d2030ceaf43ec1f90f6040bbd83"
+    },
+    {
+      "path": "REPORT.json",
+      "bytes": 4820,
+      "sha256": "fc4d201b8607d2e0b7b6b8ee7199814859119ec1fe2a9de1f83e380b8bf5268a"
+    }
+  ],
+  "raw_zip": {
+    "bytes": 2093931,
+    "sha256": "3f2ea9532053ca171ea0ed884352fc698e91fb8c4c1b50c9813e862e74b169e5",
+    "members": 157,
+    "inner_hashes": 156,
+    "CRC": true,
+    "parts": [
+      {
+        "path": "A6-MECHANICAL-RAW-01.part01.bin",
+        "bytes": 700000,
+        "sha256": "7e863a4d1d6fbe0c76e96058419b076499c2c4851bc3e2e93430dfa5d320abd6"
+      },
+      {
+        "path": "A6-MECHANICAL-RAW-01.part02.bin",
+        "bytes": 700000,
+        "sha256": "9681b721908668940e5e2867506a5004c9b9d084c9ff498008d791573fad9c8a"
+      },
+      {
+        "path": "A6-MECHANICAL-RAW-01.part03.bin",
+        "bytes": 693931,
+        "sha256": "a291271286895d4d40639b944be48399d4d25a043d78a071ae67e644a10fd59b"
+      }
+    ]
+  }
+}

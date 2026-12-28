@@ -1,0 +1,41 @@
+{
+  "verdict": "QUALIFIED_MECHANICAL_A6_TRANSFER_AND_CUSTODY_PASS",
+  "input_files": 144,
+  "first_program_sha256": "4cd8dfa4668c27830ec02442778c64855f74b2035bab05b953a87eafbf7b6e52",
+  "first_exit": 1,
+  "first_refusal": "empty index after --no-checkout; before any push",
+  "initial_git_calls": 27,
+  "allowed_branch_absent_Git_exit1": true,
+  "continuation_program_sha256": "ef1127b2152c9d022d34819e92bd3baa6f775624064f96086e43da9bdcdf59b4",
+  "continuation_exit": 0,
+  "continuation_git_calls": 38,
+  "same_SHA_preserved": true,
+  "sole_owned_read_tree_mu_HEAD": true,
+  "pushes": [
+    {
+      "sequence": "continuation",
+      "index": 35,
+      "ref": "refs/heads/codex/amasi-management-attribution-source-20261228",
+      "head": "6323a799bcc342a6b681d1fd81355c8bbcc97e38"
+    }
+  ],
+  "fresh_original_production_receipts": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "all130Git_streams_verified": true,
+  "source_parent": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "head": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+  "tree": "d511f9cee0f23fa3720c26c1a4bc6bc776ef2830",
+  "modified_paths": 18,
+  "other_D_records_exact": 7675,
+  "other249_records_exact": 7692,
+  "intent_D465_exact": true,
+  "full_intent_history_empty": true,
+  "physical22_Git_exact": true,
+  "full_index7693_Git_exact": true,
+  "entrypoints42_Git_exact": true,
+  "Green16_COMPAT38_copies_exact_not_A6_execution": true,
+  "reported_native_local_A6_tests": "NOT_RUN",
+  "reviewer_root_or_source_mutations": false,
+  "reviewer_tests_build_Actions_Code_or_native_calls": false,
+  "operator_script_execution_by_reviewer": false,
+  "current_root_readonly_snapshot_observed_utc": "2026-12-28T11:03:01.443986+00:00"
+}
