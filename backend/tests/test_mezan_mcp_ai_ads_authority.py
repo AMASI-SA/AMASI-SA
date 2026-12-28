@@ -366,3 +366,121 @@ async def test_risk_increase_cannot_use_zero_or_missing_commitment(db):
     with pytest.raises(HTTPException) as error:
         await authority.reserve_native_action(db, "owner", permit(amount="0"), budget(), now=NOW)
     assert error_code(error) == "ai_ads_incremental_commitment_required"
+
+
+async def _clock_boundary_claim(db, boundary):
+    """Use the original native-Mongo fixture and real owner/claim APIs."""
+    start = (datetime(2026, 12, 26, 20, 59, 59, tzinfo=timezone.utc)
+             if boundary == "riyadh_day" else NOW)
+    policy_expiry = start + timedelta(seconds=1 if boundary == "owner_policy" else 86400)
+    agent_expiry = (start + timedelta(seconds=1)
+                    if boundary == "agent_grant" else policy_expiry)
+    grants = [{**grant(), "expires_at": agent_expiry.isoformat()}]
+    draft = await authority.prepare_policy(db, "owner", "agent-subject", {
+        "request_id": "clock-boundary-draft", "expected_revision": 0,
+        "daily_cap_sar": "15000", "expires_at": policy_expiry.isoformat(),
+        "grants": grants}, now=start)
+    configured = await authority.configure_from_draft(
+        db, "owner", "owner", draft["draft_id"], draft["digest"],
+        expected_revision=0, now=start)
+    evidence = replace(budget(), day=start.astimezone(authority.RIYADH).date().isoformat(),
+                       observed_at=start - timedelta(seconds=80 if boundary == "budget_stale" else 0))
+    await authority.activate(db, "owner", "owner", expected_revision=configured["revision"],
+        configuration_digest=configured["configuration_digest"],
+        acknowledgement=authority.FENCE_VERSION, budget_evidence=evidence, now=start)
+    operation = {"kind": "local-clock-boundary", "action": "increase_budget"}
+    value = replace(permit("clock-boundary"), observed_at=start, fx_observed_at=start,
+        native_policy_expires_at=start + timedelta(seconds=1 if boundary == "native_policy" else 3600),
+        operation_digest=authority.native_operation_digest(operation))
+    claim = await authority.reserve_native_action(db, "owner", value, evidence, now=start)
+    later = start + timedelta(seconds=11 if boundary == "budget_stale" else 2)
+    return start, later, operation, value, claim
+
+
+def _delay_clock_boundary(monkeypatch, db, start, later, seam):
+    """Advance time only after real Mongo I/O, including a real CAS miss."""
+    original_clock = authority._now
+    clock, fired = [start], [False]
+    monkeypatch.setattr(authority, "_now", lambda value=None:
+                        original_clock(clock[0] if value is None else value))
+    if seam == "load":
+        native = authority._load
+        calls = 0
+
+        async def delayed_load(*args, **kwargs):
+            nonlocal calls
+            row = await native(*args, **kwargs)
+            calls += 1
+            # The first read belongs to the public native hook; the second
+            # is the final one-shot dispatch fence's real Mongo read.
+            if calls == 2:
+                fired[0], clock[0] = True, later
+            return row
+
+        monkeypatch.setattr(authority, "_load", delayed_load)
+    elif seam == "accounts":
+        native = authority._current_accounts
+
+        async def delayed_accounts(*args, **kwargs):
+            result = await native(*args, **kwargs)
+            if not fired[0]:
+                fired[0], clock[0] = True, later
+            return result
+
+        monkeypatch.setattr(authority, "_current_accounts", delayed_accounts)
+    else:
+        native = authority._cas
+
+        async def delayed_cas(data, owner, previous, updated):
+            if seam == "cas_retry" and not fired[0]:
+                # A concurrent sequence change makes the ORIGINAL Mongo CAS
+                # miss. No mocked CAS result or grant/permission is supplied.
+                changed = await data[authority.CONTROLS].update_one(
+                    {"_id": authority._control_id(owner), "sequence": previous["sequence"]},
+                    {"$inc": {"sequence": 1}})
+                assert changed.modified_count == 1
+                fired[0], clock[0] = True, later
+            result = await native(data, owner, previous, updated)
+            if seam == "cas_committed" and result and not fired[0]:
+                fired[0], clock[0] = True, later
+            return result
+
+        monkeypatch.setattr(authority, "_cas", delayed_cas)
+    return fired
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("boundary", [
+    "riyadh_day", "budget_stale", "owner_policy", "agent_grant", "native_policy"])
+@pytest.mark.parametrize("seam", ["load", "accounts", "cas_retry", "cas_committed"])
+async def test_native_hook_clock_boundary_denies_after_await(db, monkeypatch, boundary, seam):
+    start, later, operation, value, claim = await _clock_boundary_claim(db, boundary)
+    fired = _delay_clock_boundary(monkeypatch, db, start, later, seam)
+    expected = {"riyadh_day": "ai_ads_reservation_day_changed",
+                "budget_stale": "ai_ads_budget_coverage_incomplete",
+                "owner_policy": "ai_ads_authority_disabled",
+                "agent_grant": "ai_ads_agent_grant_missing",
+                "native_policy": "ai_ads_native_authorization_expired"}
+    # Exercise the production hook with now=None. An explicit entry-time
+    # datetime forwarded to its inner fence must not freeze this live clock.
+    with pytest.raises(HTTPException) as error:
+        await authority.enforce_native_dispatch(db, "owner", platform="snapchat",
+            proposal_id=value.proposal_id, operation=operation, automated=True)
+    assert error_code(error) == expected[boundary]
+    assert fired[0]
+    row = await db[authority.CONTROLS].find_one({"_id": authority._control_id("owner")})
+    stored = row["days"][claim["day"]]["claims"][claim["reservation_id"]]
+    assert stored["state"] == ("dispatch_claimed" if seam == "cas_committed" else "reserved")
+    assert stored["reserved_halalas"] > 0  # no refund on a rejected late return
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("seam", ["load", "accounts", "cas_retry", "cas_committed"])
+async def test_native_hook_clock_boundary_keeps_explicit_test_time(db, monkeypatch, seam):
+    start, later, operation, value, claim = await _clock_boundary_claim(db, "riyadh_day")
+    fired = _delay_clock_boundary(monkeypatch, db, start, later, seam)
+    result = await authority.enforce_native_dispatch(db, "owner", platform="snapchat",
+        proposal_id=value.proposal_id, operation=operation, automated=True, now=start)
+    assert fired[0] and result["native_dispatch_claimed"] is True
+    row = await db[authority.CONTROLS].find_one({"_id": authority._control_id("owner")})
+    assert row["days"][claim["day"]]["claims"][claim["reservation_id"]]["state"] == "dispatch_claimed"
