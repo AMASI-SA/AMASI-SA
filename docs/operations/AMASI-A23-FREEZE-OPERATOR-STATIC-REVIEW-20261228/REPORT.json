@@ -1,0 +1,57 @@
+{
+  "schema_version": 1,
+  "utc": "2026-12-28T15:52:06.726057+00:00",
+  "verdict": "QUALIFIED_STATIC_A23_FREEZE_OPERATOR_PIN_DELTA_PASS_NOT_READY_OR_EXECUTION_ACCEPTANCE",
+  "material_findings": [],
+  "program": {
+    "bytes": 6862,
+    "sha256": "0cae59d3dab7e9766c77bda170322ee99e43ee3cebdc0ea8eca8cc8fca748183",
+    "baseline_sha256": "f6a3f9cf90a3f8e6552b37d99a1c849e6a74e7f42ccb28bf2ecf09d4b23f1fd2",
+    "control_delta_proof_sha256": "119bb2db7890b219eec407cc71a6f42458e532ae23b9dd63d3b6487f388c28cd",
+    "replacement_count": 16,
+    "exact_forward_and_reverse_fullbytes": true,
+    "AST_parse_only": true,
+    "all_controls_byte_identical_after_reversing_pin_substitutions": true
+  },
+  "pins": {
+    "source": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+    "base": "ec1c0e62de825a292f2e156717ec5b3f61449630",
+    "branch": "codex/amasi-after-stock-receipts-release-20261228",
+    "runtime_id": "rg5-e12e0ceebe007455d889c1c5efa61e5a5946c9b315cf775d26504828fc2f2a05",
+    "candidate_digest": "3cbfbff3efd507f2c6a504a6d755179741e15c7cc64f957ec7de941786137964",
+    "commands": [],
+    "intent_path": "release/release-intent-v5.json"
+  },
+  "new_pin_binding": {
+    "source_tree": "ee791a9b2ad314245796f16daafe98df8c0b3f80",
+    "candidate_bytes": 1795097,
+    "run": 52325626680,
+    "job": 161831237693,
+    "artifact": 18063295608,
+    "source_input_peer": "e4f6fb95409f9cea9dcec95ad88da5c4b7b0be16",
+    "current_SourceCI_terminal_raw_peer": "NOT_REVIEWED_BY_THIS_PROGRAM_REVIEW"
+  },
+  "retained_controls": [
+    "__debug__ guard rejects assertion-disabled Python",
+    "Refuses preexisting FREEZE-COMMANDS or ROOT-FROZEN record rather than blind rerun",
+    "READY state/source/base/required4/zero failed-unresolved/workflow accounting/ref-format gates before Git or B writes; historical source24916/38/peer36efa retained as qualified input only and literal currentA23 local pytest claim false",
+    "Exact raw candidate size/digest/schema/source/base/branch plus deterministic RG and pure client-environment binding",
+    "Local source HEAD/tree/soleparent/release branch/clean and fresh explicit fetch/FETCH_HEAD/tracking/ls-remote base before helper imports and intent write",
+    "All23 explicit git calls preserve stdout/stderr/hash/exit before requiring exit0; no automatic failure recovery/reset",
+    "Candidate exact raw bytes copied without JSON rewrite, intent-only one commit, source soleparent, committed raw equality, clean state before normal taskbranch push and exact remote branch verification",
+    "Record remains B_WIP_FOR_CURRENT_BCI_HOST_AND_NATIVE_NOT_PUBLICATION_READY; full NTFS loader false, publication authorization NOT_REQUESTED, no Code/guard/lease/publish/activation calls"
+  ],
+  "READY_observation": {
+    "new_operator_directory_READY_exists": false,
+    "old_parent_A6_READY_is_not_looked_up": true,
+    "qualification": "Program resolves evidence from its own new file directory. READY attestation content/current exact workflow/custody/source/candidate/ref/provenance must be separately reviewed before invocation; this static review neither closes READY nor authorizes execution."
+  },
+  "limitations": [
+    "READY reference fields are syntactically checked as40hex and CI counters are consistency-checked; program does not independently dereference every receipt or hardcode actual18 workflow successes. Correctness depends on the forthcoming separate actual READY/custody review.",
+    "Automatic prior-attempt marker begins with first git wrapper call; earlier gate/candidate/import failures require outer invocation evidence retention. No universal before-Git attempt-marker claim.",
+    "Pure helper imports and -B/dont_write_bytecode are not module-origin/source-only/cache or whole NTFS mode proof. Original Linux source canonical provenance and later exact-B gates remain separate.",
+    "No canonical loader/verify_release_intent_git/build/test is executed by this program; imported helpers are the original deterministic RG and client-environment predicates only.",
+    "This review is static code/data reading only; no program import/run, source edits, checkout creation, READY mutation, candidate rewrite, B freeze, Git ref/source write, CI/Actions/native/Code/lease/production operations.",
+    "No current SourceCI or publication acceptance inferred from historical source249/component inputs or terminal summary alone."
+  ]
+}
