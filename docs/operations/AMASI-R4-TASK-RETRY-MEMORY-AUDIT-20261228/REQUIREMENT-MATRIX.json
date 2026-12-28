@@ -1,0 +1,158 @@
+{
+  "source": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+  "evidence_level": "STATIC_SOURCE_AND_EXISTING_TEST_DEFINITIONS_ONLY",
+  "rows": [
+    {
+      "id": "R4-01",
+      "requirement": "Durable task identity across enqueue replay and reconnect",
+      "behavior": "Owner-bound persisted task key plus request hash; repeated same request returns same row and changed request conflicts.",
+      "source": [
+        "backend/mezan_ai_team_runtime.py:174-209"
+      ],
+      "tests": [
+        "test_mezan_ai_team_runtime.py:27-35",
+        "test_mezan_ai_team_runtime.py:138-183"
+      ],
+      "result": "STATIC_SUPPORTED_EXISTING_TESTS_INSPECTED_NOT_RERUN",
+      "gap": "Reconnect fixture is not an operating-system process kill."
+    },
+    {
+      "id": "R4-02",
+      "requirement": "Crash after result checkpoint before completion",
+      "behavior": "read_complete/result is persisted under lease CAS; a new claim after expiry reuses it and skips the handler; stale claim cannot complete.",
+      "source": [
+        "backend/mezan_ai_team_runtime.py:217-264",
+        "backend/mezan_ai_team_runtime.py:286-306"
+      ],
+      "tests": [
+        "test_mezan_ai_team_runtime.py:39-54",
+        "test_mezan_ai_team_runtime.py:138-183"
+      ],
+      "result": "STATIC_SUPPORTED_EXISTING_TESTS_INSPECTED_NOT_RERUN",
+      "gap": "Before a successful checkpoint a read-only handler may run again; maximum three attempts remains intentional."
+    },
+    {
+      "id": "R4-03",
+      "requirement": "No committed result-memory/task-closure split",
+      "behavior": "Task completed CAS executes before memory upsert inside one native snapshot/majority+journal transaction; both use the same session. No separately committed memory-first step exists.",
+      "source": [
+        "backend/mezan_ai_team_runtime.py:92-127",
+        "backend/mezan_ai_team_runtime.py:242-264"
+      ],
+      "tests": [
+        "test_mezan_ai_team_runtime.py:519-539",
+        "test_mezan_ai_team_runtime.py:722-741"
+      ],
+      "result": "PARTIAL_STATIC_TRANSACTION_BINDING",
+      "gap": "Inspected acknowledgement tests exercise the shared transaction wrapper with a probe write, not cancellation at the complete() memory-upsert/commit boundary."
+    },
+    {
+      "id": "R4-04",
+      "requirement": "One terminal task observation under retry",
+      "behavior": "Observation key is deterministic per owner/task, memory uses setOnInsert, live claim CAS fences duplicate/stale completion; completion and result match by test oracle.",
+      "source": [
+        "backend/mezan_ai_team_runtime.py:217-264"
+      ],
+      "tests": [
+        "test_mezan_ai_team_runtime.py:564-613"
+      ],
+      "result": "STATIC_SUPPORTED_EXISTING_TESTS_INSPECTED_NOT_RERUN",
+      "gap": "At-most-one persisted terminal observation is not exactly-once handler execution or indefinite retry."
+    },
+    {
+      "id": "R4-05",
+      "requirement": "Unknown commit result must not replay callback",
+      "behavior": "Retry the same transaction commit only; unresolved unknown acknowledgement is rethrown and does not start a new transaction callback.",
+      "source": [
+        "backend/mezan_ai_team_runtime.py:92-127"
+      ],
+      "tests": [
+        "test_mezan_ai_team_runtime.py:519-539",
+        "test_mezan_ai_team_runtime.py:722-741"
+      ],
+      "result": "STATIC_SUPPORTED_EXISTING_TESTS_INSPECTED_NOT_RERUN",
+      "gap": "Real network loss or process death was not injected in this audit."
+    },
+    {
+      "id": "R4-06",
+      "requirement": "Stop wins against pending/running/retry work",
+      "behavior": "Owner stop transaction pauses active schedules with revision change and marks all queued/running/retry_wait tasks failed while removing leases; claim, checkpoint, failure and completion predicates cannot resurrect a stopped task.",
+      "source": [
+        "backend/mezan_ai_team_runtime.py:187-209",
+        "backend/mezan_ai_team_runtime.py:217-273",
+        "backend/mezan_ai_team_runtime.py:424-437"
+      ],
+      "tests": [
+        "test_mezan_ai_team_runtime.py:269-279",
+        "test_mezan_ai_team_runtime.py:456-493",
+        "test_mezan_ai_team_runtime.py:702-718"
+      ],
+      "result": "STATIC_SUPPORTED_EXISTING_TESTS_INSPECTED_NOT_RERUN",
+      "gap": "A completion committed before the stop remains historical memory; stop is not retroactive deletion."
+    },
+    {
+      "id": "R4-07",
+      "requirement": "Retry remains bounded and fail closed",
+      "behavior": "Maximum three attempts, exponential saved backoff, native HTTP retry allowlist restricted to two exact 503 envelopes; capacity/auth/release/shape errors remain terminal.",
+      "source": [
+        "backend/mezan_ai_team_runtime.py:222-233",
+        "backend/mezan_ai_team_runtime.py:267-314"
+      ],
+      "tests": [
+        "test_mezan_ai_team_runtime.py:58-71",
+        "test_mezan_ai_team_runtime.py:616-718"
+      ],
+      "result": "STATIC_SUPPORTED_EXISTING_TESTS_INSPECTED_NOT_RERUN",
+      "gap": "Expired final attempt can retain a checkpoint in a failed task; this is bounded retry policy, not guaranteed eventual completion."
+    },
+    {
+      "id": "R4-08",
+      "requirement": "Append-only owner-scoped memory retains authority separation",
+      "behavior": "Suggestion and owner instruction APIs insert immutable rows with conflict on changed same idempotency key; task observations use insert-only update. Suggestions and observations grant no execution authority; public keys restore only native owner-bound identifiers and normal redaction remains.",
+      "source": [
+        "backend/mezan_mcp/ai_team.py:154-246",
+        "backend/mezan_mcp/ai_team.py:273-282",
+        "backend/mezan_mcp/ai_team.py:336-398"
+      ],
+      "tests": [
+        "test_mezan_mcp_ai_team.py:67-112",
+        "test_mezan_mcp_ai_team.py:165-175",
+        "test_mezan_mcp_ai_team.py:373-393",
+        "test_mezan_mcp_ai_team.py:471-491"
+      ],
+      "result": "STATIC_SUPPORTED_EXISTING_TESTS_INSPECTED_NOT_RERUN",
+      "gap": "Append-only describes these application paths; it is not a DB role, backup, corruption-recovery or global immutability guarantee."
+    },
+    {
+      "id": "R4-09",
+      "requirement": "Schedule/event replay does not duplicate tasks",
+      "behavior": "Schedule key includes schedule revision and slot; event cursor persists a pending exact idempotency key before enqueue, then clears it. Crash after enqueue reuses the same native task and preserves a later source change.",
+      "source": [
+        "backend/mezan_ai_team_runtime.py:407-421",
+        "backend/mezan_ai_team_plans.py:273-345"
+      ],
+      "tests": [
+        "test_mezan_ai_team_plans.py:94-124",
+        "test_mezan_ai_team_plans.py:169-203"
+      ],
+      "result": "STATIC_SUPPORTED_EXISTING_TESTS_INSPECTED_NOT_RERUN",
+      "gap": "Only newest slots/headers are coalesced; there is no historic execution backfill."
+    },
+    {
+      "id": "R4-10",
+      "requirement": "Reuse existing supervised worker and preserve activation gates",
+      "behavior": "Existing runner owns opt-in review task and drains tasks on exit. Worker flag defaults false; owner/native exact-revision plan activation additionally requires configured reader authorization and verified release.",
+      "source": [
+        "backend/background_worker_runner.py:77-124",
+        "backend/mezan_ai_team_runtime.py:517-541",
+        "backend/mezan_ai_team_plans.py:205-270"
+      ],
+      "tests": [
+        "test_mezan_ai_team_worker_hook.py:14-76",
+        "test_mezan_ai_team_plans.py:63-92"
+      ],
+      "result": "PARTIAL_STATIC_CONFIGURATION_ONLY",
+      "gap": "Current enabled/idle/live health, actual owner configuration, scheduled continuation and automatic ChatGPT chat turns are unverified."
+    }
+  ]
+}

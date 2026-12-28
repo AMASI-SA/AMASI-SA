@@ -1,0 +1,13 @@
+{
+  "scope": "D_ONLY_STATIC_REVIEW_NOT_LIVE_OR_EXECUTED_TEST_ACCEPTANCE",
+  "source": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+  "files_verified": 21,
+  "manifest_sha256": "a3a9f956a63617152d9554081c33637fcedcdc8195c0df700067b314663ed5b1",
+  "report_json_sha256": "39f09aba8b41faea11b4530a73b75945864a4d6e425349376638917db1858261",
+  "report_md_sha256": "63f0d9357c66eed56723e3cb4a922fd88e4e62bd78456fc21a415dc2710084e1",
+  "requirement_matrix_sha256": "54bb6339c6cff74060a9d904ec60c453ec29b2bd087ad0c74a8b0e35d4561990",
+  "source_bindings_sha256": "a8e6925ea5b371bc7a5d489122ccbd95558f08494dab19d0dd6935503be3705a",
+  "new_tests_run": 0,
+  "source_edits": false,
+  "remote_writes": false
+}

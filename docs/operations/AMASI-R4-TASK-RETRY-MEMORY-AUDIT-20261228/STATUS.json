@@ -1,0 +1,29 @@
+{
+  "task_id": "AMASI-R4-TASK-RETRY-MEMORY-AUDIT-20261228",
+  "scope": "DOCS_ONLY_RECOVERABLE_CHECKPOINT_OF_FROZEN_STATIC_AUDIT",
+  "audited_source": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+  "audited_tree": "34ecfee98c70b844ff9bcb0546a12dc07f9d183b",
+  "audited_sole_parent": "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
+  "evidence_branch": "codex/amasi-reconciled-a2-evidence-20261228",
+  "evidence_parent": "eb4d2503c57dd56a7867ba1e405204caf8fc6e76",
+  "prefix": "docs/operations/AMASI-R4-TASK-RETRY-MEMORY-AUDIT-20261228/",
+  "verdict": "PARTIAL_STATIC_REVIEW_NO_CONFIRMED_CODE_DEFECT_IN_REQUESTED_SCOPE",
+  "runtime_delta": "NONE: this checkpoint only adds audit documentation. The evidence-branch source tree is not an A3 execution input.",
+  "reuse_summary": "Existing task queue, checkpoint, lease fencing, same-session atomic task/observation completion, bounded retry, owner emergency stop and append-only application memory are reused.",
+  "coverage_limitations": [
+    "Existing test definitions were inspected, not freshly run. No reproduced bug or failing-before-fix RED is claimed.",
+    "No full process death was injected at complete() commit boundary; the suggested optional fault injection is only a coverage proposal.",
+    "Current worker state, actual owner configuration, continuity of production tasks and automatic ChatGPT chat turns are unproved.",
+    "No source, A3/B3/production/deployment, provider/model/business state, lease, flag or owner activation was changed by this agent."
+  ],
+  "frozen_audit_time_qualification": "Original REPORT actions describe the original D-only audit. Its bytes are preserved unchanged; this later separately authorized step publishes documentation and a continuation ledger only.",
+  "archive_scope": "Compact documentation only, no raw source or test scripts, financial/MCP data, ZIP payload or new tests. MANIFEST.json/FROZEN.json retain the original D-audit manifest of21 local files; those21 are NOT all published here. CHECKPOINT-MANIFEST.json lists the complete published documentation set excluding itself.",
+  "root_readiness": "08ffcea10e7c4535333256a6c1c67293d4e7265f:docs/operations/AMASI-AI-MANAGEMENT-20261226/R4-REUSE-READINESS.json",
+  "next_safe_action": "Root reviews the static report and decides whether to request focused fault-injection coverage or later actual-release/native owner readiness checks. This checkpoint authorizes no runtime activation or publication.",
+  "production_changed_by_this_agent": false,
+  "checkpoint_preparation_qualification": {
+    "first_attempt": "Stopped before commit/ref/push at default git diff --check exit2; no source or reference changed.",
+    "classification": "SOURCE-BINDINGS.json preserves94 original CRLF lines, so raw byte-preserving Git addition triggers CR whitespace diagnostics. Exact bytes remain unchanged. A command-local core.whitespace=cr-at-eol check passes and still checks other whitespace errors; repository configuration is unchanged.",
+    "git_storage_note": "Private bare store is an independent promisor clone without alternates. First write-tree performed Git lazy object hydration. Subsequent private-index write-tree uses --missing-ok for unchanged parent entries only; exact9-doc diff and all9 new blob bytes are independently verified."
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "scope": "R4_READ_ONLY_TASK_CHECKPOINT_MEMORY_RETRY_STOP_AUDIT",
+  "source": "e460a10f014370d74519b512d5fa9bdb356e8c12",
+  "tree": "34ecfee98c70b844ff9bcb0546a12dc07f9d183b",
+  "sole_parent": "8b5569ae2e08ea9294215f5b9b6843aee44ed5a8",
+  "root_readiness_commit": "08ffcea10e7c4535333256a6c1c67293d4e7265f",
+  "root_readiness_path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/R4-REUSE-READINESS.json",
+  "readiness_three_runtime_blob_pins_equal_A3": true,
+  "verdict": "PARTIAL_STATIC_REVIEW_NO_CONFIRMED_CODE_DEFECT_IN_REQUESTED_SCOPE",
+  "specification_verdict": "PARTIAL: requested recovery and stop invariants are represented in source and inspected existing tests; not freshly executed here.",
+  "engineering_quality_verdict": "PARTIAL: reuses existing native transaction, queue, lease and supervisor; no new engine or patch justified by this inspection.",
+  "confirmed_findings": [],
+  "reuse": [
+    "durable owner-scoped task queue and bounded checkpoints",
+    "DB-time token-fenced expiring claims",
+    "atomic terminal task plus stable insert-only observation",
+    "bounded retry and same-transaction unknown-ack handling",
+    "owner emergency stop that invalidates pending/inflight/retry claims",
+    "append-only application memory with separate authority and tenant-bound sanitized lookup",
+    "existing exact-revision native plan activation and supervised worker"
+  ],
+  "requested_crash_window": "The requested memory-save-then-CAS-close committed window is absent: complete() first updates task status and then inserts memory, both in one transaction. Result checkpoint is a prior durable task update, from which another claim can resume.",
+  "limits": [
+    "No new tests, process kill, Mongo write or live API call were performed for this audit. Existing test definitions were inspected, not rerun or promoted as new CI evidence.",
+    "Atomicity relies on the existing transaction-capable Mongo deployment; live topology/durability and backups were not checked.",
+    "Handlers can repeat read-only work before checkpoint persistence. Maximum three attempts and 60-second leases are unchanged; source does not guarantee indefinite completion.",
+    "Stop linearizes against task writes; memory already completed before stop remains historical evidence. Clearing stop does not revive failed tasks or paused schedules.",
+    "A new Mongo client is a reconnect boundary, not an OS restart or production continuity observation.",
+    "No current worker state/configuration/owner activation, automatic chat turns, model/provider authority or release acceptance is established."
+  ],
+  "smallest_next_validation": {
+    "type": "OPTIONAL_EXISTING_FIXTURE_FAULT_INJECTION_NOT_A_CONFIRMED_DEFECT_RED",
+    "patch_authorized_or_proposed": false,
+    "reason": "No clear code defect was established, so there is no honest failing-before-fix RED or product patch to propose.",
+    "case": "If requested, add one focused case to the existing native runtime Mongo fixture: prepare a real persisted read_complete checkpoint, interrupt complete() with CancelledError after its memory update has executed in the session and before commit, reconnect and reclaim after lease expiry, then call process_claim with a handler that must not run. Assert rollback left no partial completed task/memory, eventual task result equals exactly one native observation, and stale completion fails.",
+    "stop_variant": "On a checkpointed pending/retry task, commit owner stop, clear it, reconnect and prove no re-claim or memory insertion occurs; the original task stays owner_emergency_stop and schedules stay paused.",
+    "qualification": "These are coverage proposals, not executed results or evidence of an existing defect. Reuse the original UUID loopback replica-set fixture, no production .env, external executor, engine, queue or heartbeat."
+  },
+  "actions": {
+    "source_imported": false,
+    "source_edited": false,
+    "A3_B3_or_PR2607_changed": false,
+    "new_engine_queue_heartbeat": false,
+    "tests_run": 0,
+    "live_calls": false,
+    "DB_writes": false,
+    "flags_owner_activation_lease_or_publication": false,
+    "remote_docs_or_ledger_writes": false
+  },
+  "evidence_files": [
+    "SOURCE-BINDINGS.json",
+    "AST-OBSERVATIONS.json",
+    "REQUIREMENT-MATRIX.json",
+    "ROOT-R4-REUSE-READINESS.json",
+    "ROOT-R4-DOCUMENT-PIN.json"
+  ],
+  "commands": [
+    {
+      "command": "python -B COLLECT-CONTRACTS.py",
+      "exit": 0,
+      "result": "10 exact immutable Git source/instruction/test files; A3 tree/parent and three root-readiness blob pins verified."
+    },
+    {
+      "command": "python -B AST-PROBE.py",
+      "exit": 0,
+      "result": "9 Python files parsed; task/memory updates inside complete receive same transaction session at lines253/258; shared wrapper call and insert-only memory operator verified statically."
+    },
+    {
+      "command": "git --git-dir=<own-store> ls-tree A3 -- <three runtime files> AGENTS.md",
+      "exit": 0,
+      "result": "Read-only immutable source pins matched readiness document."
+    },
+    {
+      "command": "git --git-dir=<own-store> show A3:AGENTS.md and grep -n mezan_ai_team_memory_v1 A3 -- backend :!backend/tests",
+      "exit": 0,
+      "result": "Applicable v5/continuity instructions read; memory collection declaration and executive read consumer located."
+    }
+  ],
+  "next_safe_action": "Root can review this D-only report. No source patch is indicated by this audit. Fresh exact-release acceptance and genuine native owner/configuration readiness remain separate before any activation; optional focused fault-injection coverage can use the existing test fixture if separately selected."
+}
