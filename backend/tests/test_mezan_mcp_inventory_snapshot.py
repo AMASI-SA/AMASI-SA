@@ -541,3 +541,70 @@ async def test_product_evidence_review_large_saved_scope_preserves_native_byte_c
     assert any(row['collection']=='warehouse_locations' for row in db.calls)
     assert not any(row['collection']==inventory.PAGES for row in db.calls)
     assert db.forbidden==[]
+
+
+# Root mixed-candidate regression; original external RED remains frozen.
+from copy import deepcopy
+import pytest
+
+
+def r1_mixed_candidate(db,changes):
+    db.location_headers[0]['item_count']=2
+    item=deepcopy(db.location_bodies[0]['occupancy']['items'][0])
+    item.update(id='synthetic-mixed-item',receipt_id='synthetic-unresolved-receipt')
+    item.update(changes)
+    db.location_bodies[0]['occupancy']['items'].append(item)
+
+
+async def test_product_evidence_mixed_product_conflict_is_unproven(monkeypatch):
+    db,principal=r1_seeded(monkeypatch)
+    r1_mixed_candidate(db,{'mezan_product_id':'different-native','product_id':501,'variant_id':201})
+    result=await r1_evidence(db,principal)
+    evidence=result['evidence']
+    assert evidence['native_witness_scope_complete'] is False,evidence
+    assert evidence['native_item_count'] is None
+    assert evidence['diagnostic_enumeration_complete'] is False
+    assert all(evidence[k] is None for k in ('physical','reserved','held','available'))
+    assert db.forbidden==[]
+
+
+async def test_product_evidence_mixed_variant_conflict_is_unproven(monkeypatch):
+    db,principal=r1_seeded(monkeypatch)
+    r1_mixed_candidate(db,{'variant_id':201,'salla_variant_id':202})
+    result=await r1_evidence(db,principal)
+    evidence=result['evidence']
+    assert evidence['native_witness_scope_complete'] is False,evidence
+    assert evidence['native_item_count'] is None
+    assert evidence['diagnostic_enumeration_complete'] is False
+    assert all(evidence[k] is None for k in ('physical','reserved','held','available'))
+    assert db.forbidden==[]
+
+
+@pytest.mark.parametrize('unrelated',[
+    {'mezan_product_id':'other-product','product_id':'other-external','variant_id':201},
+    {'variant_id':202,'salla_variant_id':202},
+    {'mezan_product_id':'different-native','product_id':501,'variant_id':202},
+    {'mezan_product_id':'other-product','product_id':'other-external','variant_id':201,'salla_variant_id':202},
+],ids=['other-product','other-variant','product-conflict-on-other-variant','variant-conflict-on-other-product'])
+async def test_product_evidence_mixed_unrelated_records_do_not_poison_scope(monkeypatch,unrelated):
+    db,principal=r1_seeded(monkeypatch)
+    r1_mixed_candidate(db,unrelated)
+    result=await r1_evidence(db,principal)
+    evidence=result['evidence']
+    assert evidence['native_witness_scope_complete'] is True,evidence
+    assert evidence['native_item_count']==evidence['receipt_header_count']==evidence['linked_stocktake_count']==1
+    assert evidence['inventory_coverage_proven'] is False
+    assert all(evidence[k] is None for k in ('physical','reserved','held','available'))
+    assert db.forbidden==[]
+
+
+async def test_product_evidence_mixed_known_other_variant_conflicts_are_unrelated(monkeypatch):
+    db,principal=r1_seeded(monkeypatch)
+    r1_mixed_candidate(db,{'variant_id':202,'salla_variant_id':203})
+    result=await r1_evidence(db,principal)
+    evidence=result['evidence']
+    assert evidence['native_witness_scope_complete'] is True,evidence
+    assert evidence['native_item_count']==evidence['receipt_header_count']==evidence['linked_stocktake_count']==1
+    assert evidence['inventory_coverage_proven'] is False
+    assert all(evidence[k] is None for k in ('physical','reserved','held','available'))
+    assert db.forbidden==[]

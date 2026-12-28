@@ -183,17 +183,28 @@ def _variant_key(row):
     return values[0] if values and len(set(values)) == 1 else None if not values else _INVALID_VARIANT
 
 
-def _item_matches(item, product_id, variant, product_keys):
+def _item_relation(item, product_id, variant, product_keys):
+    """Only ambiguity that can intersect this product/variant blocks scope."""
     if not isinstance(item, dict) or item.get("resource_id") or item.get("item_type") == "stock_component":
-        return False
+        return "unrelated"
     values = [item.get(field) for field in ("mezan_product_id", "product_id")
               if item.get(field) is not None and item.get(field) != ""]
     keys = [_key(value) for value in values]
-    native = item.get("mezan_product_id")
-    if None in keys or native is not None and native != "" and _key(native) != product_id:
-        return False
     bound_keys = {_key(value) for value in product_keys}
-    return bool(keys) and all(key in bound_keys for key in keys) and _variant_key(item) == variant
+    if not any(key is not None and key in bound_keys for key in keys):
+        return "unrelated"
+    item_variant = _variant_key(item)
+    if item_variant is _INVALID_VARIANT:
+        variant_keys = {_key(item[field]) for field in ("variant_id", "salla_variant_id")
+                        if item.get(field) is not None and item.get(field) != ""}
+        return "unrelated" if None not in variant_keys and variant not in variant_keys else "ambiguous"
+    if item_variant != variant:
+        return "unrelated"
+    native = item.get("mezan_product_id")
+    if (None in keys or any(key not in bound_keys for key in keys)
+            or native is not None and native != "" and _key(native) != product_id):
+        return "ambiguous"
+    return "linked"
 
 
 async def _catalogue(reader, arguments):
@@ -312,7 +323,10 @@ async def _native_links(reader, pid, variant, product_keys):
         if not isinstance(items, list) or len(items) != locations[location_id]["item_count"]:
             raise _Unproven("native_item_scope_unproven")
         for item in items:
-            if not _item_matches(item, pid, variant, product_keys):
+            relation = _item_relation(item, pid, variant, product_keys)
+            if relation == "ambiguous":
+                raise _Unproven("native_item_scope_unproven")
+            if relation != "linked":
                 continue
             ref = _key(item.get("receipt_id") or item.get("lot_id"))
             if ref is None:
