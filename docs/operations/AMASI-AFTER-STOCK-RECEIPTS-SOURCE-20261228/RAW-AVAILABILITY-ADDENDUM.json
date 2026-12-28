@@ -1,0 +1,51 @@
+{
+  "scope": "COMPOSITION_METADATA_REMOTE_CHECKPOINT_ONLY_RAW_NOT_UPLOADED",
+  "source": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+  "tree": "ee791a9b2ad314245796f16daafe98df8c0b3f80",
+  "source_parent": "ec1c0e62de825a292f2e156717ec5b3f61449630",
+  "metadata_blobs": [
+    {
+      "path": "REPORT.json",
+      "sha": "81e53f52347847dcf2613f4b62090432684df98d",
+      "sha256": "2b30c457c7468926c9095b15ac1d8ffa1cdf6cc3d524dee9e2611b2c766c9130",
+      "bytes": 3422
+    },
+    {
+      "path": "STATUS.json",
+      "sha": "94dfc0fd4feda4d969669270dd3a9e64eb723c72",
+      "sha256": "66fa650e52fd7bab934d112732ed4f44b7316515ee89c41cfafdc002ed8903cb",
+      "bytes": 325
+    },
+    {
+      "path": "MANIFEST.json",
+      "sha": "a645997480c8be54c2cd21432f31d7ab0a5b3bb0",
+      "sha256": "4c2042e95d3398298636969cbc5a72086e2b564e3c1700381d6f1d9bddd2377c",
+      "bytes": 497
+    }
+  ],
+  "raw_public_subset": {
+    "remote_uploaded": false,
+    "remote_verified": false,
+    "bytes": 3132379,
+    "sha256": "eb35190e95ca676386623059e466f380d5f707af6341e49bc75196ee5851c847",
+    "members": 119,
+    "manifest_hashes": 118,
+    "local_path": "D:\\CodexTaskEvidence\\AMASI\\AFTER_STOCK_RECEIPTS_SOURCE_20261228\\r11_port_after_guard\\COMPOSITION-CUSTODY-PUBLIC-02\\SOURCE-COMPOSITION-RAW-01.zip",
+    "qualification": "Declared public derivative omits the raw source patch. Original complete private D archive remains preserved, not represented as Git-published."
+  },
+  "original_full_private_archive": {
+    "remote_uploaded": false,
+    "bytes": 3162275,
+    "sha256": "d6d2cb24a768545a038f99818eae0995a6993ff4c50a304f63def59f8577e95c"
+  },
+  "first_refusals": [
+    "Historical author identity exit128 retained; process-only Root-approved identity used on distinct EC source",
+    "Main5c to EC drift stopped old A7 before commit",
+    "Observer nonexistent workflow path retained and corrected to actual immutable path",
+    "Limited intent blob transfer refused; exact Root literal EC blob reused",
+    "Owned docs index refused unavailable promisor blob; no missing-ok or broad hydration",
+    "Strict privacy scanner refused raw source patch; original remains private and public derivative is explicitly qualified",
+    "Official API large RAW blob POST returned401 after three safe metadata blobs succeeded; no token/config changes or duplicate successful payload transfer"
+  ],
+  "next": "Complete original A23 SourceCI/candidate evidence and independent review; raw-part transport is a separate pending custody step. No release/B/native/application/merge/publication authority."
+}

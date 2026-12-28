@@ -1,0 +1,54 @@
+{
+  "archive": {
+    "CRC_and_all_manifest_hashes_verified": true,
+    "bytes": 3132379,
+    "manifest_rows": 118,
+    "members": 119,
+    "name": "SOURCE-COMPOSITION-RAW-01.zip",
+    "public_declared_derivative_of_private_original": true,
+    "sha256": "eb35190e95ca676386623059e466f380d5f707af6341e49bc75196ee5851c847"
+  },
+  "branch": "codex/amasi-after-stock-receipts-source-20261228",
+  "clean_full_index_and_worktree": true,
+  "first_failures": [
+    "Historical A7 identity128 retained private, sanitized hash qualification public",
+    "Historical Main5c to EC drift stopped old composition before commit",
+    "Current observer nonexistent workflow-path KeyError retained; corrected to actual Git path and successful read bytes reused",
+    "Limited EC intent blob Git transfer failed I/O; exact original Root connector bytes reused without a second successful download"
+  ],
+  "intent_EC_sha256": "666b2904b4b68363f47bfb4c5712138fca7e98f51c82f61bfd32e65a8ef2bb01",
+  "intent_history_after_EC_empty": true,
+  "limitations": [
+    "Physical checkout is sparse Windows with35 literal files; full NTFS/POSIX loader was not executed",
+    "Fresh A23 SourceCI/candidate pending separate original collection; oldA6/B/test proofs are historical inputs only",
+    "No runtime, semantic retest, provider/MCP/native/business write, release intent freeze/B/lease/application/merge/publication or R1 source action",
+    "The full original private archive is retained only on D. The published archive is the explicitly described subset; omitted source patch bytes are authenticated by SHA and by the immutable public A23 Git source, not claimed uploaded."
+  ],
+  "next": "Publish this docs-only custody branch; Root owns Draft source PR. Original A23 SourceCI starts only after Root sends PR number.",
+  "normal_source_push_once_remote_exact": true,
+  "other_EC_records_preserved": 7691,
+  "protected_paths": 14,
+  "protected_roles": 17,
+  "public_subset_qualification": {
+    "omitted_path": "compose-source/11-patch-before-commit.stdout",
+    "original_bytes": 139199,
+    "original_full_packet_not_claimed_Git_published": true,
+    "original_sha256": "d7abc66d147c96235d7937b0b6202e75d3847e0f9bc74b52a377766688670bb6",
+    "private_original_archive_bytes": 3162275,
+    "private_original_archive_sha256": "d6d2cb24a768545a038f99818eae0995a6993ff4c50a304f63def59f8577e95c",
+    "reason": "Conservative privacy review omits raw source patch rather than allow email-shaped matches in test/decorator text; no privacy gate is weakened and no original source/packet is rewritten.",
+    "scope": "Public mechanical evidence subset; raw source patch stays in the original private D packet. Source blob/mode proof, actual tree/index, physical hashes and public immutable A23 source are retained."
+  },
+  "recorded_utc": "2026-12-28T15:25:21.045876+00:00",
+  "records": 7709,
+  "review": {
+    "root_report_sha256": "1a10bc87ab4228871e5ac832bfc24a13d452bbfce891a1c8a5579386f06678c3",
+    "scope": "Independent actual tree/index/parent/records/physical source review"
+  },
+  "selected_physical_files": 35,
+  "sole_parent": "ec1c0e62de825a292f2e156717ec5b3f61449630",
+  "source": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
+  "source_exact_A6": 18,
+  "tree": "ee791a9b2ad314245796f16daafe98df8c0b3f80",
+  "verdict": "QUALIFIED_MECHANICAL_COMPOSITION_AND_REMOTE_SOURCE_PUSH_ONLY"
+}

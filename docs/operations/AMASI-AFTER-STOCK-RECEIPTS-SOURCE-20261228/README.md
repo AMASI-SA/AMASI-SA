@@ -1,0 +1,3 @@
+A23 composition metadata checkpoint
+
+Only the three frozen metadata files and this availability addendum are persisted here. The archive mentioned by REPORT.json and MANIFEST.json is sealed on D and has not been uploaded or remotely verified. The later availability addendum governs delivery status without rewriting the frozen report. Both full private original and declared public subset retain distinct SHA256 identities. Large-blob HTTP401 and earlier local observer/I/O refusals remain preserved privately. Current source A23 was independently reviewed and normally pushed once; current Linux SourceCI, candidate review, future release/native and publication remain separate.

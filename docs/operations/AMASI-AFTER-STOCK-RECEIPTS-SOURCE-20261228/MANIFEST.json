@@ -1,0 +1,19 @@
+{
+  "files": [
+    {
+      "bytes": 3422,
+      "path": "REPORT.json",
+      "sha256": "2b30c457c7468926c9095b15ac1d8ffa1cdf6cc3d524dee9e2611b2c766c9130"
+    },
+    {
+      "bytes": 325,
+      "path": "STATUS.json",
+      "sha256": "66fa650e52fd7bab934d112732ed4f44b7316515ee89c41cfafdc002ed8903cb"
+    },
+    {
+      "bytes": 3132379,
+      "path": "SOURCE-COMPOSITION-RAW-01.zip",
+      "sha256": "eb35190e95ca676386623059e466f380d5f707af6341e49bc75196ee5851c847"
+    }
+  ]
+}
