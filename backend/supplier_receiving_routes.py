@@ -4434,6 +4434,9 @@ def make_supplier_receiving_router(
             "permanent_for_future_orders": True,
         }
 
+    from supplier_warehouse import attach_supplier_warehouse
+    attach_supplier_warehouse(router, db, current_user)
+
     @router.get("/invoices/{invoice_id}")
     async def get_supplier_invoice(
         invoice_id: str,

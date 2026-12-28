@@ -7,6 +7,7 @@ import {persistInventoryCommand,readInventoryCommands} from './inventoryCommandS
 
 jest.mock('./api',()=>({operationalApi:{
   inventoryPurchases:jest.fn(),inventoryPurchaseReceivingContext:jest.fn(),
+  previewPurchaseReturn:jest.fn(), savePurchaseReturn:jest.fn(), saveSupplierAdjustment:jest.fn(),
   previewInventoryPurchaseReceipt:jest.fn(),saveInventoryPurchaseReceipt:jest.fn(),
   movement:jest.fn(),saveInventoryPurchase:jest.fn(),
 },requestId:jest.fn(),messageFor:error=>error.response?.data?.detail?.message||error.message||'تعذر إتمام الاستلام'}));
@@ -225,4 +226,56 @@ test('history comes from fresh saved receipt readback and explicit refresh does 
   expect(api.inventoryPurchases).toHaveBeenCalledTimes(lists);expect(api.inventoryPurchaseReceivingContext).toHaveBeenCalledTimes(details);
   await click('تحديث فواتير الاستلام');
   expect(api.inventoryPurchases).toHaveBeenCalledTimes(lists+1);expect(api.inventoryPurchaseReceivingContext).toHaveBeenCalledTimes(details+1);
+});
+
+const originalLot={...receipt.lines[0],receipt_id:receipt.id,invoice_line_id:'fur-line',
+  proof_id:'proof-a',source_line_id:'0',location_id:'shelf-a',returnable_quantity:2};
+const exitAmounts={net:'12.50',tax:'1.88',gross:'14.38'};
+const returned={...originalLot,id:'exit-1',quantity:1,reference:'OUT-01',return_date:'2026-01-02',
+  amounts:exitAmounts,financial_effect:'none',credit_id:null};
+function fixtureWithExits(history=[]){
+  api.inventoryPurchaseReceivingContext.mockResolvedValue({return_contract:'standalone_purchase_return_v1',
+    invoice:{...partial,receipt_history:[{...receipt,lines:[originalLot]}],return_history:history},
+    locations:storageLocations,writer_disabled:false,operational_active:true});
+}
+test('links a reviewed exit to one receipt and never auto-credits it',async()=>{
+  fixtureWithExits();
+  api.previewPurchaseReturn.mockResolvedValue({...returned,preview_hash:'exit-preview'});
+  api.savePurchaseReturn.mockResolvedValue(returned);
+  await render(); await open('INV-PARTIAL');
+  await input('دفعة الاستلام والموقع','proof-a');
+  await input('مرجع مستند الخروج','OUT-01');
+  await input('الكمية المرتجعة','3');
+  expect(button('معاينة المرتجع').disabled).toBe(true);
+  await input('الكمية المرتجعة','1');
+  await click('معاينة المرتجع');
+  expect(host.textContent).toContain('الضريبة 1.88');
+  expect(api.savePurchaseReturn).not.toHaveBeenCalled();
+  await click('تأكيد خروج الكمية');
+  expect(api.savePurchaseReturn).toHaveBeenCalledWith(partial.id,receipt.id,expect.objectContaining({
+    line_id:'fur-line',proof_id:'proof-a',location_id:'shelf-a',quantity:1,preview_hash:'exit-preview',expected_session_scope:scope}));
+  expect(api.saveSupplierAdjustment).not.toHaveBeenCalled();
+});
+test('a pending credit requires a separate explicit supplier confirmation',async()=>{
+  fixtureWithExits([returned]);
+  api.saveSupplierAdjustment.mockResolvedValue({adjustments:[{physical_return_id:'exit-1'}]});
+  await render(); await open('INV-PARTIAL');
+  expect(field('دفعة الاستلام والموقع')).toBeUndefined();
+  await input('رقم إشعار الدائن من المورد','CN-01');
+  expect(button('اعتماد دائن المورد').disabled).toBe(true);
+  await act(async()=>host.querySelector('.mz-receipt-form input[type=checkbox]').click());
+  await click('اعتماد دائن المورد');
+  expect(api.saveSupplierAdjustment).toHaveBeenCalledWith(expect.objectContaining({
+    reference:'CN-01',invoice_id:partial.id,physical_return_id:'exit-1',
+    confirmed_values:exitAmounts,accepted:true,kind:'return'}));
+  expect(api.savePurchaseReturn).not.toHaveBeenCalled();
+});
+test('cross-lot preview never authorizes an exit',async()=>{
+  fixtureWithExits();
+  api.previewPurchaseReturn.mockResolvedValue({...returned,proof_id:'other',preview_hash:'different'});
+  await render(); await open('INV-PARTIAL');
+  await input('دفعة الاستلام والموقع','proof-a'); await input('مرجع مستند الخروج','OUT-01');
+  await click('معاينة المرتجع');
+  expect(button('تأكيد خروج الكمية')).toBeUndefined();
+  expect(api.savePurchaseReturn).not.toHaveBeenCalled();
 });

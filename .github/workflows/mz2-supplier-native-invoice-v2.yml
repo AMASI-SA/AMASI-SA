@@ -74,6 +74,7 @@ jobs:
           python -m pytest -q backend/tests/test_supplier_debit_identity_v2.py
           backend/tests/test_supplier_debit_setup_atomic.py
           backend/tests/test_supplier_native_invoice_v2.py
+          backend/tests/test_supplier_warehouse_cycle.py
           backend/tests/test_supplier_invoice_reporting_costs.py
           backend/tests/test_supplier_invoice_report_revision.py
           backend/tests/test_supplier_receiving.py

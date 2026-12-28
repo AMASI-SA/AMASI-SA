@@ -92,7 +92,7 @@ class _SnapshotReads:
         self.db, self.session, self.cursor_wrapper = db, session, cursor_wrapper
 
     def __getitem__(self, name):
-        if name not in SOURCES | {"mezan_inventory_receipts_v2", "mz2_atomic_owners",
+        if name not in SOURCES | {"mezan_inventory_receipts_v2", "mz2_atomic_owners", "warehouse_location_events",
                                   "mz2_opening_inventory_initializations", "mz2_standalone_inventory_entries_v1",
                                   "mezan_salla_opening_reviews_v1", "mezan_bundle_definitions_v2"}:
             raise ValueError("inventory_projection_source_not_allowed")
@@ -142,6 +142,10 @@ async def _projection(db,owner, *, include_commercial_age=False, include_salla=F
         data[name]=await records(db,owner,name,include_salla=include_salla,identities=identities)
     products, resources, warehouses, locations, warnings = await prepare_in_thread(_metadata, data)
     evidence=await _load_inventory_evidence(db,owner,list(locations.values()))
+    # A partial exit changes occupancy, never the original proof. Reconcile its
+    # immutable events before projecting the residual declared value.
+    from operational_inventory_purchase_returns import residual_evidence
+    await residual_evidence(db,owner,locations,evidence)
     return await prepare_in_thread(_project_rows, owner, data, products, resources,
                                    warehouses, locations, evidence, warnings, include_commercial_age=include_commercial_age, include_salla=include_salla)
 
