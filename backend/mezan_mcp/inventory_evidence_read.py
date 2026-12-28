@@ -167,12 +167,32 @@ def _unique(rows, key, reason):
     return dict(zip(values, rows))
 
 
+_INVALID_VARIANT = object()
+
+
+def _variant_key(row):
+    values = []
+    for field in ("variant_id", "salla_variant_id"):
+        value = row.get(field)
+        if value is None or value == "":
+            continue
+        key = _key(value)
+        if key is None:
+            return _INVALID_VARIANT
+        values.append(key)
+    return values[0] if values and len(set(values)) == 1 else None if not values else _INVALID_VARIANT
+
+
 def _item_matches(item, product_id, variant):
     if not isinstance(item, dict) or item.get("resource_id") or item.get("item_type") == "stock_component":
         return False
-    keys = {_key(item.get(field)) for field in ("mezan_product_id", "product_id") if item.get(field)}
-    current = item.get("variant_id") or item.get("salla_variant_id") or None
-    return product_id in keys and (_key(current) if current is not None else None) == variant
+    values = [item.get(field) for field in ("mezan_product_id", "product_id")
+              if item.get(field) is not None and item.get(field) != ""]
+    keys = [_key(value) for value in values]
+    native = item.get("mezan_product_id")
+    if None in keys or native is not None and native != "" and _key(native) != product_id:
+        return False
+    return product_id in keys and _variant_key(item) == variant
 
 
 async def _catalogue(reader, arguments):
@@ -320,7 +340,8 @@ async def _native_links(reader, pid, variant, product_keys):
         other_product = receipt.get("product_id")
         if (native_product is not None and _key(native_product) != pid
                 or native_product is None and _key(other_product) not in {_key(value) for value in product_keys}
-                or _key(receipt.get("variant_id") or receipt.get("salla_variant_id")) != variant):
+                or other_product is not None and _key(other_product) not in {_key(value) for value in product_keys}
+                or _variant_key(receipt) != variant):
             raise _Unproven("native_receipt_header_unproven")
         linked_refs = {_key(receipt.get("id"))}
         if receipt.get("source_type") == "opening_inventory":
@@ -352,7 +373,7 @@ async def _native_links(reader, pid, variant, product_keys):
             raise _Unproven("native_stocktake_link_unproven")
         matching = [line for line in values if isinstance(line, dict) and _key(line.get("id")) == line_id]
         if (len(matching) != 1 or _key(matching[0].get("product_id")) != pid
-                or _key(matching[0].get("variant_id")) != variant
+                or _variant_key(matching[0]) != variant
                 or _key(matching[0].get("location_id")) != _key(receipt.get("location_id"))
                 or _key(matching[0].get("warehouse_id")) != _key(loaded[location].get("warehouse_id"))):
             raise _Unproven("native_stocktake_link_unproven")
