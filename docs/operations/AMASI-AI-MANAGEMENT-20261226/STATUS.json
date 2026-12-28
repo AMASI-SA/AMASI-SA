@@ -146,7 +146,7 @@
     "Net profit, valuation, productionPERF1 under2s, hardSAR15000 delivery cap and continuous ChatGPT execution remain uncertified.",
     "New B095 publication/merge and worker/ad/owner-plan activation are not authorized."
   ],
-  "next_safe_action": "Complete fresh source integration and current sourceCI/candidate/new intent B/BCI/Host/static reviews. Only then, after explicit Code handback and original inactive guard/current branch+origin+environment checks, run reviewed clone-only native rehearsal. Later exact-version owner authorization required to merge/publish.",
+  "next_safe_action": "Fresh source/candidate/B/current CI/Host and static inputs, then actual Code rehearsal only after explicit user handback and original inactive guard/current branch+origin+environment checks. New exact-version owner publish approval only after concrete gates.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2607",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "5f912cb677bcd8a8bfb53eafd1aa675123e6da0d",
@@ -2107,7 +2107,7 @@
     "waiting_Qoyod_and_inventory": "No longer blocked by this lease; their owners must follow original protocol and existing approvals",
     "next": "Do not prepare another lease or republish for this closure. Preserve all original evidence; permit waiting releases. Reconcile R2/R3/R4 with fresh origin after their production advances. Ordinary native report/export financial acceptance remains pending a fully verified running release; read-only financial tool discovery can be checked separately."
   },
-  "last_updated_utc": "2026-12-28T14:42:10.804763+00:00",
+  "last_updated_utc": "2026-12-28T15:14:14.393960+00:00",
   "R1_authenticated_tools8_surface": {
     "document": "R1-AUTHENTICATED-TOOLS8-SURFACE.json",
     "called": 8,
@@ -3005,8 +3005,8 @@
     "independent_review": "5460aa7cef8c350954fb60c841eea1fffda39ac0",
     "original_final_CI_evidence": "2114a9db5de67c958f1462f4272602d361ce8b51"
   },
-  "checkpoint_parent_sha": "ba4d0c5ae1e4dcadcecd227ce9d600e5dbd9ced7",
-  "checkpoint_recorded_utc": "2026-12-28T14:42:10.804763+00:00",
+  "checkpoint_parent_sha": "eb1149c41f2f0254f08793cc891b813d85fb7da3",
+  "checkpoint_recorded_utc": "2026-12-28T15:14:14.393960+00:00",
   "executive_capacity_followup": {
     "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
     "evidence_commit": "effddb04bd09797548bbe2387197bab2b6dc4c6c",
@@ -4654,7 +4654,7 @@
     "current_B_status": "../A6-A9C-RELEASE-PREPARATION/STATUS.json"
   },
   "unified_frozen_release_B": {
-    "state": "FROZEN_A9C_HOLD_PRODUCTION_ADVANCED_FRESH_SOURCE_PAIR_REQUIRED",
+    "state": "FROZEN_A9C_HOLD_SECOND_PRODUCTION_ADVANCE_EC1_NEW_PAIR_REQUIRED",
     "source_A6": "6323a799bcc342a6b681d1fd81355c8bbcc97e38",
     "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
     "source_tree": "d511f9cee0f23fa3720c26c1a4bc6bc776ef2830",
@@ -4821,7 +4821,7 @@
     "browser_manual_takeover": "PENDING_USER_HANDBACK_NO_CUA",
     "new_lease_publish_activation_or_live_business_write": false,
     "R1_feature_scope": "Future independent branch only, not included in this B.",
-    "next_safe_action": "Complete fresh source integration and current sourceCI/candidate/new intent B/BCI/Host/static reviews. Only then, after explicit Code handback and original inactive guard/current branch+origin+environment checks, run reviewed clone-only native rehearsal. Later exact-version owner authorization required to merge/publish.",
+    "next_safe_action": "Fresh source/candidate/B/current CI/Host and static inputs, then actual Code rehearsal only after explicit user handback and original inactive guard/current branch+origin+environment checks. New exact-version owner publish approval only after concrete gates.",
     "production_reconciliation": {
       "state": "PRODUCTION_GIT_ADVANCED_FRESH_SOURCE_REQUIRED_OLD_PAIR_HOLD",
       "recorded_utc": "2026-12-28T14:42:10.804763+00:00",
@@ -4863,6 +4863,46 @@
       "next_safe_action": "Complete fresh source integration and current sourceCI/candidate/new intent B/BCI/Host/static reviews. Only then, after explicit Code handback and original inactive guard/current branch+origin+environment checks, run reviewed clone-only native rehearsal. Later exact-version owner authorization required to merge/publish.",
       "production_changed_by_this_task": false,
       "no_merge_publish_lease_abort_activation_business_write": true
+    },
+    "latest_production_reconciliation": {
+      "state": "LATEST_PRODUCTION_EC1_STOCK_RECEIPTS_PRESERVE_NEW_SOURCE_REQUIRED",
+      "recorded_utc": "2026-12-28T15:14:14.393960+00:00",
+      "production_ref": "hotfix/prod-snap-meta-final",
+      "current_git_SHA": "ec1c0e62de825a292f2e156717ec5b3f61449630",
+      "tree": "af92927c87d62975dc3cd9dcdb26bb46614c2e89",
+      "parents": [
+        "5c38ec1ddea689bcbc5895c62315916f65a25d09",
+        "77df5dc0efbd70aef55d81d5dfa7041121037b5b"
+      ],
+      "merged_PR": 2622,
+      "previous_production_advance": "PRODUCTION-ADVANCE-5C38-STATUS.json",
+      "fresh_GitHub_compare": {
+        "base": "5c38ec1ddea689bcbc5895c62315916f65a25d09",
+        "status": "ahead",
+        "ahead": 3,
+        "behind": 0,
+        "changed_paths": 30,
+        "nonintent_paths": 29,
+        "source18_intersections": [],
+        "scope": "Stock receipts, linked returns, supplier warehouse/custody, projection, routes, frontend and tests/CI/docs; release intent changed."
+      },
+      "source_A7_attempt_on_5c38": {
+        "state": "STOPPED_BEFORE_COMMIT_DUE_SECOND_PRODUCTION_ADVANCE",
+        "reported_staged_tree": "bf45e37c83210b7d7e02a316783f4ac77754a48f",
+        "reported_full_index": 7697,
+        "reported_physical_files": 35,
+        "source_changes": 18,
+        "source_commit_created": false,
+        "push_PR_CI": false,
+        "first_commit_failure": "Author identity unknown exit128; preserved. Root authorized reuse of existing task Git identity process-only. Fresh Main check detected ec1 before identity retry/commit.",
+        "old_worktree_index_patch_and_streams_preserved": true
+      },
+      "new_source_plan": "Fresh checkout/branch codex/amasi-after-stock-receipts-source-20261228 on soleparent ec1, replace exact18 reviewed A6 blobs/modes, preserve ec1 intent and every other ec1 record. Recompute counts and protected path contracts; fresh fetch before composition/commit, stop on further drift. Root reviews actual commit/tree/physical/index proof before push/PR/CI.",
+      "source_A6_and_B": "6323a799bcc342a6b681d1fd81355c8bbcc97e38 / a9c275e24193614cf4c6c34c9aef347f4d32a3c9 unchanged, #2618 Draft HOLD; historical baseD gates not transferable.",
+      "next_release_action": "Fresh source/candidate/B/current CI/Host and static inputs, then actual Code rehearsal only after explicit user handback and original inactive guard/current branch+origin+environment checks. New exact-version owner publish approval only after concrete gates.",
+      "current_App_guard_runtime_version": "NOT_OBSERVED",
+      "CUA": "NO_CALLS_WHILE_USER_TAKEOVER_PENDING",
+      "production_changed_by_this_task": false
     }
   },
   "R2_provenance_next_source_work": {
@@ -5584,7 +5624,7 @@
     "R2_hold_resolution_scope": "Fix is closed on component249 and reconciled source6323; this frozen B remains unchanged and not publication ready."
   },
   "R1_physical_read_surface_future": {
-    "state": "SOURCE0B915_FAKE28PASS_TWO_NATIVE_SETUP_FAILURES_ZERO_SOURCE_CASES",
+    "state": "ACTUAL_N01_FAIL_SESSION_CAPABILITY_DIAGNOSTIC_FRESH_READINESS_PLAN_PENDING",
     "branch": "codex/amasi-r1-physical-evidence-reader-20261228",
     "reported_WIP_head": "5d500d4e5b7b280b28c53ed78c2fccc32f3d8104",
     "contract": "d92f625e55e5d43eabe69de0a2773aa733958153",
@@ -5609,7 +5649,7 @@
       "original_native_cases_deselected": 3,
       "not_MQL_or_native_acceptance": true
     },
-    "native_plan": "Attempt02 START05 succeeded, bootstrap harness refused set argv representation after one fixture client and3admin commands;0source imports/exec/reads/writes/cases. Exact STOP05 and fresh OS empty-port PASS. Raw getCmdLineOpts reply was not retained; source defect not established. H05 immediate reply capture/strict known set-key validation and new Plan04 under preparation, NOT_RUN.",
+    "native_plan": "Review H07/Plan06 preparation: only public cached topology snapshots on the SAME client before init/polls/N01, bounded replica readiness within original20s bootstrap clock. No client2, cache/session/heartbeat/source patches, read-deadline extension, query retry or unsupported positive. Standalone N18 retains real unsupported control. Fresh owned identity, exact-byte review and Root decision before any new start.",
     "source_excluded_from_currentB": true,
     "native_smoke_status_document": "R1-NATIVE-SMOKE-STATUS.json",
     "harness04_static_review": "040a7c0a78a7364b25e33e510308e7bafcc332d0",
@@ -5644,7 +5684,9 @@
       },
       "originals_preserved_no_blind_retry": true
     },
-    "native_case_acceptance": false
+    "native_case_acceptance": false,
+    "actual_native_cases": "Attempts03/04 each N01=FAIL, N20/N18 NOT_RUN;04 observed one session-capability exception through9frames, actual server helloTTL30 but old driver cache not captured.",
+    "source_bug_certified": false
   },
   "production_advance_5c38": {
     "state": "PRODUCTION_GIT_ADVANCED_FRESH_SOURCE_REQUIRED_OLD_PAIR_HOLD",
@@ -5687,5 +5729,45 @@
     "next_safe_action": "Complete fresh source integration and current sourceCI/candidate/new intent B/BCI/Host/static reviews. Only then, after explicit Code handback and original inactive guard/current branch+origin+environment checks, run reviewed clone-only native rehearsal. Later exact-version owner authorization required to merge/publish.",
     "production_changed_by_this_task": false,
     "no_merge_publish_lease_abort_activation_business_write": true
+  },
+  "production_advance_ec1": {
+    "state": "LATEST_PRODUCTION_EC1_STOCK_RECEIPTS_PRESERVE_NEW_SOURCE_REQUIRED",
+    "recorded_utc": "2026-12-28T15:14:14.393960+00:00",
+    "production_ref": "hotfix/prod-snap-meta-final",
+    "current_git_SHA": "ec1c0e62de825a292f2e156717ec5b3f61449630",
+    "tree": "af92927c87d62975dc3cd9dcdb26bb46614c2e89",
+    "parents": [
+      "5c38ec1ddea689bcbc5895c62315916f65a25d09",
+      "77df5dc0efbd70aef55d81d5dfa7041121037b5b"
+    ],
+    "merged_PR": 2622,
+    "previous_production_advance": "PRODUCTION-ADVANCE-5C38-STATUS.json",
+    "fresh_GitHub_compare": {
+      "base": "5c38ec1ddea689bcbc5895c62315916f65a25d09",
+      "status": "ahead",
+      "ahead": 3,
+      "behind": 0,
+      "changed_paths": 30,
+      "nonintent_paths": 29,
+      "source18_intersections": [],
+      "scope": "Stock receipts, linked returns, supplier warehouse/custody, projection, routes, frontend and tests/CI/docs; release intent changed."
+    },
+    "source_A7_attempt_on_5c38": {
+      "state": "STOPPED_BEFORE_COMMIT_DUE_SECOND_PRODUCTION_ADVANCE",
+      "reported_staged_tree": "bf45e37c83210b7d7e02a316783f4ac77754a48f",
+      "reported_full_index": 7697,
+      "reported_physical_files": 35,
+      "source_changes": 18,
+      "source_commit_created": false,
+      "push_PR_CI": false,
+      "first_commit_failure": "Author identity unknown exit128; preserved. Root authorized reuse of existing task Git identity process-only. Fresh Main check detected ec1 before identity retry/commit.",
+      "old_worktree_index_patch_and_streams_preserved": true
+    },
+    "new_source_plan": "Fresh checkout/branch codex/amasi-after-stock-receipts-source-20261228 on soleparent ec1, replace exact18 reviewed A6 blobs/modes, preserve ec1 intent and every other ec1 record. Recompute counts and protected path contracts; fresh fetch before composition/commit, stop on further drift. Root reviews actual commit/tree/physical/index proof before push/PR/CI.",
+    "source_A6_and_B": "6323a799bcc342a6b681d1fd81355c8bbcc97e38 / a9c275e24193614cf4c6c34c9aef347f4d32a3c9 unchanged, #2618 Draft HOLD; historical baseD gates not transferable.",
+    "next_release_action": "Fresh source/candidate/B/current CI/Host and static inputs, then actual Code rehearsal only after explicit user handback and original inactive guard/current branch+origin+environment checks. New exact-version owner publish approval only after concrete gates.",
+    "current_App_guard_runtime_version": "NOT_OBSERVED",
+    "CUA": "NO_CALLS_WHILE_USER_TAKEOVER_PENDING",
+    "production_changed_by_this_task": false
   }
 }

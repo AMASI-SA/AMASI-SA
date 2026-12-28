@@ -1,6 +1,6 @@
 {
-  "state": "TWO_NATIVE_SETUP_ATTEMPTS_STOPPED_BEFORE_SOURCE_CASES",
-  "recorded_utc": "2026-12-28T14:42:10.804763+00:00",
+  "state": "ACTUAL_N01_FAIL_SESSION_CAPABILITY_DIAGNOSTIC_FRESH_READINESS_PLAN_PENDING",
+  "recorded_utc": "2026-12-28T15:14:14.393960+00:00",
   "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
   "tree": "36ca1d08b6126df1facbbdd7705f7be8b900a4d3",
   "excluded_from_current_release_B": true,
@@ -43,7 +43,7 @@
     "originals_preserved_no_blind_retry": true,
     "public_custody_commit": "50ba92a454118573058f69e85ea16e37af5bff29"
   },
-  "next_safe_action": "Preserve attempt02 and freeze H05 immediate bootstrap reply custody plus strict known replSetName/replSet validation rejecting mismatched/conflicting/nonstring values, preserving all other boundaries. Use new Plan04 owned identity and review exact inputs/compatibility before new Root local-start decision. Source0b915/fixture02/outer03/START05/STOP05 unchanged.",
+  "next_safe_action": "Review H07/Plan06 preparation: only public cached topology snapshots on the SAME client before init/polls/N01, bounded replica readiness within original20s bootstrap clock. No client2, cache/session/heartbeat/source patches, read-deadline extension, query retry or unsupported positive. Standalone N18 retains real unsupported control. Fresh owned identity, exact-byte review and Root decision before any new start.",
   "local_case_scope": {
     "replica": [
       "N01",
@@ -93,7 +93,66 @@
     "classification_sha256": "10a784aa4f6afcf1bafa1a7327f05e57acad227563a149e6fed0540e450806b0",
     "source_clean_after": true,
     "standalone": "NOT_RUN",
-    "no_blind_retry": true
+    "no_blind_retry": true,
+    "public_custody_commit": "ab6f129a6158cba2f05fb5c7e9566170219e4f68"
   },
-  "current_A6_B_state": "HOLD_ON_PRODUCTION_ADVANCE_TO5C38_NOT_NATIVE_OR_PUBLICATION_READY"
+  "current_A6_B_state": "HOLD_ON_PRODUCTION_EC1_NO_NATIVE_CODE_OR_PUBLISH",
+  "attempt03": {
+    "public_custody_commit": "2a8e2dda3075482c35d5a5db8117b6f02ba11b59",
+    "actual_cases": {
+      "N01": "FAIL",
+      "N20": "NOT_RUN",
+      "N18": "NOT_RUN"
+    },
+    "JUnit": "1FAIL/0ERROR/0SKIP",
+    "source_module_and_exec_paths": 24,
+    "actual_successful_source_find": 3,
+    "product_find_API_attempt": true,
+    "product_native_wire_query": false,
+    "ASGI_envelope_generic_only": true,
+    "underlying_cause_at_this_attempt": "UNKNOWN_NOT_RETAINED",
+    "business_unchanged_exact_UUID_drop_clientclose_owned_STOP_fresh_port_empty": true,
+    "source_clean": true
+  },
+  "attempt04": {
+    "actual_cases": {
+      "N01": "FAIL",
+      "N20": "NOT_RUN",
+      "N18": "NOT_RUN"
+    },
+    "JUnit": "1FAIL/0ERROR/0SKIP",
+    "fatal": null,
+    "observer": {
+      "complete": true,
+      "restored": true,
+      "source_frame_calls": 190,
+      "exception_events": 9,
+      "recorded_bytes": 2578,
+      "drops_truncation_internal_save_errors": 0,
+      "upstream_issue_count": 1,
+      "exception": "pymongo.errors.ConfigurationError: Sessions are not supported by this MongoDB deployment",
+      "qualification": "9 source frames propagate one exception; not9defects. Current-thread diagnostic only; no raw-wire/zero-overhead/hard-memory claim."
+    },
+    "actual_server_bootstrap": {
+      "version": "8.0.12",
+      "primary": true,
+      "hello_session_timeout_minutes": 30,
+      "hello_polls": 3,
+      "set_name_matches_reviewed_plan": true,
+      "body_kind": "Driver ExtendedJSON, not raw-wire"
+    },
+    "cached_client_topology_at_original_failure": "NOT_RETAINED; old cached state not asserted",
+    "source_reads_before_product_wire": 3,
+    "source_business_writes": 0,
+    "fixture_clients": 1,
+    "business_unchanged_exact_UUID_drop_clientclose_owned_STOP_fresh_port_empty": true,
+    "source_clean": true,
+    "private_original_ZIP": {
+      "bytes": 431362,
+      "members": 167,
+      "hashes": 166,
+      "sha256": "b8ca507e0ea1b98c725b6dcdbd7cfa0dd6325a393af63390f9e30aba5c6f0478"
+    },
+    "no_source_bug_or_MQL_cause_certification": true
+  }
 }

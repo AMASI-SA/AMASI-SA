@@ -1,0 +1,40 @@
+{
+  "state": "LATEST_PRODUCTION_EC1_STOCK_RECEIPTS_PRESERVE_NEW_SOURCE_REQUIRED",
+  "recorded_utc": "2026-12-28T15:14:14.393960+00:00",
+  "production_ref": "hotfix/prod-snap-meta-final",
+  "current_git_SHA": "ec1c0e62de825a292f2e156717ec5b3f61449630",
+  "tree": "af92927c87d62975dc3cd9dcdb26bb46614c2e89",
+  "parents": [
+    "5c38ec1ddea689bcbc5895c62315916f65a25d09",
+    "77df5dc0efbd70aef55d81d5dfa7041121037b5b"
+  ],
+  "merged_PR": 2622,
+  "previous_production_advance": "PRODUCTION-ADVANCE-5C38-STATUS.json",
+  "fresh_GitHub_compare": {
+    "base": "5c38ec1ddea689bcbc5895c62315916f65a25d09",
+    "status": "ahead",
+    "ahead": 3,
+    "behind": 0,
+    "changed_paths": 30,
+    "nonintent_paths": 29,
+    "source18_intersections": [],
+    "scope": "Stock receipts, linked returns, supplier warehouse/custody, projection, routes, frontend and tests/CI/docs; release intent changed."
+  },
+  "source_A7_attempt_on_5c38": {
+    "state": "STOPPED_BEFORE_COMMIT_DUE_SECOND_PRODUCTION_ADVANCE",
+    "reported_staged_tree": "bf45e37c83210b7d7e02a316783f4ac77754a48f",
+    "reported_full_index": 7697,
+    "reported_physical_files": 35,
+    "source_changes": 18,
+    "source_commit_created": false,
+    "push_PR_CI": false,
+    "first_commit_failure": "Author identity unknown exit128; preserved. Root authorized reuse of existing task Git identity process-only. Fresh Main check detected ec1 before identity retry/commit.",
+    "old_worktree_index_patch_and_streams_preserved": true
+  },
+  "new_source_plan": "Fresh checkout/branch codex/amasi-after-stock-receipts-source-20261228 on soleparent ec1, replace exact18 reviewed A6 blobs/modes, preserve ec1 intent and every other ec1 record. Recompute counts and protected path contracts; fresh fetch before composition/commit, stop on further drift. Root reviews actual commit/tree/physical/index proof before push/PR/CI.",
+  "source_A6_and_B": "6323a799bcc342a6b681d1fd81355c8bbcc97e38 / a9c275e24193614cf4c6c34c9aef347f4d32a3c9 unchanged, #2618 Draft HOLD; historical baseD gates not transferable.",
+  "next_release_action": "Fresh source/candidate/B/current CI/Host and static inputs, then actual Code rehearsal only after explicit user handback and original inactive guard/current branch+origin+environment checks. New exact-version owner publish approval only after concrete gates.",
+  "current_App_guard_runtime_version": "NOT_OBSERVED",
+  "CUA": "NO_CALLS_WHILE_USER_TAKEOVER_PENDING",
+  "production_changed_by_this_task": false
+}
