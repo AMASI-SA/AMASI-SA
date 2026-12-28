@@ -9,7 +9,7 @@ import {applyInventoryOptionDefinition,inventoryOptionPolicyChanged,inventoryOpt
 import PurchaseConfiguration from './PurchaseConfiguration';
 import {inventoryIdentity} from './inventoryIdentity';
 import {assignedQuantity} from './inventoryPersonalizations';
-import {makePurchaseCommand, purchaseLinePayload, purchaseLineFingerprint, purchaseTotals, purchaseMoney, purchaseSettings, purchaseToday} from './inventoryPurchaseWorkflow';
+import {makePurchaseBody, makePurchaseCommand, purchaseLinePayload, purchaseLineFingerprint, purchaseTotals, purchaseMoney, purchaseSettings, purchaseToday} from './inventoryPurchaseWorkflow';
 import './inventoryPurchaseDraft.css';
 
 export function readPurchaseDraft(key) {
@@ -37,6 +37,10 @@ export default function InventoryPurchaseDraft({form,onChange,catalog,locations,
   const [editor,setEditor] = useState(initialDraft?.editor || null);
   const [kind,setKind] = useState(initialDraft?.editor?.kind || 'product'), [search,setSearch] = useState('');
   const [settings,setSettings] = useState({...purchaseSettings(),...initialDraft?.settings});
+  const [serverDraft,setServerDraft] = useState(initialDraft?.serverDraft || null);
+  const [savedDrafts,setSavedDrafts] = useState([]), [draftOffset,setDraftOffset] = useState(0), [nextDraftOffset,setNextDraftOffset] = useState(null);
+  const [draftReload,setDraftReload] = useState(0), [draftBusy,setDraftBusy] = useState(false), [draftListError,setDraftListError] = useState('');
+  const draftLock = useRef(false);
   const [error,setError] = useState(''), [storageError,setStorageError] = useState(''), [message,setMessage] = useState('');
   const [guard,setGuard] = useState(null), [review,setReview] = useState(false), [undo,setUndo] = useState(null);
   const [accounts,setAccounts] = useState([]), [candidates,setCandidates] = useState([]), [paymentLoading,setPaymentLoading] = useState(false);
@@ -54,14 +58,14 @@ export default function InventoryPurchaseDraft({form,onChange,catalog,locations,
   const editorPolicyChanged = needsPolicyReview(editor);
   const initialEditor = useRef(editor ? JSON.stringify(initialDraft?.form?.lines?.find(line=>line.draft_key===editor.draft_key) || null) : '');
   const dirty = editor && JSON.stringify(editor) !== initialEditor.current;
-  let total = null; try { total = purchaseTotals(form.lines,form.landed_costs); } catch {}
+  let total = null; try { total = purchaseTotals(form.lines,form.landed_costs,form); } catch {}
   const setForm = patch => {onChange({...form,...patch});setReview(false);};
   const setOption = patch => {setSettings(current => ({...current,...patch}));setReview(false);};
   useEffect(() => {
     if (disabled) return;
-    try {localStorage.setItem(draftKey,JSON.stringify({version:1,form,editor,settings}));setStorageError('');}
+    try {localStorage.setItem(draftKey,JSON.stringify({version:1,form,editor,settings,serverDraft}));setStorageError('');}
     catch {setStorageError('تعذر حفظ المسودة على هذا الجهاز. احتفظ بالصفحة مفتوحة حتى ينجح الحفظ.');}
-  }, [draftKey,form,editor,settings,disabled]);
+  }, [draftKey,form,editor,settings,serverDraft,disabled]);
   useEffect(() => {
     if (!dirty) return;
     const warn = event => {event.preventDefault();event.returnValue='';};
@@ -83,6 +87,78 @@ export default function InventoryPurchaseDraft({form,onChange,catalog,locations,
     call.catch(reason => {if(active)setError(messageFor(reason));}).finally(() => {if(active)setPaymentLoading(false);});
     return () => {active=false;controller.abort();};
   }, [settings.payment_mode,form.supplier_id,disabled,owner]);
+  useEffect(() => {
+    if (disabled) return;
+    const controller=new AbortController();let active=true;
+    setDraftListError('');
+    api.inventoryPurchaseDrafts({params:{offset:draftOffset,limit:20},signal:controller.signal})
+      .then(result=>{if(active){setSavedDrafts(result.items||[]);setNextDraftOffset(result.next_offset??null);}})
+      .catch(reason=>{if(active)setDraftListError(messageFor(reason));});
+    return ()=>{active=false;controller.abort();};
+  },[disabled,draftOffset,draftReload,context.session_scope]);
+
+  async function saveIndependentDraft() {
+    if (disabled||draftLock.current||policyOpen||policyBusy) return;
+    if (editor) {setError('احفظ الصنف المفتوح في المسودة أو ألغِ إدخاله أولًا.');focusEditor();return;}
+    draftLock.current=true;setDraftBusy(true);setError('');setMessage('');
+    try {
+      assertPolicyReviews();
+      const identity=serverDraft || {draft_id:requestId(),revision:0};
+      const body=makePurchaseBody(form,context.session_scope,identity.draft_id);
+      // Preserve identity before the request, including uncertain responses.
+      setServerDraft(identity);
+      localStorage.setItem(draftKey,JSON.stringify({version:1,form,editor,settings,serverDraft:identity}));
+      const result=await api.saveInventoryPurchaseDraft({draft_id:identity.draft_id,expected_revision:identity.revision,invoice:body});
+      if(result.draft_id!==identity.draft_id||result.status!=='draft'||!Number.isSafeInteger(result.revision)||result.revision!==identity.revision+1||
+        result.financial_effect!=='none'||result.physical_receipt_recorded!==false||result.preview?.gross!==purchaseMoney(purchaseTotals(form.lines,form.landed_costs,form).gross))
+        throw Error('تعذر تأكيد المسودة المحفوظة؛ افتح القائمة للتحقق دون تكرارها.');
+      const saved={draft_id:result.draft_id,revision:result.revision,fingerprint:JSON.stringify(form)};
+      setServerDraft(saved);
+      localStorage.setItem(draftKey,JSON.stringify({version:1,form,editor,settings,serverDraft:saved}));
+      setDraftReload(value=>value+1);setMessage('تم حفظ مسودة مستقلة بإجمالي '+result.preview.gross+' ريال دون التزام مالي أو استلام أو سداد.');
+    }catch(reason){setError(reason.response?messageFor(reason):reason.message);}
+    finally{draftLock.current=false;setDraftBusy(false);}
+  }
+  function canReplaceDraft() {
+    if(editor||policyOpen||policyBusy) {setError('أكمل الصنف المفتوح قبل تبديل المسودة.');return false;}
+    if(form.lines.length && serverDraft?.fingerprint!==JSON.stringify(form)) {
+      setError('احفظ المسودة الحالية أولًا قبل فتح مسودة أخرى أو بدء فاتورة جديدة.');return false;
+    }
+    return true;
+  }
+  async function openIndependentDraft(row) {
+    if(disabled||draftLock.current||!canReplaceDraft())return;
+    draftLock.current=true;setDraftBusy(true);setError('');setMessage('');
+    try{
+      const result=await api.inventoryPurchaseDraft(row.draft_id);
+      if(result.status!=='draft'||result.draft_id!==row.draft_id||!Array.isArray(result.payload?.lines)||
+        result.payload.lines.length!==result.preview?.lines?.length)throw Error('لم تعد هذه المسودة متاحة للتعديل؛ حدّث القائمة.');
+      const body=result.payload;
+      const restored={supplier_id:body.supplier_id,invoice_number:body.supplier_invoice_number||body.invoice_number,
+        invoice_date:body.invoice_date,note:body.note||'',invoice_currency:body.invoice_currency||'SAR',
+        exchange_rate:body.exchange_rate||'',landed_costs:body.landed_costs||{},
+        lines:body.lines.map((line,index)=>{
+          const canonical=result.preview.lines[index];
+          const definition=currentCatalog.find(item=>item.kind===line.kind&&item.id===line.item_id&&
+            (line.purchase_configuration||String(item.variant_id||'')===String(line.variant_id||'')));
+          return {...definition,...canonical,...line,draft_key:result.draft_id+':'+index,
+            variant_id:line.variant_id,purchase_line_key:undefined,personalizations:line.personalizations||[],purchase_configuration:line.purchase_configuration,
+            purchase_option_labels:undefined,quantity:String(line.quantity),price_basis:line.line_total!=null?'line_total':'unit_price',
+            unit_price:line.unit_price||'',line_total:line.line_total||'',tax:line.tax,location_id:line.location_id||''};
+        })};
+      // Opening a draft never restores payment/receipt intentions.
+      onChange(restored);setSettings(purchaseSettings());setEditor(null);setReview(false);setUndo(null);
+      setServerDraft({draft_id:result.draft_id,revision:result.revision,fingerprint:JSON.stringify(restored)});
+      setMessage('فُتحت المسودة المستقلة؛ لا يوجد ترحيل مالي أو استلام.');
+    }catch(reason){setError(reason.response?messageFor(reason):reason.message);}
+    finally{draftLock.current=false;setDraftBusy(false);}
+  }
+  function newIndependentDraft() {
+    if(!canReplaceDraft())return;
+    onChange({supplier_id:'',invoice_number:'',invoice_date:purchaseToday(),lines:[],note:'',invoice_currency:'SAR',exchange_rate:''});
+    setSettings(purchaseSettings());setServerDraft(null);setEditor(null);setReview(false);setUndo(null);setError('');setMessage('');
+  }
+
   function focusEditor() {requestAnimationFrame(() => {editorRef.current?.scrollIntoView?.({block:'start',behavior:'smooth'});editorRef.current?.focus?.();});}
   function applyOptionPolicy(result) {
     setOptionDefinitions(current => ({...current,[result.product_id]:result.product}));
@@ -96,7 +172,7 @@ export default function InventoryPurchaseDraft({form,onChange,catalog,locations,
     setReview(false);setError('');setMessage('');
     const changed = needsPolicyReview(item);
     const source = changed ? applyInventoryOptionDefinition(item,currentDefinition(item)) : item;
-    const line = item.draft_key ? {...source} : {...source,item_id:item.id,quantity:'1',unit_price:'',tax:'0',location_id:'',
+    const line = item.draft_key ? {...source} : {...source,item_id:item.id,quantity:'1',unit_price:'',price_basis:'unit_price',tax:'0',location_id:'',
       draft_key:requestId()+':'+(++ids.current),...(Array.isArray(item.options)?{purchase_configuration:inventoryConfiguration(item)}:{})};
     setEditor(line);initialEditor.current=JSON.stringify(line);setKind(line.kind);focusEditor();
     if (changed) setMessage('طُبّق التصنيف الحالي على الصنف المفتوح. راجع المواصفات ثم احفظ الصنف في المسودة.');
@@ -106,7 +182,7 @@ export default function InventoryPurchaseDraft({form,onChange,catalog,locations,
     if (!editor || policyOpen || policyBusy) return false;
     try {
       if (editorPolicyChanged) throw Error('تغيّر تصنيف خيارات هذا الصنف. حدّث خياراته وراجعها قبل حفظه في المسودة.');
-      purchaseLinePayload(editor);
+      purchaseLinePayload(editor,form);
       const duplicate = form.lines.find(line => line.draft_key !== editor.draft_key && purchaseLineFingerprint(line) === purchaseLineFingerprint(editor));
       if (duplicate) throw Error('الصنف بالمواصفات نفسها موجود في المسودة؛ افتحه وعدّل كميته.');
       const existing = form.lines.some(line => line.draft_key === editor.draft_key);
@@ -122,12 +198,16 @@ export default function InventoryPurchaseDraft({form,onChange,catalog,locations,
     catch(reason) {setError(reason.message);}
   }
   return <>
-    <fieldset className="op-card mz-invoice-draft" disabled={disabled || policyBusy}>
+    <fieldset className="op-card mz-invoice-draft" disabled={disabled || policyBusy || draftBusy}>
       <legend>فاتورة شراء المخزون</legend>
       <div className="mz-invoice-meta">
         <Field label="المورد"><select value={form.supplier_id} onChange={event => {setForm({supplier_id:event.target.value});setOption({movement_id:''});}}><option value="">اختر المورد</option>{suppliers.map(item => <option key={item.id} value={item.id}>{item.name}</option>)}</select></Field>
         <Field label="رقم فاتورة المورد"><input value={form.invoice_number} onChange={event => setForm({invoice_number:event.target.value})}/></Field>
         <Field label="تاريخ الفاتورة"><input type="date" max={purchaseToday()} value={form.invoice_date} onChange={event => setForm({invoice_date:event.target.value})}/></Field>
+      </div>
+      <div className="mz-invoice-meta">
+        <Field label="عملة الفاتورة"><select disabled={!!form.lines.length||!!editor} value={form.invoice_currency||'SAR'} onChange={event=>setForm({invoice_currency:event.target.value,exchange_rate:''})}><option value="SAR">ريال سعودي (SAR)</option><option value="USD">دولار أمريكي (USD)</option></select></Field>
+        {form.invoice_currency==='USD'&&<Field label="سعر الصرف الفعلي (ريال لكل دولار)"><input inputMode="decimal" value={form.exchange_rate||''} placeholder="مثال 3.770000" onChange={event=>setForm({exchange_rate:event.target.value})}/></Field>}
       </div>
         {owner&&<div><a href="/suppliers-v2" target="_blank" rel="noopener noreferrer">إضافة أو إدارة الموردين</a><p className="text-xs">بعد إضافة المورد، حدّث بيانات المشتريات لاختياره هنا.</p></div>}
         {!disabled&&!suppliers.length&&<p role="status">لا توجد جهات مورّدين متاحة لهذا الحساب. أضف المورد من صفحة الموردين ثم حدّث القائمة.</p>}
@@ -146,7 +226,8 @@ export default function InventoryPurchaseDraft({form,onChange,catalog,locations,
           {!editor.purchase_configuration&&editor.kind==='product'&&!!editor.customization_fields?.length&&!editor.customization_issues?.length&&<LegacyPersonalizations line={editor} onChange={setEditor}/>}
           <div className="mz-invoice-meta">
             <Field label={'الكمية — '+editor.name}><input type="number" min="1" max="100000" step="1" value={editor.quantity} onChange={event=>setEditor({...editor,quantity:event.target.value})}/></Field>
-            <Field label={'سعر الوحدة قبل الضريبة — '+editor.name}><input inputMode="decimal" value={editor.unit_price} onChange={event=>setEditor({...editor,unit_price:event.target.value})}/></Field>
+            <Field label={'طريقة إدخال السعر — '+editor.name}><select value={editor.price_basis||'unit_price'} onChange={event=>setEditor({...editor,price_basis:event.target.value,unit_price:'',line_total:''})}><option value="unit_price">سعر الوحدة</option><option value="line_total">إجمالي البند</option></select></Field>
+            {editor.price_basis==='line_total'?<Field label={'إجمالي البند قبل الضريبة — '+editor.name}><input inputMode="decimal" value={editor.line_total||''} onChange={event=>setEditor({...editor,line_total:event.target.value})}/></Field>:<Field label={'سعر الوحدة قبل الضريبة — '+editor.name}><input inputMode="decimal" value={editor.unit_price||''} onChange={event=>setEditor({...editor,unit_price:event.target.value})}/></Field>}
             <Field label={'ضريبة البند — '+editor.name}><input inputMode="decimal" value={editor.tax} onChange={event=>setEditor({...editor,tax:event.target.value})}/></Field>
           </div>
             {editor.kind==='product'&&<Field label={'رابط المنتج لدى المورد — '+editor.name}><input type="url" placeholder="https://" maxLength="2000" value={editor.supplier_product_url||''} onChange={event=>setEditor({...editor,supplier_product_url:event.target.value})}/></Field>}
@@ -156,7 +237,7 @@ export default function InventoryPurchaseDraft({form,onChange,catalog,locations,
       {guard&&<section className="mz-invoice-guard" role="alert"><strong>توجد تعديلات على الصنف المفتوح.</strong>{policyOpen&&<p>احفظ تصنيف الخيارات أو ألغِه قبل الانتقال.</p>}<div className="mz-invoice-actions"><button type="button" disabled={policyOpen || policyBusy} onClick={()=>{if(policyOpen || policyBusy)return;const action=guard.action;if(saveLine())action();}}>حفظ ومتابعة</button><button type="button" disabled={policyOpen || policyBusy} onClick={()=>{if(policyOpen || policyBusy)return;const action=guard.action;setGuard(null);action();}}>تجاهل التعديل ومتابعة</button><button type="button" disabled={policyOpen || policyBusy} onClick={()=>setGuard(null)}>البقاء في الصنف</button></div></section>}
       <section className="mz-invoice-lines" aria-label="مسودة الفاتورة"><header><h3>مسودة الفاتورة <span>{form.lines.length} أصناف</span></h3><small>الأحدث في البداية · يمكنك فتح أي صنف لتعديله</small></header>
         {!form.lines.length&&<p className="mz-invoice-empty">أكمل مواصفات الصنف ثم احفظه هنا.</p>}
-        {form.lines.map((line,index)=><article className="mz-invoice-row" key={line.draft_key}><InventoryProductPhoto product={line}/><div className="mz-invoice-row-details"><strong>{line.name}</strong><p>{draftDescription(line)}</p><small>{line.quantity} × {line.unit_price} ر.س{line.location_id?' · '+(locations.find(item=>item.id===line.location_id)?.name || 'موقع محدد'):''}</small>{needsPolicyReview(line)&&<p className="mz-option-role-review" role="status">تغيّر تصنيف الخيارات؛ افتح الصنف وراجعه قبل الاعتماد.</p>}</div><strong className="mz-invoice-row-total">{purchaseMoney(Number(line.quantity)*purchaseCentsSafe(line.unit_price)+purchaseCentsSafe(line.tax))} ر.س</strong><div className="mz-invoice-row-actions"><button type="button" disabled={policyOpen} aria-label={'تعديل '+line.name+' '+(index+1)} onClick={()=>navigate(()=>open(line))}><PencilSimple size={17}/>تعديل</button><button type="button" disabled={policyOpen} aria-label={'حذف '+line.name+' '+(index+1)} onClick={()=>{if(editor?.draft_key===line.draft_key){setError('أغلق تعديل الصنف قبل حذفه.');return;}setUndo({line,index});setForm({lines:form.lines.filter(item=>item.draft_key!==line.draft_key)});}}><Trash size={17}/></button></div></article>)}
+        {form.lines.map((line,index)=><article className="mz-invoice-row" key={line.draft_key}><InventoryProductPhoto product={line}/><div className="mz-invoice-row-details"><strong>{line.name}</strong><p>{draftDescription(line)}</p><small>{line.quantity} {line.unit==='piece'?'قطعة':line.unit||'وحدة'} · {line.price_basis==='line_total'?'إجمالي '+line.line_total:'سعر الوحدة '+line.unit_price} {form.invoice_currency==='USD'?'USD':'ر.س'}{line.location_id?' · '+(locations.find(item=>item.id===line.location_id)?.name || 'موقع محدد'):''}</small>{needsPolicyReview(line)&&<p className="mz-option-role-review" role="status">تغيّر تصنيف الخيارات؛ افتح الصنف وراجعه قبل الاعتماد.</p>}</div><strong className="mz-invoice-row-total">{lineDisplayTotal(line,form)} ر.س</strong><div className="mz-invoice-row-actions"><button type="button" disabled={policyOpen} aria-label={'تعديل '+line.name+' '+(index+1)} onClick={()=>navigate(()=>open(line))}><PencilSimple size={17}/>تعديل</button><button type="button" disabled={policyOpen} aria-label={'حذف '+line.name+' '+(index+1)} onClick={()=>{if(editor?.draft_key===line.draft_key){setError('أغلق تعديل الصنف قبل حذفه.');return;}setUndo({line,index});setForm({lines:form.lines.filter(item=>item.draft_key!==line.draft_key)});}}><Trash size={17}/></button></div></article>)}
         {undo&&<p role="status">حُذف {undo.line.name}. <button type="button" onClick={()=>{const lines=[...form.lines];lines.splice(undo.index,0,undo.line);setForm({lines});setUndo(null);}}>تراجع عن الحذف</button></p>}
       </section>
       <section className="mz-invoice-settings"><h3>استلام البضاعة</h3>
@@ -174,18 +255,27 @@ export default function InventoryPurchaseDraft({form,onChange,catalog,locations,
       </section>
       <section className="mz-invoice-settings" aria-label="التكاليف الإضافية ضمن فاتورة المورد">
         <h3>توزيع تكاليف الشراء</h3>
-        <p>أدخل الشحن والخصم ورسوم الدفع المشمولة في إجمالي هذه الفاتورة بالريال. توزع بحسب قيمة البنود. لا تعيد تسجيل أي مبلغ مدفوع في فاتورة أخرى.</p>
+        <p>أدخل الشحن والخصم ورسوم الدفع المشمولة في إجمالي هذه الفاتورة بعملتها المحددة؛ الإجماليات المحاسبية بالريال. توزع بحسب قيمة البنود. لا تعيد تسجيل أي مبلغ مدفوع في فاتورة أخرى.</p>
         <div className="mz-invoice-meta">
           {[["shipping","الشحن"],["discount","الخصم"],["payment_fee","رسوم الدفع"]].map(([key,label])=><Field key={key} label={label}><input inputMode="decimal" value={form.landed_costs?.[key]??'0'} onChange={event=>setForm({landed_costs:{...form.landed_costs,[key]:event.target.value}})}/></Field>)}
         </div>
       </section>
       <Field label="ملاحظات اختيارية"><textarea rows="2" maxLength="1000" value={form.note} onChange={event=>setForm({note:event.target.value})}/></Field>
+      <section className="mz-invoice-settings" aria-label="مسودات الشراء المحفوظة">
+        <h3>مسودات الشراء المحفوظة</h3>
+        <p>حفظ مستقل دون إنشاء التزام مالي أو استلام أو سداد. الاعتماد إجراء منفصل.</p>
+        <div className="mz-invoice-actions"><button type="button" onClick={saveIndependentDraft}>حفظ مسودة مستقلة</button><button type="button" onClick={newIndependentDraft}>بدء فاتورة جديدة</button><button type="button" onClick={()=>setDraftReload(value=>value+1)}>تحديث المسودات</button></div>
+        {draftListError&&<p role="status">تعذر تحميل المسودات المحفوظة: {draftListError}</p>}
+        {savedDrafts.map(row=><div className="mz-invoice-receipt-line" key={row.draft_id}><span>{row.supplier_name} · {row.invoice_number} · {row.gross} ر.س {row.status==='registered'?' · معتمدة مسبقًا':''}</span><button type="button" disabled={row.status!=='draft'} onClick={()=>openIndependentDraft(row)}>فتح مسودة {row.invoice_number}</button></div>)}
+        {draftOffset>0&&<button type="button" onClick={()=>setDraftOffset(Math.max(0,draftOffset-20))}>المسودات السابقة</button>}
+        {nextDraftOffset!=null&&<button type="button" onClick={()=>setDraftOffset(nextDraftOffset)}>المسودات التالية</button>}
+      </section>
       <div className="mz-invoice-footer"><span>{total?'الصافي '+purchaseMoney(total.net)+' · الضريبة '+purchaseMoney(total.tax)+' · الإجمالي '+purchaseMoney(total.gross)+' ريال':'أكمل أسعار الأصناف'}</span><button type="button" className="op-primary" onClick={checkInvoice} disabled={paymentLoading}>مراجعة الفاتورة</button></div>
       {review&&<section className="mz-invoice-review" aria-label="مراجعة الفاتورة قبل الاعتماد"><h3>مراجعة واعتماد الفاتورة</h3><p>{suppliers.find(item=>item.id===form.supplier_id)?.name} · {form.invoice_number} · {form.lines.length} أصناف · {purchaseMoney(total.gross)} ر.س</p><p>{settings.receipt_mode==='none'?'بانتظار الاستلام':settings.receipt_mode==='partial'?'استلام جزئي':'استلام كامل'} · {settings.payment_mode==='credit'?'غير مسددة':settings.payment_mode==='existing'?'ربط دفعة مسجلة سابقًا':'تسجيل السداد المحدد'}</p><p>اعتماد الفاتورة يسجل التزام المورد. الاستلام والسداد ينفذان حسب اختيارك أعلاه.</p><div className="mz-invoice-actions"><button type="button" className="op-primary" onClick={()=>{try{assertPolicyReviews();onApprove(makePurchaseCommand(form,settings,context.session_scope,accounts,candidates,requestId));setReview(false);}catch(reason){setError(reason.message);}}}>اعتماد الفاتورة</button><button type="button" onClick={()=>setReview(false)}>العودة للتعديل</button></div></section>}
     </fieldset>
   </>;
 }
-function purchaseCentsSafe(value) {const number=Number(value);return Number.isFinite(number)?Math.round(number*100):0;}
+function lineDisplayTotal(line,form) {try{return purchaseMoney(purchaseTotals([line],null,form).gross);}catch{return 'غير مكتمل';}}
 
 function LegacyPersonalizations({line,onChange}) {
   const change=(index,patch)=>onChange({...line,personalizations:(line.personalizations||[]).map((row,i)=>i===index?{...row,...patch}:row)});

@@ -845,10 +845,12 @@ def make_operational_balance_router(db, current_user):
         return await run_visible_report_read(request,read_page)
 
     @router.get('/inventory-purchase-drafts/{draft_id}')
-    async def inventory_draft(draft_id: str, user=Depends(current_user)):
-        _, owner, _ = await scope(db,user,'move')
-        from operational_inventory_purchase_drafts import load_draft
-        return await load_draft(db,owner,draft_id)
+    async def inventory_draft(draft_id: str, request: HttpRequest, user=Depends(current_user)):
+        async def read_page():
+            _, owner, _ = await scope(db,user,'move')
+            from operational_inventory_purchase_drafts import load_draft
+            return await load_draft(db,owner,draft_id)
+        return await run_visible_report_read(request,read_page)
 
     @router.post('/inventory-purchase-drafts')
     async def inventory_draft_save(payload: InventoryPurchaseDraft, user=Depends(move_guard)):

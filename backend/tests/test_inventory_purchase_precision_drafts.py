@@ -121,3 +121,17 @@ def test_draft_http_isolated_reopen_revision_and_separate_approval():
             assert await db[RECEIPTS].count_documents({})==0
             assert not (await read(db, OWNER))['movements']
     asyncio.run(run())
+
+
+def test_no_extra_costs_and_half_up_rounding():
+    async def run():
+        db = await setup()
+        invoice = await preview_purchase(db, OWNER, OWNER, payload(body(landed_costs=None)), clock=NOW)
+        assert invoice['gross'] == '768.52'
+        line = {**invoice['lines'][0], 'received_quantity': 0}
+        assert sum(n * Decimal(cost) for n, cost in receipt_cost_lots(line, 150)) == Decimal('768.52')
+        data = body(landed_costs=None)
+        data['lines'][0].update(quantity=1, unit_price='1.005000')
+        invoice = await preview_purchase(db, OWNER, OWNER, payload(data), clock=NOW)
+        assert invoice['gross'] == '1.01'
+    asyncio.run(run())

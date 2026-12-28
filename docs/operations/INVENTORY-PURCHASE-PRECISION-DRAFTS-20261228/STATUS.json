@@ -3,13 +3,39 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/inventory-purchase-precision-drafts-20261228",
   "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
-  "state": "WIP: backend slice verified; frontend integration in progress",
-  "scope": ["six-decimal purchase unit or line total", "explicit USD-to-SAR rate", "independent non-posting draft with CAS", "synthetic 150-piece 884.17 SAR invoice"],
+  "state": "IMPLEMENTED: local targeted tests passed; Draft PR #2619 for review only",
+  "scope": [
+    "six-decimal purchase unit or line total",
+    "explicit USD-to-SAR rate",
+    "independent non-posting draft with CAS",
+    "synthetic 150-piece 884.17 SAR invoice"
+  ],
   "evidence": {
     "baseline": "3 intended failures: two-decimal rejection and absent line total/FX fields",
-    "backend": "11 passed: precision/draft HTTP, prior Alibaba and MCP tests; PYTHONPATH=backend:backend/tests pytest --noconftest"
+    "backend": "31 passed (precision/draft isolation, Alibaba, MCP, purchase configuration); isolated mongomock/ASGI; 5 new acceptance cases",
+    "frontend": "183 passed in six targeted suites, including exact SAR/USD calculations and save/reopen/re-save draft UI. Local dependency cache from prior isolated checkout; official locked CI pending.",
+    "synthetic_SAR": {
+      "quantity": 150,
+      "unit_price": "5.123456",
+      "merchandise": "768.52",
+      "shipping": "100.00",
+      "discount": "4.35",
+      "payment_fee": "20.00",
+      "gross": "884.17"
+    },
+    "synthetic_USD": {
+      "quantity": 150,
+      "line_total": "203.516000",
+      "rate": "3.770000",
+      "merchandise_SAR": "767.26",
+      "shipping_SAR": "113.10",
+      "discount_SAR": "7.50",
+      "payment_fee_SAR": "11.31",
+      "gross_SAR": "884.17"
+    },
+    "additional_receipt_integration": "Local real MongoDB unavailable; extended receipt suite stopped after connection failures; official operational CI required. Pure exact receipt-cost lot reconciliation tested."
   },
   "production_changed": false,
   "release": "No production lease, merge, publish, live invoice, receipt, payment, scope change, or financial posting.",
-  "next": "Complete frontend math, independent draft list/reopen UI, and regression tests; keep PR draft."
+  "next": "Review only. Independent server draft requires supplier/reference/date and valid lines; unfinished entry remains local. Keep PR draft; no release intent, merge, or publish absent separate explicit authorization and v5 gates."
 }

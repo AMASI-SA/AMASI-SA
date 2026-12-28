@@ -61,6 +61,8 @@ def price_line(line, quantity, rate, *, exact):
         ctx.prec = 50
         basis = 'line_total' if total is not None else 'unit_price'
         source_net = positive_decimal(total) if total is not None else positive_decimal(price) * quantity
+        if source_net > Decimal('999999999999.999999'):
+            fail('inventory_purchase_precision_invalid', 'إجمالي البند أكبر من الحد المسموح', 422)
         source_tax = money(line['tax'], zero=True)
         source_unit = source_net / quantity
         net = sar(source_net, rate)

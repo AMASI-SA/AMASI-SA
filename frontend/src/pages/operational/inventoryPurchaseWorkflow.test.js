@@ -1,4 +1,4 @@
-import {makePurchaseCommand,purchaseSettings,purchaseToday,resumePurchase,validatePurchaseCommand,purchaseLineFingerprint,purchaseLinePayload} from './inventoryPurchaseWorkflow';
+import {makePurchaseBody,purchaseTotals,makePurchaseCommand,purchaseSettings,purchaseToday,resumePurchase,validatePurchaseCommand,purchaseLineFingerprint,purchaseLinePayload} from './inventoryPurchaseWorkflow';
 
 const scope='a'.repeat(64);
 const previewHash='b'.repeat(64);
@@ -231,4 +231,24 @@ test('AMS13384 landed-cost request remains an unreceived invoice and uses the ex
   expect(validatePurchaseCommand(prepared,scope)).toBe(prepared);
   expect(()=>makePurchaseCommand({...draft,landed_costs:{discount:'1000'}},purchaseSettings(),scope,[],[],()=> 'request-1')).toThrow('الخصم');
   expect(()=>purchaseLinePayload({...draft.lines[0],supplier_product_url:'http://example.test/path'})).toThrow('HTTPS');
+});
+
+
+test('150 units at six decimals, line total, and actual USD exchange rate yield exactly 884.17 SAR',()=>{
+  const draft={...form(),lines:[{...line,quantity:'150',unit_price:'5.123456',tax:'0'}],
+    landed_costs:{shipping:'100.00',discount:'4.35',payment_fee:'20.00'}};
+  expect(purchaseTotals(draft.lines,draft.landed_costs,draft).gross).toBe(88417);
+  const direct={...draft,lines:[{...draft.lines[0],unit_price:'',line_total:'768.518400',price_basis:'line_total'}]};
+  expect(purchaseTotals(direct.lines,direct.landed_costs,direct).gross).toBe(88417);
+  const usd={...draft,invoice_currency:'USD',exchange_rate:'3.770000',
+    lines:[{...draft.lines[0],unit_price:'',line_total:'203.516000',price_basis:'line_total'}],
+    landed_costs:{shipping:'30.00',discount:'1.99',payment_fee:'3.00'}};
+  expect(purchaseTotals(usd.lines,usd.landed_costs,usd)).toEqual({net:88417,tax:0,gross:88417});
+  const body=makePurchaseBody(usd,scope,'draft-request');
+  expect(body.lines[0]).not.toHaveProperty('unit_price');
+  expect(body.lines[0].line_total).toBe('203.516000');
+  expect(body).toEqual(expect.objectContaining({invoice_currency:'USD',exchange_rate:'3.770000'}));
+  expect(body).not.toHaveProperty('payment');expect(body).not.toHaveProperty('receipt');
+  expect(()=>purchaseTotals(usd.lines,usd.landed_costs,{invoice_currency:'USD'})).toThrow('الصرف');
+  expect(()=>purchaseTotals([{...draft.lines[0],unit_price:'5.1234567'}],null,draft)).toThrow('ست');
 });
