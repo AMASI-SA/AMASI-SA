@@ -1,0 +1,120 @@
+{
+  "source": "d3b3cc6d3cfcbc69460094ceb61127c65714402d",
+  "upstream_evidence_commit": "05f31d47d041f677fe3683810311b8df601e13e5",
+  "remote_directory_files_byte_bound": 8,
+  "outer": [
+    {
+      "name": "FINAL-TEST-IDENTITIES.json",
+      "bytes": 43198,
+      "sha256": "7a02ec71af1c18ce20705e0deedb874a871aaeda7bf9a39bf0ee8cd89905a089",
+      "Git_blob": "d51084af328a9b546aed8e4aa81b5f8b3a44b68c"
+    },
+    {
+      "name": "FIXTURE-CALLER-ANCHOR-ADDENDUM.json",
+      "bytes": 1373,
+      "sha256": "96514bd7fc7f2bd454d6c1fd31845c5b92ba9881a9ce2491cbd71b40314788ca",
+      "Git_blob": "82d36737b0c6b92201812726e0bffb00f0d5a317"
+    },
+    {
+      "name": "LOCAL-FINAL-CHECKPOINT-MANIFEST.json",
+      "bytes": 851,
+      "sha256": "42506e35af5ae163a49e7393e4ed9888e6f46480223621edffd3d07c7cfc95a8",
+      "Git_blob": "4dfd5f50d49c9d2f65947d2d2f3d6086cbc0e7d5"
+    },
+    {
+      "name": "LOCAL-FINAL-MANIFEST.json",
+      "bytes": 33399,
+      "sha256": "d31ce4c3e26fb3de5891496aa3f4bd1484f078f2c9b00ce662491c02fdcca1f0",
+      "Git_blob": "3340111a3c95c7144172ed4c82ff039b362c4468"
+    },
+    {
+      "name": "LOCAL-FINAL-REPORT.json",
+      "bytes": 11528,
+      "sha256": "731fae0e5dd20ec2fd7ae97d8cb15a0ee756038ba21f61c8223e1f71bb2f9e7a",
+      "Git_blob": "272ac4366c4a1fb06301f64495e601dee18cc660"
+    },
+    {
+      "name": "R4-LOCAL-NATIVE-FINAL-01.zip",
+      "bytes": 729745,
+      "sha256": "52062c29df7a3e796fdba79df81a9cb1937070ec64ef34974c00509da7cb422c",
+      "Git_blob": "0f57d198bc92c7f7cd8ca05aa47c68216c8115b1"
+    },
+    {
+      "name": "SOURCE-FREEZE.json",
+      "bytes": 6579,
+      "sha256": "611a47be3348e08bee96ddca66a2038149b519cd33d2680c4d459b148843c67a",
+      "Git_blob": "cfa1fc7a9b9f7b36919635bfa8e0774566069ca4"
+    },
+    {
+      "name": "STATUS-LOCAL-FINAL.json",
+      "bytes": 1526,
+      "sha256": "7bb63c72e5bf6d02e79948d75680cd1b5e0894b53463f375709cd380146bd5cc",
+      "Git_blob": "36998e49491416794f0e5845311f78cc8a5ea57c"
+    }
+  ],
+  "archive_bytes": 729745,
+  "archive_sha256": "52062c29df7a3e796fdba79df81a9cb1937070ec64ef34974c00509da7cb422c",
+  "archive_CRC_pass": true,
+  "archive_members": 187,
+  "all_186_manifest_member_hashes_pass": true,
+  "manifest_equals_original_embedded_bytes": true,
+  "original_final_metadata_bound_to_zip": true,
+  "final_archived_harness_prefixes": [
+    {
+      "path": "native_test_launcher.py",
+      "sha256": "0f5e72382387abb4d765e133b5ce94fcc8a332e06505bce053019b6c12ad3588",
+      "prefixes": [
+        "finance_mcp_test_",
+        "ai_team_runtime_test_",
+        "ai_executive_test_",
+        "ai_team_plans_test_",
+        "ai_team_mcp_test_"
+      ],
+      "qualification": "Final archived harness bytes only; earlier launcher itself not separately stage-snapshotted."
+    }
+  ],
+  "actual_final_unique_cases": 288,
+  "new_owned_cases": 57,
+  "preserved_owned_cases": 108,
+  "adjacent_cases": 123,
+  "no_intermediate_counts_added": true,
+  "test_classification_immutable_Git_anchors": [
+    {
+      "path": "backend/tests/test_mezan_ai_team_runtime.py",
+      "D465_sha256": "349822174dddf541870158c46a8c575b1a4e0f1291883f984b280d27000adbb3",
+      "d3b_sha256": "fbba6ef066bf52e830b6a532ac6675868bf10c07c6ad32e26b26af98814bc723",
+      "new_test_definitions": 1
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_executive.py",
+      "D465_sha256": "79943d66ceb61e930b9115dcd1302670dde9b57d3c55e1e0610fba898bceb87d",
+      "d3b_sha256": "e9e54f59d4d9440cd24befaf4abd2236287516db29036f83e0c664361dcf17d7",
+      "new_test_definitions": 10
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_worker_hook.py",
+      "D465_sha256": "7e14afeadacc6253edd0a20bc5b42b53a61a0709175ba0e53c8c7a19f7f94ed7",
+      "d3b_sha256": "24dc27fe4255424ad3555f5d41cef8511d224f5cad4f2edbbfa5a61068f1287d",
+      "new_test_definitions": 7
+    }
+  ],
+  "caller_immutable_Git_anchors": [
+    {
+      "path": "backend/tests/test_mezan_mcp_ads_decision.py",
+      "Git_LF_sha256": "9b4ddcb884e1c3422fb011994aa43dbd20ef952f6ff17bbdd512aa79841044ff",
+      "D465_equals_d3b": true
+    },
+    {
+      "path": "backend/tests/test_operational_order_charge_export.py",
+      "Git_LF_sha256": "92445278541d79dd27f33d0128fde4d7338a388b7e52ef9729c9f9968f7ab934",
+      "D465_equals_d3b": true
+    }
+  ],
+  "caller_line": 497,
+  "caller_aclose_line": 580,
+  "fixture_yield_line": 127,
+  "fixture_post_yield_drop_line": 128,
+  "caller_classification": "Original adjacent test manually reuses wrapped async-generator fixture and calls aclose; post-yield drop was not reached. Not normal pytest teardown or a production fixture-failure claim. Two exact owned test namespaces separately cleaned.",
+  "source_imported_or_executed_by_reviewer": false,
+  "native_or_DB_reruns": 0
+}

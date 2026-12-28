@@ -1,0 +1,55 @@
+{
+  "source": "d3b3cc6d3cfcbc69460094ceb61127c65714402d",
+  "files": [
+    {
+      "path": "backend/background_worker_runner.py",
+      "changed_original_definitions": [
+        "heartbeat"
+      ],
+      "new_definitions": [
+        "_saved_review_expression",
+        "_saved_review_observation"
+      ],
+      "unchanged_original_definitions": 4,
+      "Python311_AST_passed": true
+    },
+    {
+      "path": "backend/mezan_ai_team_runtime.py",
+      "changed_original_definitions": [
+        "run"
+      ],
+      "new_definitions": [
+        "_SavedReviewContext",
+        "_capture_saved_review_context",
+        "saved_review_context"
+      ],
+      "unchanged_original_definitions": 33,
+      "Python311_AST_passed": true
+    },
+    {
+      "path": "backend/mezan_mcp/ads_decision_sources.py",
+      "changed_original_definitions": [
+        "DecisionCollection"
+      ],
+      "new_definitions": [],
+      "unchanged_original_definitions": 5,
+      "Python311_AST_passed": true
+    },
+    {
+      "path": "backend/mezan_mcp/ai_executive.py",
+      "changed_original_definitions": [
+        "_team",
+        "build"
+      ],
+      "new_definitions": [
+        "_worker_now",
+        "_worker_observation"
+      ],
+      "unchanged_original_definitions": 9,
+      "Python311_AST_passed": true
+    }
+  ],
+  "original_runtime_run_loop_AST_exact": true,
+  "original_generic_heartbeat_payload_AST_exact_plus_one_optional_field": true,
+  "native_tests_by_reviewer": false
+}

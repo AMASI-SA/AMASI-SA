@@ -1,0 +1,90 @@
+{
+  "source": "d3b3cc6d3cfcbc69460094ceb61127c65714402d",
+  "rows": [
+    {
+      "id": "R4-P01",
+      "requirement": "same actual Task immutable owner/release context",
+      "result": "PASS",
+      "source_anchor": "backend/mezan_ai_team_runtime.py:48,57,558",
+      "original_evidence": "test_r4_actual_run_captures_immutable_context_without_requiring_optional_release[True/False]; test_r4_actual_task_native_owner_produces_one_bounded_proof_and_preserves_generic_heartbeat"
+    },
+    {
+      "id": "R4-P02",
+      "requirement": "current config cannot rebind an old Task",
+      "result": "PASS",
+      "source_anchor": "backend/background_worker_runner.py:52-70",
+      "original_evidence": "test_r4_optional_proof_clears_on_binding_task_races_and_failure_without_changing_generic_jobs[owner/release/after_owner/after_release]"
+    },
+    {
+      "id": "R4-P03",
+      "requirement": "task/flag/context/liveness rechecked after authorize await",
+      "result": "PASS",
+      "source_anchor": "backend/background_worker_runner.py:62-71",
+      "original_evidence": "same mutation case [after_done/after_context/after_flag]"
+    },
+    {
+      "id": "R4-P04",
+      "requirement": "one-second bound and monotonic post-await deadline",
+      "result": "PASS",
+      "source_anchor": "backend/background_worker_runner.py:58-61",
+      "original_evidence": "same mutation case [timeout/after_deadline]; original RED-03-AFTER-AUTH-DEADLINE retained"
+    },
+    {
+      "id": "R4-P05",
+      "requirement": "failed next pulse removes old proof in actual Mongo",
+      "result": "PASS",
+      "source_anchor": "backend/background_worker_runner.py:82-84,103-109",
+      "original_evidence": "mutation matrix and enabled_but_unbound clears_previous_proof; generic jobs preserved"
+    },
+    {
+      "id": "R4-P06",
+      "requirement": "independent sampled_at/stored_at/expiry; slow write cannot renew sample",
+      "result": "PASS",
+      "source_anchor": "backend/background_worker_runner.py:72,85-95",
+      "original_evidence": "native_pipeline_keeps_dollar_owner_literal_and_never_renews_late_or_future_sample"
+    },
+    {
+      "id": "R4-P07",
+      "requirement": "literal values cannot become Mongo expressions",
+      "result": "PASS",
+      "source_anchor": "backend/background_worker_runner.py:90-94",
+      "original_evidence": "native same-Mongo dollar-prefixed synthetic owner case"
+    },
+    {
+      "id": "R4-P08",
+      "requirement": "generic jobs/Qoyod/sleep/TTL/queue unchanged",
+      "result": "PASS_QUALIFIED",
+      "source_anchor": "STATIC-SCOPE-PROOF.json; runner heartbeat and runtime run",
+      "original_evidence": "AST equality and original native heartbeat controls; no unchanged latency guarantee"
+    },
+    {
+      "id": "R4-P09",
+      "requirement": "cancellation and generic DB failures propagate",
+      "result": "PASS",
+      "source_anchor": "backend/background_worker_runner.py:76-79,104",
+      "original_evidence": "optional_authorization_cancellation_never_writes_a_post_cancel_pulse; generic_heartbeat_database_errors_are_not_hidden"
+    },
+    {
+      "id": "R4-P10",
+      "requirement": "same native producer row to public consumer",
+      "result": "PASS_NARROW_ONLY",
+      "source_anchor": "backend/tests/test_mezan_mcp_ai_executive.py",
+      "original_evidence": "actual_native_producer_row_is_read_by_public_consumer_in_the_same_owner_snapshot"
+    },
+    {
+      "id": "R4-P11",
+      "requirement": "full/narrow positive gap handling/privacy",
+      "result": "PASS_ORIGINAL_LOCAL_CASE",
+      "source_anchor": "backend/tests/test_mezan_mcp_ai_executive.py",
+      "original_evidence": "positive_native_observation_public_views_preserve_financials_and_private_boundaries; parent independently reviews consumer"
+    },
+    {
+      "id": "R4-P12",
+      "requirement": "provenance/cleanup/EOL/denominators preserved",
+      "result": "PASS_QUALIFIED",
+      "source_anchor": "FINAL-CUSTODY-RESULT.json; FINAL-PACKET-CUSTODY-RESULT.json",
+      "original_evidence": "FINAL288 unique;57new108old123adjacent;189 original cleanup and2later, rawCRLF/GitLF separately bound"
+    }
+  ],
+  "reviewer_native_cases_added": 0
+}

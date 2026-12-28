@@ -1,0 +1,91 @@
+{
+  "source": "d3b3cc6d3cfcbc69460094ceb61127c65714402d",
+  "actual_final_HEAD": "d3b3cc6d3cfcbc69460094ceb61127c65714402d",
+  "FINAL_cases": 288,
+  "passed": 288,
+  "failures": 0,
+  "errors": 0,
+  "skips": 0,
+  "outer_wall_seconds": 138.64501520001795,
+  "selected_source_raw_and_Git_LF_bindings": [
+    {
+      "path": "backend/background_worker_runner.py",
+      "raw_bytes": 8949,
+      "raw_sha256": "648e576fdf406306fcec76771d5f66604bec867a08ac2adab81d96ac53613827",
+      "Git_LF_sha256": "3e68f4b7f66457359dd57f4223310c90916c04f236ab0e1eb56d0bc6de51f2da",
+      "raw_preserved_LF_binding_only": true
+    },
+    {
+      "path": "backend/mezan_ai_team_runtime.py",
+      "raw_bytes": 32109,
+      "raw_sha256": "9ab227ac7074cc7c6b8e1b39224f2c733d8e4819f764e0d4d003ff58b148571a",
+      "Git_LF_sha256": "6107caebf1be2a16a1b8df732c97c571ea878bd8eaf470512a70b52cc1248a58",
+      "raw_preserved_LF_binding_only": true
+    },
+    {
+      "path": "backend/mezan_mcp/ai_executive.py",
+      "raw_bytes": 26998,
+      "raw_sha256": "b995d7e834d729c871585fa1c0342bdd95cd82dc4a9770231f27560bd7a57b18",
+      "Git_LF_sha256": "69354d89cba9173d9d8c7907613cd379c6291f5cbe9c14c4061d776b521cd430",
+      "raw_preserved_LF_binding_only": true
+    },
+    {
+      "path": "backend/mezan_mcp/ads_decision_sources.py",
+      "raw_bytes": 20172,
+      "raw_sha256": "0e8b7eb2611373302879034ada47378b9444cc7cce957c2eee60ebcd6c91970b",
+      "Git_LF_sha256": "8538684c65cb156f6be2bd5a03b1bcee80757b492ba457bd17b0f6c96413c5cd",
+      "raw_preserved_LF_binding_only": true
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_worker_hook.py",
+      "raw_bytes": 16002,
+      "raw_sha256": "4e894f42dd8a7132bb2b345881b8da69f3cd4fa0c4243b549b2b124c7ea811c7",
+      "Git_LF_sha256": "24dc27fe4255424ad3555f5d41cef8511d224f5cad4f2edbbfa5a61068f1287d",
+      "raw_preserved_LF_binding_only": true
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_runtime.py",
+      "raw_bytes": 46657,
+      "raw_sha256": "e1cb4f104e18717e831fd7037b2370555710121f929d5c54277123a2a1fcd937",
+      "Git_LF_sha256": "fbba6ef066bf52e830b6a532ac6675868bf10c07c6ad32e26b26af98814bc723",
+      "raw_preserved_LF_binding_only": true
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_executive.py",
+      "raw_bytes": 49584,
+      "raw_sha256": "b48c0c046fb8fcae2e08d46de7a6004d13ecf412d65a99d6c412f298e8edf7a4",
+      "Git_LF_sha256": "e9e54f59d4d9440cd24befaf4abd2236287516db29036f83e0c664361dcf17d7",
+      "raw_preserved_LF_binding_only": true
+    }
+  ],
+  "actual_core_import_modules_bound": 4,
+  "stdout_hash_and_empty_stderr_verified": true,
+  "semantic_producer_case_IDs_present": [
+    "test_r4_enabled_but_unbound_task_clears_previous_proof_instead_of_borrowing_config_owner",
+    "test_r4_actual_native_producer_row_is_read_by_public_consumer_in_the_same_owner_snapshot",
+    "test_r4_native_pipeline_keeps_dollar_owner_literal_and_never_renews_late_or_future_sample",
+    "test_r4_optional_authorization_cancellation_never_writes_a_post_cancel_pulse",
+    "test_r4_generic_heartbeat_database_errors_are_not_hidden"
+  ],
+  "during_authorize_race_variants_present": [
+    "after_owner",
+    "after_release",
+    "after_done",
+    "after_context",
+    "after_flag",
+    "after_deadline",
+    "timeout"
+  ],
+  "original_AUDIT_namespaces": 191,
+  "original_AUDIT_unexpected": 2,
+  "original_fixture_drop_and_empty_count": 189,
+  "separate_post_run_drop_and_empty_count": 2,
+  "separate_cleanup_bound_to_original_audit": true,
+  "all_clean_in_original_audit_claim": false,
+  "unexpected_means_foreign_production_DB_claim": false,
+  "caller_aclose_classification": "Original adjacent test fixture-reuse caller closes the yielded generator with aclose rather than normal pytest finalization; original post-yield drop did not run. Two captured, synthetic owned namespaces were cleaned separately; this is not a production or native-worker claim.",
+  "dotenv_or_external_connect_attempts": 0,
+  "author_dedicated_worker_or_production_activation": false,
+  "reviewer_native_reruns": 0,
+  "qualification": "Reused original native Windows/Python3.13.15 test evidence on actual d3b; not Linux CI, a signed live worker, current provider/financial facts, or publication acceptance. Raw AUDIT and separate cleanup both retained."
+}

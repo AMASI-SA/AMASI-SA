@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "verdict": "QUALIFIED_PRODUCER_SOURCE_AND_ORIGINAL_NATIVE_CUSTODY_PASS",
+  "source": {
+    "HEAD": "d3b3cc6d3cfcbc69460094ceb61127c65714402d",
+    "tree": "bef3c367844397a2a4d5f17c0e5194892b70274f",
+    "test_only_parent": "fe5da432a76b2c200063950b1730a0f360e6137d",
+    "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "changed_paths": 7,
+    "all_other_records_exact": 7686,
+    "release_intent_unchanged_and_full_history_empty": true
+  },
+  "reviewer": "metadata_capture_ff",
+  "scope": "Independent immutable source/AST and previously executed local Windows native evidence. Producer, captured Task context, failed-pulse clearing, sample/storage clock, provenance and original tests. Consumer review independently owned by root; only read as needed for same-row linkage.",
+  "material_findings": [],
+  "behavior": "An optional fresh positive observation can be emitted only for the actual alive named saved-review Task whose captured owner and source/release remain valid after native authorization. A failed optional binding removes old proof while original generic heartbeat fields remain. The proof is observation, grants no authority, and does not activate a worker or change a plan.",
+  "source_preservation": {
+    "generic_jobs_Qoyod_payload_AST_equal": true,
+    "original_45_second_generic_TTL_AST_equal": true,
+    "original_10_second_sleep_AST_equal": true,
+    "original_runtime_run_while_loop_AST_equal": true,
+    "other_original_runner_definitions_unchanged": 4,
+    "other_original_runtime_definitions_unchanged": 33,
+    "owner_permissions_provider_queue_plan_and_flags_unchanged": true,
+    "optional_lookup": "Original authorize call bounded by one-second wait_for and monotonic deadline, followed by post-await checks. Bounded optional work may add scheduling overhead; no exact pulse wall-cadence or performance guarantee."
+  },
+  "provenance": {
+    "upstream_evidence_commit": "05f31d47d041f677fe3683810311b8df601e13e5",
+    "upstream_report_sha256": "731fae0e5dd20ec2fd7ae97d8cb15a0ee756038ba21f61c8223e1f71bb2f9e7a",
+    "upstream_manifest_sha256": "d31ce4c3e26fb3de5891496aa3f4bd1484f078f2c9b00ce662491c02fdcca1f0",
+    "upstream_archive_sha256": "52062c29df7a3e796fdba79df81a9cb1937070ec64ef34974c00509da7cb422c",
+    "upstream_archive_bytes": 729745,
+    "upstream_archive_members": 187,
+    "all_186_member_hashes_and_CRC_verified": true,
+    "remote_outer_files_bound_by_original_Git_blob_and_size": 8,
+    "raw_selected_source_matches_START_and_Git_LF": true,
+    "actual_core_import_module_hashes_bound": 4,
+    "CRLF_policy": "Original native files remain byte-exact CRLF. Only comparison copies normalize CRLF to LF to bind immutable Git blobs. No executed input was rewritten.",
+    "same_actual_FINAL_HEAD": true,
+    "actual_final_HEAD": "d3b3cc6d3cfcbc69460094ceb61127c65714402d",
+    "Windows_Python": "3.13.15",
+    "native_Mongo": "Original author loopback Mongo 8.0.12 replicaSet nativeChargeRecovery. Reviewer made zero DB connections.",
+    "selected_native_modules": 7,
+    "FINAL_passed": 288,
+    "FINAL_failures": 0,
+    "FINAL_errors": 0,
+    "FINAL_skips": 0,
+    "wall_seconds": 138.64501520001795,
+    "new_owned_cases": 57,
+    "preserved_owned_cases": 108,
+    "adjacent_cases": 123,
+    "unique_case_IDs_independently_derived": true,
+    "intermediate_counts_not_added": true,
+    "stdout_bound_stderr_empty": true,
+    "final_pycache_prefix_not_created": true
+  },
+  "cleanup": {
+    "observed_test_UUID_namespaces": 191,
+    "original_unexpected_audit_namespaces": 2,
+    "original_successful_drops_and_empty": 189,
+    "separate_subsequent_drops_and_empty": 2,
+    "separate_cleanup_bound_to_original_audit_sha256": true,
+    "original_audit_not_rewritten": true,
+    "classification": "Original adjacent test manually reuses wrapped async-generator fixture and calls aclose; post-yield drop was not reached. Not normal pytest teardown or a production fixture-failure claim. Two exact owned test namespaces separately cleaned.",
+    "immutable_caller": {
+      "wrapper_line": 497,
+      "aclose_line": 580,
+      "fixture_yield_line": 127,
+      "fixture_drop_line": 128
+    },
+    "normal_pytest_teardown_bug_claim": false,
+    "all_clean_in_original_audit_claim": false,
+    "zero_original_unexpected_DB_claim": false,
+    "production_or_foreign_DB_access_claim": false,
+    "observed_dotenv_or_external_port_attempts": 0,
+    "listener_limit": "Audit-only listener and finite prefix list; records are scoped evidence, not a machine-wide prevention or exhaustive network trace."
+  },
+  "execution_by_reviewer": {
+    "source_imports": 0,
+    "native_cases": 0,
+    "DB_calls": 0,
+    "CI_calls": 0,
+    "live_or_provider_calls": 0,
+    "metadata_only_verifiers": [
+      "VERIFY-STATIC-SCOPE.py exit0; Python3.11 grammar/AST and immutable Git comparison",
+      "VERIFY-FINAL-CUSTODY.py exit0 toolchunk f3485b; XML/raw source/cleanup verification",
+      "VERIFY-PACKET-CUSTODY.py exit0 toolchunk 4674fc; ZIP/Git/case/caller verification"
+    ],
+    "first_reviewer_oracle_failures_preserved": [
+      "STATIC-VERIFIER-CLASSIFICATION.json: unused placeholder removed; explicit sleep AST comparison retained",
+      "FINAL-CUSTODY-FIRST-CLASSIFICATION.json: initial verifier assumed only RED three prefixes; corrected to final original five fixed prefixes",
+      "PACKET-VERIFIER-FIRST-CLASSIFICATION.json: guessed yielded tuple spelling corrected to original Yield AST anchor"
+    ],
+    "no_product_or_test_change_from_oracle_corrections": true
+  },
+  "limits": [
+    "This is source-only development acceptance and original local Windows native evidence, not Linux CI or deployment acceptance.",
+    "No dedicated background-worker process was started. Existing canonical-worker-start suite was deliberately excluded; controlled asyncio Task, hook, and exit diagnostics are the actual evidence.",
+    "No current owner activation, flags, paid model/provider calls, lease, configuration or production mutation occurred.",
+    "A fresh positive sample does not prove continuous availability, task completion, replica-wide absence or autonomous continuation of ChatGPT chats.",
+    "The actual producer-to-Mongo-to-public integration case exercises narrow financial_and_team. Positive seeded public full and narrow cases cover optional-gap composition separately. No complete end-to-end full-view native-worker claim.",
+    "Earlier WIP/RED snapshots and first failures are retained by author; only FINAL-01 binds literal d3b execution. Earlier launcher bytes were not separately captured at each stage.",
+    "Future integration must reconcile then-current production and other pending sources, obtain original CI/candidate/B/native release validation and separate publication authorization. This review grants none."
+  ],
+  "related_prior_RED_review_commit": "955bdb3bf0a7e5d4cda191b0420d2d7c14fcfd15"
+}

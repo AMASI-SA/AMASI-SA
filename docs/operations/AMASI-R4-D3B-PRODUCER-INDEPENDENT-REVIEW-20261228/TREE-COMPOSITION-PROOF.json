@@ -1,0 +1,18 @@
+{
+  "source": "d3b3cc6d3cfcbc69460094ceb61127c65714402d",
+  "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "source_tree": "bef3c367844397a2a4d5f17c0e5194892b70274f",
+  "tree_entries": 7693,
+  "changed_paths": [
+    "backend/background_worker_runner.py",
+    "backend/mezan_ai_team_runtime.py",
+    "backend/mezan_mcp/ads_decision_sources.py",
+    "backend/mezan_mcp/ai_executive.py",
+    "backend/tests/test_mezan_ai_team_runtime.py",
+    "backend/tests/test_mezan_ai_team_worker_hook.py",
+    "backend/tests/test_mezan_mcp_ai_executive.py"
+  ],
+  "other_entries_exact": 7686,
+  "intent_blob_mode_type_and_full_history_unchanged": true,
+  "proof_type": "Immutable Git records only; no runtime or provider calls"
+}

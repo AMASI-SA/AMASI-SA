@@ -1,0 +1,51 @@
+{
+  "schema_version": 1,
+  "source": "d3b3cc6d3cfcbc69460094ceb61127c65714402d",
+  "files": [
+    {
+      "path": "FINAL-CUSTODY-RESULT.json",
+      "bytes": 4307,
+      "sha256": "7dccf22636a3c771970e5294224d6fb3dae314e0bf641e724c16885ec848e5df"
+    },
+    {
+      "path": "FINAL-PACKET-CUSTODY-RESULT.json",
+      "bytes": 4756,
+      "sha256": "c2270dbb70eeadcc438e02c50473e7e6310f6d21a2af7ef031a4f8e1db39bb8e"
+    },
+    {
+      "path": "R4-PRODUCER-REVIEW-RAW-01.zip",
+      "bytes": 106403,
+      "sha256": "4c352ab53a4a34cdf36d94dfa6c41e8bf69ec1340940d98810f834c3c2bfb3f4"
+    },
+    {
+      "path": "RAW-MANIFEST.json",
+      "bytes": 5046,
+      "sha256": "2faa7a4cb1d1af904b3145a8aa9acde1ca91b5ff1d2fe92fb19b91aa7e332a2f"
+    },
+    {
+      "path": "REPORT.json",
+      "bytes": 6905,
+      "sha256": "824671ac98c0ded089eaa509c0821c2343ea115836709b9c747d6b5cf3786baa"
+    },
+    {
+      "path": "REQUIREMENTS.json",
+      "bytes": 4174,
+      "sha256": "70ed5950987cf7fc04e5af4a8b612511f81ffe229ac8bd54f93e5d64b29be961"
+    },
+    {
+      "path": "SOURCE-MANIFEST.json",
+      "bytes": 1944,
+      "sha256": "19b35c1b2f3f82e525ee1df121fbdb7ab66ab30c592a8f79717df8d96df1ed3e"
+    },
+    {
+      "path": "STATIC-SCOPE-PROOF.json",
+      "bytes": 1475,
+      "sha256": "62c960d30be4d9f50759403f560f5fdf1a8d1355bf6510a3ef3eb132fa16962d"
+    },
+    {
+      "path": "TREE-COMPOSITION-PROOF.json",
+      "bytes": 721,
+      "sha256": "30dd8c05465c744dcf4d420d7d4cb6363ecf321d4c3982a833c810a84399a217"
+    }
+  ]
+}

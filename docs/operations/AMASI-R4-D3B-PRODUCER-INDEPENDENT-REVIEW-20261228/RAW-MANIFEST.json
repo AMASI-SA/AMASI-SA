@@ -1,0 +1,148 @@
+{
+  "schema_version": 1,
+  "source": "d3b3cc6d3cfcbc69460094ceb61127c65714402d",
+  "files": [
+    {
+      "path": "REPORT.json",
+      "bytes": 6905,
+      "sha256": "824671ac98c0ded089eaa509c0821c2343ea115836709b9c747d6b5cf3786baa"
+    },
+    {
+      "path": "REQUIREMENTS.json",
+      "bytes": 4174,
+      "sha256": "70ed5950987cf7fc04e5af4a8b612511f81ffe229ac8bd54f93e5d64b29be961"
+    },
+    {
+      "path": "SOURCE-MANIFEST.json",
+      "bytes": 1944,
+      "sha256": "19b35c1b2f3f82e525ee1df121fbdb7ab66ab30c592a8f79717df8d96df1ed3e"
+    },
+    {
+      "path": "TREE-COMPOSITION-PROOF.json",
+      "bytes": 721,
+      "sha256": "30dd8c05465c744dcf4d420d7d4cb6363ecf321d4c3982a833c810a84399a217"
+    },
+    {
+      "path": "STATIC-SCOPE-PROOF.json",
+      "bytes": 1475,
+      "sha256": "62c960d30be4d9f50759403f560f5fdf1a8d1355bf6510a3ef3eb132fa16962d"
+    },
+    {
+      "path": "STATIC-VERIFIER-CLASSIFICATION.json",
+      "bytes": 303,
+      "sha256": "68aaeb98f9ebcdc8fe0736c67bd60abed02fa81ff5ae420549aa86bdff692aa8"
+    },
+    {
+      "path": "FINAL-CUSTODY-FIRST-CLASSIFICATION.json",
+      "bytes": 383,
+      "sha256": "76b1fbe29e944c09948803f24686dfc0fc0112863b1f4754921b93d70803cf3f"
+    },
+    {
+      "path": "PACKET-VERIFIER-FIRST-CLASSIFICATION.json",
+      "bytes": 409,
+      "sha256": "eaf4a6b38b7f6cd03306d6e7183304fd0b09ddbfce5a6c07e2e3dc41e54d354a"
+    },
+    {
+      "path": "FINAL-CUSTODY-RESULT.json",
+      "bytes": 4307,
+      "sha256": "7dccf22636a3c771970e5294224d6fb3dae314e0bf641e724c16885ec848e5df"
+    },
+    {
+      "path": "FINAL-PACKET-CUSTODY-RESULT.json",
+      "bytes": 4756,
+      "sha256": "c2270dbb70eeadcc438e02c50473e7e6310f6d21a2af7ef031a4f8e1db39bb8e"
+    },
+    {
+      "path": "FINAL-TEST-ID-INDEX.json",
+      "bytes": 47245,
+      "sha256": "61f21e3bc6023a0b35a82dd34712add51ecc61aa582bd82f345b4f0e81f294a0"
+    },
+    {
+      "path": "UPSTREAM-FINAL-FILE-HASHES.json",
+      "bytes": 1163,
+      "sha256": "518ef5848586442e4c61af36ec6df89441c3e4d6e46346efe0ed2f43e59f5313"
+    },
+    {
+      "path": "UPSTREAM-REMOTE-DIRECTORY.json",
+      "bytes": 12345,
+      "sha256": "5f33e36cbea12334069befa58c152a856754c6010e4791d84842a6bca79e8a3a"
+    },
+    {
+      "path": "VERIFY-STATIC-SCOPE.py",
+      "bytes": 4495,
+      "sha256": "25410b761ecb21709e9af6ebf941b09ed7d4efc1e60bea9574252578310715ca"
+    },
+    {
+      "path": "VERIFY-STATIC-SCOPE-FIRST.py",
+      "bytes": 4310,
+      "sha256": "d3cddde355773508bf2dbfdeee3c3e1038699e6c130c94c938d722b1a18718db"
+    },
+    {
+      "path": "VERIFY-FINAL-CUSTODY.py",
+      "bytes": 5497,
+      "sha256": "5efacce837f5e518959ca210d6ebadf7f71a22ff414bf83dd0ccad49985d4be2"
+    },
+    {
+      "path": "VERIFY-FINAL-CUSTODY-FIRST.py",
+      "bytes": 5276,
+      "sha256": "6bc07b6e32dad3e1c2f4876715d252b4636328773e2f966f52d816800bbeb22b"
+    },
+    {
+      "path": "VERIFY-PACKET-CUSTODY.py",
+      "bytes": 6314,
+      "sha256": "f60e7abd36eb39751d451aff231d5b0f3ef171452addfc0587100dfb73d205f8"
+    },
+    {
+      "path": "VERIFY-PACKET-CUSTODY-FIRST.py",
+      "bytes": 6236,
+      "sha256": "5b2e159d9050a482025393cad6c00c702cc1e41be0a38e4b4cc8e81370053c5c"
+    },
+    {
+      "path": "source/backend/background_worker_runner.py",
+      "bytes": 8754,
+      "sha256": "3e68f4b7f66457359dd57f4223310c90916c04f236ab0e1eb56d0bc6de51f2da"
+    },
+    {
+      "path": "source/backend/mezan_ai_team_runtime.py",
+      "bytes": 31525,
+      "sha256": "6107caebf1be2a16a1b8df732c97c571ea878bd8eaf470512a70b52cc1248a58"
+    },
+    {
+      "path": "source/backend/mezan_mcp/ads_decision_sources.py",
+      "bytes": 19821,
+      "sha256": "8538684c65cb156f6be2bd5a03b1bcee80757b492ba457bd17b0f6c96413c5cd"
+    },
+    {
+      "path": "source/backend/mezan_mcp/ai_executive.py",
+      "bytes": 26632,
+      "sha256": "69354d89cba9173d9d8c7907613cd379c6291f5cbe9c14c4061d776b521cd430"
+    },
+    {
+      "path": "source/backend/tests/test_mezan_ai_team_runtime.py",
+      "bytes": 45888,
+      "sha256": "fbba6ef066bf52e830b6a532ac6675868bf10c07c6ad32e26b26af98814bc723"
+    },
+    {
+      "path": "source/backend/tests/test_mezan_ai_team_worker_hook.py",
+      "bytes": 15684,
+      "sha256": "24dc27fe4255424ad3555f5d41cef8511d224f5cad4f2edbbfa5a61068f1287d"
+    },
+    {
+      "path": "source/backend/tests/test_mezan_mcp_ai_executive.py",
+      "bytes": 48799,
+      "sha256": "e9e54f59d4d9440cd24befaf4abd2236287516db29036f83e0c664361dcf17d7"
+    },
+    {
+      "path": "source-adjacent/backend/tests/test_mezan_mcp_ads_decision.py",
+      "bytes": 34986,
+      "sha256": "9b4ddcb884e1c3422fb011994aa43dbd20ef952f6ff17bbdd512aa79841044ff"
+    },
+    {
+      "path": "source-adjacent/backend/tests/test_operational_order_charge_export.py",
+      "bytes": 50050,
+      "sha256": "92445278541d79dd27f33d0128fde4d7338a388b7e52ef9729c9f9968f7ab934"
+    }
+  ],
+  "data_members": 28,
+  "qualification": "Reviewer source/metadata only; original upstream native payload is referenced by immutable commit and hashes without duplicated private namespace audit."
+}
