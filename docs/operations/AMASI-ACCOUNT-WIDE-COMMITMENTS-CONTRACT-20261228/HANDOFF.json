@@ -1,38 +1,44 @@
 {
   "AST_parse_only": 47,
+  "AST_parse_only_total": 48,
   "RED_report_sha256": "56b9e9fc8097ded0756486987eed0d91c267189d5b7897781b0d2ba525556be3",
   "WIP_ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8141414831",
   "WIP_remote_commit": "c7027211d7aa4f7977bbe4a35ec1c36aa880a792",
   "archive": {
-    "all_member_hashes_and_CRC_verified": true,
-    "archive": "CONTRACT-RED-SOURCE-01.zip",
-    "archive_STATUS": "Exact frozen phase snapshot; later external handoffSTATUS may advance without changing this ZIP",
-    "bytes": 380679,
-    "contract_sha256": "3816f74bc9336e1ab36e6d787f762adf1e82439866c2efec9022599b56eb2c58",
-    "manifest_rows": 82,
-    "manifest_sha256": "42f379e6eb866996b33204ff5cb2c3a61604ec88429564450208c049834fdab0",
-    "members": 83,
-    "report_sha256": "44bc66a747484c8c8e1a6683626b79b415555c4ec530e1187657ee47bff7bd25",
-    "sha256": "f1d20f69d36767a6d94d863e40142ea4bb470b8442250ca54e163e219daf4a04"
+    "all_rows_CRC_verified": true,
+    "archive": "CONTRACT-02-RAW.zip",
+    "bytes": 35459,
+    "contract02_sha256": "c0365d41d7c0120276468a081dcb64b732d735d564ef2d278e62810dde1304ef",
+    "manifest02_sha256": "777956604b71454c38765b4827346841d9724f947d1327b899deeadbc2bb816e",
+    "manifest_rows": 19,
+    "members": 20,
+    "original_packet_unchanged": "d0d914f56400e4fa92232b196331520353fa8edb",
+    "report02_sha256": "ebc89f46b57ecbaf2975dd7fb2665e44c1c73a9390d468f8f7794f54b06342b3",
+    "sha256": "d18f2f2044b125055165c968a798b090cdc740d0033f8b52f8a113e2f3c9df35"
   },
   "branch": "codex/amasi-account-wide-commitments-contract-20261228",
   "contract": {
-    "path": "CONTRACT-CATALOGUE-CAPTURE-01.json",
-    "sha256": "3816f74bc9336e1ab36e6d787f762adf1e82439866c2efec9022599b56eb2c58"
+    "path": "CONTRACT-CATALOGUE-CAPTURE-02.json",
+    "sha256": "c0365d41d7c0120276468a081dcb64b732d735d564ef2d278e62810dde1304ef"
   },
-  "contract_remote_commit": "d0d914f56400e4fa92232b196331520353fa8edb",
+  "contract_remote_commit": "ab89112388bc511cdb025861355d2850a2925f60",
   "implementation_approved": false,
-  "manifest_sha256": "42f379e6eb866996b33204ff5cb2c3a61604ec88429564450208c049834fdab0",
+  "manifest_sha256": "777956604b71454c38765b4827346841d9724f947d1327b899deeadbc2bb816e",
   "meaning": "captured_catalog_generation_only; original API rows distinct from reported persistence success",
   "new_reader_ledger_API_cache_collection_flag": false,
-  "next_safe_action": "Root reviews exact contract3816f74b and the original RED; only a separately authorized isolated implementation may modify the two proposed source/test paths on a fresh canonical production base. No B095 changes.",
+  "next_safe_action": "Root may authorize exact isolated scope02 on fresh canonical production: sync_pipeline.py plus existing registered test_snapchat_native_data_sync_v2.py. No runtime/B095 edits before that authorization.",
+  "original_contract01_remote_commit": "d0d914f56400e4fa92232b196331520353fa8edb",
+  "original_contract01_sha256": "3816f74bc9336e1ab36e6d787f762adf1e82439866c2efec9022599b56eb2c58",
   "original_harness_refusal": "RED-01 first11F before body retained with exact test/runner/XML/logs; Windows internal loopback socketpair denied. No failure hidden or product source changed.",
   "prefix": "docs/operations/AMASI-ACCOUNT-WIDE-COMMITMENTS-CONTRACT-20261228/",
   "production_or_B_or_Source_changed": false,
   "qualified_RED": "9 new-contract failures+2 original controls passed, no errors/skips; exact original function AST with synthetic immediate awaits and no eventloop",
-  "recorded_utc": "2026-12-28T06:39:09.927902+00:00",
+  "recorded_utc": "2026-12-28T06:44:56.026141+00:00",
   "remaining_and_lag": "null; collector remains evidence=None",
-  "report_sha256": "44bc66a747484c8c8e1a6683626b79b415555c4ec530e1187657ee47bff7bd25",
+  "remote_custody_receipt": "REMOTE-CONTRACT-02-VERIFIED.json",
+  "report_sha256": "ebc89f46b57ecbaf2975dd7fb2665e44c1c73a9390d468f8f7794f54b06342b3",
+  "resource_contract_RED": "RED-03-RESOURCE:9 new resource expectations fail on original absent manifest;11 original cases deselected, original RED-02 remains9F+2P in its own context",
+  "resource_guards": "Input types/depth/scalars/nodes/row count/256KiB canonical-byte budget before copy/serialization;64KiB output is a second check; no implementation performance/ordering proof yet",
   "retained_false_flags": [
     "persisted_inventory_complete",
     "provider_atomicity_proven",
@@ -41,12 +47,14 @@
     "authority_eligible"
   ],
   "root_approval_required_for_source_work": true,
+  "scope02_CI_registration": "CI-REGISTRATION-02.json:3 workflows explicitly invoke existing full target module; static source evidence only",
   "smallest_future_paths": [
     "backend/snapchat_v2/sync_pipeline.py",
-    "backend/tests/test_snapchat_captured_catalog_generation.py"
+    "backend/tests/test_snapchat_native_data_sync_v2.py"
   ],
   "source_B": "095d2d174608d20581c198865b2a01f153f97cd8",
   "source_D": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
   "source_files": 48,
+  "source_files_total": 52,
   "source_scope": "Exact immutable inputs requested by root; not a live main/app/guard observation"
 }
