@@ -95,5 +95,19 @@
     "members": 62,
     "sha256": "33b745fee674b654383536eccc8bd660c5c5f24d550005ddd0c95f2f539e738f"
   },
-  "prior_static_checkpoint": "f0486f5bd2a8f11bd819d349651e5614836ca11a"
+  "prior_static_checkpoint": "f0486f5bd2a8f11bd819d349651e5614836ca11a",
+  "links": {
+    "review_commit": "https://github.com/AMASI-SA/AMASI-SA/commit/36efa395667c2345ee27ddfbcce0a0c049ae27ad",
+    "review_report": "https://github.com/AMASI-SA/AMASI-SA/blob/36efa395667c2345ee27ddfbcce0a0c049ae27ad/docs/operations/AMASI-R2-PRODUCER-GAP-INDEPENDENT-REVIEW-20261228/FINAL-01/FINAL-REVIEW-REPORT.json",
+    "review_manifest": "https://github.com/AMASI-SA/AMASI-SA/blob/36efa395667c2345ee27ddfbcce0a0c049ae27ad/docs/operations/AMASI-R2-PRODUCER-GAP-INDEPENDENT-REVIEW-20261228/FINAL-01/FINAL-REVIEW-MANIFEST.json",
+    "review_archive": "https://github.com/AMASI-SA/AMASI-SA/blob/36efa395667c2345ee27ddfbcce0a0c049ae27ad/docs/operations/AMASI-R2-PRODUCER-GAP-INDEPENDENT-REVIEW-20261228/FINAL-01/FINAL-REVIEW-01.zip",
+    "review_readback": "https://github.com/AMASI-SA/AMASI-SA/blob/36efa395667c2345ee27ddfbcce0a0c049ae27ad/docs/operations/AMASI-R2-PRODUCER-GAP-INDEPENDENT-REVIEW-20261228/FINAL-01/FINAL-REMOTE-VERIFIED.json",
+    "review_ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8147751782",
+    "reviewed_source_fix": "https://github.com/AMASI-SA/AMASI-SA/commit/249e029a9d1e1037c84bf8464f6ea4d5f35cdce1",
+    "producer_final_evidence_commit": "https://github.com/AMASI-SA/AMASI-SA/commit/0569fe134ef7d6a37047df97a405d92b169d4961",
+    "prior_RED_review": "https://github.com/AMASI-SA/AMASI-SA/blob/a44fe025e97a9750fd569e6db57c9a3d540e85f8/docs/operations/AMASI-R2-PRODUCER-GAP-INDEPENDENT-REVIEW-20261228/RED-01/RED-REVIEW-REPORT.json",
+    "prior_static_WIP_review": "https://github.com/AMASI-SA/AMASI-SA/blob/f0486f5bd2a8f11bd819d349651e5614836ca11a/docs/operations/AMASI-R2-PRODUCER-GAP-INDEPENDENT-REVIEW-20261228/SOURCE-STATIC-01/STATIC-REVIEW-REPORT.json",
+    "Root_reported_successor_A6_source": "https://github.com/AMASI-SA/AMASI-SA/commit/6323a799bcc342a6b681d1fd81355c8bbcc97e38",
+    "Root_reported_successor_A6_Draft_PR": "https://github.com/AMASI-SA/AMASI-SA/pull/2617"
+  }
 }
