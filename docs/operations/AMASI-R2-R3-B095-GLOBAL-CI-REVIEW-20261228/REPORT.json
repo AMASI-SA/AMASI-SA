@@ -1,0 +1,229 @@
+{
+  "created_utc": "2026-12-28T06:11:52.660612+00:00",
+  "derived_original_results": {
+    "CodeQL": {
+      "aggregate_success_annotations": 0,
+      "language_jobs": "both SUCCESS with retained Action/Node deprecation warnings; no all-annotations-zero claim"
+    },
+    "Readiness_original_native_guard_modules_unittest": {
+      "not_per_node_XML": true,
+      "result": "OK",
+      "whole_module_tests": 163
+    },
+    "XML_case_observations": {
+      "errors": 0,
+      "failures": 0,
+      "not_global_unique_test_count": true,
+      "passing": 20390,
+      "skips": 0
+    },
+    "actual_job_checkouts": {
+      "PR_merge_same_complete_B_tree": 10,
+      "literal_B": 16,
+      "skipped_without_execution": 6
+    },
+    "all_events": "same-repository pull_request",
+    "attempt": 1,
+    "benchmark": {
+      "all_four_target_flags_true": true,
+      "financial_results_equal": true,
+      "original_CI_cold_home_ms": 1369.3765559999065,
+      "report_reduction_fraction": 0.95,
+      "source_unchanged": true,
+      "synthetic_CI_sample_not_production_performance": true
+    },
+    "checks": {
+      "includes_one_extra_CodeQL_aggregate": true,
+      "original_conditional_skip": 6,
+      "success": 27,
+      "total": 33
+    },
+    "fresh_primary_B_XML": {
+      "Meta_module_current_B_XML_PASS": 106,
+      "affected_native_expected_IDs_all_PASS": 237,
+      "artifact": 18023829315,
+      "groups": {
+        "authority": 84,
+        "descriptor": 1,
+        "executive": 45,
+        "marketing": 58,
+        "native_hooks": 18,
+        "owner_routes": 31
+      },
+      "new_cases_subset_of_237": {
+        "R2": 17,
+        "R3_clock": 24,
+        "R3_joint": 21,
+        "R3_witness": 13,
+        "total": 75
+      },
+      "source_head": "095d2d174608d20581c198865b2a01f153f97cd8"
+    },
+    "jobs": {
+      "original_conditional_skip": 6,
+      "success": 26,
+      "total": 32
+    },
+    "merge": {
+      "parents": [
+        "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+        "095d2d174608d20581c198865b2a01f153f97cd8"
+      ],
+      "sha": "adc24aa0e670c307d0116c1febad32b949de9c02",
+      "tree": "057b381ec56f89b7b81a45fe404f37870b64816d"
+    },
+    "quiet_outside_XML": [
+      {
+        "job": 161523262699,
+        "passed": 57,
+        "skipped": 104
+      },
+      {
+        "job": 161523262625,
+        "passed": 481,
+        "skipped": 29
+      },
+      {
+        "deselected": 1,
+        "job": 161523262699,
+        "passed": 88
+      }
+    ],
+    "required4_success": [
+      "Frontend dependency and CSP checks",
+      "Backend preflight",
+      "Frontend build",
+      "Backend security contracts"
+    ],
+    "retained_archives": {
+      "XML_packets": 13,
+      "job_logs": 26,
+      "original_provider_artifact_ZIPs": 19,
+      "original_run_ZIPs": 12
+    },
+    "workflows": {
+      "Creator_original_conditional_skip": 1,
+      "success": 12,
+      "total": 13
+    }
+  },
+  "engineering_quality_verdict": "All retained current B original APIs, job/run logs, provider artifacts and requested affected test cohorts agree on the immutable checkout and terminal CI results. No product/CI failure or rerun was identified in this cohort.",
+  "immutable_inputs": {
+    "B": "095d2d174608d20581c198865b2a01f153f97cd8",
+    "B_tree": "057b381ec56f89b7b81a45fe404f37870b64816d",
+    "PR": 2614,
+    "base_J": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "collector_manifest_sha256": "cca64d527f1e31ec161b06e9bb560c26d2ed8ee24958a70c94b129e73da2e5da",
+    "collector_report_sha256": "b3fa1f539ff3ea72033ffc75635b42606ae55e989acdda8bb12a9332a0a7ec94",
+    "intent_sha256": "c2b791ecd5cf799de37bf63ac417d6e0e691c4c515ea90114d9d934e6ae1922f",
+    "raw_archive": {
+      "all_hashes_sizes_names_and_CRC_pass": true,
+      "bytes": 35888427,
+      "manifest_rows": 917,
+      "members": 918,
+      "sha256": "81db08d2f488c94fbd694d722a45742e6d09593c8bfa8d4f45a16660545a475b"
+    },
+    "runtime_release_id": "rg5-1c49dce18a55823e1f83e6144dd74549071f7d1eaf949992b5aa81b96e51ddf3",
+    "source_A4": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+    "source_identity": "A41406, distinct from operational B095 checkout"
+  },
+  "independent_custody_and_binding": [
+    "All917 row sizes/SHA256, all918 unique members and ZIP CRC authenticated against sealed original bytes.",
+    "All19 provider API digest/size/current B/head/run links, original artifact members and mapped bytes authenticated. All12 original run ZIPs passed CRC and member mapping; all26 job logs byte-match corresponding original run ZIP members.",
+    "All26 raw checkout commands read directly;16 actual literalB and10 original PRmerge API/tree bindings are distinguished. Skipped jobs have no execution log or steps.",
+    "Fresh B AMASI XML proves237 exact expected native IDs and75 new subsets. Prior source/native records supply expectations only, not execution results for B.",
+    "New R2/R3 test blobs match current A4/B Git records; all original41marketing and33authority test definition bodies remain unchanged. Full new58 authority cases split24clock/13witness/21joint.",
+    "The current Host2 logs and4 artifacts are byte-exact to the independently reviewed B095 Host closure bec8659; no historical other-B/source Host payload is substituted."
+  ],
+  "material_findings": [],
+  "next_safe_action": "Root may combine the independent source/Host/global CI input layers with separately authorized native/release gates; this report is not a publication decision.",
+  "no_actions_taken": {
+    "Actions_GET": 0,
+    "CI_rerun_dispatch_cancel": 0,
+    "Code_app_guard_lease_operations": 0,
+    "live_provider_business_operations": 0,
+    "merge_publication_activation": 0,
+    "source_or_intent_permission_changes": 0,
+    "tests_builds_loader_or_repository_code_execution": 0
+  },
+  "proofs": [
+    {
+      "bytes": 55283,
+      "path": "INDEPENDENT-BCI-PROOF.json",
+      "sha256": "0deb68896da83382e39bd2d155bb7142bea0b6dbc4a8712fe6e88c70a9740dd8"
+    },
+    {
+      "bytes": 2514,
+      "path": "ADDITIONAL-LOG-QUALIFICATIONS.json",
+      "sha256": "c5499ad4c23e8dfce5d7a30dc96f45bdaa69e7e165ebd94294fc7ccef1236023"
+    }
+  ],
+  "qualifications": [
+    "The13 exact-head triggered workflows are not the prior22 cohort, all repository workflows, or all product coverage. Creator and6 conditional jobs remain SKIP, never PASS/execution.",
+    "20390 XML entries are passing observations across repeated contexts. Quiet104+29 skips and1 deselected remain explicit; there is no global zero-skip or20390-unique-tests claim.",
+    "237 and75 are subsets of current B XML, not additions to20390. The preflight163 is original whole-module unittest evidence without per-node XML/verbose proof.",
+    "CI native fixtures use isolated Mongo, synthetic clocks/permits/provider transports as defined in the unchanged tests. They do not establish real budgetcollector authority, activation/reserve completeness, actual campaigns, hard caps or always-on workers.",
+    "Current Host proof remains bounded:396 regular/402tar,390public,1899/1760 packages; original package digest reconstruction plus byte/mode equality, no complete isolated package directory dump. HTTP inline assertions/startup logs only; no raw response/header or exact request count.",
+    "Linux Host x86_64 CI dispatcher/toolchain testing is separate from real shared Code/ARM/native/Cloud or live deployed acceptance. No Windows loader/POSIX override used here.",
+    "Retained original CodeQL aggregate has0annotations; language-job deprecation warnings remain visible. No new annotation/SARIF acquisition was performed and no zero-vulnerability claim follows.",
+    "Benchmark flags are true for this original synthetic CI sample only; they are not a production performance guarantee.",
+    "The sealed STATUS member is a continuity phase snapshot; terminal original APIs/logs, not the later mutable externalSTATUS, establish completion.",
+    "Collector full remote-part transport was in progress when review inputs arrived; local sealed bytes independently suffice for this bounded verdict. Any later transport receipt is a separate custody addendum without rewriting this frozen review.",
+    "Fresh production/main/original guard/native/release verification and actual publication authorization remain root-owned later gates. No approval is granted by this review."
+  ],
+  "reviewer_oracle_history": [
+    {
+      "attempt": "AUDIT-01",
+      "auditor": {
+        "bytes": 23380,
+        "path": "AUDIT-01-original-auditor.py",
+        "sha256": "af53dd1ee1019628ced025e1356b0b2fa3ace7e95c765c08b0e51b88b829eb1e"
+      },
+      "cause": "Original payload index also records the Creator conditional skip, which correctly has no run ZIP. Reviewer first assumed every index row was CAPTURED; corrected the count to12 actual archives while retaining the skip.",
+      "result": "LOCAL_REVIEWER_STATUS_ASSUMPTION_ERROR",
+      "stderr": {
+        "bytes": 548,
+        "path": "AUDIT-01.stderr.txt",
+        "sha256": "bdb04a8b5ab6d2ac976eb9c39ebd7ce21635d5839b9d4ea27dea41a6130f63d5"
+      }
+    },
+    {
+      "attempt": "AUDIT-02",
+      "auditor": {
+        "bytes": 23628,
+        "path": "AUDIT-02-original-auditor.py",
+        "sha256": "ee58a563d7ca558ed7d582ac759a0570e4fe4433a80a4663f9f7c9b2f3de05cf"
+      },
+      "cause": "Worker/browser source text is two original lines SHA+tree, not a single SHA. Corrected to validate both exact lines, preserving the first error.",
+      "result": "LOCAL_REVIEWER_SOURCE_TEXT_SCHEMA_ERROR",
+      "stderr": {
+        "bytes": 416,
+        "path": "AUDIT-02.stderr.txt",
+        "sha256": "56fb64725a2abb36f454d3b0171e9529336d7434457ca736ecbf384c2a88b3e5"
+      }
+    },
+    {
+      "attempt": "AUDIT-03",
+      "auditor": {
+        "bytes": 23932,
+        "path": "audit_bci_data.py",
+        "sha256": "c3e0809be297f765955e7f4a144dfacd210eb8507854115356f067566fbd37de"
+      },
+      "result": "PASS_DATA_ONLY",
+      "stderr": {
+        "bytes": 0,
+        "path": "AUDIT-03.stderr.txt",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "bytes": 377,
+        "path": "AUDIT-03.stdout.txt",
+        "sha256": "cbbe0e25f3641668d581018cc79e4fe60b93bd7e0819a10938531692db278d46"
+      }
+    }
+  ],
+  "schema_version": 1,
+  "specification_verdict": "Qualified CI-input acceptance only. This report does not authorize merge/publication or establish shared native Code/Cloud, live finance, owner activation, continuing workers, complete budget evidence or hard-cap authority.",
+  "task": "Independent final original B095 triggered CI review",
+  "verdict": "QUALIFIED_PASS_ORIGINAL_B095_TRIGGERED_CI_AND_CURRENT_HOST_INPUTS_ONLY"
+}

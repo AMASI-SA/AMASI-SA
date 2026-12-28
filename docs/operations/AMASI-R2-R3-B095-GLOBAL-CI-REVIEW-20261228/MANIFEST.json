@@ -1,0 +1,22 @@
+{
+  "files": [
+    {
+      "bytes": 10933,
+      "path": "REPORT.json",
+      "sha256": "1bce8be241616bd8eb7ad42cd4269f5f16fbbab1ad7448f003eb76e68c946ec8"
+    },
+    {
+      "bytes": 55283,
+      "path": "INDEPENDENT-BCI-PROOF.json",
+      "sha256": "0deb68896da83382e39bd2d155bb7142bea0b6dbc4a8712fe6e88c70a9740dd8"
+    },
+    {
+      "bytes": 2514,
+      "path": "ADDITIONAL-LOG-QUALIFICATIONS.json",
+      "sha256": "c5499ad4c23e8dfce5d7a30dc96f45bdaa69e7e165ebd94294fc7ccef1236023"
+    }
+  ],
+  "no_private_original_archive_reupload": true,
+  "schema_version": 1,
+  "task": "Independent final original B095 triggered CI review"
+}

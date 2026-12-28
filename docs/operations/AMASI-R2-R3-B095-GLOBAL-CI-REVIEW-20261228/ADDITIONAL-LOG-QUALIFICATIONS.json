@@ -1,0 +1,45 @@
+{
+  "Readiness_original_native_unittest": {
+    "OK_line": 182,
+    "command": "2026-12-28T05:33:55.1383014Z ##[group]Run python -m unittest backend.tests.test_emergent_deployment_adapter_v5 backend.tests.test_frontend_release_toolchain backend.tests.test_frontend_build_identity backend.tests.test_production_release_guard backend.tests.test_release_identity",
+    "command_line": 155,
+    "job": 161523262974,
+    "log_sha256": "37edee5af4b062005b9814c14af18c489b8bb6995cf234d270f05af822f49f3d",
+    "per_node_XML_retained": false,
+    "run": 52232491479,
+    "summary": "2026-12-28T05:34:00.9820094Z Ran 163 tests in 4.958s",
+    "summary_line": 180,
+    "whole_module_unittest_pass": 163
+  },
+  "original_security_deselection": {
+    "deselected": 1,
+    "enclosing_command": [
+      "2026-12-28T05:34:27.3805726Z ##[group]Run python -m pytest --noconftest -q \\",
+      "2026-12-28T05:34:27.3805972Z python -m pytest --noconftest -q \\",
+      "2026-12-28T05:34:27.3806180Z   backend/tests/test_supplier_invoice_images.py \\",
+      "2026-12-28T05:34:27.3806405Z   backend/tests/test_preparation_pdf_amasi_a4_layout.py \\",
+      "2026-12-28T05:34:27.3806644Z   backend/tests/test_preparation_pdf_media_text_gap.py \\",
+      "2026-12-28T05:34:27.3806865Z   backend/tests/test_google_ads_verification.py \\",
+      "2026-12-28T05:34:27.3807088Z   -k 'not test_success_cache_survives_fresh_database_client'"
+    ],
+    "enclosing_command_line": 840,
+    "excluded_case_is_not_PASS": true,
+    "job": 161523262699,
+    "log_sha256": "6636b26b9aa61bb9f76ae1607821a0ac6b7dc14c66aab900349175cea1276110",
+    "passed": 88,
+    "per_node_XML_for_excluded_case": false,
+    "summary_line": 885
+  },
+  "original_skipped_workflow": {
+    "attempt": 1,
+    "conclusion": "skipped",
+    "name": "TikTok Creator Release Candidate",
+    "not_relabelled_execution": true,
+    "original_log_archive_status": "CONDITIONALLY_SKIPPED_NO_EXECUTION",
+    "run": 52232491527
+  },
+  "sealed_status_member_sha256": "0cb7b34289f9306577a246537c597c527254aa6b5e31b99160743a0fba80ccb9",
+  "source_B": "095d2d174608d20581c198865b2a01f153f97cd8",
+  "status_qualification": "Continuity STATUS is a captured phase snapshot, not the terminal CI gate. All917 original hashes refer to sealed ZIP member bytes; a separately updated external mutable STATUS is not substituted. Terminal raw APIs/logs determine this review.",
+  "task": "Additional original log qualifications, no repeated execution"
+}

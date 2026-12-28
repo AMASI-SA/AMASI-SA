@@ -1,0 +1,1467 @@
+{
+  "B": "095d2d174608d20581c198865b2a01f153f97cd8",
+  "B_tree": "057b381ec56f89b7b81a45fe404f37870b64816d",
+  "CodeQL_all_annotations_zero_claim": false,
+  "CodeQL_language_job_deprecation_warnings": [
+    {
+      "job": 161523262132,
+      "name": "CodeQL (python)",
+      "warnings": [
+        {
+          "line": 138,
+          "text": "2026-12-28T05:33:48.3502521Z ##[warning]CodeQL Action v3 will be deprecated in December 2026. Please update all occurrences of the CodeQL Action in your workflow files to v4. For more information, see https://github.blog/changelog/2025-10-28-upcoming-deprecation-of-codeql-action-v3/"
+        },
+        {
+          "line": 5768,
+          "text": "2026-12-28T05:44:37.3944393Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, github/codeql-action/analyze@v3, github/codeql-action/autobuild@v3, github/codeql-action/init@v3. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/"
+        }
+      ]
+    },
+    {
+      "job": 161523262483,
+      "name": "CodeQL (javascript-typescript)",
+      "warnings": [
+        {
+          "line": 138,
+          "text": "2026-12-28T05:34:00.8752181Z ##[warning]CodeQL Action v3 will be deprecated in December 2026. Please update all occurrences of the CodeQL Action in your workflow files to v4. For more information, see https://github.blog/changelog/2025-10-28-upcoming-deprecation-of-codeql-action-v3/"
+        },
+        {
+          "line": 5212,
+          "text": "2026-12-28T05:35:52.9732211Z ##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, github/codeql-action/analyze@v3, github/codeql-action/autobuild@v3, github/codeql-action/init@v3. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/"
+        }
+      ]
+    }
+  ],
+  "Meta_readiness_current_B_XML_PASS": 106,
+  "PR": 2614,
+  "XML_are_unique_global_tests": false,
+  "XML_observations": {
+    "passed": 20390
+  },
+  "XML_packets": [
+    {
+      "artifact_id": 18023829315,
+      "member": "amasi-fee-contracts.xml",
+      "outcomes": {
+        "passed": 33
+      },
+      "run": 52232491470,
+      "sha256": "c1672cc86446ecc5a0dba1577586f94f786461ec47c3fb6c871c5094cafa6951",
+      "testcase_observations": 33
+    },
+    {
+      "artifact_id": 18023829315,
+      "member": "amasi-owner-navigation.xml",
+      "outcomes": {
+        "passed": 20
+      },
+      "run": 52232491470,
+      "sha256": "d64a442ccd48df7021e8e719814a10c30bd3e4316e249de112bc87ae038a5a9b",
+      "testcase_observations": 20
+    },
+    {
+      "artifact_id": 18023829315,
+      "member": "amasi-native-inventory.xml",
+      "outcomes": {
+        "passed": 93
+      },
+      "run": 52232491470,
+      "sha256": "0ff18c991ef1fdef2588cfd0f2d1bcaf679e7a4dc8d96a4f26c592710c88097b",
+      "testcase_observations": 93
+    },
+    {
+      "artifact_id": 18023829315,
+      "member": "amasi-ai-contracts.xml",
+      "outcomes": {
+        "passed": 1392
+      },
+      "run": 52232491470,
+      "sha256": "ab69f3ca4897168cf492232ff3a1c67cc9e168b4d58984f0ef0798a71ad8ce94",
+      "testcase_observations": 1392
+    },
+    {
+      "artifact_id": 18025795219,
+      "member": "g47-backend.xml",
+      "outcomes": {
+        "passed": 359
+      },
+      "run": 52232491454,
+      "sha256": "7cd622178df528df4d9813987ffccff6f5c8f25887e2974d1db0a2e74e2f6e6c",
+      "testcase_observations": 359
+    },
+    {
+      "artifact_id": 18025505865,
+      "member": "supplier-bundle.xml",
+      "outcomes": {
+        "passed": 120
+      },
+      "run": 52232491454,
+      "sha256": "10942d18bf1ca82d73c0c663877ae2f35314066d1406ca326e56b27934ffbb12",
+      "testcase_observations": 120
+    },
+    {
+      "artifact_id": 18025256888,
+      "member": "g47-order-cost.xml",
+      "outcomes": {
+        "passed": 436
+      },
+      "run": 52232491454,
+      "sha256": "38b069daf767a04305b25d10c3d32acd5509daf45a2274ec00d2f906784a8990",
+      "testcase_observations": 436
+    },
+    {
+      "artifact_id": 18024342539,
+      "member": "salla-products-projection.xml",
+      "outcomes": {
+        "passed": 291
+      },
+      "run": 52232491454,
+      "sha256": "3be0177b3166a0de4ddefc1f740a63b3c53663ee8a39f9bd64db1029e0c1457e",
+      "testcase_observations": 291
+    },
+    {
+      "artifact_id": 18023913650,
+      "member": "native-inventory.xml",
+      "outcomes": {
+        "passed": 68
+      },
+      "run": 52232491454,
+      "sha256": "2a7b621368fd90c5b639683cddeda4eaa41d1a73bfc308530432447f0845a16e",
+      "testcase_observations": 68
+    },
+    {
+      "artifact_id": 18024414949,
+      "member": "eligibility-backend.xml",
+      "outcomes": {
+        "passed": 7794
+      },
+      "run": 52232491525,
+      "sha256": "006c1a245efd96d6774eb9a8c56072ca26174da50667c468340efb85d6f98b9d",
+      "testcase_observations": 7794
+    },
+    {
+      "artifact_id": 18025740348,
+      "member": "operational-worker.xml",
+      "outcomes": {
+        "passed": 4
+      },
+      "run": 52232491540,
+      "sha256": "a45cdfde87053b136c01624bc9820258cb4681aa003d0cd08d077ed48a923079",
+      "testcase_observations": 4
+    },
+    {
+      "artifact_id": 18024599971,
+      "member": "operational-backend.xml",
+      "outcomes": {
+        "passed": 9665
+      },
+      "run": 52232491540,
+      "sha256": "0c4a8ade413e6e2309e21249e2f38543a047a9b9aed4d4ef5d62871518edad58",
+      "testcase_observations": 9665
+    },
+    {
+      "artifact_id": 18024599971,
+      "member": "operational-demand-read.xml",
+      "outcomes": {
+        "passed": 115
+      },
+      "run": 52232491540,
+      "sha256": "488c2ac7f1fd7c102ec0a1ef5482b05f6dc0c4616de60f984782f6315ee4462d",
+      "testcase_observations": 115
+    }
+  ],
+  "actual_B237_groups": {
+    "authority": {
+      "actual_B_artifact": 18023829315,
+      "actual_XML_sha256": "ab69f3ca4897168cf492232ff3a1c67cc9e168b4d58984f0ef0798a71ad8ce94",
+      "module": "test_mezan_mcp_ai_ads_authority",
+      "passing_IDs": 84,
+      "sorted_test_names_sha256": "9708cbb97a84c3ad7de6fb295fefe133b8a29299e15645078b6eaf9f79a0d1a9"
+    },
+    "descriptor": {
+      "actual_B_artifact": 18023829315,
+      "actual_XML_sha256": "ab69f3ca4897168cf492232ff3a1c67cc9e168b4d58984f0ef0798a71ad8ce94",
+      "module": "test_mezan_mcp_ads_decision",
+      "passing_IDs": 1,
+      "sorted_test_names_sha256": "2c55fca41a926d58b11cedd484a40bcd123ed91239a80b6d9d6e6e0a8d4cf4f7"
+    },
+    "executive": {
+      "actual_B_artifact": 18023829315,
+      "actual_XML_sha256": "ab69f3ca4897168cf492232ff3a1c67cc9e168b4d58984f0ef0798a71ad8ce94",
+      "module": "test_mezan_mcp_ai_executive",
+      "passing_IDs": 45,
+      "sorted_test_names_sha256": "2cd2ce4ab852ef4ad3cb08d4136a88b188449441e6f65164ba46b3503a25c348"
+    },
+    "marketing": {
+      "actual_B_artifact": 18023829315,
+      "actual_XML_sha256": "ab69f3ca4897168cf492232ff3a1c67cc9e168b4d58984f0ef0798a71ad8ce94",
+      "module": "test_mezan_mcp_ads_decision_marketing",
+      "passing_IDs": 58,
+      "sorted_test_names_sha256": "5e01f8180e833650be8cff0c638826abdec13c205b210efdcc875f8d73cb150b"
+    },
+    "native_hooks": {
+      "actual_B_artifact": 18023829315,
+      "actual_XML_sha256": "ab69f3ca4897168cf492232ff3a1c67cc9e168b4d58984f0ef0798a71ad8ce94",
+      "module": "test_mezan_ai_ads_native_hooks",
+      "passing_IDs": 18,
+      "sorted_test_names_sha256": "5059ec1a40a9d918b6ad92f830dd41a9d2add822e1ea41fdbe8b58409c318d42"
+    },
+    "owner_routes": {
+      "actual_B_artifact": 18023829315,
+      "actual_XML_sha256": "ab69f3ca4897168cf492232ff3a1c67cc9e168b4d58984f0ef0798a71ad8ce94",
+      "module": "test_ai_management_routes",
+      "passing_IDs": 31,
+      "sorted_test_names_sha256": "70aa3f64366d84d2d65ab54a41780aa055d0421d937746a4ee45cdaa4e2b59ae"
+    }
+  },
+  "actual_checkout_counts": {
+    "LITERAL_B": 16,
+    "PR_MERGE_TREE_EQUIVALENT_NOT_LITERAL_B": 10
+  },
+  "all_original_attempts": 1,
+  "artifacts": [
+    {
+      "API_digest_B_head_run_and_CRC_mapping_match": true,
+      "bytes": 65425,
+      "id": 18025755097,
+      "member_count": 4,
+      "name": "release-v5-clean-clone-evidence-host-24.19.0",
+      "run": 52232491479,
+      "sha256": "0e20aed6cb5b1069f97a69c391c8b7bf5d68968025a21746eb4593c3a90ab258"
+    },
+    {
+      "API_digest_B_head_run_and_CRC_mapping_match": true,
+      "bytes": 65419,
+      "id": 18025475677,
+      "member_count": 4,
+      "name": "release-v5-clean-clone-evidence-host-20.20.2",
+      "run": 52232491479,
+      "sha256": "b485728442ab5438009c69d01df7aefd33eef9328617ab7825bc6d4250071e50"
+    },
+    {
+      "API_digest_B_head_run_and_CRC_mapping_match": true,
+      "bytes": 4096650,
+      "id": 18025136044,
+      "member_count": 2,
+      "name": "release-v5-generated-outputs-host-20.20.2",
+      "run": 52232491479,
+      "sha256": "33c7963459483a3430a95450762cfb5fa869198306395fb9f11f5c67a4780495"
+    },
+    {
+      "API_digest_B_head_run_and_CRC_mapping_match": true,
+      "bytes": 4094944,
+      "id": 18024921584,
+      "member_count": 2,
+      "name": "release-v5-generated-outputs-host-24.19.0",
+      "run": 52232491479,
+      "sha256": "ae9e72dae396838ae8a009851b53bf24551cf602db4fad512fbe8aad15205f2b"
+    },
+    {
+      "API_digest_B_head_run_and_CRC_mapping_match": true,
+      "bytes": 595,
+      "id": 18023703700,
+      "member_count": 1,
+      "name": "qoyod-payment-freshness-log",
+      "run": 52232491630,
+      "sha256": "c3cbc4828a49472aec232096bce20bb76d3b3f6ca4e404a550fd35c9a192cbfe"
+    },
+    {
+      "API_digest_B_head_run_and_CRC_mapping_match": true,
+      "bytes": 30028,
+      "id": 18023829315,
+      "member_count": 4,
+      "name": "amasi-ai-native-contracts",
+      "run": 52232491470,
+      "sha256": "bbd5bf49e9312ac554650d8441d64af94f56b48678ca611780cef198576ecab7"
+    },
+    {
+      "API_digest_B_head_run_and_CRC_mapping_match": true,
+      "bytes": 8621,
+      "id": 18025795219,
+      "member_count": 1,
+      "name": "g47-backend-095d2d174608d20581c198865b2a01f153f97cd8",
+      "run": 52232491454,
+      "sha256": "e51968703ef59c61d3dea6504ac92dde2dcc3641d6037b837b35b8240f65020d"
+    },
+    {
+      "API_digest_B_head_run_and_CRC_mapping_match": true,
+      "bytes": 2413,
+      "id": 18025505865,
+      "member_count": 1,
+      "name": "supplier-bundle-095d2d174608d20581c198865b2a01f153f97cd8",
+      "run": 52232491454,
+      "sha256": "741c0638b48d66294517db50433b3ee95f57d00b2f0300be02b354a3ff492504"
+    },
+    {
+      "API_digest_B_head_run_and_CRC_mapping_match": true,
+      "bytes": 9977,
+      "id": 18025256888,
+      "member_count": 1,
+      "name": "g47-order-cost-095d2d174608d20581c198865b2a01f153f97cd8",
+      "run": 52232491454,
+      "sha256": "75559f0f7276b96d8695b2c16cc47a7eed109e0e39dd2d675a24ab8cd2212960"
+    },
+    {
+      "API_digest_B_head_run_and_CRC_mapping_match": true,
+      "bytes": 6780,
+      "id": 18024342539,
+      "member_count": 1,
+      "name": "salla-products-projection-095d2d174608d20581c198865b2a01f153f97cd8",
+      "run": 52232491454,
+      "sha256": "c905d94cad628aa2aafcf25ae8a7c651569ce6dccb2f9c144c4d710d83121544"
+    },
+    {
+      "API_digest_B_head_run_and_CRC_mapping_match": true,
+      "bytes": 2189,
+      "id": 18023913650,
+      "member_count": 1,
+      "name": "native-inventory-095d2d174608d20581c198865b2a01f153f97cd8",
+      "run": 52232491454,
+      "sha256": "5cf3443c0178f2fcbb893821340a9db5e580fef1a3c8a0272ba56301c5c8e3af"
+    },
+    {
+      "API_digest_B_head_run_and_CRC_mapping_match": true,
+      "bytes": 8333,
+      "id": 18023913162,
+      "member_count": 1,
+      "name": "g47-frontend-095d2d174608d20581c198865b2a01f153f97cd8",
+      "run": 52232491454,
+      "sha256": "2c60953bab0f70d4ea8a26d536dd7b5241b49f8d3a87bfa84db05c494dd08732"
+    },
+    {
+      "API_digest_B_head_run_and_CRC_mapping_match": true,
+      "bytes": 131722,
+      "id": 18024414949,
+      "member_count": 1,
+      "name": "eligibility-backend-095d2d174608d20581c198865b2a01f153f97cd8",
+      "run": 52232491525,
+      "sha256": "665ed995107bb3a28e92d805061f3ee233b8543ac85d709e044da8702209cb97"
+    },
+    {
+      "API_digest_B_head_run_and_CRC_mapping_match": true,
+      "bytes": 745,
+      "id": 18025740348,
+      "member_count": 2,
+      "name": "operational-worker-results",
+      "run": 52232491540,
+      "sha256": "03a8f190969587b836bf4b66ee70ba7b3e9af0040324ff5771d100d87509a973"
+    },
+    {
+      "API_digest_B_head_run_and_CRC_mapping_match": true,
+      "bytes": 752710,
+      "id": 18025236504,
+      "member_count": 12,
+      "name": "operational-balances-browser-results",
+      "run": 52232491540,
+      "sha256": "5c580bf9fb1ad0caa56c6736ad8dbfd2b188f00862620b038eb909e5d1a8961a"
+    },
+    {
+      "API_digest_B_head_run_and_CRC_mapping_match": true,
+      "bytes": 1448814,
+      "id": 18025096230,
+      "member_count": 12,
+      "name": "inventory-purchase-browser-results",
+      "run": 52232491540,
+      "sha256": "b030918bfd8fc3e1357267322adc9949fc02a132de6857f94aad4b2fea7d26d1"
+    },
+    {
+      "API_digest_B_head_run_and_CRC_mapping_match": true,
+      "bytes": 1201143,
+      "id": 18024982010,
+      "member_count": 16,
+      "name": "simple-balances-browser-results",
+      "run": 52232491540,
+      "sha256": "e40d999544021f8da944aca237fcc8c50c1aa626242fa63b3f2d93bce1f4f421"
+    },
+    {
+      "API_digest_B_head_run_and_CRC_mapping_match": true,
+      "bytes": 176163,
+      "id": 18024599971,
+      "member_count": 6,
+      "name": "operational-backend-results",
+      "run": 52232491540,
+      "sha256": "c13b9c0666d2db589c9d841bb76937e9109b7ba7fd03e7d859e7a5cb5377edd8"
+    },
+    {
+      "API_digest_B_head_run_and_CRC_mapping_match": true,
+      "bytes": 65209,
+      "id": 18023554032,
+      "member_count": 1,
+      "name": "operational-frontend-results",
+      "run": 52232491540,
+      "sha256": "8e9f06d527e2becd55641cdd563264f49cc116f51999c7130ee80227c444f214"
+    }
+  ],
+  "check_details": [
+    {
+      "annotation_count": 0,
+      "conclusion": "skipped",
+      "id": 161524690781,
+      "name": "Emergent manual redeploy required"
+    },
+    {
+      "annotation_count": 0,
+      "conclusion": "success",
+      "id": 161524182584,
+      "name": "CodeQL"
+    },
+    {
+      "annotation_count": 1,
+      "conclusion": "success",
+      "id": 161523705950,
+      "name": "Emergent Host Node 20.20.2 clean-clone adapter rehearsal"
+    },
+    {
+      "annotation_count": 1,
+      "conclusion": "success",
+      "id": 161523705929,
+      "name": "Emergent Host Node 24.19.0 clean-clone adapter rehearsal"
+    },
+    {
+      "annotation_count": 0,
+      "conclusion": "skipped",
+      "id": 161523527413,
+      "name": "Backend settings and zero-write regressions"
+    },
+    {
+      "annotation_count": 0,
+      "conclusion": "skipped",
+      "id": 161523526867,
+      "name": "Frontend Snapchat settings tests and build"
+    },
+    {
+      "annotation_count": 0,
+      "conclusion": "skipped",
+      "id": 161523405457,
+      "name": "Publication frontend and existing media flow"
+    },
+    {
+      "annotation_count": 0,
+      "conclusion": "skipped",
+      "id": 161523405337,
+      "name": "Publication backend and existing write guards"
+    },
+    {
+      "annotation_count": 0,
+      "conclusion": "skipped",
+      "id": 161523265546,
+      "name": "reviewed-candidate"
+    },
+    {
+      "annotation_count": 1,
+      "conclusion": "success",
+      "id": 161523263321,
+      "name": "Canonical worker excludes operational balance jobs"
+    },
+    {
+      "annotation_count": 1,
+      "conclusion": "success",
+      "id": 161523263285,
+      "name": "Operational Balance Backend"
+    },
+    {
+      "annotation_count": 1,
+      "conclusion": "success",
+      "id": 161523263238,
+      "name": "Operational Balance Frontend"
+    },
+    {
+      "annotation_count": 1,
+      "conclusion": "success",
+      "id": 161523263164,
+      "name": "Fail-closed settings and multi-account scope guard"
+    },
+    {
+      "annotation_count": 1,
+      "conclusion": "success",
+      "id": 161523263104,
+      "name": "google-read-write-boundary"
+    },
+    {
+      "annotation_count": 1,
+      "conclusion": "success",
+      "id": 161523263102,
+      "name": "G47 purchase and receiving UI tests and build"
+    },
+    {
+      "annotation_count": 1,
+      "conclusion": "success",
+      "id": 161523263068,
+      "name": "Host Node 24.19.0 engine and dispatcher contract"
+    },
+    {
+      "annotation_count": 1,
+      "conclusion": "success",
+      "id": 161523263031,
+      "name": "Frontend dependency and CSP checks"
+    },
+    {
+      "annotation_count": 1,
+      "conclusion": "success",
+      "id": 161523262994,
+      "name": "products-boundary"
+    },
+    {
+      "annotation_count": 1,
+      "conclusion": "success",
+      "id": 161523262974,
+      "name": "Backend preflight"
+    },
+    {
+      "annotation_count": 1,
+      "conclusion": "success",
+      "id": 161523262960,
+      "name": "backend-unit"
+    },
+    {
+      "annotation_count": 1,
+      "conclusion": "success",
+      "id": 161523262955,
+      "name": "Operational balances browser, mobile and visibility acceptance"
+    },
+    {
+      "annotation_count": 1,
+      "conclusion": "success",
+      "id": 161523262940,
+      "name": "Frontend build"
+    },
+    {
+      "annotation_count": 1,
+      "conclusion": "success",
+      "id": 161523262781,
+      "name": "Stock eligibility, reservation and consumption on isolated Mongo"
+    },
+    {
+      "annotation_count": 1,
+      "conclusion": "success",
+      "id": 161523262750,
+      "name": "G47 real Mongo purchase, payment, opening and component lifecycle"
+    },
+    {
+      "annotation_count": 1,
+      "conclusion": "success",
+      "id": 161523262699,
+      "name": "Backend security contracts"
+    },
+    {
+      "annotation_count": 1,
+      "conclusion": "success",
+      "id": 161523262652,
+      "name": "read-only-boundary"
+    },
+    {
+      "annotation_count": 1,
+      "conclusion": "success",
+      "id": 161523262625,
+      "name": "backend"
+    },
+    {
+      "annotation_count": 1,
+      "conclusion": "success",
+      "id": 161523262598,
+      "name": "Host Node 20.20.2 engine and dispatcher contract"
+    },
+    {
+      "annotation_count": 1,
+      "conclusion": "success",
+      "id": 161523262546,
+      "name": "native-contracts"
+    },
+    {
+      "annotation_count": 2,
+      "conclusion": "success",
+      "id": 161523262483,
+      "name": "CodeQL (javascript-typescript)"
+    },
+    {
+      "annotation_count": 1,
+      "conclusion": "success",
+      "id": 161523262324,
+      "name": "scope"
+    },
+    {
+      "annotation_count": 1,
+      "conclusion": "success",
+      "id": 161523262267,
+      "name": "frontend"
+    },
+    {
+      "annotation_count": 2,
+      "conclusion": "success",
+      "id": 161523262132,
+      "name": "CodeQL (python)"
+    }
+  ],
+  "checkout_commit_API_bindings": {
+    "095d2d174608d20581c198865b2a01f153f97cd8": {
+      "original_API_sha256": "46be0d80c284c00a783d3f5092a5ebc4736eb4880b25dd9d87b5893db94cc466",
+      "parents": [
+        "1406e1c0a6c762122e64a8628f1acea51a9ac97c"
+      ],
+      "tree": "057b381ec56f89b7b81a45fe404f37870b64816d"
+    },
+    "adc24aa0e670c307d0116c1febad32b949de9c02": {
+      "original_API_sha256": "fe15ccaf7f0fed60e5675838acc3be54a4df98b1306833e6a70299c9518f4608",
+      "parents": [
+        "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+        "095d2d174608d20581c198865b2a01f153f97cd8"
+      ],
+      "tree": "057b381ec56f89b7b81a45fe404f37870b64816d"
+    }
+  },
+  "checkout_rows": [
+    {
+      "actual_checkout": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "head": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "job": 161523262598,
+      "name": "Host Node 20.20.2 engine and dispatcher contract",
+      "observation": {
+        "command_line": 123,
+        "commit": "095d2d174608d20581c198865b2a01f153f97cd8",
+        "value_line": 124
+      },
+      "qualification": "LITERAL_B",
+      "raw_log_sha256": "60b8837590052140e62db7c672ad4eee6d457d8abd551b93e1c097c490bdead3",
+      "run": 52232491479,
+      "tree": "057b381ec56f89b7b81a45fe404f37870b64816d"
+    },
+    {
+      "actual_checkout": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "head": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "job": 161523262940,
+      "name": "Frontend build",
+      "observation": {
+        "command_line": 3368,
+        "commit": "095d2d174608d20581c198865b2a01f153f97cd8",
+        "value_line": 3369
+      },
+      "qualification": "LITERAL_B",
+      "raw_log_sha256": "e11d21ebf6ed5c135e4673aa1519413d61a57d16943a5c12fb2fc451305de595",
+      "run": 52232491479,
+      "tree": "057b381ec56f89b7b81a45fe404f37870b64816d"
+    },
+    {
+      "actual_checkout": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "head": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "job": 161523262974,
+      "name": "Backend preflight",
+      "observation": {
+        "command_line": 124,
+        "commit": "095d2d174608d20581c198865b2a01f153f97cd8",
+        "value_line": 125
+      },
+      "qualification": "LITERAL_B",
+      "raw_log_sha256": "37edee5af4b062005b9814c14af18c489b8bb6995cf234d270f05af822f49f3d",
+      "run": 52232491479,
+      "tree": "057b381ec56f89b7b81a45fe404f37870b64816d"
+    },
+    {
+      "actual_checkout": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "head": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "job": 161523263068,
+      "name": "Host Node 24.19.0 engine and dispatcher contract",
+      "observation": {
+        "command_line": 123,
+        "commit": "095d2d174608d20581c198865b2a01f153f97cd8",
+        "value_line": 124
+      },
+      "qualification": "LITERAL_B",
+      "raw_log_sha256": "da3d9bf6f6ef14b7918fc57819eefd0a365194dd38c9fd779eb0fcd8f8e9c1cf",
+      "run": 52232491479,
+      "tree": "057b381ec56f89b7b81a45fe404f37870b64816d"
+    },
+    {
+      "actual_checkout": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "head": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "job": 161523705929,
+      "name": "Emergent Host Node 24.19.0 clean-clone adapter rehearsal",
+      "observation": {
+        "command_line": 3369,
+        "commit": "095d2d174608d20581c198865b2a01f153f97cd8",
+        "value_line": 3370
+      },
+      "qualification": "LITERAL_B",
+      "raw_log_sha256": "7dc0ec816b6bd082f21de8147c9d3ca42377aa6faa48b92f8c794decc24e0197",
+      "run": 52232491479,
+      "tree": "057b381ec56f89b7b81a45fe404f37870b64816d"
+    },
+    {
+      "actual_checkout": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "head": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "job": 161523705950,
+      "name": "Emergent Host Node 20.20.2 clean-clone adapter rehearsal",
+      "observation": {
+        "command_line": 3369,
+        "commit": "095d2d174608d20581c198865b2a01f153f97cd8",
+        "value_line": 3370
+      },
+      "qualification": "LITERAL_B",
+      "raw_log_sha256": "886487e4486e9da25ec7f4765cedb0e64b7b38cda6d73fddc94a6e73edf2dd1d",
+      "run": 52232491479,
+      "tree": "057b381ec56f89b7b81a45fe404f37870b64816d"
+    },
+    {
+      "actual_checkout": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "head": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "job": 161523262699,
+      "name": "Backend security contracts",
+      "observation": {
+        "command_line": 126,
+        "commit": "095d2d174608d20581c198865b2a01f153f97cd8",
+        "value_line": 127
+      },
+      "qualification": "LITERAL_B",
+      "raw_log_sha256": "6636b26b9aa61bb9f76ae1607821a0ac6b7dc14c66aab900349175cea1276110",
+      "run": 52232491460,
+      "tree": "057b381ec56f89b7b81a45fe404f37870b64816d"
+    },
+    {
+      "actual_checkout": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "head": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "job": 161523263031,
+      "name": "Frontend dependency and CSP checks",
+      "observation": {
+        "command_line": 122,
+        "commit": "095d2d174608d20581c198865b2a01f153f97cd8",
+        "value_line": 123
+      },
+      "qualification": "LITERAL_B",
+      "raw_log_sha256": "7a9ebce3a6537d34824891c7867bf9438ea8a299e7c46f5d4bee4dccbd6c561d",
+      "run": 52232491460,
+      "tree": "057b381ec56f89b7b81a45fe404f37870b64816d"
+    },
+    {
+      "actual_checkout": "adc24aa0e670c307d0116c1febad32b949de9c02",
+      "head": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "job": 161523262324,
+      "name": "scope",
+      "observation": {
+        "command_line": 3361,
+        "commit": "adc24aa0e670c307d0116c1febad32b949de9c02",
+        "value_line": 3362
+      },
+      "qualification": "PR_MERGE_TREE_EQUIVALENT_NOT_LITERAL_B",
+      "raw_log_sha256": "6078160df61d469582b063827967ca6fed66fa308e28139ce850e6185f1c6f71",
+      "run": 52232491435,
+      "tree": "057b381ec56f89b7b81a45fe404f37870b64816d"
+    },
+    {
+      "actual_checkout": "adc24aa0e670c307d0116c1febad32b949de9c02",
+      "head": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "job": 161523263164,
+      "name": "Fail-closed settings and multi-account scope guard",
+      "observation": {
+        "command_line": 3361,
+        "commit": "adc24aa0e670c307d0116c1febad32b949de9c02",
+        "value_line": 3362
+      },
+      "qualification": "PR_MERGE_TREE_EQUIVALENT_NOT_LITERAL_B",
+      "raw_log_sha256": "9c69fcd6cd325893174cdc88f6e603c407a52be50b387f4e2b35d445fd16ce00",
+      "run": 52232491485,
+      "tree": "057b381ec56f89b7b81a45fe404f37870b64816d"
+    },
+    {
+      "actual_checkout": "adc24aa0e670c307d0116c1febad32b949de9c02",
+      "head": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "job": 161523262960,
+      "name": "backend-unit",
+      "observation": {
+        "command_line": 123,
+        "commit": "adc24aa0e670c307d0116c1febad32b949de9c02",
+        "value_line": 124
+      },
+      "qualification": "PR_MERGE_TREE_EQUIVALENT_NOT_LITERAL_B",
+      "raw_log_sha256": "9e05eade74300d75d11b16ba25a78ba65989b24fcabf863cd7538f3f8b702b73",
+      "run": 52232491630,
+      "tree": "057b381ec56f89b7b81a45fe404f37870b64816d"
+    },
+    {
+      "actual_checkout": "adc24aa0e670c307d0116c1febad32b949de9c02",
+      "head": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "job": 161523262267,
+      "name": "frontend",
+      "observation": {
+        "command_line": 121,
+        "commit": "adc24aa0e670c307d0116c1febad32b949de9c02",
+        "value_line": 122
+      },
+      "qualification": "PR_MERGE_TREE_EQUIVALENT_NOT_LITERAL_B",
+      "raw_log_sha256": "639727dade3947afd7f903e21d83603071fda847985bdbcc7f04aa9287aabfb8",
+      "run": 52232491481,
+      "tree": "057b381ec56f89b7b81a45fe404f37870b64816d"
+    },
+    {
+      "actual_checkout": "adc24aa0e670c307d0116c1febad32b949de9c02",
+      "head": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "job": 161523262625,
+      "name": "backend",
+      "observation": {
+        "command_line": 125,
+        "commit": "adc24aa0e670c307d0116c1febad32b949de9c02",
+        "value_line": 126
+      },
+      "qualification": "PR_MERGE_TREE_EQUIVALENT_NOT_LITERAL_B",
+      "raw_log_sha256": "ae489ec18ebcce051c8752a7627c2daf7a74c407144e8cca79d505dd183fb86d",
+      "run": 52232491481,
+      "tree": "057b381ec56f89b7b81a45fe404f37870b64816d"
+    },
+    {
+      "actual_checkout": "adc24aa0e670c307d0116c1febad32b949de9c02",
+      "head": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "job": 161523262652,
+      "name": "read-only-boundary",
+      "observation": {
+        "command_line": 121,
+        "commit": "adc24aa0e670c307d0116c1febad32b949de9c02",
+        "value_line": 122
+      },
+      "qualification": "PR_MERGE_TREE_EQUIVALENT_NOT_LITERAL_B",
+      "raw_log_sha256": "5e38c5b9939c5a1c8b903bc38fc85ba36e933b3768d0e667d02af7227b0fa336",
+      "run": 52232491520,
+      "tree": "057b381ec56f89b7b81a45fe404f37870b64816d"
+    },
+    {
+      "actual_checkout": "adc24aa0e670c307d0116c1febad32b949de9c02",
+      "head": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "job": 161523262994,
+      "name": "products-boundary",
+      "observation": {
+        "command_line": 121,
+        "commit": "adc24aa0e670c307d0116c1febad32b949de9c02",
+        "value_line": 122
+      },
+      "qualification": "PR_MERGE_TREE_EQUIVALENT_NOT_LITERAL_B",
+      "raw_log_sha256": "1e7574069b12a5725b879cd0250fb0c48c01c9e82bba9aff57bf857009ac6d54",
+      "run": 52232491520,
+      "tree": "057b381ec56f89b7b81a45fe404f37870b64816d"
+    },
+    {
+      "actual_checkout": "adc24aa0e670c307d0116c1febad32b949de9c02",
+      "head": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "job": 161523263104,
+      "name": "google-read-write-boundary",
+      "observation": {
+        "command_line": 201,
+        "commit": "adc24aa0e670c307d0116c1febad32b949de9c02",
+        "value_line": 202
+      },
+      "qualification": "PR_MERGE_TREE_EQUIVALENT_NOT_LITERAL_B",
+      "raw_log_sha256": "0b04a6afe16f9e2051a471a7e9f22ae3de041c903611558ec6c16af9a15caa33",
+      "run": 52232491520,
+      "tree": "057b381ec56f89b7b81a45fe404f37870b64816d"
+    },
+    {
+      "actual_checkout": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "head": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "job": 161523262546,
+      "name": "native-contracts",
+      "observation": {
+        "command_line": 130,
+        "commit": "095d2d174608d20581c198865b2a01f153f97cd8",
+        "value_line": 131
+      },
+      "qualification": "LITERAL_B",
+      "raw_log_sha256": "942d5628712bcd9340280f982937d270d0fa5c7bcb63cd64852dfd8c46a0a00a",
+      "run": 52232491470,
+      "tree": "057b381ec56f89b7b81a45fe404f37870b64816d"
+    },
+    {
+      "actual_checkout": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "head": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "job": 161523262750,
+      "name": "G47 real Mongo purchase, payment, opening and component lifecycle",
+      "observation": {
+        "command_line": 127,
+        "commit": "095d2d174608d20581c198865b2a01f153f97cd8",
+        "value_line": 128
+      },
+      "qualification": "LITERAL_B",
+      "raw_log_sha256": "c19ff87daffa8dc0c90055df43b1d983d08aa5b45bce579e7ed9ed673010433e",
+      "run": 52232491454,
+      "tree": "057b381ec56f89b7b81a45fe404f37870b64816d"
+    },
+    {
+      "actual_checkout": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "head": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "job": 161523263102,
+      "name": "G47 purchase and receiving UI tests and build",
+      "observation": {
+        "command_line": 123,
+        "commit": "095d2d174608d20581c198865b2a01f153f97cd8",
+        "value_line": 124
+      },
+      "qualification": "LITERAL_B",
+      "raw_log_sha256": "1c51804111dca08392beeb4b0b41a8cf136e092209491139772c167dc96ed880",
+      "run": 52232491454,
+      "tree": "057b381ec56f89b7b81a45fe404f37870b64816d"
+    },
+    {
+      "actual_checkout": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "head": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "job": 161523262781,
+      "name": "Stock eligibility, reservation and consumption on isolated Mongo",
+      "observation": {
+        "command_line": 130,
+        "commit": "095d2d174608d20581c198865b2a01f153f97cd8",
+        "value_line": 131
+      },
+      "qualification": "LITERAL_B",
+      "raw_log_sha256": "e445a73d56d20fbd6c95a7468838d4d51aa1c4bd9b21799bbc8ac549613908ad",
+      "run": 52232491525,
+      "tree": "057b381ec56f89b7b81a45fe404f37870b64816d"
+    },
+    {
+      "actual_checkout": "adc24aa0e670c307d0116c1febad32b949de9c02",
+      "head": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "job": 161523262132,
+      "name": "CodeQL (python)",
+      "observation": {
+        "command_line": 123,
+        "commit": "adc24aa0e670c307d0116c1febad32b949de9c02",
+        "value_line": 124
+      },
+      "qualification": "PR_MERGE_TREE_EQUIVALENT_NOT_LITERAL_B",
+      "raw_log_sha256": "8eb7a36fb7967c9a876e95a4e37c7ed42e0cc09de41549b0d1e25bd265a217f9",
+      "run": 52232491487,
+      "tree": "057b381ec56f89b7b81a45fe404f37870b64816d"
+    },
+    {
+      "actual_checkout": "adc24aa0e670c307d0116c1febad32b949de9c02",
+      "head": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "job": 161523262483,
+      "name": "CodeQL (javascript-typescript)",
+      "observation": {
+        "command_line": 123,
+        "commit": "adc24aa0e670c307d0116c1febad32b949de9c02",
+        "value_line": 124
+      },
+      "qualification": "PR_MERGE_TREE_EQUIVALENT_NOT_LITERAL_B",
+      "raw_log_sha256": "ef9a5f6e853795eb044739cbf1d9b4d1ad1ae05e74806ab359ccf25d9e42afc5",
+      "run": 52232491487,
+      "tree": "057b381ec56f89b7b81a45fe404f37870b64816d"
+    },
+    {
+      "actual_checkout": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "head": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "job": 161523262955,
+      "name": "Operational balances browser, mobile and visibility acceptance",
+      "observation": {
+        "command_line": 127,
+        "commit": "095d2d174608d20581c198865b2a01f153f97cd8",
+        "value_line": 128
+      },
+      "qualification": "LITERAL_B",
+      "raw_log_sha256": "856ce42cb8f1974a9f9aa0aabe70b52004e0d9aa85f9ca2104f3a96767fa87a2",
+      "run": 52232491540,
+      "tree": "057b381ec56f89b7b81a45fe404f37870b64816d"
+    },
+    {
+      "actual_checkout": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "head": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "job": 161523263238,
+      "name": "Operational Balance Frontend",
+      "observation": {
+        "command_line": 125,
+        "commit": "095d2d174608d20581c198865b2a01f153f97cd8",
+        "value_line": 126
+      },
+      "qualification": "LITERAL_B",
+      "raw_log_sha256": "2dd48736f7c397ca08c5e027bbe90cad07ba8711a45e93c9e6427821c26a86d8",
+      "run": 52232491540,
+      "tree": "057b381ec56f89b7b81a45fe404f37870b64816d"
+    },
+    {
+      "actual_checkout": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "head": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "job": 161523263285,
+      "name": "Operational Balance Backend",
+      "observation": {
+        "command_line": 129,
+        "commit": "095d2d174608d20581c198865b2a01f153f97cd8",
+        "value_line": 130
+      },
+      "qualification": "LITERAL_B",
+      "raw_log_sha256": "4e983dae30d4a598af6cb50cadd29d80d86bf1ac7207dbac8916c8c8c6cd16cb",
+      "run": 52232491540,
+      "tree": "057b381ec56f89b7b81a45fe404f37870b64816d"
+    },
+    {
+      "actual_checkout": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "head": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "job": 161523263321,
+      "name": "Canonical worker excludes operational balance jobs",
+      "observation": {
+        "command_line": 129,
+        "commit": "095d2d174608d20581c198865b2a01f153f97cd8",
+        "value_line": 130
+      },
+      "qualification": "LITERAL_B",
+      "raw_log_sha256": "09beca3c4255f6ca2296bb8210c7f2698a7124c68b492fbd75235a91bdeba783",
+      "run": 52232491540,
+      "tree": "057b381ec56f89b7b81a45fe404f37870b64816d"
+    }
+  ],
+  "checks": {
+    "skipped": 6,
+    "success": 27
+  },
+  "collector_manifest_sha256": "cca64d527f1e31ec161b06e9bb560c26d2ed8ee24958a70c94b129e73da2e5da",
+  "collector_report_sha256": "b3fa1f539ff3ea72033ffc75635b42606ae55e989acdda8bb12a9332a0a7ec94",
+  "created_utc": "2026-12-28T06:09:32.648231+00:00",
+  "expected_native_IDs": {
+    "source": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+    "source_NATIVE_COVERAGE_sha256": "a4a0b99b3e91b2df30bd27bf409915542052efcf30e73ae75bd2b3139cc35f13",
+    "use": "Expected ID contract only; all execution states proved by fresh current B artifact"
+  },
+  "extra_CodeQL_aggregate": {
+    "annotations": 0,
+    "conclusion": "success",
+    "id": 161524182584
+  },
+  "frontend_test_results": [
+    {
+      "artifact_id": 18023913162,
+      "member": "g47-frontend.json",
+      "numPassedTests": 242,
+      "numPendingTests": 0,
+      "sha256": "148f7baadd350a4b9009c127a37afa8b66090c7cb70b2a06b45605657d740ac9",
+      "success": true
+    },
+    {
+      "artifact_id": 18023554032,
+      "member": "operational-frontend.json",
+      "numPassedTests": 2025,
+      "numPendingTests": 0,
+      "sha256": "1fb385884251d714bad511ee3db41e23e2f13b13b6f77da0f8fc3fae8322dbee",
+      "success": true
+    }
+  ],
+  "jobs": {
+    "skipped": 6,
+    "success": 26
+  },
+  "new75_subsets": [
+    {
+      "actual_current_B_PASS_cases": 17,
+      "current_B_and_A4_bytes_equal": true,
+      "current_test_sha256": "6d1293c2e44ff3c8cc1541e17fd015bbe70bd6da983e2b754677a8aef43b1d66",
+      "module": "backend/tests/test_mezan_mcp_ads_decision_marketing.py",
+      "new_definition_names": [
+        "test_r2_attribution_gaps_keep_known_facts_without_final_campaign_profit",
+        "test_r2_complete_attribution_preserves_known_and_true_empty_results",
+        "test_r2_missing_campaign_fx_does_not_invent_an_exchange_rate",
+        "test_r2_unresolved_attribution_keeps_campaign_financial_row_unknown",
+        "test_r2_unresolved_empty_entity_bucket_does_not_zero_fill_financial_facts"
+      ],
+      "old_definition_bodies_unchanged": 29,
+      "static_literal_cases": 17,
+      "subsets": {}
+    },
+    {
+      "actual_current_B_PASS_cases": 58,
+      "current_B_and_A4_bytes_equal": true,
+      "current_test_sha256": "4be39b143d403022896e86d718f1d33da4d7f8211bcc0de99253c7b938389c0b",
+      "module": "backend/tests/test_mezan_mcp_ai_ads_authority.py",
+      "new_definition_names": [
+        "test_combined_complete_witness_cas_miss_then_expiry_never_claims_or_refunds",
+        "test_combined_expiry_after_real_cas_and_concurrent_witness_loss_retains_uncertainty",
+        "test_combined_missing_witness_and_clock_boundary_preserve_reserved_claim",
+        "test_native_hook_clock_boundary_denies_after_await",
+        "test_native_hook_clock_boundary_keeps_explicit_test_time",
+        "test_stored_budget_proof_absent_current_evidence_still_blocks_reservation",
+        "test_stored_budget_proof_complete_native_integer_witness_keeps_dispatch",
+        "test_stored_budget_proof_missing_field_denies_before_dispatch_cas"
+      ],
+      "old_definition_bodies_unchanged": 26,
+      "static_literal_cases": 58,
+      "subsets": {
+        "clock": 24,
+        "joint": 21,
+        "witness": 13
+      }
+    }
+  ],
+  "performance_samples": {
+    "operational-demand-read-benchmark.json": {
+      "artifact_id": 18024599971,
+      "cold_home_ms": 1369.3765559999065,
+      "qualification": "Original synthetic CI sample only, not production performance",
+      "sha256": "e947cca5cb82a4e800bbe241aae69ab5d5cae7acebf6724fd3fb5b3c4ce43a3c",
+      "target_flags": {
+        "first_useful_target_met": true,
+        "health_equivalent_target_met": true,
+        "ready_target_met": true,
+        "staff_bootstrap_target_met": true
+      }
+    },
+    "operational-demand-register-benchmark.json": {
+      "artifact_id": 18024599971,
+      "financial_results_equal": true,
+      "qualification": "Original synthetic CI sample only",
+      "report_reduction_fraction": 0.95,
+      "sha256": "8cdb561bdc94ee55aaebe8f1d2acfdf9f5606254855451391eaaaf0aa20c1bbe",
+      "source_unchanged": true
+    }
+  },
+  "qualifications": [
+    "13 exact-head triggered workflows, not all repository workflows or prior22 cohort.",
+    "20390 passing XML testcase observations are repeated contexts, not unique global tests or global zero-skip; quiet104 and29 skips and6 skipped jobs retained.",
+    "No local repository imports/tests/builds/loaders, no new Actions GET/dispatch/rerun/cancel, no native shared Code/Cloud/live/deploy acceptance.",
+    "SourceA4 identity differs from operational B checkout;10 original PRmerge checkouts are only full-tree-equivalent, never called literal B.",
+    "Prior source/native IDs were expectations only; fresh B artifact proves all237 IDs and75 new subsets, which are not added to totals.",
+    "CodeQL aggregate annotations0; language-job deprecation warnings remain separate.",
+    "STATUS in sealed ZIP is continuity snapshot; later mutable external STATUS does not overwrite original sealed member evidence."
+  ],
+  "quiet_skipped_contexts": [
+    {
+      "enclosing_command": [
+        "2026-12-28T05:34:51.5142746Z ##[group]Run python -m pytest --noconftest -q \\",
+        "2026-12-28T05:34:51.5142994Z python -m pytest --noconftest -q \\",
+        "2026-12-28T05:34:51.5143189Z   backend/tests/test_sensitive_logging.py \\",
+        "2026-12-28T05:34:51.5143409Z   backend/tests/test_meta_native_integrations_v2.py \\",
+        "2026-12-28T05:34:51.5143631Z   backend/tests/test_meta_native_reporting.py \\",
+        "2026-12-28T05:34:51.5143982Z   backend/tests/test_meta_management_readiness.py \\",
+        "2026-12-28T05:34:51.5144377Z   backend/tests/test_meta_campaign_management.py \\",
+        "2026-12-28T05:34:51.5144899Z   backend/tests/test_tiktok_creator_accounts.py::test_callback_access_logging_redacts_codes_without_removing_other_requests"
+      ],
+      "group_command_line": 994,
+      "job": 161523262699,
+      "line": 1017,
+      "name": "Backend security contracts",
+      "passed": 57,
+      "per_node_XML_for_skips": false,
+      "raw_log_sha256": "6636b26b9aa61bb9f76ae1607821a0ac6b7dc14c66aab900349175cea1276110",
+      "skipped": 104
+    },
+    {
+      "enclosing_command": [
+        "2026-12-28T05:34:03.7989718Z ##[group]Run python -m pytest -q --tb=short backend/tests/test_mezan_mcp_snapchat.py backend/tests/test_mezan_mcp_snapchat_video.py backend/tests/test_snapchat_public_profile_access.py backend/tests/test_snapchat_ad_product_search.py backend/tests/test_snapchat_inventory_product_identity.py backend/tests/test_snapchat_decision_metrics_v1.py backend/tests/test_snapchat_media_upload.py backend/tests/test_snapchat_campaign_publication.py backend/tests/test_snapchat_campaign_management_v1.py backend/tests/test_snapchat_management_execution_hardening_v1.py backend/tests/test_snapchat_management_safety_regressions_v1.py backend/tests/test_snapchat_entity_settings_v1.py backend/tests/test_snapchat_native_integrations_v2.py backend/tests/test_snapchat_refresh_token_rotation_race.py backend/tests/test_mezan_mcp_gateway.py backend/tests/test_mezan_mcp_google_ads.py backend/tests/test_mezan_mcp_google_ads_write.py",
+        "2026-12-28T05:34:03.7994372Z python -m pytest -q --tb=short backend/tests/test_mezan_mcp_snapchat.py backend/tests/test_mezan_mcp_snapchat_video.py backend/tests/test_snapchat_public_profile_access.py backend/tests/test_snapchat_ad_product_search.py backend/tests/test_snapchat_inventory_product_identity.py backend/tests/test_snapchat_decision_metrics_v1.py backend/tests/test_snapchat_media_upload.py backend/tests/test_snapchat_campaign_publication.py backend/tests/test_snapchat_campaign_management_v1.py backend/tests/test_snapchat_management_execution_hardening_v1.py backend/tests/test_snapchat_management_safety_regressions_v1.py backend/tests/test_snapchat_entity_settings_v1.py backend/tests/test_snapchat_native_integrations_v2.py backend/tests/test_snapchat_refresh_token_rotation_race.py backend/tests/test_mezan_mcp_gateway.py backend/tests/test_mezan_mcp_google_ads.py backend/tests/test_mezan_mcp_google_ads_write.py"
+      ],
+      "group_command_line": 351,
+      "job": 161523262625,
+      "line": 393,
+      "name": "backend",
+      "passed": 481,
+      "per_node_XML_for_skips": false,
+      "raw_log_sha256": "ae489ec18ebcce051c8752a7627c2daf7a74c407144e8cca79d505dd183fb86d",
+      "skipped": 29
+    }
+  ],
+  "raw_archive": {
+    "all_hashes_sizes_names_and_CRC_pass": true,
+    "bytes": 35888427,
+    "manifest_rows": 917,
+    "members": 918,
+    "sha256": "81db08d2f488c94fbd694d722a45742e6d09593c8bfa8d4f45a16660545a475b"
+  },
+  "required4_names_and_success": [
+    "Frontend dependency and CSP checks",
+    "Backend preflight",
+    "Frontend build",
+    "Backend security contracts"
+  ],
+  "result": "QUALIFIED_PASS_EXACT_B095_ORIGINAL_TRIGGERED_CI_ONLY",
+  "run_log_archives": [
+    {
+      "all_CRC_mapping_and_successful_job_log_bytes_match": true,
+      "attempt": 1,
+      "bytes": 1339559,
+      "members": 96,
+      "run": 52232491479,
+      "sha256": "c52a385f904294abfc2d635e846ea672b7b79cda70b42fbc1d9426c92d640f18"
+    },
+    {
+      "all_CRC_mapping_and_successful_job_log_bytes_match": true,
+      "attempt": 1,
+      "bytes": 356399,
+      "members": 34,
+      "run": 52232491460,
+      "sha256": "543c6c60600b64de95d6231918d22508ef71018b51ada074914bcb0e2223c444"
+    },
+    {
+      "all_CRC_mapping_and_successful_job_log_bytes_match": true,
+      "attempt": 1,
+      "bytes": 136594,
+      "members": 7,
+      "run": 52232491435,
+      "sha256": "a29edc7af19a28683f9f5c7f2259403cf0daf91857059b57f9581217d5347e7b"
+    },
+    {
+      "all_CRC_mapping_and_successful_job_log_bytes_match": true,
+      "attempt": 1,
+      "bytes": 145977,
+      "members": 7,
+      "run": 52232491485,
+      "sha256": "ea251285341bc857155eb0fd1ef2d992b2ffa39918b2dbf59317366717fd2c02"
+    },
+    {
+      "all_CRC_mapping_and_successful_job_log_bytes_match": true,
+      "attempt": 1,
+      "bytes": 15995,
+      "members": 12,
+      "run": 52232491630,
+      "sha256": "aa580eee8783043e4d5c32997cee865968685e203552e09f1e3b584a581fc4c8"
+    },
+    {
+      "all_CRC_mapping_and_successful_job_log_bytes_match": true,
+      "attempt": 1,
+      "bytes": 38757,
+      "members": 22,
+      "run": 52232491481,
+      "sha256": "607231fde336485d6e25055897b48a8137bc992a2dc210fc5353d2e7afd337f4"
+    },
+    {
+      "all_CRC_mapping_and_successful_job_log_bytes_match": true,
+      "attempt": 1,
+      "bytes": 483475,
+      "members": 35,
+      "run": 52232491520,
+      "sha256": "695b4fd02926bcdb87d87160104ed9eed13fda8c874c3ae17885e31302083218"
+    },
+    {
+      "all_CRC_mapping_and_successful_job_log_bytes_match": true,
+      "attempt": 1,
+      "bytes": 33471,
+      "members": 16,
+      "run": 52232491470,
+      "sha256": "f9e2c2a269eb005261ab64b31e2a7eeab7f63fb89478d38f7118e4db0a217801"
+    },
+    {
+      "all_CRC_mapping_and_successful_job_log_bytes_match": true,
+      "attempt": 1,
+      "bytes": 100917,
+      "members": 43,
+      "run": 52232491454,
+      "sha256": "dd22352b70d48bf156588ae41f682e6344ff3267a08a52c7ef62ccd511295c24"
+    },
+    {
+      "all_CRC_mapping_and_successful_job_log_bytes_match": true,
+      "attempt": 1,
+      "bytes": 35357,
+      "members": 15,
+      "run": 52232491525,
+      "sha256": "eb01597ecb5a350283935d6fe097d7888967213359711dbd4f4d190f1f4e6a42"
+    },
+    {
+      "all_CRC_mapping_and_successful_job_log_bytes_match": true,
+      "attempt": 1,
+      "bytes": 438974,
+      "members": 22,
+      "run": 52232491487,
+      "sha256": "216460a4825550aa4a4ff1e6bf23aa0d317109ccf3c61095aa207cac5de86b5c"
+    },
+    {
+      "all_CRC_mapping_and_successful_job_log_bytes_match": true,
+      "attempt": 1,
+      "bytes": 173209,
+      "members": 61,
+      "run": 52232491540,
+      "sha256": "306f110aaa793866727241d245aea7a147ddb6931309f95c8414828020dc9830"
+    }
+  ],
+  "same_B_Host_layer": {
+    "all_current_four_artifact_and_two_log_hashes_match_previously_independently_reviewed_current_B_bytes": true,
+    "independent_review_commit": "bec8659a83057cfd533e230170112fc5a323aa3d",
+    "no_repeated_tar_or_package_execution": true,
+    "proof_sha256": "5f9438b19684573c3b6e172434e57e2693c4ad3d6b1ff897911e28c1f4a37ea6"
+  },
+  "skipped_jobs": [
+    {
+      "conclusion": "skipped",
+      "id": 161524690781,
+      "name": "Emergent manual redeploy required",
+      "run": 52232491479,
+      "steps": 0
+    },
+    {
+      "conclusion": "skipped",
+      "id": 161523265546,
+      "name": "reviewed-candidate",
+      "run": 52232491527,
+      "steps": 0
+    },
+    {
+      "conclusion": "skipped",
+      "id": 161523405337,
+      "name": "Publication backend and existing write guards",
+      "run": 52232491435,
+      "steps": 0
+    },
+    {
+      "conclusion": "skipped",
+      "id": 161523405457,
+      "name": "Publication frontend and existing media flow",
+      "run": 52232491435,
+      "steps": 0
+    },
+    {
+      "conclusion": "skipped",
+      "id": 161523526867,
+      "name": "Frontend Snapchat settings tests and build",
+      "run": 52232491485,
+      "steps": 0
+    },
+    {
+      "conclusion": "skipped",
+      "id": 161523527413,
+      "name": "Backend settings and zero-write regressions",
+      "run": 52232491485,
+      "steps": 0
+    }
+  ],
+  "source_A4": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+  "source_J": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "source_artifact_text_refs": [
+    {
+      "actual_source": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "actual_tree": "057b381ec56f89b7b81a45fe404f37870b64816d",
+      "artifact_id": 18025740348,
+      "member": "operational-worker-source.txt",
+      "sha256": "4a01c4a947019e3ba319c6ad13cd8fe83758b3b39c9c17ce44d72b615105db2c"
+    },
+    {
+      "actual_source": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "actual_tree": "057b381ec56f89b7b81a45fe404f37870b64816d",
+      "artifact_id": 18025236504,
+      "member": "git-source.txt",
+      "sha256": "4a01c4a947019e3ba319c6ad13cd8fe83758b3b39c9c17ce44d72b615105db2c"
+    },
+    {
+      "actual_source": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "actual_tree": null,
+      "artifact_id": 18024599971,
+      "member": "operational-source-sha.txt",
+      "sha256": "ef3606b8f39395d88d94a35ae4dc5cb221e432fc5fc6f24c4e8a171e0c71ab14"
+    },
+    {
+      "actual_tree": "057b381ec56f89b7b81a45fe404f37870b64816d",
+      "artifact_id": 18024599971,
+      "member": "operational-source-tree.txt",
+      "sha256": "f3953af4b5d15b61569bd3ab80fb8bda345b5ecad8f40bc9ee490d507d71f99b"
+    }
+  ],
+  "workflow_counts": {
+    "skipped": 1,
+    "success": 12
+  },
+  "workflow_details": [
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "event": "pull_request",
+      "head": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "name": "Mezan Release Readiness",
+      "raw_detail_sha256": "8b1452cb535d7d847a5159f8931ead3cd81cb7ef6d50284f374a8cb849779dde",
+      "run": 52232491479
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "event": "pull_request",
+      "head": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "name": "Security Gate",
+      "raw_detail_sha256": "f69dba9a383eacce3648cafa2ab9d09d7fec1024074d8b78cd1407580c9d1006",
+      "run": 52232491460
+    },
+    {
+      "attempt": 1,
+      "conclusion": "skipped",
+      "event": "pull_request",
+      "head": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "name": "TikTok Creator Release Candidate",
+      "raw_detail_sha256": "370992d6f12a64360bdd8d8bf4e29fbb03cd53c668cf03994112c9121fddda47",
+      "run": 52232491527
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "event": "pull_request",
+      "head": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "name": "Snapchat Direct Active Publication",
+      "raw_detail_sha256": "fefb149622188b4527fa1b0f15fc433e6f107b2f65ff2a74eb5ab5e25d25d1d3",
+      "run": 52232491435
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "event": "pull_request",
+      "head": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "name": "Snapchat Settings Management V2",
+      "raw_detail_sha256": "e6d9cb753b6fc3ac68221eb0c88999d0589bb48bd9ac7ee1f966f31142ec03a7",
+      "run": 52232491485
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "event": "pull_request",
+      "head": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "name": "Qoyod Payment Freshness",
+      "raw_detail_sha256": "da53c32ee8a56099a0ca902e94761644213d7174f243c1b5622a7cde19b2a7e2",
+      "run": 52232491630
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "event": "pull_request",
+      "head": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "name": "Snapchat MCP native management",
+      "raw_detail_sha256": "fb1e9e15b5984a0d79a710d3ee6bbbc5dc83f09c61092862b8f1f20ed486a706",
+      "run": 52232491481
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "event": "pull_request",
+      "head": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "name": "Mezan MCP Gateway security tests",
+      "raw_detail_sha256": "cc6eacea89cb87b251ef9c16d10d9ead261d9a98d655ba35bc2dd32b230be297",
+      "run": 52232491520
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "event": "pull_request",
+      "head": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "name": "AMASI AI management contracts",
+      "raw_detail_sha256": "9fd6335b5a7087ebe537e6fe0121960eabf4cc0d1ed6a580c60007f6e614993f",
+      "run": 52232491470
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "event": "pull_request",
+      "head": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "name": "G47 Focused Integration",
+      "raw_detail_sha256": "6c08672a50a49c60f927a17090d9695d978a7c4dcfb00f8c54c674727b495c5d",
+      "run": 52232491454
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "event": "pull_request",
+      "head": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "name": "Operational Stock Eligibility",
+      "raw_detail_sha256": "7ef7d0f44a5d43f88ceffa5beb11112f753057e4442b9734f93e3bd7127c3ac0",
+      "run": 52232491525
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "event": "pull_request",
+      "head": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "name": "CodeQL",
+      "raw_detail_sha256": "c1e222c59afead4278ef8df03ce0c69e00f487171425947527048179772349cb",
+      "run": 52232491487
+    },
+    {
+      "attempt": 1,
+      "conclusion": "success",
+      "event": "pull_request",
+      "head": "095d2d174608d20581c198865b2a01f153f97cd8",
+      "name": "Operational Balance Web",
+      "raw_detail_sha256": "a375eb2ee301a9fbf71a434343f77ed9f2efc678b0b6c0039dead913cedffb6e",
+      "run": 52232491540
+    }
+  ]
+}
