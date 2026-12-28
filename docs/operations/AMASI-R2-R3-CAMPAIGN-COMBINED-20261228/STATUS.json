@@ -1,5 +1,6 @@
 {
   "CI": "R3#2612 original CI still independently collecting; no old CI classified as this composition proof",
+  "CI_for_this_source": "not yet started/accepted; original647 CI separate",
   "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
   "branch": "codex/amasi-r2-r3-campaign-source-20261228",
   "changed_paths": [
@@ -10,9 +11,10 @@
     "backend/tests/test_mezan_mcp_ai_ads_authority.py"
   ],
   "descriptor_check": "one string constant; all schema/other AST exactD",
-  "native_integration": "pending; original component successes remain inputs only",
-  "next_safe_action": "Freeze/push early WIP source checkpoint, preserve dedicated task status/ledger, then original marketing/authority/native-hook/owner/descriptor integration tests on owned disposable Mongo only. No intent/B/merge/pub/activation.",
-  "phase": "WIP_FIVE_PATH_SOURCE_COMPOSED_SYNTAX_ONLY_NATIVE_PENDING",
+  "native_integration": "237P/0FES literal clean1406; see REPORT-NATIVE/NATIVE-COVERAGE",
+  "new_slices": "R2new17 +clock24+witness13+joint21 are subsets of237",
+  "next_safe_action": "Freeze/read back native packet, open source Draft1406 after confirming current production, collect its original CI without rerun; root coordinates independent review and any later fresh A/B.",
+  "phase": "LOCAL_GREEN_FROZEN_FIVE_PATH_SOURCE_DRAFT_NEXT",
   "production_changed": false,
   "source_HEAD": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
   "source_inputs": {

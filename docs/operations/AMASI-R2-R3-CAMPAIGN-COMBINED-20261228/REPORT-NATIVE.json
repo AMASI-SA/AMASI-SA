@@ -1,0 +1,108 @@
+{
+  "component_inputs": {
+    "R2": "03e06bb1155eaa188641c9afd8dba7e21dbd90e1",
+    "R3": "6472311e3b9c127a1f09dcfe50ac9a49dc8de041",
+    "description": "9aa58cadf95202bdcda6f08a992e279b116ca737"
+  },
+  "composition": "Five reviewed blobs/modes copied exactly; pairwise input intersection empty; no source ref rewrite",
+  "descriptor": "Exactly one description string constant differs; all schema and other AST identicalD; same-period detail links do not re-label native financial windows",
+  "engineering_quality_verdict": "Qualified local integration PASS; independent read-only review and fresh source CI remain separate pending layers",
+  "evidence_matrix": [
+    {
+      "control": "Exact R2 implementation/test inputs,17new cases in58marketing; observed spend/revenue/order facts retained while unsupported final profit/scale stay unknown",
+      "residual": "Historical trusted COGS and provider attribution data remain separate readiness requirements",
+      "risk": "attribution absence promotes final campaign profit"
+    },
+    {
+      "control": "Authority84 includes37 original component and21 joint cases on this literal integrated source",
+      "residual": "Producer remains evidence=None; no provider cap or authority activation accepted",
+      "risk": "clock/witness composition allows late dispatch or monetary zero default"
+    },
+    {
+      "control": "One description string AST delta only; schema/other AST exactD;45executive and original descriptor1 pass",
+      "residual": "Full weekly campaign detail still bounded; financial native windows are today/yesterday/month-to-date",
+      "risk": "new public description implies custom-period financial totals"
+    },
+    {
+      "control": "18 original native-hook and31 owner-route cases pass; disposable real Mongo with no dotenv/external sockets/DNS",
+      "residual": "Original HTTP/credential and installed-fence fixtures synthetic; no live integration acceptance",
+      "risk": "permission/owner/provider fencing regression"
+    },
+    {
+      "control": "Sole parent exact freshD; all7688 records outside5 preserved, intent bytes/full-history unchanged",
+      "residual": "Mandatory latest-production reconciliation before future A/B/merge/publication",
+      "risk": "unrelated Qoyod/inventory/financial release lost"
+    }
+  ],
+  "five_paths": [
+    "backend/mezan_mcp/ads_decision_marketing.py",
+    "backend/mezan_mcp/ads_decision_read.py",
+    "backend/mezan_mcp/ai_ads_authority.py",
+    "backend/tests/test_mezan_mcp_ads_decision_marketing.py",
+    "backend/tests/test_mezan_mcp_ai_ads_authority.py"
+  ],
+  "fresh_production_proof": {
+    "FETCH_HEAD": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "after_ls_remote": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "explicit_refspec": "refs/heads/hotfix/prod-snap-meta-final:refs/remotes/origin/hotfix/prod-snap-meta-final",
+    "origin_tracking": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9"
+  },
+  "intent_bytes_and_history_after_D": "unchanged/empty",
+  "local_native": {
+    "Mongo": "8.0.12 original coordinated PID51568, ownedD replicaSet27509, UUID fixtures; original cleanup",
+    "Python": "3.13.15 (tags/v3.13.15:4061bc4, Aug  5 2026, 13:05:39) [MSC v.1944 64 bit (AMD64)]",
+    "errors": 0,
+    "execution_command": "native/INTEGRATION-01/COMMAND.json",
+    "failures": 0,
+    "groups": {
+      "authority": 84,
+      "descriptor": 1,
+      "executive": 45,
+      "marketing": 58,
+      "native_hooks": 18,
+      "owner_routes": 31
+    },
+    "imports": {
+      "aliases": 439,
+      "all_Git_LF_bytes_exact": true,
+      "unique_Git_paths": 439
+    },
+    "literal_clean_source": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+    "network_audit": {
+      "dotenv_attempts": 0,
+      "external_DNS_attempts": 0,
+      "external_socket_attempts": 0,
+      "numeric_loopback_resolutions": 525,
+      "owned_Mongo_connects": 525,
+      "stdlib_socketpair_IPC": 232
+    },
+    "new_slices_subset": {
+      "R2_new": 17,
+      "clock_new": 24,
+      "joint_new": 21,
+      "witness_new": 13
+    },
+    "passed": 237,
+    "skips": 0,
+    "start_metadata": "native/INTEGRATION-01/START-OBSERVED.json; observed original OS/file creation times, no emitted pre-exec UTC stamp asserted",
+    "wall_seconds": 125.76668990001781
+  },
+  "material_findings": [],
+  "next_safe_action": "Freeze/read back native packet, open source Draft1406 after confirming current production, collect its original CI without rerun; root coordinates independent review and any later fresh A/B.",
+  "outside5_records_exact_D": 7688,
+  "production_changed": false,
+  "qualifications": [
+    "237 are observations in this integration run;17 R2 +24clock +13witness +21joint are75 subsets, not extra totals. Executive45 includes historical existing cases; it is not27total.",
+    "Windows Python3.13.15/Mongo8.0.12; not Linux CI. Original real native fixtures use synthetic installed-fence flags/credentials/provider HTTP transports; no real owner activation/SDK account/business writes.",
+    "No dotenv reads or external sockets/DNS attempts. All fixtures use only own UUID test DBs; server/config/non-owned databases untouched.",
+    "Source647 original CI, its native packet and independent229 source review are immutable inputs, never classified as current1406 integration CI. Its last terminal workflow remains independently collected.",
+    "Initial bootstrap instruction pin safely refused CRLF-vs-LF bytes; full normalized instruction bytes identicalD, first error retained, resumed only owned store after another fresh explicit production fetch.",
+    "Initial ledger docs pointer corrected to actual543c30b with GET/PATCH/readback receipts; source1406 and test results never changed.",
+    "Fresh source-only Draft and original automatic CI next. No B/intent freeze, Code/app/guard/lease, merge/publication/provider/model/financial writes or always-on/hard-cap readiness claim."
+  ],
+  "sole_parent": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "source_HEAD": "1406e1c0a6c762122e64a8628f1acea51a9ac97c",
+  "source_branch": "codex/amasi-r2-r3-campaign-source-20261228",
+  "specification_verdict": "QUALIFIED_LOCAL_SOURCE_INTEGRATION_PASS for approved R2/R3/description contracts; full project/native global cap/always-on not established",
+  "tree": "4fc673c381788443eeaae815b34bfd9d32e73075"
+}
