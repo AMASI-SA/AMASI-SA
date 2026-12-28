@@ -1,0 +1,92 @@
+{
+  "task_id": "ORDER-REVIEW-ROOT-20261228",
+  "repository": "AMASI-SA/AMASI-SA",
+  "branch": "codex/order-review-root-20261228",
+  "base_sha": "ec1c0e62de825a292f2e156717ec5b3f61449630",
+  "state": "WIP_verified_slices_remaining_approval_diagnosis",
+  "authority": {
+    "isolated_branch_commit_push": true,
+    "merge": false,
+    "deploy": false,
+    "live_business_writes": false
+  },
+  "production_changed_by_this_task": false,
+  "completed_behavior": [
+    "Skip explicitly declined binary nonphysical additions while retaining physical specifications and required work.",
+    "Retain valuation holds independently of quantity differences; compare Salla with proven unreserved physical stock, reject incomplete balances.",
+    "Make product-wide service reclassification and its impact on all colors explicit in the confirmation.",
+    "Keep unlimited nonphysical service work on direct assembly without inventing finished-product reservations; physical overrides, tracked policies and observed lots retain the stock requirement.",
+    "Freeze service type and physical-classification facts in approval and fence their semantic changes. A classification change after display requires fresh approval."
+  ],
+  "introducing_change_evidence": {
+    "stock_reservation_missing_commit": "60e8bb5014891efa4a3a67263ffc178d58cf6d5b",
+    "stock_reservation_missing_merge": "2f3bbc45747ab70c1d76d5b912529916abacb364",
+    "stock_reservation_missing_pr": 2577,
+    "mixed_work_commit_prefix": "8b12e2b9b3",
+    "displayed_approval_rejection_commit_prefix": "7bf0e18721",
+    "first_emergent_publish_number": "unproven",
+    "stock_feature_activation_time": "unproven"
+  },
+  "verification": [
+    {
+      "scope": "original option/UI slices",
+      "backend": "64 passed, 8 subtests passed",
+      "frontend": "28 passed in 3 suites",
+      "exit_code": 0
+    },
+    {
+      "scope": "service-card HTTP regression before fix",
+      "result": "stock_reservation_missing reproduced; 1 failed, 1 passed",
+      "expected_red": true,
+      "exit_code": 1
+    },
+    {
+      "scope": "review observed failures after fix",
+      "result": "3 passed before adding classification-change and fact guards",
+      "exit_code": 0
+    },
+    {
+      "scope": "observed failures, displayed approval, option policy/plan, stage-one, stock files",
+      "command": "python -m pytest --noconftest -p no:cacheprovider -q backend/tests/test_review_observed_failures.py backend/tests/test_review_displayed_approval.py backend/tests/test_option_preparation_policy.py backend/tests/test_option_preparation_plan.py backend/tests/test_order_review_stage_one.py backend/tests/test_stock_order_files.py",
+      "result": "83 passed, 29 subtests passed; 1 environment failure from stock-PDF fixture using another loopback port",
+      "exit_code": 1
+    },
+    {
+      "scope": "corrected stock-PDF fixture, product rules, approval scope, counted variants and Salla cutover",
+      "command": "python -m pytest --noconftest -p no:cacheprovider -q backend/tests/test_stock_order_files.py::test_replica_stock_upload_and_immutable_pdf backend/tests/test_product_fulfillment_rules.py backend/tests/test_review_approval_scope.py backend/tests/test_salla_stock_opening.py backend/tests/test_operational_salla_release.py::test_salla_opening_before_cutover",
+      "result": "56 passed, 24 subtests passed; includes the previously blocked stock-PDF test",
+      "exit_code": 0
+    },
+    {
+      "scope": "acceptance configuration write guards",
+      "command": "python -m pytest --noconftest -p no:cacheprovider -q backend/tests/test_review_acceptance_config_guard.py",
+      "result": "14 passed, 2 subtests passed",
+      "exit_code": 0
+    },
+    {
+      "scope": "syntax, status JSON and whitespace",
+      "result": "Python AST parse, JSON parse and git diff --check passed",
+      "exit_code": 0
+    }
+  ],
+  "remaining": [
+    "Identify the exact displayed-approval rejection boundary in the live failing case; repeated GET fingerprints are stable, and integration trace contains no matching record.",
+    "Do not claim the original first-order failure is fixed without its exact response and successful candidate verification.",
+    "Map first activation to a verified Emergent publish instead of equating platform publish identifiers with Git commits.",
+    "Complete independent review and CI before any separately authorized integration/release.",
+    "Canonical Issue #1006 handoff entry is pending: user authorization currently permits isolated branch storage only. Existing issue body and last five comments were read; no current task entry was found."
+  ],
+  "risks": [
+    "Approval snapshot schema now includes new semantic facts. A pre-existing pending approval cannot silently adopt changed facts and may require explicit reapproval.",
+    "No quantity, valuation, classification, source order, financial or provider data was changed on Production.",
+    "No fix in this branch has been deployed."
+  ],
+  "next_safe_action": "Verify pushed task branch and this status, inspect only its scoped diff and test results, then continue tracing displayed approval. Preserve the current production branch and release intent; do not prepare a release or mutate /app.",
+  "unrelated_work_preserved": "Original shared checkout, other chats' worktrees, Mongo server and databases, Emergent workspace and release leases.",
+  "pr": null,
+  "ci": "not_yet_observed_for_this_checkpoint",
+  "release_guard": "not_started",
+  "deployment": "not_authorized_or_started",
+  "source_checkpoint_sha": "88392d9226c5c5bcc2eae909e467790dc0d7041f",
+  "source_checkpoint_tree": "fe9f5d7bdbb19844a6e9b9b0af1295e1013c8ca8"
+}
