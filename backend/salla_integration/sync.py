@@ -2263,7 +2263,7 @@ async def resync_single_order(db, user_id: str, order_number: str) -> dict:
             return {"ok": False, "found": True,
                     "updated": False, "skipped": True,
                     "reason": "stale_salla_snapshot" if res.get("stale") else "component_reconciliation_required",
-                    "order_number": order_number}
+                    "stage": stage, "order_number": order_number}
 
         stage = "plan_b_snapshot"
         plan_b_snapshot = await _refresh_plan_b_status_snapshot(
