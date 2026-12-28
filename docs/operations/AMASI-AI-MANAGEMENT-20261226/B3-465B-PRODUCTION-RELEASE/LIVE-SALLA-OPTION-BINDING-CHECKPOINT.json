@@ -1,0 +1,78 @@
+{
+  "id": "LIVE-SALLA-OPTION-BINDING-DIAGNOSTIC-01",
+  "state": "TWO_PROVIDER_READS_EXPLICIT_BINDING_PASSED_AVAILABILITY_PENDING",
+  "native_provider_facing_calls": 2,
+  "underlying_provider_HTTP_count_independently_audited": false,
+  "product_and_SKU_identity_matched": true,
+  "variant_parent_identity_matched": true,
+  "live_page_items": 2,
+  "live_pagination_verified": true,
+  "live_page_complete": true,
+  "matching_color_groups": 1,
+  "distinct_bound_variants": 2,
+  "targets": [
+    {
+      "color": "gold",
+      "exact_option_parent_match": true,
+      "exact_variant_matches": 1
+    },
+    {
+      "color": "silver",
+      "exact_option_parent_match": true,
+      "exact_variant_matches": 1
+    }
+  ],
+  "positional_name_or_SKU_inference": false,
+  "original_saved_mismatch_preserved": true,
+  "provider_raw_custody": [
+    {
+      "case_id": "LIVE_PRODUCT",
+      "transport": "returned",
+      "is_error": false,
+      "source": "salla_live",
+      "elapsed_ms": 4749,
+      "proof": {
+        "bytes": 33068,
+        "sha256": "802180da8ec1050cffd6ae774a4027cb7350b810d8ef391d5257f61dd02c307b"
+      },
+      "body_keys": [
+        "product",
+        "storefront",
+        "source",
+        "observed_at",
+        "details_complete",
+        "embedded_variants_complete",
+        "variants_tool"
+      ]
+    },
+    {
+      "case_id": "LIVE_VARIANTS",
+      "transport": "returned",
+      "is_error": false,
+      "source": "salla_live",
+      "elapsed_ms": 3363,
+      "proof": {
+        "bytes": 5398,
+        "sha256": "a1e880b33f1234556a418191a04c4188a82a055fe00b733fe2bcfeada69dcc67"
+      },
+      "body_keys": [
+        "items",
+        "page",
+        "limit",
+        "total",
+        "next_page",
+        "complete",
+        "pagination_verified",
+        "product_id",
+        "source",
+        "observed_at"
+      ]
+    }
+  ],
+  "availability_calls": 0,
+  "max_total_native_calls": 4,
+  "mutation_or_refresh_operations": 0,
+  "two_provider_reads_not_atomic": true,
+  "physical_quantity_or_valuation_proven": false,
+  "all_raw_IDs_values_private_D_only": true
+}

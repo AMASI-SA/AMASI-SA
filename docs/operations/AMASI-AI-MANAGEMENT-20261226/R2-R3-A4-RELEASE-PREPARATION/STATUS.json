@@ -15,8 +15,19 @@
   "native_cases_passed": 237,
   "native_failures_errors_skips": 0,
   "independent_source_review": "d59884b23946d8aa39a573e1c8a0f80710f5b344",
-  "original_source_CI": "RUNNING",
-  "candidate_intent_artifact": "PENDING_ORIGINAL_CI_ARTIFACT",
+  "original_source_CI": "TEN_SUCCESS_TWO_RUNNING_LAST_AUTHOR_SNAPSHOT",
+  "candidate_intent_artifact": {
+    "run": 52229148672,
+    "attempt": 1,
+    "job": 161512711644,
+    "artifact": 18023721205,
+    "json_bytes": 1792038,
+    "json_sha256": "c2b791ecd5cf799de37bf63ac417d6e0e691c4c515ea90114d9d934e6ae1922f",
+    "candidate_release_id": "rg5-1c49dce18a55823e1f83e6144dd74549071f7d1eaf949992b5aa81b96e51ddf3",
+    "original_packet_commit": "c493701a5e5db86d9b469c9c5e4490b92186440b",
+    "independent_review": "IN_PROGRESS",
+    "qualification": "INPUT_ONLY_NOT_B_FREEZE_OR_DEPLOYMENT"
+  },
   "B_intent": "NOT_CREATED",
   "new_owner_publication_authorization": "NOT_REQUESTED_UNTIL_REVIEWABLE",
   "new_deployment": "NOT_RUN"
