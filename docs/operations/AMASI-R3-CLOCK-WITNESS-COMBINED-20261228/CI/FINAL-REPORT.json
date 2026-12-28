@@ -1,0 +1,627 @@
+{
+  "Balance_diagnostic": {
+    "actual_job_duration_minutes": 24.85,
+    "actual_job_duration_seconds": 1491.0,
+    "body_complete_despite_ignored_Range": true,
+    "bounded_log": {
+      "body_bytes": 109558,
+      "body_sha256": "694855d8777bc7c9e3d303209b46c4051b8d1c6cdb4274ed197b4be88470f207",
+      "bounded_at_262144_bytes": false,
+      "credentials": "memory only, never persisted or forwarded across origins",
+      "initial_status": 302,
+      "interpretation": "Original bounded log bytes; tail claim only if HTTP206 Content-Range proves it",
+      "redirect_host_only": "productionresultssa19.blob.core.windows.net",
+      "requested_range": "bytes=-65536",
+      "response_status": 200,
+      "safe_response_headers": {
+        "Content-Length": "109558",
+        "Content-Range": null,
+        "Content-Type": "text/plain",
+        "ETag": "\"0x8DF64A0C91AD7C5\"",
+        "Last-Modified": "Mon, 28 Dec 2026 05:09:44 GMT"
+      },
+      "stable_provider_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/actions/jobs/161503426291/logs",
+      "tail_range_proven": false
+    },
+    "completed_at": "2026-12-28T05:09:44Z",
+    "configured_backend_timeout_minutes": 25,
+    "current_steps": [],
+    "derived_last65536": {
+      "bytes": 65536,
+      "file": "LAST-65536-DERIVED.log",
+      "qualification": "Derived from the complete109558-byte original response; server ignored Range, body stayed below262144-byte acquisition bound; not an HTTP206 tail claim",
+      "sha256": "840f568829b8f5fca241f7d044f5117efda5c3d9cff4615a13f852674e482597"
+    },
+    "elapsed_seconds_at_observation": 1537.939317,
+    "failed_steps": [],
+    "hang_classification": "Completed successfully; original log demonstrates9665 main contracts in1365.56s, then115 demand cases in80.79s and16 shipping cases in0.80s. No hang or intervention established.",
+    "job_conclusion": "success",
+    "job_status": "completed",
+    "no_CI_or_source_mutation": true,
+    "observed_headroom_below_configured_25min_seconds": 9.0,
+    "observed_utc": "2026-12-28T05:10:30.939317+00:00",
+    "original_job": 161503426291,
+    "original_pytest_batch_summaries": [
+      {
+        "line": 624,
+        "text": "2026-12-28T05:08:14.0921184Z 9665 passed, 13 warnings, 151 subtests passed in 1365.56s (0:22:45)"
+      },
+      {
+        "line": 667,
+        "text": "2026-12-28T05:09:37.5865721Z 115 passed, 5 warnings in 80.79s (0:01:20)"
+      },
+      {
+        "line": 685,
+        "text": "2026-12-28T05:09:39.3769540Z 16 passed, 18 subtests passed in 0.80s"
+      }
+    ],
+    "original_run": 52226244233,
+    "source": "6472311e3b9c127a1f09dcfe50ac9a49dc8de041",
+    "started_at": "2026-12-28T04:44:53Z",
+    "static_timeout_source": "immutableD .github/workflows/operational-balance-web.yml",
+    "timing_risk": "Observed whole-job duration1491s leaves9s below existing25min timeout; record variance risk, do not alter/waive timeout or rerun.",
+    "workflow_conclusion": "success",
+    "workflow_status": "completed"
+  },
+  "PR": {
+    "current_base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+    "draft": true,
+    "head": "6472311e3b9c127a1f09dcfe50ac9a49dc8de041",
+    "number": 2612,
+    "state": "open"
+  },
+  "baseline": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+  "component_inputs": {
+    "clock": "fe107a42da8c8c47d2048800253d9ed822ef5a9b",
+    "witness": "9c2aa5193bdc3d87727ca23b013ed5dad75af3e6"
+  },
+  "conditional_job_skips": [
+    {
+      "conclusion": "skipped",
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52226244283/job/161503759734",
+      "id": 161503759734,
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "name": "Publication backend and existing write guards",
+      "run_attempt": 1,
+      "run_id": 52226244283,
+      "workflow": "Snapchat Direct Active Publication"
+    },
+    {
+      "conclusion": "skipped",
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52226244283/job/161503759857",
+      "id": 161503759857,
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "name": "Publication frontend and existing media flow",
+      "run_attempt": 1,
+      "run_id": 52226244283,
+      "workflow": "Snapchat Direct Active Publication"
+    },
+    {
+      "conclusion": "skipped",
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52226244210/job/161503888798",
+      "id": 161503888798,
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "name": "Backend settings and zero-write regressions",
+      "run_attempt": 1,
+      "run_id": 52226244210,
+      "workflow": "Snapchat Settings Management V2"
+    },
+    {
+      "conclusion": "skipped",
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52226244210/job/161503889052",
+      "id": 161503889052,
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "name": "Frontend Snapchat settings tests and build",
+      "run_attempt": 1,
+      "run_id": 52226244210,
+      "workflow": "Snapchat Settings Management V2"
+    },
+    {
+      "conclusion": "skipped",
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52226244363/job/161504336748",
+      "id": 161504336748,
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "name": "Emergent Host Node ${{ matrix.host-node }} clean-clone adapter rehearsal",
+      "run_attempt": 1,
+      "run_id": 52226244363,
+      "workflow": "Mezan Release Readiness"
+    },
+    {
+      "conclusion": "skipped",
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52226244363/job/161504337095",
+      "id": 161504337095,
+      "labels": [
+        "ubuntu-latest"
+      ],
+      "name": "Emergent manual redeploy required",
+      "run_attempt": 1,
+      "run_id": 52226244363,
+      "workflow": "Mezan Release Readiness"
+    }
+  ],
+  "counts": {
+    "checks": {
+      "skipped": 6,
+      "success": 25
+    },
+    "jobs": {
+      "skipped": 6,
+      "success": 24
+    },
+    "workflows": {
+      "success": 12
+    }
+  },
+  "created_utc": "2026-12-28T05:11:48.852641+00:00",
+  "engineering_quality_verdict": "Qualified source/test/CI pass; independent source/native review is a separate layer, not this author verdict",
+  "evidence_matrix": [
+    {
+      "evidence": "37 exact component new cases plus21 joint cases are passing subsets of authority84 in original current-source XML",
+      "result": "QUALIFIED_NATIVE_CONTRACT_PASS",
+      "risk": "late clock and incomplete stored witness interact"
+    },
+    {
+      "evidence": "Joint missing-field/CAS-seam probes assert reserved state/positive amount and unchanged sequence; exact complete witness block preserved",
+      "result": "PASS_BOUNDED_TEST_INPUTS",
+      "risk": "pre-CAS witness refusal may reserve/dispatch or advance sequence"
+    },
+    {
+      "evidence": "Joint post-CAS expiry with real Int64 values retains dispatch_claimed and positive commitment, one real sequence increment",
+      "result": "PASS_NO_REFUND",
+      "risk": "late genuine successful CAS loses uncertainty"
+    },
+    {
+      "evidence": "Original targeted checkout commands plus provider commit/tree/parent records; literal source and tree-equivalent PR merge distinguished",
+      "result": "PASS_TARGETED_JOBS_ONLY",
+      "risk": "wrong source/merge tree masquerades as proof"
+    },
+    {
+      "evidence": "All12 original workflow metadata + explicit job/check skips; only4targeted logs and AMASI4XML full bytes acquired",
+      "result": "QUALIFIED_OTHER_JOBS_METADATA_ONLY",
+      "risk": "conditional gates counted as execution"
+    },
+    {
+      "evidence": "Current producer evidence=None and synthetic fixtures; outside this source-only composition",
+      "result": "NOT_ESTABLISHED",
+      "risk": "complete native producer/global SAR15000 cap/activation/delivery"
+    },
+    {
+      "evidence": "ExactDbase composition and finalPRbase snapshot; mandatory new reconciliation before A/B",
+      "result": "FUTURE_RELEASE_GATE_REQUIRED",
+      "risk": "latest production changes before future release"
+    }
+  ],
+  "immediate_parent": "0a807510dd40b6344f32ea03ac22eea75946c066",
+  "material_findings": [],
+  "next_safe_action": "Root may review the separate combined-source checkpoint and original CI. No merge/publication; reconcile latest production before any future governed A/B.",
+  "original_attempt": 1,
+  "original_terminal_metadata_once_per_workflow": true,
+  "production_changed": false,
+  "qualifications": [
+    "Limited targeted raw scope: original authority/native-owner AMASI job plus original three Gateway jobs and AMASI4XML; a separate bounded Balance diagnostic109558-byte log/metadata is also retained. Other workflows/jobs have terminal metadata only, not full log/checkout proof.",
+    "Per-job actual OS/Python lines are retained; no common environment assumption across runners.",
+    "All retained XML pass without skips; explicit workflow job/check skips remain and are not execution evidence.",
+    "Windows local133P and earlier focused21 are separately qualified in NATIVE packet. No old component CI/native data is reused as proof of this source.",
+    "Original test fixtures use real disposable native Mongo with deterministic clock injection, synthetic source records/installed fences and mocked provider HTTP transports. No real owner authority activation, native full producer, provider request completion or global physical spend cap is established.",
+    "A late post-CAS refusal conservatively retains dispatch_claimed and positive reservation; no refund/cancel/recovery claim.",
+    "Readiness candidate metadata/conditional Host jobs are not a B freeze, build authorization or release acceptance.",
+    "Current source remains a Draft/WIP composition requiring latest-production reconciliation before any future A/B.",
+    "Own unsealed audit re-entry safely refused an existing Git-object acquisition before another GET; corrected to receipt-verified local-byte reuse and retained first error, no source/test/CI rerun.",
+    "Collector is GET-only, never imports repository code or triggers/reruns/cancels Actions; no Code/app/lease/provider/business writes/merge/publication."
+  ],
+  "required_four_checks": "SUCCESS",
+  "source": "6472311e3b9c127a1f09dcfe50ac9a49dc8de041",
+  "source_scope": "authority implementation and its test file only; exact approved runtime union; outside2 and intent/history exactD",
+  "specification_verdict": "PASS for reviewed stored-witness and final dispatch clock contracts under deterministic native fixtures, including their interaction; not full R3/hard-cap specification",
+  "targeted_proof": {
+    "AMASI_job": 161503424565,
+    "AMASI_run": 52226244145,
+    "actual_AMASI_checkout": "6472311e3b9c127a1f09dcfe50ac9a49dc8de041",
+    "actual_environments": [
+      {
+        "job_id": 161503425039,
+        "original_environment_lines": {
+          "OS": [
+            {
+              "line": 11,
+              "text": "2026-12-28T04:43:50.3853422Z ##[group]Operating System"
+            },
+            {
+              "line": 12,
+              "text": "2026-12-28T04:43:50.3854277Z Ubuntu"
+            },
+            {
+              "line": 13,
+              "text": "2026-12-28T04:43:50.3854992Z 22.04.5"
+            },
+            {
+              "line": 14,
+              "text": "2026-12-28T04:43:50.3855903Z LTS"
+            },
+            {
+              "line": 15,
+              "text": "2026-12-28T04:43:50.3856629Z ##[endgroup]"
+            }
+          ],
+          "Python": [
+            {
+              "line": 135,
+              "text": "2026-12-28T04:43:55.7950589Z Successfully set up CPython (3.12.16)"
+            }
+          ]
+        },
+        "pytest_batch_summary_lines": [
+          {
+            "line": 322,
+            "text": "2026-12-28T04:44:22.7426656Z 335 passed in 12.77s"
+          }
+        ],
+        "run_id": 52226244219
+      },
+      {
+        "job_id": 161503425433,
+        "original_environment_lines": {
+          "OS": [
+            {
+              "line": 11,
+              "text": "2026-12-28T04:44:27.5513881Z ##[group]Operating System"
+            },
+            {
+              "line": 12,
+              "text": "2026-12-28T04:44:27.5515066Z Ubuntu"
+            },
+            {
+              "line": 13,
+              "text": "2026-12-28T04:44:27.5516041Z 22.04.5"
+            },
+            {
+              "line": 14,
+              "text": "2026-12-28T04:44:27.5517440Z LTS"
+            },
+            {
+              "line": 15,
+              "text": "2026-12-28T04:44:27.5518460Z ##[endgroup]"
+            }
+          ],
+          "Python": [
+            {
+              "line": 213,
+              "text": "2026-12-28T04:44:49.7924107Z Successfully set up CPython (3.12.16)"
+            }
+          ]
+        },
+        "pytest_batch_summary_lines": [
+          {
+            "line": 378,
+            "text": "2026-12-28T04:45:24.7563736Z 226 passed in 20.62s"
+          }
+        ],
+        "run_id": 52226244219
+      },
+      {
+        "job_id": 161503425617,
+        "original_environment_lines": {
+          "OS": [
+            {
+              "line": 11,
+              "text": "2026-12-28T04:45:06.2659216Z ##[group]Operating System"
+            },
+            {
+              "line": 12,
+              "text": "2026-12-28T04:45:06.2659805Z Ubuntu"
+            },
+            {
+              "line": 13,
+              "text": "2026-12-28T04:45:06.2660260Z 26.04.1"
+            },
+            {
+              "line": 14,
+              "text": "2026-12-28T04:45:06.2660693Z LTS"
+            },
+            {
+              "line": 15,
+              "text": "2026-12-28T04:45:06.2661136Z ##[endgroup]"
+            }
+          ],
+          "Python": [
+            {
+              "line": 137,
+              "text": "2026-12-28T04:45:09.1557501Z Successfully set up CPython (3.11.18)"
+            }
+          ]
+        },
+        "pytest_batch_summary_lines": [
+          {
+            "line": 273,
+            "text": "2026-12-28T04:45:20.3300976Z 38 passed in 0.95s"
+          }
+        ],
+        "run_id": 52226244219
+      },
+      {
+        "job_id": 161503424565,
+        "original_environment_lines": {
+          "OS": [
+            {
+              "line": 11,
+              "text": "2026-12-28T04:43:43.9680329Z ##[group]Operating System"
+            },
+            {
+              "line": 12,
+              "text": "2026-12-28T04:43:43.9681314Z Ubuntu"
+            },
+            {
+              "line": 13,
+              "text": "2026-12-28T04:43:43.9681975Z 22.04.5"
+            },
+            {
+              "line": 14,
+              "text": "2026-12-28T04:43:43.9682763Z LTS"
+            },
+            {
+              "line": 15,
+              "text": "2026-12-28T04:43:43.9683418Z ##[endgroup]"
+            }
+          ],
+          "Python": [
+            {
+              "line": 151,
+              "text": "2026-12-28T04:43:49.0015548Z Successfully set up CPython (3.12.16)"
+            }
+          ]
+        },
+        "pytest_batch_summary_lines": [
+          {
+            "line": 501,
+            "text": "2026-12-28T04:49:43.7661937Z 1375 passed, 5 warnings in 312.32s (0:05:12)"
+          },
+          {
+            "line": 520,
+            "text": "2026-12-28T04:49:45.2701881Z 33 passed in 0.56s"
+          },
+          {
+            "line": 539,
+            "text": "2026-12-28T04:49:50.2947176Z 20 passed in 4.59s"
+          },
+          {
+            "line": 559,
+            "text": "2026-12-28T04:50:07.0828737Z 93 passed in 16.22s"
+          }
+        ],
+        "run_id": 52226244145
+      }
+    ],
+    "all_XML_status": {
+      "errors": 0,
+      "failures": 0,
+      "passed": 1521,
+      "skips": 0
+    },
+    "artifact": {
+      "all_crc_pass": true,
+      "artifact_id": 18021644925,
+      "expires_at": "2027-03-28T04:43:36Z",
+      "members": [
+        {
+          "bytes": 236834,
+          "crc32": "aba897bb",
+          "path": "proof\\xml\\amasi-ai-contracts.xml",
+          "sha256": "4da9b63a49155097072950aac114d354d52a6175baa6c692769407b8f12e6b76",
+          "zip_name": "amasi-ai-contracts.xml"
+        },
+        {
+          "bytes": 6439,
+          "crc32": "be59a966",
+          "path": "proof\\xml\\amasi-fee-contracts.xml",
+          "sha256": "f9ea6e210290afa812ce8e989d31410313ced1ad912b91dac2c40e0ca00d2cec",
+          "zip_name": "amasi-fee-contracts.xml"
+        },
+        {
+          "bytes": 3290,
+          "crc32": "306709b8",
+          "path": "proof\\xml\\amasi-owner-navigation.xml",
+          "sha256": "c8e6e9df7144d892bc9edb27b76cf91bf980b69bfa9b80c1c2252cffa41da2a9",
+          "zip_name": "amasi-owner-navigation.xml"
+        },
+        {
+          "bytes": 16648,
+          "crc32": "45fcaf91",
+          "path": "proof\\xml\\amasi-native-inventory.xml",
+          "sha256": "2424ae9bceb95de87ec7dce9f023e7f72708c0e2efd2f4b2acc28e5f8f6b725b",
+          "zip_name": "amasi-native-inventory.xml"
+        }
+      ],
+      "provider_digest": "sha256:7d28b41cea32fd098c00c3e110b54640ca91bd4b010e31e1829c4950a68d59a0",
+      "run_id": 52226244145,
+      "source": "6472311e3b9c127a1f09dcfe50ac9a49dc8de041",
+      "suites": [
+        {
+          "errors": 0,
+          "failures": 0,
+          "skips": 0,
+          "testcases": 1375,
+          "xml": "amasi-ai-contracts.xml"
+        },
+        {
+          "errors": 0,
+          "failures": 0,
+          "skips": 0,
+          "testcases": 33,
+          "xml": "amasi-fee-contracts.xml"
+        },
+        {
+          "errors": 0,
+          "failures": 0,
+          "skips": 0,
+          "testcases": 20,
+          "xml": "amasi-owner-navigation.xml"
+        },
+        {
+          "errors": 0,
+          "failures": 0,
+          "skips": 0,
+          "testcases": 93,
+          "xml": "amasi-native-inventory.xml"
+        }
+      ],
+      "zip_bytes": 29848,
+      "zip_members": 4,
+      "zip_sha256": "7d28b41cea32fd098c00c3e110b54640ca91bd4b010e31e1829c4950a68d59a0"
+    },
+    "checkouts": {
+      "bindings": [
+        {
+          "kind": "original PR synthetic merge; complete tree exactly frozen source",
+          "parents": [
+            "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
+            "6472311e3b9c127a1f09dcfe50ac9a49dc8de041"
+          ],
+          "sha": "2a82307636c23250c11f1b1c15aeb13311017420",
+          "tree": "af126710b5435ef66310125ff216be7aa4f76774"
+        },
+        {
+          "kind": "literal frozen composite source",
+          "parents": [
+            "0a807510dd40b6344f32ea03ac22eea75946c066"
+          ],
+          "sha": "6472311e3b9c127a1f09dcfe50ac9a49dc8de041",
+          "tree": "af126710b5435ef66310125ff216be7aa4f76774"
+        }
+      ],
+      "literal_source_jobs": 1,
+      "other_job_checkout_claim": false,
+      "source": "6472311e3b9c127a1f09dcfe50ac9a49dc8de041",
+      "tree": "af126710b5435ef66310125ff216be7aa4f76774",
+      "tree_equivalent_PR_merge_jobs": 3
+    },
+    "cohorts": {
+      "authority": 84,
+      "clock_new": 24,
+      "interaction_new": 21,
+      "native_hooks": 18,
+      "owner_routes": 31,
+      "witness_new": 13
+    },
+    "component37_and_interaction21_are_subset_of_authority84": true,
+    "four_XML": [
+      {
+        "errors": 0,
+        "failures": 0,
+        "skips": 0,
+        "testcases": 1375,
+        "xml": "amasi-ai-contracts.xml"
+      },
+      {
+        "errors": 0,
+        "failures": 0,
+        "skips": 0,
+        "testcases": 33,
+        "xml": "amasi-fee-contracts.xml"
+      },
+      {
+        "errors": 0,
+        "failures": 0,
+        "skips": 0,
+        "testcases": 20,
+        "xml": "amasi-owner-navigation.xml"
+      },
+      {
+        "errors": 0,
+        "failures": 0,
+        "skips": 0,
+        "testcases": 93,
+        "xml": "amasi-native-inventory.xml"
+      }
+    ],
+    "joblogs": 4,
+    "native133_are_subset_of_AMASI_first_XML": true
+  },
+  "task": "R3_CLOCK_WITNESS_COMBINED_20261228",
+  "terminal_snapshot": "polls/20261228T051054326116Z.json",
+  "tree": "af126710b5435ef66310125ff216be7aa4f76774",
+  "verdict": "QUALIFIED_ORIGINAL_LINUX_CI_PASS_SOURCE_ONLY",
+  "workflow_links": [
+    {
+      "conclusion": "success",
+      "name": "Snapchat MCP native management",
+      "run_id": 52226244183,
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52226244183"
+    },
+    {
+      "conclusion": "success",
+      "name": "Snapchat Direct Active Publication",
+      "run_id": 52226244283,
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52226244283"
+    },
+    {
+      "conclusion": "success",
+      "name": "Snapchat Settings Management V2",
+      "run_id": 52226244210,
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52226244210"
+    },
+    {
+      "conclusion": "success",
+      "name": "Mezan MCP Gateway security tests",
+      "run_id": 52226244219,
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52226244219"
+    },
+    {
+      "conclusion": "success",
+      "name": "Qoyod Payment Freshness",
+      "run_id": 52226244197,
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52226244197"
+    },
+    {
+      "conclusion": "success",
+      "name": "Mezan Release Readiness",
+      "run_id": 52226244363,
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52226244363"
+    },
+    {
+      "conclusion": "success",
+      "name": "Security Gate",
+      "run_id": 52226244235,
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52226244235"
+    },
+    {
+      "conclusion": "success",
+      "name": "CodeQL",
+      "run_id": 52226244157,
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52226244157"
+    },
+    {
+      "conclusion": "success",
+      "name": "AMASI AI management contracts",
+      "run_id": 52226244145,
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52226244145"
+    },
+    {
+      "conclusion": "success",
+      "name": "G47 Focused Integration",
+      "run_id": 52226244155,
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52226244155"
+    },
+    {
+      "conclusion": "success",
+      "name": "Operational Stock Eligibility",
+      "run_id": 52226244141,
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52226244141"
+    },
+    {
+      "conclusion": "success",
+      "name": "Operational Balance Web",
+      "run_id": 52226244233,
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52226244233"
+    }
+  ]
+}

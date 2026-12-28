@@ -9,21 +9,24 @@
   "base": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
   "candidate_requires_latest_production_reconciliation_before_A_B": true,
   "current_source_CI": {
-    "failures": [],
-    "pending": [
-      {
-        "id": 52226244233,
-        "name": "Operational Balance Web",
-        "status": "in_progress"
+    "all_terminal": true,
+    "attempt": 1,
+    "counts": {
+      "checks": {
+        "skipped": 6,
+        "success": 25
       },
-      {
-        "id": 52226244141,
-        "name": "Operational Stock Eligibility",
-        "status": "in_progress"
+      "jobs": {
+        "skipped": 6,
+        "success": 24
+      },
+      "workflows": {
+        "success": 12
       }
-    ],
-    "terminal_workflows": 10,
-    "workflows": 12
+    },
+    "required4": "SUCCESS",
+    "scope": "targeted raw execution; other metadata only",
+    "source": "6472311e3b9c127a1f09dcfe50ac9a49dc8de041"
   },
   "evidence_branch": "codex/amasi-r3-clock-witness-evidence-20261228",
   "full_native": "133P/0FES literal clean647;84authority+18hooks+31owner;37 original new subset+21joint",
@@ -31,9 +34,9 @@
   "interaction_result": "21P/0FES; actual exact frozen bytes; see qualification",
   "native_packet_remote_bytes_readback": true,
   "native_packet_remote_commit": "f25a3a9d9863e4967ac26edb5412a70a8f5d433f",
-  "next_safe_action": "Preserve targeted proof remotely; wait for remaining2 original workflows, then freeze full terminal metadata/checks and limited raw packet. No rerun/source changes/merge/pub.",
+  "next_safe_action": "Root may review the separate combined-source checkpoint and original CI. No merge/publication; reconcile latest production before any future governed A/B.",
   "original_new_cases_preserved": 37,
-  "phase": "DRAFT_LOCAL_GREEN_TARGETED_ORIGINAL_LINUX_CI_PASS_GLOBAL_2_PENDING",
+  "phase": "SOURCE_DRAFT_LOCAL_GREEN_ORIGINAL_LINUX_CI_QUALIFIED_PASS_REMOTE_CI_SEAL_PENDING",
   "production_changed": false,
   "source_HEAD": "6472311e3b9c127a1f09dcfe50ac9a49dc8de041",
   "source_branch": "codex/amasi-r3-clock-witness-combined-20261228",

@@ -1,0 +1,42 @@
+{
+  "matrix": [
+    {
+      "evidence": "37 exact component new cases plus21 joint cases are passing subsets of authority84 in original current-source XML",
+      "result": "QUALIFIED_NATIVE_CONTRACT_PASS",
+      "risk": "late clock and incomplete stored witness interact"
+    },
+    {
+      "evidence": "Joint missing-field/CAS-seam probes assert reserved state/positive amount and unchanged sequence; exact complete witness block preserved",
+      "result": "PASS_BOUNDED_TEST_INPUTS",
+      "risk": "pre-CAS witness refusal may reserve/dispatch or advance sequence"
+    },
+    {
+      "evidence": "Joint post-CAS expiry with real Int64 values retains dispatch_claimed and positive commitment, one real sequence increment",
+      "result": "PASS_NO_REFUND",
+      "risk": "late genuine successful CAS loses uncertainty"
+    },
+    {
+      "evidence": "Original targeted checkout commands plus provider commit/tree/parent records; literal source and tree-equivalent PR merge distinguished",
+      "result": "PASS_TARGETED_JOBS_ONLY",
+      "risk": "wrong source/merge tree masquerades as proof"
+    },
+    {
+      "evidence": "All12 original workflow metadata + explicit job/check skips; only4targeted logs and AMASI4XML full bytes acquired",
+      "result": "QUALIFIED_OTHER_JOBS_METADATA_ONLY",
+      "risk": "conditional gates counted as execution"
+    },
+    {
+      "evidence": "Current producer evidence=None and synthetic fixtures; outside this source-only composition",
+      "result": "NOT_ESTABLISHED",
+      "risk": "complete native producer/global SAR15000 cap/activation/delivery"
+    },
+    {
+      "evidence": "ExactDbase composition and finalPRbase snapshot; mandatory new reconciliation before A/B",
+      "result": "FUTURE_RELEASE_GATE_REQUIRED",
+      "risk": "latest production changes before future release"
+    }
+  ],
+  "publication_authorization": false,
+  "scope": "combined source only",
+  "source": "6472311e3b9c127a1f09dcfe50ac9a49dc8de041"
+}

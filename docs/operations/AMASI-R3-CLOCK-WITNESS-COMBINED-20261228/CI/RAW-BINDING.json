@@ -1,0 +1,10 @@
+{
+  "all_hashes_sizes_CRC_exact": true,
+  "bytes": 966232,
+  "file": "R3-COMBINED-CI-01.zip",
+  "manifest_rows": 258,
+  "manifest_sha256": "17961be7d5ce1d84c961797557d8df2da0d5587874415c03001a9181fbc18994",
+  "members": 259,
+  "report_sha256": "119e5cc03445c0679c0ed2cdff42cfd89ef7373ce951da50bd0012e5763fb5d9",
+  "sha256": "57f7918405b40d6e2e83df55b91cc355b47d6c13840821f18c8eac42cb1cd74d"
+}
