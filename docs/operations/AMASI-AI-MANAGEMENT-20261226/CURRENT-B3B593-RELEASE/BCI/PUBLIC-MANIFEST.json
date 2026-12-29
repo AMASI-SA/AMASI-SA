@@ -1,0 +1,16 @@
+{
+  "Root_sole_Git_writer": true,
+  "files": [
+    {
+      "bytes": 15449,
+      "name": "REPORT.json",
+      "sha256": "23d6cf7cd9ea370987ebf8b4e9f480efe61a0c5fefd3fa902fdb70530d2ac227"
+    },
+    {
+      "bytes": 19627,
+      "name": "ACTUAL-CHECKOUTS.json",
+      "sha256": "a97595b00143975e9eb99b9a84903268f85194f056c880b7b4877cb5563ec62a"
+    }
+  ],
+  "private_raw_D_only": true
+}

@@ -1,0 +1,65 @@
+{
+  "state": "NATIVE_BOOTSTRAP_AND_OUTER_PEER_PASS_PUBLIC_RECOVERY_CODE_NOT_RUN_CARRIER_PREPARATION_ONLY",
+  "A": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
+  "J": "0c42a172cc85eda26e1781b50dbaebfd19d5176d",
+  "B": "3b593eebec4aa0a82a02992320ff2f053967c40b",
+  "RG": "rg5-aaa12e7b07837829e465e6ac0b8bbb4cef19bfcccd135a8474141e7cea5a286c",
+  "candidate_sha256": "e30a67d96eb0eae266be8794c5e8e8527db3bee107603b2141011959ad440c21",
+  "bootstrap": {
+    "bytes": 11653,
+    "sha256": "af2795fe68723e5810bc2896cf3af613e045cc7844142304dffe3c3e930d0c3c"
+  },
+  "outer": {
+    "bytes": 6158,
+    "sha256": "c36adff43a8713cb853c1768e5a6dd4d93f6996e61a3fa7b3a758f37f823939d"
+  },
+  "bootstrap_outer_non_author_static_peer_sha256": "f07f3c2fed51184f09ab1e143e94cb0dcee65b759337ff45c328aae6cde8094e",
+  "fixed_helper_commit": "28a366c8a1107b64531d96055e33a99340d7ca73",
+  "fixed_helper_folder": "docs/operations/AMASI-AI-MANAGEMENT-20261226/NATIVE-B0D0-PREP",
+  "helper_manifest_bytes": 541,
+  "helper_manifest_sha256": "44ad6485eb4eb51ee82ce9878317edab7123fe9f301340b425a08d4677aeae77",
+  "program_scope": "Bootstrap preflight binds mainJ/branch/trackedclean/threeentrypoints/originalinactiveguard/remoteMain and measuredHost20or24/Yarn; fourimmutable helper files fetched; one detached monitor captures one unchanged genericLinuxhelper. No appsource changes/lease/server/productionHTTP or business action.",
+  "early_capture_scope": "Outer captures raw Bootstrap stdout/stderr before spawn and all early failures; only direct held Bootstrap process may be killed/reaped. Bootstrap/outer exit0 means launch only, detached monitor/native outcomes never inferred.",
+  "carrier_plan": "ChromeCodeExplorer file upload of these two reviewed public source files into a freshly owned nonsymlink /tmp/amasi-b0d0-b3b-bootstrap-UUID inputfolder after fresh original inactiveguard. Validate exactnames/bytes/hashes inCode before any Popen. No downloadlauncher URL/SHA is invented or needed for a UIcarrier. Bootstrap still uses its four pinned helper downloads.",
+  "carrier_peer_clarification": "Shared checked actual outer interface: provenance requires exactbytes/ownedprefix/nonsymlink/exclusivecopy, not HTTPdelivery; UIcompatible. Originalf07report retained, clarification separate.",
+  "Code_latest_readonly_observation": {
+    "head": "0c42a172cc85eda26e1781b50dbaebfd19d5176d",
+    "branch": "hotfix/prod-snap-meta-final",
+    "tracked_changes": 0,
+    "guard_script_sha256": "4e56f1f60f5f79931658b8f95a0aeb2269471025ca84f7e5b651cd284806349a",
+    "original_status": "active:false",
+    "host_node": "24.19.0",
+    "host_yarn": "1.22.22",
+    "python": "3.11.18",
+    "tmp_free_bytes": 266894159872,
+    "app_free_bytes": 46211072,
+    "unexpected_marker_subset_names": [],
+    "environment_values_exposed_or_flags_cleared": false,
+    "qualification": "UIobserved read-onlypreflight, no stored rawoperator archive; original strictfull environmentgate remains pending actualrun. HistoricalHost20 observation is not currentHost fact."
+  },
+  "current_B_host_peer_sha256": "9496e06e1190dc35c831b360a14a7e6c0a9dbbc9769b79c76f278dd041e54b4d",
+  "current_B_actual_freeze_peer_sha256": "bad57c5cc7d37b489d57e1833892ac5f61734fc1780eea047a99dba7a44076f0",
+  "current_BCI": {
+    "report_sha256": "23d6cf7cd9ea370987ebf8b4e9f480efe61a0c5fefd3fa902fdb70530d2ac227",
+    "workflows": {
+      "success": 23,
+      "skipped": 1,
+      "total": 24
+    },
+    "jobs": {
+      "success": 48,
+      "skipped": 6
+    },
+    "checks": {
+      "success": 49,
+      "skipped": 6
+    },
+    "collector_closed_no_failure": true,
+    "independent_full_review": "Pending Shared; originalCreator/job/quiettestskips anddeselection remain separate, no unique global test count."
+  },
+  "Root_native_run": false,
+  "Code_input_carrier_created_or_uploaded": false,
+  "production_changed": false,
+  "new_publication_authority_lease_or_business_write": false,
+  "next_safe_action": "Read back/ledger this native-input checkpoint. Root may prepare only the UI inputcarrier after fresh originalinactiveguard, obtain exactobservedtmp path and uploaded bytes witnesses; no Bootstrap/outer/native start yet. Then checkpoint an explicit Root-run decision with exactargv/pins and actualcarrier review before one capturednative launch. Continue independentfullBCI closure. New publication approval remains separate."
+}

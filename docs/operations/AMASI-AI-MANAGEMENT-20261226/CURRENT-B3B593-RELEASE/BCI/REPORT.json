@@ -1,0 +1,529 @@
+{
+  "B": "3b593eebec4aa0a82a02992320ff2f053967c40b",
+  "B_tree": "d1772935cd996abdb40da1b68bbf963b079df773",
+  "Balance": {
+    "completed": "2026-12-29T05:14:01Z",
+    "configured_minutes": 45,
+    "job": 162260530187,
+    "qualification": "Observed current duration only; no causal source repair claim from timeout window",
+    "seconds": 1149.0,
+    "started": "2026-12-29T04:54:52Z"
+  },
+  "Host_current_originals": {
+    "full_generated_file_modes_sizes_bytes_hashes_equal": true,
+    "hosts": [
+      {
+        "Backend_package": 1768,
+        "Frontend_package": 1900,
+        "evidence_artifact": 18114684304,
+        "generated_artifact": 18116176562,
+        "host": "20.20.2",
+        "job": 162262162101,
+        "public": 390,
+        "regular": 396,
+        "tar_members": 402
+      },
+      {
+        "Backend_package": 1768,
+        "Frontend_package": 1900,
+        "evidence_artifact": 18115738466,
+        "generated_artifact": 18116760662,
+        "host": "24.19.0",
+        "job": 162262162093,
+        "public": 390,
+        "regular": 396,
+        "tar_members": 402
+      }
+    ],
+    "not_actualCloud_or_deployment_acceptance": true,
+    "original_HTTP_MIME_assertion_step14": "SUCCESS both; no invented separate rawresponse/header capture",
+    "package_proof": "Original isolated verifier/package-health output, not full package filesystem dump",
+    "packet_REPORT_sha256": "9818535251c6619a4025351e75d36c6d10257742bf799d7a46d50c0fd67ad92c",
+    "peer_report_sha256": "9496e06e1190dc35c831b360a14a7e6c0a9dbbc9769b79c76f278dd041e54b4d",
+    "runtime_identity_source_A_not_deployment_B": true
+  },
+  "J": "0c42a172cc85eda26e1781b50dbaebfd19d5176d",
+  "PR": 2637,
+  "RG": "rg5-aaa12e7b07837829e465e6ac0b8bbb4cef19bfcccd135a8474141e7cea5a286c",
+  "Readiness_current_artifacts": [
+    "release-v5-generated-outputs-host-24.19.0",
+    "release-v5-generated-outputs-host-20.20.2",
+    "release-v5-clean-clone-evidence-host-24.19.0",
+    "release-v5-clean-clone-evidence-host-20.20.2"
+  ],
+  "XML_cohorts": {
+    "count": 24,
+    "qualification": "Per-originalXML rawcaseentries only; overlap across suites. No unique/cumulative test or protocol total.",
+    "rows": [
+      {
+        "XML": "backend.xml",
+        "artifact": 18115268020,
+        "bytes": 56499,
+        "error": 0,
+        "failure": 0,
+        "raw_entries": 351,
+        "sha256": "3fa64e9a6c082b28f7c06e43f38a86ab8dea768a4fac10daee19680d9e052b79",
+        "skip": 0
+      },
+      {
+        "XML": "track-f-results.xml",
+        "artifact": 18116680504,
+        "bytes": 145297,
+        "error": 0,
+        "failure": 0,
+        "raw_entries": 891,
+        "sha256": "e196c2ac91ce1cd1038b766586f382c4fbb956c1a54bada348aa077d98277397",
+        "skip": 0
+      },
+      {
+        "XML": "track-g-backend.xml",
+        "artifact": 18114084827,
+        "bytes": 25958,
+        "error": 0,
+        "failure": 0,
+        "raw_entries": 159,
+        "sha256": "577f2e70cb274a4119eb0aadfd3022d5d30927cc99847e412ccf14c5b94dc0b4",
+        "skip": 0
+      },
+      {
+        "XML": "salla-recovery.xml",
+        "artifact": 18115118028,
+        "bytes": 146307,
+        "error": 0,
+        "failure": 0,
+        "raw_entries": 897,
+        "sha256": "35907275327837cde66e6c15d9baaf827f904948766b4c1741f2733314882333",
+        "skip": 0
+      },
+      {
+        "XML": "cabinet-archive-results.xml",
+        "artifact": 18116226615,
+        "bytes": 14999,
+        "error": 0,
+        "failure": 0,
+        "raw_entries": 92,
+        "sha256": "a298a3e5c8527cafed174716661ecfbdb92d99e26e9b351a13e1ccf08e535fbf",
+        "skip": 0
+      },
+      {
+        "XML": "amasi-ai-contracts.xml",
+        "artifact": 18115079472,
+        "bytes": 253651,
+        "error": 0,
+        "failure": 0,
+        "raw_entries": 1472,
+        "sha256": "177ebaa9dd73cc2790026edefc8c6d7013bdb174b9026d9758dbaebea36eef2f",
+        "skip": 0
+      },
+      {
+        "XML": "amasi-fee-contracts.xml",
+        "artifact": 18115079472,
+        "bytes": 6439,
+        "error": 0,
+        "failure": 0,
+        "raw_entries": 33,
+        "sha256": "68e3f17b03ad741c5f8fb1e20da14d1a15d997dbd3f5e5ce26769fffabf08272",
+        "skip": 0
+      },
+      {
+        "XML": "amasi-owner-navigation.xml",
+        "artifact": 18115079472,
+        "bytes": 3290,
+        "error": 0,
+        "failure": 0,
+        "raw_entries": 20,
+        "sha256": "a6cf7256031ab2259697f3ef853741d114ccb5dce025744e5d4cd7e3b79a7703",
+        "skip": 0
+      },
+      {
+        "XML": "amasi-native-inventory.xml",
+        "artifact": 18115079472,
+        "bytes": 16648,
+        "error": 0,
+        "failure": 0,
+        "raw_entries": 93,
+        "sha256": "ef3698dd6a0300334c6a19329025622a7cb72ea272a658a3ab8d0743998ab0f5",
+        "skip": 0
+      },
+      {
+        "XML": "backend.xml",
+        "artifact": 18116098587,
+        "bytes": 46314,
+        "error": 0,
+        "failure": 0,
+        "raw_entries": 290,
+        "sha256": "bfab223bccea65b5e119ef1d39ab6b25719cdc10ddc7036a443b6e47afd984c8",
+        "skip": 0
+      },
+      {
+        "XML": "g47-order-cost.xml",
+        "artifact": 18117125165,
+        "bytes": 68361,
+        "error": 0,
+        "failure": 0,
+        "raw_entries": 436,
+        "sha256": "9030a1a43e1a1a9431c0218350e78bde9d2f425cf0c42de24c89025cdbc9327e",
+        "skip": 0
+      },
+      {
+        "XML": "native-inventory.xml",
+        "artifact": 18115637876,
+        "bytes": 11467,
+        "error": 0,
+        "failure": 0,
+        "raw_entries": 68,
+        "sha256": "520cb4de8b6020c5ce295c9166dde702e30435d604822c70a94ce01d5b2fef73",
+        "skip": 0
+      },
+      {
+        "XML": "g47-backend.xml",
+        "artifact": 18115268578,
+        "bytes": 63348,
+        "error": 0,
+        "failure": 0,
+        "raw_entries": 404,
+        "sha256": "934fcd9b967e81c19db19f440a1eaea4933d7d404a54b656cde9c99cc8c302a1",
+        "skip": 0
+      },
+      {
+        "XML": "salla-products-projection.xml",
+        "artifact": 18114864615,
+        "bytes": 46871,
+        "error": 0,
+        "failure": 0,
+        "raw_entries": 291,
+        "sha256": "8eb058cc8de0b0009529e2030230db88cc158a277a03ad073dad7ba3fa0100df",
+        "skip": 0
+      },
+      {
+        "XML": "supplier-bundle.xml",
+        "artifact": 18114619988,
+        "bytes": 18549,
+        "error": 0,
+        "failure": 0,
+        "raw_entries": 120,
+        "sha256": "c4b49bd76161a2b5c718d29eb30d95eb650d9aba9336e12c41922b85b140ec69",
+        "skip": 0
+      },
+      {
+        "XML": "review-acceptance-guard.xml",
+        "artifact": 18115314407,
+        "bytes": 425,
+        "error": 0,
+        "failure": 0,
+        "raw_entries": 1,
+        "sha256": "968d61a62b6173e3585c41b5d94afd01fb963fe1b0d488b1602bfbb04427b4e1",
+        "skip": 0
+      },
+      {
+        "XML": "review-completion.xml",
+        "artifact": 18115314407,
+        "bytes": 179048,
+        "error": 0,
+        "failure": 0,
+        "raw_entries": 1082,
+        "sha256": "8102f394962d23cb9c433ee920b6872e8f3b097a5131afbcf327e049391f6317",
+        "skip": 0
+      },
+      {
+        "XML": "android-operations.xml",
+        "artifact": 18115314407,
+        "bytes": 58511,
+        "error": 0,
+        "failure": 0,
+        "raw_entries": 356,
+        "sha256": "1fd13533db3b1c584db7110d940491c3aa6a4a3b45d6db83a292e6f644ff763c",
+        "skip": 0
+      },
+      {
+        "XML": "source-snapshot.xml",
+        "artifact": 18115314407,
+        "bytes": 24430,
+        "error": 0,
+        "failure": 0,
+        "raw_entries": 139,
+        "sha256": "97b96796cd8e0df66f235197552af835ae6907ab496b4d906c161509826e01c2",
+        "skip": 0
+      },
+      {
+        "XML": "preparation-refresh-recovery.xml",
+        "artifact": 18115314407,
+        "bytes": 6481,
+        "error": 0,
+        "failure": 0,
+        "raw_entries": 35,
+        "sha256": "821b13e7e6fe99170c7a0d773dc05e025e1c1c72d333b78b1e33ac5e3f207557",
+        "skip": 0
+      },
+      {
+        "XML": "eligibility-backend.xml",
+        "artifact": 18117365621,
+        "bytes": 1362242,
+        "error": 0,
+        "failure": 0,
+        "raw_entries": 7794,
+        "sha256": "5352c3c51352e50bec3123a1672f06d62995bef4bcbba13bd543edb910f5117f",
+        "skip": 0
+      },
+      {
+        "XML": "operational-backend.xml",
+        "artifact": 18117620744,
+        "bytes": 1759494,
+        "error": 0,
+        "failure": 0,
+        "raw_entries": 9714,
+        "sha256": "8565f2ae7d159ef72bf0e766972670be9a7e51f34c7fa13bbb1e2c3eff8adc6d",
+        "skip": 0
+      },
+      {
+        "XML": "operational-demand-read.xml",
+        "artifact": 18117620744,
+        "bytes": 19639,
+        "error": 0,
+        "failure": 0,
+        "raw_entries": 115,
+        "sha256": "1fa016b029a3c75b92e79f6d6c4d0d3fec2ad2dd28a8cfe00b8bcaee31b856fa",
+        "skip": 0
+      },
+      {
+        "XML": "operational-worker.xml",
+        "artifact": 18115113448,
+        "bytes": 864,
+        "error": 0,
+        "failure": 0,
+        "raw_entries": 4,
+        "sha256": "8fdeb37d55f473851d78215ff3aefdd6cf15ced13e57243618017a6143dae8dc",
+        "skip": 0
+      }
+    ]
+  },
+  "actual_checkout_logs": {
+    "count": 48,
+    "details": "ACTUAL-CHECKOUTS.json",
+    "literal_B": 32,
+    "qualification": "Checkout/tree binding, not a runtime loaded-module map",
+    "synthetic_merge": 16
+  },
+  "artifacts": {
+    "API_size_SHA_CRC_member_hashes": "PASS",
+    "count": 26,
+    "details": "PRIVATE-ARTIFACT-MEMBERS.json"
+  },
+  "checks": {
+    "count": 55,
+    "counts": {
+      "skipped": 6,
+      "success": 49
+    }
+  },
+  "current_B_G47": {
+    "FES": [
+      0,
+      0,
+      0
+    ],
+    "XML_cases": 404,
+    "artifact": 18115268578,
+    "financial16": 16,
+    "job": 162260530309,
+    "no_Source_A_result_transfer": true,
+    "no_cross_cohort_protocol_sum": true,
+    "original_parallel_once": 1,
+    "protocol29_once_each": 29,
+    "protocol_classes": {
+      "AccountingCommitRetryPolicyTests": 14,
+      "OperationalCommitRetryPolicyTests": 15
+    },
+    "run": 52452122829,
+    "target_nine_once_each": 9
+  },
+  "jobs": {
+    "count": 54,
+    "counts": {
+      "skipped": 6,
+      "success": 48
+    },
+    "failed_steps": [],
+    "original_skips": [
+      {
+        "id": 162261049983,
+        "name": "Publication frontend and existing media flow",
+        "run": 52452122769
+      },
+      {
+        "id": 162261050075,
+        "name": "Publication backend and existing write guards",
+        "run": 52452122769
+      },
+      {
+        "id": 162261076882,
+        "name": "Backend settings and zero-write regressions",
+        "run": 52452122886
+      },
+      {
+        "id": 162261076987,
+        "name": "Frontend Snapchat settings tests and build",
+        "run": 52452122886
+      },
+      {
+        "id": 162263275108,
+        "name": "Emergent manual redeploy required",
+        "run": 52452122852
+      },
+      {
+        "id": 162260532554,
+        "name": "reviewed-candidate",
+        "run": 52452122836
+      }
+    ]
+  },
+  "limits": [
+    "OriginalB24workflow evidence independent of SourceA CI pass; no stage transferred.",
+    "Creator workflow and skippedjobs retain original states.",
+    "Root02 local RAM refusal remains separate, no retry.",
+    "Original connector logs are decodedUTF8 bytes, not raw compressedHTTP octets.",
+    "No Source/SDK/build/adapter/native/localservice or app/guard/provider action by collector, no Git/source writes.",
+    "No rerun/cancel/dispatch. Poll>=60s retained in final collector state.",
+    "Root sole publisher/evidence Git writer; private namespaces/raw logs/member manifests remain D-only."
+  ],
+  "merge_parents": [
+    "0c42a172cc85eda26e1781b50dbaebfd19d5176d",
+    "3b593eebec4aa0a82a02992320ff2f053967c40b"
+  ],
+  "merge_tree_equals_B": true,
+  "new_B_candidate_producer": "No reviewed-intent-candidate artifact in this originalB run; no forced producer or rerun. Exact sourceA frozen intent remains unchanged.",
+  "observed_synthetic_merge": "0c48ae758a22a4a863d1e985c5887e0eb908d799",
+  "quiet_output_qualifications": "Original per-job skipped/deselected/warning numeric stdout summaries retained in PRIVATE-NUMERIC-SUMMARIES.json; not replaced with XML0FES or workflow success",
+  "sole_parent_runtime_source_A": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
+  "state": "CURRENT_B_ORIGINAL24_CI_CUSTODY_CLOSED_NOT_PUBLICATION_ACCEPTANCE",
+  "workflows": {
+    "all_attempt1": true,
+    "count": 24,
+    "counts": {
+      "skipped": 1,
+      "success": 23
+    },
+    "rows": [
+      {
+        "conclusion": "success",
+        "id": 52452122845,
+        "name": "Store Delivery V1"
+      },
+      {
+        "conclusion": "success",
+        "id": 52452122850,
+        "name": "MZ2 Employee Salary and Password"
+      },
+      {
+        "conclusion": "success",
+        "id": 52452122780,
+        "name": "MZ2 Track F native shipping"
+      },
+      {
+        "conclusion": "success",
+        "id": 52452122868,
+        "name": "MZ2 Accounting Module"
+      },
+      {
+        "conclusion": "success",
+        "id": 52452122769,
+        "name": "Snapchat Direct Active Publication"
+      },
+      {
+        "conclusion": "success",
+        "id": 52452122886,
+        "name": "Snapchat Settings Management V2"
+      },
+      {
+        "conclusion": "success",
+        "id": 52452122856,
+        "name": "Snapchat MCP native management"
+      },
+      {
+        "conclusion": "success",
+        "id": 52452122792,
+        "name": "MZ2 Track G SSOT contracts"
+      },
+      {
+        "conclusion": "success",
+        "id": 52452122800,
+        "name": "Salla durable ingress and daily refresh"
+      },
+      {
+        "conclusion": "success",
+        "id": 52452122841,
+        "name": "Warehouse Cabinet Archive"
+      },
+      {
+        "conclusion": "success",
+        "id": 52452122925,
+        "name": "Mezan MCP Gateway security tests"
+      },
+      {
+        "conclusion": "success",
+        "id": 52452122882,
+        "name": "Shipping Print Boundary"
+      },
+      {
+        "conclusion": "success",
+        "id": 52452122835,
+        "name": "Security Gate"
+      },
+      {
+        "conclusion": "success",
+        "id": 52452122852,
+        "name": "Mezan Release Readiness"
+      },
+      {
+        "conclusion": "success",
+        "id": 52452122820,
+        "name": "CodeQL"
+      },
+      {
+        "conclusion": "skipped",
+        "id": 52452122836,
+        "name": "TikTok Creator Release Candidate"
+      },
+      {
+        "conclusion": "success",
+        "id": 52452122766,
+        "name": "Qoyod Payment Freshness"
+      },
+      {
+        "conclusion": "success",
+        "id": 52452122949,
+        "name": "WhatsApp product commercial facts offline"
+      },
+      {
+        "conclusion": "success",
+        "id": 52452122764,
+        "name": "AMASI AI management contracts"
+      },
+      {
+        "conclusion": "success",
+        "id": 52452122846,
+        "name": "MZ2 A+B source integration"
+      },
+      {
+        "conclusion": "success",
+        "id": 52452122829,
+        "name": "G47 Focused Integration"
+      },
+      {
+        "conclusion": "success",
+        "id": 52452122812,
+        "name": "Review Completion Resumable"
+      },
+      {
+        "conclusion": "success",
+        "id": 52452122771,
+        "name": "Operational Stock Eligibility"
+      },
+      {
+        "conclusion": "success",
+        "id": 52452122811,
+        "name": "Operational Balance Web"
+      }
+    ]
+  }
+}
