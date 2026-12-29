@@ -135,6 +135,7 @@ jobs:
           test -f tests/test_g47_supplier_payment_integration.py
           python -m pytest --noconftest -p no:cacheprovider -q --tb=short \
             tests/test_g47*.py tests/test_stock_component_consumption.py \
+            tests/test_mz2_atomic_recovery.py \
             tests/test_bundle_catalog_v2.py tests/test_bundle_fulfillment_v2.py tests/test_sold_bundles_v2.py \
             tests/test_bundle_slot_choices.py \
             tests/test_product_bundle_policy.py tests/test_bundle_composition_lifecycle.py \
@@ -221,8 +222,26 @@ jobs:
           expected |= {"test_bundle_slot_choices"}
           expected |= {"test_product_bundle_policy", "test_bundle_composition_lifecycle"}
           expected |= {"test_bundle_composition_acceptance"}
+          expected |= {"test_mz2_atomic_recovery"}
           observed = {part for row in cases for part in row.attrib.get("classname", "").split(".")}
           assert expected <= observed, f"Suites without executed cases: {sorted(expected - observed)}"
+          recovery_names = {
+              "test_aborted_transient_commit_retries_one_native_sale",
+              "test_unknown_commit_result_is_not_blindly_replayed",
+              "test_ambiguous_commit_labels_preserve_unknown_result_boundary",
+              "test_nontransient_commit_failure_aborts_without_retry",
+              "test_transient_commit_retry_rechecks_owner_write_pause",
+              "test_transient_commit_retry_has_finite_attempt_budget",
+              "test_expired_retry_admission_does_not_start_another_transaction",
+              "test_unlabelled_commit_conflict_does_not_authorize_retry",
+              "test_cancelled_commit_is_not_replayed",
+          }
+          for name in recovery_names:
+              selected = [row for row in cases
+                          if row.attrib.get("name") == name
+                          and "test_mz2_atomic_recovery" in row.attrib.get("classname", "").split(".")
+                          and row.attrib.get("classname", "").split(".")[-1] == "AtomicRecoveryTests"]
+              assert len(selected) == 1, f"Native financial recovery case missing or duplicated: {name}"
           print(f"G47: {len(cases)} executed test cases, zero skips/failures/errors")
           PY
       - name: Retain G47 backend test evidence
