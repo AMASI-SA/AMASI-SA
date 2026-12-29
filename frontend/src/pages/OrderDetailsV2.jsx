@@ -1,3 +1,4 @@
+import stockApi from "../lib/api";
 import { OrderTrackingNotesPanel } from "./OrderTrackingNotes";
 import { useAuth } from "../context/AuthContext";
 import { userHasPermission } from "../components/PermissionRoute";
@@ -836,8 +837,49 @@ export default function OrderDetailsV2() {
         setReturnEngineOpen(false);
     }, [openedOrderNumber]);
 
+    const [stockResult, setStockResult] = useState(null);
+    const stockSequence = useRef(0);
+    useEffect(() => {
+        stockSequence.current += 1;
+        setStockResult(null);
+    }, [openedOrderNumber]);
+
+    async function observeStockRoute() {
+        const key = openedOrderNumber;
+        const seq = ++stockSequence.current;
+        setStockResult({ key, busy: true });
+        try {
+            const { data } = await stockApi.get(`/orders-v2/${encodeURIComponent(key)}/stock-route-observation`);
+            const messages = {
+                assembled: "اكتمل التجهيز.", mixed: "راجع ملف المخزون في الطلبات المختلطة.",
+                waiting: "الطلب في انتظار الرفع. إذا لم يظهر، تحقق من صلاحية المستودع.",
+                working: "صدر ملف المخزون. راجع قيد التنفيذ.",
+                disabled: "التوجيه التلقائي لملفات المخزون متوقف.",
+                items: "بيانات بنود الطلب غير مكتملة.",
+                payment: "راجع حالة الدفع والمبلغ المتبقي.", manual: "طريقة الدفع تتطلب مراجعة.",
+                address: "راجع اكتمال عنوان المستلم.", notes: "توجد ملاحظات تستدعي المراجعة.",
+                workflow: "راجع مرحلة الطلب وأعمال التجهيز المسجلة عليه.",
+                stage: "مرحلة الطلب خارج قائمة ملفات الشحن.",
+                pending: "تقييم المكونات قيد الانتظار.", blocked: "توقف تقييم المكونات.",
+                eligibility: "لم تثبت أهلية الطلب للحجز.", unrouted: "لا يوجد مسار مخزني مسجل أو سبب محدد.",
+                option_preparation_review: "راجع تطابق خيارات التجهيز مع القطع المتاحة.",
+                stock_cabinet_missing: "تحقق من موقع القطعة ورقم الخانة.",
+                stock_reservation_changed: "راجع تطابق الحجز مع التخصيص الحالي.",
+            };
+            const reason = data?.reason;
+            const message = reason == null ? "لا يوجد مسار مخزني لهذه المرحلة."
+                : Object.prototype.hasOwnProperty.call(messages, reason) ? messages[reason]
+                : "آخر سبب مسجل للمراجعة — " + reason;
+            if (stockSequence.current === seq) setStockResult({ key, message });
+        } catch {
+            if (stockSequence.current === seq) setStockResult({ key, message: "تعذر فحص توجيه المخزون." });
+        }
+    }
+
     async function updateOrderFromSalla() {
         if (!openedOrderNumber || refreshingFromSalla) return;
+        stockSequence.current += 1;
+        setStockResult(null);
         setRefreshingFromSalla(true);
         setRefreshFromSallaError("");
         setRefreshFromSallaMessage("");
@@ -884,6 +926,13 @@ export default function OrderDetailsV2() {
                         <ArrowsClockwise size={19} weight="bold" className={refreshingFromSalla ? "animate-spin" : ""} />
                         {refreshingFromSalla ? "جاري التحديث…" : "تحديث من سلة"}
                     </button>
+                    {(user?.is_owner === true || user?.role === "owner") && <button type="button" onClick={observeStockRoute}
+                        disabled={!openedOrderNumber || refreshingFromSalla || stockResult?.busy}
+                        className="rounded-xl border border-slate-200 px-4 py-2 text-sm font-bold text-slate-700">
+                        {stockResult?.busy ? "جارٍ الفحص…" : "فحص توجيه المخزون"}
+                    </button>}
+                    {stockResult?.key === openedOrderNumber && stockResult?.message &&
+                        <div role="status" className="max-w-sm text-right text-sm text-slate-700">{stockResult.message}</div>}
                     {refreshFromSallaMessage && <div className="max-w-sm text-right text-xs font-bold text-emerald-700">{refreshFromSallaMessage}</div>}
                     {refreshFromSallaError && <div className="max-w-sm text-right text-xs font-bold text-rose-700">{refreshFromSallaError}</div>}
                 </div>

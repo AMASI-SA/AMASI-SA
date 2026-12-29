@@ -7,7 +7,7 @@ import json
 from datetime import datetime, timezone
 from typing import Any, Callable, Optional
 
-from fastapi import APIRouter, Depends, HTTPException, Query, status
+from fastapi import Response, APIRouter, Depends, HTTPException, Query, status
 from pydantic import BaseModel, ConfigDict
 
 from salla_integration.order_commerce_enrichment import enrich_single_order_commerce
@@ -403,6 +403,17 @@ def make_order_engine_router(
                 detail=result,
             )
         return result
+
+    @router.get("/{order_number}/stock-route-observation")
+    async def observe_stock_route(order_number: str, response: Response, user: dict = Depends(current_user)):
+        from stock_route_observation import stock_route_observation
+        owner = str(_require_owner(user)["id"])
+        response.headers["Cache-Control"] = "private, no-store"
+        try:
+            order = await get_order(repository(), user_id=owner, order_number=order_number)
+        except OrderNotFoundError as error:
+            raise HTTPException(404, detail={"code": "order_not_found"}) from error
+        return {"reason": await stock_route_observation(db, owner, order)}
 
     @router.post(
         "/{order_number}/refresh-from-salla",
