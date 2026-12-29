@@ -13,9 +13,16 @@ const data = {
 
 test("only verified absent references can be selected once", () => {
   expect(reviewReferences({ ...data, orders: [row, row] }, 1)).toEqual(["123"]);
-  expect(reviewReferences(data, Date.parse(data.invoice_presence.expires_at))).toEqual([]);
+  expect(reviewReferences(data, Date.parse(data.invoice_presence.expires_at) + 24 * 60 * 60 * 1000)).toEqual([]);
   expect(reviewReferences({ ...data, truncated: true }, 1)).toEqual([]);
   expect(reviewReferences({ ...data, duplicate_qoyod_reference_count: 1 }, 1)).toEqual([]);
+});
+
+test("a recent completed scan selects review candidates after its absence proof expires", () => {
+  const oneHourAfterExpiry = Date.parse(data.invoice_presence.expires_at) + 60 * 60 * 1000;
+  expect(reviewReferences(data, oneHourAfterExpiry)).toEqual(["123"]);
+  expect(reviewReferences({ ...data, invoice_presence: { ...data.invoice_presence, complete: false } }, oneHourAfterExpiry)).toEqual([]);
+  expect(reviewReferences({ ...data, invoice_presence: { ...data.invoice_presence, expires_at: "invalid" } }, oneHourAfterExpiry)).toEqual([]);
 });
 
 test.each([

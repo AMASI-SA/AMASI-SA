@@ -1,6 +1,6 @@
 """Synthetic cases only. No provider or production database calls."""
 import unittest
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, patch
 
@@ -196,7 +196,7 @@ class TestReferenceReview(unittest.IsolatedAsyncioTestCase):
             await self.run_recovery(matched=0)
         self.sender.assert_awaited_once()
 
-    async def test_snapshot_is_owner_bound_complete_unexpired_and_exact(self):
+    async def test_snapshot_is_owner_bound_complete_recent_and_exact(self):
         saved = dict(generation="g", invoice_presence=dict(
             complete=True, orders_user_id="owner", expires_at="2099-01-01T00:00:00Z"),
             unsent_meta=dict(from_date="2026-07-01", duplicate_qoyod_reference_count=0,
@@ -221,8 +221,56 @@ class TestReferenceReview(unittest.IsolatedAsyncioTestCase):
         with self.assertRaises(review.ReviewRequired):
             await review.reviewed_generation(db, "owner", "123")
 
+    async def test_recent_completed_selection_survives_absence_expiry_and_failed_refresh(self):
+        import mongomock
+
+        saved = dict(generation="reviewed-generation", orders_user_id="owner", invoice_presence=dict(
+            complete=True, orders_user_id="owner",
+            expires_at=(datetime.now(timezone.utc) - timedelta(hours=1)).isoformat()),
+            unsent_meta=dict(from_date="2026-07-01", duplicate_qoyod_reference_count=0,
+                             scan_truncated=False, truncated=False,
+                             invoice_presence={"order_numbers": ["123"]}))
+        collection = mongomock.MongoClient().db.qoyod_full_scans
+        collection.insert_one(dict(_id="main", status="succeeded", last_success=saved))
+        db = SimpleNamespace(
+            qoyod_full_scans=SimpleNamespace(find_one=AsyncMock(side_effect=collection.find_one)),
+            qoyod_scan_views=SimpleNamespace(find_one=AsyncMock(return_value={"_id": "chunk"})))
+
+        # This selects a review job; live Salla/payment/reference checks still
+        # decide whether its sender may create any accounting document.
+        for status in ("succeeded", "failed", "running"):
+            collection.update_one({"_id": "main"}, {"$set": {"status": status}})
+            self.assertEqual(await review.reviewed_generation(db, "owner", "123"), "reviewed-generation")
+        collection.update_one({"_id": "main"}, {"$set": {
+            "last_success.invoice_presence.expires_at":
+                (datetime.now(timezone.utc) - timedelta(hours=25)).isoformat()}})
+        with self.assertRaises(review.ReviewRequired):
+            await review.reviewed_generation(db, "owner", "123")
+
 
 class QueueGateTest(unittest.IsolatedAsyncioTestCase):
+    async def test_retained_review_generation_runs_after_display_refresh_failure(self):
+        import mongomock
+        from integrations.qoyod_manual import send_jobs as jobs
+
+        collection = mongomock.MongoClient().db.qoyod_full_scans
+        collection.insert_one(dict(_id="main", status="failed", last_success=dict(
+            orders_user_id="owner", generation="reviewed-generation")))
+        db = SimpleNamespace(qoyod_full_scans=SimpleNamespace(
+            find_one=AsyncMock(side_effect=collection.find_one)))
+        row = dict(actor_id="owner", orders_user_id="owner", order_number="123",
+                   generation="job-generation", operation="review_reference",
+                   review_generation="reviewed-generation")
+        expected = dict(ok=True, order_number="123")
+        with patch.object(jobs, "require_qoyod_security_owner", AsyncMock()), patch.object(
+                review, "recover", AsyncMock(return_value=expected)) as recover:
+            self.assertIs(await jobs.execute_send(db, row), expected)
+            recover.assert_awaited_once_with(db, row, "manual-job:owner:job-generation")
+            for changed in (dict(orders_user_id="other"), dict(review_generation="unreviewed")):
+                with self.assertRaises(jobs.ManualSendRefused):
+                    await jobs.execute_send(db, {**row, **changed})
+            recover.assert_awaited_once()
+
     async def test_busy_auto_cycle_does_not_consume_reference(self):
         from integrations.qoyod_manual.send_jobs import _run_with_runner
         claim = AsyncMock(return_value=None)

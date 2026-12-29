@@ -35,11 +35,13 @@ on:
       - 'backend/tests/test_snapchat_shadow_cadence.py'
       - 'backend/tests/test_qoyod_auto_run_lifecycle.py'
       - 'backend/tests/test_qoyod_manual_send_jobs.py'
+      - 'backend/tests/test_qoyod_reference_review.py'
       - 'backend/tests/test_qoyod_manual_runner_lease.py'
       - 'backend/tests/test_qoyod_manual_job_projection.py'
       - 'backend/tests/test_qoyod_manual_customer_identity.py'
       - 'backend/tests/test_qoyod_manual_http_scope.py'
       - 'frontend/src/lib/qoyodManualSendJobs*'
+      - 'frontend/src/lib/qoyodReferenceReview*'
       - 'frontend/src/pages/QoyodUnsentOrders*'
       - 'frontend/src/hooks/useCampaignShadowJob*'
       - 'frontend/src/pages/AdvancedDashboard*'
@@ -116,6 +118,7 @@ jobs:
             backend/tests/test_qoyod_scheduled_incremental.py \
             backend/tests/test_qoyod_auto_run_lifecycle.py \
             backend/tests/test_qoyod_manual_send_jobs.py \
+            backend/tests/test_qoyod_reference_review.py \
             backend/tests/test_qoyod_manual_runner_lease.py \
             backend/tests/test_qoyod_manual_job_projection.py \
             backend/tests/test_qoyod_manual_customer_identity.py \
@@ -189,6 +192,7 @@ jobs:
         run: >-
           yarn test --watchAll=false --runInBand --runTestsByPath
           src/lib/qoyodManualSendJobs.test.js
+          src/lib/qoyodReferenceReview.test.js
           src/pages/QoyodUnsentOrders.test.jsx
           src/hooks/useCampaignShadowJob.test.jsx
           src/pages/AdvancedDashboard.campaignJobs.test.jsx
