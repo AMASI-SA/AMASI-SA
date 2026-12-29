@@ -2,7 +2,7 @@ EVIDENCE BRANCH ONLY — do not merge or deploy this branch.
 
 # Qoyod paid-order recovery — 2026-12-29
 
-State: source checkpoint; not deployed; no new provider accounting write.
+State: merged; native verified; deployment in progress; no new provider accounting write.
 
 Repository: AMASI-SA/AMASI-SA. Task branch:
 `codex/qoyod-prepaid-release-r2-20261229`. Production source base:
@@ -142,3 +142,11 @@ readback. Do not perform financial writes before those gates.
 
 This documentation checkpoint is on a separate evidence branch to preserve
 frozen A/B and the exact Production merge tree. It is not a deployment source.
+
+## Latest native and publish checkpoint — 2026-12-29 20:48 UTC
+
+Supersedes the earlier next-action/status paragraphs above. `/app` was fast-forwarded to M `87b3356bdf9e97bf3d5016f29bd14af7df3ff025` only after original status active=false, tracked-clean checks and fresh origin fetch. Original native build first refused two untracked backend/__pycache__ files; they were preserved outside source at `/app/.release-preserved/QOYOD-PAID-2656-R2/backend-pycache-20261229T204426Z`, without deleting data or modifying tracked source. Original build then exited 0 at `2026-12-29T20:45:52.332049+00:00`, log `native-20261229T204443Z.log`, SHA256 `5ac582df17651a42c7e7eba789944a98bae6564fe452aa9ed3ebc88b694b1b1b` in that evidence directory.
+
+Original prepare succeeded at `2026-12-29T20:45:54.400635+00:00`, actor `qoyod-paid-2656-01a2c2da-8408-7bd0-a19e-74d6438559c1`, exact source A `141b0b9a86dc5770cd5da1661aac697427a5418c`, deployment M above, runtime `rg5-39a4fee6a38115091d863ba4d8f873bbb8209be0ad65812393e7f220103da4ae`. Original prepublish returned ready_to_publish=true, exactly these identities, protocol_version=5. Final Publish changes was clicked ONCE. Emergent observed Deployment Started Dec29 11:46PM Riyadh, event `267693af-f2f1-5b59-897c-4cb2dd01c362`; current stage packaging. This is not completion. Require newer explicit Deployment Succeeded and original verify --url https://mezansalla.com (three probes internally), then active=false before financial sends. No Qoyod financial invoice/payment write yet. Do not clear this actor's lease from another chat. A/B/M and all intent bytes remain unchanged.
+
+Named Nabil chat acknowledged release ordering; its #2658 remains outside production until explicit Qoyod handoff. Named shipping chat confirmed #2654 verified and window handed off with active=false at 23:13 Riyadh. No broader messaging authorization inferred.
