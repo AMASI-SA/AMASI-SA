@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "NATIVE2_ORIGINAL_RAW_EXPORTED_HASH_MODE_CUSTODY_CHECKED_PEER_ACCEPTANCE_PENDING",
+  "status": "QUALIFIED_CURRENT_B_NATIVE_REHEARSAL_ACCEPTED_OWNER_PUBLICATION_APPROVAL_PENDING",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
@@ -146,7 +146,7 @@
     "Net profit, valuation, productionPERF1 under2s, hardSAR15000 delivery cap and continuous ChatGPT execution remain uncertified.",
     "New B095 publication/merge and worker/ad/owner-plan activation are not authorized."
   ],
-  "next_safe_action": "Finish independent actual raw reviews, reconcile each result with original evidence, retain all limits, write concrete current-A/B owner handoff and request separate publication approval for Draft2637. Do not rerun native2 or export, prepare a lease, merge, publish or activate providers/workers before the applicable authorization and gates.",
+  "next_safe_action": "Request owner authorization for exact Draft2637 A/B, normal merge only and one guarded publication. While pending continue independent authorized work. After approval recheck original Code guard/inactive/no incomplete and fresh productionJ, normal mergeD treeB, preserve Main/untracked, materialize verified existing outputs using original API and verify; prepare/prepublish original guard, one publish, newer explicit Deployment Succeeded and original internal3verify/statusinactive, then bounded finance/inventory ChatGPT tool QA. Stop on any source/tree/lease/gate mismatch; no blind repeat or foreign abort.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2607",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "98d7bfc2f300619d0a0b743f4ac3f769f0694ae5",
@@ -309,7 +309,7 @@
     "v5_release_readiness": "BLOCKED WIP lineage contains inherited intent merge; final source A requires a clean reviewed lineage from current production with task delta excluding inherited intent",
     "dashboard_runtime_gate": "FAILURE historical JSON metadata mismatch; baseline under independent verification; no golden update or gate waiver"
   },
-  "current_checkpoint": "NATIVE2_ORIGINAL_RAW_EXPORTED_HASH_MODE_CUSTODY_CHECKED_PEER_ACCEPTANCE_PENDING",
+  "current_checkpoint": "QUALIFIED_CURRENT_B_NATIVE_REHEARSAL_ACCEPTED_OWNER_PUBLICATION_APPROVAL_PENDING",
   "production_git_update_observed": {
     "head": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
     "preserve_changes": [
@@ -2387,7 +2387,7 @@
     }
   },
   "current_blockers": [
-    "Native2 original raw downloaded once and full ZIP CRC/hash/mode closure verified; two independent actual reviewers active. Native1 unknown retained; Draft2637 owner publication approval absent.",
+    "Current-B isolated Native2 independently accepted within scope, all396 generated files equal currentHost20/24. Concrete owner handoff ready; exact2637 merge/publication authority required. Full production data/performance and advertising/worker activation remain unproved/outside batch.",
     "Complete financial cost/profit coverage, physical quantities/valuation, production cold-read under2s and actual combined15000SAR delivery protection remain unproven.",
     "No new release publication approval or intent-only B; advertising/worker/memory activation remains outside this source work."
   ],
@@ -9672,5 +9672,16 @@
     "original_zip_sha256": "444792f7353eb2d8ea67982455f533272b5854717b262629aae4c451c14f2d0f",
     "bundle_sha256": "601703d566308bf5e7172a618ceca6bd11c13fdcfc927ba9fbbc889131524ea4",
     "independent_actual_acceptance": "PENDING"
+  },
+  "native2_actual_acceptance": {
+    "record": "CURRENT-B3B593-RELEASE/NATIVE2-ACCEPTANCE.json",
+    "owner_handoff": "CURRENT-B3B593-RELEASE/OWNER-HANDOFF.ar.md",
+    "peer_report_sha256": {
+      "native_control": "4d64e666be0ff0555eb4e23916e2e95763379978836a0271c6fcfa3e77a147ce",
+      "native_generated": "f807955baf9216a8d4835117477f0180ee95b966f2fb9087fda34e746235050b",
+      "Root_integrated": "87d751427e3ba0828f8a4a1293cca1868d283714736da1e73457f9f6232608bd"
+    },
+    "current_B_native_rehearsal": "QUALIFIED_PASS_NOT_DEPLOYMENT",
+    "new_owner_publication_authority": false
   }
 }

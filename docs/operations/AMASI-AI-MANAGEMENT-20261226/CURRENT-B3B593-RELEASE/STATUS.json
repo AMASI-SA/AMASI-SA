@@ -1,5 +1,5 @@
 {
-  "state": "NATIVE2_ORIGINAL_RAW_EXPORTED_HASH_MODE_CUSTODY_CHECKED_PEER_ACCEPTANCE_PENDING",
+  "state": "QUALIFIED_CURRENT_B_NATIVE_REHEARSAL_ACCEPTED_OWNER_PUBLICATION_APPROVAL_PENDING",
   "source_A": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
   "source_tree": "6535c08a3c98ec72c896b7c0c178732ef4673188",
   "J": "0c42a172cc85eda26e1781b50dbaebfd19d5176d",
@@ -105,7 +105,7 @@
   "production_changed_by_this_work": false,
   "new_publication_authorization_lease_Code_rehearsal_build_business_write_activation": false,
   "desktop_attachment": "Draft2637 created; desktopattachment refused existing100identitylimit, directlink usable; nothing deleted.",
-  "next_safe_action": "Finish independent actual raw reviews, reconcile each result with original evidence, retain all limits, write concrete current-A/B owner handoff and request separate publication approval for Draft2637. Do not rerun native2 or export, prepare a lease, merge, publish or activate providers/workers before the applicable authorization and gates.",
+  "next_safe_action": "Request owner authorization for exact Draft2637 A/B, normal merge only and one guarded publication. While pending continue independent authorized work. After approval recheck original Code guard/inactive/no incomplete and fresh productionJ, normal mergeD treeB, preserve Main/untracked, materialize verified existing outputs using original API and verify; prepare/prepublish original guard, one publish, newer explicit Deployment Succeeded and original internal3verify/statusinactive, then bounded finance/inventory ChatGPT tool QA. Stop on any source/tree/lease/gate mismatch; no blind repeat or foreign abort.",
   "current_B_host_peer_sha256": "9496e06e1190dc35c831b360a14a7e6c0a9dbbc9769b79c76f278dd041e54b4d",
   "current_BCI": {
     "report_sha256": "23d6cf7cd9ea370987ebf8b4e9f480efe61a0c5fefd3fa902fdb70530d2ac227",
@@ -481,5 +481,16 @@
     "original_zip_sha256": "444792f7353eb2d8ea67982455f533272b5854717b262629aae4c451c14f2d0f",
     "bundle_sha256": "601703d566308bf5e7172a618ceca6bd11c13fdcfc927ba9fbbc889131524ea4",
     "independent_actual_acceptance": "PENDING"
+  },
+  "native2_actual_acceptance": {
+    "record": "CURRENT-B3B593-RELEASE/NATIVE2-ACCEPTANCE.json",
+    "owner_handoff": "CURRENT-B3B593-RELEASE/OWNER-HANDOFF.ar.md",
+    "peer_report_sha256": {
+      "native_control": "4d64e666be0ff0555eb4e23916e2e95763379978836a0271c6fcfa3e77a147ce",
+      "native_generated": "f807955baf9216a8d4835117477f0180ee95b966f2fb9087fda34e746235050b",
+      "Root_integrated": "87d751427e3ba0828f8a4a1293cca1868d283714736da1e73457f9f6232608bd"
+    },
+    "current_B_native_rehearsal": "QUALIFIED_PASS_NOT_DEPLOYMENT",
+    "new_owner_publication_authority": false
   }
 }

@@ -1,5 +1,5 @@
 {
-  "state": "NATIVE2_ORIGINAL_RAW_EXPORTED_HASH_MODE_CUSTODY_CHECKED_PEER_ACCEPTANCE_PENDING",
+  "state": "QUALIFIED_CURRENT_B_NATIVE_REHEARSAL_ACCEPTED_OWNER_PUBLICATION_APPROVAL_PENDING",
   "source_A": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
   "intent_B": "3b593eebec4aa0a82a02992320ff2f053967c40b",
   "draft_PR": 2637,
@@ -51,7 +51,7 @@
   },
   "production_changed": false,
   "new_owner_publication_authority_or_lease_or_business_write": false,
-  "next_safe_action": "Finish independent actual raw reviews, reconcile each result with original evidence, retain all limits, write concrete current-A/B owner handoff and request separate publication approval for Draft2637. Do not rerun native2 or export, prepare a lease, merge, publish or activate providers/workers before the applicable authorization and gates.",
+  "next_safe_action": "Request owner authorization for exact Draft2637 A/B, normal merge only and one guarded publication. While pending continue independent authorized work. After approval recheck original Code guard/inactive/no incomplete and fresh productionJ, normal mergeD treeB, preserve Main/untracked, materialize verified existing outputs using original API and verify; prepare/prepublish original guard, one publish, newer explicit Deployment Succeeded and original internal3verify/statusinactive, then bounded finance/inventory ChatGPT tool QA. Stop on any source/tree/lease/gate mismatch; no blind repeat or foreign abort.",
   "operator_probe_decision": {
     "state": "CONTROLLER03_STATIC_PASS_ROOT_OPERATOR_FS_PROBE_ONLY_DECISION_PENDING_UPLOAD_FRESH_GATES_NOT_RUN",
     "A": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
@@ -232,5 +232,16 @@
     "original_zip_sha256": "444792f7353eb2d8ea67982455f533272b5854717b262629aae4c451c14f2d0f",
     "bundle_sha256": "601703d566308bf5e7172a618ceca6bd11c13fdcfc927ba9fbbc889131524ea4",
     "independent_actual_acceptance": "PENDING"
+  },
+  "native2_actual_acceptance": {
+    "record": "CURRENT-B3B593-RELEASE/NATIVE2-ACCEPTANCE.json",
+    "owner_handoff": "CURRENT-B3B593-RELEASE/OWNER-HANDOFF.ar.md",
+    "peer_report_sha256": {
+      "native_control": "4d64e666be0ff0555eb4e23916e2e95763379978836a0271c6fcfa3e77a147ce",
+      "native_generated": "f807955baf9216a8d4835117477f0180ee95b966f2fb9087fda34e746235050b",
+      "Root_integrated": "87d751427e3ba0828f8a4a1293cca1868d283714736da1e73457f9f6232608bd"
+    },
+    "current_B_native_rehearsal": "QUALIFIED_PASS_NOT_DEPLOYMENT",
+    "new_owner_publication_authority": false
   }
 }

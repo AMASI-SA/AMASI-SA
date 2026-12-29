@@ -1,0 +1,165 @@
+{
+  "state": "QUALIFIED_CURRENT_B_NATIVE_REHEARSAL_ACCEPTED_OWNER_PUBLICATION_APPROVAL_PENDING",
+  "A": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
+  "B": "3b593eebec4aa0a82a02992320ff2f053967c40b",
+  "J": "0c42a172cc85eda26e1781b50dbaebfd19d5176d",
+  "B_tree": "d1772935cd996abdb40da1b68bbf963b079df773",
+  "RG": "rg5-aaa12e7b07837829e465e6ac0b8bbb4cef19bfcccd135a8474141e7cea5a286c",
+  "intent_sha256": "e30a67d96eb0eae266be8794c5e8e8527db3bee107603b2141011959ad440c21",
+  "PR": 2637,
+  "peer_report_sha256": {
+    "native_control": "4d64e666be0ff0555eb4e23916e2e95763379978836a0271c6fcfa3e77a147ce",
+    "native_generated": "f807955baf9216a8d4835117477f0180ee95b966f2fb9087fda34e746235050b",
+    "Root_integrated": "87d751427e3ba0828f8a4a1293cca1868d283714736da1e73457f9f6232608bd"
+  },
+  "current_BCI_peer_sha256": "15635513e1e841fc3fa08d72208fbb9ee724c835c5cc3e2a74a1b6e26de50133",
+  "current_Host_peer_sha256": "9496e06e1190dc35c831b360a14a7e6c0a9dbbc9769b79c76f278dd041e54b4d",
+  "original_raw": {
+    "inner": {
+      "path": "D:\\CodexTaskEvidence\\AMASI\\NATIVE2_ACTUAL_20261229\\root\\NATIVE-B3B-DURABLE-RAW-01.zip",
+      "bytes": 5435052,
+      "sha256": "444792f7353eb2d8ea67982455f533272b5854717b262629aae4c451c14f2d0f",
+      "CRC_members": 752,
+      "manifest_rows": 751,
+      "manifest_sha256": "a68c0135aee848711ac9367d8c3b607d52aee6f345411351270b9eb1a26d334a",
+      "all_paths_regular_modes_sizes_hashes_verified": true
+    },
+    "bundle": {
+      "path": "D:\\CodexTaskEvidence\\AMASI\\NATIVE2_ACTUAL_20261229\\root\\NATIVE-B3B-DURABLE-RAW-01-WITH-RECEIPTS.zip",
+      "bytes": 5446995,
+      "sha256": "601703d566308bf5e7172a618ceca6bd11c13fdcfc927ba9fbbc889131524ea4",
+      "CRC_members": 6,
+      "manifest_rows": 5,
+      "all_paths_regular_modes_sizes_hashes_verified": true,
+      "embedded_innerZIP_byte_exact": true
+    }
+  },
+  "native_actual": {
+    "commands": 337,
+    "exit0": 335,
+    "required_diff_exit1": [
+      86,
+      118
+    ],
+    "stop_reasons": 0,
+    "original_command_streams_verified": 674,
+    "preflight_commands_exit0": 9,
+    "Main_observations_all_J_production_clean_inactive": 44,
+    "native_exit": 0,
+    "monitor_exit": 0,
+    "detached_controller_OS_exit_waited": false,
+    "host_node": "24.19.0",
+    "governed_node": "22.23.2",
+    "governed_yarn": "1.22.22",
+    "gitless_build_and_Git_restored_clean_B": true,
+    "build_stderr_bytes": 10352,
+    "initial_missing_identity_stderr_retained": true
+  },
+  "generated": {
+    "tar_gzip_bytes": 4108716,
+    "tar_gzip_sha256": "0e9eb2d8f7fcffae4f71f5b060a0a666b1b64d379d39093d44f0120c9a865f9c",
+    "total_records": 402,
+    "regular_files": 396,
+    "directories": 6,
+    "links_specials": 0,
+    "baseline_sha256": "6230195350345f4e08451b37c9ef30c465208a37a1ab0373dfad03930adf7e47",
+    "all396_regular_equal_baseline": true,
+    "direct_current_Host_comparisons": [
+      {
+        "Host": "HOST-20.20.2-GENERATED.json",
+        "source_sha256": "5efc39b0b3864608aefa7484132b4bf6d4cf90f7c31ff860e67937d6415345ec",
+        "all402_records_equal": true,
+        "all396_regular_equal": true,
+        "missing": 0,
+        "extra": 0,
+        "changed": 0,
+        "recorded_generated_fingerprint": "b47729c6c5860fe907f51ac611155ab9a04056a3a5bb37e31ad63104d45d6ced"
+      },
+      {
+        "Host": "HOST-24.19.0-GENERATED.json",
+        "source_sha256": "02e8f420448834fa2d31d1f7a235183d56983e0bb5deb0d30ed85f182fbcd03b",
+        "all402_records_equal": true,
+        "all396_regular_equal": true,
+        "missing": 0,
+        "extra": 0,
+        "changed": 0,
+        "recorded_generated_fingerprint": "b47729c6c5860fe907f51ac611155ab9a04056a3a5bb37e31ad63104d45d6ced"
+      }
+    ],
+    "all402_records_equal_each_Host": true,
+    "missing_extra_changed": 0,
+    "frontend_build_regular": 393,
+    "frontend_file_records_rehashed": 392,
+    "public_file_records_rehashed": 390,
+    "outputs4": {
+      "backend-release-identity.json": {
+        "bytes": 620070,
+        "sha256": "db15dfb164ee911e32eb6792e24edc7a87e5a12124f7ba41e09a457955cb792c",
+        "tar_path": "backend/release_identity.json",
+        "byteexact_to_tar": true
+      },
+      "build-meta.json": {
+        "bytes": 612928,
+        "sha256": "6e6ca1d52a863fb47385827952a7c69e04fb16ecf6aaee2929e784f735b5b71d",
+        "tar_path": "frontend/build/build-meta.json",
+        "byteexact_to_tar": true
+      },
+      "release-intent-v5.json": {
+        "bytes": 1796716,
+        "sha256": "e30a67d96eb0eae266be8794c5e8e8527db3bee107603b2141011959ad440c21",
+        "tar_path": "release/release-intent-v5.json",
+        "byteexact_to_tar": true
+      },
+      "reproducible-build.json": {
+        "bytes": 1521,
+        "sha256": "ff97baafcf8825a8a5c2931dfd6fcbf08c459d2115b9b5f2817a02f68b94f808",
+        "tar_path": "frontend/.release/reproducible-build.json",
+        "byteexact_to_tar": true
+      }
+    },
+    "proof_passes": 2,
+    "retained_pass": 2,
+    "same_artifact_tree_sha256": "910d8bfb69b3832348e88d64520dd0bb208a2fdf3fb6581f2d1ae0f01f3e1192",
+    "declared_source_metadata_counts": {
+      "backend": 1767,
+      "frontend": 1507,
+      "control": 372
+    }
+  },
+  "Root_direct_checks": {
+    "native_manifest_rows": 691,
+    "commands": 337,
+    "expected_diff_exit1": [
+      86,
+      118
+    ],
+    "remaining_exit0": 335,
+    "Main_observations": 44,
+    "tar_members": 402,
+    "directories": 6,
+    "regular_files": 396,
+    "regular_bytes": 14199926,
+    "all396_path_mode_size_sha_equal_current_baseline": true,
+    "four_outputs_match_tar": true,
+    "identity_exact_intent": true
+  },
+  "reader_qualifications": "Original parser/display schema corrections retained separately in private reviews; no subject rerun, input/oracle/source change or failed-native laundering. Native1 remains LOST_UNKNOWN and supplies no acceptance.",
+  "Main_materialization_preparation": {
+    "explicit_AGENTS_requirement": "Local governed rehearsal must match reviewed intent before prepare; no explicit requirement to rebuild Main again. Guard independently validates Main runtime identity/frontendproof/Git/critical-source bindings.",
+    "existing_original_API": "scripts.emergent_deployment_adapter.materialize_identity(load_release_intent()), then original verify-packages and guard prepare/prepublish.",
+    "reviewed_native_outputs": "Only frontend/build, frontend/.release/reproducible-build.json and backend/release_identity.json; tracked intent must arrive solely via approved production Git commit.",
+    "generated_regular_bytes_including_tracked_intent": 14199926,
+    "preservation": "Fresh no-symlink/mode/hash staging and live space check; preserve old target bytes by owned rename and all unrelated/untracked files. No weakening of original guard or Cloud input contract.",
+    "Cloud": "Ignored local generated files are not Cloud inputs; actual publish must run original Cloud adapter and later production proof."
+  },
+  "limits": [
+    "Native isolated HTTP not run by explicit scope; current CI canonical/cache-busted route assertions are separate evidence. No separate raw CI HTTP body/header packet.",
+    "Native/Host rehearsal does not prove actual Emergent Cloud snapshot/build handoff or deployed tools/data completeness.",
+    "Production financial first-read target below2seconds remains unproved. Existing runtime bounded status had ready but data_complete=false; this is not full-profit acceptance.",
+    "Combined provider monetary commitment/reporting-lag proof remains incomplete. This release does not activate advertising, authority grants, AI worker or memory schedules.",
+    "No process-global old/detached settlement, whole module-origin/source filesystem dump or future free-space guarantee is claimed."
+  ],
+  "new_owner_publication_authority": false,
+  "production_changed": false,
+  "next_safe_action": "Request owner authorization for exact Draft2637 A/B, normal merge only and one guarded publication. While pending continue independent authorized work. After approval recheck original Code guard/inactive/no incomplete and fresh productionJ, normal mergeD treeB, preserve Main/untracked, materialize verified existing outputs using original API and verify; prepare/prepublish original guard, one publish, newer explicit Deployment Succeeded and original internal3verify/statusinactive, then bounded finance/inventory ChatGPT tool QA. Stop on any source/tree/lease/gate mismatch; no blind repeat or foreign abort."
+}
