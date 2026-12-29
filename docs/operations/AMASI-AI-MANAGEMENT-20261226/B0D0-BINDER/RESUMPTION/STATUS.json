@@ -1,5 +1,5 @@
 {
-  "state": "ROOT_AUTHORIZES_ONE_DISTINCT_RESUMPTION_AFTER_REMOTE_CHECKPOINT_READBACK_AND_LEDGER",
+  "state": "CURRENT_INTENT_B3B593_NORMAL_PUSH_REMOTE_VERIFIED_DRAFT2637_BCI_IN_PROGRESS_NATIVE_NOT_RUN",
   "source_A": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
   "J": "0c42a172cc85eda26e1781b50dbaebfd19d5176d",
   "source_tree": "6535c08a3c98ec72c896b7c0c178732ef4673188",
@@ -13,9 +13,12 @@
   "resumption_scope": "Distinct program/new journal asserts exact prior no-write failure+11journal+noB, actual smoke/3modulebytes, then retains every original freshGit/source/tree/branch/clean/origin/candidate/originRG/exactrawintent/normalcommitpush guard. Original Source-gates receipt retained byteexact as historical attestation, not current operator authority.",
   "current_source_gates": "23originalCI+independent8d7/candidate26da/composition6048/repair6038 remain accepted; no rerun/waiver/rebinding.",
   "peer_review": "Shared non-author current resumption program/actual data review pending. Root new run decision and pushed/read/logged start checkpoint mandatory before sole invocation.",
-  "Root_resumption_run": false,
-  "intent_B_created": false,
+  "Root_resumption_run": true,
+  "intent_B_created": true,
   "production_changed": false,
-  "next_safe_action": "Freshly ref-confirm/read/log this start checkpoint, then Root alone invokes privateD CALL-RESUMPTION-01.py once. If exactB succeeds, read backB/intent/sourceparent/tree and checkpoint/open draft for ORIGINALB CI/Host/package and reviewed isolatedLinux preparation; owner publication approval remains separate.",
-  "peer_review_sha256": "ec45a9b211e04b639c87d9beb9b2f516f597a17ea847db27526b2aac2f97b66f"
+  "next_safe_action": "Read back this checkpoint/fourthmanifest and ledger. Send exact helpercheckpoint to Nativepreparer for newB bootstrap+durablecaller, independently review and freshCode guard before Root-only isolated/tmp trial. Continue ORIGINALB CI/Host package/HTTP/custody and actualB review. Do not merge/publish/lease until separately authorized exact handoff; reconcile fresh production.",
+  "peer_review_sha256": "ec45a9b211e04b639c87d9beb9b2f516f597a17ea847db27526b2aac2f97b66f",
+  "actual_B": "3b593eebec4aa0a82a02992320ff2f053967c40b",
+  "actual_B_tree": "d1772935cd996abdb40da1b68bbf963b079df773",
+  "actual_exit": 0
 }

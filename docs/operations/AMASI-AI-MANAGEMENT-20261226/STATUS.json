@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "ROOT_AUTHORIZES_ONE_DISTINCT_RESUMPTION_AFTER_REMOTE_CHECKPOINT_READBACK_AND_LEDGER",
+  "status": "CURRENT_INTENT_B3B593_NORMAL_PUSH_REMOTE_VERIFIED_DRAFT2637_BCI_IN_PROGRESS_NATIVE_NOT_RUN",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
@@ -146,7 +146,7 @@
     "Net profit, valuation, productionPERF1 under2s, hardSAR15000 delivery cap and continuous ChatGPT execution remain uncertified.",
     "New B095 publication/merge and worker/ad/owner-plan activation are not authorized."
   ],
-  "next_safe_action": "Freshly ref-confirm/read/log this start checkpoint, then Root alone invokes privateD CALL-RESUMPTION-01.py once. If exactB succeeds, read backB/intent/sourceparent/tree and checkpoint/open draft for ORIGINALB CI/Host/package and reviewed isolatedLinux preparation; owner publication approval remains separate.",
+  "next_safe_action": "Read back this checkpoint/fourthmanifest and ledger. Send exact helpercheckpoint to Nativepreparer for newB bootstrap+durablecaller, independently review and freshCode guard before Root-only isolated/tmp trial. Continue ORIGINALB CI/Host package/HTTP/custody and actualB review. Do not merge/publish/lease until separately authorized exact handoff; reconcile fresh production.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2607",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "98d7bfc2f300619d0a0b743f4ac3f769f0694ae5",
@@ -309,7 +309,7 @@
     "v5_release_readiness": "BLOCKED WIP lineage contains inherited intent merge; final source A requires a clean reviewed lineage from current production with task delta excluding inherited intent",
     "dashboard_runtime_gate": "FAILURE historical JSON metadata mismatch; baseline under independent verification; no golden update or gate waiver"
   },
-  "current_checkpoint": "ROOT_AUTHORIZES_ONE_DISTINCT_RESUMPTION_AFTER_REMOTE_CHECKPOINT_READBACK_AND_LEDGER",
+  "current_checkpoint": "CURRENT_INTENT_B3B593_NORMAL_PUSH_REMOTE_VERIFIED_DRAFT2637_BCI_IN_PROGRESS_NATIVE_NOT_RUN",
   "production_git_update_observed": {
     "head": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
     "preserve_changes": [
@@ -2387,7 +2387,7 @@
     }
   },
   "current_blockers": [
-    "Source23CI and independent review complete; actual READY data binding/Root start checkpoint pending before intent-onlyB. BCI/Host/package and authorized isolated native rehearsal remain required.",
+    "CurrentB CI/actual Host20and24 package/HTTP proofs, independent actualB/fullCI review and guarded isolatedLinux rehearsal remain required. SourceA23CI and exactBfreeze are complete; no new publication approval.",
     "Complete financial cost/profit coverage, physical quantities/valuation, production cold-read under2s and actual combined15000SAR delivery protection remain unproven.",
     "No new release publication approval or intent-only B; advertising/worker/memory activation remains outside this source work."
   ],
@@ -8880,7 +8880,7 @@
     "raw_business_or_environment_values_in_git": false,
     "next_safe_action": "Create and push the mechanically preserved one-parent source, verify remote ref and empty intent full-history, open a new draft and collect fresh original CI. Require exact9 native recovery nodes and unchanged stock tests; prepare new v5 intent only after source acceptance."
   },
-  "active_state_document": "docs/operations/AMASI-AI-MANAGEMENT-20261226/CURRENT0C42-LINEAR-SOURCE-CI.json",
+  "active_state_document": "docs/operations/AMASI-AI-MANAGEMENT-20261226/CURRENT-B3B593-RELEASE/STATUS.json",
   "current0c42_linear_source": {
     "state": "ONE_PARENT_CURRENT0C42_SOURCE_REMOTE_CONFIRMED_DRAFT2636_FRESH_CI_IN_PROGRESS",
     "recorded_utc": "2026-12-29T03:51:36.811164+00:00",
@@ -9198,5 +9198,57 @@
     "execution_state": "NOT_YET_INVOKED_AT_CHECKPOINT",
     "production_Code_guard_rehearsal_build_lease_publish_business_or_activation_authority": false,
     "next_safe_action": "Freshly ref-confirm/read/log this start checkpoint, then Root alone invokes privateD CALL-RESUMPTION-01.py once. If exactB succeeds, read backB/intent/sourceparent/tree and checkpoint/open draft for ORIGINALB CI/Host/package and reviewed isolatedLinux preparation; owner publication approval remains separate."
+  },
+  "current_B3b593_release": {
+    "state": "CURRENT_INTENT_B3B593_NORMAL_PUSH_REMOTE_VERIFIED_DRAFT2637_BCI_IN_PROGRESS_NATIVE_NOT_RUN",
+    "source_A": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
+    "source_tree": "6535c08a3c98ec72c896b7c0c178732ef4673188",
+    "J": "0c42a172cc85eda26e1781b50dbaebfd19d5176d",
+    "intent_B": "3b593eebec4aa0a82a02992320ff2f053967c40b",
+    "intent_B_tree": "d1772935cd996abdb40da1b68bbf963b079df773",
+    "B_sole_parent": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
+    "A_to_B_only_changed_path": "release/release-intent-v5.json",
+    "branch": "codex/amasi-b0d-intent-freeze",
+    "draft_PR": 2637,
+    "PR_merge_at_first_read": "0c48ae758a22a4a863d1e985c5887e0eb908d799",
+    "candidate_bytes": 1796716,
+    "candidate_sha256": "e30a67d96eb0eae266be8794c5e8e8527db3bee107603b2141011959ad440c21",
+    "remote_intent_blob": "1dbe0b8d9f2c362a20f26a42b7238211d0200f30",
+    "runtime_release_id": "rg5-aaa12e7b07837829e465e6ac0b8bbb4cef19bfcccd135a8474141e7cea5a286c",
+    "raw_bytes_without_JSON_rewrite": true,
+    "local_B_clean_and_remote_ref_parent_tree_intent_record_verified": true,
+    "actual_resumption": {
+      "program_sha256": "e331fa7ee99d40f9dbfc96c319dfe0c69bf9189303751e98ff0fed0467e9b91e",
+      "exit_code": 0,
+      "elapsed_seconds": 14.5301150000887,
+      "original_Git_commands": 23,
+      "all_exit0": true,
+      "stdout": {
+        "bytes": 4587,
+        "sha256": "68bf1cf73ec78966031b266f676053d64ab20179a96c6fc821b740f71d024a3e"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "original_c3_exit1_preserved_not_rerun": true
+    },
+    "preservation": "SourceA retains all12 stock records including oldintent; B retains all11 stockruntime/test plus all16 reviewedSource records, and every A blob except intentionally updatedintent. Oldintent is replaced only by governed currentcandidate, not claimed byte-preserved inB.",
+    "source_CI_and_candidate_acceptance": "Source23CI/fullpeer8d7, currentG47native16/nine/protocol29/parallel, candidateDATA26da and independent composition/semantic proofs remain historicalSourceA acceptance. No currentB CI/Host/package/native acceptance from them.",
+    "full_local_NTFS_loader_claim": false,
+    "current_B_CI": "Original24workflows including actual Creator skip observed; Host20/24 clean-clone jobs started. No currentB final/Hostartifact or package pass claimed yet; collectorMeta follows originalattempt1.",
+    "native_preparation": {
+      "public_helpers_folder": "docs/operations/AMASI-AI-MANAGEMENT-20261226/NATIVE-B0D0-PREP",
+      "required_fourth_manifest_bytes": 541,
+      "required_fourth_manifest_sha256": "44ad6485eb4eb51ee82ce9878317edab7123fe9f301340b425a08d4677aeae77",
+      "manifest_scope": "Executionfilecustody only, not nativepass",
+      "actualB_bootstrap_caller": "Not prepared/run yet; bind this newly pushed helpercheckpoint and exactB, capture all earlyfailures/spawn failures.",
+      "app_observation": "Last freshCode read J0c42/tracked0/untracked4029 preserved/activefalse; app50MB,tmp separate248GiB. Fresh original guard required before any rehearsal."
+    },
+    "independent_actual_B_review": "Shared in progress; distinct program/READY staticpeer ec45 completed previously.",
+    "production_changed_by_this_work": false,
+    "new_publication_authorization_lease_Code_rehearsal_build_business_write_activation": false,
+    "desktop_attachment": "Draft2637 created; desktopattachment refused existing100identitylimit, directlink usable; nothing deleted.",
+    "next_safe_action": "Read back this checkpoint/fourthmanifest and ledger. Send exact helpercheckpoint to Nativepreparer for newB bootstrap+durablecaller, independently review and freshCode guard before Root-only isolated/tmp trial. Continue ORIGINALB CI/Host package/HTTP/custody and actualB review. Do not merge/publish/lease until separately authorized exact handoff; reconcile fresh production."
   }
 }

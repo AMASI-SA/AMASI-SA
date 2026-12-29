@@ -1,0 +1,27 @@
+{
+  "state": "ACTUAL_DISTINCT_RESUMPTION_EXIT0_B_CREATED",
+  "B": "3b593eebec4aa0a82a02992320ff2f053967c40b",
+  "B_tree": "d1772935cd996abdb40da1b68bbf963b079df773",
+  "A": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
+  "J": "0c42a172cc85eda26e1781b50dbaebfd19d5176d",
+  "operator": {
+    "state": "ORIGINAL_DISTINCT_RESUMPTION_COMPLETED",
+    "exit_code": 0,
+    "elapsed_seconds": 14.5301150000887,
+    "program_sha256": "e331fa7ee99d40f9dbfc96c319dfe0c69bf9189303751e98ff0fed0467e9b91e",
+    "streams": {
+      "OPERATOR-01.stdout": {
+        "bytes": 4587,
+        "sha256": "68bf1cf73ec78966031b266f676053d64ab20179a96c6fc821b740f71d024a3e"
+      },
+      "OPERATOR-01.stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  },
+  "Git_commands": 23,
+  "all_Git_exit0": true,
+  "source_candidate_bytes_exact": true,
+  "current_BCI_native_publication_acceptance": false
+}
