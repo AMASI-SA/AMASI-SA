@@ -1,5 +1,5 @@
 {
-  "state": "NEW_J3_FINANCIAL_SOURCE_WIP_OLD_B_AND_J2_NOT_PUBLISHABLE",
+  "state": "ROOT_ACCEPTS_REVIEWED_SOURCE_INPUT_FOR_FIRST_DRAFT_CI",
   "source_A": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
   "source_tree": "6535c08a3c98ec72c896b7c0c178732ef4673188",
   "J": "0c42a172cc85eda26e1781b50dbaebfd19d5176d",
@@ -105,7 +105,7 @@
   "production_changed_by_this_work": false,
   "new_publication_authorization_lease_Code_rehearsal_build_business_write_activation": false,
   "desktop_attachment": "Draft2637 created; desktopattachment refused existing100identitylimit, directlink usable; nothing deleted.",
-  "next_safe_action": "Read back/log checkpoint, finish narrow J3 review, normal dedicated-source push and draft PR, then original exact-source CI and candidate intent artifact. Preserve first actual outcome. No Main/rehearsal/lease/publish/business writes.",
+  "next_safe_action": "Read exact remote record/ref and ledger, preserve source refs, create NEW Draft after fresh J3 check, then collect original Source checks/artifacts. If production advanced, retain WIP and reconcile without overwriting it.",
   "current_B_host_peer_sha256": "9496e06e1190dc35c831b360a14a7e6c0a9dbbc9769b79c76f278dd041e54b4d",
   "current_BCI": {
     "report_sha256": "23d6cf7cd9ea370987ebf8b4e9f480efe61a0c5fefd3fa902fdb70530d2ac227",
@@ -631,5 +631,13 @@
     "tree": "c60ca4c284cd0d01aae6d83e8e9234fd388a66c0",
     "stock_reprint_PR": 2639,
     "reconciliation_record": "CURRENT-J3-RELEASE/STATUS.json"
+  },
+  "current_financial_source": {
+    "A": "e738f0fed439050f85750f76e559ddfb2b699ee1",
+    "tree": "37378146c02df226385e2edb020dad9889ed3ef6",
+    "base_J3": "b9bfa7fe59b3aef714523aa34c76eb2811aac19a",
+    "record": "CURRENT-J3-RELEASE/STATUS.json",
+    "CI_started": false,
+    "publication_authority": false
   }
 }

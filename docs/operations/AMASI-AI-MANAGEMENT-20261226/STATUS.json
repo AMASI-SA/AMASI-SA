@@ -146,7 +146,7 @@
     "Net profit, valuation, productionPERF1 under2s, hardSAR15000 delivery cap and continuous ChatGPT execution remain uncertified.",
     "New B095 publication/merge and worker/ad/owner-plan activation are not authorized."
   ],
-  "next_safe_action": "Read back/log checkpoint, finish narrow J3 review, normal dedicated-source push and draft PR, then original exact-source CI and candidate intent artifact. Preserve first actual outcome. No Main/rehearsal/lease/publish/business writes.",
+  "next_safe_action": "Read exact remote record/ref and ledger, preserve source refs, create NEW Draft after fresh J3 check, then collect original Source checks/artifacts. If production advanced, retain WIP and reconcile without overwriting it.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2607",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "98d7bfc2f300619d0a0b743f4ac3f769f0694ae5",
@@ -2387,7 +2387,7 @@
     }
   },
   "current_blockers": [
-    "Production advanced again to reprintPR2639/J3. Previous apply stopped beforeSource mutation. New local source d108/treec84c/soleparentJ3 preserves current stock/reprint and ports12 source/test/workflow paths with canary03; narrow J3 review then normal push/Draft/fresh CI pending. Canary01/02 HOLD preserved;03 static input PASS only. Resource-pressure observation is unchanged producer admission, not a demonstrated source bug or fixed by this candidate. OldRoot5-file space plan is D-only/unexecuted; no new capacity/rehearsal/intent/publication authority. Root production unchanged.",
+    "New current J3 financial source e738 statically reviewed,12 paths/7719 records. Single operational testURI correction closed; first normal source push/Draft/CI still pending after durable checkpoint readback. Keep all original outcomes. Candidate intent/newB/Host/native/current-space/owner publication remain pending. Five oldRoot output offload is still unexecuted; no Main or production change by Root.",
     "Complete financial cost/profit coverage, physical quantities/valuation, production cold-read under2s and actual combined15000SAR delivery protection remain unproven.",
     "Frozen current A/B/#2637 are prepared; separate owner approval and actualD/source/space gates remain required. R2/R6 future runtime patches are not integrated. Advertising/worker/memory activation stays outside the current release."
   ],
@@ -9815,11 +9815,19 @@
     "independent_actual_peer_sha256": "e5f1f668b234df63dc1a51c0ac58fe6938c0cde99ab20f34fe35e09be3040ff7",
     "actual_acceptance": "CURRENT-B3B593-RELEASE/MAIN-STAGING/COLD-RELOCATION-INPUTS/RELOCATION-ACTUAL-ACCEPTANCE-01.json"
   },
-  "state": "NEW_J3_FINANCIAL_SOURCE_WIP_OLD_B_AND_J2_NOT_PUBLISHABLE",
+  "state": "ROOT_ACCEPTS_REVIEWED_SOURCE_INPUT_FOR_FIRST_DRAFT_CI",
   "current_production_baseline": {
     "J3": "b9bfa7fe59b3aef714523aa34c76eb2811aac19a",
     "tree": "c60ca4c284cd0d01aae6d83e8e9234fd388a66c0",
     "stock_reprint_PR": 2639,
     "reconciliation_record": "CURRENT-J3-RELEASE/STATUS.json"
+  },
+  "current_financial_source": {
+    "A": "e738f0fed439050f85750f76e559ddfb2b699ee1",
+    "tree": "37378146c02df226385e2edb020dad9889ed3ef6",
+    "base_J3": "b9bfa7fe59b3aef714523aa34c76eb2811aac19a",
+    "record": "CURRENT-J3-RELEASE/STATUS.json",
+    "CI_started": false,
+    "publication_authority": false
   }
 }

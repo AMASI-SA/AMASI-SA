@@ -1,15 +1,15 @@
 {
-  "state": "NEW_J3_FINANCIAL_SOURCE_WIP_BEFORE_FIRST_SOURCE_CI",
+  "state": "ROOT_ACCEPTS_REVIEWED_SOURCE_INPUT_FOR_FIRST_DRAFT_CI",
   "production_Git_baseline": "b9bfa7fe59b3aef714523aa34c76eb2811aac19a",
   "production_tree": "c60ca4c284cd0d01aae6d83e8e9234fd388a66c0",
   "base_PR": 2639,
   "production_runtime_proof": "Not re-verified by Root after new merge. Earlier Root read-only J2 status is historical; no Root publish or lease operation.",
-  "source_A": "d108ac38c3877016c0fd25ebabc079392a896a8e",
-  "source_tree": "c84cf61af472d8a628b6f9123285774a27a4f44e",
-  "source_sole_parent": "b9bfa7fe59b3aef714523aa34c76eb2811aac19a",
+  "source_A": "e738f0fed439050f85750f76e559ddfb2b699ee1",
+  "source_tree": "37378146c02df226385e2edb020dad9889ed3ef6",
+  "source_sole_parent": "d108ac38c3877016c0fd25ebabc079392a896a8e",
   "branch": "codex/amasi-finance-after-reprint-20261229",
-  "source_decision": "SOURCE-DECISION-01.json",
-  "independent_J3_delta_review": "PENDING",
+  "source_decision": "SOURCE-CI-DECISION-02.json",
+  "independent_J3_delta_review": "QUALIFIED_STATIC_PASS_WITH_URI_FINDING_CLOSED_IN_E738",
   "source_CI": "NOT_STARTED",
   "intent_B": null,
   "runtime_release_id": null,
@@ -29,7 +29,9 @@
     "current_capacity": "No current J3 measurement; earlier J2 sample32,555,008B is historical",
     "release_requirement": "New artifact/rehearsal admission not calculated; old40079360B is not a new-source approval"
   },
-  "next_safe_action": "Read back/log checkpoint, finish narrow J3 review, normal dedicated-source push and draft PR, then original exact-source CI and candidate intent artifact. Preserve first actual outcome. No Main/rehearsal/lease/publish/business writes.",
+  "next_safe_action": "Read exact remote record/ref and ledger, preserve source refs, create NEW Draft after fresh J3 check, then collect original Source checks/artifacts. If production advanced, retain WIP and reconcile without overwriting it.",
   "publication_authority": false,
-  "production_changed_by_Root": false
+  "production_changed_by_Root": false,
+  "production_base_J3": "b9bfa7fe59b3aef714523aa34c76eb2811aac19a",
+  "final_peer_sha256": "0b8c603261ccb65ca75ea5c09b97e5d78b6d641874a8aa3bf99777fe4c59a47e"
 }
