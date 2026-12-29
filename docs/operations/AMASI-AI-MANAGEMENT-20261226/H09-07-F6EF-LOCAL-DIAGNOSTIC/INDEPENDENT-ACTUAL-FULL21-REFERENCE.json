@@ -1,0 +1,21 @@
+{
+  "state": "QUALIFIED_INDEPENDENT_LOCAL_FULL21_PASS_NOT_PRODUCTION_ACCEPTANCE",
+  "report_sha256": "c835c7e5c4c00f45727ebe9deb0ad509e660f170a4eed3e64a436db8f1f166e1",
+  "manifest_sha256": "209c3518ce26440fac695e1cb1615135a7211d023ce5511c95511a506e116c6f",
+  "private_review_records": 383,
+  "original_zip_CRC": 475,
+  "original_content_hashes": 474,
+  "native_unique_JSON_and_JUnit_PASS": 21,
+  "FAIL_ERROR_SKIP": 0,
+  "Sourcecalls": 22,
+  "controller_commands": 28,
+  "controller_commands_exit0": 28,
+  "per_mode": "Bootstrap1closed→fixture1closed/maxlive1;Sourcector+businesswriteAPIs0;24loaded+24executed files/48rawLF Gitwitnesses independently verified.",
+  "settlement_cleanup_STOP": "All5coordinators settled, exactUUIDcleanup, bothoriginalownedSTOP+separatefreshOSempty, sourcef6ef/tree78879 clean.",
+  "wire": "1063replica+75standalone exactstart-terminalpairs;twoexpectedstandalonecode20failures retained,0overlap/orphan.",
+  "wire_reuse_qualification": "Connection+request-only reuses750/31; fullcontextualevent_key reuses72/11. Sequential reuse is not overlap and pairing uses startSequence.",
+  "N19": "Fixed unknownscope/qtynull; full decodedMongo body NOT_RETAINED. Nativeprecondition/types/APIreturn distinct.",
+  "N20_N21": "Recomputed retaineddecodedreply checksum match/expectedmismatch data-only.",
+  "no_native_rerun_or_SDK_Source_service_execution_by_peer": true,
+  "scope": "Exactf6ef local synthetic read diagnostic. No actualquantity/cost/valuation/fullinventory/latency/currentCI/release acceptance."
+}

@@ -1,0 +1,21 @@
+{
+  "state": "ROOT_SELECTED_REUSE_OF_ACTUAL_H07_MEASURED_CORE_SDK_BASELINE",
+  "report_sha256": "c0b446f6d6775b14870aa359c16c994ab419acec8b6063627e7c5497431cbc59",
+  "both_mode_actual_artifact_filename": "SDK-RUNTIME-ORIGINS-PRIVATE.json",
+  "artifact_bytes": 12345,
+  "artifact_sha256": "1142250470fc871cfb63e734715550ae57b0ea943eb75c647c62f503588c6369",
+  "actual_and_metadata_versions": {
+    "pymongo": "4.20.3",
+    "motor": "3.7.1"
+  },
+  "core_records": {
+    "modules": 12,
+    "callables": 11,
+    "unique_files": 13
+  },
+  "measurement_not_expected_copy": "Frozenb9e harness240capture_pymongo,366capture_motor→bundle,367saveactualruntime,368compareexpected before373construct_role. Realruntimeobjects; equalbyteswitholdexpecteddoNOTmeanitwascopied.",
+  "Root_and_independent_evidence": "R11 actualfull21review andSharedread-onlyaudit confirm this; Root rehashedbothactualartifacts andall13currentSDKsourcefiles/bytes.",
+  "native_baseline_use": "Bind actualH07artifact/privateoriginalhistory and corefiles as futureG47expectedbaseline, then compare current actualmodule/file/callable/version measurements again beforeeachrole. NotSDK02guardPASS, notG47Sourceclosure/fresh-import/cacheexclusivity or hostile-native sandbox proof.",
+  "probe_static_addendum": "Separate later ModuleSpec lookupfound_winregNone withoutimport andwinregbuilt-in. Trusted pool_shared.py469–471 has optionalfallback;483+mayreadWindowsTCPkeepaliveregistryatimport. This isnotanSDK02runtimeobservation andno generalno-OS-query claim. Nativecommonhasnogenericimportallowlist toremove; nopolicyrelaxation or03 created.",
+  "new_native_authority": false
+}

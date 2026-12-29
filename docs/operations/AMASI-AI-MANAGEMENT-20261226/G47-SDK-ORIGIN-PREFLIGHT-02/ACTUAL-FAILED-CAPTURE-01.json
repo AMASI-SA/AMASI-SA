@@ -1,0 +1,35 @@
+{
+  "state": "SDK02_SINGLE_CAPTURE_FAILED_AT_IMPORT_ALLOWLIST_NO_RETRY",
+  "recorded_utc": "2026-12-29T02:09:13.275135+00:00",
+  "original_report_sha256": "c9a9aa9263d3215e85675ad3354ddcb01e638a688bc9e006e118d38fabb87fa4",
+  "original_manifest_sha256": "80d326349e2afc0977ec191508f0af553eb46b242f744df48a5221a5b7f8ddd9",
+  "private_RAW": {
+    "bytes": 25330,
+    "CRC_entries": 14,
+    "content_hash_rows": 13,
+    "sha256": "58baf4cb968fb4d71fb7e849743f883a8e0c8dbfba110b9af1c91b5532889747"
+  },
+  "actual_calls": {
+    "Root_caller": 1,
+    "child": 1,
+    "guarded_PyMongo_capture_entry": 1,
+    "Motor_capture_entry": 0
+  },
+  "first_failure": "ProvenanceRefusal: Import outside SDK/stdlib dependency allowlist: _winreg during capture_pymongo; actual trusted pool_shared.py469 caller.",
+  "partial_SDK_import_executed": true,
+  "constructor_provider_thread_attempts": 0,
+  "Source_clients_services_native_process_listener_queries": 0,
+  "actual_SDK_versions_and_origin_bundle": "NOT_PRODUCED",
+  "original_ERROR": {
+    "bytes": 3688,
+    "sha256": "629bc76198b9e1ba245435d8b542fc36dcef0f7c6a1a4cd8edde077ce6b0d971"
+  },
+  "original_RESULT": {
+    "bytes": 1107,
+    "sha256": "3aead9597dd7bede7e607fdf87bc5ba6dcfa817248d8f251d48efae497c0e7fa"
+  },
+  "qualification": "The audit refused before module resolution; this invocation did not observe absence/fallback/registry read. Partial PyMongo import must not be called SDK0. Profile has finally code but no independent post-restoration runtime receipt.",
+  "no_repeat_patch_install_stub_or_SDK03": true,
+  "previous01_held_unused_and_immutable": true,
+  "production_changed": false
+}

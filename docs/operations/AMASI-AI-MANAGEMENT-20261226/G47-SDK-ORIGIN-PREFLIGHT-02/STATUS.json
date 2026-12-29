@@ -1,9 +1,6 @@
 {
-  "state": "SDK02_ONE_ZERO_CLIENT_IMPORT_CAPTURE_FULL_CHAIN_PEER_CLOSED_NOT_RUN",
-  "source": "f6ef40f667ae7c7a5a42a5a8f442e6ba4d620df1",
-  "SDK02_executions": 0,
-  "SDK_Source_client_service_or_native_executions": 0,
-  "Root_RUN_sent": false,
-  "max_invocations": 1,
-  "next_safe_action": "After this exact checkpoint is pushed/freshlyrefconfirmed/readback/logged, Root may separatelydispatch exact CALL-SDK-ONLY-02.py ONCE under pinned existinginterpreter. FirstSDKimport/guard/cap failure is retainedFAIL; no repeat/install/stub/weakening. This grants no G47service/native or production operation."
+  "state": "SDK02_SINGLE_CAPTURE_FAILED_AT_IMPORT_ALLOWLIST_NO_RETRY",
+  "baseline_choice": "ROOT_SELECTED_REUSE_OF_ACTUAL_H07_MEASURED_CORE_SDK_BASELINE",
+  "new_SDK_or_native_RUN": false,
+  "next_safe_action": "Continue original269CIcapture without rerun/cancel; finishfrozenG47nativeactualinputs/controller/Rootdecision review andremotecheckpoint beforeseparateone-shot nativeauthority. SDK02remainsFAIL; no03."
 }

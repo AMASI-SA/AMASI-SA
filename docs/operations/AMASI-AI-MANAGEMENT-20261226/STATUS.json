@@ -146,10 +146,10 @@
     "Net profit, valuation, productionPERF1 under2s, hardSAR15000 delivery cap and continuous ChatGPT execution remain uncertified.",
     "New B095 publication/merge and worker/ad/owner-plan activation are not authorized."
   ],
-  "next_safe_action": "After this exact checkpoint is pushed/freshlyrefconfirmed/readback/logged, Root may separatelydispatch exact CALL-SDK-ONLY-02.py ONCE under pinned existinginterpreter. FirstSDKimport/guard/cap failure is retainedFAIL; no repeat/install/stub/weakening. This grants no G47service/native or production operation.",
+  "next_safe_action": "Continue original269CIcapture without rerun/cancel; finishfrozenG47nativeactualinputs/controller/Rootdecision review andremotecheckpoint beforeseparateone-shot nativeauthority. SDK02remainsFAIL; no03.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2607",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "e30785928710dfd6fc51be4a52372a740627c683",
+  "last_remote_checkpoint": "0fad6028e0c4bcfd78f29628fc8edb38ed49bf7f",
   "production_advance_cc98": {
     "pull_request": 2569,
     "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
@@ -2107,7 +2107,7 @@
     "waiting_Qoyod_and_inventory": "No longer blocked by this lease; their owners must follow original protocol and existing approvals",
     "next": "Do not prepare another lease or republish for this closure. Preserve all original evidence; permit waiting releases. Reconcile R2/R3/R4 with fresh origin after their production advances. Ordinary native report/export financial acceptance remains pending a fully verified running release; read-only financial tool discovery can be checked separately."
   },
-  "last_updated_utc": "2026-12-29T01:48:27.555953+00:00",
+  "last_updated_utc": "2026-12-29T02:09:13.275135+00:00",
   "R1_authenticated_tools8_surface": {
     "document": "R1-AUTHENTICATED-TOOLS8-SURFACE.json",
     "called": 8,
@@ -3005,8 +3005,8 @@
     "independent_review": "5460aa7cef8c350954fb60c841eea1fffda39ac0",
     "original_final_CI_evidence": "2114a9db5de67c958f1462f4272602d361ce8b51"
   },
-  "checkpoint_parent_sha": "e30785928710dfd6fc51be4a52372a740627c683",
-  "checkpoint_recorded_utc": "2026-12-29T01:48:27.555953+00:00",
+  "checkpoint_parent_sha": "0fad6028e0c4bcfd78f29628fc8edb38ed49bf7f",
+  "checkpoint_recorded_utc": "2026-12-29T02:09:13.275135+00:00",
   "executive_capacity_followup": {
     "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
     "evidence_commit": "effddb04bd09797548bbe2387197bab2b6dc4c6c",
@@ -8105,27 +8105,42 @@
     "next_safe_action": "Finish independent actual code review/source commit, then combine source with verified81f09 before fresh native source/plan/unused namespace/pins/Rootdecision/peer/checkpoint/RUN. Preserve all old79input pins/oracles; no existingservice reuse or oldCALL02 retry."
   },
   "unified_next_source": {
-    "state": "H07_LOCAL21_PASS_G47_DIAGNOSIS_PREPARATION_PENDING_SDK02_PEER",
-    "source": "f6ef40f667ae7c7a5a42a5a8f442e6ba4d620df1",
-    "tree": "78879b9089f13d9c6f094d360401cfe959c9b71a",
-    "source_branch": "codex/amasi-inventory-budget-b293",
-    "PR": 2631,
+    "state": "H07_FULL21_INDEPENDENT_PASS_NEW269_DRAFT_CI_RUNNING_G47_DIAGNOSTIC_PREP",
+    "source": "269726d527d1071fd1a9b53f829796db2d06ce18",
+    "tree": "528a56fa2fe9b8504349a6826462dc053c287d43",
+    "parent": "f6ef40f667ae7c7a5a42a5a8f442e6ba4d620df1",
+    "branch": "codex/amasi-ci-balance-timeout-f6ef",
+    "PR": 2632,
     "draft": true,
-    "H07": {
-      "PASS": 21,
-      "FAIL": 0,
-      "NOT_RUN": 0,
-      "Sourcecalls": 22,
-      "N19": "PASS",
-      "bothmodes_owned_STOP_original_freshOSempty_Sourceclean": true,
-      "fullindependentreview": "Pending, Root originalcases/STOP review closed."
+    "superseded_PR2631": "Closedunmerged, sourcebranchf6efpreserved.",
+    "production_base_fresh_before_PR": "b293572365c639a25c9574e8ea145c36cecb658a",
+    "actual_CI_merge": "b915e6f0da9b286ad9672fab049f81dbeb3bb980",
+    "merge_parents": [
+      "b293572365c639a25c9574e8ea145c36cecb658a",
+      "269726d527d1071fd1a9b53f829796db2d06ce18"
+    ],
+    "merge_tree_equivalent_to_source": true,
+    "backend_tree_equals_parent_f6ef": "420b72a7258cf9d821b0ac41f6a75c67e5792ec0",
+    "H07": "Exactparentf6ef21PASS/22Sourcecalls nowindependentfullpacketPASS; childbackendunchanged, fullchildCIstillpending.",
+    "current269_CI_observed_snapshot": {
+      "workflow_total": 13,
+      "success": 9,
+      "running": 4,
+      "failure_observed": 0,
+      "all_attempt": 1,
+      "G47_run": 52429480795,
+      "G47_job": 162185124452,
+      "G47_current": "SUCCESS:doesnotresolveoriginalf6ef112causeorwaiveitsrecord",
+      "Balance45m_run": 52429480806,
+      "Balance_backend_job": 162185125294,
+      "Balance_current": "RUNNING; completionnotyetproven"
     },
-    "timeout_fix_source": "269726d527d1071fd1a9b53f829796db2d06ce18",
-    "timeout_fix_branch": "codex/amasi-ci-balance-timeout-f6ef",
-    "overall_CI": "Originalf6efG47FAIL and Balance25mtimeout notwaived; new45mfield SourcebranchWIP has no fullcurrentCIacceptance.",
-    "G47": "Exact3998backendfiles/56,065,031B exported privately via read-only existingGitblobs;128eagerdeclaredmodules/no missingmetadata/no eagerglobalclient/618deferredstatements distinct. Runner/lifecycle SDKpreflight preparation only, noG47nativeexecution.",
-    "SDK": "SDK01_HELD_UNUSED_SDK02_ACTUAL_CHAIN_FROZEN_NOT_RUN_INDEPENDENT_REVIEW_PENDING",
-    "next_safe_action": "Await independent actualSDK02four-file chain review, remotely checkpoint exactscope and separatelyauthorize onezero-clientSDKcapture. Never reinterpret firstimport/guardfailure asPASS or weaken SourceCI."
+    "why_new_PR_now": "Verify theindependent45mBalancewindowinparallelwithG47localdiagnosticpreparation. SourcechangedfieldmeansneworiginalCI,notmanualworkflowrerun.",
+    "G47_native_prep": "FrozenDexportf6ef3998files exactGitblob+SHA; preferactualexportandimmutablef6efobjectSourcegatesratherthanunusedCHEAD. C_sourceworktree stillf6ef;269hasseparatecheckout. OriginalA+strictconditionalB, noG47nativeRUNyet.",
+    "SDK02": "SDK02_SINGLE_CAPTURE_FAILED_AT_IMPORT_ALLOWLIST_NO_RETRY",
+    "SDK_baseline": "ROOT_SELECTED_REUSE_OF_ACTUAL_H07_MEASURED_CORE_SDK_BASELINE",
+    "no_current_source_CI_or_release_acceptance": true,
+    "next_safe_action": "Continue original269CIcapture without rerun/cancel; finishfrozenG47nativeactualinputs/controller/Rootdecision review andremotecheckpoint beforeseparateone-shot nativeauthority. SDK02remainsFAIL; no03."
   },
   "H09_06_local_start_commitment": {
     "state": "ROOT_H06_ONE_LOCAL_SYNTHETIC_DIAGNOSTIC_AUTHORIZED_FINAL_PEER_CLOSED_NOT_RUN",
@@ -8534,13 +8549,9 @@
     "scope_qualification": "Only timeoutfield and taskstatus changed after parentf6ef. H07 native evidence names exactparent; no full childCI/45mcompletion implied."
   },
   "G47_SDK_current": {
-    "state": "SDK02_ONE_ZERO_CLIENT_IMPORT_CAPTURE_FULL_CHAIN_PEER_CLOSED_NOT_RUN",
-    "source": "f6ef40f667ae7c7a5a42a5a8f442e6ba4d620df1",
-    "SDK02_executions": 0,
-    "SDK_Source_client_service_or_native_executions": 0,
-    "Root_RUN_sent": false,
-    "max_invocations": 1,
-    "next_safe_action": "After this exact checkpoint is pushed/freshlyrefconfirmed/readback/logged, Root may separatelydispatch exact CALL-SDK-ONLY-02.py ONCE under pinned existinginterpreter. FirstSDKimport/guard/cap failure is retainedFAIL; no repeat/install/stub/weakening. This grants no G47service/native or production operation."
+    "state": "SDK02_SINGLE_CAPTURE_FAILED_AT_IMPORT_ALLOWLIST_NO_RETRY",
+    "current_baseline_choice": "ROOT_SELECTED_REUSE_OF_ACTUAL_H07_MEASURED_CORE_SDK_BASELINE",
+    "new_SDK_or_native_RUN": false
   },
   "G47_SDK02_start_commitment": {
     "state": "SDK02_ONE_ZERO_CLIENT_IMPORT_CAPTURE_FULL_CHAIN_PEER_CLOSED_NOT_RUN",
@@ -8600,5 +8611,82 @@
     "overall_CI": "Currentf6efG47FAIL andBalance25mtimeout notwaived.45mfieldWIPsource269726d remotelysaved, nofullCIacceptance.",
     "production_changed": false,
     "next_safe_action": "After this exact checkpoint is pushed/freshlyrefconfirmed/readback/logged, Root may separatelydispatch exact CALL-SDK-ONLY-02.py ONCE under pinned existinginterpreter. FirstSDKimport/guard/cap failure is retainedFAIL; no repeat/install/stub/weakening. This grants no G47service/native or production operation."
+  },
+  "H09_07_independent_actual_full21": {
+    "state": "QUALIFIED_INDEPENDENT_LOCAL_FULL21_PASS_NOT_PRODUCTION_ACCEPTANCE",
+    "report_sha256": "c835c7e5c4c00f45727ebe9deb0ad509e660f170a4eed3e64a436db8f1f166e1",
+    "manifest_sha256": "209c3518ce26440fac695e1cb1615135a7211d023ce5511c95511a506e116c6f",
+    "private_review_records": 383,
+    "original_zip_CRC": 475,
+    "original_content_hashes": 474,
+    "native_unique_JSON_and_JUnit_PASS": 21,
+    "FAIL_ERROR_SKIP": 0,
+    "Sourcecalls": 22,
+    "controller_commands": 28,
+    "controller_commands_exit0": 28,
+    "per_mode": "Bootstrap1closed→fixture1closed/maxlive1;Sourcector+businesswriteAPIs0;24loaded+24executed files/48rawLF Gitwitnesses independently verified.",
+    "settlement_cleanup_STOP": "All5coordinators settled, exactUUIDcleanup, bothoriginalownedSTOP+separatefreshOSempty, sourcef6ef/tree78879 clean.",
+    "wire": "1063replica+75standalone exactstart-terminalpairs;twoexpectedstandalonecode20failures retained,0overlap/orphan.",
+    "wire_reuse_qualification": "Connection+request-only reuses750/31; fullcontextualevent_key reuses72/11. Sequential reuse is not overlap and pairing uses startSequence.",
+    "N19": "Fixed unknownscope/qtynull; full decodedMongo body NOT_RETAINED. Nativeprecondition/types/APIreturn distinct.",
+    "N20_N21": "Recomputed retaineddecodedreply checksum match/expectedmismatch data-only.",
+    "no_native_rerun_or_SDK_Source_service_execution_by_peer": true,
+    "scope": "Exactf6ef local synthetic read diagnostic. No actualquantity/cost/valuation/fullinventory/latency/currentCI/release acceptance."
+  },
+  "G47_SDK02_actual_failure": {
+    "state": "SDK02_SINGLE_CAPTURE_FAILED_AT_IMPORT_ALLOWLIST_NO_RETRY",
+    "recorded_utc": "2026-12-29T02:09:13.275135+00:00",
+    "original_report_sha256": "c9a9aa9263d3215e85675ad3354ddcb01e638a688bc9e006e118d38fabb87fa4",
+    "original_manifest_sha256": "80d326349e2afc0977ec191508f0af553eb46b242f744df48a5221a5b7f8ddd9",
+    "private_RAW": {
+      "bytes": 25330,
+      "CRC_entries": 14,
+      "content_hash_rows": 13,
+      "sha256": "58baf4cb968fb4d71fb7e849743f883a8e0c8dbfba110b9af1c91b5532889747"
+    },
+    "actual_calls": {
+      "Root_caller": 1,
+      "child": 1,
+      "guarded_PyMongo_capture_entry": 1,
+      "Motor_capture_entry": 0
+    },
+    "first_failure": "ProvenanceRefusal: Import outside SDK/stdlib dependency allowlist: _winreg during capture_pymongo; actual trusted pool_shared.py469 caller.",
+    "partial_SDK_import_executed": true,
+    "constructor_provider_thread_attempts": 0,
+    "Source_clients_services_native_process_listener_queries": 0,
+    "actual_SDK_versions_and_origin_bundle": "NOT_PRODUCED",
+    "original_ERROR": {
+      "bytes": 3688,
+      "sha256": "629bc76198b9e1ba245435d8b542fc36dcef0f7c6a1a4cd8edde077ce6b0d971"
+    },
+    "original_RESULT": {
+      "bytes": 1107,
+      "sha256": "3aead9597dd7bede7e607fdf87bc5ba6dcfa817248d8f251d48efae497c0e7fa"
+    },
+    "qualification": "The audit refused before module resolution; this invocation did not observe absence/fallback/registry read. Partial PyMongo import must not be called SDK0. Profile has finally code but no independent post-restoration runtime receipt.",
+    "no_repeat_patch_install_stub_or_SDK03": true,
+    "previous01_held_unused_and_immutable": true,
+    "production_changed": false
+  },
+  "G47_actual_H07_SDK_baseline_reuse": {
+    "state": "ROOT_SELECTED_REUSE_OF_ACTUAL_H07_MEASURED_CORE_SDK_BASELINE",
+    "report_sha256": "c0b446f6d6775b14870aa359c16c994ab419acec8b6063627e7c5497431cbc59",
+    "both_mode_actual_artifact_filename": "SDK-RUNTIME-ORIGINS-PRIVATE.json",
+    "artifact_bytes": 12345,
+    "artifact_sha256": "1142250470fc871cfb63e734715550ae57b0ea943eb75c647c62f503588c6369",
+    "actual_and_metadata_versions": {
+      "pymongo": "4.20.3",
+      "motor": "3.7.1"
+    },
+    "core_records": {
+      "modules": 12,
+      "callables": 11,
+      "unique_files": 13
+    },
+    "measurement_not_expected_copy": "Frozenb9e harness240capture_pymongo,366capture_motor→bundle,367saveactualruntime,368compareexpected before373construct_role. Realruntimeobjects; equalbyteswitholdexpecteddoNOTmeanitwascopied.",
+    "Root_and_independent_evidence": "R11 actualfull21review andSharedread-onlyaudit confirm this; Root rehashedbothactualartifacts andall13currentSDKsourcefiles/bytes.",
+    "native_baseline_use": "Bind actualH07artifact/privateoriginalhistory and corefiles as futureG47expectedbaseline, then compare current actualmodule/file/callable/version measurements again beforeeachrole. NotSDK02guardPASS, notG47Sourceclosure/fresh-import/cacheexclusivity or hostile-native sandbox proof.",
+    "probe_static_addendum": "Separate later ModuleSpec lookupfound_winregNone withoutimport andwinregbuilt-in. Trusted pool_shared.py469–471 has optionalfallback;483+mayreadWindowsTCPkeepaliveregistryatimport. This isnotanSDK02runtimeobservation andno generalno-OS-query claim. Nativecommonhasnogenericimportallowlist toremove; nopolicyrelaxation or03 created.",
+    "new_native_authority": false
   }
 }
