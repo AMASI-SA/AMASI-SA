@@ -1,0 +1,32 @@
+{
+  "state": "WIP_CURRENT0C42_TWO_PARENT_SOURCE_CONTRACT_HOLD_LINEAR_REPLACEMENT_REQUIRED",
+  "recorded_utc": "2026-12-29T03:47:09.699290+00:00",
+  "current_production_git_base": "0c42a172cc85eda26e1781b50dbaebfd19d5176d",
+  "held_source": "b6df030ae88ef55772020c631f6f8875f16dc337",
+  "held_tree": "bc94d28eceea4344f522ddacb8b537252695e8d2",
+  "held_source_parents": [
+    "0c42a172cc85eda26e1781b50dbaebfd19d5176d",
+    "c950663c3f02d0cd96ed2ce77802a1a954caefa5"
+  ],
+  "draft_PR": 2635,
+  "composition_preservation": "Root and non-author proved all12 stock and all16 reviewed path/mode/blob records exact; groups disjoint; source clean.",
+  "contract_hold": "Independent peer and Root literal git rev-list --full-history 0c42..b6df -- release/release-intent-v5.json returns b6df despite zero net intent diff. Unchanged adapter lines682-693 rejects nonempty history. No gate bypass or source/candidate acceptance.",
+  "safe_replacement": "New isolated branch and one-parent commit directly on0c42, restoring reviewed blobs exactly and updating continuity only. Preserve b6df/2635 and original CI; never force-push, reset, cancel or rerun.",
+  "repair_source": "dd95edd32d461f70086aaced76fb9beded092bc5",
+  "repair_registration_source": "c950663c3f02d0cd96ed2ce77802a1a954caefa5",
+  "repair_policy": "Reuse original accounting finite callable retry policy through neutral helper; same accounting fences/options/callback/ledger; operational implicit-commit Transient retry admitted, UnknownCommit excluded even dual-labelled; no SDK/dependency change.",
+  "repair_actual_tests": "Same29cases: RED22P/3F/4E/0S, seven operational behavior failures; GREEN29P/0FES. Non-author independently29P/0FES. Bound D overlay execution, not newhead native CI.",
+  "repair_author_report_sha256": "8621e20161164ab07414898fb8239359d531b5b19458419730697c3eb6288834",
+  "repair_independent_report_sha256": "603842a70e462b0795a751af55d6cd8aa4f05d1b6c9e18ffb41033ec3ca8ecc5",
+  "native_financial_recovery": "269 CI did not execute these nine cases. G47 c950 registers the unchanged whole16-test recovery file and requires exactnine AtomicRecoveryTests identities once with0FES. Mapping and non-author inverse/YAML/embeddedAST review pass; new accepted-head execution pending.",
+  "native_registration_peer_sha256": "e619a3a946ddbfabb5d1436b1f35b37cf78520f96d2e283c974cc8edc3914e0d",
+  "G47_native02_actual": "One attempt consumed at beforeSTART RAM admission:1452261376<2147483648 bytes/load95%. A/B/bootstrap/service/fixture/tasks/wire NOT_REACHED; no SourceRED, noSPAWN/noSTOP claim, no retry or weakened RAM floor.",
+  "G47_native02_report_sha256": "299662058343aff44b0c01b1ec64984fc0205ea9c6f8202c8f21a0897eaf4853",
+  "Code_guard_read": "User restored terminal control. Original production_release_guard.py status from/app visibly returned active:false. No/app mutation, rehearsal, lease, publish or business write followed.",
+  "prior_approved_release": "CURRENT982 remains historical approved publish/verify/read proof, never repeated. Newer production Git stock update is preserved; no claim about its actual runtime identity.",
+  "current_CI": "Original b6df runs are preserved separately under contract HOLD. All current accepted replacement CI/candidate proof pending. Prior269 candidate must not be rebound.",
+  "production_changed_by_this_checkpoint": false,
+  "new_publish_authorization_or_lease": false,
+  "raw_business_or_environment_values_in_git": false,
+  "next_safe_action": "Create and push the mechanically preserved one-parent source, verify remote ref and empty intent full-history, open a new draft and collect fresh original CI. Require exact9 native recovery nodes and unchanged stock tests; prepare new v5 intent only after source acceptance."
+}
