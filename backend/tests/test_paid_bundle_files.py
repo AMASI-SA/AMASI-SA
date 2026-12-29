@@ -517,3 +517,51 @@ class PaidBundle(unittest.IsolatedAsyncioTestCase):
                 actor_name="test",piece_id=picks[0]["direct_piece_id"],client_request_id="ready-manual")
         self.assertTrue((await f.operational_owner(self.db,"owner",mark))["progress"]["order_completed"])
         self.assertEqual(await self.db[f.INVENTORY_RESERVATIONS].count_documents({**self.selector,"status":"active"}),2)
+
+    async def test_two_realistic_paid_orders_share_opening_without_replay(self):
+        from salla_stock_opening import physical_key
+        from stock_route_observation import stock_route_observation
+        from order_engine.service import get_order
+        from order_engine.repository import MongoOrderRepository
+        await self.db[f.PRODUCTS].update_one({"salla_product_id":"p"}, {"$set":{
+            "type":"service", "product_type":"service", "raw_salla.type":"service",
+            "raw_salla.unlimited_quantity":False}})
+        key = physical_key("owner", dict(mezan_product_id="mp", salla_product_id="123"))
+        await self.db["mezan_salla_opening_reviews_v1"].insert_one(dict(
+            _id=key, user_id="owner", physical=True, revision=1, product="mp", provider_id="123"))
+        await self.gift_opening()
+        self.payload.pop("payment_status")
+        self.payload.pop("paid_amount")
+        self.payload.update(payment_method="credit_card",
+            status=dict(slug="under_review", name="بإنتظار المراجعة"),
+            date=dict(date="2026-12-29 19:58:30.000000", timezone="Asia/Riyadh", timezone_type=3),
+            updated_at=dict(date="2026-12-29 20:08:34.000000", timezone="Asia/Riyadh", timezone_type=3),
+            payment_actions=dict(remaining_action=dict(has_remaining_amount=False,
+                paid_amount=dict(amount=100, currency="SAR"), remaining_amount=None)))
+        for number in ("paid-test", "second-test"):
+            self.payload.update(id=number, reference_id=number)
+            if number == "second-test":
+                self.payload["items"][0].update(options=[], id="other-line")
+            result = (await self.webhook(self.payload))["auto_fulfillment"]
+            self.assertTrue(result.get("promoted"), str(result)[:400])
+            order = await get_order(MongoOrderRepository(self.db), user_id="owner", order_number=number)
+            self.assertEqual(await stock_route_observation(self.db, "owner", order), "waiting")
+            await self.webhook(self.payload, "order.updated")
+            self.assertEqual(await self.db[f.INVENTORY_RESERVATIONS].count_documents({
+                "user_id":"owner", "order_number":number, "status":"active"}), 1)
+
+    async def test_route_observation_read_only(self):
+        from stock_route_observation import stock_route_observation
+        from order_engine.service import get_order
+        from order_engine.repository import MongoOrderRepository
+        self.payload["payment_method"] = "cod"
+        await self.check_review()
+        order = await get_order(MongoOrderRepository(self.db), user_id="owner", order_number="paid-test")
+        async def snapshot():
+            return [await self.db[name].find({}).to_list(50) for name in
+                    (f.WORKFLOWS, f.INVENTORY_RESERVATIONS, f.COMPONENT_LIFECYCLES, files.FILES)]
+        before = await snapshot()
+        self.assertEqual(await stock_route_observation(self.db, "owner", order), "manual")
+        with patch.dict("os.environ", {"MEZAN_STOCK_ORDER_FILES_V1":"0"}):
+            self.assertEqual(await stock_route_observation(self.db, "owner", order), "disabled")
+        self.assertEqual(await snapshot(), before)
