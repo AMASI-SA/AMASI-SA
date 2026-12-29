@@ -1,5 +1,5 @@
 {
-  "state": "ORIGINAL_NATIVE_OUTCOME_UNKNOWN_TMP_EVIDENCE_LOST_AFTER_CODE_RECONNECT",
+  "state": "DURABLE_CARRIER_TWO_PAYLOADS_VERIFIED_CONTROLLER01_HELD_SUCCESSOR_PENDING_NO_NATIVE2_RUN",
   "source_A": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
   "source_tree": "6535c08a3c98ec72c896b7c0c178732ef4673188",
   "J": "0c42a172cc85eda26e1781b50dbaebfd19d5176d",
@@ -105,7 +105,7 @@
   "production_changed_by_this_work": false,
   "new_publication_authorization_lease_Code_rehearsal_build_business_write_activation": false,
   "desktop_attachment": "Draft2637 created; desktopattachment refused existing100identitylimit, directlink usable; nothing deleted.",
-  "next_safe_action": "Finish and independently review small durable recovery capture design. Preserve original unknown attempt and current CI/Host proofs separately. No new native execution or publication until corresponding concrete Root/owner boundaries are met.",
+  "next_safe_action": "Finish narrow controller02 and independent actual-byte review, retain held01. Upload/verify only accepted controller; publish a separate concrete Root decision binding actual carrier/sink/argv before one distinct recovery attempt. Write a fresh original Root gate after uploads/checkpoint, within120s of launch. Do not reuse old consumed CLI, clear leases or treat current CI/Host as Code outcome.",
   "current_B_host_peer_sha256": "9496e06e1190dc35c831b360a14a7e6c0a9dbbc9769b79c76f278dd041e54b4d",
   "current_BCI": {
     "report_sha256": "23d6cf7cd9ea370987ebf8b4e9f480efe61a0c5fefd3fa902fdb70530d2ac227",
@@ -245,5 +245,60 @@
     "recovery_plan": "Prepare a distinct bounded capture controller with durable owned evidence under app/.release-preserved while all working clone/cache/build remain tmp. Keep exact reviewed helper/Bootstrap/outer and all source/intent/lease/environment gates; review controller before any new attempt. Original input/CLI consumed, not rerun. New attempt requires separate explicit Root decision after durable carrier and fresh original gates.",
     "old_exporter": "R11 D-only oldroot exporter edf72ce01d1e19d772c86c2c314ffdd8e755e7ba7a41310f8d99a6283101cbd8 unused; refuses missing/unknown settlement. No fake archive or recovered raw evidence claimed.",
     "next_safe_action": "Finish and independently review small durable recovery capture design. Preserve original unknown attempt and current CI/Host proofs separately. No new native execution or publication until corresponding concrete Root/owner boundaries are met."
+  },
+  "durable_recovery_preparation": {
+    "state": "DURABLE_CARRIER_TWO_PAYLOADS_VERIFIED_CONTROLLER01_HELD_SUCCESSOR_PENDING_NO_NATIVE2_RUN",
+    "source_A": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
+    "intent_B": "3b593eebec4aa0a82a02992320ff2f053967c40b",
+    "draft_PR": 2637,
+    "original_attempt": "LOST_UNKNOWN_NOT_ACCEPTED_NO_GLOBAL_SETTLEMENT_PROOF",
+    "original_CLI_invocations": 1,
+    "recovery_subject_invocations": 0,
+    "durable_carrier_Root_UI_observation": {
+      "path": "/app/.release-preserved/AMASI-AI-MANAGEMENT-20261226-root-B3B-NATIVE-RECOVERY-INPUT-v69wa6s0",
+      "suggested_exclusive_sink_not_created": "/app/.release-preserved/AMASI-AI-MANAGEMENT-20261226-root-B3B-NATIVE-RECOVERY-RUN-88c00530e42f4628959368b80f959d0c",
+      "fresh_gate_before_app_write": "MainJ0c42/prodbranch/trackedclean/guard4e56 verified; originalstatusactive:false and no incompletelease; fresh ls-remote productionJ0c42",
+      "app_free_before_bytes": 50450432,
+      "owned_nonsymlink_parent_and_directory_checked": true,
+      "payloads": [
+        {
+          "name": "BOOTSTRAP-B0D0-B3B-01.py",
+          "bytes": 11653,
+          "sha256": "af2795fe68723e5810bc2896cf3af613e045cc7844142304dffe3c3e930d0c3c"
+        },
+        {
+          "name": "OUTER-CAPTURE-B0D0-B3B-01.py",
+          "bytes": 6158,
+          "sha256": "c36adff43a8713cb853c1768e5a6dd4d93f6996e61a3fa7b3a758f37f823939d"
+        }
+      ],
+      "one_Chrome_chooser_two_files_then_actual_Code_bytehash_verified": true,
+      "CARRIER_PREPARATION_and_IMMUTABLE_PAYLOADS_VERIFICATION_fsynced": true,
+      "controller_uploaded_or_run": false,
+      "raw_receipts_downloaded_or_independent_UI_witness": false
+    },
+    "held_controller01": {
+      "bytes": 20830,
+      "sha256": "307a77abbf65fe6beb65cadc30641adab012eeaf6dd9aae957db00a7c70193fe",
+      "state": "HELD_UNRUN_NOT_EXECUTION_AUTHORITY",
+      "Windows_only_units": "14run=13PASS/1real-symlinkOS1314SKIP; strict POSIXdirfsync mocked only inside tests; no launch/worker/Source/network/child execution",
+      "original_unit_errors_retained": "UNIT01:11run,8PASS,2WindowsO_DIRECTORYerrors,1SKIP; raw snapshots retained privately",
+      "independent_findings": [
+        "Parent directory entries need fsync before Popen to support durable-before-spawn ordering.",
+        "Actual helper pins, immutable control snapshots and fixed expected argv need binding; metadata pin declarations are insufficient."
+      ],
+      "narrow_successor02_in_preparation": true,
+      "Source_Bootstrap_outer_generic_helper_changed": false
+    },
+    "backlog": {
+      "report_sha256": "5ee9c3a5ec5be2c324b88cbf72adc941d79579e5316a0a8f5476ace831873e32",
+      "scope": "Static read-only frozen B source,36records rehashed;13testfiles/256definitions are inventory not execution. No live/Code/Source import/tests/Git writes.",
+      "campaign_profit": "Existing attribution/cost reader and aggregation; original complete same-cohort witnesses unproved, legacy shipping adapter branch conditional on real evidence.",
+      "budget": "Existing SAR15000 authority and clock/CAS; collect_budget_evidence still returns evidence=None, commitments/monetary lag bounds absent. No demonstrated provider hard cap.",
+      "memory_worker": "Existing transactional memory, seven plans and task-bound heartbeat; actual current activation/continuity unproved. Source defaults/historical disabled state do not establish live flag values."
+    },
+    "production_changed": false,
+    "new_owner_publication_authority_or_lease_or_business_write": false,
+    "next_safe_action": "Finish narrow controller02 and independent actual-byte review, retain held01. Upload/verify only accepted controller; publish a separate concrete Root decision binding actual carrier/sink/argv before one distinct recovery attempt. Write a fresh original Root gate after uploads/checkpoint, within120s of launch. Do not reuse old consumed CLI, clear leases or treat current CI/Host as Code outcome."
   }
 }

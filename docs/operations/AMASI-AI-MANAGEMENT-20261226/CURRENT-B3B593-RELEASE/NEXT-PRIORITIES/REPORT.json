@@ -1,0 +1,119 @@
+{
+  "schema": "bounded-product-readiness-backlog/1",
+  "scope": "Read-only current frozen B source and retained task evidence; no new live data or target execution.",
+  "source": {
+    "B": "3b593eebec4aa0a82a02992320ff2f053967c40b",
+    "tree": "d1772935cd996abdb40da1b68bbf963b079df773",
+    "A": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
+    "J": "0c42a172cc85eda26e1781b50dbaebfd19d5176d"
+  },
+  "release_qualification": "Code present in B is not proof of current deployment. Root reported original native terminal outcome LOST_UNKNOWN after temporary roots disappeared. No native closure, publication or continuous operation is accepted by this map.",
+  "items": [
+    {
+      "priority_requirement": "Campaign actual profit with qualified order/campaign attribution and historical actual cost evidence",
+      "implemented": [
+        "mezan_mcp/ads_decision_marketing.py:628 campaign_profitability: confirmed + decision_safe attribution required at658; native order margin completeness required at705.",
+        "mezan_attribution_ledger_sync.py:113 sync_order_to_attribution_ledger and mezan_attribution_order_ledger.py: qualified attribution view/identity path, including repaired first-party trust boundary, already exist.",
+        "mezan_mcp/ads_order_cost_evidence.py:615 load_native_order_cost_evidence: bounded owner/release/native-state reads, accounting/archive/payment witnesses and generation rechecks; failures invalidate components.",
+        "mezan_mcp/ads_decision_profit.py:167 order_facts and :322-372: unknown historical shipping/payment/VAT/COGS/refund/allocation gaps suppress completeness; actual order margin is distinct from complete net operating profit."
+      ],
+      "flags": {
+        "MEZAN_MCP_FINANCE_READ_ENABLED": "default off; gates finance/team surface",
+        "MEZAN_FINANCE_READ_MODEL_ENABLED": "default off; separate read-model gate",
+        "live_values": "Not read. Source defaults are not current runtime values."
+      },
+      "remaining_blocker": "No retained evidence reviewed in this task proves complete native campaign/order attribution and historical costs for the same owner/period/order cohort. Unknown output is intentional, not completion. An explicit unsupported native cost branch remains: legacy_posted_shipping_event_needs_separate_verified_journal_adapter at ads_order_cost_evidence.py:724-725; its presence does not prove that this store currently uses that branch.",
+      "minimum_next_seam": [
+        "Use the existing bounded cost/attribution outputs for one already-authorized order cohort; retain component/source/coverage reasons before choosing a patch. This task performs no such read.",
+        "If a supported authoritative witness exists but fails binding, add the smallest producer/adapter regression through load_native_order_cost_evidence or existing ledger sync. If only legacy posted shipping evidence is available, qualify its journal/source contract before a narrow adapter; do not infer actual cost from configuration/default tariffs.",
+        "If attribution or actual costs are absent, the next dependency is original native evidence/data, not another profit engine. Preserve first-party diagnostic events, the existing qualified matcher, unknown values and actual-after-ads versus margin scope."
+      ],
+      "tests": [
+        "test_mezan_mcp_ads_order_cost_evidence.py",
+        "test_mezan_mcp_order_cost_components.py",
+        "test_mezan_attribution_ledger_sync.py",
+        "test_mezan_attribution_order_ledger.py"
+      ],
+      "status": "Reader/aggregation and trust repair implemented; end-to-end actual evidence completeness unverified; no new deterministic bug asserted."
+    },
+    {
+      "priority_requirement": "Combined daily SAR15000 limit with standing owner delegation",
+      "implemented": [
+        "mezan_mcp/ai_ads_authority.py:40 DAILY_CAP_HALALAS=1500000; configure/activate/revoke/emergency-stop, reservations, managed-native hook and final clock/CAS checks already exist.",
+        "ai_ads_authority.py:675 enforce_native_dispatch / :740 require_native_write: saved managed bindings, exact reservation/action identity, current grant/day/revision and source_digest/native exposure fields fail closed. The clock and missing-witness fixes are already present; not new backlog defects.",
+        "mezan_ai_ads_budget_evidence.py:151 collect_budget_evidence reuses saved account/hourly readers and reports producer gaps. Google native all-status lifetime upper-bound reader exists in mezan_ai_ads_exposure_evidence.py:181."
+      ],
+      "flags": {
+        "MEZAN_MCP_AI_ADS_AUTHORITY_ENABLED": "default false; separate from persisted owner configuration and explicit activation",
+        "standing_grant": "Not proved active by this task; no grant/revision invented. Flag alone is not owner approval."
+      },
+      "remaining_blocker": "Current collector explicitly returns BudgetCollection(evidence=None) at257. committed_remaining_sar and reporting_lag_buffer_sar remain null and commitments_complete=false at235. Native account-wide ownership/delivery scope, nonoverlapping daily/lifetime/shared commitments and monetary lag upper bounds are absent from the combined contract. Catalogues, zeros, one-platform total caps or sampled spend do not substitute for them.",
+      "minimum_next_seam": [
+        "Extend the existing native producers and collect_budget_evidence only after defining and testing actual account/provider-owned commitment + reporting-lag witnesses. Reuse PRODUCER_GAPS: Snapchat catalogue/hourly, TikTok hierarchy/hourly, Meta campaign/hourly and Google workspace/hourly.",
+        "First meaningful regression must show a real original producer witness reaches the existing BudgetEvidence/source_digest contract, plus missing/stale/overlapping/unbounded negatives still prevent dispatch. Do not manufacture a bound to get GREEN.",
+        "Standing delegation is a separate owner/configure/activate path after valid evidence and release gates; no cap, permissions or provider policy changes are needed merely to expose readiness."
+      ],
+      "tests": [
+        "test_mezan_mcp_ai_ads_authority.py",
+        "test_mezan_ai_ads_budget_evidence.py",
+        "test_mezan_ai_ads_exposure_evidence.py",
+        "test_mezan_ai_ads_native_hooks.py"
+      ],
+      "status": "Fail-closed authority implemented but disabled by default; combined native evidence producer incomplete. SAR15000 is policy, not a demonstrated provider hard cap."
+    },
+    {
+      "priority_requirement": "Shared durable memory and continuous saved-review worker",
+      "implemented": [
+        "mezan_mcp/ai_team.py:70 write_enabled and append-only save/get/search/activity/task/schedule APIs; existing memory writes grant no execution permission.",
+        "mezan_ai_team_runtime.py:215 enqueue / :263 claim_next / :277 checkpoint / :283 complete / :308 fail_claim / :465 emergency stop. complete uses one transaction for exact live CAS and deterministic task-observation memory upsert, with owner/stop/schedule rechecks.",
+        "mezan_ai_team_plans.py:154 prepare_default_plan / :219 activate_selected_plan; seven existing templates: budget_15m, performance_hourly, campaigns_2h, yesterday_07, inventory_12, finance_13, digest_23.",
+        "mezan_ai_team_runtime.py:558 run / :580 start_worker and background_worker_runner.py:98 heartbeat exist. R4 actual-task owner/release binding, clear-on-failure and independent sample/stored freshness are already implemented; no new queue/heartbeat engine is needed.",
+        "AMASIManagement.jsx already provides owner preparation/activation/status UI; prepare, activation and worker launch are distinct steps."
+      ],
+      "flags": {
+        "MEZAN_MCP_FINANCE_READ_ENABLED": "finance/team read surface; default off",
+        "MEZAN_MCP_AI_MEMORY_WRITE_ENABLED": "append-only memory/instruction writes; default off",
+        "MEZAN_AI_TEAM_WORKER_ENABLED": "worker loop gate; default off",
+        "MEZAN_FINANCE_READ_MODEL_ENABLED": "read-model gate if used by saved review",
+        "identity_requirements": [
+          "validated reader scope/issuer and owner binding",
+          "same owner available",
+          "release identity available",
+          "prepared native plan and explicit selected-plan owner activation",
+          "no emergency stop"
+        ],
+        "live_values": "No new reads. Earlier D465 evidence showed writes/worker disabled and no prepared plan; historical only, not a current runtime claim."
+      },
+      "remaining_blocker": "Operational owner preparation/activation/configuration and real long-running/restart liveness are not established by source or synthetic tests. Append-only memory, worker existence and heartbeat do not establish persistent ChatGPT chats, continuous execution or delivered business outcomes.",
+      "minimum_next_seam": [
+        "Reuse the existing staged plan/management surface and the same seven templates; inspect readiness/owner/release prerequisites after the current release is independently closed. Keep any later activation an explicit Root/owner operation, not part of this report.",
+        "Use existing actual-task heartbeat + public narrow/full liveness and durable task/memory IDs for one permitted saved-review cycle and restart/retry observation. Missing/expired/owner-switched proof remains unknown; do not infer worker state from generic jobs alone.",
+        "Only patch a specific retained failure in the existing runtime/plans/reader. No additional engine, queue, scheduler or always-on ChatGPT mechanism is proposed."
+      ],
+      "tests": [
+        "test_mezan_ai_team_runtime.py",
+        "test_mezan_ai_team_worker_hook.py",
+        "test_mezan_ai_team_plans.py",
+        "test_mezan_mcp_ai_team.py",
+        "test_background_worker_process.py"
+      ],
+      "status": "Durability/liveness code implemented; off-by-default activation and actual continuity remain unproved. Saved-review handlers declare paid_model_calls=false/provider_writes=false; this does not promise zero hosting cost or authorize ads/financial/provider actions."
+    }
+  ],
+  "verification": {
+    "source_imports": 0,
+    "sdk_imports": 0,
+    "tests_or_collection": 0,
+    "native_or_service": 0,
+    "live_api_or_mezan_reads": 0,
+    "source_git_writes": 0,
+    "code_ui_guard_lease_operations": 0,
+    "method": "Read immutable Git blobs and retained evidence; AST test-definition inventory is not execution coverage."
+  },
+  "evidence": [
+    "SOURCE-INDEX.json",
+    "ADDITIONAL-SOURCE-INDEX.json",
+    "TEST-INDEX.json"
+  ],
+  "future_gate": "Actual new native raw packet custody preempts this backlog task. No completion percentage, execution timing or hard-cap guarantee is inferred."
+}
