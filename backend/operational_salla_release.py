@@ -88,6 +88,21 @@ def _add_consumed_product_units(history, owner, rows, ids, evidence, spent, seen
     return True
 
 
+def _opening_policy_matches(policy, pid, provider, options, configuration):
+    """Share the catalog compatibility rule with order routing, never infer a stock choice."""
+    from option_preparation_policy import _matching_policy, _policy_tokens
+    current, legacy = _policy_tokens(pid, provider, options)
+    if policy.get("token") == current:
+        return True
+    if not legacy or not _matching_policy(policy, current, legacy, options):
+        return False
+    rules = [row["id"] for row in policy["options"]]
+    selected = [row["option_id"] for row in configuration.get("selections", [])]
+    return all(rules.count(opt["id"]) == selected.count(opt["id"]) == 1
+               and opt["id"] not in configuration.get("deferred_option_ids", [])
+               for opt in options if opt.get("stock_count_variant"))
+
+
 def candidate(owner, location, item, proof, entry, product, spent):
     from operational_balance_store import digest
     from operational_opening_inventory import projected_evidence, validate_insert
@@ -132,11 +147,13 @@ def candidate(owner, location, item, proof, entry, product, spent):
     if policy or deferred:
         try:
             options = _catalog(product).get("options", [])
-            token_hash = digest([pid, product.get("salla_product_id"), options])
+            if not _opening_policy_matches(policy, pid, product.get("salla_product_id"), options,
+                                           item.get("purchase_configuration") or {}):
+                return None
             services = set(deferred) & deferred_supplier_ids(policy, options)
         except (HTTPException, ValueError, KeyError, TypeError):
             return None
-        if (policy.get("updated_by") != owner or policy.get("token") != token_hash
+        if (policy.get("updated_by") != owner
                 or not (set(deferred) - services).issubset({r["id"] for r in policy.get("options", []) if r.get("physical") is False})):
             return None
     if item.get("preparation_state") != ("requires_preparation" if deferred else "ready_complete"):
