@@ -295,6 +295,28 @@ class InterruptedTest(unittest.IsolatedAsyncioTestCase):
                              message="تعذر التأكد من مرجع الفاتورة في قيود (0)",
                              detail=dict(endpoint="GET /invoices", status_code=0)))
 
+    def test_closed_audit_can_review_fenced_prelookup(self):
+        now = datetime.now(timezone.utc)
+        started = now - timedelta(seconds=10)
+        phase = dict(lock_id="x", stage="lookup", at=now - timedelta(seconds=5))
+        lock = dict(user_id="main", order_number="123", lock_id="x", status="in_progress",
+                    actor="auto-plan-b:qoyod-auto-example", started_at=started,
+                    reference_phase=phase)
+        audit = dict(actor="auto-plan-b", status="interrupted", run_id=self.hold["run_id"],
+                     started_at=started - timedelta(seconds=1), finished_at=now,
+                     order_numbers=["123"], results=[dict(
+                         order_number="123", outcome="manual_review",
+                         code="automatic_run_interrupted",
+                         detail={"provider_outcome_unconfirmed": True})])
+
+        # A closed run and a durable pre-write fence permit selection only.
+        # Fresh payment/accounting/provider checks and an atomic new lock are
+        # still required before any new financial write.
+        self.assertIsNone(review.interruption_blocker(self.hold, lock, "123", audit, False))
+        proof = review.interruption_evidence(self.hold, lock, "123")
+        self.assertEqual(proof["prelookup_lock"], dict(
+            lock_id="x", actor=lock["actor"], started_at=started, reference_phase=phase))
+
     def test_preview_reasons_cannot_release_a_hold(self):
         audit = dict(actor="auto-plan-b", status="interrupted", run_id=self.hold["run_id"],
                      finished_at=datetime.now(timezone.utc), order_numbers=["123"],

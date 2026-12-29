@@ -1,0 +1,68 @@
+# Qoyod prelookup recovery — WIP
+
+Task: complete the owner's paid-order recovery, using programmatic connections
+and without native screen control. Repository AMASI-SA/AMASI-SA, source branch
+`codex/qoyod-prelookup-recovery-20261230`. Base J:
+`8657995ec31d4a88ffa5ecc6c1547c5a2611be5d` (merged stock PR #2657).
+
+This source is incomplete and must not be merged, frozen as an intent, or
+deployed. No production change or provider financial write by this checkpoint.
+
+## Confirmed prior release
+
+Qoyod PR #2656 was merged and published. Its original guard result was recovered
+from `/app/.release-preserved/QOYOD-PAID-2656-R2/verify-20261229T210219Z.stdout`:
+verified=true, checks=3, protocol=5, source
+`141b0b9a86dc5770cd5da1661aac697427a5418c`, deployment
+`87b3356bdf9e97bf3d5016f29bd14af7df3ff025`, runtime
+`rg5-39a4fee6a38115091d863ba4d8f873bbb8209be0ad65812393e7f220103da4ae`.
+Original stdout SHA256:
+`9b8b4a2364ddeb46275298ac7a9c075fe6157a4afbb0f347e234fa3057dc27dc`.
+It checked 788 public frontend requests per observation and closed its lease.
+The newer original status reported an active foreign lease for
+`pilot13-restock-2657`, prepared 2026-12-29T21:28:58.894664Z. Preserve that lease.
+No manual financial admission has occurred while it is active.
+
+## Gap reproduced
+
+The retained comparison displayed 30 prepaid-method 404 review candidates.
+The read-only interruption preview admitted zero of 264: 187 open locks,
+51 insufficient lock evidence, and 26 insufficient start evidence. Counts are
+selection evidence, not present invoice absence or proof that every order is paid.
+
+A bounded authenticated production lock read found an in-progress automatic
+lock with its own durable `reference_phase.stage=lookup`. Source inspection
+confirms that the sender atomically changes this marker to `write_possible`
+before its customer/product/invoice/payment write path. The existing-invoice
+branch before that boundary only saves local markers and refuses a new send.
+
+Added the synthetic regression
+`InterruptedTest.test_closed_audit_can_review_fenced_prelookup`. It deliberately
+uses a recent lock, a matching closed run and lookup marker, so elapsed age is
+not authorization. The D task venv unittest run exited 1 with the intended
+failure: `open_lock is not None`. No environment failure or provider call.
+
+## Proposed change contract — not implemented yet
+
+Admit only owner-reviewed prepaid interrupted attempts with a matching closed
+run audit, no previous manual job or invoice/payment IDs, and the exact durable
+lookup marker. Preserve complete owner-bound selection generation, current role,
+idle cycle, fresh Salla payment/accounting, exact totals and live Qoyod lookup.
+
+Add a narrow `expected_prelookup_lock` to the internal sender/acquisition seam.
+One CAS must transfer old in-progress actor/lock/phase to a NEW actor/lock while
+remaining in progress. Do not create an intermediate failed/free state and do
+not manufacture an HTTP failure. Fence the old worker's write-phase transition
+and finalization by changing lock_id. The leaf sender must reject the new option
+unless prepaid, reviewed snapshot and expected total are present and both local
+invoice/payment markers are absent, excluding the earlier payment-only branch.
+
+Never admit write_possible, missing/mismatched marker, changed hold/run, active
+cycle, partial/unknown/COD payment, prior jobs, or ambiguous acknowledgements.
+Do not broaden the failed/no-lock recovery paths in this slice. Only an actual
+saved invoice AND payment may resolve the quarantine.
+
+Next: complete independent read-only safety review, implement the minimal atomic
+transfer and negative/race tests, run focused then isolated-Mongo/CI evidence.
+Keep the original production tree untouched. Do not claim financial completion
+from an admitted queue or a saved selection list.
