@@ -1,0 +1,424 @@
+{
+  "presentation": "Parsed JSON projection; exact original private bytes retained, no originals rewritten.",
+  "original_private_sha256": "c09fcfccc2963d84a1cbf66dcb5b8f486c7518f8759868abed7b835145e917e8",
+  "original_private_bytes": 17956,
+  "report": {
+    "schema_version": 1,
+    "state": "SOURCE48_ORIGINAL_CI_TERMINAL_FAILURE_PRESERVED_NO_NATIVE_INPUT_FREEZE",
+    "recorded_UTC": "2026-12-29T00:25:28.604593+00:00",
+    "source": "48decd54f6b99155683914a1ba73b2ed4942feaf",
+    "tree": "dac022e51fe02651569b81c07f95baf1904563d5",
+    "PR": 2630,
+    "terminal_snapshot": "continuations\\20261229T002341341Z\\RUNS.json",
+    "terminal_checks": "continuations\\20261229T002418328Z\\CHECKS-FINAL.json",
+    "last_PR_stop_fence": {
+      "path": "continuations\\20261229T002341341Z\\PR-STOP-FENCE.json",
+      "head": "48decd54f6b99155683914a1ba73b2ed4942feaf",
+      "draft": true,
+      "merged": false,
+      "old_head_still_current_at_terminal_observation": true
+    },
+    "summary": {
+      "workflows": 13,
+      "workflow_outcomes": {
+        "success": 12,
+        "failure": 1
+      },
+      "jobs": 31,
+      "job_outcomes": {
+        "failure": 1,
+        "success": 24,
+        "skipped": 6
+      },
+      "checks": 32,
+      "check_outcomes": {
+        "skipped": 6,
+        "success": 25,
+        "failure": 1
+      },
+      "required4_App15368": [
+        {
+          "id": 162131814463,
+          "name": "Frontend build",
+          "app_id": 15368,
+          "conclusion": "success"
+        },
+        {
+          "id": 162131814351,
+          "name": "Backend preflight",
+          "app_id": 15368,
+          "conclusion": "success"
+        },
+        {
+          "id": 162131814002,
+          "name": "Backend security contracts",
+          "app_id": 15368,
+          "conclusion": "success"
+        },
+        {
+          "id": 162131813376,
+          "name": "Frontend dependency and CSP checks",
+          "app_id": 15368,
+          "conclusion": "success"
+        }
+      ],
+      "artifact_metadata_rows": 16,
+      "materialized_original_artifact_ZIPs": 1,
+      "current_parsed_XML_files": 4,
+      "current_parsed_XML_testcase_observations_not_unique_tests": 1618,
+      "inventory_snapshot_current_success_XML_nodes": 0,
+      "Google_failed41_current_AMASI_XML_overlap": 0
+    },
+    "first_failure_packet_unchanged": {
+      "source": "48decd54f6b99155683914a1ba73b2ed4942feaf",
+      "scope": "FIRST_FAILURE_SEALED_OTHER_CURRENT_CI_PENDING",
+      "report": {
+        "path": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_48DE_CI_FAILURE_20261229\\shared_memory\\REPORT-FIRST-FAILURE.json",
+        "bytes": 15512,
+        "sha256": "1ca21caabc1ea613cca741dbdd77bc2ef9f9426c5894430ef12e9dac0b471ba5"
+      },
+      "manifest": {
+        "path": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_48DE_CI_FAILURE_20261229\\shared_memory\\MANIFEST-FIRST-FAILURE.json",
+        "bytes": 6827,
+        "sha256": "e22c12d5d7505b7264634bc88c6d193fcdf05a480cc85942e1b4c64c4f31bd59"
+      },
+      "archive": {
+        "path": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_48DE_CI_FAILURE_20261229\\shared_memory\\SOURCE48-FIRST-CI-FAILURE-01.zip",
+        "bytes": 487075,
+        "sha256": "dffde44190f82237eab4ed8a8daf51bf97f9b2bc58aa20fab1436fe6bb95b421",
+        "members": 37,
+        "manifest_rows": 36,
+        "all_CRC_and_row_hashes_PASS": true
+      },
+      "original_failed_run_job_attempt": {
+        "run": 52413708754,
+        "job": 162131812992,
+        "attempt": 1
+      },
+      "no_native_plan_or_rerun": true,
+      "remote_custody": "D_ONLY_NOT_REQUESTED"
+    },
+    "first_failure_report": "REPORT-FIRST-FAILURE.json",
+    "original_failure": {
+      "run": 52413708754,
+      "job": 162131812992,
+      "step": 6,
+      "attempt": 1,
+      "41_failed_testIDs": "FIRST-FAILURE-OBSERVATIONS.json",
+      "reason": "async def functions are not natively supported.",
+      "quiet_41failed_230passed_only_not_XML": true,
+      "pytest_asyncio_installed_not_missing": true,
+      "actual_checkout": "e32834f532afea5b8af7e35fbf2fe9325502b97a",
+      "merge_parents": [
+        "982f3b7492ab8863963275a6c98ec95ba4b556cd",
+        "48decd54f6b99155683914a1ba73b2ed4942feaf"
+      ],
+      "merge_tree_equal_source": true,
+      "literal_Source48_checkout_not_claimed_for_failed_job": true
+    },
+    "postfreeze_current_AMASI_evidence": {
+      "scope": "New Source48 AMASI success original continuation; never repairs or waives failed Gateway run",
+      "source": "48decd54f6b99155683914a1ba73b2ed4942feaf",
+      "run": 52413708717,
+      "job": 162131813093,
+      "attempt": 1,
+      "actual_literal_checkout_log_lines": [
+        130,
+        131
+      ],
+      "artifact": {
+        "id": 18099773019,
+        "bytes": 31996,
+        "sha256": "5da0a390d3540dc964afe38489a3a728248e07ab3ce451716f366224b2b7eebe",
+        "API_digest_size_head_run_exact": true,
+        "CRC_all": true
+      },
+      "XML": [
+        {
+          "member": "amasi-ai-contracts.xml",
+          "bytes": 253651,
+          "sha256": "87ef56e8ce7c447406695ba414bc70c3354d7ff5ab471ba72d0363e1b2e39f65",
+          "testcase_observations": 1472,
+          "statuses": {
+            "passed": 1472
+          },
+          "header_tests_sum": 1472
+        },
+        {
+          "member": "amasi-fee-contracts.xml",
+          "bytes": 6439,
+          "sha256": "bdb062ff98d58315078eaae87645bf5b5bcd21fe87182c0e5e634cfe2ae36e3f",
+          "testcase_observations": 33,
+          "statuses": {
+            "passed": 33
+          },
+          "header_tests_sum": 33
+        },
+        {
+          "member": "amasi-owner-navigation.xml",
+          "bytes": 3290,
+          "sha256": "71b73c88491a2568de09abbfe0770d8364a8be04904aad967cd2001dc4a67b2b",
+          "testcase_observations": 20,
+          "statuses": {
+            "passed": 20
+          },
+          "header_tests_sum": 20
+        },
+        {
+          "member": "amasi-native-inventory.xml",
+          "bytes": 16648,
+          "sha256": "5a3a594fd72e215300d1b03762df7cb010bf429d423356d39e38fcc1df715cac",
+          "testcase_observations": 93,
+          "statuses": {
+            "passed": 93
+          },
+          "header_tests_sum": 93
+        }
+      ],
+      "observations_not_unique_coverage": 1618,
+      "authority_subset_nodes": 107,
+      "inventory_snapshot_nodes_in_this_artifact": 0,
+      "failed_Gateway_41_ids_matched_in_AMASI_success_XML": 0,
+      "failed_Gateway_ids_without_AMASI_XML_evidence": [
+        "test_original_default_status_remains_owner_bound_and_read_only",
+        "test_product_evidence_array_fix_preserves_valid_scalar_alias[integer]",
+        "test_product_evidence_array_fix_preserves_valid_scalar_alias[string]",
+        "test_product_evidence_array_identity_intersection_is_unproven[array-alias-with-conflicting-native]",
+        "test_product_evidence_array_identity_intersection_is_unproven[integer-alias-in-array]",
+        "test_product_evidence_array_identity_intersection_is_unproven[native-array-with-conflicting-alias]",
+        "test_product_evidence_array_identity_intersection_is_unproven[native-in-product-array]",
+        "test_product_evidence_array_identity_intersection_is_unproven[string-alias-in-array]",
+        "test_product_evidence_array_unrelated_records_preserve_scope[both-conflicting-variants-known-other]",
+        "test_product_evidence_array_unrelated_records_preserve_scope[known-other-variant]",
+        "test_product_evidence_array_unrelated_records_preserve_scope[no-recursive-array-equivalence]",
+        "test_product_evidence_array_unrelated_records_preserve_scope[resource-component]",
+        "test_product_evidence_array_unrelated_records_preserve_scope[stock-component]",
+        "test_product_evidence_array_unrelated_records_preserve_scope[unrelated-array-and-scalar]",
+        "test_product_evidence_array_unrelated_records_preserve_scope[unrelated-array]",
+        "test_product_evidence_missing_catalogue_is_unknown_not_saved_status",
+        "test_product_evidence_mixed_known_other_variant_conflicts_are_unrelated",
+        "test_product_evidence_mixed_product_conflict_is_unproven",
+        "test_product_evidence_mixed_unrelated_records_do_not_poison_scope[other-product]",
+        "test_product_evidence_mixed_unrelated_records_do_not_poison_scope[other-variant]",
+        "test_product_evidence_mixed_unrelated_records_do_not_poison_scope[product-conflict-on-other-variant]",
+        "test_product_evidence_mixed_unrelated_records_do_not_poison_scope[variant-conflict-on-other-product]",
+        "test_product_evidence_mixed_variant_conflict_is_unproven",
+        "test_product_evidence_review_contradictory_product_fields_are_unproven",
+        "test_product_evidence_review_documented_salla_only_item[501_0]",
+        "test_product_evidence_review_documented_salla_only_item[501_1]",
+        "test_product_evidence_review_large_saved_scope_does_not_block_native",
+        "test_product_evidence_review_large_saved_scope_preserves_native_byte_capacity",
+        "test_product_evidence_review_large_saved_scope_preserves_post_commit_deadline",
+        "test_product_evidence_review_original_native_fixture_control",
+        "test_product_evidence_review_saved_financial_capacity_still_refuses",
+        "test_product_evidence_review_unbound_product_is_not_borrowed[conflicting_native]",
+        "test_product_evidence_review_unbound_product_is_not_borrowed[undeclared_product]",
+        "test_r1_product_evidence_continues_native_after_empty_saved_rows",
+        "test_r1_product_evidence_no_partial_receipt_positive",
+        "test_r1_product_evidence_post_await_owner_and_release_fences",
+        "test_r1_product_evidence_post_session_deadline_and_generation_fences",
+        "test_r1_product_evidence_real_snapshot_contract_has_no_unsupported_fallback",
+        "test_r1_product_evidence_requires_explicit_section_and_single_selector",
+        "test_r1_product_evidence_sentinel_and_original_financial_capacity_refuse",
+        "test_r1_product_evidence_variant_prescreen_and_no_foreign_row_borrow"
+      ],
+      "limits": [
+        "No Source81 pass transfer. This is original Source48 artifact, decoded current job log and current run/job/step API binding.",
+        "Passing AMASI workflow cannot substitute for the41 failed Gateway coroutine cases unless actual XML IDs match; absence is recorded explicitly.",
+        "These observations and subsets are not additive unique tests. No per-case native CAS/wire or global zero-skip assertion.",
+        "Artifact file_ref materialized by exactly one HTTP GET without auth/cookies/proxy; two preceding I/O-copy preparation failures were pre-HTTP and separately preserved."
+      ]
+    },
+    "postfreeze_static_corroboration": "continuations/PEER-STATIC-CORROBORATION-ADDENDUM.json",
+    "artifacts": [
+      {
+        "run_id": 52413708733,
+        "id": 18101415090,
+        "name": "eligibility-backend-48decd54f6b99155683914a1ba73b2ed4942feaf",
+        "bytes": 132943,
+        "API_digest": "sha256:0b1231a0d6cd2eca4bef800b30d1c239f95ad09c5114bdf76f33d693175c025c",
+        "expired": false,
+        "original_ZIP_materialized": false
+      },
+      {
+        "run_id": 52413708717,
+        "id": 18099773019,
+        "name": "amasi-ai-native-contracts",
+        "bytes": 31996,
+        "API_digest": "sha256:5da0a390d3540dc964afe38489a3a728248e07ab3ce451716f366224b2b7eebe",
+        "expired": false,
+        "original_ZIP_materialized": true
+      },
+      {
+        "run_id": 52413708737,
+        "id": 18097564297,
+        "name": "qoyod-payment-freshness-log",
+        "bytes": 595,
+        "API_digest": "sha256:53028037d2e7e2b43c2bcb816ea10213f247f81737164e34e827a013fdcac645",
+        "expired": false,
+        "original_ZIP_materialized": false
+      },
+      {
+        "run_id": 52413708726,
+        "id": 18100448952,
+        "name": "operational-backend-results",
+        "bytes": 177609,
+        "API_digest": "sha256:78a77f7cfe19e04029f9be35e841fba2c3b970d03e58fd8697922a3d5d1121e2",
+        "expired": false,
+        "original_ZIP_materialized": false
+      },
+      {
+        "run_id": 52413708726,
+        "id": 18099378101,
+        "name": "operational-worker-results",
+        "bytes": 743,
+        "API_digest": "sha256:4353fa726776ab295de29d91ac725bf34e975513fad67139f5dce0756004d2da",
+        "expired": false,
+        "original_ZIP_materialized": false
+      },
+      {
+        "run_id": 52413708726,
+        "id": 18098909097,
+        "name": "operational-frontend-results",
+        "bytes": 65595,
+        "API_digest": "sha256:795eb2352ed8dfdab55f001211740c989b95be0ad42fa9c483ad0b459e49608e",
+        "expired": false,
+        "original_ZIP_materialized": false
+      },
+      {
+        "run_id": 52413708726,
+        "id": 18098688052,
+        "name": "operational-balances-browser-results",
+        "bytes": 752718,
+        "API_digest": "sha256:888cdac4f161b8a711b67dcf6f338ed04249e4bd1c35a6860ba63841c5de3d40",
+        "expired": false,
+        "original_ZIP_materialized": false
+      },
+      {
+        "run_id": 52413708726,
+        "id": 18098203650,
+        "name": "inventory-purchase-browser-results",
+        "bytes": 1598532,
+        "API_digest": "sha256:3128077dae89676009468b946e79e0e1e3e852354c8560e4979777fe6ecf08bf",
+        "expired": false,
+        "original_ZIP_materialized": false
+      },
+      {
+        "run_id": 52413708726,
+        "id": 18097894045,
+        "name": "simple-balances-browser-results",
+        "bytes": 1200690,
+        "API_digest": "sha256:fc98717096a5a6a75d788b85046acbf563308c17184680e7b0a069cc245db03c",
+        "expired": false,
+        "original_ZIP_materialized": false
+      },
+      {
+        "run_id": 52413708919,
+        "id": 18100560096,
+        "name": "salla-products-projection-48decd54f6b99155683914a1ba73b2ed4942feaf",
+        "bytes": 6752,
+        "API_digest": "sha256:22ebb32d337fad77fbb91e3dc0d84a7ccd9cfcc3b93bbad4ec6f579f5a250bfe",
+        "expired": false,
+        "original_ZIP_materialized": false
+      },
+      {
+        "run_id": 52413708919,
+        "id": 18100390274,
+        "name": "g47-frontend-48decd54f6b99155683914a1ba73b2ed4942feaf",
+        "bytes": 8330,
+        "API_digest": "sha256:f8b013b815001efba6e0b4df9f914e5782361619c66763b395d1586eea355a57",
+        "expired": false,
+        "original_ZIP_materialized": false
+      },
+      {
+        "run_id": 52413708919,
+        "id": 18100365670,
+        "name": "g47-backend-48decd54f6b99155683914a1ba73b2ed4942feaf",
+        "bytes": 8637,
+        "API_digest": "sha256:04a2851ae53a6dddafbe806e95f77dd35c75a7cc3427a06f01a03aa8ef6a271b",
+        "expired": false,
+        "original_ZIP_materialized": false
+      },
+      {
+        "run_id": 52413708919,
+        "id": 18099542076,
+        "name": "supplier-bundle-48decd54f6b99155683914a1ba73b2ed4942feaf",
+        "bytes": 2373,
+        "API_digest": "sha256:28d2bc92e5fc4efcf8dbd92fcee9009443ab4e2ef5467af079a1a303a3c893e5",
+        "expired": false,
+        "original_ZIP_materialized": false
+      },
+      {
+        "run_id": 52413708919,
+        "id": 18099402378,
+        "name": "native-inventory-48decd54f6b99155683914a1ba73b2ed4942feaf",
+        "bytes": 2186,
+        "API_digest": "sha256:96fdaf88396ad955c0209b34b51b856d025c52fd0da4ae82631ebd19cf7ae745",
+        "expired": false,
+        "original_ZIP_materialized": false
+      },
+      {
+        "run_id": 52413708919,
+        "id": 18099203645,
+        "name": "g47-order-cost-48decd54f6b99155683914a1ba73b2ed4942feaf",
+        "bytes": 9974,
+        "API_digest": "sha256:94f628ccb8b3c49149ea9676fb5794f8b0e96c53b5d632ba4a031cb0775fb97f",
+        "expired": false,
+        "original_ZIP_materialized": false
+      },
+      {
+        "run_id": 52413708783,
+        "id": 18100151863,
+        "name": "release-v5-reviewed-intent-candidate",
+        "bytes": 512295,
+        "API_digest": "sha256:84299e2aeb0d9f07fd8b3e13d3732a041d5f47a9b49b0e8b5d5a89b1f623adc3",
+        "expired": false,
+        "original_ZIP_materialized": false
+      }
+    ],
+    "checkout_scope": [
+      {
+        "job": 162131812992,
+        "proof": "Original decoded log + merge Git API; equivalent full tree, not literal source checkout"
+      },
+      {
+        "job": 162131813093,
+        "proof": "Original decoded log130-131 actual literal Source48"
+      }
+    ],
+    "other_job_checkout_scope": "Exact run/job API head+attempt bindings only; no uncollected runtime checkout/module-origin proof invented.",
+    "collection_transport": {
+      "all_source48_GitHub_plugin_acquisitions_completed_without_observed_GET_failure": true,
+      "materialized_native_artifact": {
+        "id": 18099773019,
+        "bytes": 31996,
+        "sha256": "5da0a390d3540dc964afe38489a3a728248e07ab3ce451716f366224b2b7eebe",
+        "CRC": 4,
+        "file_ref_GETs": 1,
+        "auth_cookies_proxy_credential_files": false
+      },
+      "local_I_O_preparation_failures": {
+        "count": 2,
+        "direct_materializer_HTTP_requests_during_failed_invocations": 0,
+        "not_CI_or_source_or_GitHub_successful_download_reruns": true,
+        "first_receipt": "COLLECTOR-PREPARATION-FIRST-FAILURES.json",
+        "cause_erratum": "COLLECTOR-PREPARATION-ERRATUM.json",
+        "scope_clarification": "continuations/HTTP-SCOPE-CLARIFICATION.json",
+        "recovered_by_exact_byte_copy_of_reviewed_materializer": true
+      },
+      "decoded_logs_are_not_raw_HTTP_or_logZIP_byte_custody": true,
+      "temporary_signed_file_ref_private_D_only_excluded": true
+    },
+    "limits": [
+      "All thirteen original Source48 runs reached terminal before any successor Source push was observed. Original failure remains FAIL regardless of later Source/CI outcomes.",
+      "No workflow canceled/superseded at the terminal API observation; no rerun/cancel/dispatch was invoked. Every run/job remains attempt1.",
+      "Current AMASI1618 passing testcase observations and authority107 subset do not cover inventory snapshot module or any of the41 failed Gateway IDs; no waiver is inferred.",
+      "The two static peer diagnoses map41 failed IDs to25 unmarked async functions; no Source annotation fix was applied by this collector and no future passing outcome is claimed.",
+      "Six conditional skipped jobs/checks remain explicit. Earliest CodeQL neutral is retained in the first packet; final CodeQL aggregate success is a later API observation.",
+      "Only the current AMASI artifact XML was parsed. Other available artifacts are metadata-only; no all-CI XML/FES/unique-test/native-wire count is asserted.",
+      "Collector is a Budget81 source contributor; this is original CI custody and diagnosis, not independent semantic self-approval.",
+      "No Source/Git/index/PR/rootdocs edits, deployment/Code/guard/lease/provider/client/service actions or Source48 native input preparation occurred.",
+      "The first-failure packet remains immutable and independent. This continuation links it by digest and stores later original API/AMASI/static/I-O evidence separately."
+    ]
+  }
+}

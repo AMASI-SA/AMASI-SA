@@ -1,0 +1,92 @@
+{
+  "presentation": "Parsed JSON projection; exact original private bytes retained, no originals rewritten.",
+  "original_private_sha256": "963998f437ae090f0be1dc8a69d9dbe0057995e89b0106f4de04a40c5b9adbec",
+  "original_private_bytes": 4554,
+  "report": {
+    "task": "MARKER_ONLY_STANDARD_PYTEST_ASYNCIO_REGISTRATION",
+    "verdict": "QUALIFIED_LOCAL_STANDARD_RUNNER_PASS",
+    "source_base": "48decd54f6b99155683914a1ba73b2ed4942feaf",
+    "source_commit_of_marker_successor": "NOT_CREATED_BY_THIS_AGENT",
+    "Root_first_CI_failure_checkpoint": "c923b939f47fa50135083fae886a4c580ebcce6d",
+    "changed_file": "backend/tests/test_mezan_mcp_inventory_snapshot.py",
+    "change": {
+      "added_decorators": 25,
+      "affected_parameterized_cases": 41,
+      "raw_bytes": 37757,
+      "raw_sha256": "90ba565778dec07d2637736814314ac3a1c08d6121c9e16822e4dc2f808516b3",
+      "LF_sha256": "664c50cd44b14de86a4ffb9110b10cf2577097d27fe483b91cebf5e4fe811e95",
+      "inverse_full_bytes_equal": true,
+      "inverse_complete_AST_equal": true,
+      "runtime_schema_workflow_fixture_body_assertion_name_param_other_mark_edits": 0
+    },
+    "actual_verification": {
+      "test_run": "STANDARD-01",
+      "standard_pytest_asyncio_plugin": true,
+      "mode": "strict",
+      "custom_pytest_pyfunc_call": false,
+      "passed": 46,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "original_native_Mongo_cases_deselected": 3,
+      "standard_Coroutine_items": 41,
+      "standard_Function_items": 5,
+      "pytest_seconds": 6.47,
+      "outer_seconds": 10.031029899953865,
+      "outer_and_pytest_exit": 0,
+      "stderr_bytes": 0,
+      "warnings": [
+        "Existing Starlette multipart PendingDeprecationWarning, one warning."
+      ],
+      "41_original_CI_failures_exact_current_41_Coroutine_case_ids": true,
+      "ordered_46_case_suffixes_preserved": true,
+      "raw_nodeid_qualification": "Original custom runner stored unqualified ::case; standard runner stores backend/tests/test_mezan_mcp_inventory_snapshot.py::case. Exact ordered suffixes and source-test identity retained; no raw strings rewritten.",
+      "local_versions": {
+        "pytest": "9.0.3",
+        "pytest-asyncio": "1.5.0",
+        "pymongo": "4.20.3",
+        "motor": "3.7.1"
+      },
+      "original_failed_CI_versions": {
+        "pytest": "9.1.1",
+        "pytest-asyncio": "1.4.0"
+      },
+      "local_versions_equal_CI": false
+    },
+    "isolation_evidence": {
+      "child_environment": "minimal explicit allowlist, no URI or provider credentials; no dotenv input",
+      "real_MongoClient_and_AsyncMongoClient_class_construction_attempts": 0,
+      "both_real_class_guards_still_installed": true,
+      "audit_refusals": 0,
+      "framework_self_pipe_exception": "Only exact trusted stdlib asyncio _make_self_pipe + socketpair stack; no backend Source frame; local AF_INET/AF_INET6 stream ephemeral bind/peer match. All other socket events denied.",
+      "framework_self_pipe_event_counts": {
+        "socket.__new__": 82,
+        "socket.bind": 41,
+        "socket.connect": 41
+      },
+      "bounded_socket_event_cap": 2048,
+      "allowed_other_metadata": {
+        "socket.gethostname": 1,
+        "os.devnull-nonpersistent-sink": 1
+      },
+      "process_and_dotenv_guards": "subprocess/os.system/spawn/exec and dotenv open/import denied",
+      "file_guard_scope": "open writes confined to owned D evidence except exact normalized os.devnull sink; this is not a comprehensive operating-system filesystem monitor",
+      "namespace_stub_or_custom_coroutine_driver": false,
+      "source_loaded_modules": 222,
+      "source_exec_records": 222,
+      "base_Git_exact_other_loaded_source_files_after_explicit_CRLF_normalization": 221,
+      "test_source_exact_frozen_candidate": true,
+      "read_only_Git_origin_binding_only": true,
+      "source_guard_provider_or_service_execution": false
+    },
+    "limits": [
+      "Local pure/FakeDB tests do not establish Mongo MQL, snapshot transaction, full21 native, live owner/auth/release or production acceptance.",
+      "Original Source48 CI 41 failures remain retained; this local result does not rewrite that CI or waive it.",
+      "Fresh exact-successor CI must verify standard Linux integration; local dependency versions differ explicitly.",
+      "Previous custom-runner COLLECTED used unqualified ::case, current standard collection is module-qualified; full raw originals retained and ordered case suffix comparison is explicit.",
+      "Original native three cases were deselected by the same pure selector; no Mongo service, client, provider, real HTTP, Code or production operations performed."
+    ],
+    "git_write_index_branch_PR_actions_by_agent": 0,
+    "next_safe_action": "Root reviews this exact test-only candidate and performs own checkpoint/fresh automatic successor CI; no native plan freeze until stable head."
+  }
+}

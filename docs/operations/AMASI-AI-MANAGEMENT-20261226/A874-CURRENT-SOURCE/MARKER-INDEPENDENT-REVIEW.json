@@ -1,0 +1,210 @@
+{
+  "presentation": "Parsed JSON projection; exact original private bytes retained, no originals rewritten.",
+  "original_private_sha256": "309b31b731e2bcdc80eeb727e210a868a86d73249dd84df96e06c7f419784660",
+  "original_private_bytes": 8945,
+  "report": {
+    "state": "QUALIFIED_INDEPENDENT_ACTUAL25_ASYNC_MARKER_ONLY_SOURCE_DIFF_PASS_NO_MATERIAL_FINDING",
+    "scope": "Actual uncommitted test registration correction on unified48de; Source/runtime/CI test execution not performed.",
+    "reviewer": "r11_port_after_guard",
+    "inputs": {
+      "worktree": "C:\\Users\\amasi\\.codex\\worktrees\\mezan-r1-native-array-scope\\AMASI-SA",
+      "branch": "codex/amasi-inventory-budget-next",
+      "HEAD": "48decd54f6b99155683914a1ba73b2ed4942feaf",
+      "source_tree": "dac022e51fe02651569b81c07f95baf1904563d5",
+      "file": "backend/tests/test_mezan_mcp_inventory_snapshot.py",
+      "actual_physical_bytes": 37757,
+      "actual_physical_sha256": "90ba565778dec07d2637736814314ac3a1c08d6121c9e16822e4dc2f808516b3",
+      "actual_Git_LF_bytes": 37045,
+      "actual_Git_LF_sha256": "664c50cd44b14de86a4ffb9110b10cf2577097d27fe483b91cebf5e4fe811e95",
+      "baseline48_Git_LF_sha256": "187ead59a371d9bc437942f3423b6df5ef15ef73eaa16a24011a11bad8dbc682",
+      "new_immutable_commit": "NOT_YET_CREATED at reviewed snapshot"
+    },
+    "findings": [],
+    "actual_diff_verification": {
+      "added_markers": 25,
+      "each_marker_is_explicit_pytest_mark_asyncio": true,
+      "all25are_exact_previously_unmarked_top_level_async_test_defs": true,
+      "full_module_AST_inverse_exact_after_removing_only_the_added_markers": true,
+      "full_raw_Git_LF_inverse_exact_to_literal48_blob": true,
+      "original_test_bodies_fixtures_params_ids_other_decorators_helpers_unchanged": true,
+      "original3native_test_marks_and_bodies_unchanged": true,
+      "sync2defs5cases_unchanged": true,
+      "all30test_defs_and49parameter_instances_preserved": true,
+      "async28defs44instances_now_marked": true,
+      "no_runtime_or_workflow_change": true,
+      "old_line_to_new_marker_map": [
+        {
+          "name": "test_product_evidence_missing_catalogue_is_unknown_not_saved_status",
+          "old_def_line": 181,
+          "new_marker_line": 181
+        },
+        {
+          "name": "test_original_default_status_remains_owner_bound_and_read_only",
+          "old_def_line": 194,
+          "new_marker_line": 195
+        },
+        {
+          "name": "test_r1_product_evidence_continues_native_after_empty_saved_rows",
+          "old_def_line": 315,
+          "new_marker_line": 317
+        },
+        {
+          "name": "test_r1_product_evidence_no_partial_receipt_positive",
+          "old_def_line": 333,
+          "new_marker_line": 336
+        },
+        {
+          "name": "test_r1_product_evidence_variant_prescreen_and_no_foreign_row_borrow",
+          "old_def_line": 346,
+          "new_marker_line": 350
+        },
+        {
+          "name": "test_r1_product_evidence_sentinel_and_original_financial_capacity_refuse",
+          "old_def_line": 359,
+          "new_marker_line": 364
+        },
+        {
+          "name": "test_r1_product_evidence_real_snapshot_contract_has_no_unsupported_fallback",
+          "old_def_line": 375,
+          "new_marker_line": 381
+        },
+        {
+          "name": "test_r1_product_evidence_post_session_deadline_and_generation_fences",
+          "old_def_line": 385,
+          "new_marker_line": 392
+        },
+        {
+          "name": "test_r1_product_evidence_post_await_owner_and_release_fences",
+          "old_def_line": 407,
+          "new_marker_line": 415
+        },
+        {
+          "name": "test_r1_product_evidence_requires_explicit_section_and_single_selector",
+          "old_def_line": 425,
+          "new_marker_line": 434
+        },
+        {
+          "name": "test_product_evidence_review_documented_salla_only_item",
+          "old_def_line": 443,
+          "new_marker_line": 452
+        },
+        {
+          "name": "test_product_evidence_review_large_saved_scope_does_not_block_native",
+          "old_def_line": 457,
+          "new_marker_line": 468
+        },
+        {
+          "name": "test_product_evidence_review_unbound_product_is_not_borrowed",
+          "old_def_line": 476,
+          "new_marker_line": 487
+        },
+        {
+          "name": "test_product_evidence_review_saved_financial_capacity_still_refuses",
+          "old_def_line": 487,
+          "new_marker_line": 500
+        },
+        {
+          "name": "test_product_evidence_review_original_native_fixture_control",
+          "old_def_line": 498,
+          "new_marker_line": 512
+        },
+        {
+          "name": "test_product_evidence_review_contradictory_product_fields_are_unproven",
+          "old_def_line": 506,
+          "new_marker_line": 521
+        },
+        {
+          "name": "test_product_evidence_review_large_saved_scope_preserves_post_commit_deadline",
+          "old_def_line": 514,
+          "new_marker_line": 530
+        },
+        {
+          "name": "test_product_evidence_review_large_saved_scope_preserves_native_byte_capacity",
+          "old_def_line": 532,
+          "new_marker_line": 549
+        },
+        {
+          "name": "test_product_evidence_mixed_product_conflict_is_unproven",
+          "old_def_line": 559,
+          "new_marker_line": 577
+        },
+        {
+          "name": "test_product_evidence_mixed_variant_conflict_is_unproven",
+          "old_def_line": 571,
+          "new_marker_line": 590
+        },
+        {
+          "name": "test_product_evidence_mixed_unrelated_records_do_not_poison_scope",
+          "old_def_line": 589,
+          "new_marker_line": 603
+        },
+        {
+          "name": "test_product_evidence_mixed_known_other_variant_conflicts_are_unrelated",
+          "old_def_line": 601,
+          "new_marker_line": 622
+        },
+        {
+          "name": "test_product_evidence_array_identity_intersection_is_unproven",
+          "old_def_line": 623,
+          "new_marker_line": 637
+        },
+        {
+          "name": "test_product_evidence_array_unrelated_records_preserve_scope",
+          "old_def_line": 649,
+          "new_marker_line": 662
+        },
+        {
+          "name": "test_product_evidence_array_fix_preserves_valid_scalar_alias",
+          "old_def_line": 664,
+          "new_marker_line": 687
+        }
+      ],
+      "line_endings": "Physical Windows file is CRLF; immutable Git48 content is LF. The entire LF inverse is literal byte-exact to Git48, while physical raw inverse is literal byte-exact to the same48 bytes rendered as CRLF. No LF/CRLF raw equality is asserted."
+    },
+    "repository_preservation": {
+      "all_HEAD_and_full_index_path_mode_OID_records_exact": true,
+      "HEAD_records": 7715,
+      "index_records": 7715,
+      "all_runtime_workflow_and_intent_index_blobs_unchanged": true,
+      "all_git_calls": [
+        {
+          "label": "FULL-TREE",
+          "exit": 0,
+          "bytes": 830675,
+          "sha256": "da3c89260462d172db281fb26cb8ed15f3f2c82055f14a58cf57166996676507"
+        },
+        {
+          "label": "FULL-INDEX",
+          "exit": 0,
+          "bytes": 807530,
+          "sha256": "3a39fb600ffd8adc3b8d83094e8747be8d167f9465b6654160eac1578a6e94f0"
+        }
+      ],
+      "physical_git_diff": "Only backend/tests/test_mezan_mcp_inventory_snapshot.py; staged diff empty; workflows diff empty."
+    },
+    "observed_repository_diff": {
+      "status": [
+        " M backend/tests/test_mezan_mcp_inventory_snapshot.py"
+      ],
+      "worktree_raw_diff": [
+        ":100644 100644 f863efb577c68c548642438ce0608369dca194f1 0000000000000000000000000000000000000000 M\tbackend/tests/test_mezan_mcp_inventory_snapshot.py"
+      ],
+      "staged_diff_empty": true,
+      "workflow_diff_empty": true,
+      "test_mode_unchanged": "100644"
+    },
+    "failure_and_execution_boundaries": {
+      "original_failure_on48de": "Historical frozen run52413708754/job162131812992 remains41FAILED/230PASS; original actual checkout is tree-equivalent mergee328, not literal48de. No result was rerun, replaced or relabelled.",
+      "root_failure_checkpoint": "c923... / canonical ledger2563 comment8168949569 as provided byRoot. This review does not independently fetch remote checkpoint metadata.",
+      "prior_diagnosis_report_sha256": "9beecfde413d3172c2cd3bda28892c0a1b9ce57d1eb81f0a22ec3f05bb685c95",
+      "classification": "Test registration correction only; no production runtime fix or oracle waiver. Existing bodies will now be driven through standard pytest-asyncio instead of relying on the component harness custom coroutine hook.",
+      "strict_local_verification": "PENDING; no PASS was supplied or inferred in this actual-byte review.",
+      "native21": "NOT_RUN and not accepted by marker review.",
+      "reviewer_Source_SDK_helper_test_service_provider_Code_guard_execution": 0,
+      "reviewer_Git_or_Source_writes": 0
+    },
+    "verdict": "Actual bytes satisfy the authorized25-marker-only scope. Root may checkpoint this source correction; local standard pytest and fresh automatic SourceCI results remain separate evidence according to the existing protocol. No new optional gate or owner permission introduced.",
+    "availability": "Private D report/evidence only; no remote publication attempted by reviewer.",
+    "utc": "2026-12-29T00:24:33.109838+00:00"
+  }
+}
