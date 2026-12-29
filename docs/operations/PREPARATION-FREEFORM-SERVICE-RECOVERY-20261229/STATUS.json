@@ -1,0 +1,25 @@
+{
+  "task_id": "PREPARATION-FREEFORM-SERVICE-RECOVERY-20261229",
+  "repository": "AMASI-SA/AMASI-SA",
+  "branch": "codex/preparation-309296347-rootfix-20261229",
+  "implementation_commit": "9daedc63ae8f112c5884a1b3140ab7c031259ce2",
+  "verified_production_base": "57615f5507f16b1a48bc1583fecc695ccd4de1a5",
+  "scope": "Recognize nonempty legacy __option__ and modern filled customization bindings during preparation; report aborted validation as not_applied only with same-token lease proof. Unknown commit replies retain recovery.",
+  "verification": {
+    "result": "263 passed, zero skipped/failures/errors across 12 modules; real isolated Mongo 7.0.16 and native-shaped HTTP writer/recovery tests",
+    "exit_status": 0,
+    "command": "PYTHONPATH=backend:backend/tests python -m pytest --noconftest --asyncio-mode=auto -q -p no:cacheprovider --tb=short backend/tests/test_preparation_assignment_v2.py backend/tests/test_preparation_freeform_service_bindings.py backend/tests/test_combined_preparation_assignment_contract.py backend/tests/test_preparation_piece_operations.py backend/tests/test_preparation_piece_line_services.py backend/tests/test_supplier_option_service_policy.py backend/tests/test_preparation_file_failure_safety.py backend/tests/test_preparation_supplier_dispatch.py backend/tests/test_stock_order_files.py backend/tests/test_stock_supplier_customization.py backend/tests/test_supplier_invoice_service_eligibility.py backend/tests/test_supplier_invoice_service_candidates.py",
+    "additional": "Python syntax, workflow YAML and git diff checks passed. New regressions included in real-Mongo CI job. Local test replica shut down."
+  },
+  "authorization": "User explicitly requested merge and production publication in the current chat. Native employee assignment was previously authorized.",
+  "state": "verified_source_checkpoint_release_ci_pending",
+  "production_changed": false,
+  "live_acceptance_complete": false,
+  "release_lease_created": false,
+  "limitations": [
+    "Original production exception trace unavailable; matching live legacy binding configuration and exact-shape deterministic reproduction establish the defect.",
+    "No production recovery or native assignment success claimed before deployment acceptance."
+  ],
+  "preserved": "Shared dirty checkout and unrelated work untouched. No stock, resource links, costs, financial/provider/advertising settings changed.",
+  "next_safe_action": "Open draft PR; run exact-source CI/readiness, review candidate intent, freeze intent-only B without rewriting A, run exact-B required gates, merge and use actual /app status/rehearsal/prepare/prepublish and verified publication. Resume only the original native attempt through ADB."
+}
