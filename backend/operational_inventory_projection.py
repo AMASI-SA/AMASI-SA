@@ -258,7 +258,7 @@ def _project_rows(owner, data, products, resources, warehouses, locations, evide
             warehouse=warehouses.get(location.get('warehouse_id'));issues=[]
             witnesses=evidence.get((str(location['id']),str(item.get('receipt_id') or item.get('lot_id') or '')),[])
             financially_pending=any(str(row.get('valuation_status') or '').strip() for row in (location,item,*witnesses))
-            reason=_inventory_eligibility(location,item,evidence)
+            reason=_inventory_eligibility(location,item,evidence,allow_supplier_service=True)
             blocked=bool(reason)
             if reason:issues.append(reason)
             # Additional catalog visibility restrictions do not authorize stock.

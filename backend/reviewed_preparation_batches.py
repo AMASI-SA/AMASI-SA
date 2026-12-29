@@ -606,6 +606,15 @@ def _card_field_projection(
     }
 
 
+def _with_service_location(line: dict[str, Any], fields: list[dict[str, str]]) -> list[dict[str, str]]:
+    """Use the location frozen for this physical unit, including during option repair."""
+    if not line.get("stock_service_only"):
+        return fields
+    code = _text(line.get("display_code"))
+    label = "خدمة فقط • رقم الخانة" if code else "خدمة فقط • رقم الدولاب"
+    return [{"name": label, "value": code or line["cabinet_number"]}, *fields]
+
+
 def _line_from_batch_storage(
     row: dict[str, Any],
     batch: dict[str, Any] | None = None,
@@ -769,7 +778,7 @@ def repair_batch_line_customer_options(
             row.get("product_options"),
         )
         row.update({
-            "file_spec_fields": spec_fields,
+            "file_spec_fields": _with_service_location(row, spec_fields),
             "customer_name": card_fields["customer_name"],
             "size": card_fields["size"],
             "color": card_fields["color"],
@@ -1190,8 +1199,9 @@ async def _build_batch_lines(
         ) or 1
         result.append({
             "line_number": index,
-            **({"stock_service_only": True, "cabinet_number": allocation["line"]["cabinet_number"]}
-               if allocation["line"].get("stock_service_only") else {}),
+            **({"stock_service_only": True, "cabinet_number": line["cabinet_number"],
+                "display_code": _text(line.get("display_code")) or None}
+               if line.get("stock_service_only") else {}),
             "group_key": _text(allocation.get("group_key")),
             "order_number": order_number,
             "order_item_id": order_item_id,
@@ -1214,9 +1224,7 @@ async def _build_batch_lines(
             "color": card_fields["color"],
             "note": card_fields["note"],
             "product_options": card_fields["product_options"],
-            "file_spec_fields": ([{"name": "خدمة فقط • رقم الدولاب",
-                                   "value": allocation["line"]["cabinet_number"]}, *spec_fields]
-                                 if allocation["line"].get("stock_service_only") else spec_fields),
+            "file_spec_fields": _with_service_location(line, spec_fields),
             "preparation_note": _text(state.get("preparation_note")) or None,
         })
 

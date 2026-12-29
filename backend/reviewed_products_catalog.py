@@ -707,8 +707,10 @@ def expand_reviewed_ready_units(catalog: dict[str, Any]) -> dict[str, Any]:
                 ready_unit_id = stable_ready_unit_id(line, unit_index)
                 service = {}
                 if line.get("stock_service_only"):
-                    service = {"stock_service_only": True,
-                               "cabinet_number": line["stock_locations"][unit_index-1]["cabinet_number"]}
+                    location = line["stock_locations"][unit_index - 1]
+                    service = {"stock_service_only": True, "cabinet_number": location["cabinet_number"]}
+                    if _text(location.get("display_code")):
+                        service["display_code"] = _text(location["display_code"])
                 unit_line = {
                     **line, **service,
                     "group_key": ready_unit_id,

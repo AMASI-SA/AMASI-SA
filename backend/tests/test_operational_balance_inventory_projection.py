@@ -345,7 +345,7 @@ def test_physical_reservation_projection_uses_linear_identity_joins(monkeypatch)
             visits['rows']+=1
             yield row
     monkeypatch.setattr(native,'checked_rows',counted)
-    monkeypatch.setattr(native,'_inventory_eligibility',lambda *args:None)
+    monkeypatch.setattr(native,'_inventory_eligibility',lambda *args, allow_supplier_service:None)
     result=native._project_rows('owner',data,{'product':product},{},{'wh':warehouse},
         {'loc':location},{},[])
     assert len(result['items'])==count
@@ -389,7 +389,7 @@ def test_bundle_product_join_operations_are_bounded_for_unique_and_ambiguous_lot
     monkeypatch.setattr(native,'checked_rows',counted_rows)
     # This unit measures joins; native receipt/eligibility is covered by the
     # real Mongo and native-allocator cases above.
-    monkeypatch.setattr(native,'_inventory_eligibility',lambda *args:None)
+    monkeypatch.setattr(native,'_inventory_eligibility',lambda *args, allow_supplier_service:None)
     result=native._project_rows('owner',data,{'product':product},{'component':resource},
         {'wh':{'id':'wh'}},{'loc':location},{},[])
     product_rows=[row for row in result['items'] if row['kind']=='product']
