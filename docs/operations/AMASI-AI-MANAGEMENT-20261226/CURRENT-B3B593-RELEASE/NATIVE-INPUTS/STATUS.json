@@ -1,5 +1,5 @@
 {
-  "state": "ROOT_ONE_NATIVE_ATTEMPT_DECISION_PENDING_FRESH_CODE_GATES_NOT_RUN",
+  "state": "ONE_NATIVE_ATTEMPT_LAUNCHED_ACTUAL_BUILD_RUNNING_RESULT_PENDING",
   "A": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
   "J": "0c42a172cc85eda26e1781b50dbaebfd19d5176d",
   "B": "3b593eebec4aa0a82a02992320ff2f053967c40b",
@@ -61,7 +61,7 @@
   "Code_input_carrier_created_or_uploaded": false,
   "production_changed": false,
   "new_publication_authority_lease_or_business_write": false,
-  "next_safe_action": "Read back and log checkpoint; fresh original Code guard and source gates, then the exact single native attempt. Collect owned outputs, compare current B Host records and obtain independent actual-evidence review before a concrete owner publication approval request.",
+  "next_safe_action": "Monitor only these owned artifacts; never repeat consumed launch. Retain settled result whether success or failure, export owned complete controls/logs/outputs and compare to actual currentB Hosts independently. Root is sole Code/Git writer. Separate owner approval still required for new publication.",
   "native_start_decision": {
     "state": "ROOT_ONE_NATIVE_ATTEMPT_DECISION_PENDING_FRESH_CODE_GATES_NOT_RUN",
     "A": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
@@ -117,5 +117,30 @@
     "native_subject_executions_so_far": 0,
     "new_owner_publication_approval": false,
     "next_safe_action": "Read back and log checkpoint; fresh original Code guard and source gates, then the exact single native attempt. Collect owned outputs, compare current B Host records and obtain independent actual-evidence review before a concrete owner publication approval request."
+  },
+  "native_actual_execution": {
+    "state": "ONE_NATIVE_ATTEMPT_LAUNCHED_ACTUAL_BUILD_RUNNING_RESULT_PENDING",
+    "decision_checkpoint": "fa9d1e916cf8a8864c810dd7edbcfe03b4b927dc",
+    "decision_ledger_comment": 8175595804,
+    "Root_observed_fresh_Main": {
+      "head": "0c42a172cc85eda26e1781b50dbaebfd19d5176d",
+      "branch": "hotfix/prod-snap-meta-final",
+      "tracked_changes": 0,
+      "original_guard_active": false
+    },
+    "actual_exact_decision_argv_invocations": 1,
+    "outer_exit0_launch_only": true,
+    "outer_state": "BOOTSTRAP_EXIT0_NATIVE_OUTCOME_PENDING",
+    "input_root": "/tmp/amasi-b0d0-b3b-bootstrap-wyvaznd1",
+    "outer_root": "/tmp/amasi-b0d0-b3b-outer-pf8wc1z6",
+    "launcher_root": "/tmp/amasi-b0d0-b3b-launch-w2w50h0i",
+    "native_root": "/tmp/amasi-v5-linux-rehearsal-bdtvl3k9",
+    "observed_host_node": "24.19.0",
+    "fixed_helper_commit": "28a366c8a1107b64531d96055e33a99340d7ca73",
+    "latest_observed_stage": "actual-emergent-yarn-build, command187; subsequent observation229 Main status exit0/trackedclean with no RESULT or monitor COMPLETION yet",
+    "evidence_scope": "Root original Code terminal observations only. Full raw native and outer/monitor artifacts not downloaded or independently reviewed yet. No final native success from launch or this checkpoint.",
+    "next_safe_action": "Monitor only these owned artifacts; never repeat consumed launch. Retain settled result whether success or failure, export owned complete controls/logs/outputs and compare to actual currentB Hosts independently. Root is sole Code/Git writer. Separate owner approval still required for new publication.",
+    "production_changed": false,
+    "lease_prepare_or_abort_or_merge_or_publish_or_business_action": false
   }
 }
