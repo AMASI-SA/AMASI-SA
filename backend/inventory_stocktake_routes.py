@@ -1,6 +1,6 @@
 """Authenticated native inventory count and variance endpoints."""
 from typing import Literal
-from fastapi import APIRouter, Depends
+from fastapi import APIRouter, Depends, Response
 from pydantic import BaseModel, ConfigDict, Field
 import inventory_stocktake_service as service
 
@@ -54,7 +54,12 @@ def make_inventory_stocktake_router(db, current_user):
         return await service.context_for(db, user)
 
     @router.get("/movements")
-    async def movements(user=Depends(current_user)):
+    async def movements(response: Response, user=Depends(current_user),
+                        handoff: Literal["pilot13"] | None = None):
+        if handoff == "pilot13":
+            from inventory_pilot_handoff import read_handoff
+            response.headers["Cache-Control"] = "private, no-store"
+            return await read_handoff(db, user)
         return await service.movements(db, user)
 
     @router.get("")

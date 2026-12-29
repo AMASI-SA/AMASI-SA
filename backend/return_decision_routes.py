@@ -5,6 +5,7 @@ from typing import Any, Callable
 
 from fastapi import APIRouter, Depends, HTTPException, status
 
+from customer_return_restock import Restock, restock
 from return_decision_engine import (
     ReturnCaseApproval,
     ReturnCaseCreate,
@@ -129,5 +130,13 @@ def make_return_decision_router(
             )
         except Exception as exc:
             _raise_engine_error(exc)
+
+    @router.post("/cases/{case_id}/restock")
+    async def confirm_restock(
+        case_id: str,
+        request: Restock,
+        user: dict = Depends(current_user),
+    ) -> dict[str, Any]:
+        return await restock(db, _require_owner(user), case_id, request)
 
     return router
