@@ -149,6 +149,8 @@ async def exercise_upload(monkeypatch, replica=None):
         assert len(posts) == 1
         o.status = "in_progress"
         o.status_native = "قيد التنفيذ"
+        assert (await client.get(url)).content == pdf
+        assert len(posts) == 1
         monkeypatch.setattr(pieces, "_current_assembly_order", AsyncMock(return_value=o))
         found = await pieces._assembly_search(db, user_id="m", query="MEZAN-PIECE:"+ids[1])
         assert found["matched_piece_id"] == stock.units(w)[1]["direct_piece_id"]
@@ -442,3 +444,64 @@ async def test_service_bin_is_per_unit_through_employee_and_supplier_pdf():
     with pymupdf.open(stream=data, filetype="pdf") as pdf:
         printed = pdf[0].get_text()
         assert "241" in printed and "Sara" in printed and "02-10-01" not in printed
+
+@pytest.mark.asyncio
+async def test_pdf_diagnostic_preserves_write_guards():
+    db, o, w = await fixture()
+    o.status = "in_progress"
+    o.status_native = "قيد التنفيذ"
+    w["stage"] = "in_progress"
+    for key, value, code in [
+        ("claim_batch_id", "claimed", "shipping_claimed"),
+        ("stock_source", "stale", "source_changed"),
+        ("stage", "waiting", "stage_changed"),
+    ]:
+        for reading in (True, False):
+            with pytest.raises(HTTPException) as exc:
+                await stock.verify(db, {**w, key: value}, o, reading_pdf=reading)
+            assert exc.value.status_code == 409
+            assert exc.value.detail["code"] == ("stock_pdf_" + code if reading else "stock_review_required")
+    o.payment = order("cod").payment
+    with pytest.raises(HTTPException) as exc:
+        await stock.verify(db, w, o, reading_pdf=True)
+    assert exc.value.detail["code"] == "stock_pdf_manual_review_required"
+
+
+@pytest.mark.asyncio
+async def test_confirmed_cod_reprint_duplicate_carrier_only():
+    from order_review_completion import source_fingerprint
+    from review_local_policy import LOCAL_COMPLETION_MODE, OPERATIONS
+    db, o, w = await fixture()
+    o.payment = PaymentDTO(method="cod", status="unpaid")
+    o.status = "in_progress"
+    o.status_native = "قيد التنفيذ"
+    await db[OPERATIONS].insert_one(dict(_id="approved", user_id="m", order_number="12345",
+        state="completed", completion_mode=LOCAL_COMPLETION_MODE))
+    shipping = {"company": {"name": "AMASI"}, "address": {"city": "Riyadh"}}
+
+    async def refresh(value):
+        await db.unified_orders.update_one({}, {"$set": {"raw_by_source.salla_direct.shipping": value}})
+    await refresh(shipping)
+    w.update(stock_source=source_fingerprint(await db.unified_orders.find_one({})),
+             stock_auto=False, completion_mode=LOCAL_COMPLETION_MODE,
+             review_completion_operation_id="approved", stage="in_progress",
+             salla_status_sync_state="sent", stock_file={"units": stock.units(w)})
+    duplicate = dict(shipping, company_name="AMASI")
+    await refresh(duplicate)
+    with pytest.raises(HTTPException):
+        await stock.verify(db, w, o)
+    await stock.verify(db, w, o, reading_pdf=True)
+    for change in [dict(stage="reviewed"), dict(stock_file=None), dict(salla_status_sync_state="pending")]:
+        with pytest.raises(HTTPException):
+            await stock.verify(db, {**w, **change}, o, reading_pdf=True)
+    for changed in [dict(duplicate, company_name="other"), dict(duplicate, address={"city": "Jeddah"}),
+                    dict(duplicate, company="other", company_name="other")]:
+        await refresh(changed)
+        with pytest.raises(HTTPException) as error:
+            await stock.verify(db, w, o, reading_pdf=True)
+        assert error.value.detail["code"] == "stock_pdf_source_changed"
+    await refresh(duplicate)
+    await db[OPERATIONS].delete_many({})
+    with pytest.raises(HTTPException) as error:
+        await stock.verify(db, w, o, reading_pdf=True)
+    assert error.value.detail["code"] == "stock_approval_changed"
