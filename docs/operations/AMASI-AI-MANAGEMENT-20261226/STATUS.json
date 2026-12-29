@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "ROOT_AUTHORIZES_ONE_SOURCE_ONLY_INTENT_FREEZE_AFTER_THIS_CHECKPOINT_REMOTE_READBACK_AND_LEDGER",
+  "status": "ORIGINAL_BINDER_EXIT1_PARTIAL_PURE_HELPER_IMPORT_MISSING_SPARSE_DEPENDENCY_BEFORE_INTENT_WRITE",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
@@ -146,7 +146,7 @@
     "Net profit, valuation, productionPERF1 under2s, hardSAR15000 delivery cap and continuous ChatGPT execution remain uncertified.",
     "New B095 publication/merge and worker/ad/owner-plan activation are not authorized."
   ],
-  "next_safe_action": "Freshly ref-confirm/read this exact pushed start decision and log2563, then Root alone invokes pinned privateD program once. After result, remote-read back B/intent/parent/tree, checkpoint and open a new draft for originalB CI and isolated native preparation. Publication approval remains separate.",
+  "next_safe_action": "Preserve this original attempt and checkpoint. Materialize only the missing exact Git dependency; inspect complete top-level import closure including Try nodes and run a bound pure-helper smoke separately. Then prepare and independently review a distinct one-time resumption program/decision with fresh Git guards and a new journal. Do not replay the consumed original freezer, weaken imports, stub dependencies or change candidate/source bytes.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2607",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "98d7bfc2f300619d0a0b743f4ac3f769f0694ae5",
@@ -309,7 +309,7 @@
     "v5_release_readiness": "BLOCKED WIP lineage contains inherited intent merge; final source A requires a clean reviewed lineage from current production with task delta excluding inherited intent",
     "dashboard_runtime_gate": "FAILURE historical JSON metadata mismatch; baseline under independent verification; no golden update or gate waiver"
   },
-  "current_checkpoint": "ROOT_AUTHORIZES_ONE_SOURCE_ONLY_INTENT_FREEZE_AFTER_THIS_CHECKPOINT_REMOTE_READBACK_AND_LEDGER",
+  "current_checkpoint": "ORIGINAL_BINDER_EXIT1_PARTIAL_PURE_HELPER_IMPORT_MISSING_SPARSE_DEPENDENCY_BEFORE_INTENT_WRITE",
   "production_git_update_observed": {
     "head": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
     "preserve_changes": [
@@ -9128,5 +9128,30 @@
     "execution_state": "NOT_YET_INVOKED_AT_CHECKPOINT",
     "production_Code_guard_lease_publish_business_write_or_activation_authorized": false,
     "next_safe_action": "Freshly ref-confirm/read this exact pushed start decision and log2563, then Root alone invokes pinned privateD program once. After result, remote-read back B/intent/parent/tree, checkpoint and open a new draft for originalB CI and isolated native preparation. Publication approval remains separate."
+  },
+  "current_b0d0_binder_attempt01_failure": {
+    "state": "ORIGINAL_BINDER_EXIT1_PARTIAL_PURE_HELPER_IMPORT_MISSING_SPARSE_DEPENDENCY_BEFORE_INTENT_WRITE",
+    "tool_observation": {
+      "chunk_id": "b7bdc1",
+      "exit_code": 1,
+      "wall_time_seconds": 6.3387514,
+      "stderr_description": "release_protocol_v5.py first attempted normal package-relative frontend_build_identity import; flat fallback raised ModuleNotFoundError: No module named 'frontend_build_identity'.",
+      "qualification": "Tool-observed outcome and exception description, not a new claim of separately captured original interpreter stderr bytes. Original11 Git command stdout/stderr files and journal are retained exactly."
+    },
+    "root_cause": "Root sparse preparation materialized protocol and adapter but omitted protocol's frontend_build_identity dependency inside a top-level try/except. Root initial import inventory inspected only direct module-body imports and missed this nested top-level import.",
+    "actual_source": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
+    "actual_tree": "6535c08a3c98ec72c896b7c0c178732ef4673188",
+    "actual_only_parent": "0c42a172cc85eda26e1781b50dbaebfd19d5176d",
+    "source_clean_after": true,
+    "last_original_Git_command": 11,
+    "all11_Git_commands_exit0": true,
+    "helper_import_began": true,
+    "pure_origin_and_RG_function_calls_reached": false,
+    "candidate_input_copy_reached": false,
+    "intent_write_commit_push_or_B_reached": false,
+    "remote_new_B_branch": "404 / not found after failure",
+    "SDK_business_provider_calls_or_production_changes": false,
+    "original_program_must_not_be_rerun": true,
+    "next_safe_action": "Preserve this original attempt and checkpoint. Materialize only the missing exact Git dependency; inspect complete top-level import closure including Try nodes and run a bound pure-helper smoke separately. Then prepare and independently review a distinct one-time resumption program/decision with fresh Git guards and a new journal. Do not replay the consumed original freezer, weaken imports, stub dependencies or change candidate/source bytes."
   }
 }

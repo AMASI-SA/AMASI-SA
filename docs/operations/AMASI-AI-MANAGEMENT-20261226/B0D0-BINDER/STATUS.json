@@ -1,5 +1,5 @@
 {
-  "state": "ROOT_AUTHORIZES_ONE_SOURCE_ONLY_INTENT_FREEZE_AFTER_THIS_CHECKPOINT_REMOTE_READBACK_AND_LEDGER",
+  "state": "ORIGINAL_BINDER_EXIT1_PARTIAL_PURE_HELPER_IMPORT_MISSING_SPARSE_DEPENDENCY_BEFORE_INTENT_WRITE",
   "recorded_utc": "2026-12-29T04:13:14.304580+00:00",
   "source_A": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
   "base_J": "0c42a172cc85eda26e1781b50dbaebfd19d5176d",
@@ -14,10 +14,12 @@
   "new_branch": "codex/amasi-b0d-intent-freeze",
   "checkout_clean_at_source": true,
   "READY_exists": true,
-  "executed": false,
+  "executed": true,
   "intent_B_created": false,
   "production_changed": false,
-  "next_safe_action": "Freshly ref-confirm/read this exact pushed start decision and log2563, then Root alone invokes pinned privateD program once. After result, remote-read back B/intent/parent/tree, checkpoint and open a new draft for originalB CI and isolated native preparation. Publication approval remains separate.",
+  "next_safe_action": "Preserve this original attempt and checkpoint. Materialize only the missing exact Git dependency; inspect complete top-level import closure including Try nodes and run a bound pure-helper smoke separately. Then prepare and independently review a distinct one-time resumption program/decision with fresh Git guards and a new journal. Do not replay the consumed original freezer, weaken imports, stub dependencies or change candidate/source bytes.",
   "READY_sha256": "f9727fa94467e0d578bb903b9c87075815ea4ea98c8a32b44c3ad84a6bec58ce",
-  "READY_binding_peer_sha256": "0c4927d1abcb1e21400388e45c86ba45d005a4e8e281fea73f7b6a11f1eccf15"
+  "READY_binding_peer_sha256": "0c4927d1abcb1e21400388e45c86ba45d005a4e8e281fea73f7b6a11f1eccf15",
+  "execution_exit": 1,
+  "original_program_consumed_no_rerun": true
 }
