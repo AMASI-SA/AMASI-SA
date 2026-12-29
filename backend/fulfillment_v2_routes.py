@@ -326,7 +326,7 @@ def _inventory_receipt_matches(location: dict, item: dict, receipt: dict) -> boo
         return False
 
 
-def _inventory_eligibility(location: dict, item: dict, evidence: dict) -> str | None:
+def _inventory_eligibility(location: dict, item: dict, evidence: dict, *, allow_supplier_service=False) -> str | None:
     """Fail closed unless current receipt or original opening adoption proves it."""
     if location.get("state") == "disabled" or "cabinet_archive" in location:
         return "location_disabled"
@@ -343,6 +343,8 @@ def _inventory_eligibility(location: dict, item: dict, evidence: dict) -> str | 
     certificate = evidence.get("verified_salla_openings", {}).get((_text(location.get("id")), lot))
     operational = (len(receipts) == len(direct) == 1 and direct[0].get("source_type") == "standalone_inventory_entry"
                    and matches_snapshot(location, item, direct[0], certificate))
+    if operational and certificate.get("supplier_service_ids") and not allow_supplier_service:
+        return "stock_supplier_service_required"
     # A historical adoption cannot override ANY current negative evidence.
     for row in (location, item, *receipts):
         # Only the exact standalone lot reconstructed from owner-approved evidence.
@@ -433,7 +435,7 @@ async def _pin_inventory_locations(db: Any, owner: str, locations: list[dict]) -
             raise HTTPException(409, detail={"code": "inventory_reservation_stock_conflict"})
 
 
-def _inventory_rows(locations: list[dict[str, Any]], evidence: dict | None = None) -> list[dict[str, Any]]:
+def _inventory_rows(locations: list[dict[str, Any]], evidence: dict | None = None, *, allow_supplier_service=False) -> list[dict[str, Any]]:
     rows = []
     for location in locations:
         if location.get("state") == "disabled" or "cabinet_archive" in location:
@@ -461,9 +463,12 @@ def _inventory_rows(locations: list[dict[str, Any]], evidence: dict | None = Non
                 if receipt_id
                 else f"{location.get('id') or location.get('code')}:{index}"
             )
-            reason = _inventory_eligibility(location, item, evidence or {})
+            reason = _inventory_eligibility(location, item, evidence or {}, allow_supplier_service=allow_supplier_service)
+            certificate = (evidence or {}).get("verified_salla_openings", {}).get((_text(location.get("id")), receipt_id))
+            services = (certificate or {}).get("supplier_service_ids")
             rows.append({
                 "key": row_key,
+                **({"supplier_service_ids": services} if services else {}),
                 "item_index": index,
                 "location_id": _text(location.get("id")),
                 "warehouse_id": warehouse_id,
@@ -606,7 +611,7 @@ async def _persist_order_inventory_reservations(
         if existing and existing.get("status") == "consumed":
             reservation_ids.append(_text(existing.get("id")))
             continue
-        stock = _inventory_rows(locations, evidence)
+        stock = _inventory_rows(locations, evidence, allow_supplier_service=line.get("option_preparation_route") == "supplier_file")
         holds = await db[INVENTORY_RESERVATIONS].find({"user_id": user_id, "status": "active"}).to_list(50001)
         if len(holds) > 50000 or len(locations) > 20000:
             raise HTTPException(409, detail={"code": "inventory_reservation_scope_reconciliation_required"})
@@ -618,7 +623,11 @@ async def _persist_order_inventory_reservations(
             amount = float(allocation.get("quantity") or 0)
             if len(matches) != 1 or not math.isfinite(amount) or amount <= 0 or matches[0]["remaining"] < amount:
                 raise HTTPException(409, detail={"code": "inventory_ineligible_or_unavailable_reconciliation_required"})
+            if matches[0].get("supplier_service_ids") != line.get("supplier_service_ids"):
+                raise HTTPException(409, detail={"code": "stock_service_changed"})
             matches[0]["remaining"] -= amount
+            if matches[0].get("supplier_service_ids"):
+                allocation["supplier_service_ids"] = matches[0]["supplier_service_ids"]
             allocation["eligibility_identity"] = matches[0]["eligibility_identity"]
         await _pin_inventory_locations(db, user_id, locations)
         reservation_id = (
@@ -724,6 +733,9 @@ async def _consume_order_inventory_reservations(
             if len(matches) != 1:
                 raise HTTPException(409, detail={"code": "reserved_inventory_identity_reconciliation_required"})
             item = matches[0]
+            proof = evidence.get("verified_salla_openings", {}).get((location.get("id"), item.get("receipt_id")))
+            if ((proof or {}).get("supplier_service_ids") or []) != (allocation.get("supplier_service_ids") or []):
+                raise HTTPException(409, detail={"code": "stock_service_changed"})
             snapshot = allocation.get("eligibility_identity")
             # Older reservations can prove a stable receipt and product identity,
             # but an index-only hold without an identity snapshot cannot be adopted.
@@ -751,7 +763,7 @@ async def _consume_order_inventory_reservations(
             item = items[index] if 0 <= index < len(items) else None
         if (
             not item
-            or _inventory_eligibility(location or {}, item, evidence)
+            or _inventory_eligibility(location or {}, item, evidence, allow_supplier_service=True)
             or not math.isfinite(target["quantity"]) or target["quantity"] <= 0
             or float(item.get("quantity") or 0) < target["quantity"]
         ):
@@ -1029,7 +1041,8 @@ async def build_order_fulfillment_decision(
         },
         {"_id": 0, "id": 1, "code": 1, "warehouse_id": 1, "state": 1, "occupancy": 1, **INVENTORY_LOCATION_ELIGIBILITY_FIELDS},
     ).to_list(length=20000)
-    stock_rows = _inventory_rows(locations, await _load_inventory_evidence(db, user_id, locations))
+    stock_rows = _inventory_rows(locations, await _load_inventory_evidence(db, user_id, locations),
+                                 allow_supplier_service=True)
     existing_reservations = await db[INVENTORY_RESERVATIONS].find(
         {
             "user_id": user_id,
@@ -1148,7 +1161,7 @@ async def build_order_fulfillment_decision(
                 policy = await current_policy(db, user_id, product)
                 plan = resolve(policy, specifications,
                                {"salla_product_id": product_id, "mezan_product_id": product["mezan_product_id"]},
-                               quantity, stock_rows)
+                               quantity, stock_rows, variant_id=getattr(item, "variant_id", None))
                 if (review_state.get("supplier_export") is False
                         and review_state.get("route_source") != "product_default"
                         and plan["route"] == SUPPLIER):
@@ -1183,6 +1196,7 @@ async def build_order_fulfillment_decision(
                 "supplier_export_eligible": plan["route"] == SUPPLIER,
                 "direct_assembly": direct_assembly,
                 "option_preparation_route": plan["route"],
+                **({"supplier_service_ids": plan["supplier_service_ids"]} if plan.get("supplier_service_ids") else {}),
                 "stock_quantity": plan["stock_quantity"],
                 "direct_prefix": plan["direct_prefix"],
                 "internal_units": int(quantity) if plan["route"] == "internal_preparation" else 0,
@@ -1190,7 +1204,7 @@ async def build_order_fulfillment_decision(
         if classification["requires_branch_inventory"]:
             selection = choose_inventory_rows(
                 rows=(allocation_rows(plan, stock_rows, {product_id, product.get("mezan_product_id")} - {None, ""})
-                      if plan else stock_rows),
+                      if plan else [r for r in stock_rows if not r.get("supplier_service_ids")]),
                 identifiers=identifiers,
                 quantity=plan["stock_quantity"] if plan else quantity,
                 order_specifications=plan["physical"] if plan else specifications,

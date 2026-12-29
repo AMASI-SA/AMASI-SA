@@ -57,7 +57,7 @@ async def fixture(db=None):
     await db.mezan_inventory_reservations_v2.insert_one(dict(user_id="m", order_number="12345",
         line_key="i", status="active", id="h", allocations=allocations, quantity=2))
     await db.warehouse_locations.insert_one(dict(user_id="m", id="a", warehouse_id="w",
-        cabinet_code="024", code="W-024-004"))
+        cabinet_code="024", code="W-024-004", display_code="024-10-1"))
     w = dict(user_id="m", order_number="12345", revision=1, stage="ready_to_ship",
              fulfillment_decision=decision, **await stock.classify(db, "m", o, decision))
     await db[stock.WORKFLOWS].insert_one(w)
@@ -143,6 +143,9 @@ async def exercise_upload(monkeypatch, replica=None):
         url = root+"/"+res.json()["batch_id"]+"/pdf"
         pdf = (await client.get(url)).content
         assert pdf.startswith(b"%PDF") and (await client.get(url)).content == pdf
+        import pymupdf
+        with pymupdf.open(stream=pdf, filetype="pdf") as doc:
+            assert len(doc[0].search_for("024-10-1")) == 2
         assert len(posts) == 1
         o.status = "in_progress"
         o.status_native = "قيد التنفيذ"
@@ -389,3 +392,53 @@ async def test_stock_commit_races_and_confirmation(monkeypatch, change):
         assert calls == ["/orders/11/status"]
         assert await db[stock.FILES].count_documents({}) == 1
         assert (await db[stock.WORKFLOWS].find_one({}))["stage"] == "in_progress"
+
+
+@pytest.mark.asyncio
+async def test_service_bin_is_per_unit_through_employee_and_supplier_pdf():
+    from reviewed_products_catalog import expand_reviewed_ready_units
+    from reviewed_preparation_v3 import stable_ready_item_id
+    from reviewed_preparation_batches import _build_batch_lines, _line_from_batch_storage
+    from supplier_dispatch_pdf import _assert_saved_customer_options_preserved
+    from preparation_pdf_amasi_a4_layout import _spec_rows, generate_amasi_product_file_pdf
+    import pymupdf
+
+    source = dict(order_number="12345", order_item_id="i", quantity=3, stock_service_only=True,
+                  available_unit_indices=[1, 2, 3], identity_source="reviewed_ready",
+                  ready_item_identity=dict(order_item_id="i", quantity=3, product_name="chain"),
+                  stock_locations=[dict(cabinet_number="2", display_code="241"),
+                                   dict(cabinet_number="2", display_code="02-10-01"),
+                                   dict(cabinet_number="024")],
+                  file_spec_fields=[{"name": "الاسم", "value": "Sara"}])
+    source["ready_item_id"] = stable_ready_item_id(source)
+    cards = expand_reviewed_ready_units({"products": [dict(group_key="g", source_lines=[source])]})["products"]
+    cards.sort(key=lambda row: row["unit_index"], reverse=True)
+    assert [row.get("display_code") for row in cards] == [None, "02-10-01", "241"]
+    planned = plan_preparation_allocations(cards, [dict(group_key=c["group_key"], quantity=1) for c in cards])
+    result = await _build_batch_lines(dict(pairs=[(order(), {"order_number": "12345"})],
+                                           _defer_preparation_images=True), planned)
+    assert [row["cabinet_number"] for row in result] == ["024", "2", "2"]
+    batch = {"id": "b", "user_id": "owner"}
+    lines = [_line_from_batch_storage(row, batch) for row in result]
+    for row, line, value in zip(result, lines, ["024", "02-10-01", "241"]):
+        assert row["stock_service_only"]
+        label = "خدمة فقط • رقم الخانة" if value != "024" else "خدمة فقط • رقم الدولاب"
+        assert _spec_rows(line) == [(label, value), ("الاسم", "Sara")]
+        _assert_saved_customer_options_preserved(row, line, piece={})
+    assert len({line.barcode_payload for line in lines}) == 3
+    with pymupdf.open(stream=generate_amasi_product_file_pdf(lines), filetype="pdf") as pdf:
+        assert len(pdf) == 1
+        assert "241" in pdf[0].get_text()
+
+    import supplier_dispatch_pdf as dispatch
+    db = pytest.importorskip("mongomock_motor").AsyncMongoMockClient().test_db
+    await db[dispatch.BATCHES].insert_one({**batch, "lines": result})
+    await db[dispatch.PIECES].insert_many([
+        dict(user_id="owner", batch_id="b", order_item_id="i", unit_index=i, piece_id=str(i))
+        for i in (1, 2, 3)
+    ])
+    data = await dispatch.build_supplier_dispatch_pdf(
+        db, user_id="owner", dispatch={"piece_ids": ["1"], "file_number": "PF-1234"})
+    with pymupdf.open(stream=data, filetype="pdf") as pdf:
+        printed = pdf[0].get_text()
+        assert "241" in printed and "Sara" in printed and "02-10-01" not in printed
