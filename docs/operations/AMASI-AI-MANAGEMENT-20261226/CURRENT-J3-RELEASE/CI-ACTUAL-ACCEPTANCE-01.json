@@ -1,0 +1,167 @@
+{
+  "state": "ROOT_ACCEPTS_QUALIFIED_ORIGINAL_E738_J3_CI_EVIDENCE_HISTORICAL_BASE_ONLY",
+  "source_A": "e738f0fed439050f85750f76e559ddfb2b699ee1",
+  "source_tree": "37378146c02df226385e2edb020dad9889ed3ef6",
+  "production_base_J3": "b9bfa7fe59b3aef714523aa34c76eb2811aac19a",
+  "draft_PR": 2643,
+  "PR_url": "https://github.com/AMASI-SA/AMASI-SA/pull/2643",
+  "actual_counts": {
+    "runs": 23,
+    "run_conclusions": {
+      "success": 23
+    },
+    "jobs": 52,
+    "job_conclusions": {
+      "success": 46,
+      "skipped": 6
+    },
+    "logs": 46,
+    "artifact_ZIPs": 23,
+    "artifact_members": 89,
+    "XMLs": 24,
+    "checks": 53,
+    "check_conclusions": {
+      "skipped": 6,
+      "success": 47
+    }
+  },
+  "source_checkout_binding": {
+    "literal_jobs": 30,
+    "equivalent_merge_jobs": 16,
+    "merge": {
+      "sha": "f2a8ad8d97a4b82b2d0b9a3ce6c53c5846514096",
+      "tree": "37378146c02df226385e2edb020dad9889ed3ef6",
+      "parents": [
+        "b9bfa7fe59b3aef714523aa34c76eb2811aac19a",
+        "e738f0fed439050f85750f76e559ddfb2b699ee1"
+      ]
+    },
+    "unbound_jobs": 0,
+    "proof": "derived/CLOSURE-DETAILS-01.json and binding original Git API envelopes"
+  },
+  "G47": {
+    "testcase_elements": 464,
+    "unique_identities": 464,
+    "failure": 0,
+    "error": 0,
+    "skip": 0,
+    "unmodified_XML_header_tests": [
+      "591"
+    ],
+    "header_qualification": "Original header591 and actual464 elements both retained; no rewriting or global/cumulative sum.",
+    "module_counts": {
+      "test_paid_bundle_files": 27,
+      "test_bundle_estimate_choices": 6,
+      "test_stock_order_files": 27,
+      "test_mz2_atomic_recovery": 16
+    },
+    "canary_once": true,
+    "required9_once_each": true,
+    "native_financial16_once": true,
+    "policy": {
+      "OperationalCommitRetryPolicyTests": 15,
+      "AccountingCommitRetryPolicyTests": 14
+    },
+    "parallel_once": true
+  },
+  "G47_original_log_subtests": 127,
+  "native_inventory": {
+    "cases": 68,
+    "failure": 0,
+    "error": 0,
+    "skipped": 0
+  },
+  "order_cost_and_authority": {
+    "cases": 436,
+    "failure": 0,
+    "error": 0,
+    "skipped": 0,
+    "authority_cases": 16,
+    "Mongo_authority_cases": 10
+  },
+  "separate_MZ2_native16": "All sixteen original verbose identities passed; not summed into global unique coverage.",
+  "classic_required_policy": {
+    "strict": true,
+    "exact_required_contexts": [
+      "Backend preflight",
+      "Backend security contracts",
+      "Frontend build",
+      "Frontend dependency and CSP checks"
+    ],
+    "all_app_ids": 15368,
+    "stdout_bytes": 623,
+    "stdout_sha256": "3861ff1c3ab1afe0a8b61ea76135d2639eac82783a8578dc8a4c1082bb7875bd"
+  },
+  "required_context_outcomes": [
+    {
+      "context": "Backend preflight",
+      "app_id": 15368,
+      "check_run_id": 162683576286,
+      "conclusion": "success",
+      "source_binding": "literal e738"
+    },
+    {
+      "context": "Backend security contracts",
+      "app_id": 15368,
+      "check_run_id": 162683576291,
+      "conclusion": "success",
+      "source_binding": "literal e738"
+    },
+    {
+      "context": "Frontend build",
+      "app_id": 15368,
+      "check_run_id": 162683576519,
+      "conclusion": "success",
+      "source_binding": "literal e738"
+    },
+    {
+      "context": "Frontend dependency and CSP checks",
+      "app_id": 15368,
+      "check_run_id": 162683575774,
+      "conclusion": "success",
+      "source_binding": "literal e738"
+    }
+  ],
+  "rulesets_qualification": "Effective rulesets [] is a separate response and does not remove classic strict protection.",
+  "original_candidate": {
+    "sha256": "a9e3ec6c76688ae40d29635986dda15407a4573bab8b53cf66f7ff11402c27fe",
+    "bytes": 1797242,
+    "source_A": "e738f0fed439050f85750f76e559ddfb2b699ee1",
+    "base_J3": "b9bfa7fe59b3aef714523aa34c76eb2811aac19a",
+    "RG": "rg5-bc2c6d62404bd02913e272d51903da1470689d728b2f006f8e7c501893279b1e",
+    "artifact_id": 18169755345,
+    "producer_run": 52576960105,
+    "use": "Historical e738/J3 only. No retagging, new B freeze, current-base acceptance or publication."
+  },
+  "original_nonpassing_qualifications": {
+    "skipped_jobs": 6,
+    "quiet_test_skips": [
+      29,
+      104,
+      1
+    ],
+    "deselected": 1,
+    "Actions_warnings": 48,
+    "global_zero_skip_claim": false,
+    "full_Host_clean_clone_and_manual_redeploy": "Original source jobs skipped; engine/dispatcher success is not new B Host/native proof."
+  },
+  "custody": {
+    "full_report_sha256": "aabee21d5ba7a9a46f5ca4a7b56cc844e5c18f501e6e14d6565f1c842747ec03",
+    "full_manifest_sha256": "222c7e4cd26e888bccb80aa3bba02c52b062ecbf24a78bffef4b21d40b16bb18",
+    "original_ZIP_bytes": 11315840,
+    "original_ZIP_sha256": "1fefc59be981f32a2f0e287d8402a3a31bf43d0e69fc7df95d3fb660200b65d7",
+    "CRC_members": 379,
+    "hash_rows": 378,
+    "separate_policy_addendum_sha256": "d81d339be9ce11d39896d88d364dd43300f6bd4db57fd14903bc2af2111b5577",
+    "Root_review": "Read the complete collector report and separate policy addendum, including the previously tool-truncated middle. Prior independent semantic reviews remain separately scoped; collector did not execute Source, SDK, tests or native code."
+  },
+  "limits": [
+    "All raw logs, API envelopes, signed references, fixture namespaces and member manifests remain private D only.",
+    "No universal unique-case sum or separate raw Mongo transcript was produced; rollback/replay outcomes are original test-oracle evidence.",
+    "e738/J3 success does not establish strict freshness, mergeability, intent, Host/native or deployment acceptance on J4/J5/J6 or later production."
+  ],
+  "new_intent_B": null,
+  "publication_authority": false,
+  "activation": false,
+  "production_changed": false
+}

@@ -1,5 +1,5 @@
 {
-  "state": "ROOT_ACCEPTS_REVIEWED_SOURCE_INPUT_FOR_FIRST_DRAFT_CI",
+  "state": "WIP_HISTORICAL_SOURCE_CI_ACCEPTED_CURRENT_PRODUCTION_RECONCILIATION_IN_PROGRESS",
   "production_Git_baseline": "b9bfa7fe59b3aef714523aa34c76eb2811aac19a",
   "production_tree": "c60ca4c284cd0d01aae6d83e8e9234fd388a66c0",
   "base_PR": 2639,
@@ -10,7 +10,7 @@
   "branch": "codex/amasi-finance-after-reprint-20261229",
   "source_decision": "SOURCE-CI-DECISION-02.json",
   "independent_J3_delta_review": "QUALIFIED_STATIC_PASS_WITH_URI_FINDING_CLOSED_IN_E738",
-  "source_CI": "NOT_STARTED",
+  "source_CI": "QUALIFIED_ORIGINAL23_SUCCESS_HISTORICAL_E738_J3_ONLY",
   "intent_B": null,
   "runtime_release_id": null,
   "preservation": "Every current J3 record/mode/type/blob retained except exactly12 declared source/test/workflow paths. All stock/reprint runtime files, stock estimate/reprint tests and current intent remain exact; PaidBundle retains its full30696-byte original prefix/26 tests plus reviewed03 method. Ten finance inputs exact old A; only G47 registration/gate additions differ. Six old historical docs not replayed.",
@@ -29,9 +29,11 @@
     "current_capacity": "No current J3 measurement; earlier J2 sample32,555,008B is historical",
     "release_requirement": "New artifact/rehearsal admission not calculated; old40079360B is not a new-source approval"
   },
-  "next_safe_action": "Read exact remote record/ref and ledger, preserve source refs, create NEW Draft after fresh J3 check, then collect original Source checks/artifacts. If production advanced, retain WIP and reconcile without overwriting it.",
+  "next_safe_action": "Continue the two independent pinned J6 compatibility reviews on D while Qoyod and Nabil complete their release work. Root uses the D bare repository for new Git metadata; preserve the clean C checkpoint42 checkout and all C object storage. After a coordinated release window and fresh exact origin, create an explicit new single-parent financial Source retaining the complete latest stock/Qoyod/Nabil tree plus the reviewed twelve-path delta. Review the actual object and run its own first CI; never transfer e738/J3 candidate acceptance. No new intent/B, Main mutation, lease, publish, ad/worker/memory activation or business write from this checkpoint.",
   "publication_authority": false,
   "production_changed_by_Root": false,
   "production_base_J3": "b9bfa7fe59b3aef714523aa34c76eb2811aac19a",
-  "final_peer_sha256": "0b8c603261ccb65ca75ea5c09b97e5d78b6d641874a8aa3bf99777fe4c59a47e"
+  "final_peer_sha256": "0b8c603261ccb65ca75ea5c09b97e5d78b6d641874a8aa3bf99777fe4c59a47e",
+  "actual_CI_acceptance": "CI-ACTUAL-ACCEPTANCE-01.json",
+  "new_reconciliation": "../FINANCIAL-RECONCILIATION/STATUS.json"
 }

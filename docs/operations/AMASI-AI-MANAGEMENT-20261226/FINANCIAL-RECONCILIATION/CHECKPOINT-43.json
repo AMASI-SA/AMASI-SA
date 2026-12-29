@@ -1,0 +1,81 @@
+{
+  "state": "WIP_HISTORICAL_SOURCE_CI_ACCEPTED_CURRENT_PRODUCTION_RECONCILIATION_IN_PROGRESS",
+  "parent_Root_checkpoint": "6796540ae6f683189b185ee33212f10be86b5172",
+  "branch": "codex/mezan-ads-readonly-20261226",
+  "historical_CI_acceptance": "CURRENT-J3-RELEASE/CI-ACTUAL-ACCEPTANCE-01.json",
+  "production_observations": {
+    "J4": "57615f5507f16b1a48bc1583fecc695ccd4de1a5",
+    "J4_PR": 2642,
+    "J5": "c24b5581e7a47770d9f1726d65bedff912aeb9c7",
+    "J5_PR": 2646,
+    "J6_freshly_fetched_on_D": "5eefc853d014bc55f1243bab5b1af365966a4c8f",
+    "J6_PR": 2654,
+    "J6_tree": "ec8993ac60bed9eab3eec2fdd460e2ced52638ef",
+    "fresh_origin_at_this_checkpoint": "5eefc853d014bc55f1243bab5b1af365966a4c8f",
+    "limit": "Git branch observations only; current Deployment Succeeded and original live guard were not re-read by Root."
+  },
+  "J4_preparation_refusal": {
+    "reason": "Fresh production was already J5.",
+    "read_only_Git_commands": 4,
+    "GIT_03": "Historical e738 ref read, not the production read.",
+    "GIT_04": "Actual fresh ls-remote returned J5.",
+    "new_source_object_or_ref": false,
+    "index_composition": false,
+    "source_execution": false,
+    "retry_of_consumed_helper": false
+  },
+  "D_recovery": {
+    "reason": "C free bytes observed zero; first fresh production fetch failed exit128: No space left on device / index-pack failed.",
+    "blocked_cleanup": "Automatic approval review rejected the exact own ignored Python-test cache removal command before process creation: blocked by policy. No cleanup occurred or alternate deletion was attempted.",
+    "alternative": "Fresh bare metadata repository on D with a read-only C object alternate; normal GitHub fetch succeeded on D.",
+    "C_primary_checkout_HEAD": "6796540ae6f683189b185ee33212f10be86b5172",
+    "C_primary_clean_at_recovery": true,
+    "C_primary_updated_to_this_checkpoint": false,
+    "future_C_resume": "After C space is available, fetch and fast-forward the clean task branch to the recorded remote checkpoint; no reset, force or source replay.",
+    "new_Git_writes": "D bare objects, index, refs and private evidence only, plus authorized normal GitHub task-branch push.",
+    "recovery_receipt_sha256": "91fbd965c0eaa6a4721d2d6c3e2449fae9365ba63f7cc20c94b477eb0ea830a7",
+    "commit_identity_continuation": "Initial D commit-tree refused exit128 before any commit/ref/push because the bare clone had no local author identity. The existing C repository Git user.name/email were copied only into the new D repository local config. Original failure streams and uncommitted tree remain retained; no Source/test failure or retry of the preparation helper."
+  },
+  "coordination": {
+    "human_authorized_named_chats": [
+      "إسناد المنتج إلى نبيل",
+      "حل مشكلة إرسال الطلبات إلى قيود",
+      "متابعة شحن المنتجات المخزنية"
+    ],
+    "first_two_message_deliveries": "Confirmed by tools.",
+    "third_message": "Conversation load timed out; delivery unknown. Not blindly retried.",
+    "latest_owner_steering": "Send the draft; owner will forward it. Ready-to-copy draft supplied, no new publication approval.",
+    "last_observed_sequence": "Nabil says its merge/publication follows completion of Qoyod release; financial window requested after their current batches.",
+    "permission_scope": "Release coordination only; no new merge/publication/business authority."
+  },
+  "parallel_work": {
+    "active_agents_including_Root_at_checkpoint": 3,
+    "Root": "Coordination, D Git recovery, historical CI acceptance and durable checkpoint.",
+    "r11_port_after_guard": "J6 twelve-path composition, complete PaidBundle preservation and whole-tree reconciliation plan.",
+    "metadata_capture_ff": "Independent J6 stock/paid-bundle semantic compatibility with exact reviewed canary03.",
+    "input_receipt_sha256": "e0931ffa72c9a2e93af6ad70dfb57f10d2301de920c7991a98e6f02537d41946",
+    "new_source_or_tests_executed": false
+  },
+  "old_owned_app_outputs_offload": {
+    "state": "D_ONLY_STATIC_PREPARATION_REVIEWED_NOT_RUN_NO_ROOT_EXECUTION_DECISION",
+    "fixed_files": 5,
+    "logical_bytes": 9040135,
+    "plan_sha256": "a131e1ab3fe2db1095233bbafa9d4cb162b36c19b726679b4733551a7b9506a9",
+    "operator_sha256": "75b7fd594f864c0b070c17752a48826373a627283abc51a609dce745877efb39",
+    "contract_sha256": "b2de76289f741cc94218eff2d8a10828076483def6a41508f46432efee842b7a",
+    "scoped_peer_sha256": "c07d9c9bdddcde793b92edf62696c1f9e916dbde95f43270b7a934e04549a5c8",
+    "Root_review": "Complete program was read before compaction; complete plan, contract, author report and peer report read. Peer authored the plan and inherited primitives, so its independence covers the new adaptation only.",
+    "remaining": "Fresh physical D custody receipt, Root exact current-base decision, old-stager retirement, original inactive Code gates, direct foreground capture and actual independent result acceptance.",
+    "app_file_removals": 0,
+    "space_freed": null,
+    "release_space_admission": false,
+    "limit": "24MiB small-evidence floor is not new release/native admission. Same-UID name race and future tmp durability remain unproved. Preserve all controls and every unrelated file."
+  },
+  "preserved": "All historical source refs, #2637/#2643, actual CI outcomes, canary01/02 HOLD, d108 URI HOLD, old B/Host/native results, R2/R4/R6 future inputs and production stock/Qoyod/Nabil work.",
+  "new_financial_source": null,
+  "new_intent_B": null,
+  "publication_authority": false,
+  "Root_lease_prepare_abort_merge_publish_or_business_write": false,
+  "production_changed_by_Root": false,
+  "next_safe_action": "Continue the two independent pinned J6 compatibility reviews on D while Qoyod and Nabil complete their release work. Root uses the D bare repository for new Git metadata; preserve the clean C checkpoint42 checkout and all C object storage. After a coordinated release window and fresh exact origin, create an explicit new single-parent financial Source retaining the complete latest stock/Qoyod/Nabil tree plus the reviewed twelve-path delta. Review the actual object and run its own first CI; never transfer e738/J3 candidate acceptance. No new intent/B, Main mutation, lease, publish, ad/worker/memory activation or business write from this checkpoint."
+}
