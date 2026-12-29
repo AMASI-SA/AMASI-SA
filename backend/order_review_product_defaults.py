@@ -252,6 +252,28 @@ def assert_pending_auto_cards_current(workflow, identities):
             raise HTTPException(409, detail={"code": "review_defaults_source_changed", "refresh_required": True})
 
 
+def append_template_cards(cards, setting, current, order, item, key, now):
+    """Share the same conditional tasks with intake, without writing a review."""
+    base = _base()
+    before = len(cards)
+    for template in (setting.get("operational_templates") or {}).values():
+        linked_keys = template["linked_spec_keys"]
+        if not _matches(template, current):
+            continue
+        if any(c.get("source_order_item_id") == item.order_item_id and c.get("default_template_id") == template["id"] for c in cards):
+            continue
+        identity = "op:" + hashlib.sha256(f"{order.order_number}|{item.order_item_id}|{template['id']}".encode()).hexdigest()[:32]
+        cards.append({"operational_item_id": identity, "default_template_id": template["id"], "default_product_key": key,
+            "default_auto_generated": True, "default_conditions": deepcopy(template["conditions"]),
+            "name": template["name"], "image_url": template.get("image_url"), "image_source": "product_option_default",
+            "item_type": "internal_operational", "quantity": 1, "source_order_item_id": item.order_item_id,
+            "source_product_name": base._text(getattr(item, "name", None)),
+            "linked_specs": [deepcopy(current[k]) for k in linked_keys], "preparation_status": "pending",
+            "blocks_order_completion": True, "supplier_export": False, "salla_product": False,
+            "financial_item": False, "created_at": now, "created_by": "product_option_default"})
+    return len(cards) != before
+
+
 async def apply_product_defaults(db, *, user_id, order, identities, _attempt=0):
     """Materialize pending-review metadata once, before the approval read snapshot.
 
@@ -309,21 +331,7 @@ async def apply_product_defaults(db, *, user_id, order, identities, _attempt=0):
                 item_changed = True
             kept.append(card)
         cards = kept
-        for template in (setting.get("operational_templates") or {}).values():
-            linked_keys = template["linked_spec_keys"]
-            if not _matches(template, current):
-                continue
-            if any(c.get("source_order_item_id") == item.order_item_id and c.get("default_template_id") == template["id"] for c in cards):
-                continue
-            identity = "op:" + hashlib.sha256(f"{order.order_number}|{item.order_item_id}|{template['id']}".encode()).hexdigest()[:32]
-            cards.append({"operational_item_id": identity, "default_template_id": template["id"], "default_product_key": key,
-                "default_auto_generated": True, "default_conditions": deepcopy(template["conditions"]),
-                "name": template["name"], "image_url": template.get("image_url"), "image_source": "product_option_default",
-                "item_type": "internal_operational", "quantity": 1, "source_order_item_id": item.order_item_id,
-                "source_product_name": base._text(getattr(item, "name", None)),
-                "linked_specs": [deepcopy(current[k]) for k in linked_keys], "preparation_status": "pending",
-                "blocks_order_completion": True, "supplier_export": False, "salla_product": False,
-                "financial_item": False, "created_at": now, "created_by": "product_option_default"})
+        if append_template_cards(cards, setting, current, order, item, key, now):
             item_changed = True
         if item_changed:
             changed = True

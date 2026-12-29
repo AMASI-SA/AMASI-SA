@@ -64,7 +64,7 @@ async def locations(db, owner, number, line, decision):
     return result
 
 
-async def classify(db, owner, order, decision, rows=None):
+async def classify(db, owner, order, decision, rows=None, *, intake=None):
     from review_direct_preparation_sync import _direct_identity
     from order_review_completion import source_fingerprint
     number = order.order_number
@@ -72,7 +72,9 @@ async def classify(db, owner, order, decision, rows=None):
     by_id = {
         r.order_item_id: r for r in order.items}
     automatic = rows is None
-    if automatic:
+    if intake is not None:
+        rows = intake
+    elif automatic:
         rows = [{"order_item_id": item.order_item_id, "quantity": item.quantity,
                  "product_name": item.name, "sku": item.sku,
                  "selected_image_url": getattr(item, "image_url", None)}
@@ -82,15 +84,22 @@ async def classify(db, owner, order, decision, rows=None):
             or set(states) != set(by_id) or len(lines) != len(states)
             or {line.get("order_item_id") for line in lines} != set(states)):
         conflict("stock_identity_changed")
-    count = 0
+    count = services = 0
     for line in lines:
         key = line["order_item_id"]
         state = states[key]
+        internal = intake is not None and (state.get("option_plan") or {}).get("route") == "internal_preparation"
+        if internal:
+            from reviewed_products_catalog import reviewed_customer_spec_fields
+            state["specifications_snapshot"] = reviewed_customer_spec_fields(by_id[key].model_dump(mode="json"), state)
+            if not line.get("requires_branch_inventory"):
+                services += 1
+                continue
         if not line.get("requires_branch_inventory") or line.get("bundle"):
             continue
-        if line.get("direct_prefix") or (state.get("option_plan") or {}).get("route") == "internal_preparation":
+        if line.get("direct_prefix") or (not internal and (state.get("option_plan") or {}).get("route") == "internal_preparation"):
             continue
-        direct = (line.get("resolved_type") == "instant" or line.get("preparation_satisfied_by_ready_stock"))
+        direct = internal or (line.get("resolved_type") == "instant" or line.get("preparation_satisfied_by_ready_stock"))
         if state.get("route_source") not in (None, "", "product_default") and state.get("preparation_route") == "supplier_file":
             direct = False
         if not direct and state.get("preparation_route") == "direct_assembly":
@@ -111,16 +120,18 @@ async def classify(db, owner, order, decision, rows=None):
                 conflict("stock_service_requires_review")
             state["stock_service_only"] = True
             continue
-        state.update(stock_pick=True, preparation_route="direct_assembly", supplier_export=False,
-                     preparation_status="awaiting_assembly", assigned_employee_id=None,
-                     direct_assembly_piece_ids=[_direct_identity(number, key, i+1) for i in range(len(places))])
+        state["stock_pick"] = True
+        if not internal:
+            state.update(preparation_route="direct_assembly", supplier_export=False,
+                         preparation_status="awaiting_assembly", assigned_employee_id=None,
+                         direct_assembly_piece_ids=[_direct_identity(number, key, i+1) for i in range(len(places))])
         from reviewed_products_catalog import reviewed_customer_spec_fields
         state["stock_specs"] = reviewed_customer_spec_fields(by_id[key].model_dump(mode="json"), state)
         state["selected_image_url"] = state.get("selected_image_url") or by_id[key].image_url
         if automatic:
             state["specifications_snapshot"] = state["stock_specs"]
         count += 1
-    if automatic and count != len(rows):
+    if automatic and (not count or count + services != len(rows)):
         conflict("stock_auto_incomplete")
     if not count:
         return {}
@@ -128,7 +139,7 @@ async def classify(db, owner, order, decision, rows=None):
     if not source or not (source.get("raw_by_source") or {}).get("salla_direct", {}).get("items"):
         conflict("stock_source_missing")
     require_gift_address(source)
-    return {"stock_route": "full" if count == len(rows) else "mixed",
+    return {"stock_route": "full" if count + services == len(rows) else "mixed",
             "stock_created_at": order.created_at.isoformat(), "stock_carrier": order.shipping.company,
             "stock_source": source_fingerprint(source), "stock_auto": automatic, "items": rows}
 
@@ -181,6 +192,25 @@ async def verify(db, workflow, order):
         conflict("stock_quantity_changed")
     decision = workflow["fulfillment_decision"]
     lines = {row["order_item_id"]: row for row in decision["lines"]}
+    if workflow.get("paid_stock_intake"):
+        from review_direct_preparation_sync import _direct_identity
+        if (not units(workflow) or len(lines) != len(current_items)
+                or set(lines) != set(current_items)
+                or float(getattr(order.payment, "remaining_amount", None) or 0) != 0
+                or getattr(order.payment, "has_remaining_amount", False)):
+            conflict("stock_review_required")
+        for item in workflow["items"]:
+            key = item["order_item_id"]
+            line = lines[key]
+            route = (item.get("option_plan") or {}).get("route")
+            if (route not in ("direct_assembly", "internal_preparation")
+                    or route != line.get("option_preparation_route")
+                    or item.get("supplier_export") is not False
+                    or bool(item.get("stock_pick")) != bool(line.get("requires_branch_inventory"))
+                    or (not item.get("stock_pick") and route != "internal_preparation")
+                    or item.get("direct_assembly_piece_ids") != [
+                        _direct_identity(number, key, i+1) for i in range(current_items[key])]):
+                conflict("stock_identity_changed")
     for item in workflow["items"]:
         if item.get("stock_pick") and item["stock_locations"] != await locations(
                 db, owner, number, lines[item["order_item_id"]], decision):
@@ -243,7 +273,7 @@ def card(w):
 async def instructions(scoped, w, actor, *, read_only=False):
     from order_tracking_notes import active_stage_instructions, enforce_instruction_rows, enforce_stage_instructions
     for item in w["items"]:
-        if not item.get("stock_pick"):
+        if not item.get("stock_pick") and not w.get("paid_stock_intake"):
             continue
         query = dict(user_id=w["user_id"], order_number=w["order_number"],
                      order_item_id=item["order_item_id"], stage="reviewed")

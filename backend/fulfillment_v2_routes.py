@@ -936,6 +936,7 @@ async def build_order_fulfillment_decision(
     order: Any,
     operational_items: list[dict[str, Any]] | None = None,
     review_items: list[dict[str, Any]] | None = None,
+    paid_intake: bool = False,
 ) -> dict[str, Any]:
     """Resolve product rules and Mezan warehouse availability for one order."""
     await ensure_fulfillment_indexes(db)
@@ -1077,6 +1078,10 @@ async def build_order_fulfillment_decision(
         direct_assembly = (
             _text(review_state.get("preparation_route")) == "direct_assembly"
         )
+        if paid_intake and (not product.get("mezan_product_id") or not review_state
+                or not review_state.get("_resolve_options") or bundle_lines
+                or any(product.get(k) for k in ("deleted", "archived", "deleted_at", "is_deleted", "is_archived"))):
+            raise HTTPException(409, detail={"code": "stock_review_required"})
         bundle_line = bundle_lines.get(_text(getattr(item, "order_item_id", None)))
         if bundle_line is not None:
             # The sale offer is not another physical unit. Its frozen leaves
@@ -1093,7 +1098,7 @@ async def build_order_fulfillment_decision(
                 **({"bundle_supplier": True, **supplier_bundles[_text(getattr(item, "order_item_id", None))]}
                    if _text(getattr(item, "order_item_id", None)) in supplier_bundles else {}),
             }
-        elif direct_assembly:
+        elif direct_assembly or paid_intake:
             # Assembly is a work destination, not proof of warehouse stock.
             # Unlimited services retain that destination without inventing a
             # product reservation; physical overrides/lots keep the stock gate.
@@ -1148,11 +1153,26 @@ async def build_order_fulfillment_decision(
                         and review_state.get("route_source") != "product_default"
                         and plan["route"] == SUPPLIER):
                     raise ValueError("manual_exclusion")
+                if paid_intake:
+                    from option_preparation_plan import INTERNAL
+                    if plan["route"] == SUPPLIER or plan["direct_prefix"]:
+                        raise ValueError("supplier_required")
+                    if policy["default_route"] == INTERNAL or review_state.get("preparation_route") == INTERNAL:
+                        plan["route"] = INTERNAL
+                    if not plan["covered"] and not nonstock:
+                        raise ValueError("unproven_service")
                 apply_route(review_state, plan, order.order_number, item.order_item_id, quantity)
             except ValueError as exc:
                 raise HTTPException(409, detail={"code": "option_preparation_review",
                     "reason": str(exc), "order_item_id": item.order_item_id,
                     "message": "راجع خيارات التجهيز والكمية المطابقة قبل اعتماد الطلب."}) from exc
+        if paid_intake and not plan:
+            from option_preparation_plan import INTERNAL
+            # Legacy saved assembly destinations only exempt proven unlimited services.
+            if not nonstock or review_state.get("preparation_route") not in (READY, INTERNAL):
+                raise HTTPException(409, detail={"code": "stock_review_required"})
+            plan = dict(route=INTERNAL, covered=False, stock_quantity=0, direct_prefix=0)
+            apply_route(review_state, plan, order.order_number, item.order_item_id, quantity)
         if plan:
             direct_assembly = plan["route"] == READY
             classification = {
@@ -1264,6 +1284,9 @@ async def build_order_fulfillment_decision(
     decision["direct_assembly_order_item_ids"] = [
         row.get("order_item_id") for row in direct_assembly_lines
     ]
+    if paid_intake and (decision["blockers"] or decision["supplier_export_order_required"]
+            or not any(line.get("requires_branch_inventory") for line in lines)):
+        raise HTTPException(409, detail={"code": "stock_review_required"})
     inventory_eligibility_blockers = _inventory_reservation_blockers(
         decision.get("blockers") or []
     )
@@ -1989,6 +2012,11 @@ async def _auto_route_instant_order(
             "decision": workflow.get("fulfillment_decision"),
             "reason": "workflow_locked",
         }
+    from paid_stock_routing import candidate, route
+    if candidate(order, workflow) and any(
+            line.get("stock_review_policy") for line in
+            (component_lifecycle.get("decision") or {}).get("lines", [])):
+        return await route(db, user_id, order, workflow, component_lifecycle)
     decision = await build_order_fulfillment_decision(
         db,
         user_id=user_id,
@@ -2083,6 +2111,11 @@ async def _apply_auto_route_decision(
             "decision": decision,
         }
 
+    return await _store_auto_route(db, user_id=user_id, order=order, workflow=workflow,
+        current_stage=current_stage, decision=decision, stock_fields=stock_fields)
+
+
+async def _store_auto_route(db, *, user_id, order, workflow, current_stage, decision, stock_fields):
     now = _now()
     if workflow:
         result = await db[WORKFLOWS].update_one(
