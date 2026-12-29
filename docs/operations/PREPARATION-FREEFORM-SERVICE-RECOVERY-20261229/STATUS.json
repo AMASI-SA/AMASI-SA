@@ -10,7 +10,7 @@
     "9daedc63ae8f112c5884a1b3140ab7c031259ce2",
     "37b02fd5abe635136506a219dcca1439600309de"
   ],
-  "state": "WIP compatibility checkpoint; never deploy this branch; integration tests pending",
+  "state": "WIP compatibility verified; never deploy this branch; wait priority Qoyod verified release then fresh formal A/B",
   "changed_files": [
     ".github/workflows/review-completion-resumable.yml",
     "backend/preparation_assignment_v2.py",
@@ -22,7 +22,10 @@
   "verification": {
     "original_baseline": "265 passed; zero skips/failures/errors on old base; not proof of this integration",
     "diff_check": "exit 0",
-    "integration": "pending"
+    "integration": "265 passed in 75.13s; errors=0 failures=0 skipped=0; pytest process exit=0; JUnit independently parsed",
+    "integration_test_sha": "13f694585fb59c02b3dbc1215a5b77797b22e6b7",
+    "command": "python -B -m pytest --noconftest --asyncio-mode=auto -q -p no:cacheprovider -o asyncio_default_fixture_loop_scope=function --tb=short --junitxml=<evidence>/q2656-integration-regression.xml backend/tests/test_preparation_assignment_v2.py backend/tests/test_preparation_freeform_service_bindings.py backend/tests/test_combined_preparation_assignment_contract.py backend/tests/test_preparation_piece_operations.py backend/tests/test_preparation_piece_line_services.py backend/tests/test_supplier_option_service_policy.py backend/tests/test_preparation_file_failure_safety.py backend/tests/test_preparation_supplier_dispatch.py backend/tests/test_stock_order_files.py backend/tests/test_stock_supplier_customization.py backend/tests/test_supplier_invoice_service_eligibility.py backend/tests/test_supplier_invoice_service_candidates.py",
+    "database": "Isolated local Mongo 7.0.16 replica; fixture databases verified absent; own process gracefully shut down"
   },
   "priority_release": "https://github.com/AMASI-SA/AMASI-SA/pull/2656",
   "queue": "User-authorized Qoyod first. No production merge or publish from this task until its release is officially verified and lease inactive.",
@@ -40,5 +43,6 @@
     "Only after inactive shared guard: authorized merge, actual /app rehearsal, prepare/prepublish, publish, visible success, official verify3",
     "Resume original native attempt through ADB and verify responsible employee without duplicate file"
   ],
-  "updated_at": "2026-12-29T22:57:50.3873920+03:00"
+  "updated_at": "2026-12-29T23:02:24.3106649+03:00",
+  "native_state": "ADB currently has no connected emulator; original pending attempt not touched; identifying existing AVD"
 }
