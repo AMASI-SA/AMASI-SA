@@ -146,7 +146,7 @@
     "Net profit, valuation, productionPERF1 under2s, hardSAR15000 delivery cap and continuous ChatGPT execution remain uncertified.",
     "New B095 publication/merge and worker/ad/owner-plan activation are not authorized."
   ],
-  "next_safe_action": "Request owner authorization for exact Draft2637 A/B, normal merge only and one guarded publication. While pending continue independent authorized work. After approval recheck original Code guard/inactive/no incomplete and fresh productionJ, normal mergeD treeB, preserve Main/untracked, materialize verified existing outputs using original API and verify; prepare/prepublish original guard, one publish, newer explicit Deployment Succeeded and original internal3verify/statusinactive, then bounded finance/inventory ChatGPT tool QA. Stop on any source/tree/lease/gate mismatch; no blind repeat or foreign abort.",
+  "next_safe_action": "Complete narrow CI selector/coupling review, create normal source child if needed, push only the dedicated source branch and create draft PR for fresh candidate CI. Freeze a new intent-only B from exact new artifact, review and rehearse it, then seek concrete owner publication authorization. No old B publication.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2607",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "98d7bfc2f300619d0a0b743f4ac3f769f0694ae5",
@@ -2387,7 +2387,7 @@
     }
   },
   "current_blockers": [
-    "Exact #2637 owner publication answer pending. Old-cache actual target and data exporter each ran once/exit0; complete originals physically on D and Root verified, independent actual review pending. Last appfree39,895,040B remains184,320B below unchanged40,079,360B Main stager requirement until fresh observation. First R4 CI136P6F0ES diagnosed as missing existing openpyxl dependency; narrow recipe02 reviewed and locally committed9e8451 with only workflow/INPUTS dependency delta, distinct push pending durable readback. Future R2/R6/R4 runtime inputs unintegrated.",
+    "Production advanced and deployed stock PR2638 at J2. Old2637 is historical and must not publish. New WIP finance source1450 preserves allJ2/16stock paths and ports11 existing source/test/workflow blobs; independent review and stock-suite CI extension pending before fresh source CI/new intent/rehearsal/concrete owner approval. Fresh Code activefalse/J2/prod/clean, appfree32,555,008B. Root did not deploy. R4 literalB+patch fresh142PASS/426phases accepted with first136P6F preserved; futureR2/R4/R6 remain unintegrated.",
     "Complete financial cost/profit coverage, physical quantities/valuation, production cold-read under2s and actual combined15000SAR delivery protection remain unproven.",
     "Frozen current A/B/#2637 are prepared; separate owner approval and actualD/source/space gates remain required. R2/R6 future runtime patches are not integrated. Advertising/worker/memory activation stays outside the current release."
   ],
@@ -9688,7 +9688,8 @@
     "sent": true,
     "answer_received": false,
     "publication_authority": false,
-    "record": "CURRENT-B3B593-RELEASE/INDEPENDENT-PREPARATION/STATUS.json"
+    "record": "CURRENT-B3B593-RELEASE/INDEPENDENT-PREPARATION/STATUS.json",
+    "disposition": "Old exact release superseded by new production stock merge; do not use any later reply to publish old B over J2."
   },
   "independent_preparation": {
     "record": "CURRENT-B3B593-RELEASE/INDEPENDENT-PREPARATION/STATUS.json",
@@ -9773,12 +9774,13 @@
     "native_CI": {
       "record": "R4-TASK-MEMORY-NATIVE-INPUTS/STATUS.json",
       "branch": "codex/amasi-r4-task-memory-native-ci-20261229",
-      "commit": "c1e87b1878482c4d93c26589ab23f1bca3521a09",
-      "actual_run": 52538727911,
+      "commit": "9e84513259f75c01f58f34dffe70264aa107e7c6",
+      "actual_run": 52548141608,
       "runtime_integrated": false,
-      "state": "RECIPE02_PREPARED_DISTINCT_CI_PUSH_PENDING",
+      "state": "QUALIFIED_LITERAL_B_PLUS_R4_NATIVE142PASS0FES_NOT_J2_OR_RELEASE",
       "first_actual_outcome": "136PASS6FAIL0ES: missing existing openpyxl dependency in CI recipe",
-      "successor_CI_commit": "9e84513259f75c01f58f34dffe70264aa107e7c6"
+      "successor_CI_commit": "9e84513259f75c01f58f34dffe70264aa107e7c6",
+      "actual_acceptance": "R4-TASK-MEMORY-NATIVE-INPUTS/ACTUAL-ACCEPTANCE-02.json"
     }
   },
   "latest_independent_acceptance_31": {
@@ -9802,13 +9804,22 @@
     "actual_authorization": "CURRENT-B3B593-RELEASE/MAIN-STAGING/COLD-RELOCATION-INPUTS/ACTUAL-RELOCATION-AUTHORIZATION-01.json",
     "actual_decision_sha256": "0c12dcf38a5306b0b25957e21bed4fe246d63d93505b0c061cd3524a8e0b7b49",
     "actual_observation": "CURRENT-B3B593-RELEASE/MAIN-STAGING/COLD-RELOCATION-INPUTS/RELOCATION-ACTUAL-OBSERVATION-01.json",
-    "raw_D_custody_and_peer": "PENDING",
+    "raw_D_custody_and_peer": "QUALIFIED_ACTUAL_PASS",
     "retry_allowed": false,
     "old_own_cache_filesystem_changed": true,
     "governed_production_runtime_changed": false,
     "original_export_decision": "CURRENT-B3B593-RELEASE/MAIN-STAGING/COLD-RELOCATION-INPUTS/ORIGINAL-EXPORT-DECISION-01.json",
-    "state": "ROOT_FULL_D_ORIGINAL_DATA_CUSTODY_PASS_INDEPENDENT_ACTUAL_REVIEW_PENDING",
+    "state": "QUALIFIED_ACTUAL_ORIGINAL_DATA_CUSTODY_ACCEPTED_HISTORICAL_OPERATION_ONLY",
     "D_custody_acceptance": "CURRENT-B3B593-RELEASE/MAIN-STAGING/COLD-RELOCATION-INPUTS/RELOCATION-D-CUSTODY-ACCEPTANCE-01.json",
-    "actual_export_runs": 1
+    "actual_export_runs": 1,
+    "independent_actual_peer_sha256": "e5f1f668b234df63dc1a51c0ac58fe6938c0cde99ab20f34fe35e09be3040ff7",
+    "actual_acceptance": "CURRENT-B3B593-RELEASE/MAIN-STAGING/COLD-RELOCATION-INPUTS/RELOCATION-ACTUAL-ACCEPTANCE-01.json"
+  },
+  "state": "PRODUCTION_BASE_ADVANCED_TO_J2_NEW_FINANCIAL_SOURCE_WIP_OLD_B_NOT_PUBLISHABLE",
+  "current_production_baseline": {
+    "J2": "3ce96125935dc81dbfb9b43136a7ca7f1e3b9da7",
+    "tree": "bc3341cd6c0a032c3acdeb393abf1e4b9bdf8228",
+    "stock_PR": 2638,
+    "reconciliation_record": "CURRENT-J2-RELEASE/STATUS.json"
   }
 }

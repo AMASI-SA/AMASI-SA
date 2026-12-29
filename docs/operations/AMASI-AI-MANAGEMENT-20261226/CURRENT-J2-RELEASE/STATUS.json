@@ -1,0 +1,29 @@
+{
+  "state": "WIP_PRODUCTION_STOCK_BASE_RECONCILIATION_NEW_FINANCIAL_SOURCE_NOT_FROZEN",
+  "production_J2": "3ce96125935dc81dbfb9b43136a7ca7f1e3b9da7",
+  "production_tree": "bc3341cd6c0a032c3acdeb393abf1e4b9bdf8228",
+  "production_PR": 2638,
+  "stock_source_A": "40bc38586c887854cf87fa54d4cdfcec9272ccbe",
+  "stock_intent_B": "8ebcaafdbf0dbca6f8fa30362cc2f14170c9735a",
+  "stock_runtime_release_id": "rg5-b80dab03f68d8288ee6fe105ce0d281bba8513d668f0e4033b3ee760eff54f0a",
+  "production_verification_provenance": "PR2638 records one publication, newer successful version26a3ea8, original verify exit0/checks3 and inactive status. Root independently observed current Main J2/clean and original guard activefalse; Root did not publish or repeat that verify.",
+  "old_financial_release": {
+    "PR": 2637,
+    "A": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
+    "B": "3b593eebec4aa0a82a02992320ff2f053967c40b",
+    "state": "SUPERSEDED_BASE_KEEP_HISTORICAL_ACCEPTANCE_NO_MERGE_OR_PUBLICATION",
+    "owner_answer_received": false
+  },
+  "source_preparation": "SOURCE-PORT-PREPARATION-01.json",
+  "current_WIP_A": "1450bf59d20cc3b11cfc5d940ba8e580c667516c",
+  "branch": "codex/amasi-finance-after-stock-20261229",
+  "intent_B": null,
+  "runtime_release_id": null,
+  "preservation": "Every J2 tree path/mode/type/blob is identical except exactly11 listed code/test/workflow inputs copied byte-exact from accepted old A. All16 stock-release changed paths, including its tracked intent, remain byte-identical. The6 old status/provenance documents are not replayed as current facts.",
+  "Source_review_and_CI": "PENDING; two stock suites need inclusion before candidate freeze. No acceptance transfer from old B/native/Hosts/R4.",
+  "Code_observation": "CODE-READONLY-OBSERVATION-01.json",
+  "space": "Only32,555,008B at current observation. New artifact size/capacity and any Root-owned backed evidence offload remain pending; preserve all current production outputs/unrelated files.",
+  "next_safe_action": "Complete narrow CI selector/coupling review, create normal source child if needed, push only the dedicated source branch and create draft PR for fresh candidate CI. Freeze a new intent-only B from exact new artifact, review and rehearse it, then seek concrete owner publication authorization. No old B publication.",
+  "publication_authority": false,
+  "production_changed_by_Root": false
+}

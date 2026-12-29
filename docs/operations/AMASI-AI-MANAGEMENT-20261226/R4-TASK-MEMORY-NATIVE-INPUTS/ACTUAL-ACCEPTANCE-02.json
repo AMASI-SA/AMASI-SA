@@ -1,0 +1,125 @@
+{
+  "verdict": "QUALIFIED_CURRENT_B_PLUS_R4_PATCH_NATIVE_COMPATIBILITY_PASS_ONLY",
+  "material_findings": [],
+  "run": {
+    "id": 52548141608,
+    "job": 162583126463,
+    "head_sha": "9e84513259f75c01f58f34dffe70264aa107e7c6",
+    "event": "push",
+    "run_attempt": 1,
+    "branch": "codex/amasi-r4-task-memory-native-ci-20261229",
+    "conclusion": "success",
+    "all_job_steps_success": true,
+    "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52548141608"
+  },
+  "artifact": {
+    "id": 18155822926,
+    "bytes": 405554,
+    "sha256": "cd8b94f9a723302fb5c5bb06c9c91f202dd1018d66d4561b58b6dd3b3e2df785",
+    "CRC_members": 141,
+    "member_SHA_readback": 141,
+    "single_GitHub_download": true
+  },
+  "subject": {
+    "literal_B": "3b593eebec4aa0a82a02992320ff2f053967c40b",
+    "B_tree": "d1772935cd996abdb40da1b68bbf963b079df773",
+    "patch": "a92205b010f732037bab4ca89fc093a8893230ef443477346a7edce701b3705d",
+    "label": "B checkout + exact dirty two-file R4 overlay, not unmodified B or newly committed release acceptance"
+  },
+  "result": {
+    "XML": {
+      "passed": 142,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    "collected_unique_exact": 142,
+    "setup_call_teardown_each_once_passed": 426,
+    "Mongo_dependent_cases_passed": 61,
+    "other_pure_or_mock_cases_passed": 81,
+    "new23_follow_link_fixture_is_mongomock": true
+  },
+  "source_and_runtime": {
+    "five_public_recipe_bytes_match_reviewed_successor02": true,
+    "versions_openpyxl": "3.1.5",
+    "versions_et_xmlfile": "2.0.0",
+    "loaded_source_records": 344,
+    "original_B_records": 342,
+    "pinned_candidate_records": 2,
+    "tree_mode_kind_OID_tables_and_worker_hash_rows_correlated": true,
+    "nine_critical_candidate_before_after_validation": "Reached in exact reviewed driver; candidate runtime/test physical hashes match",
+    "diff_before_after_identical_two_paths_only": true,
+    "qualification": "Reader correlated original raw Git-tree metadata, loaded-source/hash records and exact reviewed executing driver. Original B blob-body SHA1 comparison was performed by that pinned driver; reader did not refetch/rehash every Source body. Loaded origins are not all-function/cache-free/full server startup proof."
+  },
+  "guards_cleanup": {
+    "Python_refusals": [],
+    "Mongo_client_constructions": 72,
+    "allowed_connection_attempt_events": 219,
+    "database_prefixes": {
+      "ai_team_runtime_test_": 40,
+      "ai_team_mcp_test_": 19,
+      "finance_mcp_test_": 2
+    },
+    "own_RS": "mongo8.0.26/r4TaskMemory/127.0.0.1:27473",
+    "remaining_databases": [
+      "admin",
+      "config",
+      "local"
+    ],
+    "database_cleanup_error": null,
+    "owned_container_cleanup_error": null,
+    "exact_held_nonce_ID_removed_and_absent": true,
+    "no_global_or_provider_process_proof_claimed": true
+  },
+  "authority_and_limits": [
+    "This actual run is new push9e845.../attempt1, not a rerun of C1; first C1 136P6F missing-openpyxl failure preserved with original report/artifact; no skip/oracle normalization",
+    "Reviewer did not author R4 adaptation or recipe02; reviewer authored inherited R2 template. Independent audit scope/old-template provenance disclosed; no self-release approval",
+    "61 are Mongo-dependent original tests with existing fault/auth/release mocks, not61 wholly unmocked features. New23 public follow-link uses mongomock; no native follow-link proof",
+    "Parent reported production advance J2=3ce96125935dc81dbfb9b43136a7ca7f1e3b9da7 merge2638. This acceptance is ONLY literalB+patch; no J2/current production/updated financial release acceptance or merge/publication/activation authority",
+    "No original Source/localtarget/SDK/native/service/test/Code/guard execution or Git mutation by reviewer; original GitHub reads/download once and offline stdlib data audit only",
+    "No performance/continuous-worker/production financial/provider/model success, OS/syscall sandbox or volume/global socket proof",
+    "Raw connector envelopes contain short-lived signed file reference and private synthetic traces; PRIVATE_D_ONLY, never publish raw capsule. Job logs are connector-decoded UTF8, not independent raw HTTP byte capture"
+  ],
+  "key_artifact_pins": [
+    {
+      "path": "members\\evidence\\RESULT.json",
+      "bytes": 590,
+      "sha256": "d7dbd81645979c8e98d847680e4608c78c438c6432941b3c3e8b10e9cb254273"
+    },
+    {
+      "path": "members\\evidence\\NATIVE.xml",
+      "bytes": 23521,
+      "sha256": "d2a86493ca8d4697e6cff5af091fea9fe21c09b05f832f5cf9e97c554ca2d0cd"
+    },
+    {
+      "path": "members\\evidence\\NATIVE-WORKER.json",
+      "bytes": 208069,
+      "sha256": "67a24a84eeb3fc50ddb75ba239bdf1d283d73d2e2ff7e30c8ad240f45bef15ea"
+    },
+    {
+      "path": "members\\evidence\\LOADED-SOURCE-BINDING.json",
+      "bytes": 133253,
+      "sha256": "ee4113dcb942e409457f90054331450b93c4378e9fa16761dc3b128316344b0d"
+    },
+    {
+      "path": "members\\evidence\\EXACT-CASE-VALIDATION.json",
+      "bytes": 337,
+      "sha256": "6be4bbc171bb04add680ac01361e009738f0539b0d5152dfad9b4d2a6308c84f"
+    },
+    {
+      "path": "members\\evidence\\CLEANUP.json",
+      "bytes": 131,
+      "sha256": "74c6f86ad22bd73450dc741bb36646175721263f3eb2e637a66c1561bd1abcb0"
+    }
+  ],
+  "audit": {
+    "path": "AUDIT-DERIVED-01.json",
+    "bytes": 10110,
+    "sha256": "47a1dd5a127ada4b9a16764e6eec1a0b9b524706db5fd9a097acb840e5d7b8ac"
+  },
+  "created_utc": "2026-12-29T15:15:47.018449+00:00",
+  "Root_acceptance": "Read complete independent actual report and original first-failure diagnosis. Accept exact B+R4 compatibility only; final origin/phase/cleanup validators reached. Neither current J2 nor a new release is accepted from this result.",
+  "peer_report_sha256": "384ba7655ac8a220e2589155874f65f7c9d45e933918766c825e3f128e71f1f6",
+  "production_changed": false,
+  "runtime_integrated": false
+}

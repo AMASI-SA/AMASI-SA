@@ -1,0 +1,128 @@
+{
+  "state": "QUALIFIED_ACTUAL_ORIGINAL_DATA_CUSTODY_ACCEPTED_HISTORICAL_OPERATION_ONLY",
+  "Root_prior_D_custody": "RELOCATION-D-CUSTODY-ACCEPTANCE-01.json",
+  "independent_peer_sha256": "e5f1f668b234df63dc1a51c0ac58fe6938c0cde99ab20f34fe35e09be3040ff7",
+  "material_findings": [],
+  "original_relocation_invocations": 1,
+  "original_exporter_invocations": 1,
+  "archives": {
+    "transport": {
+      "bytes": 3411435,
+      "sha256": "1a5cd2b7a0c2bbb6353df39bd60aec73344d25e9d8b4821e5895af40c8cde800",
+      "CRC": 9,
+      "hash_rows": 8,
+      "manifest_sha256": "b902331cf87923909cdb5634aa6b8bf7f1e1b09297a1f9f73031ad151699c9ef"
+    },
+    "inner": {
+      "bytes": 4340109,
+      "sha256": "5ba54fabe7510614eda212c8a3589cc4fd071075004547f556ad084754c3b149",
+      "CRC": 5412,
+      "rows": 5411,
+      "types": {
+        "dir": 205,
+        "file": 5206
+      },
+      "manifest_sha256": "c4a784bcd206d6ecfb3fe50d399eacb92c9bc5a6ce86035133c6073c2825f860",
+      "scope_counts": {
+        "outer": 9,
+        "parent": 45,
+        "carrier": 11,
+        "copy": 5337,
+        "inputs": 8,
+        "CAPTURE.py": 1
+      }
+    }
+  },
+  "original_execution": {
+    "captured_single_parent_target_chain": true,
+    "parent_preflight_gates": 5,
+    "target_gates": 24,
+    "target_gate_batches": 4,
+    "target_pre_post_record_prefix": "18 before-records exactly equal first 18 of final 24",
+    "all_parent_and_target_gates_exit_zero_and_actual_output_matches": true,
+    "gate_meaning": "Inactive original status, exact J/production branch, tracked-clean status, fresh remote J; target additionally proves both selected paths untracked at each captured gate.",
+    "parent_direct_wait_records": 6,
+    "parent_raw_stream_files": 12,
+    "all_wait_PID_start_result_stream_correlations": true,
+    "all_parent_streams_observed_full_stable_equal_to_exported_bytes": true,
+    "outer_direct_parent_wait_exit": 0,
+    "parent_direct_target_wait_exit": 0,
+    "exporter_direct_child_exit": 0,
+    "exporter_timeout": false,
+    "exporter_error": null,
+    "exporter_stdout_bytes": 1461,
+    "exporter_stdout_sha256": "635af9025e4193619b64d17669bfc6f16ced187a9838d110753207d20122f02d",
+    "exporter_stderr_bytes": 0,
+    "target_stdout_semantic_RESULT_match": true,
+    "target_stderr_bytes": 0,
+    "outer_stdout_semantic_parent_RESULT_match": true,
+    "exporter_stdout_second_JSON_semantic_RESULT_match": true,
+    "exporter_RESULT_binds_inner_ZIP_manifest_and_counts": true,
+    "outer_EXIT_utc_qualification": "Pinned outer source initializes this utc before launching parent. It is not a completion timestamp; later parent/target timestamps are not inconsistent with it.",
+    "outer_own_OS_exit_raw_receipt": "NOT_RETAINED. outer/EXIT.json is the outer process observation of parent wait, not its own exit.",
+    "transport_bundler_own_OS_exit_raw_receipt": "NOT_RETAINED. Original exporter child exit is separately retained and must not be relabeled as bundler exit.",
+    "global_or_descendant_settlement": "Not proved by direct-held-child waits; no global one-invocation cohort claim."
+  },
+  "preservation_and_journal": {
+    "copy_entries": 5337,
+    "regular_files": 5136,
+    "directories": 201,
+    "logical_file_bytes": 10902084,
+    "all_paths_and_types_match_original_and_accepted_TAR": true,
+    "all_regular_bodies_and_hashes_match_accepted_TAR": true,
+    "all_uid_gid_full_mode_and_nanosecond_mtime_match_original": true,
+    "regular_sizes_and_single_link_counts": true,
+    "copy_and_original_dev_inode_sets_unique_and_disjoint": true,
+    "copy_xattrs_all_empty": true,
+    "original_manifest_xattr_values": "Not serialized by the old source manifest; no source-versus-copy xattr equality or global ACL/xattr preservation claim.",
+    "no_symlinks_in_actual_inner_typed_set_or_reference_TAR": true,
+    "directory_size_differences": 2,
+    "cross_filesystem_limits": "Directory size/nlink and inode/dev/ctime preservation are not claimed; directory metadata byte payload is empty and recorded stat.size is filesystem-specific.",
+    "restore_locator": "Exact old path, captured quarantine, full preserved tmp copy, original manifest/TAR hashes and exact D decision attestation are mutually bound.",
+    "captured_carrier_has_no_quarantine_entry_or_descendants": true,
+    "journal_records": 10675,
+    "journal_before_detach": 1,
+    "journal_exact_path_type_expected_inode_pairs": 5337,
+    "journal_file_pairs": 5136,
+    "journal_directory_pairs": 201,
+    "journal_used_bytes": 1101120,
+    "journal_capacity": 1167360,
+    "journal_zero_suffix_bytes": 66240,
+    "journal_order": "Every original regular file in original traversal order, followed by directories in descending depth; BEFORE_UNLINK/RMDIR then REMOVED matches exact expected dev/inode and final removed_entries.",
+    "journal_is_kernel_syscall_trace": false,
+    "inode_conditional_unlink_or_Root_future_writer_exclusion": false
+  },
+  "Main_and_process_limits": {
+    "Main_baseline": {
+      "rows": 5337,
+      "stats_only": true,
+      "original_source_no_alias": true,
+      "raw_post_inventory_retained": false
+    },
+    "process_observations": [
+      {
+        "file": "carrier/PROCESS-BEFORE.json",
+        "samples": 46,
+        "references": 0,
+        "global_or_future_writer_exclusion": false
+      },
+      {
+        "file": "carrier/PROCESS-DETACHED.json",
+        "samples": 50,
+        "references": 0,
+        "global_or_future_writer_exclusion": false
+      }
+    ],
+    "process_samples": "Bounded /proc observations with pid and cmd/cwd/exe hashes, 46 before and 50 after detach; zero recorded path references. These are not full process/open-FD/cohort or same-UID writer exclusion.",
+    "Main_body_hashes": "Not present; baseline is stats-only. Original/source inode non-alias check independently rederived from captured cohorts.",
+    "Main_post_equality_and_old_path_absence": "Asserted by the exact target normal-exit path and RESULT; no separately retained post-Main inventory or full old-parent-name cohort.",
+    "exporter_pre_post_full_inventory": "Exact exporter asserts full equality and exited zero; second full raw cohort is not separately serialized. Only the single final typed manifest is independently rederived.",
+    "live_state_today": "Not queried or inferred."
+  },
+  "explicit_xattr_qualification": "All captured copy xattrs are empty. The old source manifest did not serialize original xattr values; source-versus-copy xattr equality/global ACL preservation is NOT established. This qualifies any broader shorthand in the preceding Root custody receipt.",
+  "scope": "Root read the complete non-author report and compared its archive/stream/journal/copy pins to the physically preserved original D custody. Accepted preservation and original gate/child-wait correlation only, not release readiness.",
+  "current_space_or_release_authority": false,
+  "production_runtime_changed_by_operation": false,
+  "own_old_cache_namespace_changed": true,
+  "next": "Do not rerun successful relocation/exporter. New production base requires a separately verified source and artifacts; no old B staging or additional offload from this receipt."
+}

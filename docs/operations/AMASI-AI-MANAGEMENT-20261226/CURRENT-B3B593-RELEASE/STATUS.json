@@ -1,5 +1,5 @@
 {
-  "state": "QUALIFIED_CURRENT_B_NATIVE_REHEARSAL_ACCEPTED_OWNER_PUBLICATION_APPROVAL_PENDING",
+  "state": "PRODUCTION_BASE_ADVANCED_TO_J2_NEW_FINANCIAL_SOURCE_WIP_OLD_B_NOT_PUBLISHABLE",
   "source_A": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
   "source_tree": "6535c08a3c98ec72c896b7c0c178732ef4673188",
   "J": "0c42a172cc85eda26e1781b50dbaebfd19d5176d",
@@ -105,7 +105,7 @@
   "production_changed_by_this_work": false,
   "new_publication_authorization_lease_Code_rehearsal_build_business_write_activation": false,
   "desktop_attachment": "Draft2637 created; desktopattachment refused existing100identitylimit, directlink usable; nothing deleted.",
-  "next_safe_action": "Request owner authorization for exact Draft2637 A/B, normal merge only and one guarded publication. While pending continue independent authorized work. After approval recheck original Code guard/inactive/no incomplete and fresh productionJ, normal mergeD treeB, preserve Main/untracked, materialize verified existing outputs using original API and verify; prepare/prepublish original guard, one publish, newer explicit Deployment Succeeded and original internal3verify/statusinactive, then bounded finance/inventory ChatGPT tool QA. Stop on any source/tree/lease/gate mismatch; no blind repeat or foreign abort.",
+  "next_safe_action": "Complete narrow CI selector/coupling review, create normal source child if needed, push only the dedicated source branch and create draft PR for fresh candidate CI. Freeze a new intent-only B from exact new artifact, review and rehearse it, then seek concrete owner publication authorization. No old B publication.",
   "current_B_host_peer_sha256": "9496e06e1190dc35c831b360a14a7e6c0a9dbbc9769b79c76f278dd041e54b4d",
   "current_BCI": {
     "report_sha256": "23d6cf7cd9ea370987ebf8b4e9f480efe61a0c5fefd3fa902fdb70530d2ac227",
@@ -497,7 +497,8 @@
     "sent": true,
     "answer_received": false,
     "publication_authority": false,
-    "record": "CURRENT-B3B593-RELEASE/INDEPENDENT-PREPARATION/STATUS.json"
+    "record": "CURRENT-B3B593-RELEASE/INDEPENDENT-PREPARATION/STATUS.json",
+    "disposition": "Old exact release superseded by new production stock merge; do not use any later reply to publish old B over J2."
   },
   "independent_preparation": {
     "record": "CURRENT-B3B593-RELEASE/INDEPENDENT-PREPARATION/STATUS.json",
@@ -584,12 +585,13 @@
     "native_CI": {
       "record": "R4-TASK-MEMORY-NATIVE-INPUTS/STATUS.json",
       "branch": "codex/amasi-r4-task-memory-native-ci-20261229",
-      "commit": "c1e87b1878482c4d93c26589ab23f1bca3521a09",
-      "actual_run": 52538727911,
+      "commit": "9e84513259f75c01f58f34dffe70264aa107e7c6",
+      "actual_run": 52548141608,
       "runtime_integrated": false,
-      "state": "RECIPE02_PREPARED_DISTINCT_CI_PUSH_PENDING",
+      "state": "QUALIFIED_LITERAL_B_PLUS_R4_NATIVE142PASS0FES_NOT_J2_OR_RELEASE",
       "first_actual_outcome": "136PASS6FAIL0ES: missing existing openpyxl dependency in CI recipe",
-      "successor_CI_commit": "9e84513259f75c01f58f34dffe70264aa107e7c6"
+      "successor_CI_commit": "9e84513259f75c01f58f34dffe70264aa107e7c6",
+      "actual_acceptance": "R4-TASK-MEMORY-NATIVE-INPUTS/ACTUAL-ACCEPTANCE-02.json"
     }
   },
   "latest_independent_acceptance_31": {
@@ -613,13 +615,21 @@
     "actual_authorization": "CURRENT-B3B593-RELEASE/MAIN-STAGING/COLD-RELOCATION-INPUTS/ACTUAL-RELOCATION-AUTHORIZATION-01.json",
     "actual_decision_sha256": "0c12dcf38a5306b0b25957e21bed4fe246d63d93505b0c061cd3524a8e0b7b49",
     "actual_observation": "CURRENT-B3B593-RELEASE/MAIN-STAGING/COLD-RELOCATION-INPUTS/RELOCATION-ACTUAL-OBSERVATION-01.json",
-    "raw_D_custody_and_peer": "PENDING",
+    "raw_D_custody_and_peer": "QUALIFIED_ACTUAL_PASS",
     "retry_allowed": false,
     "old_own_cache_filesystem_changed": true,
     "governed_production_runtime_changed": false,
     "original_export_decision": "CURRENT-B3B593-RELEASE/MAIN-STAGING/COLD-RELOCATION-INPUTS/ORIGINAL-EXPORT-DECISION-01.json",
-    "state": "ROOT_FULL_D_ORIGINAL_DATA_CUSTODY_PASS_INDEPENDENT_ACTUAL_REVIEW_PENDING",
+    "state": "QUALIFIED_ACTUAL_ORIGINAL_DATA_CUSTODY_ACCEPTED_HISTORICAL_OPERATION_ONLY",
     "D_custody_acceptance": "CURRENT-B3B593-RELEASE/MAIN-STAGING/COLD-RELOCATION-INPUTS/RELOCATION-D-CUSTODY-ACCEPTANCE-01.json",
-    "actual_export_runs": 1
+    "actual_export_runs": 1,
+    "independent_actual_peer_sha256": "e5f1f668b234df63dc1a51c0ac58fe6938c0cde99ab20f34fe35e09be3040ff7",
+    "actual_acceptance": "CURRENT-B3B593-RELEASE/MAIN-STAGING/COLD-RELOCATION-INPUTS/RELOCATION-ACTUAL-ACCEPTANCE-01.json"
+  },
+  "current_production_baseline": {
+    "J2": "3ce96125935dc81dbfb9b43136a7ca7f1e3b9da7",
+    "tree": "bc3341cd6c0a032c3acdeb393abf1e4b9bdf8228",
+    "stock_PR": 2638,
+    "reconciliation_record": "CURRENT-J2-RELEASE/STATUS.json"
   }
 }

@@ -1,0 +1,208 @@
+{
+  "state": "WIP_NEW_SOURCE_A_PREPARED_LOCAL_NOT_PUSHED_NOT_TESTED_OR_RELEASE_ACCEPTED",
+  "branch": "codex/amasi-finance-after-stock-20261229",
+  "source_A": "1450bf59d20cc3b11cfc5d940ba8e580c667516c",
+  "source_tree": "c40aea7acc6317a70a95c86ab1a7e67fe1d7dc01",
+  "sole_parent_J2": "3ce96125935dc81dbfb9b43136a7ca7f1e3b9da7",
+  "J2_tree": "bc3341cd6c0a032c3acdeb393abf1e4b9bdf8228",
+  "old_reference_A": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
+  "old_base_J": "0c42a172cc85eda26e1781b50dbaebfd19d5176d",
+  "source_inputs": [
+    {
+      "path": ".github/workflows/g47-focused-integration.yml",
+      "mode": "100644",
+      "kind": "blob",
+      "oid": "f598ead9ce1183c14efc5628cdc2076ff7ff18d7",
+      "bytes": 23102,
+      "sha256": "8e9b54e9df0dc8ca89ec8e82350b92ff5903df885a93393f71a713de1a762449",
+      "source": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182"
+    },
+    {
+      "path": ".github/workflows/operational-balance-web.yml",
+      "mode": "100644",
+      "kind": "blob",
+      "oid": "3622dd882f99624058881e17c3347890e8be9afe",
+      "bytes": 47229,
+      "sha256": "df90222c5c6fa057c80c7e955e1148bcae81b0d915b1ecb03e0b8611cb8bfb40",
+      "source": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182"
+    },
+    {
+      "path": "backend/accounting_atomic.py",
+      "mode": "100644",
+      "kind": "blob",
+      "oid": "7baff8a48138fe8567e001179388ec48403241a4",
+      "bytes": 7362,
+      "sha256": "899459a6553e2bc26547b8de8c1009197f37f8bb50f15714b03f7c47d741c389",
+      "source": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182"
+    },
+    {
+      "path": "backend/mezan_mcp/ai_ads_authority.py",
+      "mode": "100644",
+      "kind": "blob",
+      "oid": "c4bd713ba223c14d0a8ce8a49ae04529c879e698",
+      "bytes": 44473,
+      "sha256": "461d43ff7de60faee138d698dc9a9a03ca129ef1b4832377ffb4cae2d9e3f929",
+      "source": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182"
+    },
+    {
+      "path": "backend/mezan_mcp/inventory_evidence_read.py",
+      "mode": "100644",
+      "kind": "blob",
+      "oid": "03efe03cda2725f8483192e706df166471de3d6a",
+      "bytes": 23793,
+      "sha256": "07ecfe09a96929623e8233ec61762cdac65e8f0c9dc1fee8669b14673220e93b",
+      "source": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182"
+    },
+    {
+      "path": "backend/mezan_mcp/inventory_read.py",
+      "mode": "100644",
+      "kind": "blob",
+      "oid": "696198ac890644bc71ee40d702391ac4f948e06d",
+      "bytes": 25900,
+      "sha256": "b95d89a06e979282ef44f79af5c4e7bcce4e6010c0b528e6e20b8d7c035ef99a",
+      "source": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182"
+    },
+    {
+      "path": "backend/mongo_transaction_retry.py",
+      "mode": "100644",
+      "kind": "blob",
+      "oid": "94cba8cc08bf36f1ef279a8c8ccdaad51c2ce043",
+      "bytes": 1255,
+      "sha256": "9b43ffb300a72094a351e3ca8fca8b81243efce3a2a4586672d17bd72ba3a50a",
+      "source": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182"
+    },
+    {
+      "path": "backend/operational_atomic.py",
+      "mode": "100644",
+      "kind": "blob",
+      "oid": "5ca1e644d4909a2ee0fc7a9f38cfc24f1d61bb51",
+      "bytes": 62116,
+      "sha256": "f69530c163e0fa4b5924ab19abaf04248d38e48dcb327e9e182944b1206d4c0a",
+      "source": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182"
+    },
+    {
+      "path": "backend/tests/test_g47_operational_boundary.py",
+      "mode": "100644",
+      "kind": "blob",
+      "oid": "1a9c202edd58fb81819c72e31504bbd1f8e8d691",
+      "bytes": 36489,
+      "sha256": "98cea113e7ac61b76c890962150c4707f151240b47f1344c8127574ec8f876d5",
+      "source": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_ads_authority.py",
+      "mode": "100644",
+      "kind": "blob",
+      "oid": "a896a5dd2d632bed9c9d6fd89188f207ca91b0fb",
+      "bytes": 45491,
+      "sha256": "22a894aa756a878e4b1aa17e83d72fb46676940b2d65e1778b4da15d5f8a14e6",
+      "source": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_inventory_snapshot.py",
+      "mode": "100644",
+      "kind": "blob",
+      "oid": "fb17b0049046e049d94b90b01bb66aa678bf5b61",
+      "bytes": 37045,
+      "sha256": "664c50cd44b14de86a4ffb9110b10cf2577097d27fe483b91cebf5e4fe811e95",
+      "source": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182"
+    }
+  ],
+  "preservation": "Every J2 tree path/mode/type/blob is identical except exactly11 listed code/test/workflow inputs copied byte-exact from accepted old A. All16 stock-release changed paths, including its tracked intent, remain byte-identical. The6 old status/provenance documents are not replayed as current facts.",
+  "stock_release_paths_preserved": {
+    "backend/bundle_catalog_v2.py": {
+      "mode": "100644",
+      "kind": "blob",
+      "oid": "fb4e26edfed398111a1290490afee80d400d7419"
+    },
+    "backend/bundle_fulfillment_v2.py": {
+      "mode": "100644",
+      "kind": "blob",
+      "oid": "4b6eb9970805a2d38289f1158e9cb62e4c4d5cb3"
+    },
+    "backend/current_bundle_reporting_estimate.py": {
+      "mode": "100644",
+      "kind": "blob",
+      "oid": "c92251b19f42bf5c151eea558ca827ce5695d187"
+    },
+    "backend/fulfillment_v2_routes.py": {
+      "mode": "100644",
+      "kind": "blob",
+      "oid": "cb81110e1743b636de14e20a82dcb0922b944e58"
+    },
+    "backend/inventory_stocktake_service.py": {
+      "mode": "100644",
+      "kind": "blob",
+      "oid": "615ff1b1904f42ec91fccce12caf63f9485d8b6b"
+    },
+    "backend/order_cost_authority.py": {
+      "mode": "100644",
+      "kind": "blob",
+      "oid": "5a3e39c7d0c238a000ef1d95e9bff64600246683"
+    },
+    "backend/order_review_completion.py": {
+      "mode": "100644",
+      "kind": "blob",
+      "oid": "725394855e6e9ee89f215adb59f8a7340b5ae264"
+    },
+    "backend/paid_bundle_stock.py": {
+      "mode": "100644",
+      "kind": "blob",
+      "oid": "4d13b1b01a7aade095d2764ac8c4b02582ff2d2f"
+    },
+    "backend/paid_stock_routing.py": {
+      "mode": "100644",
+      "kind": "blob",
+      "oid": "7b1cbd2d35691ec9821d9669c090aa28169747c8"
+    },
+    "backend/preparation_piece_operations.py": {
+      "mode": "100644",
+      "kind": "blob",
+      "oid": "b634738825fe4291a29e6d0cb526940da2ce61ba"
+    },
+    "backend/review_direct_preparation_sync.py": {
+      "mode": "100644",
+      "kind": "blob",
+      "oid": "ce044917a7621a15f7c55d2d683a9925e617a83e"
+    },
+    "backend/reviewed_products_catalog.py": {
+      "mode": "100644",
+      "kind": "blob",
+      "oid": "58cf5365a9fd4002c36808ac172c1fb1ef5312ca"
+    },
+    "backend/stock_order_files.py": {
+      "mode": "100644",
+      "kind": "blob",
+      "oid": "8d161e833fcb834cc467087d26bc2020a6953d27"
+    },
+    "backend/tests/test_bundle_estimate_choices.py": {
+      "mode": "100644",
+      "kind": "blob",
+      "oid": "9bde6e8a526b7a869097ac50a378a75537cd80d5"
+    },
+    "backend/tests/test_paid_bundle_files.py": {
+      "mode": "100644",
+      "kind": "blob",
+      "oid": "5a61d41fb90a30d18fe20678fbddfd7f988d7860"
+    },
+    "release/release-intent-v5.json": {
+      "mode": "100644",
+      "kind": "blob",
+      "oid": "65713faea7eec67156da714755f0cff3bc1efba7"
+    }
+  },
+  "whole_tree_records_compared": 7719,
+  "text_path_conflicts": 0,
+  "limits": [
+    "Disjoint paths and matching bytes do not prove semantic compatibility; independent contract review and fresh tests/CI required.",
+    "Old B/native/Host/intent/approval evidence remains historical and cannot authorize this new source.",
+    "R2/R4/R6 future patches intentionally not integrated into this first financial source.",
+    "No Main staging, prepare/lease, merge, publication, activation or business write."
+  ],
+  "next": "Record WIP source in Root checkpoint/remote ledger; obtain independent source/contract review, push this new task branch normally and create a draft PR for fresh candidate-source CI. Freeze a new intent-only B only from exact fresh candidate artifact after review.",
+  "preparation_failure_retained": "Initial helper stopped at mkdir before any Git or Source action because the new parent directory did not exist. Corrected only parents=True; original error retained in PREPARE-FINANCE-J2-INITIAL-FAILURE-40.json. No target/CI or publication was run or repeated.",
+  "production_changed": false,
+  "Root_result_sha256": "bad92b4eefac90619884e70a40fec3f533e29f81a9ed82a029da18425cae0dbe",
+  "new_review_state": "R11 independent transfer/tree review running; disclosed earlier authorship of retry helper. Meta non-author semantic review of atomic/stock coupling running separately. Shared contract map finishing. No semantic self-approval.",
+  "planned_verification_extension": "G47 existing selection omits the two new stock modules test_paid_bundle_files and test_bundle_estimate_choices. Add their execution and mandatory suite presence on a normal child commit before freezing candidate A; inspect real fixture requirements and any genuinely uncovered commit/stock boundary before adding a regression."
+}

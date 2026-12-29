@@ -68,10 +68,12 @@
     "status": "../R4-TASK-MEMORY-NATIVE-INPUTS/STATUS.json",
     "CI_branch": "codex/amasi-r4-task-memory-native-ci-20261229",
     "CI_commit": "c1e87b1878482c4d93c26589ab23f1bca3521a09",
-    "state": "RECIPE02_PREPARED_DISTINCT_CI_PUSH_PENDING",
+    "state": "QUALIFIED_LITERAL_B_PLUS_R4_NATIVE142PASS0FES_NOT_J2_OR_RELEASE",
     "scope": "61 original Mongo-dependent cases and full142 suite. New follow-link remains existing mongomock fixture; no new native follow-link oracle.",
     "run_id": 52538727911,
     "first_failure_diagnosed": true,
-    "successor_CI_commit": "9e84513259f75c01f58f34dffe70264aa107e7c6"
+    "successor_CI_commit": "9e84513259f75c01f58f34dffe70264aa107e7c6",
+    "actual_run": 52548141608,
+    "acceptance": "R4-TASK-MEMORY-NATIVE-INPUTS/ACTUAL-ACCEPTANCE-02.json"
   }
 }

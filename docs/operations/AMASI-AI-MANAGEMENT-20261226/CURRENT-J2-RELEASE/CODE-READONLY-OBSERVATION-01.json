@@ -1,0 +1,19 @@
+{
+  "state": "READONLY_ROOT_CODE_UI_OBSERVATION_NOT_SEPARATE_RAW_PROCESS_CAPSULE",
+  "observed_utc": "2026-12-29T15:19:35.397597+00:00",
+  "Code_tab": "Fresh Chrome Code tab after normal wake; existing unsaved editor preserved.",
+  "original_guard_status_exit": 0,
+  "original_guard_active": false,
+  "Main_HEAD": "3ce96125935dc81dbfb9b43136a7ca7f1e3b9da7",
+  "branch": "hotfix/prod-snap-meta-final",
+  "tracked_clean": true,
+  "four_readonly_commands_exit_zero": true,
+  "app_free_bytes": 32555008,
+  "fragment_bytes": 4096,
+  "old_B_stager_required_bytes": 40079360,
+  "old_B_stager_applicability": "Historical B only; not an approved requirement or artifact for new J2 source.",
+  "guard_stdout_sha256": "595219792dd54a38a8ace80a6a7fc33b928ea74f0dd1bdfac6a2b708dbe0dd1e",
+  "evidence_scope": "Original stdout/exit/hash fields were visibly returned by the read-only terminal program and transcribed here. No separate raw command-file or physical Main tree-body snapshot is claimed.",
+  "app_writes_or_lease_changes": 0,
+  "next": "New-source CI/intent/rehearsal and a fresh capacity decision; no old B Main staging or foreign lease operation."
+}

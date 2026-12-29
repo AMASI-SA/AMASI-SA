@@ -1,5 +1,5 @@
 {
-  "state": "ROOT_FULL_D_ORIGINAL_DATA_CUSTODY_PASS_INDEPENDENT_ACTUAL_REVIEW_PENDING",
+  "state": "QUALIFIED_ACTUAL_ORIGINAL_DATA_CUSTODY_ACCEPTED_HISTORICAL_OPERATION_ONLY",
   "decision": "PROBE-DECISION-01.json",
   "inputs": [
     {
@@ -21,8 +21,8 @@
   "fixture_runs": 1,
   "actual_relocation_runs": 1,
   "space_freed": null,
-  "next": "Finish independent original-data review; then fresh guard/capacity observation. No replay of successful target/exporter and no further metadata offload/staging/publish acceptance from this custody.",
-  "actual_acceptance": "PROBE-ACTUAL-ACCEPTANCE-01.json",
+  "next": "Do not rerun successful relocation/exporter. New production base requires a separately verified source and artifacts; no old B staging or additional offload from this receipt.",
+  "actual_acceptance": "RELOCATION-ACTUAL-ACCEPTANCE-01.json",
   "actual_relocation_authorization": "ACTUAL-RELOCATION-AUTHORIZATION-01.json",
   "actual_decision_sha256": "0c12dcf38a5306b0b25957e21bed4fe246d63d93505b0c061cd3524a8e0b7b49",
   "actual_observation": "RELOCATION-ACTUAL-OBSERVATION-01.json",
@@ -36,5 +36,6 @@
     "runs": 1,
     "Root_only": true
   },
-  "D_custody_acceptance": "RELOCATION-D-CUSTODY-ACCEPTANCE-01.json"
+  "D_custody_acceptance": "RELOCATION-D-CUSTODY-ACCEPTANCE-01.json",
+  "independent_actual_peer_sha256": "e5f1f668b234df63dc1a51c0ac58fe6938c0cde99ab20f34fe35e09be3040ff7"
 }
