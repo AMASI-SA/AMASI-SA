@@ -176,6 +176,25 @@ def _result(result, order_number):
                if key in result}}
 
 
+def _safe_salla_refresh_diagnostic(extra):
+    """Whitelist fixed stage/reason codes; never publish raw provider errors."""
+    extra = extra if isinstance(extra, dict) else {}
+    stages = {"snapshot_before", "fetch_order_details", "map_order",
+              "upsert_order", "plan_b_snapshot", "load_post_upsert",
+              "adjustment_audit", "final_snapshot"}
+    reasons = {"stale_salla_snapshot", "component_reconciliation_required"}
+    errors = {"not_found_in_salla", "resync_stage_failed",
+              "order_number_missing_in_payload", "missing_order_number"}
+    result = {}
+    for key, allowed in (("stage", stages), ("reason", reasons), ("error", errors)):
+        value = extra.get(key)
+        if isinstance(value, str) and value in allowed:
+            result[key] = value
+    if extra.get("needs_reauth") is True:
+        result["needs_reauth"] = True
+    return result
+
+
 async def execute_send(db, row):
     # The worker rechecks current authority; a queued request is not a durable
     # permission grant if the owner is disabled or the binding is changed.
@@ -218,7 +237,8 @@ async def execute_send(db, row):
         if exc.code != "salla_status_refresh_failed":
             raise
         # Only this first read is known to precede any possible write.
-        raise ManualSendRefused("manual_prewrite_salla_refresh_failed", exc.message) from exc
+        raise ManualSendRefused("manual_prewrite_salla_refresh_failed", exc.message,
+            _safe_salla_refresh_diagnostic(exc.extra)) from exc
     if not eligible:
         raise ManualSendRefused("not_qoyod_eligible_status",
             "حالة الطلب الحالية في سلة ليست ضمن حالات الإرسال المسموحة")
@@ -405,6 +425,10 @@ async def _run_with_runner(db, token, *, executor=None):
         elif exc.code in PRE_WRITE_REFUSALS:
             patch = {"status": "refused", "error": {
                 "code": exc.code, "message": exc.message}}
+            if exc.code == "manual_prewrite_salla_refresh_failed":
+                diagnostic = _safe_salla_refresh_diagnostic(exc.extra)
+                if diagnostic:
+                    patch["error"]["diagnostic"] = diagnostic
         else:
             patch = {"status": "needs_review", "error": {
                 "code": exc.code,

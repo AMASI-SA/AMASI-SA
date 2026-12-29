@@ -460,3 +460,25 @@ async def test_open_interruption_requires_dedicated_review_even_after_enqueue(op
         await jobs.execute_send(db, row)
     assert blocked.value.code == "manual_interruption_held"
     assert await db.qoyod_manual_auto_quarantines.find_one({}) == hold
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("reason", ["stale_salla_snapshot", "component_reconciliation_required"])
+async def test_prewrite_salla_refresh_failure_keeps_only_safe_diagnostic(monkeypatch, reason):
+    db = await make_db()
+    queued = await jobs.enqueue(db, user=OWNER, order_number="123",
+                                operation="send_prepaid", request_id="diagnostic")
+    refresh = AsyncMock(return_value={"ok": False, "found": True,
+        "stage": "upsert_order", "reason": reason,
+        "error": "private-provider-payload", "exception_message": "private-token"})
+    sender = AsyncMock(side_effect=AssertionError("no provider write on failed refresh"))
+    monkeypatch.setattr(auto_send, "resync_single_order", refresh)
+    monkeypatch.setattr(auto_send, "manual_send_one", sender)
+    assert await jobs.run_once(db) is True
+    job = (await jobs.read_job(db, user=OWNER, job_id=queued["job"]["id"]))["job"]
+    assert job["status"] == "refused"
+    assert job["error"]["code"] == "manual_prewrite_salla_refresh_failed"
+    assert job["error"]["diagnostic"] == {"stage": "upsert_order", "reason": reason}
+    assert "private" not in str(job)
+    sender.assert_not_awaited()
+    assert await db.qoyod_manual_auto_quarantines.count_documents({}) == 0

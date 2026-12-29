@@ -634,6 +634,7 @@ async def _refresh_and_verify_salla_status(
                 "order_number": order_number,
                 "stage": refresh.get("stage"),
                 "error": refresh.get("error"),
+                "reason": refresh.get("reason"),
                 "needs_reauth": bool(refresh.get("needs_reauth")),
             },
         )

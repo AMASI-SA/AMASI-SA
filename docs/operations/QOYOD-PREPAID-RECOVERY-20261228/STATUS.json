@@ -1,0 +1,61 @@
+{
+  "task": "QOYOD-PREPAID-RECOVERY-20261228",
+  "state": "WIP_DIAGNOSTIC_TESTED_RECOVERY_EVIDENCE_PENDING",
+  "scope": "Prepaid-only invoice recovery, reconciliation of verified existing invoices; COD deferred; no reservation mutation, no blind replay.",
+  "repository": "AMASI-SA/AMASI-SA",
+  "branch": "codex/qoyod-prepaid-recovery-v5-20261228",
+  "base_deployment_commit": "ec1c0e62de825a292f2e156717ec5b3f61449630",
+  "live_source": "4fb5e383117cc812996ed129bccc3e4b3ae3670c",
+  "live_release": "rg5-9f2d58cb5537c50a21f570dca89de86c2590f81e4f3f0c5105867724a66168ad",
+  "protocol": 5,
+  "verification": [
+    "Mezan inventory status verified live identity exactly matches GitHub release intent at base commit.",
+    "Live exception filter showed three known-method non-COD rows; GET-only Salla comparisons matched paid totals and status for all three, but line items were not included in order details response.",
+    "Prior attempts on those three refused authoritative Salla refresh; no repeat attempted.",
+    "Historical 404 recovery displays 50/199 complete and 149 remaining; read-only audit initiated but UI reports active operation hold.",
+    "Release guard status read in independent terminal still waiting; no inactive result confirmed.",
+    "Live status: 591 held, 10 scheduled resync, 1 ready, 0 payment-verification holds; 601 from last saved reconciliation. No general cycle started.",
+    "Live exception list shows interruption requiring reference review for multiple known prepaid methods. Existing reference review UI only exposes candidates with a fresh complete, untruncated proof and no duplicate reference; backend repeats exact hold/run/lock checks.",
+    "One newly queued manual attempt returned existing invoice without duplicate creation on UI. Local read-only reconciliation did not yet show invoice or marker; do not assert complete or resend.",
+    "Earlier local diagnostic v5 intent freeze succeeded, but GitHub push demanded authentication and clean-clone rehearsal was interrupted by environment loss. Local temporary directories no longer exist. Current production branch is three commits ahead of old verified live deployment; live source remains unchanged."
+  ],
+  "diagnosis": [
+    "Reference review admission requires complete unexpired historical evidence, same owner, candidate and exact hold; execution repeats live Salla payment/accounting and Qoyod exact reference checks.",
+    "404 is not proof of absent invoice; do not relax expiry or replay unknown jobs.",
+    "Need stage-level sanitized diagnostics for Salla full refresh and exact reason before fixing; missing items in order details alone does not prove items endpoint failure."
+  ],
+  "changed_files": [
+    "docs/operations/QOYOD-PREPAID-RECOVERY-20261228/STATUS.json",
+    "backend/salla_integration/sync.py",
+    "backend/integrations/qoyod_manual/auto_send.py",
+    "backend/integrations/qoyod_manual/send_jobs.py",
+    "backend/tests/test_qoyod_manual_send_jobs.py"
+  ],
+  "tests": "PASS: isolated shared clone of exact remote checkpoint 2bcf3a7074893351f4f71ec00a82f07b5c1001c4, /root/.venv/bin/python -m pytest -q tests/test_qoyod_manual_send_jobs.py tests/test_qoyod_reference_review.py: 60 passed, 45 subtests passed, 1 existing deprecation warning, 1.86 s. No production DB or provider writes. Full v5 rehearsal not started.",
+  "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2624 (Draft, do not merge)",
+  "ci": "not_started",
+  "merge": "not_started",
+  "release_guard": "Read in restored Emergent VS Code /app: active false. /app HEAD 9849058d6adee3ccbc99c2e92decf06c365c263e; 17 unrelated working-tree changes; none touched.",
+  "deployment": "none by this task",
+  "production_changed": "no",
+  "next": "Wait for current scan completion before using prepaid-only filter and read-only interruption preview. Queue only exact demonstrated safe candidates, verify paid invoice and receipt; retain all other holds and COD. For code changes, first establish current production base and actual failing evidence, use isolated clean source and v5 A/B release after checks. Do not merge diagnostic-only PR into newer unrelated production source.",
+  "ledger": "Issue #1006 previously rejected comments due to limit; this task-specific WIP is remote checkpoint.",
+  "last_source_commit": "754b5b4dac4b8e9082ab05fdf84e5a75bec5f8e9",
+  "diagnostic_fix": "Preserve fixed Salla failure reason and stage through manual prepaid job refusal; whitelist fields only and never expose raw provider error. No change to financial gates or replay behavior. Added regression tests in project suite.",
+  "latest_review": {
+    "total": 199,
+    "confirmed_sent": 43,
+    "verified_after_interruption": 5,
+    "already_complete": 2,
+    "existing_invoice_rounding_unsettled": 4,
+    "ineligible_payment": 1,
+    "ineligible_status": 6,
+    "current_hold_outside_original_product_failure": 138,
+    "ready_to_resume": 0
+  },
+  "reconciliation": {
+    "prior_snapshot_unsent": 601,
+    "prior_snapshot_repair_markers": 0,
+    "fresh_full_scan": "New owner-authorized full scan started; still in progress. Old saved result remains visible. No new financial send in this checkpoint."
+  }
+}
