@@ -1,0 +1,77 @@
+{
+  "task_id": "AMASI-R1-NATIVE-ARRAY-SCOPE",
+  "state": "FRESH982_SOURCE_PURE46_AND_INDEPENDENT_REVIEW_CLOSED_NATIVE21_PENDING",
+  "recorded_utc": "2026-12-28T23:58:43.479167+00:00",
+  "branch": "codex/mezan-r1-native-array-scope",
+  "base": "982f3b7492ab8863963275a6c98ec95ba4b556cd",
+  "feature_origin": "Exact feature-only465..0b patch914ec42ae5d3a35c517e73d8baf5479b746e0291b36460d1defc2e8c94e65208 applied onto current982, preserving purchases/accounting/other production source. Old0b source/worktree unchanged.",
+  "scope": [
+    "backend/mezan_mcp/inventory_evidence_read.py",
+    "backend/mezan_mcp/inventory_read.py",
+    "backend/tests/test_mezan_mcp_inventory_snapshot.py"
+  ],
+  "behavior": "Optional inventory snapshot product_evidence reads bounded native headers in one snapshot and returns diagnostic scope with unknown quantities. A malformed first-level identity array intersecting a selected canonical key is ambiguous, preventing positive subset scope. Clearly unrelated products/variants/components and valid scalar aliases retain prior behavior.",
+  "actual_defect_evidence": "Prior Source0b CALL02 N01/N20PASS,N19FAIL,18NOT_RUN; original result/cleanup and reply-retention qualification remain at task checkpointf95591d48423b6c3be5c0d06bb6d80b896d7b158.",
+  "repair": "Only _item_relation differs from the original feature helper: first-level potential-key generator in early intersection test, non-None guard before membership; original scalar keys still feed later ambiguity checks. No new queries, SDK, values, costs, financial writes or authority.",
+  "source_records": [
+    {
+      "path": "backend/mezan_mcp/inventory_evidence_read.py",
+      "raw_bytes": 24242,
+      "raw_sha256": "88ed16e80380d1ec3ebe42e673689ad9622ccf9ffa2b8df59689d1db6e355805",
+      "LF_bytes": 23793,
+      "LF_sha256": "07ecfe09a96929623e8233ec61762cdac65e8f0c9dc1fee8669b14673220e93b"
+    },
+    {
+      "path": "backend/mezan_mcp/inventory_read.py",
+      "raw_bytes": 26356,
+      "raw_sha256": "5cf24a2b38f07fc9d9c571a3e93896dfd55c22fa50011e2ede8f004e8c2760b6",
+      "LF_bytes": 25900,
+      "LF_sha256": "b95d89a06e979282ef44f79af5c4e7bcce4e6010c0b528e6e20b8d7c035ef99a"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_inventory_snapshot.py",
+      "raw_bytes": 37130,
+      "raw_sha256": "48bd89aafbf469c4dd07afc685cbd1461748a99009b02182053ac653335c4a14",
+      "LF_bytes": 36520,
+      "LF_sha256": "187ead59a371d9bc437942f3423b6df5ef15ef73eaa16a24011a11bad8dbc682"
+    }
+  ],
+  "writer_report_sha256": "30ae284237e24d72c5d5d4bb552df0ca2d0cea2693d252fea1bb9395f96b3628",
+  "pure_validation": {
+    "setup_failures01_to04_retained": "Environment/observer failures, not product RED. Exact HEAD dependencies hydrated without application execution.",
+    "genuine_RED05": "5FAIL41PASS/0ERROR/SKIP; exact original Source behavior before patch.",
+    "same46_GREEN": "46PASS/0FAIL/ERROR/SKIP;3original native cases deselected.",
+    "Root_independent_run": {
+      "exit": 0,
+      "JUnit": {
+        "tests": 46,
+        "failures": 0,
+        "errors": 0,
+        "skipped": 0
+      },
+      "source_unchanged": true,
+      "refusals": 0,
+      "client_constructor_attempts": 0,
+      "seconds": 9.520553300040774,
+      "stdout_sha256": "0aca142375be059e41b327bc0d8f545dc2c3431d31ed97992101a37d2442a432",
+      "XML_sha256": "8b0a13c8fbbe73c8e33ce0d0baf56dcfdb0e72adf3a9b37bdc30281ce287d5a4",
+      "same46_not_additive92_unique_tests": true
+    },
+    "ordinary_event_loop_bootstrap_before_guards": true,
+    "actual_package_gateway_imports_preserved": true
+  },
+  "independent_semantic_review": {
+    "verdict": "QUALIFIED_INDEPENDENT_R1_ARRAY_SCOPE_SOURCE_REVIEW_PASS_NO_MATERIAL_FINDING_NATIVE21_NOT_RUN",
+    "sha256": "868c44260469317faa55c2c15fdf52ce680e4b26d0c25a1d7b54d03ecfe5da4b"
+  },
+  "limits": [
+    "Pure FakeDB/selector proof; no current-source native21 result yet.",
+    "Original native Mongo cases were deselected locally, not passed or silently skipped.",
+    "Source/header diagnostic completeness does not compute or certify quantities/cost/valuation/full inventory coverage.",
+    "One preexisting multipart warning retained.",
+    "Old N19 full decoded Mongo reply was not retained; callback summary/probe/Source return are separate qualified evidence.",
+    "No production publish, guard, provider, financial, stock, worker, memory or advertising activation."
+  ],
+  "production_changed": false,
+  "next_safe_action": "Push/freshly confirm source checkpoint. Freeze source HEAD/tree/parent and actual code/hash bindings; metadata-only harness/plan/manifest/controller/decision successors with a new unused owned namespace; independent review and Root checkpoint/RUN before one full21 native attempt. Do not retry old CALL02 or reuse its service."
+}
