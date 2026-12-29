@@ -1,5 +1,5 @@
 {
-  "state": "ACTUAL_CI_RUN_COMPLETED_SUCCESS_METADATA_ONLY_RAW_AND_PEER_ACCEPTANCE_PENDING",
+  "state": "QUALIFIED_ACTUAL_NATIVE_CI_ACCEPTED_B_PLUS_PINNED_PATCH_ONLY",
   "run_id": 52488949567,
   "attempt": 1,
   "workflow_id": 472741559,
@@ -11,8 +11,9 @@
   "governed_trigger_ledger": 8180568234,
   "subject_B": "3b593eebec4aa0a82a02992320ff2f053967c40b",
   "same6_reviewed_files_workflow_driver": true,
-  "actual_test_results": "NOT_ACCEPTED_FROM_METADATA; Meta collecting original logs/XML/source/guard/cleanup packet, Shared independent reviewer.",
+  "actual_test_results": "Intended1F RED,69GREEN with4native0FES; original raw, source/oracle/ownedcleanup independently accepted.",
   "original_absent_first_trigger_cause": "NOT_ESTABLISHED; later started after distinct marker event, no causal reconstruction.",
   "owner2637_answer_received": false,
-  "production_changed": false
+  "production_changed": false,
+  "actual_acceptance": "CI-ACTUAL-ACCEPTANCE-01.json"
 }

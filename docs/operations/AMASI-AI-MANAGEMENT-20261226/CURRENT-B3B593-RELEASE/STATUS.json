@@ -35,7 +35,7 @@
   "preservation": "SourceA retains all12 stock records including oldintent; B retains all11 stockruntime/test plus all16 reviewedSource records, and every A blob except intentionally updatedintent. Oldintent is replaced only by governed currentcandidate, not claimed byte-preserved inB.",
   "source_CI_and_candidate_acceptance": "Source23CI/fullpeer8d7, currentG47native16/nine/protocol29/parallel, candidateDATA26da and independent composition/semantic proofs remain historicalSourceA acceptance. No currentB CI/Host/package/native acceptance from them.",
   "full_local_NTFS_loader_claim": false,
-  "current_B_CI": "CLOSED_QUALIFIED_PASS:24workflows=23success/CreatorSkip,54jobs=48success6skip,55checks=49success6skip. Independent currentB report15635513â€¦; historical SourceA is separate.",
+  "current_B_CI": "CLOSED_QUALIFIED_PASS:24workflows=23success/CreatorSkip,54jobs=48success6skip,55checks=49success6skip. Independent currentB report15635513أ¢â‚¬آ¦; historical SourceA is separate.",
   "native_preparation": {
     "state": "NATIVE_BOOTSTRAP_AND_OUTER_PEER_PASS_PUBLIC_RECOVERY_CODE_NOT_RUN_CARRIER_PREPARATION_ONLY",
     "A": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
@@ -506,7 +506,7 @@
     "AI_baseline_calls3": true,
     "stager_and_R2_patch": "D-only work in progress, no Main/SourceB execution or edits"
   },
-  "current_B_Host": "CLOSED_QUALIFIED_PASS:both actualHost20/24 currentB artifacts/routes; independent9496e06eâ€¦; raw HTTP body/header and fullphysicalpackage listings not supplied.",
+  "current_B_Host": "CLOSED_QUALIFIED_PASS:both actualHost20/24 currentB artifacts/routes; independent9496e06eأ¢â‚¬آ¦; raw HTTP body/header and fullphysicalpackage listings not supplied.",
   "current_B_native": "CLOSED_QUALIFIED_PASS:exact Native2 packet4d64/f807 plus directRoot87d751; all396equalcurrentHosts; notCloud/deployment.",
   "independent_operator_and_R2_preparation": {
     "stager02": "CURRENT-B3B593-RELEASE/MAIN-STAGING/STATUS.json",
@@ -527,6 +527,13 @@
     "R2_CI": "R2-SNAP-NATIVE501-INPUTS/CI-RUN-01.json",
     "R2_CI_state": "METADATA_SUCCESS_RAW_PEER_PENDING",
     "owner2637_answer_received": false,
+    "production_changed": false
+  },
+  "latest_independent_execution_27": {
+    "R2_actual_acceptance": "R2-SNAP-NATIVE501-INPUTS/CI-ACTUAL-ACCEPTANCE-01.json",
+    "state": "QUALIFIED_B_PLUS_PATCH_NATIVE69P4NATIVE0SKIP",
+    "owner2637_answer_received": false,
+    "current_release_A_B_J_changed": false,
     "production_changed": false
   }
 }

@@ -1,5 +1,5 @@
 {
-  "state": "SEPARATE_R2_UNIT_STATIC_QUALIFIED_ACTUAL_CI_METADATA_SUCCESS_RAW_PEER_PENDING",
+  "state": "SEPARATE_R2_SNAP_CATALOGUE_PATCH_QUALIFIED_ACTUAL_NATIVE_CI_NOT_RELEASE_OR_ACTIVATION",
   "base_B": "3b593eebec4aa0a82a02992320ff2f053967c40b",
   "base_marketing_blob": "459172d2e124d60bbefe5ea38279ce01549c8a88",
   "runtime_candidate_sha256": "668a91eb817093f18c0c019b58ad846f1a93459d4ee85b711e06b320ff49f437",
@@ -47,7 +47,7 @@
   "native_successor02": {
     "test_only_append": "ONE new native501 public-caller test; full candidate source packet pinned above. Original unit patch/report remain immutable.",
     "new_case": "test_snap_budget_501_native_snapshot_via_public_caller",
-    "native1_case_actual_execution": "NOT_RUN",
+    "native1_case_actual_execution": "Current actual native501 RED/GREEN accepted with original public caller/RS evidence, scope qualifications preserved.",
     "prior3Native": "Adjacent compatibility only; did not cover new501 branch.",
     "actual_future_subject": "Exact baseB + pinned test overlay and seven-line product delta, not unmodifiedB or current deployment."
   },
@@ -61,10 +61,11 @@
     "D_free_bytes": 309426528256,
     "mongod_on_PATH_or_standard_ProgramFiles_candidates": false
   },
-  "CI_preparation": "Reviewed CI02 exact6 files normally pushed by governed marker-only trigger; run52488949567/attempt1 metadata success. Original raw/native/cleanup and independent actual acceptance pending. No rerun/dispatch.",
+  "CI_preparation": "Completed once run52488949567/attempt1, intended RED then69GREEN/four native0skip, raw and independently qualified.",
   "frozen_current_release_A_B_changed": false,
   "owner2637_question_answer_received": false,
   "production_changed": false,
-  "next_safe_action": "Review native test addendum and exact CI workflow/driver, push only task-scoped test workflow after review and collect actual native results. Do not borrow unit/static evidence as native/production or alter current2637 A/B. Integrate any final R2 source later onto actual approved production ancestry before a new governed release.",
-  "CI_actual_record": "CI-RUN-01.json"
+  "next_safe_action": "After actual approved current production normalmerge D is known, create a fresh source change on that ancestry using existing7line product delta and exact test candidate. Review/run required new-source checks and govern a fresh intent; never merge the diagnostic-control branch or old B intent blindly into production.",
+  "CI_actual_record": "CI-RUN-01.json",
+  "CI_actual_acceptance": "CI-ACTUAL-ACCEPTANCE-01.json"
 }
