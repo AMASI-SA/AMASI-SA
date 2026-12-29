@@ -1,0 +1,66 @@
+{
+  "state": "ROOT_AUTHORIZES_ONE_SYNTHETIC_LINUX_HELPER_FIXTURE_AFTER_FRESH_GATES_NOT_RUN",
+  "scope": "Nine groups on unique owned synthetic tmp files only; never actual old leaf or operator main/gates/preflight/execute/inventory.",
+  "inputs": [
+    {
+      "path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/CURRENT-B3B593-RELEASE/MAIN-STAGING/COLD-RELOCATION-INPUTS/RELOCATE-OLD-DATEFNS-01.py",
+      "bytes": 31116,
+      "sha256": "d70b629bcfc6cffe1328127315c755a4e2af67b647b5ff6d0f928f1a9c075880"
+    },
+    {
+      "path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/CURRENT-B3B593-RELEASE/MAIN-STAGING/COLD-RELOCATION-INPUTS/ARCHIVE-COMMON-02.py",
+      "bytes": 20722,
+      "sha256": "8447747ccb95acb6bb73108f81aab98df5c38b340c4d83e82a14655280303e69"
+    },
+    {
+      "path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/CURRENT-B3B593-RELEASE/MAIN-STAGING/COLD-RELOCATION-INPUTS/POSIX-RELOCATION-FIXTURE-01.py",
+      "bytes": 19249,
+      "sha256": "6fd76ff2efd20114103f518741531b15819c52433e78bacfbb237b1a16b3c949"
+    }
+  ],
+  "operator_non_author_reviews": [
+    "83840b29cb553c4218412bcc87f2f53d8f2500345cb49b67c78e99d9b05c3904",
+    "f3d0aa3a15b00d1cfb7660c7fb285a353f4d5e63b68b33b96aa433338bdfd207"
+  ],
+  "fixture_non_author_review": "dad9a958af7ae6c52acfa3c109b1869d5c47a644f13aaae62d91c7d2272c5cf0",
+  "Root_review": "Root read all frozen operator/companion reused gates, full fixture and both contracts. No material finding; fixture Path/FD profile+audit confines mutations to fresh tmp, exact code/FD checks for ctypes rename, independent full metadata/body oracle and first-failure retention. Not a syscall sandbox.",
+  "actual_carrier": "/tmp/amasi-relocation-input-hgqlvrcn",
+  "input_preparation_sha256": "95169b968259f3bb2ee40b7b0b30d32e59db4a91e1e01dc4508b41ca5b953fea",
+  "uploaded_three_file_receipt_sha256": "d1d34b52785dd0f817f57d3a295c3aabe52cc9fedf76ba11f7c3af402a904e8c",
+  "uploaded_files_witness": "Root Chrome Code upload and actual Linux realpath/UID0/regular/singlelink/length/SHA verified. Carrier0700 directly under/tmp/dev66305; sourceappdev66347. No target invocation yet.",
+  "argv": [
+    "python3",
+    "-B",
+    "/tmp/amasi-relocation-input-hgqlvrcn/POSIX-RELOCATION-FIXTURE-01.py",
+    "--run",
+    "--operator",
+    "/tmp/amasi-relocation-input-hgqlvrcn/RELOCATE-OLD-DATEFNS-01.py"
+  ],
+  "Root_decision": "After normal push/ref/exactrecord readback and ledger, Root alone may invoke this exact argv ONCE. Fresh original three entrypoint pins, correct active=false/no incomplete lease, branchJ/trackedclean/freshoriginJ and all three uploaded hashes must pass again immediately before launch.",
+  "capture": "Exclusive raw stdout/stderr opened before Popen, immutable consumed record before invocation, original exit/pid/timeout/error preserved. At most180s direct-child observation; no automatic retry, cleanup, source relocation or caller failure normalization.",
+  "acceptance": "Original childexit0 plus complete nine PASS/no forbidden attempt/profile restored/original RESULT, full raw control/copy/journal custody and independent actual review. If unexpected failure, retain and mark remaining NOT_RUN; no rerun merely to obtain green.",
+  "cases": [
+    "full restore/delete/copy closure",
+    "occupied NOREPLACE",
+    "original name reappearance",
+    "original parent replacement",
+    "file mutation",
+    "alias/symlink",
+    "actual xattr refusal",
+    "unexpected restored entry",
+    "journal failure after one unlink and no partial return"
+  ],
+  "limits": [
+    "Only helper function filesystem fixture; no main exception integration or current app filesystem/adoption/capacity proof.",
+    "Synthetic root/tmp filesystem is distinct fromapp, no cross-deviceatomic or global/openFD writer-exclusion proof.",
+    "Actual old cache relocation requires a separate Root decision after accepted actual fixture and fresh live preservation gates.",
+    "No Mainstage, release lease/prepare/publish/activation/business write authorized."
+  ],
+  "original_probe_invocations": 0,
+  "actual_relocation_invocations": 0,
+  "space_freed": 0,
+  "latest_app_free_observation": 23826432,
+  "Main_stager_required_free": 40079360,
+  "owner2637_answer_received": false,
+  "production_changed": false
+}

@@ -36,7 +36,7 @@
     "old_point_in_time_free": 35217408,
     "old_snapshot_fits": false,
     "no_gate_lowering_or_cleanup": true,
-    "latest_archived_app_free_bytes": 25186304,
+    "latest_archived_app_free_bytes": 23826432,
     "latest_archived_snapshot_fits": false
   },
   "execution": {
@@ -46,11 +46,12 @@
     "actual_D": null,
     "original_materialize_verify_prepare": "NOT_RUN"
   },
-  "next_safe_action": "Prepare/review a separate reversible cold-leaf relocation program and synthetic Linux filesystem fixture before any actual removal decision. Keep exact owner #2637 approval pending, current frozen A/B/J intact, Native2 fixedTAR untouched and current40,079,360B stager floor. Continue R4 public task-to-memory gap oracle.",
+  "next_safe_action": "Root-only one synthetic/tmp POSIX fixture after exact pushed/read/logged decision and fresh original gates; no actual relocation until original results/custody/independent acceptance and a new separate decision.",
   "actual_FS_acceptance": "FS-PROBE-ACTUAL-ACCEPTANCE-01.json",
   "space_readiness_record": "SPACE-READINESS-01.json",
   "archive_only_decision": "ARCHIVE-ONLY-DECISION-02.json",
   "archive_only_state": "QUALIFIED_ACTUAL_ARCHIVE_ONLY_PASS_DURABLE_D_ROOT_AND_INDEPENDENT_REVIEW_NO_RELOCATION_AUTHORITY",
   "archive_actual_custody": "ARCHIVE-ACTUAL-CUSTODY-01.json",
-  "archive_actual_acceptance": "ARCHIVE-ACTUAL-ACCEPTANCE-01.json"
+  "archive_actual_acceptance": "ARCHIVE-ACTUAL-ACCEPTANCE-01.json",
+  "cold_relocation_preparation": "COLD-RELOCATION-INPUTS/STATUS.json"
 }

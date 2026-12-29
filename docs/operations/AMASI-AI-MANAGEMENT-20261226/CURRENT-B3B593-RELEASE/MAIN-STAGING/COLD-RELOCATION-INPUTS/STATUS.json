@@ -1,0 +1,25 @@
+{
+  "state": "STATIC_PREPARATION_PASS_UPLOADED_ONE_FIXTURE_DECISION_NO_RELOCATION_AUTHORITY",
+  "decision": "PROBE-DECISION-01.json",
+  "inputs": [
+    {
+      "path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/CURRENT-B3B593-RELEASE/MAIN-STAGING/COLD-RELOCATION-INPUTS/RELOCATE-OLD-DATEFNS-01.py",
+      "bytes": 31116,
+      "sha256": "d70b629bcfc6cffe1328127315c755a4e2af67b647b5ff6d0f928f1a9c075880"
+    },
+    {
+      "path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/CURRENT-B3B593-RELEASE/MAIN-STAGING/COLD-RELOCATION-INPUTS/ARCHIVE-COMMON-02.py",
+      "bytes": 20722,
+      "sha256": "8447747ccb95acb6bb73108f81aab98df5c38b340c4d83e82a14655280303e69"
+    },
+    {
+      "path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/CURRENT-B3B593-RELEASE/MAIN-STAGING/COLD-RELOCATION-INPUTS/POSIX-RELOCATION-FIXTURE-01.py",
+      "bytes": 19249,
+      "sha256": "6fd76ff2efd20114103f518741531b15819c52433e78bacfbb237b1a16b3c949"
+    }
+  ],
+  "fixture_runs": 0,
+  "actual_relocation_runs": 0,
+  "space_freed": 0,
+  "next": "Read back/ledger decision, then Root fresh original gates and one exact synthetic probe. Independent actual closure required before separate actual relocation decision."
+}

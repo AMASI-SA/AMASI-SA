@@ -2387,7 +2387,7 @@
     }
   },
   "current_blockers": [
-    "Exact #2637 owner publication answer pending. Current Main app space last25186304B vs40079360B policy; one original old-dependency archive/D backup/full5337 closure independently accepted. No bytes freed/removal authority. Separate reversible cold-leaf relocation preparation/tests/review pending. Future R2 native69P and R6 fixture55P/17matrix accepted within scope, not runtime-integrated. Frozen A/B/J unchanged.",
+    "Exact #2637 owner publication answer pending. App last23826432B vs40079360B stager policy. Actual old-dependency archive/D backup independently accepted; relocation operator and synthetic fixture statically reviewed/pushed, only one fixture decision prepared, actual relocation0/spacefreed0. Future R2/R6/R4 fixes qualified within stated native/unit/static scopes, not integrated. Frozen A/B/J unchanged.",
     "Complete financial cost/profit coverage, physical quantities/valuation, production cold-read under2s and actual combined15000SAR delivery protection remain unproven.",
     "Frozen current A/B/#2637 are prepared; separate owner approval and actualD/source/space gates remain required. R2/R6 future runtime patches are not integrated. Advertising/worker/memory activation stays outside the current release."
   ],
@@ -9763,12 +9763,13 @@
   },
   "R4_current_source_audit": {
     "record": "R4-TASK-MEMORY-LINK-INPUTS/STATUS.json",
-    "state": "FUTURE_INPUT_ROOT_STATIC_AND_ORIGINAL_DATA_VERIFIED_R11_SEMANTIC_REVIEW_PENDING",
+    "state": "QUALIFIED_FUTURE_INPUT_NOT_INTEGRATED_OR_ACTIVATED",
     "passed": 81,
     "native_skipped": 61,
     "Root_review_sha256": "238ac14cbf9149dfcf23e68643c51ee53d17958c75d56a3fda10f78819811840",
     "runtime_integration": false,
-    "activation": false
+    "activation": false,
+    "non_author_semantic_sha256": "3afeed9371756bb2c982f4961c4a481f44e756450ae7819a821530c7dfa40f2e"
   },
   "latest_independent_acceptance_31": {
     "archive_record": "CURRENT-B3B593-RELEASE/MAIN-STAGING/ARCHIVE-ACTUAL-ACCEPTANCE-01.json",
@@ -9780,5 +9781,11 @@
     "owner2637_answer_received": false,
     "production_changed": false
   },
-  "cold_leaf_relocation_preparation": "R11 operator core and independent Shared Linux synthetic fixture being frozen/reviewed; no actual relocation/probe run decision yet, no app bytes freed."
+  "cold_leaf_relocation_preparation": {
+    "record": "CURRENT-B3B593-RELEASE/MAIN-STAGING/COLD-RELOCATION-INPUTS/STATUS.json",
+    "fixture_decision": "CURRENT-B3B593-RELEASE/MAIN-STAGING/COLD-RELOCATION-INPUTS/PROBE-DECISION-01.json",
+    "fixture_runs": 0,
+    "relocation_runs": 0,
+    "space_freed": 0
+  }
 }
