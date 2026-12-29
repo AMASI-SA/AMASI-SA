@@ -1,0 +1,82 @@
+{
+  "scope": "Three bounded existing-runtime MCP reads, not B acceptance, global process inspection or worker activation",
+  "invocations": 3,
+  "arguments": {
+    "schedules": {
+      "limit": 7,
+      "offset": 0
+    },
+    "tasks": {
+      "limit": 3,
+      "offset": 0
+    },
+    "team": {
+      "limit": 3,
+      "offset": 0
+    }
+  },
+  "observations": [
+    {
+      "tool": "SCHEDULES",
+      "read_only": true,
+      "release": {
+        "source_git_sha": "d750e0a5219970a9efe1a346055e4a9a14e683c3",
+        "release_id": "rg5-c30d1c00aa8934f0ddeaf7236ebdeaa527c121d6b4d290563f544fa2fb6bd75e",
+        "protocol_version": 5,
+        "verified_identity_available": true,
+        "boot_started_at": "2026-12-29T07:01:29.731017+00:00"
+      },
+      "worker_enabled": false,
+      "returned_rows": 0,
+      "next_offset": null,
+      "states": {},
+      "permission_changed": false,
+      "accounting_changed": false,
+      "provider_changed": false
+    },
+    {
+      "tool": "TASKS",
+      "read_only": true,
+      "release": {
+        "source_git_sha": "d750e0a5219970a9efe1a346055e4a9a14e683c3",
+        "release_id": "rg5-c30d1c00aa8934f0ddeaf7236ebdeaa527c121d6b4d290563f544fa2fb6bd75e",
+        "protocol_version": 5,
+        "verified_identity_available": true,
+        "boot_started_at": "2026-12-29T07:01:29.731017+00:00"
+      },
+      "worker_enabled": false,
+      "returned_rows": 0,
+      "next_offset": null,
+      "states": {},
+      "permission_changed": false,
+      "accounting_changed": false,
+      "provider_changed": false
+    },
+    {
+      "tool": "TEAM",
+      "read_only": true,
+      "release": {
+        "source_git_sha": "d750e0a5219970a9efe1a346055e4a9a14e683c3",
+        "release_id": "rg5-c30d1c00aa8934f0ddeaf7236ebdeaa527c121d6b4d290563f544fa2fb6bd75e",
+        "protocol_version": 5,
+        "verified_identity_available": true,
+        "boot_started_at": "2026-12-29T07:01:29.731017+00:00"
+      },
+      "returned_rows": 0,
+      "next_offset": null,
+      "states": {},
+      "native_execution_rows": 3,
+      "native_next_offset": null,
+      "causal_profit_effect_proven": false,
+      "permission_changed": false,
+      "accounting_changed": false,
+      "provider_changed": false
+    }
+  ],
+  "interpretation": "Existing runtime declares worker_enabled=false in schedules and tasks, each returns empty list and next_offset=null; team records empty and three existing native executions are returned, not new executions or causal profit proof. This observes stored native state only. Does not create, activate or dispatch a schedule or share execution authority.",
+  "old_runtime_not_current_B": true,
+  "all_requested_operations_read_only": true,
+  "provider_financial_or_model_actions_requested": false,
+  "raw_files": "SCHEDULES.json,TASKS.json,TEAM.json private D; visible MCP content normalized JSON, not raw HTTP",
+  "next_step": "Reuse existing seven plan templates and durable task/memory engine; validate activation prerequisites and exact owner UI policy in its later scope. Current publication2637 excludes worker/memory activation."
+}

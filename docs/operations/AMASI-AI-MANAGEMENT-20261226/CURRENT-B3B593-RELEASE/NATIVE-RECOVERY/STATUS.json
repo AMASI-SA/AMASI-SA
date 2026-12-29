@@ -243,5 +243,18 @@
     },
     "current_B_native_rehearsal": "QUALIFIED_PASS_NOT_DEPLOYMENT",
     "new_owner_publication_authority": false
+  },
+  "owner_2637_question": {
+    "sent": true,
+    "answer_received": false,
+    "publication_authority": false,
+    "record": "CURRENT-B3B593-RELEASE/INDEPENDENT-PREPARATION/STATUS.json"
+  },
+  "independent_preparation": {
+    "record": "CURRENT-B3B593-RELEASE/INDEPENDENT-PREPARATION/STATUS.json",
+    "post_publication_QA_prepared_actual_calls0": true,
+    "budget_baseline_calls1": true,
+    "AI_baseline_calls3": true,
+    "stager_and_R2_patch": "D-only work in progress, no Main/SourceB execution or edits"
   }
 }

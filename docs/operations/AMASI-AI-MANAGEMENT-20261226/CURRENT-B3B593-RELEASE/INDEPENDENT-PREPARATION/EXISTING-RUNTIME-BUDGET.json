@@ -1,0 +1,103 @@
+{
+  "scope": "One existing-runtime read-only budget-monitor response; not current-B or enforcement acceptance",
+  "invocations": 1,
+  "source_generated_at": "2026-12-29T07:35:17.239165+00:00",
+  "release": {
+    "source_git_sha": "d750e0a5219970a9efe1a346055e4a9a14e683c3",
+    "release_id": "rg5-c30d1c00aa8934f0ddeaf7236ebdeaa527c121d6b4d290563f544fa2fb6bd75e",
+    "protocol_version": 5,
+    "verified_identity_available": true,
+    "boot_started_at": "2026-12-29T07:01:29.731017+00:00"
+  },
+  "read_only": true,
+  "complete": false,
+  "unknown_is_zero": false,
+  "automatic_spend_enforcement": false,
+  "approved_daily_cap_sar": 15000,
+  "accounts_by_platform": {
+    "snapchat": {
+      "accounts": 9,
+      "complete": false,
+      "gap_counts": {
+        "hour_missing": 9,
+        "source_stale_or_timestamp_missing": 9
+      }
+    },
+    "tiktok": {
+      "accounts": 5,
+      "complete": false,
+      "gap_counts": {
+        "source_stale_or_timestamp_missing": 4,
+        "spend_missing": 4
+      }
+    },
+    "meta": {
+      "accounts": 2,
+      "complete": false,
+      "gap_counts": {
+        "hour_missing": 1,
+        "source_stale_or_timestamp_missing": 1
+      }
+    },
+    "google": {
+      "accounts": 3,
+      "complete": false,
+      "gap_counts": {
+        "hour_missing": 2,
+        "source_stale_or_timestamp_missing": 2
+      }
+    }
+  },
+  "budget_catalogue_complete": false,
+  "budget_gap_counts": {
+    "google:saved_budget_catalogue_unavailable": {
+      "rows": 3,
+      "unique_accounts": 3
+    },
+    "meta:saved_budget_catalogue_unavailable": {
+      "rows": 1,
+      "unique_accounts": 1
+    },
+    "snapchat:saved_budget_catalogue_unavailable": {
+      "rows": 7,
+      "unique_accounts": 7
+    },
+    "snapchat:saved_native_budget_value_unproven": {
+      "rows": 72,
+      "unique_accounts": 1
+    },
+    "snapchat:saved_budget_catalogue_capacity": {
+      "rows": 1,
+      "unique_accounts": 1
+    },
+    "tiktok:saved_budget_catalogue_unavailable": {
+      "rows": 2,
+      "unique_accounts": 2
+    }
+  },
+  "source_contract": {
+    "accounts": "mezan_integration_accounts_v2",
+    "hourly": [
+      "mezan_ads_platform_hourly_v2",
+      "mezan_snapchat_hourly_facts_v2"
+    ],
+    "fx": "mezan_ad_account_cost_settings_v2"
+  },
+  "source_read_budget": {
+    "bytes": 719526,
+    "rows": 885,
+    "maximum_bytes": 16777216
+  },
+  "marketing_source_git_blob_current_B_and_existing_runtime": "459172d2e124d60bbefe5ea38279ce01549c8a88",
+  "actual_capacity_witness": {
+    "reason": "saved_budget_catalogue_capacity",
+    "source_limit": 500,
+    "observed_rows": 501,
+    "platform": "snapchat",
+    "account_id_omitted": true
+  },
+  "interpretation": "All four platforms incomplete. Missing or stale hourly spend and incomplete budget catalogues are real existing-runtime gaps, not zero spend. Individual nested/lifetime settings are not complete commitment or lag evidence. Current-B marketing reader has identical Git blob; no B runtime or new hard-cap acceptance follows.",
+  "next_scope": "Independent R2 bounded catalogue-capacity reproduction and smallest safe separate patch, with synthetic fixtures and existing read/response budgets. Frozen release2637 unchanged; owner approval pending.",
+  "private_raw": "TOOL-RESPONSE.json; retained visible MCP content only, not raw HTTP or metadata secrets",
+  "live_writes_or_provider_refresh_or_worker_activation": false
+}
