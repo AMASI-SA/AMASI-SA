@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "NATIVE_BOOTSTRAP_AND_OUTER_PEER_PASS_PUBLIC_RECOVERY_CODE_NOT_RUN_CARRIER_PREPARATION_ONLY",
+  "status": "ROOT_ONE_NATIVE_ATTEMPT_DECISION_PENDING_FRESH_CODE_GATES_NOT_RUN",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
@@ -146,7 +146,7 @@
     "Net profit, valuation, productionPERF1 under2s, hardSAR15000 delivery cap and continuous ChatGPT execution remain uncertified.",
     "New B095 publication/merge and worker/ad/owner-plan activation are not authorized."
   ],
-  "next_safe_action": "Read back/ledger this native-input checkpoint. Root may prepare only the UI inputcarrier after fresh originalinactiveguard, obtain exactobservedtmp path and uploaded bytes witnesses; no Bootstrap/outer/native start yet. Then checkpoint an explicit Root-run decision with exactargv/pins and actualcarrier review before one capturednative launch. Continue independentfullBCI closure. New publication approval remains separate.",
+  "next_safe_action": "Read back and log checkpoint; fresh original Code guard and source gates, then the exact single native attempt. Collect owned outputs, compare current B Host records and obtain independent actual-evidence review before a concrete owner publication approval request.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2607",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "98d7bfc2f300619d0a0b743f4ac3f769f0694ae5",
@@ -309,7 +309,7 @@
     "v5_release_readiness": "BLOCKED WIP lineage contains inherited intent merge; final source A requires a clean reviewed lineage from current production with task delta excluding inherited intent",
     "dashboard_runtime_gate": "FAILURE historical JSON metadata mismatch; baseline under independent verification; no golden update or gate waiver"
   },
-  "current_checkpoint": "NATIVE_BOOTSTRAP_AND_OUTER_PEER_PASS_PUBLIC_RECOVERY_CODE_NOT_RUN_CARRIER_PREPARATION_ONLY",
+  "current_checkpoint": "ROOT_ONE_NATIVE_ATTEMPT_DECISION_PENDING_FRESH_CODE_GATES_NOT_RUN",
   "production_git_update_observed": {
     "head": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
     "preserve_changes": [
@@ -2387,7 +2387,7 @@
     }
   },
   "current_blockers": [
-    "CurrentB alloriginalworkflow terminals and actualHost20/24 artifacts passed within scopes; independent fullBCI review and real isolatedCodeLinux rehearsal still pending. Nativeinputcarrier/Root-run decision not yet created; publication not approved.",
+    "CurrentB CI and Host reviews closed qualified PASS. One actual native Code rehearsal pending; fresh source/guard gates mandatory. No new owner publication approval.",
     "Complete financial cost/profit coverage, physical quantities/valuation, production cold-read under2s and actual combined15000SAR delivery protection remain unproven.",
     "No new release publication approval or intent-only B; advertising/worker/memory activation remains outside this source work."
   ],
@@ -9315,5 +9315,61 @@
     "production_changed": false,
     "new_publication_authority_lease_or_business_write": false,
     "next_safe_action": "Read back/ledger this native-input checkpoint. Root may prepare only the UI inputcarrier after fresh originalinactiveguard, obtain exactobservedtmp path and uploaded bytes witnesses; no Bootstrap/outer/native start yet. Then checkpoint an explicit Root-run decision with exactargv/pins and actualcarrier review before one capturednative launch. Continue independentfullBCI closure. New publication approval remains separate."
+  },
+  "native_start_decision": {
+    "state": "ROOT_ONE_NATIVE_ATTEMPT_DECISION_PENDING_FRESH_CODE_GATES_NOT_RUN",
+    "A": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
+    "J": "0c42a172cc85eda26e1781b50dbaebfd19d5176d",
+    "B": "3b593eebec4aa0a82a02992320ff2f053967c40b",
+    "RG": "rg5-aaa12e7b07837829e465e6ac0b8bbb4cef19bfcccd135a8474141e7cea5a286c",
+    "candidate_sha256": "e30a67d96eb0eae266be8794c5e8e8527db3bee107603b2141011959ad440c21",
+    "fixed_helper_commit": "28a366c8a1107b64531d96055e33a99340d7ca73",
+    "independent_report_sha256": {
+      "actual_B_freeze": "bad57c5cc7d37b489d57e1833892ac5f61734fc1780eea047a99dba7a44076f0",
+      "actual_B_CI": "15635513e1e841fc3fa08d72208fbb9ee724c835c5cc3e2a74a1b6e26de50133",
+      "actual_B_Host": "9496e06e1190dc35c831b360a14a7e6c0a9dbbc9769b79c76f278dd041e54b4d",
+      "bootstrap_outer_static": "f07f3c2fed51184f09ab1e143e94cb0dcee65b759337ff45c328aae6cde8094e",
+      "UI_carrier_interface": "ed8a6d0db67578ab7b59c4ab73838aa11a3081df992570906976acc55d3ec75c",
+      "final_carrier_argv": "947de047cfe85dbf3449c77733e9168535721cf30853eaf0d7a275e504d44e3d"
+    },
+    "Root_UI_observations": {
+      "owned_input_directory": "/tmp/amasi-b0d0-b3b-bootstrap-wyvaznd1",
+      "carrier": "Chrome Code Explorer filechooser upload, one operation, two files",
+      "bootstrap": {
+        "bytes": 11653,
+        "sha256": "af2795fe68723e5810bc2896cf3af613e045cc7844142304dffe3c3e930d0c3c"
+      },
+      "outer": {
+        "bytes": 6158,
+        "sha256": "c36adff43a8713cb853c1768e5a6dd4d93f6996e61a3fa7b3a758f37f823939d"
+      },
+      "resolved_tmp_parent_and_all_nonsymlink": true,
+      "prior_launch_and_outer_roots": [],
+      "Code_CARRIER_PREPARATION_and_VERIFICATION_json_written": true,
+      "Main_head": "0c42a172cc85eda26e1781b50dbaebfd19d5176d",
+      "branch": "hotfix/prod-snap-meta-final",
+      "tracked_changes": 0,
+      "original_guard_active": false,
+      "host_node": "24.19.0",
+      "host_yarn": "1.22.22",
+      "python": "3.11.18",
+      "qualification": "Root terminal/UI observation, no downloaded receipt or independent remote filesystem witness. Upload listing was asynchronous and stale refresh refused; fresh listing and exact-byte hash verification succeeded without another upload or run."
+    },
+    "cwd": "/app",
+    "exact_argv": [
+      "python3",
+      "-B",
+      "/tmp/amasi-b0d0-b3b-bootstrap-wyvaznd1/OUTER-CAPTURE-B0D0-B3B-01.py",
+      "--bootstrap",
+      "/tmp/amasi-b0d0-b3b-bootstrap-wyvaznd1/BOOTSTRAP-B0D0-B3B-01.py"
+    ],
+    "Root_decision": "After this task checkpoint is pushed, read back and logged, run the original Main guard status again. Only if inactive and Main still J/prodbranch/trackedclean, Root alone may invoke this exact argv ONCE. Reviewed programs apply all further fresh environment/Main/remote/pin/identity gates. Any refusal/failure is retained, no blind retry or gate relaxation.",
+    "scope": "Owned tmp clone/cache/toolchain/install/governed adapter A-B build and package proof only. No app source update, backend server, HTTP, lease prepare/abort, merge/publication, business DB/provider action or worker activation.",
+    "capture": "Outer and Bootstrap launch exit0 means launch only. Retain original outer/bootstrap/monitor/helper stdout, stderr, commands, outcomes and generated archive; acceptance requires completed native outcome plus independent actual evidence review.",
+    "CI_qualification": "24 workflows:23 SUCCESS and Creator SKIP,48 successful jobs/6 skipped. Final independent CI review qualified PASS; skip/deselection and overlapping XML counts retained, no unique global test total. Host actual artifact/package/HTTP proof is CI-only, no Code/Cloud/deployment transfer.",
+    "production_changed": false,
+    "native_subject_executions_so_far": 0,
+    "new_owner_publication_approval": false,
+    "next_safe_action": "Read back and log checkpoint; fresh original Code guard and source gates, then the exact single native attempt. Collect owned outputs, compare current B Host records and obtain independent actual-evidence review before a concrete owner publication approval request."
   }
 }
