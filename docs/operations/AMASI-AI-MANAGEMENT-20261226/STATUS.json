@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "CURRENT_B0D0_INDEPENDENT_COMPOSITION_PASS_NATIVE_FINANCIAL16_LOG_PASS_FULL_CI_PENDING",
+  "status": "CURRENT_B0D0_G47_404_AND_CANDIDATE_INPUT_PASS_FULL_SOURCE_CI_STILL_PENDING",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
@@ -146,7 +146,7 @@
     "Net profit, valuation, productionPERF1 under2s, hardSAR15000 delivery cap and continuous ChatGPT execution remain uncertified.",
     "New B095 publication/merge and worker/ad/owner-plan activation are not authorized."
   ],
-  "next_safe_action": "Continue original currentCI/candidate collection and exact G47XML acceptance, preserving source and all failures/skips. Review candidate independently before consuming exactbytes into one intent-onlyB; fresh currentB CI and guarded isolated native rehearsal before separately authorized publication.",
+  "next_safe_action": "Close all original current23 SourceCI and independent full packet review; finish non-author binder review and create pinned READY gate only then. Checkpoint before Root one-time binder call. Require intent-onlyB/currentB CI Host/package evidence and fresh inactive/app guard before isolated/tmp native rehearsal; new publication separately authorized.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2607",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "98d7bfc2f300619d0a0b743f4ac3f769f0694ae5",
@@ -309,7 +309,7 @@
     "v5_release_readiness": "BLOCKED WIP lineage contains inherited intent merge; final source A requires a clean reviewed lineage from current production with task delta excluding inherited intent",
     "dashboard_runtime_gate": "FAILURE historical JSON metadata mismatch; baseline under independent verification; no golden update or gate waiver"
   },
-  "current_checkpoint": "CURRENT_B0D0_INDEPENDENT_COMPOSITION_PASS_NATIVE_FINANCIAL16_LOG_PASS_FULL_CI_PENDING",
+  "current_checkpoint": "CURRENT_B0D0_G47_404_AND_CANDIDATE_INPUT_PASS_FULL_SOURCE_CI_STILL_PENDING",
   "production_git_update_observed": {
     "head": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
     "preserve_changes": [
@@ -2387,7 +2387,7 @@
     }
   },
   "current_blockers": [
-    "Current b0d full CI/native9 execution and governed candidate pending.",
+    "Current b0d remaining original SourceCI and full independent review pending; currentG47XML404/native16/nine/protocol29 and candidate DATA input accepted only within their scopes.",
     "Complete financial cost/profit coverage, physical quantities/valuation, production cold-read under2s and actual combined15000SAR delivery protection remain unproven.",
     "No new release publication approval or intent-only B; advertising/worker/memory activation remains outside this source work."
   ],
@@ -8960,5 +8960,82 @@
     "production_changed_by_this_work": false,
     "intent_B_lease_rehearsal_publish_or_business_writes": false,
     "next_safe_action": "Continue original currentCI/candidate collection and exact G47XML acceptance, preserving source and all failures/skips. Review candidate independently before consuming exactbytes into one intent-onlyB; fresh currentB CI and guarded isolated native rehearsal before separately authorized publication."
+  },
+  "current0c42_g47_candidate_preparation": {
+    "state": "CURRENT_B0D0_G47_404_AND_CANDIDATE_INPUT_PASS_FULL_SOURCE_CI_STILL_PENDING",
+    "recorded_utc": "2026-12-29T04:07:06.300524+00:00",
+    "source_A": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
+    "tree": "6535c08a3c98ec72c896b7c0c178732ef4673188",
+    "J": "0c42a172cc85eda26e1781b50dbaebfd19d5176d",
+    "draft_PR": 2636,
+    "G47_original": {
+      "run": 52443927198,
+      "job": 162233516417,
+      "attempt": 1,
+      "artifact": 18113246647,
+      "ZIP_bytes": 9418,
+      "ZIP_sha256": "46d623135cb9fb586cda52ab2ee3c0b2f1a084bd55b3d123ca3f4552d5cfb0ea",
+      "XML_bytes": 63348,
+      "XML_sha256": "f4079152c06123c0183c231d0b1154f74a71d5b5917eea8e75082cd5c3605a8f",
+      "parent_cases": 404,
+      "failures_errors_skipped": 0,
+      "native_financial16_exact_once": 16,
+      "required_nine_exact_once": 9,
+      "protocol29_exact_once": 29,
+      "original_parallel_exact_once_pass": true,
+      "parallel_seconds": 0.184,
+      "Root_independent": "Matched XML names/classes to exact current Git AST; native16 and inherited protocol15+14 sets complete with no duplicate/FES.",
+      "independent_peer_sha256": "badeaf5154648e3f61ef16c153aaa8eb190cb81267eb8f893d7a384c0e3c0cb6",
+      "not_full_CI_or_historical_race_cause": true
+    },
+    "candidate_original": {
+      "run": 52443927259,
+      "job": 162233516384,
+      "artifact": 18111413498,
+      "ZIP_bytes": 512680,
+      "ZIP_sha256": "3817f0932b6ee785acf73eff7873d0ed77cccccf90a650cbe0bee906ea86b548",
+      "JSON_bytes": 1796716,
+      "JSON_sha256": "e30a67d96eb0eae266be8794c5e8e8527db3bee107603b2141011959ad440c21",
+      "RG": "rg5-aaa12e7b07837829e465e6ac0b8bbb4cef19bfcccd135a8474141e7cea5a286c",
+      "current_scope_records": {
+        "backend": 1767,
+        "frontend": 1507,
+        "release_controls": 372
+      },
+      "DATA_only_independent_review_sha256": "26da7777aa82e76b41fdc05a3cf3f7f31943d26fe5dafa7e850cf6ec284ab8a0",
+      "qualification": "Original Linux producer+loader/Git manifests/API/artifact validated. No local loader, generated payload or B/package acceptance from JSON-only artifact."
+    },
+    "Code_fresh_readonly_preflight": {
+      "original_guard_status": "active:false",
+      "HEAD": "0c42a172cc85eda26e1781b50dbaebfd19d5176d",
+      "branch": "hotfix/prod-snap-meta-final",
+      "tracked_changes": 0,
+      "untracked_count": 4029,
+      "app_free_bytes": 50630656,
+      "tmp_separate_available_approx": "248GiB",
+      "future_trial": "Use a distinct isolated clone on/tmp filesystem; do not build in nearly-full/app or delete unrelated files. Original old/tmp trial paths absent after environment recovery.",
+      "qualification": "Observed native Code terminal/UI only, not a rehearsal/build or archive-custody claim. No workspace cleanup or source change performed."
+    },
+    "binder_preparation": {
+      "program_sha256": "c3e18491eaee2c7f9e765927a97a1110d81fca84612335aaa11e0b54d98f14e2",
+      "program_bytes": 7390,
+      "historical_template_sha256": "0cae59d3dab7e9766c77bda170322ee99e43ee3cebdc0ea8eca8cc8fca748183",
+      "checkout_branch": "codex/amasi-b0d-intent-freeze",
+      "checkout_HEAD": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
+      "checkout_clean": true,
+      "state": "PREPARED_NOT_RUN_NO_READY_GATE",
+      "independent_program_review": "Pending R11 non-author static review; author of repair is not semantic approver of repair here.",
+      "qualification": "Only original candidate rawbytes write, fresh Git gates, pure origin/RG helpers and intent-only commit/push; full NTFS loader not claimed. New prepared gate requires all23sourceCI, exactG47 identities and current independent receipts. Historical consumed binder never rerun."
+    },
+    "last_actual_CI_snapshot": {
+      "number": 6,
+      "workflows_total": 23,
+      "success": 20,
+      "in_progress": 3,
+      "no_global_acceptance": true
+    },
+    "production_changed_by_this_work": false,
+    "intent_B_created_or_lease_publish_business_write_activation": false,
+    "next_safe_action": "Close all original current23 SourceCI and independent full packet review; finish non-author binder review and create pinned READY gate only then. Checkpoint before Root one-time binder call. Require intent-onlyB/currentB CI Host/package evidence and fresh inactive/app guard before isolated/tmp native rehearsal; new publication separately authorized."
   }
 }

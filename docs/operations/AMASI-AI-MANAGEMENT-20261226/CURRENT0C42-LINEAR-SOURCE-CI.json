@@ -11,7 +11,13 @@
   "source_remote_ref_and_continuity_read_back": true,
   "root_checks": "All12 production and all16 reviewed path/mode/blob records exact; one-parent normal source; source clean; no intent edits; empty full-history J..A; previous-source..J diff exact intent only; predicates checked with original Git output, not adapter execution.",
   "diff_vs_held_b6df": "Only CURRENT-0C42-SOURCE.json continuity record; runtime/tests/workflows unchanged. No force-push/rebase/reset or gate edit.",
-  "current_CI": "Fresh original CI in progress, first47check snapshot mixed active/queued with ordinary conditional skips; no currenthead pass or exactnine native evidence claimed yet. Actual workflow count collected rather than assuming old13.",
+  "current_CI": {
+    "number": 6,
+    "workflows_total": 23,
+    "success": 20,
+    "in_progress": 3,
+    "no_global_acceptance": true
+  },
   "independent_composition_review": {
     "state": "QUALIFIED_PASS_NO_MATERIAL_FINDING",
     "sha256": "60481874433afe6d01258cd66457a193b3d7a9500607e5e1d56dc6d4aed3b49f",
@@ -26,8 +32,8 @@
   "new_intent_B_rehearsal_lease_publication_or_activation": false,
   "historical_production_baseline": "CURRENT982 approved publication and original internal3verification preserved; do not repeat. UI literal Deployment Succeeded was not observed; qualifier retained.",
   "Code_state": "User restored control; original /app guard status active:false observed before later source-only work. Fresh status required before any /app change/rehearsal.",
-  "next_safe_action": "Collect original currenthead CI and candidate; require whole16native recovery file, exactnine AtomicRecoveryTests identities once with0FES and existing G47parallel case. Finish non-author integration review, then new v5 intent/build handoff. Reconcile any later production advance; never reuse269candidate identity.",
-  "latest_material_progress": "docs/operations/AMASI-AI-MANAGEMENT-20261226/CURRENT0C42-NATIVE16-PROGRESS-01.json",
+  "next_safe_action": "Close all original current23 SourceCI and independent full packet review; finish non-author binder review and create pinned READY gate only then. Checkpoint before Root one-time binder call. Require intent-onlyB/currentB CI Host/package evidence and fresh inactive/app guard before isolated/tmp native rehearsal; new publication separately authorized.",
+  "latest_material_progress": "docs/operations/AMASI-AI-MANAGEMENT-20261226/CURRENT0C42-G47-AND-CANDIDATE-PREP.json",
   "financial_native_log": {
     "run": 52443927205,
     "job": 162233515943,
