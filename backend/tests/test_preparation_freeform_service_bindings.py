@@ -93,6 +93,15 @@ async def test_original_name_controls_service_without_crossing_order_lines(value
 
 @pytest.mark.asyncio
 @pytest.mark.parametrize("value_id", ("__option__", "filled"))
+async def test_empty_original_snapshot_does_not_select_a_service_from_pdf_wording(value_id):
+    db, batch = await fixture(value_id, [{"name": "الاسم", "value": "عنوان للطباعة فقط"}])
+    batch["lines"][0]["service_spec_fields"] = []
+    plans = await _line_service_context_for_batch(db, user_id=OWNER, batch=batch)
+    assert next(iter(plans.values()))["services"] == []
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("value_id", ("__option__", "filled"))
 async def test_freeform_informational_option_still_has_no_preparation_service(value_id):
     db, batch = await fixture(value_id, [{"name": "الاسم", "value": "اسم تجريبي"}])
     await db["mezan_products_v2"].update_one({}, {"$set": {
