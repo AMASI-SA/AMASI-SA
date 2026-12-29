@@ -1,5 +1,5 @@
 {
-  "state": "NATIVE2_ROOT_UI_OBSERVED_RAW_CLOSURE_EXPORT_AND_INDEPENDENT_ACCEPTANCE_PENDING",
+  "state": "NATIVE2_ORIGINAL_RAW_EXPORTED_HASH_MODE_CUSTODY_CHECKED_PEER_ACCEPTANCE_PENDING",
   "source_A": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
   "intent_B": "3b593eebec4aa0a82a02992320ff2f053967c40b",
   "draft_PR": 2637,
@@ -51,7 +51,7 @@
   },
   "production_changed": false,
   "new_owner_publication_authority_or_lease_or_business_write": false,
-  "next_safe_action": "Review the small exact-sink raw exporter independently, fresh original inactive guard before any app write, then Root-only capture/download of final original owned sink with complete byte/mode/hash manifest to private D. Independently validate settlement, commands, Main and the complete generated files against current Host20/24; only then prepare a concrete owner handoff for Draft2637. Do not rerun native2 or old consumed CLI.",
+  "next_safe_action": "Finish independent actual raw reviews, reconcile each result with original evidence, retain all limits, write concrete current-A/B owner handoff and request separate publication approval for Draft2637. Do not rerun native2 or export, prepare a lease, merge, publish or activate providers/workers before the applicable authorization and gates.",
   "operator_probe_decision": {
     "state": "CONTROLLER03_STATIC_PASS_ROOT_OPERATOR_FS_PROBE_ONLY_DECISION_PENDING_UPLOAD_FRESH_GATES_NOT_RUN",
     "A": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
@@ -226,5 +226,11 @@
     "production_changed": false,
     "lease_prepare_abort_merge_publish_or_business_write": false,
     "next_safe_action": "Review the small exact-sink raw exporter independently, fresh original inactive guard before any app write, then Root-only capture/download of final original owned sink with complete byte/mode/hash manifest to private D. Independently validate settlement, commands, Main and the complete generated files against current Host20/24; only then prepare a concrete owner handoff for Draft2637. Do not rerun native2 or old consumed CLI."
+  },
+  "native2_raw_custody": {
+    "record": "NATIVE-RECOVERY/NATIVE2-RAW-CUSTODY.json",
+    "original_zip_sha256": "444792f7353eb2d8ea67982455f533272b5854717b262629aae4c451c14f2d0f",
+    "bundle_sha256": "601703d566308bf5e7172a618ceca6bd11c13fdcfc927ba9fbbc889131524ea4",
+    "independent_actual_acceptance": "PENDING"
   }
 }

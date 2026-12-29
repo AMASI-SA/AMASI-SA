@@ -1,5 +1,5 @@
 {
-  "state": "NATIVE2_ROOT_UI_OBSERVED_RAW_CLOSURE_EXPORT_AND_INDEPENDENT_ACCEPTANCE_PENDING",
+  "state": "NATIVE2_ORIGINAL_RAW_EXPORTED_HASH_MODE_CUSTODY_CHECKED_PEER_ACCEPTANCE_PENDING",
   "source_A": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
   "source_tree": "6535c08a3c98ec72c896b7c0c178732ef4673188",
   "J": "0c42a172cc85eda26e1781b50dbaebfd19d5176d",
@@ -105,7 +105,7 @@
   "production_changed_by_this_work": false,
   "new_publication_authorization_lease_Code_rehearsal_build_business_write_activation": false,
   "desktop_attachment": "Draft2637 created; desktopattachment refused existing100identitylimit, directlink usable; nothing deleted.",
-  "next_safe_action": "Review the small exact-sink raw exporter independently, fresh original inactive guard before any app write, then Root-only capture/download of final original owned sink with complete byte/mode/hash manifest to private D. Independently validate settlement, commands, Main and the complete generated files against current Host20/24; only then prepare a concrete owner handoff for Draft2637. Do not rerun native2 or old consumed CLI.",
+  "next_safe_action": "Finish independent actual raw reviews, reconcile each result with original evidence, retain all limits, write concrete current-A/B owner handoff and request separate publication approval for Draft2637. Do not rerun native2 or export, prepare a lease, merge, publish or activate providers/workers before the applicable authorization and gates.",
   "current_B_host_peer_sha256": "9496e06e1190dc35c831b360a14a7e6c0a9dbbc9769b79c76f278dd041e54b4d",
   "current_BCI": {
     "report_sha256": "23d6cf7cd9ea370987ebf8b4e9f480efe61a0c5fefd3fa902fdb70530d2ac227",
@@ -475,5 +475,11 @@
     "production_changed": false,
     "lease_prepare_abort_merge_publish_or_business_write": false,
     "next_safe_action": "Review the small exact-sink raw exporter independently, fresh original inactive guard before any app write, then Root-only capture/download of final original owned sink with complete byte/mode/hash manifest to private D. Independently validate settlement, commands, Main and the complete generated files against current Host20/24; only then prepare a concrete owner handoff for Draft2637. Do not rerun native2 or old consumed CLI."
+  },
+  "native2_raw_custody": {
+    "record": "NATIVE-RECOVERY/NATIVE2-RAW-CUSTODY.json",
+    "original_zip_sha256": "444792f7353eb2d8ea67982455f533272b5854717b262629aae4c451c14f2d0f",
+    "bundle_sha256": "601703d566308bf5e7172a618ceca6bd11c13fdcfc927ba9fbbc889131524ea4",
+    "independent_actual_acceptance": "PENDING"
   }
 }

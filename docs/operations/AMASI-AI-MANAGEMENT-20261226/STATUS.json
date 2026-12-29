@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "NATIVE2_ROOT_UI_OBSERVED_RAW_CLOSURE_EXPORT_AND_INDEPENDENT_ACCEPTANCE_PENDING",
+  "status": "NATIVE2_ORIGINAL_RAW_EXPORTED_HASH_MODE_CUSTODY_CHECKED_PEER_ACCEPTANCE_PENDING",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
@@ -146,7 +146,7 @@
     "Net profit, valuation, productionPERF1 under2s, hardSAR15000 delivery cap and continuous ChatGPT execution remain uncertified.",
     "New B095 publication/merge and worker/ad/owner-plan activation are not authorized."
   ],
-  "next_safe_action": "Review the small exact-sink raw exporter independently, fresh original inactive guard before any app write, then Root-only capture/download of final original owned sink with complete byte/mode/hash manifest to private D. Independently validate settlement, commands, Main and the complete generated files against current Host20/24; only then prepare a concrete owner handoff for Draft2637. Do not rerun native2 or old consumed CLI.",
+  "next_safe_action": "Finish independent actual raw reviews, reconcile each result with original evidence, retain all limits, write concrete current-A/B owner handoff and request separate publication approval for Draft2637. Do not rerun native2 or export, prepare a lease, merge, publish or activate providers/workers before the applicable authorization and gates.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2607",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "98d7bfc2f300619d0a0b743f4ac3f769f0694ae5",
@@ -309,7 +309,7 @@
     "v5_release_readiness": "BLOCKED WIP lineage contains inherited intent merge; final source A requires a clean reviewed lineage from current production with task delta excluding inherited intent",
     "dashboard_runtime_gate": "FAILURE historical JSON metadata mismatch; baseline under independent verification; no golden update or gate waiver"
   },
-  "current_checkpoint": "NATIVE2_ROOT_UI_OBSERVED_RAW_CLOSURE_EXPORT_AND_INDEPENDENT_ACCEPTANCE_PENDING",
+  "current_checkpoint": "NATIVE2_ORIGINAL_RAW_EXPORTED_HASH_MODE_CUSTODY_CHECKED_PEER_ACCEPTANCE_PENDING",
   "production_git_update_observed": {
     "head": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
     "preserve_changes": [
@@ -2387,7 +2387,7 @@
     }
   },
   "current_blockers": [
-    "Native2 ran once and Root observed original raw-closure/result success; original packet export, independent closure and full current Host comparison remain pending. Draft2637 has no owner publication approval.",
+    "Native2 original raw downloaded once and full ZIP CRC/hash/mode closure verified; two independent actual reviewers active. Native1 unknown retained; Draft2637 owner publication approval absent.",
     "Complete financial cost/profit coverage, physical quantities/valuation, production cold-read under2s and actual combined15000SAR delivery protection remain unproven.",
     "No new release publication approval or intent-only B; advertising/worker/memory activation remains outside this source work."
   ],
@@ -9666,5 +9666,11 @@
     "production_changed": false,
     "lease_prepare_abort_merge_publish_or_business_write": false,
     "next_safe_action": "Review the small exact-sink raw exporter independently, fresh original inactive guard before any app write, then Root-only capture/download of final original owned sink with complete byte/mode/hash manifest to private D. Independently validate settlement, commands, Main and the complete generated files against current Host20/24; only then prepare a concrete owner handoff for Draft2637. Do not rerun native2 or old consumed CLI."
+  },
+  "native2_raw_custody": {
+    "record": "NATIVE-RECOVERY/NATIVE2-RAW-CUSTODY.json",
+    "original_zip_sha256": "444792f7353eb2d8ea67982455f533272b5854717b262629aae4c451c14f2d0f",
+    "bundle_sha256": "601703d566308bf5e7172a618ceca6bd11c13fdcfc927ba9fbbc889131524ea4",
+    "independent_actual_acceptance": "PENDING"
   }
 }
