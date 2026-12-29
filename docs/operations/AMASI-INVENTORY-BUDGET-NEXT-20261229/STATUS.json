@@ -1,0 +1,209 @@
+{
+  "task_id": "AMASI-INVENTORY-BUDGET-NEXT",
+  "state": "FRESH_B293_SOURCE_EXACT_RUNTIME_RECOMPOSITION_NATIVE_PLAN_NOT_RUN",
+  "recorded_utc": "2026-12-29T00:41:57.530464+00:00",
+  "branch": "codex/amasi-inventory-budget-b293",
+  "parent": "b293572365c639a25c9574e8ea145c36cecb658a",
+  "source_origins": {
+    "R1": "6afdb2e63c1f712a3933b9415b842e76e5bae06b",
+    "reservation_clock": "81f09d4ac38a36f14dea657eaca84f1eb7de776d"
+  },
+  "selection": "Two reviewed source commits applied without altering their blobs into one new single-parent source. Original branches/commits and every prior failure retained. No production merge.",
+  "files": [
+    {
+      "path": "backend/mezan_mcp/inventory_evidence_read.py",
+      "origin": "6afdb2e63c1f712a3933b9415b842e76e5bae06b",
+      "LF_bytes": 23793,
+      "LF_sha256": "07ecfe09a96929623e8233ec61762cdac65e8f0c9dc1fee8669b14673220e93b",
+      "Git_blob": "03efe03cda2725f8483192e706df166471de3d6a"
+    },
+    {
+      "path": "backend/mezan_mcp/inventory_read.py",
+      "origin": "6afdb2e63c1f712a3933b9415b842e76e5bae06b",
+      "LF_bytes": 25900,
+      "LF_sha256": "b95d89a06e979282ef44f79af5c4e7bcce4e6010c0b528e6e20b8d7c035ef99a",
+      "Git_blob": "696198ac890644bc71ee40d702391ac4f948e06d"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_inventory_snapshot.py",
+      "origin": "6afdb2e63c1f712a3933b9415b842e76e5bae06b",
+      "LF_bytes": 36520,
+      "LF_sha256": "187ead59a371d9bc437942f3423b6df5ef15ef73eaa16a24011a11bad8dbc682",
+      "Git_blob": "f863efb577c68c548642438ce0608369dca194f1"
+    },
+    {
+      "path": "docs/operations/AMASI-R1-NATIVE-ARRAY-SCOPE-20261229/STATUS.json",
+      "origin": "6afdb2e63c1f712a3933b9415b842e76e5bae06b",
+      "LF_bytes": 4796,
+      "LF_sha256": "b4c4295f35db747d602655a96bde11b4a61e88a22604b6c7cfc7e2bcaeba7f2f",
+      "Git_blob": "289bc83068065540f6f651c7ceecabb63ec222b3"
+    },
+    {
+      "path": "backend/mezan_mcp/ai_ads_authority.py",
+      "origin": "81f09d4ac38a36f14dea657eaca84f1eb7de776d",
+      "LF_bytes": 44473,
+      "LF_sha256": "461d43ff7de60faee138d698dc9a9a03ca129ef1b4832377ffb4cae2d9e3f929",
+      "Git_blob": "c4bd713ba223c14d0a8ce8a49ae04529c879e698"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_ads_authority.py",
+      "origin": "81f09d4ac38a36f14dea657eaca84f1eb7de776d",
+      "LF_bytes": 45491,
+      "LF_sha256": "22a894aa756a878e4b1aa17e83d72fb46676940b2d65e1778b4da15d5f8a14e6",
+      "Git_blob": "a896a5dd2d632bed9c9d6fd89188f207ca91b0fb"
+    },
+    {
+      "path": "docs/operations/AMASI-AI-RESERVATION-CLOCK-20261229/STATUS.json",
+      "origin": "81f09d4ac38a36f14dea657eaca84f1eb7de776d",
+      "LF_bytes": 4696,
+      "LF_sha256": "2ec1142ca1366fda4d3a13b9fa4c46121d571743b9a0fe0e07be8c07293a1c9e",
+      "Git_blob": "f96bf6200004eaefec166ed4684106e768816b04"
+    }
+  ],
+  "behavior": [
+    "Optional inventory product_evidence provides bounded native-header diagnostics; quantities/stock coverage remain unproven.",
+    "Intersecting first-level array identifiers deny diagnostic scope while unrelated/variant/component controls remain.",
+    "Reservation clock rechecks after read/CAS waits retain late committed claims without refund or dispatch."
+  ],
+  "component_evidence": {
+    "R1_pure46": "Genuine5F41P then46P; Root same46 independently. Native21 on corrected source NOT_RUN.",
+    "R1_peer_sha256": "868c44260469317faa55c2c15fdf52ce680e4b26d0c25a1d7b54d03ecfe5da4b",
+    "budget": "Exact81f09 all12CI attempt1 success/4required success,6conditional job skips;23protocol+84originalauthority in1472 main.",
+    "budget_peer_sha256": "e78eb056eee28b756171b1ce2de8b7f2cf7fea4a408a0d38e581d5f3d1a4bcf9",
+    "no_combined_head_test_acceptance_transferred": true
+  },
+  "release_intent_modified": false,
+  "production_changed": false,
+  "provider_financial_stock_worker_memory_advertising_activation": false,
+  "next_safe_action": "Push/freshly confirm this single-parentSource and open superseding Draft against currentb293. Collect exact-current CI; prepare NEW metadata successors without overwriting heldharness05 or79oldpins, with newSource/head/tree/parent/codebindings and fresh unused namespace. Independentpeer/Rootdecision/remotecheckpoint/RUN before ONE full21 attempt. Do not touch sharedApp/foreignlease or republish982.",
+  "previous_source": "a87436e77172ac5629f7bd48454bf8e4f247d662",
+  "Source48_CI": "Final13workflows12SUCCESS1GatewayFAIL, allattempt1;41unsupported coroutines/230pass immutable. No rerun or transfer from AMASI0R1nodes.",
+  "test_registration_successor": {
+    "change": "Only25explicitpytest.mark.asyncio insertions on25testdefs;41expanded async cases. No body/fixture/parameter/name/othermark/runtime/schema/workflow change.",
+    "LF_test_sha256": "664c50cd44b14de86a4ffb9110b10cf2577097d27fe483b91cebf5e4fe811e95",
+    "inverse_complete_module_AST_and_bytes": true,
+    "standard_local": {
+      "test_run": "STANDARD-01",
+      "standard_pytest_asyncio_plugin": true,
+      "mode": "strict",
+      "custom_pytest_pyfunc_call": false,
+      "passed": 46,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "original_native_Mongo_cases_deselected": 3,
+      "standard_Coroutine_items": 41,
+      "standard_Function_items": 5,
+      "pytest_seconds": 6.47,
+      "outer_seconds": 10.031029899953865,
+      "outer_and_pytest_exit": 0,
+      "stderr_bytes": 0,
+      "warnings": [
+        "Existing Starlette multipart PendingDeprecationWarning, one warning."
+      ],
+      "41_original_CI_failures_exact_current_41_Coroutine_case_ids": true,
+      "ordered_46_case_suffixes_preserved": true,
+      "raw_nodeid_qualification": "Original custom runner stored unqualified ::case; standard runner stores backend/tests/test_mezan_mcp_inventory_snapshot.py::case. Exact ordered suffixes and source-test identity retained; no raw strings rewritten.",
+      "local_versions": {
+        "pytest": "9.0.3",
+        "pytest-asyncio": "1.5.0",
+        "pymongo": "4.20.3",
+        "motor": "3.7.1"
+      },
+      "original_failed_CI_versions": {
+        "pytest": "9.1.1",
+        "pytest-asyncio": "1.4.0"
+      },
+      "local_versions_equal_CI": false
+    },
+    "isolation_bounds": {
+      "child_environment": "minimal explicit allowlist, no URI or provider credentials; no dotenv input",
+      "real_MongoClient_and_AsyncMongoClient_class_construction_attempts": 0,
+      "both_real_class_guards_still_installed": true,
+      "audit_refusals": 0,
+      "framework_self_pipe_exception": "Only exact trusted stdlib asyncio _make_self_pipe + socketpair stack; no backend Source frame; local AF_INET/AF_INET6 stream ephemeral bind/peer match. All other socket events denied.",
+      "framework_self_pipe_event_counts": {
+        "socket.__new__": 82,
+        "socket.bind": 41,
+        "socket.connect": 41
+      },
+      "bounded_socket_event_cap": 2048,
+      "allowed_other_metadata": {
+        "socket.gethostname": 1,
+        "os.devnull-nonpersistent-sink": 1
+      },
+      "process_and_dotenv_guards": "subprocess/os.system/spawn/exec and dotenv open/import denied",
+      "file_guard_scope": "open writes confined to owned D evidence except exact normalized os.devnull sink; this is not a comprehensive operating-system filesystem monitor",
+      "namespace_stub_or_custom_coroutine_driver": false,
+      "source_loaded_modules": 222,
+      "source_exec_records": 222,
+      "base_Git_exact_other_loaded_source_files_after_explicit_CRLF_normalization": 221,
+      "test_source_exact_frozen_candidate": true,
+      "read_only_Git_origin_binding_only": true,
+      "source_guard_provider_or_service_execution": false
+    },
+    "writer_report_sha256": "963998f437ae090f0be1dc8a69d9dbe0057995e89b0106f4de04a40c5b9adbec",
+    "independent_actual_byte_review_sha256": "309b31b731e2bcdc80eeb727e210a868a86d73249dd84df96e06c7f419784660",
+    "source_not_literal_new_commit_at_run": "Actual unchanged candidate bytes tested before this commit; fresh exact-successor CI pending."
+  },
+  "base_advance": {
+    "merge": "b293572365c639a25c9574e8ea145c36cecb658a",
+    "PR": 2629,
+    "scope": "Paid stock/internal work routing; all seven current-production paths preserved exact, including its releaseintent.",
+    "original_PR2630_actual_CI_merge": "e3ef62eeae0b8af633ed2f599fd7abb83f5dc0ca",
+    "actual_CI_tree": "5c2a15f30394e41b24c06cb3510545a95a264e00",
+    "recomposition_before_status_update_tree_equal": true,
+    "acceptance_bounds": "Prior271pass ran on that actual merged tree, not standalonea874. All eight featureblobs before this metadata update are exact; no new per-case wire or native21 claim."
+  },
+  "fresh_selection_records": [
+    {
+      "path": "backend/mezan_mcp/ai_ads_authority.py",
+      "unchanged_origin": "a87436e77172ac5629f7bd48454bf8e4f247d662",
+      "bytes": 44473,
+      "sha256": "461d43ff7de60faee138d698dc9a9a03ca129ef1b4832377ffb4cae2d9e3f929"
+    },
+    {
+      "path": "backend/mezan_mcp/inventory_evidence_read.py",
+      "unchanged_origin": "a87436e77172ac5629f7bd48454bf8e4f247d662",
+      "bytes": 23793,
+      "sha256": "07ecfe09a96929623e8233ec61762cdac65e8f0c9dc1fee8669b14673220e93b"
+    },
+    {
+      "path": "backend/mezan_mcp/inventory_read.py",
+      "unchanged_origin": "a87436e77172ac5629f7bd48454bf8e4f247d662",
+      "bytes": 25900,
+      "sha256": "b95d89a06e979282ef44f79af5c4e7bcce4e6010c0b528e6e20b8d7c035ef99a"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_ads_authority.py",
+      "unchanged_origin": "a87436e77172ac5629f7bd48454bf8e4f247d662",
+      "bytes": 45491,
+      "sha256": "22a894aa756a878e4b1aa17e83d72fb46676940b2d65e1778b4da15d5f8a14e6"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_inventory_snapshot.py",
+      "unchanged_origin": "a87436e77172ac5629f7bd48454bf8e4f247d662",
+      "bytes": 37045,
+      "sha256": "664c50cd44b14de86a4ffb9110b10cf2577097d27fe483b91cebf5e4fe811e95"
+    },
+    {
+      "path": "docs/operations/AMASI-AI-RESERVATION-CLOCK-20261229/STATUS.json",
+      "unchanged_origin": "a87436e77172ac5629f7bd48454bf8e4f247d662",
+      "bytes": 4696,
+      "sha256": "2ec1142ca1366fda4d3a13b9fa4c46121d571743b9a0fe0e07be8c07293a1c9e"
+    },
+    {
+      "path": "docs/operations/AMASI-INVENTORY-BUDGET-NEXT-20261229/STATUS.json",
+      "unchanged_origin": "a87436e77172ac5629f7bd48454bf8e4f247d662",
+      "bytes": 7993,
+      "sha256": "9db9c5dcd0264835e241e3c6bec74c7af61b6d2c7ec8c61a3b5575a8495ddf08"
+    },
+    {
+      "path": "docs/operations/AMASI-R1-NATIVE-ARRAY-SCOPE-20261229/STATUS.json",
+      "unchanged_origin": "a87436e77172ac5629f7bd48454bf8e4f247d662",
+      "bytes": 4796,
+      "sha256": "b4c4295f35db747d602655a96bde11b4a61e88a22604b6c7cfc7e2bcaeba7f2f"
+    }
+  ],
+  "native_preparation_a874": "HELD_NOT_RUN. Partialharness05/SourceState and generator pre-serialization allowlist refusal preserved; no plan/manifest/top/RUN/service created."
+}
