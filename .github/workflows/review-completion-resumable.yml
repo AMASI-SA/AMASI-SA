@@ -47,6 +47,7 @@ on:
       - "backend/supplier_dispatch_pdf.py"
       - "backend/supplier_dispatch_share_evidence.py"
       - "backend/tests/test_preparation_assignment_v2.py"
+      - "backend/tests/test_preparation_freeform_service_bindings.py"
       - "backend/tests/test_combined_preparation_assignment_contract.py"
       - "backend/supplier_receipt_ready_policy.py"
       - "backend/tests/test_supplier_receipt_ready_policy.py"
@@ -202,6 +203,7 @@ jobs:
         run: |
           python -m pytest --noconftest -p no:cacheprovider -q --tb=short --asyncio-mode=auto \
             tests/test_preparation_assignment_v2.py \
+            tests/test_preparation_freeform_service_bindings.py \
             tests/test_combined_preparation_assignment_contract.py \
             --junitxml="$RUNNER_TEMP/combined-preparation-assignment.xml"
           python - <<'PY'
@@ -213,7 +215,7 @@ jobs:
           rejected = [row.attrib.get("name") for row in cases
                       if any(row.find(tag) is not None for tag in ("skipped", "failure", "error"))]
           assert not rejected, rejected
-          for name in ("test_preparation_assignment_v2", "test_combined_preparation_assignment_contract"):
+          for name in ("test_preparation_assignment_v2", "test_preparation_freeform_service_bindings", "test_combined_preparation_assignment_contract"):
               assert any(name in row.attrib.get("classname", "") for row in cases), name
           print(f"Combined preparation assignment: {len(cases)} executed; real Mongo; zero skips/failures/errors")
           PY
