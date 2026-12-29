@@ -1172,6 +1172,12 @@ async def build_order_fulfillment_decision(
                     raise ValueError("manual_exclusion")
                 if paid_intake:
                     from option_preparation_plan import INTERNAL
+                    # A legacy supplier default can only yield to verified full stock coverage.
+                    if review_state.get("preparation_route") == SUPPLIER and (
+                            policy["default_route"] != READY or not plan["covered"]
+                            or plan["stock_quantity"] != quantity or plan.get("supplier_service_ids")
+                            or classification.get("forcing_services")):
+                        raise ValueError("supplier_required")
                     if plan["route"] == SUPPLIER or plan["direct_prefix"]:
                         raise ValueError("supplier_required")
                     if policy["default_route"] == INTERNAL or review_state.get("preparation_route") == INTERNAL:
@@ -1183,6 +1189,8 @@ async def build_order_fulfillment_decision(
                 raise HTTPException(409, detail={"code": "option_preparation_review",
                     "reason": str(exc), "order_item_id": item.order_item_id,
                     "message": "راجع خيارات التجهيز والكمية المطابقة قبل اعتماد الطلب."}) from exc
+        if paid_intake and not plan and review_state.get("preparation_route") == SUPPLIER:
+            raise HTTPException(409, detail={"code": "stock_service_requires_review"})
         if (paid_intake or approved_bundles) and bundle_line is not None:
             from paid_bundle_stock import prepare, split_tasks
             if (classification.get("bundle_supplier")
@@ -1956,7 +1964,7 @@ async def reconcile_component_order_lifecycle(
     paid_attempt = False
     try:
         if eligible and not intent.get("cancelled") and decision is None:
-            workflow = await db[WORKFLOWS].find_one({"user_id": user_id, "order_number": order_number}) or {}
+            workflow = await db[WORKFLOWS].find_one({"user_id": user_id, "order_number": order_number}, {"_id": 0}) or {}
             frozen = workflow.get("fulfillment_decision") or {}
             if workflow.get("stock_route") and frozen.get("lines"):
                 # Replaying intake must not release the accepted child's reservation.

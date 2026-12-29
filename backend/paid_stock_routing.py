@@ -1,6 +1,6 @@
 """Paid intake only. File eligibility never certifies assembly completion."""
 
-from option_preparation_plan import INTERNAL, READY
+from option_preparation_plan import INTERNAL, READY, SUPPLIER
 from stock_order_files import (classify, conflict, enabled, manual_payment, order_is_active,
                                payment_is_eligible, positive, shipping_address_is_complete, verify)
 
@@ -61,7 +61,7 @@ async def intake_rows(db, owner, order):
         assignment = assignments.get(key) or {}
         employee = assignment.get("assigned_employee_id")
         route = assignment.get("preparation_route") or (INTERNAL if employee else None)
-        if route and route not in (READY, INTERNAL):
+        if route and route not in (READY, INTERNAL) and (route != SUPPLIER or employee):
             conflict("stock_service_requires_review")
         rows.append(dict(order_item_id=item.order_item_id, product_id=getattr(item, "product_id", None),
                          product_name=item.name, sku=item.sku, quantity=positive(item.quantity),
