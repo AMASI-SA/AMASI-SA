@@ -4,7 +4,7 @@ State: source checkpoint; not deployed; no new provider accounting write.
 
 Repository: AMASI-SA/AMASI-SA. Task branch:
 `codex/qoyod-prepaid-recovery-20261229`. Production source base:
-`57615f5507f16b1a48bc1583fecc695ccd4de1a5`.
+`c24b5581e7a47770d9f1726d65bedff912aeb9c7`.
 
 The retained completed comparison can outlive its short invoice-absence proof.
 The old review selector rejected it after that proof expired. A subsequent
@@ -49,7 +49,22 @@ files copied to that mirror are the exact task-worktree bytes. Test dependencies
 are isolated outside the repository. No production environment or provider data
 is included in fixtures or this checkpoint.
 
-Remaining: original frontend suites and source CI/review,
+The original source checkpoint `c455877fed193ce9c43a144f63af3d8a55166f51`
+passed the original frontend build, release-readiness, worker/manual-job UI and
+isolated Mongo suite, payment freshness, memory bounds, security, CodeQL,
+stock eligibility and Snapchat checks. Two broad integration checks were still
+running or queued when production advanced through stock compatibility PR #2646.
+Its source and regression coverage are preserved by merging the new production
+base before freezing a new Qoyod intent. The previous candidate intent is
+superseded and must not be used for this combined source.
+
+The owner explicitly prioritized this Qoyod release over the next preparation
+and shipping releases after the already-started deployment finishes. The
+preparation chat acknowledged and postponed its release. Delivery to the
+shipping chat could not yet be confirmed because its ChatGPT loader timed out.
+This task still owns no production lease and has not changed `/app`.
+
+Remaining: fresh combined-source CI/review,
 a new governed v5 source/intent handoff, a fresh inactive shared guard, authorized
 publication with explicit success and official verify3/inactive, then bounded
 live recovery and per-order invoice/payment readback. Existing release identities
