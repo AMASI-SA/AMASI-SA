@@ -6,13 +6,14 @@
   "verified_production_base": "57615f5507f16b1a48bc1583fecc695ccd4de1a5",
   "scope": "Recognize nonempty legacy __option__ and modern filled customization bindings during preparation; report aborted validation as not_applied only with same-token lease proof. Unknown commit replies retain recovery.",
   "verification": {
-    "result": "263 passed, zero skipped/failures/errors across 12 modules; real isolated Mongo 7.0.16 and native-shaped HTTP writer/recovery tests",
+    "result": "265 passed in 131.85s, zero skips/failures/errors across all 12 affected modules; real isolated Mongo/HTTP and service/materialization/stock/invoice regressions.",
     "exit_status": 0,
     "command": "PYTHONPATH=backend:backend/tests python -m pytest --noconftest --asyncio-mode=auto -q -p no:cacheprovider --tb=short backend/tests/test_preparation_assignment_v2.py backend/tests/test_preparation_freeform_service_bindings.py backend/tests/test_combined_preparation_assignment_contract.py backend/tests/test_preparation_piece_operations.py backend/tests/test_preparation_piece_line_services.py backend/tests/test_supplier_option_service_policy.py backend/tests/test_preparation_file_failure_safety.py backend/tests/test_preparation_supplier_dispatch.py backend/tests/test_stock_order_files.py backend/tests/test_stock_supplier_customization.py backend/tests/test_supplier_invoice_service_eligibility.py backend/tests/test_supplier_invoice_service_candidates.py",
-    "additional": "Python syntax, workflow YAML and git diff checks passed. New regressions included in real-Mongo CI job. Local test replica shut down."
+    "additional": "Python syntax, workflow YAML and git diff checks passed. New regressions included in real-Mongo CI job. Local test replica shut down.",
+    "followup": "New empty-original cases failed on first implementation (2), passed with preloaded untouched-base matcher (2), then 49 service/snapshot/policy cases and full265 passed after correction. Initial baseline CLI run was not accepted without module provenance; corrected run asserted the baseline path/matcher."
   },
   "authorization": "User explicitly requested merge and production publication in the current chat. Native employee assignment was previously authorized.",
-  "state": "old_base_A_B_retained_CI_cancelled_to_prioritize_Qoyod2648_fresh_pair_required",
+  "state": "implementation_265_passed_wait_priority_Qoyod2652_then_fresh_base_A_B",
   "production_changed": false,
   "live_acceptance_complete": false,
   "release_lease_created": false,
@@ -21,7 +22,7 @@
     "No production recovery or native assignment success claimed before deployment acceptance."
   ],
   "preserved": "Shared dirty checkout and unrelated work untouched. No stock, resource links, costs, financial/provider/advertising settings changed.",
-  "next_safe_action": "Finish exact-B CI and retain immutable checkpoint; wait Qoyod2648 release/official verification and inactive shared guard. After origin moves, create a fresh source branch from the new reviewed production base and transplant implementation without rewriting this A/B pair; run fresh governed A/B and gates. Then authorized merge/publication and original ADB acceptance.",
+  "next_safe_action": "After Qoyod2652 (or its explicitly linked successor) is officially published/verified and shared guard is inactive, create a fresh branch from current reviewed production. Cherry-pick implementation commits 9daedc63ae8f112c5884a1b3140ab7c031259ce2 then37b02fd5abe635136506a219dcca1439600309de, add fresh status, retest on that base, obtain new governed source A/intent-only B and exact-B CI. Preserve old A/B; no old intent reuse. Then authorized merge, actual /app rehearsal/prepare/prepublish/publication/verify3 and original native ADB acceptance.",
   "source_A": "1aaad340bcd27d9344c86f150e2dbe24d7a4aab9",
   "intent_B": "a3dd18267219b23000ba343e2174a49a95c354eb",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2647",
@@ -35,15 +36,26 @@
     "intent_json_sha256": "d13280c709568cb95c44b85ae9f5d44cff2cd5b27111291a8b0df4fed5a47a8f",
     "source_review": "1507 frontend Git blobs/modes/byte hashes, full 1767-file Backend and 372-file control manifests match A/J; 2 Backend and 1 workflow changes. A..B changes intent only.",
     "windows_limit": "Local official filesystem candidate load rejected NTFS 0666 mode; not represented as passing. Unchanged Linux exact-B and actual /app gates remain mandatory.",
-    "exact_B_CI": "Owned incomplete old-base runs intentionally cancelled after owner-priority Qoyod coordination. Completed evidence retained; no full exact-B acceptance claimed. Fresh source/intent and exact-B CI required after Qoyod release."
+    "exact_B_CI": "Owned incomplete old-base runs intentionally cancelled after owner-priority Qoyod coordination. Completed evidence retained; no full exact-B acceptance claimed. Fresh source/intent and exact-B CI required after Qoyod release.",
+    "old_pair_historical_only": true
   },
   "coordination": {
-    "priority": "Qoyod PR2648 before this task next production merge/publication, per owner-authorized coordination received in this chat",
+    "priority": "Qoyod PR2652 supersedes PR2648 after production moved to c24b5581e7a47770d9f1726d65bedff912aeb9c7. Keep this task merge/publication held until its verified release.",
     "financial_work": "PR2643 source reconciliation remains independent; no financial release approval inferred",
     "own_release_lease": false,
     "shared_app_changed_by_this_task": false,
     "observed_prior_release": "Emergent finished 2026-12-29 21:22 Asia/Riyadh; public health source 178811b48d1ed53287f63847e301122fb8702647, identity rg5-24f36c7f5a709218808b26ddd78a5367df1a3549811f18d54af402a7294fe0e1. Original guard verification/status inactive not observed by this task.",
     "development_host": "Code initially unreachable; documented Resume and Try again reached Waking up your app. No production mutation/rehearsal/prepare by this task.",
     "runner_priority": "Cancelled 11 owned incomplete workflows; one cancellation raced a completed workflow. No workflow from Qoyod2648, financial2643 or any other task was touched."
+  },
+  "current_implementation": {
+    "branch": "codex/preparation-service-original-snapshot-20261229",
+    "head": "37b02fd5abe635136506a219dcca1439600309de",
+    "transplant_commits_in_order": [
+      "9daedc63ae8f112c5884a1b3140ab7c031259ce2",
+      "37b02fd5abe635136506a219dcca1439600309de"
+    ],
+    "tested_base": "57615f5507f16b1a48bc1583fecc695ccd4de1a5",
+    "scope": "Original free-form service/aborted-request fix plus authoritative empty original service snapshots, preventing merchant PDF wording from selecting a customer service."
   }
 }
