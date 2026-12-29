@@ -1,0 +1,44 @@
+{
+  "task_id": "preparation-freeform-service-recovery-20261229",
+  "scope": "Fix free-form customization service binding and safe assignment rejection; preserve authoritative original service snapshots",
+  "repository": "AMASI-SA/AMASI-SA",
+  "branch": "codex/wip-preparation-q2656-integration-20261229",
+  "implementation_sha": "b4c452a573ce8970ae566676de753c3478ed15b0",
+  "integration_base": "05a05363b532459a6e9d33f2ab980d6ca27eaa08",
+  "production_base": "5eefc853d014bc55f1243bab5b1af365966a4c8f",
+  "original_implementation_commits": [
+    "9daedc63ae8f112c5884a1b3140ab7c031259ce2",
+    "37b02fd5abe635136506a219dcca1439600309de"
+  ],
+  "state": "WIP compatibility checkpoint; never deploy this branch; integration tests pending",
+  "changed_files": [
+    ".github/workflows/review-completion-resumable.yml",
+    "backend/preparation_assignment_v2.py",
+    "backend/preparation_piece_operations.py",
+    "backend/preparation_piece_line_services.py",
+    "backend/tests/test_preparation_assignment_v2.py",
+    "backend/tests/test_preparation_freeform_service_bindings.py"
+  ],
+  "verification": {
+    "original_baseline": "265 passed; zero skips/failures/errors on old base; not proof of this integration",
+    "diff_check": "exit 0",
+    "integration": "pending"
+  },
+  "priority_release": "https://github.com/AMASI-SA/AMASI-SA/pull/2656",
+  "queue": "User-authorized Qoyod first. No production merge or publish from this task until its release is officially verified and lease inactive.",
+  "release_guard": "No lease owned by this task; latest Code page was blank; foreign lease state unverified",
+  "production_changed_by_this_task": false,
+  "production_assignment_verified": false,
+  "own_shared_app_mutations": false,
+  "current_release_identity": null,
+  "preserved_work": "Original and copied workspaces preserved. New Git metadata and physical checkout on D; previous verified implementation is remotely recoverable.",
+  "next_safe_actions": [
+    "Run affected real-Mongo integration suite on this isolated tree",
+    "Wait for priority Qoyod merge and official deployment verification",
+    "Create fresh formal source A from actual production merge; do not reuse inherited intent",
+    "Fresh source/intent B CI and exact-B adapter rehearsals",
+    "Only after inactive shared guard: authorized merge, actual /app rehearsal, prepare/prepublish, publish, visible success, official verify3",
+    "Resume original native attempt through ADB and verify responsible employee without duplicate file"
+  ],
+  "updated_at": "2026-12-29T22:57:50.3873920+03:00"
+}
