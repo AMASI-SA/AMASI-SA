@@ -1,0 +1,7 @@
+{
+  "state": "QUALIFIED_INDEPENDENT_H07_FULL_TRANSITIVE_STATIC_BINDING_PASS_NOT_RUN_AUTHORITY",
+  "original_private_report_sha256": "260aa46bda7bea1af9d5f4caa8f7e97fc9c6ec6e5f29556e5e70459141d35ac8",
+  "material_findings": [],
+  "scope": "Actual frozen4file chain,105input closure and executableSource/pathadmission; static only. Original private fullreport retained onD.",
+  "run_authority": false
+}

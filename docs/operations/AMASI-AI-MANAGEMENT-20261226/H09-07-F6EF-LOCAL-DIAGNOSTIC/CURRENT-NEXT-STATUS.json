@@ -1,0 +1,15 @@
+{
+  "state": "ROOT_H07_SINGLE_LOCAL_DIAGNOSTIC_FULL_CHAIN_PEER_CLOSED_NOT_RUN",
+  "source": "f6ef40f667ae7c7a5a42a5a8f442e6ba4d620df1",
+  "tree": "78879b9089f13d9c6f094d360401cfe959c9b71a",
+  "parent": "b293572365c639a25c9574e8ea145c36cecb658a",
+  "branch": "codex/amasi-inventory-budget-b293",
+  "PR": 2631,
+  "draft": true,
+  "native_H07_NOT_RUN": 21,
+  "overall_CI": "NOT_ACCEPTED_G47_FAIL_AND_BALANCE_TIMEOUT",
+  "timeout_fix": "D-only45mbackend field patch prepared; sourceworktree unchanged. WholeYAML/inversebytesverified, noselectors/thresholds/otherjobs modified. Not yet a newSourcecommit or currentCIgreen.",
+  "G47": "D-only diagnostic preparation on exact frozen backend export, no service/SDK/Source execution and no rootcause verdict. OriginalA plus conditional separatelyprecreatedB withmajority/settlement safeguards awaiting futureactualreview.",
+  "H06_actual_preserved": true,
+  "next_safe_action": "After this exact checkpoint is normally pushed, freshlyrefconfirmed, readback and logged, Root may separately dispatch frozen CALL-H09-07-ATTEMPT-01.py once under pinned existingnativePython. No G47 runtime, Source edit, production operation, workflow rerun or blind retry under this decision."
+}

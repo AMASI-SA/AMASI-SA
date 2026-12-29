@@ -1,0 +1,100 @@
+{
+  "state": "ROOT_H07_SINGLE_LOCAL_DIAGNOSTIC_FULL_CHAIN_PEER_CLOSED_NOT_RUN",
+  "recorded_utc": "2026-12-29T01:30:41.640536+00:00",
+  "source": "f6ef40f667ae7c7a5a42a5a8f442e6ba4d620df1",
+  "source_tree": "78879b9089f13d9c6f094d360401cfe959c9b71a",
+  "source_parent": "b293572365c639a25c9574e8ea145c36cecb658a",
+  "branch": "codex/amasi-inventory-budget-b293",
+  "PR": 2631,
+  "draft": true,
+  "inputs": [
+    {
+      "role": "decision",
+      "filename": "ROOT-H09-07-FULL21-START-DECISION-01.json",
+      "bytes": 5658,
+      "sha256": "4bdc8f532109e92074035c9ee3c4ba77912d39ade7c196d6621189026259355d",
+      "original_private_retention": "Non-ephemeral D; exact fixture namespace and raw bodies not copied to Git."
+    },
+    {
+      "role": "controller",
+      "filename": "EXECUTE-H09-07-FULL21-AUTHORIZED-01.py",
+      "bytes": 13488,
+      "sha256": "abc3aa3e4c964d2281e1e96d2110d25ddfbb8cfe26d76ede839dccf0be1f446d",
+      "original_private_retention": "Non-ephemeral D; exact fixture namespace and raw bodies not copied to Git."
+    },
+    {
+      "role": "launcher",
+      "filename": "LAUNCH-H09-07-01.py",
+      "bytes": 3345,
+      "sha256": "cadc2b24d92c01dc19e5b2ae9c9cffc43ea04b16db6d611d0d0a7345ca0166d4",
+      "original_private_retention": "Non-ephemeral D; exact fixture namespace and raw bodies not copied to Git."
+    },
+    {
+      "role": "caller",
+      "filename": "CALL-H09-07-ATTEMPT-01.py",
+      "bytes": 2223,
+      "sha256": "8847c4397765286c1ab09a8fc922b9ee7e9c4322bf62d44bdc0b6121955051ea",
+      "original_private_retention": "Non-ephemeral D; exact fixture namespace and raw bodies not copied to Git."
+    }
+  ],
+  "input_manifest_count": 105,
+  "input_manifest_sha256": "2583b5bd465857bb443432e52210bdc2c337db2884d426149ed34a6c7a7f020a",
+  "plan_sha256": "d720c1e5f7c8972096ae2c0e0b661ff52d8e0d740da481e27e6c8fb562abb03d",
+  "active_dependency_author_audit_sha256": "c8729fbac614eb027c9d16419e1726532d5ce7d916aaac1e2b0c5c5e49785077",
+  "preparation_original_report_sha256": "d2467115d6ff7b195190d3c77aff1f26dbf40bfe5f1a269eac6f22f1c6b772d0",
+  "full_transitive_final_peer_sha256": "260aa46bda7bea1af9d5f4caa8f7e97fc9c6ec6e5f29556e5e70459141d35ac8",
+  "START06_only_exact_source_guard_literal_changed_inverse_full_bytes_PSAST": true,
+  "active_chain": "Actual START06/STOP05/outer04/fixture02/harness06/SDKhelper/controller/launcher/caller executable Source and path assertions and dispatch targets reviewed. Old START05 remains historical input, never dispatched.",
+  "root_metadata_binding_inverse_entire_bytes_AST": {
+    "controller": 2,
+    "launcher": 4,
+    "caller": 3
+  },
+  "strict_existing_interpreter": {
+    "path": "C:\\Users\\amasi\\.codex\\venvs\\amasi-native-numpy246-20261227\\Scripts\\python.exe",
+    "bytes": 255200,
+    "sha256": "72b29481593c5da37c99248c82777fbfb56217ea7809b771bc760d0a9ecb179b",
+    "prefix": "C:\\Users\\amasi\\.codex\\venvs\\amasi-native-numpy246-20261227",
+    "SDK_metadata": {
+      "pymongo": "4.20.3",
+      "motor": "3.7.1"
+    }
+  },
+  "replica_cases": [
+    "N01",
+    "N20",
+    "N19",
+    "N02",
+    "N03",
+    "N04",
+    "N05",
+    "N06",
+    "N07",
+    "N08",
+    "N09",
+    "N10",
+    "N11",
+    "N12",
+    "N21",
+    "N13",
+    "N14",
+    "N15",
+    "N17",
+    "N16"
+  ],
+  "standalone_cases": [
+    "N18"
+  ],
+  "planned_Source_calls_if_all_pass": 22,
+  "attempts_authorized": 1,
+  "native_executions": 0,
+  "native_cases_NOT_RUN": 21,
+  "source_worktree_frozen_during_attempt": true,
+  "current_source_CI": "NOT_ACCEPTED: terminal13attempt1=11SUCCESS+G47FAILURE+BalanceCANCELLED. Balance explicit25mtimeout now established; neither failure is waived by this local diagnostic.",
+  "original_failures_preserved": "Original0bN19SourceFAIL and prior setup/refusal/async/held preparation retained. H06 consumed pre-spawn START05 oldSource refusal, native0/all21NOTRUN. No retry/reuse.",
+  "root_preparation_reader_qualification": "First Root metadata reader expected descriptive STOPaudit string to bebool and refused before creatingfinal4. Original retained; correctedreader02 checks exact measured value and pinned STOPbytes. No Source/helper/SDK/client/native execution.",
+  "scope": "One LOCAL SYNTHETIC read diagnostic using original cases/oracles. Synthetic seed/taggedconcurrency/exactUUIDcleanup only. Preserve source-before/after, real SDK origins/versions, roles/maxlive1, original command/API evidence, fixture settlement, exactowned cleanup/STOP/freshOSempty. First unexpectedfailure stops latercases/modes.",
+  "production_App_guard_provider_financial_stock_worker_memory_advertising_actions_authorized": false,
+  "quantity_cost_valuation_complete_inventory_acceptance": false,
+  "next_safe_action": "After this exact checkpoint is normally pushed, freshlyrefconfirmed, readback and logged, Root may separately dispatch frozen CALL-H09-07-ATTEMPT-01.py once under pinned existingnativePython. No G47 runtime, Source edit, production operation, workflow rerun or blind retry under this decision."
+}

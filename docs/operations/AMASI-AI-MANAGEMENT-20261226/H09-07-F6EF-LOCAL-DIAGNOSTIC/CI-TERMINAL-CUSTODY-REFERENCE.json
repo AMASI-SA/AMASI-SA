@@ -1,0 +1,27 @@
+{
+  "state": "F6EF_TERMINAL_CI_CUSTODY_CLOSED_ALL_ATTEMPT1",
+  "source": "f6ef40f667ae7c7a5a42a5a8f442e6ba4d620df1",
+  "workflow_counts": {
+    "success": 11,
+    "failure": 1,
+    "cancelled": 1
+  },
+  "checks": {
+    "success": 24,
+    "failure": 1,
+    "cancelled": 1,
+    "skipped": 6
+  },
+  "original_report_sha256": "23c2d9aefe3e84fa8c17a17939a9b2ee7bc0bbad9d38d3f536f37a33d6ac1eb2",
+  "original_RAW": {
+    "bytes": 1513771,
+    "CRC_entries": 106,
+    "content_hash_rows": 105,
+    "sha256": "1fadb5d2c813ea2b91d6edf0b727f35839bb745ee53c9050e35988e5c78c3bc5"
+  },
+  "first_G47_failure_unchanged": "5cac09cb8dfe86762db636780f34d0b783eca64b435cf60f1ddb479d6bb38807",
+  "Balance_annotation_addendum_sha256": "43c073905d3a07b62468cc236b9c65a6797e3fc5cff4cf90ea51fe0f9a677dae",
+  "Balance_cause": "Original annotation explicitly establishes maximum execution time25m0s exceeded. No humanactor inferred. Original9713parentPASS before interrupted durable-demand step; no completegatePASS.",
+  "overall_accepted": false,
+  "no_operator_rerun_cancel_or_dispatch": true
+}

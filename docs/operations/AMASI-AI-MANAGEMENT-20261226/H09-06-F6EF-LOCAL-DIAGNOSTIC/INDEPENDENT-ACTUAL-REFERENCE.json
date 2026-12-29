@@ -1,0 +1,15 @@
+{
+  "state": "INDEPENDENT_ACTUAL_PRESPAWN_REFUSAL_CUSTODY_CLOSED",
+  "report_sha256": "35822a4946dfde1f6ab629e8fddc916b0cf7004f9ffbb937d443423244115f4a",
+  "prior_static_qualification_sha256": "c31f9f668c59e0a21cd87b8ab5aaf25a5a70c04db0dcb291a437e352f799cd29",
+  "ZIP_CRC": 168,
+  "internal_hashes": 167,
+  "controller_commands": 12,
+  "START": 1,
+  "spawn": 0,
+  "outer": 0,
+  "STOP": 0,
+  "Source": 0,
+  "native_NOT_RUN": 21,
+  "qualification": "No native regression, role/STOPpass or completedmatrix claim. Original pre/postOSempty and sourceclean; earlier readiness scope corrected without overwriting reports."
+}

@@ -1,0 +1,20 @@
+{
+  "state": "BOUNDED_CI_TIMEOUT_FIX_PREPARED_D_ONLY_SOURCE_UNCHANGED",
+  "source": "f6ef40f667ae7c7a5a42a5a8f442e6ba4d620df1",
+  "original_Git_blob": "31aae927970b4e8374ec2e6de076ca60ec4a7212",
+  "original_sha256": "c4d6be47a89c43937d03a76f95ec21a10c2695d5b7d719a87dc7445a6aa3eac1",
+  "proposed_sha256": "df90222c5c6fa057c80c7e955e1148bcae81b0d915b1ecb03e0b8611cb8bfb40",
+  "changed_field": "jobs.backend.timeout-minutes",
+  "from": 25,
+  "to": 45,
+  "why": "Original annotation explicitly reports maximum25m0s exceeded; original operational suite9713PASS took1405.91s before remaining durable-demand/shipping/acceptance steps.45m leaves bounded room for remaining checks. Completion at45m is not yet proven.",
+  "inverse_whole_bytes_exact": true,
+  "YAML_entire_graph_equal_after_one_field_inverse": true,
+  "test_selectors_acceptance_assertions_skip_checks_artifacts_other_jobs_and_concurrency_unchanged": true,
+  "new_source_commit_or_CI_rerun": false,
+  "G47_remains_separate_FAIL": true,
+  "initial_files_qualification": "Initial non-EXACT D-only drafts trimmed final blank lines; retained, not claimed exact original bytes. EXACT-ORIGINAL-01 matches Git blob and exact proposal differs only backend timeout.",
+  "annotation_addendum_sha256": "43c073905d3a07b62468cc236b9c65a6797e3fc5cff4cf90ea51fe0f9a677dae",
+  "next": "Integrate with the independently resolved next source after H07 releases its frozen checkout; no production approval inferred.",
+  "utc": "2026-12-29T01:22:14.515503+00:00"
+}
