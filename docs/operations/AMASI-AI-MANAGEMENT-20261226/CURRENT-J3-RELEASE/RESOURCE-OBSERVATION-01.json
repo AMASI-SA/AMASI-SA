@@ -1,0 +1,11 @@
+{
+  "state": "UNCHANGED_J2_RESOURCE_GUARD_READONLY_DIAGNOSIS_NOT_SOURCE_BUG_OR_FIX",
+  "source_at_observation": "40bc38586c887854cf87fa54d4cdfcec9272ccbe",
+  "original_tool_calls": 1,
+  "original_private_D_envelope_sha256": "97a592318012de458e1cd35feb1f76536a934210f16c9820d025f76e1de15222",
+  "non_author_static_report_sha256": "5fd62cb9f92719b0793a0e784e042e8b9354bf1d1e53f3e964d75a656b7a7ab7",
+  "cause": "Resource pressure can be non-normal governor state, headroom below256MiB, or RSS growth above128MiB. Exact failed sample/phase not retained. Defaults are not verified production settings; this is unrelated to app disk and not proof of OOM.",
+  "retained_observation": "Last ready inventory generation survived failed next background build. Metrics belong to that old successful build. Data completeness is independently false due to unproven costs; no zero valuation or complete profit inferred.",
+  "source_change_effect": "A2/A3 and new source do not change resource governor/admission policy or missing cost evidence. Do not describe the financial source as fixing this observed refusal.",
+  "actions": "No refresh/build/backfill, resource limit changes, further live calls or business writes. Raw live envelope remains private on D."
+}

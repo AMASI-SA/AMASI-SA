@@ -1,5 +1,5 @@
 {
-  "state": "WIP_PRODUCTION_STOCK_BASE_RECONCILIATION_NEW_FINANCIAL_SOURCE_NOT_FROZEN",
+  "state": "HISTORICAL_J2_WIP_SUPERSEDED_BY_REPRINT_BASE_J3",
   "production_J2": "3ce96125935dc81dbfb9b43136a7ca7f1e3b9da7",
   "production_tree": "bc3341cd6c0a032c3acdeb393abf1e4b9bdf8228",
   "production_PR": 2638,
@@ -23,7 +23,7 @@
   "Source_review_and_CI": "PENDING; two stock suites need inclusion before candidate freeze. No acceptance transfer from old B/native/Hosts/R4.",
   "Code_observation": "CODE-READONLY-OBSERVATION-01.json",
   "space": "Only32,555,008B at current observation. New artifact size/capacity and any Root-owned backed evidence offload remain pending; preserve all current production outputs/unrelated files.",
-  "next_safe_action": "Complete narrow CI selector/coupling review, create normal source child if needed, push only the dedicated source branch and create draft PR for fresh candidate CI. Freeze a new intent-only B from exact new artifact, review and rehearse it, then seek concrete owner publication authorization. No old B publication.",
+  "next_safe_action": "Use CURRENT-J3-RELEASE/STATUS.json; preserve old WIP branch, do not freeze intent/stage/publish it.",
   "publication_authority": false,
   "production_changed_by_Root": false
 }

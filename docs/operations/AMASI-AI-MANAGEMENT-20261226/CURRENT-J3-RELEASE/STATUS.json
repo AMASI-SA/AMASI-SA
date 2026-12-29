@@ -1,0 +1,35 @@
+{
+  "state": "NEW_J3_FINANCIAL_SOURCE_WIP_BEFORE_FIRST_SOURCE_CI",
+  "production_Git_baseline": "b9bfa7fe59b3aef714523aa34c76eb2811aac19a",
+  "production_tree": "c60ca4c284cd0d01aae6d83e8e9234fd388a66c0",
+  "base_PR": 2639,
+  "production_runtime_proof": "Not re-verified by Root after new merge. Earlier Root read-only J2 status is historical; no Root publish or lease operation.",
+  "source_A": "d108ac38c3877016c0fd25ebabc079392a896a8e",
+  "source_tree": "c84cf61af472d8a628b6f9123285774a27a4f44e",
+  "source_sole_parent": "b9bfa7fe59b3aef714523aa34c76eb2811aac19a",
+  "branch": "codex/amasi-finance-after-reprint-20261229",
+  "source_decision": "SOURCE-DECISION-01.json",
+  "independent_J3_delta_review": "PENDING",
+  "source_CI": "NOT_STARTED",
+  "intent_B": null,
+  "runtime_release_id": null,
+  "preservation": "Every current J3 record/mode/type/blob retained except exactly12 declared source/test/workflow paths. All stock/reprint runtime files, stock estimate/reprint tests and current intent remain exact; PaidBundle retains its full30696-byte original prefix/26 tests plus reviewed03 method. Ten finance inputs exact old A; only G47 registration/gate additions differ. Six old historical docs not replayed.",
+  "canary03": "STATIC_INPUT_PASS_ONLY_NOT_EXECUTED",
+  "held_canaries": [
+    "01:missing rollback/replay coverage",
+    "02:replay outcome gap"
+  ],
+  "first_application_refusal": "Previous J2 application stopped at fresh production gate before Source/index/ref changes; original four read-only command receipts retained on D. New J3 preparation is explicit and distinct.",
+  "resource_diagnosis": "RESOURCE-OBSERVATION-01.json",
+  "space_preparation": {
+    "old_Root_payloads_plan_sha256": "a131e1ab3fe2db1095233bbafa9d4cb162b36c19b726679b4733551a7b9506a9",
+    "selected_files": 5,
+    "logical_bytes": 9040135,
+    "operator": "D-only static review pending; Root has not authorized or executed offload",
+    "current_capacity": "No current J3 measurement; earlier J2 sample32,555,008B is historical",
+    "release_requirement": "New artifact/rehearsal admission not calculated; old40079360B is not a new-source approval"
+  },
+  "next_safe_action": "Read back/log checkpoint, finish narrow J3 review, normal dedicated-source push and draft PR, then original exact-source CI and candidate intent artifact. Preserve first actual outcome. No Main/rehearsal/lease/publish/business writes.",
+  "publication_authority": false,
+  "production_changed_by_Root": false
+}

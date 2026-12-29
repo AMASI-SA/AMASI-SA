@@ -146,7 +146,7 @@
     "Net profit, valuation, productionPERF1 under2s, hardSAR15000 delivery cap and continuous ChatGPT execution remain uncertified.",
     "New B095 publication/merge and worker/ad/owner-plan activation are not authorized."
   ],
-  "next_safe_action": "Complete narrow CI selector/coupling review, create normal source child if needed, push only the dedicated source branch and create draft PR for fresh candidate CI. Freeze a new intent-only B from exact new artifact, review and rehearse it, then seek concrete owner publication authorization. No old B publication.",
+  "next_safe_action": "Read back/log checkpoint, finish narrow J3 review, normal dedicated-source push and draft PR, then original exact-source CI and candidate intent artifact. Preserve first actual outcome. No Main/rehearsal/lease/publish/business writes.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2607",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "98d7bfc2f300619d0a0b743f4ac3f769f0694ae5",
@@ -2387,7 +2387,7 @@
     }
   },
   "current_blockers": [
-    "Production advanced and deployed stock PR2638 at J2. Old2637 is historical and must not publish. New WIP finance source1450 preserves allJ2/16stock paths and ports11 existing source/test/workflow blobs; independent review and stock-suite CI extension pending before fresh source CI/new intent/rehearsal/concrete owner approval. Fresh Code activefalse/J2/prod/clean, appfree32,555,008B. Root did not deploy. R4 literalB+patch fresh142PASS/426phases accepted with first136P6F preserved; futureR2/R4/R6 remain unintegrated.",
+    "Production advanced again to reprintPR2639/J3. Previous apply stopped beforeSource mutation. New local source d108/treec84c/soleparentJ3 preserves current stock/reprint and ports12 source/test/workflow paths with canary03; narrow J3 review then normal push/Draft/fresh CI pending. Canary01/02 HOLD preserved;03 static input PASS only. Resource-pressure observation is unchanged producer admission, not a demonstrated source bug or fixed by this candidate. OldRoot5-file space plan is D-only/unexecuted; no new capacity/rehearsal/intent/publication authority. Root production unchanged.",
     "Complete financial cost/profit coverage, physical quantities/valuation, production cold-read under2s and actual combined15000SAR delivery protection remain unproven.",
     "Frozen current A/B/#2637 are prepared; separate owner approval and actualD/source/space gates remain required. R2/R6 future runtime patches are not integrated. Advertising/worker/memory activation stays outside the current release."
   ],
@@ -9815,11 +9815,11 @@
     "independent_actual_peer_sha256": "e5f1f668b234df63dc1a51c0ac58fe6938c0cde99ab20f34fe35e09be3040ff7",
     "actual_acceptance": "CURRENT-B3B593-RELEASE/MAIN-STAGING/COLD-RELOCATION-INPUTS/RELOCATION-ACTUAL-ACCEPTANCE-01.json"
   },
-  "state": "PRODUCTION_BASE_ADVANCED_TO_J2_NEW_FINANCIAL_SOURCE_WIP_OLD_B_NOT_PUBLISHABLE",
+  "state": "NEW_J3_FINANCIAL_SOURCE_WIP_OLD_B_AND_J2_NOT_PUBLISHABLE",
   "current_production_baseline": {
-    "J2": "3ce96125935dc81dbfb9b43136a7ca7f1e3b9da7",
-    "tree": "bc3341cd6c0a032c3acdeb393abf1e4b9bdf8228",
-    "stock_PR": 2638,
-    "reconciliation_record": "CURRENT-J2-RELEASE/STATUS.json"
+    "J3": "b9bfa7fe59b3aef714523aa34c76eb2811aac19a",
+    "tree": "c60ca4c284cd0d01aae6d83e8e9234fd388a66c0",
+    "stock_reprint_PR": 2639,
+    "reconciliation_record": "CURRENT-J3-RELEASE/STATUS.json"
   }
 }
