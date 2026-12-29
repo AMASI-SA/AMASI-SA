@@ -9,7 +9,7 @@
     "9daedc63ae8f112c5884a1b3140ab7c031259ce2",
     "37b02fd5abe635136506a219dcca1439600309de"
   ],
-  "state": "Own R4 CI and native recovery controls ready; finance2660 integration30 workflows/95 combined assignment cases verified from original logs; last original foreign lease active22:31UTC, explicit release-window handoff still not supplied",
+  "state": "User says Qoyod is stopped; current remaining blocker is2657 original verification/lease closure. Newer green platform completion seen at Dec30 00:45Riyadh; original status still active23:07:38UTC. No takeover authorized yet.",
   "scope": "Resolve option-level free-form customization services, confirmed-abort assignment rejection and authoritative empty original snapshots; preserve all2657 stock logic",
   "changed_files": [
     ".github/workflows/review-completion-resumable.yml",
@@ -51,16 +51,16 @@
     "actor": "pilot13-restock-2657",
     "source": "4dbe0ed30bd177d7583eda94ef4a9772bada05b6",
     "runtime": "rg5-9a5fef179fb3aef00e3c4e86bd2a97e102247017c048f773fcfb32a0965568a4",
-    "state": "Fresh original guard status confirms ACTIVE lease belonging to pilot13-restock-2657; newer visible success/original verify3/inactive and Qoyod coordinated handoff still pending",
+    "state": "Newer green platform completion observed; original guard remains active for pilot13-restock-2657. Only original verification/lease closure remains, subject to its owner or explicit user transfer; do not publish twice.",
     "foreign_lease": "Coordination data only; never use or clear another owner's lease"
   },
   "native_state": "Existing isolated AVD cold-started without wipe/reinstall/data clear. Normal Android user unlock completed, original installed package101/1.0.86 launched, authenticated session restored. Reviewed stage shows persisted same-file resume and previous-file verification controls at the same bounds as before. No pending-request replay, replacement key, new file or assignment verification. Keep until own verified production release; verify original payload/receipt then.",
   "authorization": "Original user explicitly authorized fix, merge and publish; authorization persists. No additional publication permission required after gates and handoff.",
   "release_order": [
-    "Finish current2657 original success/verify3/inactive by its owner",
-    "Qoyod stable paid-recovery processing window and explicit owner/coordinator handoff",
-    "Preparation2659 new reviewed A/B, checks, publication and original native acceptance",
-    "Financial proposed90minute window after our handoff; financial publication approval separate; no lease during CI"
+    "Qoyod stopped per current user; no separate running-Qoyod window hold",
+    "Complete2657 original verification/inactive through owner or explicit user transfer of this exact verification step",
+    "Preparation2659 fresh origin/merge tree proof, actual adapter rehearsal, own guarded publication and native original request acceptance",
+    "Financial preparation up to90minutes after verified/native handoff; separate financial publication approval, no guard lease during CI"
   ],
   "source_A": "e18c95340e02b2960cb4c3b8a00376388c57b311",
   "intent_B": "85903976294d319d227a9eafc2c80515113f3744",
@@ -71,13 +71,13 @@
   "production_assignment_verified": false,
   "task_complete": false,
   "next_safe_actions": [
-    "Wait current2657 owner newer visible success/original verify3/inactive and explicit Qoyod/coordinator processing-window handoff. Fresh original status is active=true. Do not merge or change shared /app, publish, replay native attempt or clear foreign lease.",
-    "After handoff refetch origin; ordinary merge/tree proof if governed base unchanged. If advanced preserve R4 and create a fresh immutable A/B pair",
-    "Actual /app original guard inactive, tracked-clean fast-forward preserving unrelated files, configured adapter rehearsal before own prepare/prepublish",
-    "One authorized publish; newer explicit visible success plus original verify3/inactive; only then original native same-file resume and actual receipt/unit/employee acceptance",
-    "Explicit financial window handoff after our one release/native acceptance; financial publication approval separate; no lease during CI"
+    "Ask for explicit user transfer of existing2657 original verification responsibility, with observed newer platform completion and exact lease identity already concrete; do not run verification or clear foreign lease before that transfer",
+    "If exact transfer is authorized, re-read original status and require same2657 identity; original verify3 then inactive; if owner already completed do not repeat or fabricate its original proof",
+    "After stock completion fresh origin, ordinary merge/tree proof for2659 if base unchanged; otherwise preserve pair and freeze a new reviewed pair",
+    "Actual shared/app inactive, tracked clean fast-forward preserving unrelated files, configured adapter rehearsal before own prepare/prepublish; one publish/newer visible success/original verify3/inactive",
+    "Only then original native same-file request resume and actual receipt/quantity/Nabil acceptance; hand off financial preparation window afterward"
   ],
-  "updated_at": "2026-12-29T22:58:12.308Z",
+  "updated_at": "2026-12-29T23:16:12.648Z",
   "status_only": true,
   "deployment_forbidden": true,
   "source_branch": "codex/preparation-service-release-r4-20261230",
@@ -162,8 +162,8 @@
   },
   "exact_B_CI_acceptance": true,
   "current_original_guard_status": {
-    "observed_at_utc": "2026-12-29 22:31:14 UTC",
-    "method": "Original /app python -B scripts/production_release_guard.py status through an isolated Code browser terminal; compact JSON fields only",
+    "observed_at_utc": "2026-12-29T23:07:38.898789+00:00",
+    "method": "Original actual /app python -B scripts/production_release_guard.py status, parsed to compact JSON with timestamp in the same command",
     "active": true,
     "actor": "pilot13-restock-2657",
     "protocol_version": 5,
@@ -171,10 +171,8 @@
     "deployment_git_sha": "8657995ec31d4a88ffa5ecc6c1547c5a2611be5d",
     "release_id": "rg5-9a5fef179fb3aef00e3c4e86bd2a97e102247017c048f773fcfb32a0965568a4",
     "prepared_at": "2026-12-29T21:28:58.894664+00:00",
-    "own_workspace_source_mutations": false,
-    "own_prepare_or_publish": false,
     "foreign_lease_unchanged": true,
-    "temporary_browser_tab_closed": true
+    "own_source_edits_prepare_prepublish_publish_or_verify": false
   },
   "R3_R4_functional_equivalence": {
     "old_PR": 2658,
@@ -242,5 +240,44 @@
     "newer_owner_success_verify_inactive_proof_received": false,
     "explicit_Qoyod_processing_window_handoff_received": false,
     "no_new_shared_app_read_or_mutation": true
+  },
+  "user_steering": {
+    "text": "قيود متوقفه",
+    "interpretation": "Qoyod work is stopped; no active Qoyod processing window remains to hold this preparation release. Continue existing fix/merge/publish authorization once the current stock release lease is lawfully completed.",
+    "separate_Qoyod_handoff_no_longer_required": true,
+    "foreign_lease_protection_unchanged": true
+  },
+  "current_platform_observation": {
+    "project": "Salla Analytics / salla-analytics",
+    "browser": "Chrome3 profile متجر",
+    "own_project_tab": "766763256",
+    "visible_label": "Deployment finished",
+    "visible_timestamp": "Dec30,12:45AM",
+    "timezone_interpretation": "Asia/Riyadh, consistent with previous recorded platform events",
+    "green_success_visually_confirmed": true,
+    "newer_than2657_started_00_29": true,
+    "previous_visible_success": "Dec29,11:59PM",
+    "official_guard_verification_complete": false,
+    "not_a_proof_of_our2659_deployment": true
+  },
+  "verification_takeover": {
+    "target_PR": 2657,
+    "scope": "Existing deployment verification only; preserve original prepared source/deployment/runtime identity and run the original guard, without abort, identity edit, lease deletion or republish.",
+    "authorization": "NOT RECEIVED; will ask user for an explicit transfer of this foreign-lease verification responsibility because AGENTS forbids clearing another conversation lease.",
+    "command_if_authorized": "python -B scripts/production_release_guard.py verify --url https://mezansalla.com",
+    "execution_queued": false,
+    "precondition": "Fresh original status must still match exact2657 actor/source/deployment/runtime above; do not apply this prospective transfer to a different lease.",
+    "ownership_rule_file": "AGENTS.md",
+    "ownership_rule_excerpt": "never clear another conversation's lease",
+    "original_newer_platform_success_already_observed": true
+  },
+  "browser_continuation": {
+    "code_tab": "766763252",
+    "project_tab": "766763256",
+    "browser_id": "3",
+    "both_marked_handoff": true,
+    "own_readonly_terminal2_exited_and_disappeared": true,
+    "terminal1_not_touched": true,
+    "no_manual_takeover_pending": true
   }
 }
