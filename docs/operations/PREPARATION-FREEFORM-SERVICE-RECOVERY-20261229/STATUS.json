@@ -29,7 +29,7 @@
     "original_trace_limit": "Original production exception trace unavailable; live legacy binding configuration and exact-shape reproduction support the identified failure mechanism"
   },
   "priority_release": "https://github.com/AMASI-SA/AMASI-SA/pull/2656",
-  "priority_release_state": "Merged; owner preparing publication. This task holds its production merge/publish until Qoyod official verify3 and inactive lease.",
+  "priority_release_state": "Qoyod owner reports native build, prepare and prepublish succeeded; published once at 23:46 Riyadh on 2026-12-29 and packaging is in progress. Hold PR2658 outside production until explicit Qoyod release-window handoff, including post-verify paid-order recovery/stability. Guard inactive alone is insufficient to hand off this coordinated window.",
   "native_state": "User signed in; original durable pending attempt and same-file resume/verify controls freshly confirmed on staff101. No replay or new file before official deployment verification.",
   "previous_checkpoints": [
     "b6c9511ecf397da3fddbe3dd2db13c29394ea2f6",
@@ -45,14 +45,14 @@
   "own_release_lease_or_deployment_started": false,
   "production_assignment_verified": false,
   "next_safe_actions": [
-    "Push immutable source A and create Draft PR; complete source readiness",
-    "Review Linux CI candidate artifact and exact Git manifests; freeze new intent-only B without rewriting A",
-    "Complete exact-B CI and Node20/24 clean-clone adapter rehearsals",
-    "After priority Qoyod verified release and inactive shared guard: ordinary merge; assert merge tree equals B",
-    "Actual /app status, clean fast-forward preserving unrelated files, configured adapter rehearsal, own prepare/prepublish and authorized publication",
-    "Require newer visible deployment success, official verify3 and inactive lease; resume original native request and verify requested employee"
+    "Finish exact-B CI and Node20/24 clean-clone adapter rehearsals; preserve A/B unchanged",
+    "Wait explicit Qoyod release-window handoff after official verify3, inactive lease and stable paid-order recovery; do not merge or modify shared /app before handoff",
+    "Freshly fetch actual production; if governed source advanced, preserve this frozen pair and create a fresh source/intent pair",
+    "After handoff and successful checks: ordinary merge, prove merge tree equals reviewed B",
+    "Actual /app status and clean fast-forward preserving unrelated files; configured adapter rehearsal, own prepare and fresh prepublish, single authorized publication",
+    "Require newer visible deployment success plus official verify3/inactive guard; resume original native pending request and verify requested employee without duplicate file"
   ],
-  "updated_at": "2026-12-29T20:47:03.424Z",
+  "updated_at": "2026-12-29T20:48:24.635Z",
   "current_checkpoint": "8576c9980e5c72a8a7a30f188e73635ee1f06b8d",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2658",
   "source_readiness_run": 52609046727,
@@ -88,5 +88,9 @@
     "git_review": "Complete Git source manifests and deterministic identity bindings match. This Windows Git-object review does not replace official Linux validation or actual /app rehearsal."
   },
   "A_B_contract": "B parent is exact A; only release/release-intent-v5.json changed. No A/B rewrite, squash or rebase.",
-  "obsolete_source_A_CI": "After intent-only B was pushed, only own incomplete source-A runs were requested for cancellation. Successful exact-A readiness retained. Exact-B and other task runs untouched; no full non-readiness A acceptance claimed."
+  "obsolete_source_A_CI": "Two own obsolete incomplete A runs accepted cancellation after B push; own A Qoyod Payment Freshness run52609046646 remains queued because provider cancellation returned502. Successful A readiness retained; exact-B and other task runs untouched.",
+  "priority_lease_owner": "qoyod-paid-2656-01a2c2da-8408-7bd0-a19e-74d6438559c1",
+  "priority_runtime_release_id": "rg5-39a4fee6a38115091d863ba4d8f873bbb8209be0ad65812393e7f220103da4ae",
+  "priority_lease_identity_use": "Coordination information only; never use or clear another owner's lease.",
+  "exact_B_observed_state": "21 checks passed,12 pending,6 conditional skips; Backend preflight, Frontend build and both host engine contracts succeeded. Exact-B Node20 and Node24 clean-clone adapter rehearsals are in progress. No full-B acceptance yet."
 }
