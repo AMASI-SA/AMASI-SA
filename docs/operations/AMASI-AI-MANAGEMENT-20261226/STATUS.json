@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "SOURCE_B0D0_ALL23_ORIGINAL_CI_AND_INDEPENDENT_REVIEW_PASS_READY_STAGED_NOT_RUN",
+  "status": "ROOT_AUTHORIZES_ONE_SOURCE_ONLY_INTENT_FREEZE_AFTER_THIS_CHECKPOINT_REMOTE_READBACK_AND_LEDGER",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
@@ -146,7 +146,7 @@
     "Net profit, valuation, productionPERF1 under2s, hardSAR15000 delivery cap and continuous ChatGPT execution remain uncertified.",
     "New B095 publication/merge and worker/ad/owner-plan activation are not authorized."
   ],
-  "next_safe_action": "Finish actual READY binding review, push/read/log Root one-time start commitment, then Root invokes only the prepared privateD binder once. Preserve any error/transport failure separately; do not rerun freezer. Fresh origin must still0c42. After exact intent-onlyB and remote readback, open new draft and collect originalB CI/Host/package/HTTP, concurrently prepare guarded isolated/tmp Linux rehearsal with newB pins. Separate publication approval remains required.",
+  "next_safe_action": "Freshly ref-confirm/read this exact pushed start decision and log2563, then Root alone invokes pinned privateD program once. After result, remote-read back B/intent/parent/tree, checkpoint and open a new draft for originalB CI and isolated native preparation. Publication approval remains separate.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2607",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "98d7bfc2f300619d0a0b743f4ac3f769f0694ae5",
@@ -309,7 +309,7 @@
     "v5_release_readiness": "BLOCKED WIP lineage contains inherited intent merge; final source A requires a clean reviewed lineage from current production with task delta excluding inherited intent",
     "dashboard_runtime_gate": "FAILURE historical JSON metadata mismatch; baseline under independent verification; no golden update or gate waiver"
   },
-  "current_checkpoint": "SOURCE_B0D0_ALL23_ORIGINAL_CI_AND_INDEPENDENT_REVIEW_PASS_READY_STAGED_NOT_RUN",
+  "current_checkpoint": "ROOT_AUTHORIZES_ONE_SOURCE_ONLY_INTENT_FREEZE_AFTER_THIS_CHECKPOINT_REMOTE_READBACK_AND_LEDGER",
   "production_git_update_observed": {
     "head": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
     "preserve_changes": [
@@ -9102,5 +9102,31 @@
     "native_preparation": "Generic historical runner/proof preserved byte-exact in tracked recovery code; entrypoint JSON newline-only normalized with exact value equality. R11 transformation-only peer361fff. Root non-author read complete runner/proof and matched all17roles/14 protected Git records to currentSource. ActualB/caller/Host observation/Root run decision remain future work; old A23 bootstrap/caller never reused.",
     "privacy": "Only collector-declared safe REPORT/ACTUAL-CHECKOUTS/public manifest copied. All logs/API binary artifacts/raw/member manifest, synthetic namespaces and live financial response remain privateD. Native files are public source code only.",
     "next_safe_action": "Finish actual READY binding review, push/read/log Root one-time start commitment, then Root invokes only the prepared privateD binder once. Preserve any error/transport failure separately; do not rerun freezer. Fresh origin must still0c42. After exact intent-onlyB and remote readback, open new draft and collect originalB CI/Host/package/HTTP, concurrently prepare guarded isolated/tmp Linux rehearsal with newB pins. Separate publication approval remains required."
+  },
+  "current_b0d0_binder_start": {
+    "state": "ROOT_AUTHORIZES_ONE_SOURCE_ONLY_INTENT_FREEZE_AFTER_THIS_CHECKPOINT_REMOTE_READBACK_AND_LEDGER",
+    "recorded_utc": "2026-12-29T04:33:37.300366+00:00",
+    "operator": "AMASI-AI-MANAGEMENT-20261226-root",
+    "source_A": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
+    "J": "0c42a172cc85eda26e1781b50dbaebfd19d5176d",
+    "source_tree": "6535c08a3c98ec72c896b7c0c178732ef4673188",
+    "branch": "codex/amasi-b0d-intent-freeze",
+    "program_sha256": "c3e18491eaee2c7f9e765927a97a1110d81fca84612335aaa11e0b54d98f14e2",
+    "program_bytes": 7390,
+    "READY_sha256": "f9727fa94467e0d578bb903b9c87075815ea4ea98c8a32b44c3ad84a6bec58ce",
+    "READY_bytes": 2344,
+    "READY_binding_peer_sha256": "0c4927d1abcb1e21400388e45c86ba45d005a4e8e281fea73f7b6a11f1eccf15",
+    "program_peer_sha256": "de12f3c25fb6dd0e568f137ae891c0989012ac96503406f8e4d35946049a1a3d",
+    "source_CI_final_sha256": "93d83d6d26b729a27621bad7707070998ca0769d61e700ada333c57466cf32ef",
+    "source_CI_independent_final_sha256": "8d7ba78ea84c311a2b223290e7b7d04caef04652cf028a317bc2f1023d4e6c75",
+    "candidate_sha256": "e30a67d96eb0eae266be8794c5e8e8527db3bee107603b2141011959ad440c21",
+    "candidate_bytes": 1796716,
+    "runtime_release_id": "rg5-aaa12e7b07837829e465e6ac0b8bbb4cef19bfcccd135a8474141e7cea5a286c",
+    "authorized_invocation": "python -B D:\\CodexTaskEvidence\\AMASI\\B0D0_INTENT_FREEZE_PREPARATION_20261229\\root\\FREEZE-B-B0D0-01.py",
+    "authorized_effects": "Fresh origin fetch/ls-remote fences exact0c42; original candidate rawbytes into existing tracked release/release-intent-v5.json only, normal one-parentB commit and normal newtaskbranch push. Pure original client-origin/RG helpers after Git gates. No JSON retag/rewrite/full NTFS loader claim.",
+    "first_error_policy": "Preserve original exit/streams/journal and actual Git state; do not rerun freezer. If B exists after a transport failure, handle separately with fresh source/ref checks and explicit normal push recovery, never another commit/freeze.",
+    "execution_state": "NOT_YET_INVOKED_AT_CHECKPOINT",
+    "production_Code_guard_lease_publish_business_write_or_activation_authorized": false,
+    "next_safe_action": "Freshly ref-confirm/read this exact pushed start decision and log2563, then Root alone invokes pinned privateD program once. After result, remote-read back B/intent/parent/tree, checkpoint and open a new draft for originalB CI and isolated native preparation. Publication approval remains separate."
   }
 }

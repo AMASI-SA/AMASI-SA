@@ -1,5 +1,5 @@
 {
-  "state": "SOURCE_GATES_CLOSED_READY_STAGED_BINDING_REVIEW_PENDING_NOT_RUN",
+  "state": "ROOT_AUTHORIZES_ONE_SOURCE_ONLY_INTENT_FREEZE_AFTER_THIS_CHECKPOINT_REMOTE_READBACK_AND_LEDGER",
   "recorded_utc": "2026-12-29T04:13:14.304580+00:00",
   "source_A": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
   "base_J": "0c42a172cc85eda26e1781b50dbaebfd19d5176d",
@@ -17,6 +17,7 @@
   "executed": false,
   "intent_B_created": false,
   "production_changed": false,
-  "next_safe_action": "Finish actual READY binding review, push/read/log Root one-time start commitment, then Root invokes only the prepared privateD binder once. Preserve any error/transport failure separately; do not rerun freezer. Fresh origin must still0c42. After exact intent-onlyB and remote readback, open new draft and collect originalB CI/Host/package/HTTP, concurrently prepare guarded isolated/tmp Linux rehearsal with newB pins. Separate publication approval remains required.",
-  "READY_sha256": "f9727fa94467e0d578bb903b9c87075815ea4ea98c8a32b44c3ad84a6bec58ce"
+  "next_safe_action": "Freshly ref-confirm/read this exact pushed start decision and log2563, then Root alone invokes pinned privateD program once. After result, remote-read back B/intent/parent/tree, checkpoint and open a new draft for originalB CI and isolated native preparation. Publication approval remains separate.",
+  "READY_sha256": "f9727fa94467e0d578bb903b9c87075815ea4ea98c8a32b44c3ad84a6bec58ce",
+  "READY_binding_peer_sha256": "0c4927d1abcb1e21400388e45c86ba45d005a4e8e281fea73f7b6a11f1eccf15"
 }
