@@ -1,5 +1,5 @@
 {
-  "state": "REVIEWED_ORDINARY134_SUCCESSOR_READY_FIRST_CI_NOT_RELEASE",
+  "state": "F166_AND_134_ORIGINAL_CI_ACCEPTED_LIVE_READS_QUALIFIED_WINDOW_PENDING",
   "source": {
     "source_A": "134f9b798d861d8b1b46245e901e91e5333c777d",
     "source_tree": "b319e9a447143b2856cda45ed8d908c1659a73ae",
@@ -20,10 +20,11 @@
     "raw_commit_object_exported": true
   },
   "CI": {
-    "started": false,
-    "jobs": 3,
-    "expected_only": "R2 fresh500cap counterfactual then69GREEN/4Mongo cases; R4 exact142/426phases/61Mongo-dependent; R6 offline55+17matrix. Counts are prospective and overlapping, not native/all-case outcomes.",
-    "Root_decision": "First one-shot branch push after checkpoint/readback/ledger is authorized by continuing development scope; preserve first failure and cleanup, do not dispatch/rerun/cancel."
+    "run": 52634608959,
+    "attempt": 1,
+    "success_jobs": 3,
+    "report_sha256": "8236226020b75b8838e63b9e69b0d5038b78d1a46c12855ad7d4f300c21aefc2",
+    "scope": "All3 actual code-head134/base-headf166/tree9ccd, clean initial worktrees; 4009 original Git backend records per role independently reconstruct e079 and control e2, with exactly6 declared changes and frozen candidate blob/mode matches. Tested subject is dirty f166+six overlay matching committed control backend, not literal whole134 production execution."
   },
   "reviews": {
     "03_F01_guard_sha256": "61391b0cb82ac71b2d4c944718536d9f65219a1ec8ff7e47faff07745fd5c3b5",
@@ -36,5 +37,7 @@
     },
     "Root_read": "Complete original and peer terminal reports,03/04 reports/independent review, all three drivers/workflow, complete six functional patch including missing middle, actual04delta/source dependency pins and reuse contract."
   },
-  "next_safe_action": "Read back this exact Root checkpoint and ledger, normally push immutable134 branch once for its first three scoped diagnostics, collect originals without retry/cancel. Continue four-chat coordination: official2657 newer success/verify3/inactive, Qoyod handoff,2659 publication/verification/native assignment acceptance, then financial preparation up to90min. No financial final Source or publication identity before actual coordinated merge and separate release approval."
+  "next_safe_action": "Continue actual owner2657 completion/verify3/inactive and Qoyod/preparation2659 handoff without foreign-lease action. Start final financial recomposition/first governed CI once actual production merge is available, independently of preparation publication where safe; no shared Host/Main work before inactive handoff. Preserve f166/134 and all original success. Budget-hourly and inventory-cost static diagnosis continue in separate agent D scopes; change only grounded missing paths with a new reviewed Source. No provider/worker/ERP activation or new publication without concrete final identity/evidence/approval.",
+  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-48.json",
+  "publication_authority": false
 }

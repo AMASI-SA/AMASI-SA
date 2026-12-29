@@ -1,5 +1,5 @@
 {
-  "state": "F166_ORIGINAL_30_WORKFLOWS_ACCEPTED_FOLLOWUPS134_READY_FOR_FIRST_CI",
+  "state": "F166_AND_134_ORIGINAL_CI_ACCEPTED_LIVE_READS_QUALIFIED_WINDOW_PENDING",
   "checkpoint_record": "CHECKPOINT-43.json",
   "historical_financial_source": "e738f0fed439050f85750f76e559ddfb2b699ee1",
   "historical_source_base": "b9bfa7fe59b3aef714523aa34c76eb2811aac19a",
@@ -13,8 +13,8 @@
     "source": "f166a1adb13d8ae2c99cf3ce4be5342a8fe95266",
     "no_release_authority": true
   },
-  "next_safe_action": "Read back this exact Root checkpoint and ledger, normally push immutable134 branch once for its first three scoped diagnostics, collect originals without retry/cancel. Continue four-chat coordination: official2657 newer success/verify3/inactive, Qoyod handoff,2659 publication/verification/native assignment acceptance, then financial preparation up to90min. No financial final Source or publication identity before actual coordinated merge and separate release approval.",
+  "next_safe_action": "Continue actual owner2657 completion/verify3/inactive and Qoyod/preparation2659 handoff without foreign-lease action. Start final financial recomposition/first governed CI once actual production merge is available, independently of preparation publication where safe; no shared Host/Main work before inactive handoff. Preserve f166/134 and all original success. Budget-hourly and inventory-cost static diagnosis continue in separate agent D scopes; change only grounded missing paths with a new reviewed Source. No provider/worker/ERP activation or new publication without concrete final identity/evidence/approval.",
   "production_changed": false,
   "pinned_J6_static_input_acceptance": "FINANCIAL-RECONCILIATION/J6-INPUT-ACCEPTANCE-01.json",
-  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-47.json"
+  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-48.json"
 }

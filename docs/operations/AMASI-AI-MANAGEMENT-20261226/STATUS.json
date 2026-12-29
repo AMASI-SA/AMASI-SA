@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "F166_ORIGINAL_30_WORKFLOWS_ACCEPTED_FOLLOWUPS134_READY_FOR_FIRST_CI",
+  "status": "F166_AND_134_ORIGINAL_CI_ACCEPTED_LIVE_READS_QUALIFIED_WINDOW_PENDING",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
@@ -100,7 +100,7 @@
       ]
     },
     "release": {
-      "state": "F166_ORIGINAL_30_WORKFLOWS_ACCEPTED_FOLLOWUPS134_READY_FOR_FIRST_CI",
+      "state": "F166_AND_134_ORIGINAL_CI_ACCEPTED_LIVE_READS_QUALIFIED_WINDOW_PENDING",
       "open": [
         "Financial2660 original first CI running; priority G47 success reported, full original acceptance pending. Shared production window awaits official2657 inactive then2659/Qoyod handoff; no new financial publication authorization.",
         "Future separate R2/R4/R6 recipe02 held for explicit R6 optimize refusal; all six functional candidates remain frozen. Source/SDK/native NOT_RUN for that future subject.",
@@ -140,11 +140,11 @@
   },
   "blockers": [
     "Financialf166 first30CI complete with scoped original and independent evidence. Final release awaits original2657 inactive/preparation2659/Qoyod handoff and then actual production-parent recomposition/own evidence/approval.",
-    "Future134 ordinary child04 fixed explicit CLI optimization refusal and declared R6 JSONSchema dependencies; first3scoped diagnostic jobs not started yet.",
+    "Actual budget monitor incomplete across19accounts (3complete); one real500/501catalogue gap already fixed/testedR2, other hourly/native-budget gaps under statictriage. Inventory23costs unproven; fullfinancial/valuation/hardcap/workeractivation not accepted.",
     "No current-base financial B, Host/native rehearsal, original live guard result or owner publication approval. Old approvals and the historical e738 candidate cannot be reused.",
     "Complete profit/cost coverage, physical quantities/valuation, production cold-read under2s and actual combined SAR15000 delivery protection remain unproven; R2/R4/R6 inputs and all ad/worker/memory activation remain separate."
   ],
-  "next_safe_action": "Read back this exact Root checkpoint and ledger, normally push immutable134 branch once for its first three scoped diagnostics, collect originals without retry/cancel. Continue four-chat coordination: official2657 newer success/verify3/inactive, Qoyod handoff,2659 publication/verification/native assignment acceptance, then financial preparation up to90min. No financial final Source or publication identity before actual coordinated merge and separate release approval.",
+  "next_safe_action": "Continue actual owner2657 completion/verify3/inactive and Qoyod/preparation2659 handoff without foreign-lease action. Start final financial recomposition/first governed CI once actual production merge is available, independently of preparation publication where safe; no shared Host/Main work before inactive handoff. Preserve f166/134 and all original success. Budget-hourly and inventory-cost static diagnosis continue in separate agent D scopes; change only grounded missing paths with a new reviewed Source. No provider/worker/ERP activation or new publication without concrete final identity/evidence/approval.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2607",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "98d7bfc2f300619d0a0b743f4ac3f769f0694ae5",
@@ -307,7 +307,7 @@
     "v5_release_readiness": "BLOCKED WIP lineage contains inherited intent merge; final source A requires a clean reviewed lineage from current production with task delta excluding inherited intent",
     "dashboard_runtime_gate": "FAILURE historical JSON metadata mismatch; baseline under independent verification; no golden update or gate waiver"
   },
-  "current_checkpoint": "F166_ORIGINAL_30_WORKFLOWS_ACCEPTED_FOLLOWUPS134_READY_FOR_FIRST_CI",
+  "current_checkpoint": "F166_AND_134_ORIGINAL_CI_ACCEPTED_LIVE_READS_QUALIFIED_WINDOW_PENDING",
   "production_git_update_observed": {
     "head": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
     "preserve_changes": [
@@ -2386,7 +2386,7 @@
   },
   "current_blockers": [
     "Financialf166 first30CI complete with scoped original and independent evidence. Final release awaits original2657 inactive/preparation2659/Qoyod handoff and then actual production-parent recomposition/own evidence/approval.",
-    "Future134 ordinary child04 fixed explicit CLI optimization refusal and declared R6 JSONSchema dependencies; first3scoped diagnostic jobs not started yet.",
+    "Actual budget monitor incomplete across19accounts (3complete); one real500/501catalogue gap already fixed/testedR2, other hourly/native-budget gaps under statictriage. Inventory23costs unproven; fullfinancial/valuation/hardcap/workeractivation not accepted.",
     "No current-base financial B, Host/native rehearsal, original live guard result or owner publication approval. Old approvals and the historical e738 candidate cannot be reused.",
     "Complete profit/cost coverage, physical quantities/valuation, production cold-read under2s and actual combined SAR15000 delivery protection remain unproven; R2/R4/R6 inputs and all ad/worker/memory activation remain separate."
   ],
@@ -9814,7 +9814,7 @@
     "independent_actual_peer_sha256": "e5f1f668b234df63dc1a51c0ac58fe6938c0cde99ab20f34fe35e09be3040ff7",
     "actual_acceptance": "CURRENT-B3B593-RELEASE/MAIN-STAGING/COLD-RELOCATION-INPUTS/RELOCATION-ACTUAL-ACCEPTANCE-01.json"
   },
-  "state": "F166_ORIGINAL_30_WORKFLOWS_ACCEPTED_FOLLOWUPS134_READY_FOR_FIRST_CI",
+  "state": "F166_AND_134_ORIGINAL_CI_ACCEPTED_LIVE_READS_QUALIFIED_WINDOW_PENDING",
   "current_production_baseline": {
     "observed_Git_head": "8657995ec31d4a88ffa5ecc6c1547c5a2611be5d",
     "financial_source_base": "8657995ec31d4a88ffa5ecc6c1547c5a2611be5d",
@@ -9832,7 +9832,7 @@
     "publication_authority": false,
     "CI_state": "30_ORIGINAL_WORKFLOW_SUCCESS_QUALIFIED"
   },
-  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-47.json",
+  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-48.json",
   "pinned_J6_static_input_acceptance": "FINANCIAL-RECONCILIATION/J6-INPUT-ACCEPTANCE-01.json",
   "historical_current_checkpoint_before_f166_success": "QUALIFIED_CURRENT_B_NATIVE_REHEARSAL_ACCEPTED_OWNER_PUBLICATION_APPROVAL_PENDING",
   "current_followups_source": {
@@ -9853,6 +9853,96 @@
     ],
     "actual_full_history_intent_range_empty": true,
     "raw_commit_object_exported": true,
-    "CI_started": false
+    "CI_started": true,
+    "CI_state": "ORIGINAL_THREE_JOB_SUCCESS_QUALIFIED"
+  },
+  "latest_live_read_baseline": {
+    "kind": "READ_ONLY_LIVE_BASELINE_NOT_NEW_SOURCE_ACCEPTANCE",
+    "declared_source": "4dbe0ed30bd177d7583eda94ef4a9772bada05b6",
+    "declared_release_id": "rg5-9a5fef179fb3aef00e3c4e86bd2a97e102247017c048f773fcfb32a0965568a4",
+    "official_deployment_completion_proven": false,
+    "finance": {
+      "revision": 19057,
+      "financial_coverage_complete": false,
+      "native_logical_state_verified": false,
+      "balance_recalculated": false,
+      "large_sections_first_pages": [
+        "obligations",
+        "facts",
+        "reconciliation_audit",
+        "provider_fees"
+      ],
+      "all_success_same_revision": true,
+      "record_limit_per_page": 1,
+      "streamed_audit_second_page": {
+        "same_revision": 19057,
+        "cursor_used_without_offset": true,
+        "selected_page_verified": true,
+        "whole_root_verified": false
+      },
+      "two_initial_reader_busy_resolved_by_serial_reads": true,
+      "full_ledger_or_profit_accepted": false
+    },
+    "inventory": {
+      "snapshot_complete": true,
+      "observation_complete": true,
+      "record_count": 23,
+      "unknown_cost_count": 23,
+      "unknown_availability_count": 0,
+      "data_complete": false,
+      "source_current": null,
+      "not_authoritative_valuation": true
+    },
+    "budget": {
+      "daily_cap_sar": 15000,
+      "total_spend_sar": null,
+      "remaining_sar": null,
+      "complete": false,
+      "monitor_automatic_spend_enforcement": false,
+      "unknown_is_zero": false,
+      "platforms": {
+        "snapchat": {
+          "accounts": 9,
+          "complete": 0,
+          "gaps": [
+            "hour_missing",
+            "source_stale_or_timestamp_missing"
+          ]
+        },
+        "tiktok": {
+          "accounts": 5,
+          "complete": 1,
+          "gaps": [
+            "source_stale_or_timestamp_missing",
+            "spend_missing"
+          ]
+        },
+        "meta": {
+          "accounts": 2,
+          "complete": 1,
+          "gaps": [
+            "hour_missing",
+            "source_stale_or_timestamp_missing"
+          ]
+        },
+        "google": {
+          "accounts": 3,
+          "complete": 1,
+          "gaps": [
+            "hour_missing",
+            "source_stale_or_timestamp_missing"
+          ]
+        }
+      },
+      "budget_gap_reason_counts": {
+        "saved_budget_catalogue_unavailable": 13,
+        "saved_native_budget_value_unproven": 72,
+        "saved_budget_catalogue_capacity": 1
+      },
+      "actual_500_501_capacity_gap_present": true,
+      "all_global_guard_state_inferred": false
+    },
+    "usage": "Obtain a fresh manifest revision; use that revision per page. Prefer next_cursor without offset for streamed roots, otherwise next_offset. On revision change restart; on reader_busy schedule sequentially. Selected page success is not a whole ledger or valuation.",
+    "private_originals": "Private original connector responses, cursor and identifiers remain on D only."
   }
 }

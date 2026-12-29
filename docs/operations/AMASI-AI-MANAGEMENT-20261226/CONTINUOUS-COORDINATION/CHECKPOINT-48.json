@@ -1,0 +1,303 @@
+{
+  "state": "F166_AND_134_ORIGINAL_CI_ACCEPTED_LIVE_READS_QUALIFIED_WINDOW_PENDING",
+  "recorded_utc": "2026-12-29T23:35:12.955651+00:00",
+  "parent_Root_checkpoint": "f0afd8007b9223f90694626e2872a8902eb94072",
+  "fresh_production_origin": "8657995ec31d4a88ffa5ecc6c1547c5a2611be5d",
+  "financial": {
+    "source": "f166a1adb13d8ae2c99cf3ce4be5342a8fe95266",
+    "Draft_PR": 2660,
+    "original_workflows_success": 30,
+    "scope": "WIP only on8657; details and skips remain checkpoint47; no B/Host/deployment transfer."
+  },
+  "followups": {
+    "identity": {
+      "run": 52634608959,
+      "attempt": 1,
+      "event": "push",
+      "control_source": "134f9b798d861d8b1b46245e901e91e5333c777d",
+      "control_tree": "b319e9a447143b2856cda45ed8d908c1659a73ae",
+      "branch": "codex/amasi-ai-followups-native-ci-20261230",
+      "status": "completed",
+      "conclusion": "success",
+      "subject_base": "f166a1adb13d8ae2c99cf3ce4be5342a8fe95266",
+      "subject_base_tree": "9ccd8e06358ab6104e8c59a8d394b3136f228ef1",
+      "base_backend": "e079037fee3292c3dc1d58d4617c3e242e442f17",
+      "combined_six_backend": "e2f85505213c20cfed4b5333de49d6e4db09186e",
+      "binding": "All3 actual code-head134/base-headf166/tree9ccd, clean initial worktrees; 4009 original Git backend records per role independently reconstruct e079 and control e2, with exactly6 declared changes and frozen candidate blob/mode matches. Tested subject is dirty f166+six overlay matching committed control backend, not literal whole134 production execution.",
+      "same_final_six_file_git_diff_all_roles_sha256": "a5a46cf7bb259b47d51ca704b8fbb061c94d807e3ebb358f0b08c0ea70e2a0b3"
+    },
+    "terminal": {
+      "jobs": [
+        {
+          "id": 162881158774,
+          "name": "r2",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 162881159206,
+          "name": "r6",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 162881159260,
+          "name": "r4",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "all_steps": {
+        "success": 35
+      },
+      "initial_Root_snapshot_copied_not_refetched": true,
+      "new_metadata_acquisitions": [
+        "jobs once",
+        "terminal run once",
+        "artifacts once"
+      ],
+      "rerun_cancel_dispatch": false
+    },
+    "R2": {
+      "expected_counterfactual": "One original selected native501 RED case: setup PASS/call FAIL/teardown PASS, exit1 and exactly1 failure/0errors/0skips. Failure is AssertionError at test line1090 for saved_budget_catalogue_capacity; retained unmodified. Other5 reviewed files present while R2 runtime retains base500-cap hash.",
+      "GREEN": "Separate planned product delta in same controller:69 unique parent cases/0FES; all4 exact native IDs once.207 phase records all passed, real Mongo URI/client guards; no historical 65P/3skip transfer.",
+      "native4": [
+        "test_saved_hourly_native_mongo_projection_and_tenant_isolation",
+        "test_snapchat_bson_hour_instants_are_read_as_utc_without_changing_saved_facts",
+        "test_snapchat_weekly_native_snapshot_stays_consistent_across_windows",
+        "test_snap_budget_501_native_snapshot_via_public_caller"
+      ],
+      "loaded_origins": "220 physical source records per RED/GREEN=440 bound records. Product base-vs-candidate and unchanged candidate test hashes checked. Not all-function/cache/full-startup proof."
+    },
+    "R4": {
+      "whole142_exact_once": true,
+      "setup_call_teardown": "426 exact passed records;142 expected node IDs compared to frozen identity file, not old results.",
+      "formerly_Mongo_dependent61": {
+        "ai_team_runtime_test_": 40,
+        "ai_team_mcp_test_": 19,
+        "finance_mcp_test_": 2
+      },
+      "loaded_source_records": 344,
+      "privacy_scope": "Current typed-owner task/public-memory link and private-receipt regressions belong to the exact142 fixture tests. Witnesses/database/owner IDs remain private D. No claim of live owner activation or independent semantic reapproval of earlier reviewer-authored R4."
+    },
+    "R6": {
+      "FULL": "55 exact expected IDs/0FES",
+      "MATRIX": "17 exact characterization IDs/0FES, separate cohort",
+      "loaded_profile_files": {
+        "FULL": 116,
+        "MATRIX": 95
+      },
+      "forbidden_attempts": [],
+      "profile_restored_both": true,
+      "observed_framework_loop_events": 0,
+      "namespace_parents_only": [
+        "mezan_mcp",
+        "snapchat_v2"
+      ],
+      "full_backend_startup_claim": false,
+      "schema_dependency_observed": {
+        "jsonschema": "4.26.0",
+        "jsonschema-specifications": "2025.9.1"
+      },
+      "limits": "Guarded offline/fake fixture boundary and proposal-metadata tests. No real store incidence, actual provider call, live publisher/execute, ChatGPT UI or zeroDBwrites claim."
+    },
+    "Mongo_and_cleanup": {
+      "r2": {
+        "version": "8.0.26",
+        "primary": true,
+        "sessions": true,
+        "inspections": [
+          {
+            "id_matched": true,
+            "nonce_label_matched": true
+          },
+          {
+            "id_matched": true,
+            "nonce_label_matched": true
+          },
+          {
+            "id_matched": true,
+            "nonce_label_matched": true
+          },
+          {
+            "id_matched": true,
+            "nonce_label_matched": true
+          }
+        ],
+        "owned_cleanup_verified": true,
+        "only_system_databases_remaining": true,
+        "RAM": {
+          "available_bytes": 15209025536,
+          "minimum_bytes": 2147483648
+        }
+      },
+      "r4": {
+        "version": "8.0.26",
+        "primary": true,
+        "sessions": true,
+        "inspections": [
+          {
+            "id_matched": true,
+            "nonce_label_matched": true
+          },
+          {
+            "id_matched": true,
+            "nonce_label_matched": true
+          },
+          {
+            "id_matched": true,
+            "nonce_label_matched": true
+          },
+          {
+            "id_matched": true,
+            "nonce_label_matched": true
+          }
+        ],
+        "owned_cleanup_verified": true,
+        "only_system_databases_remaining": true,
+        "RAM": {
+          "available_bytes": 15216504832,
+          "minimum_bytes": 2147483648
+        }
+      }
+    },
+    "guards": {
+      "R2_RED_refused": [],
+      "R2_GREEN_refused": [],
+      "R4_refused": [],
+      "R6_forbidden": [],
+      "qualification": "Observed audited attempts within fixed test workers. Native R2/R4 fixtures allocate real loopback clients/connections; this is not a zero-socket/zero-client claim or global provider/writer exclusion."
+    },
+    "report_sha256": "8236226020b75b8838e63b9e69b0d5038b78d1a46c12855ad7d4f300c21aefc2",
+    "original_command_journals": 95,
+    "original_stream_hashes": 190,
+    "privacy": "All raw/data/provider/temp references stayD-only; no private corpus copied."
+  },
+  "live_baseline": {
+    "kind": "READ_ONLY_LIVE_BASELINE_NOT_NEW_SOURCE_ACCEPTANCE",
+    "declared_source": "4dbe0ed30bd177d7583eda94ef4a9772bada05b6",
+    "declared_release_id": "rg5-9a5fef179fb3aef00e3c4e86bd2a97e102247017c048f773fcfb32a0965568a4",
+    "official_deployment_completion_proven": false,
+    "finance": {
+      "revision": 19057,
+      "financial_coverage_complete": false,
+      "native_logical_state_verified": false,
+      "balance_recalculated": false,
+      "large_sections_first_pages": [
+        "obligations",
+        "facts",
+        "reconciliation_audit",
+        "provider_fees"
+      ],
+      "all_success_same_revision": true,
+      "record_limit_per_page": 1,
+      "streamed_audit_second_page": {
+        "same_revision": 19057,
+        "cursor_used_without_offset": true,
+        "selected_page_verified": true,
+        "whole_root_verified": false
+      },
+      "two_initial_reader_busy_resolved_by_serial_reads": true,
+      "full_ledger_or_profit_accepted": false
+    },
+    "inventory": {
+      "snapshot_complete": true,
+      "observation_complete": true,
+      "record_count": 23,
+      "unknown_cost_count": 23,
+      "unknown_availability_count": 0,
+      "data_complete": false,
+      "source_current": null,
+      "not_authoritative_valuation": true
+    },
+    "budget": {
+      "daily_cap_sar": 15000,
+      "total_spend_sar": null,
+      "remaining_sar": null,
+      "complete": false,
+      "monitor_automatic_spend_enforcement": false,
+      "unknown_is_zero": false,
+      "platforms": {
+        "snapchat": {
+          "accounts": 9,
+          "complete": 0,
+          "gaps": [
+            "hour_missing",
+            "source_stale_or_timestamp_missing"
+          ]
+        },
+        "tiktok": {
+          "accounts": 5,
+          "complete": 1,
+          "gaps": [
+            "source_stale_or_timestamp_missing",
+            "spend_missing"
+          ]
+        },
+        "meta": {
+          "accounts": 2,
+          "complete": 1,
+          "gaps": [
+            "hour_missing",
+            "source_stale_or_timestamp_missing"
+          ]
+        },
+        "google": {
+          "accounts": 3,
+          "complete": 1,
+          "gaps": [
+            "hour_missing",
+            "source_stale_or_timestamp_missing"
+          ]
+        }
+      },
+      "budget_gap_reason_counts": {
+        "saved_budget_catalogue_unavailable": 13,
+        "saved_native_budget_value_unproven": 72,
+        "saved_budget_catalogue_capacity": 1
+      },
+      "actual_500_501_capacity_gap_present": true,
+      "all_global_guard_state_inferred": false
+    },
+    "usage": "Obtain a fresh manifest revision; use that revision per page. Prefer next_cursor without offset for streamed roots, otherwise next_offset. On revision change restart; on reader_busy schedule sequentially. Selected page success is not a whole ledger or valuation.",
+    "private_originals": "Private original connector responses, cursor and identifiers remain on D only."
+  },
+  "baseline_scope": "Current declared PILOT13 Source4dbe andRG9a5f, not runtime acceptance of undeployedf166/134. Read-only connector calls only, no recalculation/refresh or write.",
+  "bounded_baseline_call_accounting": {
+    "manifest": 1,
+    "inventory_status": 1,
+    "financial_record_calls": 7,
+    "successful_record_pages": 5,
+    "temporary_reader_busy": 2,
+    "resolution": "After first parallel wave settled, serialized the two busy sections. Same19057; audit cursor followed without offset. No reader-limit weakening or global concurrency inference."
+  },
+  "coordination": {
+    "authorized_chats": 4,
+    "shipping_and_preparation_window_agreed": true,
+    "window_started": false,
+    "sequence": "2657 original handoff -> Qoyod processing handoff ->2659 publish/verify/native assignment acceptance ->financial preparation up to90min ->later shipping.",
+    "latest_preparation_report": "Direct original guard read still active for2657; owner is checking Emergent result.",
+    "latest_ERP_report": "Announced original V5verification and source/identity matching; Root explicitly reiterated exact-owner/delegated protocol, no foreign manual abort/removal or second publication. Original completion receipt not yet read byRoot.",
+    "Qoyod": "Still interrupted/idle at latest observation, not overridden. Original recovered result/link/handoff remains unresolved.",
+    "Root_foreign_lease_actions": false
+  },
+  "parallel_work": {
+    "active_including_Root": 3,
+    "budget_agent": "r11_port_after_guard: actual budget gaps -> existing hourly/catalogue collectors; no duplication of already-testedR2.",
+    "cost_agent": "shared_memory: source-only explanation of23unknown valuation rows and existing cost/receipt authority; no estimated/catalogue cost promotion.",
+    "leader": "Root: coordination, actual read baseline, source contracts and durable checkpoints."
+  },
+  "live_source_static_export": {
+    "declared_Source": "4dbe0ed30bd177d7583eda94ef4a9772bada05b6",
+    "tree": "6cf50d94cbb0a9728612dbb501aaf8add075e523",
+    "records": 7725,
+    "receipt_sha256": "f05b79267c59dacf6beb77ce5da9e6ad1e512fb6ef1d5b447769527449308b7e",
+    "three_budget_bodies_exact_to_f166": true,
+    "physical_live_import_or_official_verify_inferred": false
+  },
+  "test_and_reader_qualifications": "R2counterfactual1F is expected capacity control, not unexpected productfailure. No globally unique sum or all-no-mocks claim.95commands include expected nonzero absence/readiness/RED. Original reader/refusal/fsync histories retained separately; no test/CI/provider rerun.03/be83 and old identities unchanged.",
+  "Root_Main_lease_merge_publish_business_write": false,
+  "new_intent_B": null,
+  "publication_authority": false,
+  "next_safe_action": "Continue actual owner2657 completion/verify3/inactive and Qoyod/preparation2659 handoff without foreign-lease action. Start final financial recomposition/first governed CI once actual production merge is available, independently of preparation publication where safe; no shared Host/Main work before inactive handoff. Preserve f166/134 and all original success. Budget-hourly and inventory-cost static diagnosis continue in separate agent D scopes; change only grounded missing paths with a new reviewed Source. No provider/worker/ERP activation or new publication without concrete final identity/evidence/approval."
+}
