@@ -1,0 +1,21 @@
+{
+  "state": "DURABLE_CODE_COPY_STATIC_PEER_PASS_NOT_RUN_READY_ABSENT",
+  "recorded_utc": "2026-12-29T04:13:14.304580+00:00",
+  "source_A": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
+  "base_J": "0c42a172cc85eda26e1781b50dbaebfd19d5176d",
+  "program_sha256": "c3e18491eaee2c7f9e765927a97a1110d81fca84612335aaa11e0b54d98f14e2",
+  "program_bytes": 7390,
+  "historical_template_sha256": "0cae59d3dab7e9766c77bda170322ee99e43ee3cebdc0ea8eca8cc8fca748183",
+  "non_author_static_review_sha256": "de12f3c25fb6dd0e568f137ae891c0989012ac96503406f8e4d35946049a1a3d",
+  "review_scope": "Full byte reconstruction from declared replacements and identical Git wrapper AST; exact current candidate/A/J/RG and actual source checkout/intent-H/clean verified. No Source helper import or binder execution by reviewer.",
+  "gates_not_satisfied": "Remaining original SourceCI2 active at snapshot8/23total21success; full independent CI review and actual pinned READY receipt/checkpoint still required. No RUN allowed from this status.",
+  "recoverability": "This tracked code is an immutable recovery copy. Actual prepared invocation/evidence resides in the distinct private D preparation directory. Recover by verifying exact bytes, current source/worktree/origin and all current receipts; never execute this copy or a consumed invocation blindly. Do not overwrite journal/frozen outputs.",
+  "scope_limits": "Pure origin/RG helpers only after Git gates. Original Linux candidate loader/data input review remains required; full local NTFS/POSIX loader and future B/Host/package/native/production acceptance are not claimed.",
+  "new_branch": "codex/amasi-b0d-intent-freeze",
+  "checkout_clean_at_source": true,
+  "READY_exists": false,
+  "executed": false,
+  "intent_B_created": false,
+  "production_changed": false,
+  "next_safe_action": "Finish actual current23 SourceCI and independent full packet review; create the new actual READY gate, independently check its bindings, and push/log Root start commitment before the sole Root invocation. Any error is preserved without rerunning the freezer."
+}
