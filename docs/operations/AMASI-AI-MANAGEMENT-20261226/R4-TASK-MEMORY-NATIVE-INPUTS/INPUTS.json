@@ -103,7 +103,9 @@
     "httpx": "0.28.1",
     "python-dotenv": "1.2.2",
     "mongomock-motor": "0.0.36",
-    "mongomock": "4.3.0"
+    "mongomock": "4.3.0",
+    "openpyxl": "3.1.5",
+    "et_xmlfile": "2.0.0"
   },
   "previous_RED": "R4 original public consumer RED02 then same input GREEN; no reexecution in this preparation or new native RED prerequisite",
   "reference_R2_run": 52488949567,
