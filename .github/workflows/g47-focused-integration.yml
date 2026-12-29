@@ -138,6 +138,7 @@ jobs:
             tests/test_mz2_atomic_recovery.py \
             tests/test_bundle_catalog_v2.py tests/test_bundle_fulfillment_v2.py tests/test_sold_bundles_v2.py \
             tests/test_bundle_slot_choices.py \
+            tests/test_paid_bundle_files.py tests/test_bundle_estimate_choices.py \
             tests/test_product_bundle_policy.py tests/test_bundle_composition_lifecycle.py \
             tests/test_bundle_composition_acceptance.py \
             --junitxml="$RUNNER_TEMP/g47-backend.xml"
@@ -220,6 +221,7 @@ jobs:
           expected = {path.stem for path in Path("tests").glob("test_g47*.py")} | {"test_stock_component_consumption"}
           expected |= {"test_bundle_catalog_v2", "test_bundle_fulfillment_v2", "test_sold_bundles_v2"}
           expected |= {"test_bundle_slot_choices"}
+          expected |= {"test_paid_bundle_files", "test_bundle_estimate_choices"}
           expected |= {"test_product_bundle_policy", "test_bundle_composition_lifecycle"}
           expected |= {"test_bundle_composition_acceptance"}
           expected |= {"test_mz2_atomic_recovery"}
