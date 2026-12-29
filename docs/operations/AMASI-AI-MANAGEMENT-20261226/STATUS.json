@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "ORIGINAL_VERIFY3_OWN_LEASE_CLOSED_CONNECTED_READS_AND_CHATGPT_UI_AVAILABILITY_CONFIRMED_UI_RELEASE_LITERAL_QUALIFIED",
+  "status": "ONE_PARENT_CURRENT0C42_SOURCE_REMOTE_CONFIRMED_DRAFT2636_FRESH_CI_IN_PROGRESS",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
@@ -146,7 +146,7 @@
     "Net profit, valuation, productionPERF1 under2s, hardSAR15000 delivery cap and continuous ChatGPT execution remain uncertified.",
     "New B095 publication/merge and worker/ad/owner-plan activation are not authorized."
   ],
-  "next_safe_action": "Create and push the mechanically preserved one-parent source, verify remote ref and empty intent full-history, open a new draft and collect fresh original CI. Require exact9 native recovery nodes and unchanged stock tests; prepare new v5 intent only after source acceptance.",
+  "next_safe_action": "Collect original currenthead CI and candidate; require whole16native recovery file, exactnine AtomicRecoveryTests identities once with0FES and existing G47parallel case. Finish non-author integration review, then new v5 intent/build handoff. Reconcile any later production advance; never reuse269candidate identity.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2607",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "98d7bfc2f300619d0a0b743f4ac3f769f0694ae5",
@@ -309,7 +309,7 @@
     "v5_release_readiness": "BLOCKED WIP lineage contains inherited intent merge; final source A requires a clean reviewed lineage from current production with task delta excluding inherited intent",
     "dashboard_runtime_gate": "FAILURE historical JSON metadata mismatch; baseline under independent verification; no golden update or gate waiver"
   },
-  "current_checkpoint": "WIP_CURRENT0C42_TWO_PARENT_SOURCE_CONTRACT_HOLD_LINEAR_REPLACEMENT_REQUIRED",
+  "current_checkpoint": "ONE_PARENT_CURRENT0C42_SOURCE_REMOTE_CONFIRMED_DRAFT2636_FRESH_CI_IN_PROGRESS",
   "production_git_update_observed": {
     "head": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
     "preserve_changes": [
@@ -2387,11 +2387,9 @@
     }
   },
   "current_blockers": [
-    "Codex advertised declaration lacks view despite actual dispatch/enum validation. Original fresh-schema gate not met; other-tool expected rejection FAIL_UNLOCALIZED and default/full parityINCONCLUSIVE retained.",
-    "Saved catalogue option/variant references disagree. Later official live reads prove two color IDs; both native physical/reserved/held/available results remain null with completenessfalse. No physical availability or valuation proof.",
-    "Worker and memory writes disabled, owner plan unprepared. Source-bound phased proposal reviewed; queue0 observation and schedules0 do not certify future emptiness, stop=false or runningworker.",
-    "Current982 original verifier passed internal3 and closed exact own lease; original RAW fully remote-read-back. Nine connected read calls passed with financial/cost incompleteness. Four target read tools are visibly available in current ChatGPT UI after one tools refresh. No web-composer invocation claimed. Deployment finished green event observed; literal Succeeded still unobserved. No re-publish/reverify or new write activation.",
-    "Financial source completeness, productionPERF1 under2s and hardcombinedSAR15000deliverycap remain unproven."
+    "Current b0d full CI/native9 execution and governed candidate pending.",
+    "Complete financial cost/profit coverage, physical quantities/valuation, production cold-read under2s and actual combined15000SAR delivery protection remain unproven.",
+    "No new release publication approval or intent-only B; advertising/worker/memory activation remains outside this source work."
   ],
   "R6_current_independent_work": {
     "document": "R6-FINANCE-PROVENANCE-COMPONENT.json",
@@ -8881,5 +8879,32 @@
     "new_publish_authorization_or_lease": false,
     "raw_business_or_environment_values_in_git": false,
     "next_safe_action": "Create and push the mechanically preserved one-parent source, verify remote ref and empty intent full-history, open a new draft and collect fresh original CI. Require exact9 native recovery nodes and unchanged stock tests; prepare new v5 intent only after source acceptance."
+  },
+  "active_state_document": "docs/operations/AMASI-AI-MANAGEMENT-20261226/CURRENT0C42-LINEAR-SOURCE-CI.json",
+  "current0c42_linear_source": {
+    "state": "ONE_PARENT_CURRENT0C42_SOURCE_REMOTE_CONFIRMED_DRAFT2636_FRESH_CI_IN_PROGRESS",
+    "recorded_utc": "2026-12-29T03:51:36.811164+00:00",
+    "source_A": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
+    "source_tree": "6535c08a3c98ec72c896b7c0c178732ef4673188",
+    "sole_parent_and_J": "0c42a172cc85eda26e1781b50dbaebfd19d5176d",
+    "previous_release_source": "d750e0a5219970a9efe1a346055e4a9a14e683c3",
+    "source_branch": "codex/amasi-0c42-linear-source",
+    "draft_PR": 2636,
+    "merge_ref_at_first_read": "65757b49c56b2787f9486fb1a8c0488d4142360b",
+    "source_remote_ref_and_continuity_read_back": true,
+    "root_checks": "All12 production and all16 reviewed path/mode/blob records exact; one-parent normal source; source clean; no intent edits; empty full-history J..A; previous-source..J diff exact intent only; predicates checked with original Git output, not adapter execution.",
+    "diff_vs_held_b6df": "Only CURRENT-0C42-SOURCE.json continuity record; runtime/tests/workflows unchanged. No force-push/rebase/reset or gate edit.",
+    "current_CI": "Fresh original CI in progress, first47check snapshot mixed active/queued with ordinary conditional skips; no currenthead pass or exactnine native evidence claimed yet. Actual workflow count collected rather than assuming old13.",
+    "independent_composition_review": "In progress; prior b6 code/interface review found no additional material runtime issue but full-history contract HOLD persists for b6.",
+    "superseded_sources": {
+      "2632": "269 green history/candidate preserved, not currenthead acceptance",
+      "2635": "b6df contract HOLD; original CI not cancelled/rerun"
+    },
+    "desktop_PR_attachment": "PR2636 created correctly and direct link supplied; desktop refused new attachment at100identity limit. No attachments deleted.",
+    "production_changed_by_this_work": false,
+    "new_intent_B_rehearsal_lease_publication_or_activation": false,
+    "historical_production_baseline": "CURRENT982 approved publication and original internal3verification preserved; do not repeat. UI literal Deployment Succeeded was not observed; qualifier retained.",
+    "Code_state": "User restored control; original /app guard status active:false observed before later source-only work. Fresh status required before any /app change/rehearsal.",
+    "next_safe_action": "Collect original currenthead CI and candidate; require whole16native recovery file, exactnine AtomicRecoveryTests identities once with0FES and existing G47parallel case. Finish non-author integration review, then new v5 intent/build handoff. Reconcile any later production advance; never reuse269candidate identity."
   }
 }

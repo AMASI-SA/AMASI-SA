@@ -1,0 +1,26 @@
+{
+  "state": "ONE_PARENT_CURRENT0C42_SOURCE_REMOTE_CONFIRMED_DRAFT2636_FRESH_CI_IN_PROGRESS",
+  "recorded_utc": "2026-12-29T03:51:36.811164+00:00",
+  "source_A": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
+  "source_tree": "6535c08a3c98ec72c896b7c0c178732ef4673188",
+  "sole_parent_and_J": "0c42a172cc85eda26e1781b50dbaebfd19d5176d",
+  "previous_release_source": "d750e0a5219970a9efe1a346055e4a9a14e683c3",
+  "source_branch": "codex/amasi-0c42-linear-source",
+  "draft_PR": 2636,
+  "merge_ref_at_first_read": "65757b49c56b2787f9486fb1a8c0488d4142360b",
+  "source_remote_ref_and_continuity_read_back": true,
+  "root_checks": "All12 production and all16 reviewed path/mode/blob records exact; one-parent normal source; source clean; no intent edits; empty full-history J..A; previous-source..J diff exact intent only; predicates checked with original Git output, not adapter execution.",
+  "diff_vs_held_b6df": "Only CURRENT-0C42-SOURCE.json continuity record; runtime/tests/workflows unchanged. No force-push/rebase/reset or gate edit.",
+  "current_CI": "Fresh original CI in progress, first47check snapshot mixed active/queued with ordinary conditional skips; no currenthead pass or exactnine native evidence claimed yet. Actual workflow count collected rather than assuming old13.",
+  "independent_composition_review": "In progress; prior b6 code/interface review found no additional material runtime issue but full-history contract HOLD persists for b6.",
+  "superseded_sources": {
+    "2632": "269 green history/candidate preserved, not currenthead acceptance",
+    "2635": "b6df contract HOLD; original CI not cancelled/rerun"
+  },
+  "desktop_PR_attachment": "PR2636 created correctly and direct link supplied; desktop refused new attachment at100identity limit. No attachments deleted.",
+  "production_changed_by_this_work": false,
+  "new_intent_B_rehearsal_lease_publication_or_activation": false,
+  "historical_production_baseline": "CURRENT982 approved publication and original internal3verification preserved; do not repeat. UI literal Deployment Succeeded was not observed; qualifier retained.",
+  "Code_state": "User restored control; original /app guard status active:false observed before later source-only work. Fresh status required before any /app change/rehearsal.",
+  "next_safe_action": "Collect original currenthead CI and candidate; require whole16native recovery file, exactnine AtomicRecoveryTests identities once with0FES and existing G47parallel case. Finish non-author integration review, then new v5 intent/build handoff. Reconcile any later production advance; never reuse269candidate identity."
+}
