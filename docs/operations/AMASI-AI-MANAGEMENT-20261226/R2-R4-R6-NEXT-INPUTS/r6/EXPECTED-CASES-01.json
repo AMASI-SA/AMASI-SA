@@ -1,0 +1,294 @@
+{
+  "FULL": [
+    {
+      "module": "test_mezan_mcp_products_write",
+      "name": "test_full_native_create_and_repeated_execution_are_idempotent"
+    },
+    {
+      "module": "test_mezan_mcp_products_write",
+      "name": "test_idempotency_key_cannot_be_reused_for_changed_product"
+    },
+    {
+      "module": "test_mezan_mcp_products_write",
+      "name": "test_physical_paid_options_report_native_blocker_before_execution"
+    },
+    {
+      "module": "test_mezan_mcp_products_write",
+      "name": "test_create_rejects_changed_authority_or_proposal_before_provider[digest]"
+    },
+    {
+      "module": "test_mezan_mcp_products_write",
+      "name": "test_create_rejects_changed_authority_or_proposal_before_provider[expired]"
+    },
+    {
+      "module": "test_mezan_mcp_products_write",
+      "name": "test_create_rejects_changed_authority_or_proposal_before_provider[draft_changed]"
+    },
+    {
+      "module": "test_mezan_mcp_products_write",
+      "name": "test_create_rejects_changed_authority_or_proposal_before_provider[scope]"
+    },
+    {
+      "module": "test_mezan_mcp_products_write",
+      "name": "test_tenant_and_staff_cannot_access_owner_proposal"
+    },
+    {
+      "module": "test_mezan_mcp_products_write",
+      "name": "test_native_content_edit_preserves_price_and_uses_status_endpoint"
+    },
+    {
+      "module": "test_mezan_mcp_products_write",
+      "name": "test_ignored_content_is_unverified_and_cannot_be_reexecuted"
+    },
+    {
+      "module": "test_mezan_mcp_products_write",
+      "name": "test_remote_change_after_preview_blocks_publish"
+    },
+    {
+      "module": "test_mezan_mcp_products_write",
+      "name": "test_sale_price_is_validated_against_remote_regular_price"
+    },
+    {
+      "module": "test_mezan_mcp_products_write",
+      "name": "test_timeout_after_create_never_creates_duplicate"
+    },
+    {
+      "module": "test_mezan_mcp_products_write",
+      "name": "test_timeout_after_update_does_not_claim_native_audit_finished"
+    },
+    {
+      "module": "test_mezan_mcp_products_write",
+      "name": "test_concurrent_repeat_never_sends_second_native_update"
+    },
+    {
+      "module": "test_mezan_mcp_products_write",
+      "name": "test_media_rejects_image_id_from_another_product"
+    },
+    {
+      "module": "test_mezan_mcp_products_write",
+      "name": "test_native_media_addition_and_metadata_are_read_back"
+    },
+    {
+      "module": "test_mezan_mcp_products_write",
+      "name": "test_media_treats_null_salla_alt_as_empty_but_still_requires_nonempty_alt"
+    },
+    {
+      "module": "test_mezan_mcp_products_write",
+      "name": "test_public_proposal_omits_tenant_identity_and_internal_snapshots"
+    },
+    {
+      "module": "test_mezan_mcp_products_write",
+      "name": "test_provider_creation_identity_is_saved_before_readback_and_never_repeated"
+    },
+    {
+      "module": "test_mezan_mcp_products_write",
+      "name": "test_provider_creation_unknown_without_id_never_searches_or_resubmits"
+    },
+    {
+      "module": "test_mezan_mcp_products_write",
+      "name": "test_provider_stale_state_is_rejected_without_an_uncertain_write"
+    },
+    {
+      "module": "test_mezan_mcp_products_write",
+      "name": "test_provider_and_native_product_paths_share_one_execution_fence"
+    },
+    {
+      "module": "test_mezan_mcp_products_write",
+      "name": "test_provider_variant_projection_preserves_other_variants_costs_and_stock"
+    },
+    {
+      "module": "test_mezan_mcp_products_write",
+      "name": "test_option_projection_preserves_quantity_and_cost_fields"
+    },
+    {
+      "module": "test_mezan_mcp_products_write",
+      "name": "test_projection_failure_reconciles_local_only_without_another_provider_write"
+    },
+    {
+      "module": "test_mezan_mcp_products_write",
+      "name": "test_executing_reconciliation_observes_but_never_claims_or_unfences_active_work"
+    },
+    {
+      "module": "test_mezan_mcp_products_write",
+      "name": "test_provider_clear_fields_and_documented_main_image_readback"
+    },
+    {
+      "module": "test_mezan_mcp_products_write",
+      "name": "test_browser_edit_between_bridge_check_and_native_approval_cannot_change_approved_price"
+    },
+    {
+      "module": "test_mezan_mcp_products_write",
+      "name": "test_native_atomic_content_version_claim_rejects_same_status_content_race[approval]"
+    },
+    {
+      "module": "test_mezan_mcp_products_write",
+      "name": "test_native_atomic_content_version_claim_rejects_same_status_content_race[publication]"
+    },
+    {
+      "module": "test_mezan_mcp_products_write",
+      "name": "test_late_native_save_cannot_reopen_a_publishing_draft"
+    },
+    {
+      "module": "test_mezan_mcp_products_write",
+      "name": "test_creation_readback_uses_immutable_proposal_not_mutated_native_row"
+    },
+    {
+      "module": "test_mezan_mcp_products_write",
+      "name": "test_legacy_native_approved_draft_can_publish_without_new_query_parameter"
+    },
+    {
+      "module": "test_mezan_mcp_products_write",
+      "name": "test_preview_regular_price_fallback_uses_native_snapshot_without_publishing[null]"
+    },
+    {
+      "module": "test_mezan_mcp_products_write",
+      "name": "test_preview_regular_price_fallback_uses_native_snapshot_without_publishing[empty]"
+    },
+    {
+      "module": "test_mezan_mcp_products_write",
+      "name": "test_preview_regular_price_still_precedes_already_discounted_price"
+    },
+    {
+      "module": "test_mezan_mcp_products_write",
+      "name": "test_preview_regular_price_fallback_preserves_unknown_and_sale_boundary[unknown]"
+    },
+    {
+      "module": "test_mezan_mcp_products_write",
+      "name": "test_preview_regular_price_fallback_preserves_unknown_and_sale_boundary[not-below]"
+    },
+    {
+      "module": "test_mezan_mcp_products_write",
+      "name": "test_preview_explicit_regular_price_keeps_precedence_over_unknown_remote"
+    },
+    {
+      "module": "test_mezan_mcp_products_write",
+      "name": "test_preview_new_fallback_rejects_malformed_price_before_native_draft[bool-price]"
+    },
+    {
+      "module": "test_mezan_mcp_products_write",
+      "name": "test_preview_new_fallback_rejects_malformed_price_before_native_draft[bool-amount]"
+    },
+    {
+      "module": "test_mezan_mcp_products_write",
+      "name": "test_preview_new_fallback_rejects_malformed_price_before_native_draft[nan]"
+    },
+    {
+      "module": "test_mezan_mcp_products_write",
+      "name": "test_preview_new_fallback_rejects_malformed_price_before_native_draft[infinity]"
+    },
+    {
+      "module": "test_mezan_mcp_products_write",
+      "name": "test_native_price_fallback_through_existing_public_product_preview"
+    },
+    {
+      "module": "test_mezan_mcp_products_write",
+      "name": "test_new_price_fallback_rejects_nonserializable_snapshot_before_superseding_draft"
+    },
+    {
+      "module": "test_mezan_mcp_products_gateway_writes",
+      "name": "test_tool_schema_complete_hoodie_publication_and_repeat"
+    },
+    {
+      "module": "test_mezan_mcp_products_gateway_writes",
+      "name": "test_flat_option_values_preview_is_valid_and_never_mutates_salla"
+    },
+    {
+      "module": "test_mezan_mcp_products_gateway_writes",
+      "name": "test_flat_option_values_adapter_rejects_missing_ids_and_coerced_values"
+    },
+    {
+      "module": "test_mezan_mcp_products_gateway_writes",
+      "name": "test_manage_existing_product_option_create_update_delete_preview"
+    },
+    {
+      "module": "test_mezan_mcp_products_gateway_writes",
+      "name": "test_option_management_adapter_validates_mode_values_and_prices"
+    },
+    {
+      "module": "test_mezan_mcp_products_gateway_writes",
+      "name": "test_binding_revocation_denies_execution_after_preview"
+    },
+    {
+      "module": "test_mezan_mcp_products_gateway_writes",
+      "name": "test_typed_input_errors_do_not_create_drafts_or_leak_values"
+    },
+    {
+      "module": "test_mezan_mcp_products_gateway_writes",
+      "name": "test_revoked_product_write_binding_blocks_chatgpt_file_upload"
+    },
+    {
+      "module": "test_mezan_mcp_products_gateway_writes",
+      "name": "test_get_product_surfaces_live_customer_link_without_any_mutation"
+    }
+  ],
+  "MATRIX": [
+    {
+      "module": "test_mezan_mcp_products_price_matrix",
+      "name": "test_private_preview_boundary_observation_keeps_provider_and_catalogue_untouched[missing]"
+    },
+    {
+      "module": "test_mezan_mcp_products_price_matrix",
+      "name": "test_private_preview_boundary_observation_keeps_provider_and_catalogue_untouched[null]"
+    },
+    {
+      "module": "test_mezan_mcp_products_price_matrix",
+      "name": "test_private_preview_boundary_observation_keeps_provider_and_catalogue_untouched[empty]"
+    },
+    {
+      "module": "test_mezan_mcp_products_price_matrix",
+      "name": "test_private_preview_boundary_observation_keeps_provider_and_catalogue_untouched[invalid]"
+    },
+    {
+      "module": "test_mezan_mcp_products_price_matrix",
+      "name": "test_private_preview_boundary_observation_keeps_provider_and_catalogue_untouched[bool-regular-true]"
+    },
+    {
+      "module": "test_mezan_mcp_products_price_matrix",
+      "name": "test_private_preview_boundary_observation_keeps_provider_and_catalogue_untouched[bool-regular-false]"
+    },
+    {
+      "module": "test_mezan_mcp_products_price_matrix",
+      "name": "test_private_preview_boundary_observation_keeps_provider_and_catalogue_untouched[nonfinite-regular-nan]"
+    },
+    {
+      "module": "test_mezan_mcp_products_price_matrix",
+      "name": "test_private_preview_boundary_observation_keeps_provider_and_catalogue_untouched[nonfinite-regular-inf]"
+    },
+    {
+      "module": "test_mezan_mcp_products_price_matrix",
+      "name": "test_private_preview_boundary_observation_keeps_provider_and_catalogue_untouched[null-regular-bool-price]"
+    },
+    {
+      "module": "test_mezan_mcp_products_price_matrix",
+      "name": "test_private_preview_boundary_observation_keeps_provider_and_catalogue_untouched[null-regular-bool-amount]"
+    },
+    {
+      "module": "test_mezan_mcp_products_price_matrix",
+      "name": "test_private_preview_boundary_observation_keeps_provider_and_catalogue_untouched[null-regular-nan-price]"
+    },
+    {
+      "module": "test_mezan_mcp_products_price_matrix",
+      "name": "test_private_preview_boundary_observation_keeps_provider_and_catalogue_untouched[null-regular-inf-price]"
+    },
+    {
+      "module": "test_mezan_mcp_products_price_matrix",
+      "name": "test_private_preview_boundary_observation_keeps_provider_and_catalogue_untouched[unknown]"
+    },
+    {
+      "module": "test_mezan_mcp_products_price_matrix",
+      "name": "test_private_preview_boundary_observation_keeps_provider_and_catalogue_untouched[zero-discount]"
+    },
+    {
+      "module": "test_mezan_mcp_products_price_matrix",
+      "name": "test_private_preview_boundary_observation_keeps_provider_and_catalogue_untouched[equal]"
+    },
+    {
+      "module": "test_mezan_mcp_products_price_matrix",
+      "name": "test_private_preview_boundary_observation_keeps_provider_and_catalogue_untouched[greater]"
+    },
+    {
+      "module": "test_mezan_mcp_products_price_matrix",
+      "name": "test_private_preview_boundary_observation_keeps_provider_and_catalogue_untouched[explicit-price]"
+    }
+  ]
+}

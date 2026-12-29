@@ -1,0 +1,88 @@
+{
+  "schema": 1,
+  "scope": "NOT_RUN offline synthetic integration-base+six overlay only",
+  "base_sha": "f166a1adb13d8ae2c99cf3ce4be5342a8fe95266",
+  "base_tree": "9ccd8e06358ab6104e8c59a8d394b3136f228ef1",
+  "source_records": [
+    {
+      "path": "backend/mezan_mcp/ads_decision_marketing.py",
+      "base_sha256": "a91403408a3dd8f8524f789ae0208b9bdc2b25cced9ebddde5e4a3d319f08d02",
+      "base_bytes": 48477,
+      "candidate_sha256": "668a91eb817093f18c0c019b58ad846f1a93459d4ee85b711e06b320ff49f437",
+      "candidate_bytes": 49015
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ads_decision_marketing.py",
+      "base_sha256": "6d1293c2e44ff3c8cc1541e17fd015bbe70bd6da983e2b754677a8aef43b1d66",
+      "base_bytes": 46148,
+      "candidate_sha256": "d28a3cddb9a054d67320990d4ac1febfb9bad17cebba892c7ae151cea27ba59a",
+      "candidate_bytes": 61128
+    },
+    {
+      "path": "backend/mezan_ai_team_runtime.py",
+      "base_sha256": "6107caebf1be2a16a1b8df732c97c571ea878bd8eaf470512a70b52cc1248a58",
+      "base_bytes": 31525,
+      "candidate_sha256": "cc4ab72fed2f666ca08de76f6eeaea157c52fa3bcbb995089260880ba5e5d515",
+      "candidate_bytes": 32017
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "base_sha256": "e95752c251ff1511ddbc18e68af77f4f231fbde7cc6c7b9d6570e2aa0f98d3a7",
+      "base_bytes": 30214,
+      "candidate_sha256": "6d531e5ce5d99db74dec25e6fa104cdad64af6de290a4de13f44093df7cfbe80",
+      "candidate_bytes": 42102
+    },
+    {
+      "path": "backend/mezan_mcp/products_write.py",
+      "base_sha256": "c2018784e8f3acf2cefcf2e89e52602fd61aeb16b93ecc55446e349cea983cef",
+      "base_bytes": 41235,
+      "candidate_sha256": "6fc853dc167727a94d8ae0acf0a0dd32138ed362f29270424fbb4db3af39062f",
+      "candidate_bytes": 41834
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_products_write.py",
+      "base_sha256": "b74be0aad41e65e48371f1e1f6480629e835c35c9688c2a7ec9e7c79cebeb349",
+      "base_bytes": 34477,
+      "candidate_sha256": "544c79aa25639efccfc39fe4eb3de22a0740758568c89c94cbe642f392108a20",
+      "candidate_bytes": 43889
+    }
+  ],
+  "full_patch": "docs/operations/AMASI-AI-MANAGEMENT-20261226/R2-R4-R6-NEXT-INPUTS/COMBINED-SIX-FILES-01.patch",
+  "full_patch_sha256": "10adf83fe46e4901ae76ef630f917b73730ea328b4e6aef92b3d598269e3920b",
+  "code_files": [
+    ".github/workflows/r246-integration-native.yml",
+    "scripts/ci_r6_preview_next.py",
+    "scripts/ci_r4_task_memory_next.py",
+    "docs/operations/AMASI-AI-MANAGEMENT-20261226/R2-R4-R6-NEXT-INPUTS/COMBINED-SIX-FILES-01.patch",
+    "docs/operations/AMASI-AI-MANAGEMENT-20261226/R2-R4-R6-NEXT-INPUTS/r6/INPUTS.json",
+    "docs/operations/AMASI-AI-MANAGEMENT-20261226/R2-R4-R6-NEXT-INPUTS/r6/EXPECTED-CASES-01.json",
+    "docs/operations/AMASI-AI-MANAGEMENT-20261226/R2-R4-R6-NEXT-INPUTS/r6/OFFLINE-WORKER-01.py",
+    "docs/operations/AMASI-AI-MANAGEMENT-20261226/R2-R4-R6-NEXT-INPUTS/r6/test_mezan_mcp_products_price_matrix.py"
+  ],
+  "version_packages": {
+    "pytest": "9.0.3",
+    "pytest-asyncio": "1.4.0",
+    "pymongo": "4.18.3",
+    "motor": "3.7.1",
+    "fastapi": "0.140.0",
+    "pydantic": "2.13.4",
+    "httpx": "0.28.1",
+    "python-dotenv": "1.2.2",
+    "mongomock-motor": "0.0.36",
+    "mongomock": "4.3.0",
+    "openpyxl": "3.1.5",
+    "et_xmlfile": "2.0.0"
+  },
+  "expected_cases": "docs/operations/AMASI-AI-MANAGEMENT-20261226/R2-R4-R6-NEXT-INPUTS/r6/EXPECTED-CASES-01.json",
+  "expected_cases_sha256": "ebf5cb1e530847291a3ef19a22ac71fde81b567c3f2db23222b3257e4ccb8e7a",
+  "test_paths": [
+    "backend/tests/test_mezan_mcp_products_write.py",
+    "backend/tests/test_mezan_mcp_products_gateway_writes.py"
+  ],
+  "offline_worker": "docs/operations/AMASI-AI-MANAGEMENT-20261226/R2-R4-R6-NEXT-INPUTS/r6/OFFLINE-WORKER-01.py",
+  "offline_worker_sha256": "ef9a8df6c7084f23f90db20e5d2fa7a9c79c70c8b8b9fb5c1ec92abbf5f1be86",
+  "matrix_file": "docs/operations/AMASI-AI-MANAGEMENT-20261226/R2-R4-R6-NEXT-INPUTS/r6/test_mezan_mcp_products_price_matrix.py",
+  "matrix_sha256": "2ef8dad152bc8c1a46042b5d3dcfd268b7803da3e949f358c5f5eb7758261389",
+  "R4_capture_only_helper_sha256": "2cfbbd4c8b1291c4e2583d8ace838a3aa057fe152acda4418971c65665913d19",
+  "characterization_limit": "17-input diagnostic preserves provider/catalogue invariants; not approval of legacy malformed-value parser behavior"
+}

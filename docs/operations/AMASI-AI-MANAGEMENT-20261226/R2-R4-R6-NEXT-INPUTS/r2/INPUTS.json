@@ -1,0 +1,106 @@
+{
+  "schema": 1,
+  "scope": "NOT_RUN fresh immutable integration-base counterfactual500-cap control then combined-six GREEN; historical oldB outcome not transferred",
+  "base_tree": "9ccd8e06358ab6104e8c59a8d394b3136f228ef1",
+  "product_path": "backend/mezan_mcp/ads_decision_marketing.py",
+  "test_path": "backend/tests/test_mezan_mcp_ads_decision_marketing.py",
+  "old_product_sha256": "a91403408a3dd8f8524f789ae0208b9bdc2b25cced9ebddde5e4a3d319f08d02",
+  "old_test_sha256": "6d1293c2e44ff3c8cc1541e17fd015bbe70bd6da983e2b754677a8aef43b1d66",
+  "new_product_sha256": "668a91eb817093f18c0c019b58ad846f1a93459d4ee85b711e06b320ff49f437",
+  "new_test_sha256": "d28a3cddb9a054d67320990d4ac1febfb9bad17cebba892c7ae151cea27ba59a",
+  "product_patch": "docs/operations/AMASI-AI-MANAGEMENT-20261226/R2-R4-R6-NEXT-INPUTS/r2/PRODUCT-DELTA-01.patch",
+  "product_patch_sha256": "dc33b3410a93ca1557d878d4a52272c89e1901508ada071b2aa174994b84f79b",
+  "candidate_test": "docs/operations/AMASI-AI-MANAGEMENT-20261226/R2-R4-R6-NEXT-INPUTS/r2/TESTS-NATIVE-02.py",
+  "final_patch": "docs/operations/AMASI-AI-MANAGEMENT-20261226/R2-R4-R6-NEXT-INPUTS/r2/FINAL-NATIVE-02.patch",
+  "final_patch_sha256": "651f4413da5f1f7ac209786a3d402ea62d6197ac009293078fe259b94753d8b8",
+  "native501_node": "test_snap_budget_501_native_snapshot_via_public_caller",
+  "red_failure_tokens": [
+    "assert not any(gap[\"reason\"] == \"saved_budget_catalogue_capacity\"",
+    "for gap in result[\"budgets\"][\"gaps\"]",
+    "AssertionError"
+  ],
+  "red_assertion_line": 1090,
+  "native_nodes": [
+    "test_saved_hourly_native_mongo_projection_and_tenant_isolation",
+    "test_snapchat_bson_hour_instants_are_read_as_utc_without_changing_saved_facts",
+    "test_snapchat_weekly_native_snapshot_stays_consistent_across_windows",
+    "test_snap_budget_501_native_snapshot_via_public_caller"
+  ],
+  "database_prefixes": [
+    "mezan_ads_decision_marketing_",
+    "mezan_ads_bson_hours_",
+    "mezan_snap_windows_",
+    "mezan_snap_budget_native501_"
+  ],
+  "green_cases": 69,
+  "code_files": [
+    ".github/workflows/r246-integration-native.yml",
+    "scripts/ci_r2_snap_native501_next.py",
+    "docs/operations/AMASI-AI-MANAGEMENT-20261226/R2-R4-R6-NEXT-INPUTS/COMBINED-SIX-FILES-01.patch",
+    "docs/operations/AMASI-AI-MANAGEMENT-20261226/R2-R4-R6-NEXT-INPUTS/r2/INPUTS.json",
+    "docs/operations/AMASI-AI-MANAGEMENT-20261226/R2-R4-R6-NEXT-INPUTS/r2/PRODUCT-DELTA-01.patch",
+    "docs/operations/AMASI-AI-MANAGEMENT-20261226/R2-R4-R6-NEXT-INPUTS/r2/TESTS-NATIVE-02.py",
+    "docs/operations/AMASI-AI-MANAGEMENT-20261226/R2-R4-R6-NEXT-INPUTS/r2/FINAL-NATIVE-02.patch",
+    "docs/operations/AMASI-AI-MANAGEMENT-20261226/R2-R4-R6-NEXT-INPUTS/r2/OTHER-ROLES-01.patch"
+  ],
+  "version_packages": {
+    "pytest": "9.0.3",
+    "pytest-asyncio": "1.4.0",
+    "pymongo": "4.18.3",
+    "motor": "3.7.1",
+    "fastapi": "0.140.0",
+    "pydantic": "2.13.4",
+    "httpx": "0.28.1",
+    "python-dotenv": "1.2.2"
+  },
+  "original_recipe_sha256": "36c45816ceb454132c6a0d7759498324c73bfa3e4ba5ad46b37bb3651994a131",
+  "native02_author_report_sha256": "f34484d034f1de18e8e0cf1775eb1c884fde5506af3d7a0e658ab316d668234b",
+  "base_sha": "f166a1adb13d8ae2c99cf3ce4be5342a8fe95266",
+  "source_records": [
+    {
+      "path": "backend/mezan_mcp/ads_decision_marketing.py",
+      "base_sha256": "a91403408a3dd8f8524f789ae0208b9bdc2b25cced9ebddde5e4a3d319f08d02",
+      "base_bytes": 48477,
+      "candidate_sha256": "668a91eb817093f18c0c019b58ad846f1a93459d4ee85b711e06b320ff49f437",
+      "candidate_bytes": 49015
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ads_decision_marketing.py",
+      "base_sha256": "6d1293c2e44ff3c8cc1541e17fd015bbe70bd6da983e2b754677a8aef43b1d66",
+      "base_bytes": 46148,
+      "candidate_sha256": "d28a3cddb9a054d67320990d4ac1febfb9bad17cebba892c7ae151cea27ba59a",
+      "candidate_bytes": 61128
+    },
+    {
+      "path": "backend/mezan_ai_team_runtime.py",
+      "base_sha256": "6107caebf1be2a16a1b8df732c97c571ea878bd8eaf470512a70b52cc1248a58",
+      "base_bytes": 31525,
+      "candidate_sha256": "cc4ab72fed2f666ca08de76f6eeaea157c52fa3bcbb995089260880ba5e5d515",
+      "candidate_bytes": 32017
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "base_sha256": "e95752c251ff1511ddbc18e68af77f4f231fbde7cc6c7b9d6570e2aa0f98d3a7",
+      "base_bytes": 30214,
+      "candidate_sha256": "6d531e5ce5d99db74dec25e6fa104cdad64af6de290a4de13f44093df7cfbe80",
+      "candidate_bytes": 42102
+    },
+    {
+      "path": "backend/mezan_mcp/products_write.py",
+      "base_sha256": "c2018784e8f3acf2cefcf2e89e52602fd61aeb16b93ecc55446e349cea983cef",
+      "base_bytes": 41235,
+      "candidate_sha256": "6fc853dc167727a94d8ae0acf0a0dd32138ed362f29270424fbb4db3af39062f",
+      "candidate_bytes": 41834
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_products_write.py",
+      "base_sha256": "b74be0aad41e65e48371f1e1f6480629e835c35c9688c2a7ec9e7c79cebeb349",
+      "base_bytes": 34477,
+      "candidate_sha256": "544c79aa25639efccfc39fe4eb3de22a0740758568c89c94cbe642f392108a20",
+      "candidate_bytes": 43889
+    }
+  ],
+  "other_roles_patch": "docs/operations/AMASI-AI-MANAGEMENT-20261226/R2-R4-R6-NEXT-INPUTS/r2/OTHER-ROLES-01.patch",
+  "other_roles_patch_sha256": "b495205774f3322ce7b8804e5e1a2b02710a70bfe8fde91b942d03b0d0ff8a00",
+  "integration_scope": "NON_RELEASE_WIP_EVIDENCE_ONLY"
+}

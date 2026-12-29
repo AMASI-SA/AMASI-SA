@@ -1,0 +1,999 @@
+{
+  "scope": "Identity reference, no historical result transfer",
+  "cases": [
+    {
+      "path": "backend/tests/test_mezan_ai_team_runtime.py",
+      "name": "test_r4_actual_run_captures_immutable_context_without_requiring_optional_release[True]",
+      "nodeid": "backend/tests/test_mezan_ai_team_runtime.py::test_r4_actual_run_captures_immutable_context_without_requiring_optional_release[True]",
+      "formerly_native_skip": true,
+      "prior_local_outcome": "SKIP"
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_runtime.py",
+      "name": "test_r4_actual_run_captures_immutable_context_without_requiring_optional_release[False]",
+      "nodeid": "backend/tests/test_mezan_ai_team_runtime.py::test_r4_actual_run_captures_immutable_context_without_requiring_optional_release[False]",
+      "formerly_native_skip": true,
+      "prior_local_outcome": "SKIP"
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_runtime.py",
+      "name": "test_enqueue_is_idempotent_and_does_not_dispatch_provider_work",
+      "nodeid": "backend/tests/test_mezan_ai_team_runtime.py::test_enqueue_is_idempotent_and_does_not_dispatch_provider_work",
+      "formerly_native_skip": true,
+      "prior_local_outcome": "SKIP"
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_runtime.py",
+      "name": "test_one_claim_and_expired_attempt_resumes_saved_checkpoint",
+      "nodeid": "backend/tests/test_mezan_ai_team_runtime.py::test_one_claim_and_expired_attempt_resumes_saved_checkpoint",
+      "formerly_native_skip": true,
+      "prior_local_outcome": "SKIP"
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_runtime.py",
+      "name": "test_retry_backoff_and_owner_revocation_prevent_work",
+      "nodeid": "backend/tests/test_mezan_ai_team_runtime.py::test_retry_backoff_and_owner_revocation_prevent_work",
+      "formerly_native_skip": true,
+      "prior_local_outcome": "SKIP"
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_runtime.py",
+      "name": "test_schedules_require_owner_activation_and_do_not_queue_duplicate_slots",
+      "nodeid": "backend/tests/test_mezan_ai_team_runtime.py::test_schedules_require_owner_activation_and_do_not_queue_duplicate_slots",
+      "formerly_native_skip": true,
+      "prior_local_outcome": "SKIP"
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_runtime.py",
+      "name": "test_owner_and_other_jobs_are_isolated",
+      "nodeid": "backend/tests/test_mezan_ai_team_runtime.py::test_owner_and_other_jobs_are_isolated",
+      "formerly_native_skip": true,
+      "prior_local_outcome": "SKIP"
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_runtime.py",
+      "name": "test_paused_schedule_fences_inflight_observation_commit",
+      "nodeid": "backend/tests/test_mezan_ai_team_runtime.py::test_paused_schedule_fences_inflight_observation_commit",
+      "formerly_native_skip": true,
+      "prior_local_outcome": "SKIP"
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_runtime.py",
+      "name": "test_default_digest_has_no_provider_calls_and_public_result_is_json_safe",
+      "nodeid": "backend/tests/test_mezan_ai_team_runtime.py::test_default_digest_has_no_provider_calls_and_public_result_is_json_safe",
+      "formerly_native_skip": true,
+      "prior_local_outcome": "SKIP"
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_runtime.py",
+      "name": "test_public_enqueue_task_id_remains_a_lookup_key_for_native_task",
+      "nodeid": "backend/tests/test_mezan_ai_team_runtime.py::test_public_enqueue_task_id_remains_a_lookup_key_for_native_task",
+      "formerly_native_skip": true,
+      "prior_local_outcome": "SKIP"
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_runtime.py",
+      "name": "test_public_task_id_survives_client_restart_checkpoint_completion_and_dedup",
+      "nodeid": "backend/tests/test_mezan_ai_team_runtime.py::test_public_task_id_survives_client_restart_checkpoint_completion_and_dedup",
+      "formerly_native_skip": true,
+      "prior_local_outcome": "SKIP"
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_runtime.py",
+      "name": "test_public_task_preserves_only_bound_native_task_id_and_keeps_payload_redacted",
+      "nodeid": "backend/tests/test_mezan_ai_team_runtime.py::test_public_task_preserves_only_bound_native_task_id_and_keeps_payload_redacted",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_runtime.py",
+      "name": "test_public_task_does_not_exempt_invalid_or_unbound_identifiers[mismatched]",
+      "nodeid": "backend/tests/test_mezan_ai_team_runtime.py::test_public_task_does_not_exempt_invalid_or_unbound_identifiers[mismatched]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_runtime.py",
+      "name": "test_public_task_does_not_exempt_invalid_or_unbound_identifiers[missing_native_id]",
+      "nodeid": "backend/tests/test_mezan_ai_team_runtime.py::test_public_task_does_not_exempt_invalid_or_unbound_identifiers[missing_native_id]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_runtime.py",
+      "name": "test_public_task_does_not_exempt_invalid_or_unbound_identifiers[uppercase]",
+      "nodeid": "backend/tests/test_mezan_ai_team_runtime.py::test_public_task_does_not_exempt_invalid_or_unbound_identifiers[uppercase]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_runtime.py",
+      "name": "test_public_task_does_not_exempt_invalid_or_unbound_identifiers[non_hex]",
+      "nodeid": "backend/tests/test_mezan_ai_team_runtime.py::test_public_task_does_not_exempt_invalid_or_unbound_identifiers[non_hex]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_runtime.py",
+      "name": "test_public_task_does_not_exempt_invalid_or_unbound_identifiers[short]",
+      "nodeid": "backend/tests/test_mezan_ai_team_runtime.py::test_public_task_does_not_exempt_invalid_or_unbound_identifiers[short]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_runtime.py",
+      "name": "test_public_task_does_not_exempt_invalid_or_unbound_identifiers[long]",
+      "nodeid": "backend/tests/test_mezan_ai_team_runtime.py::test_public_task_does_not_exempt_invalid_or_unbound_identifiers[long]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_runtime.py",
+      "name": "test_public_task_does_not_exempt_invalid_or_unbound_identifiers[non_string]",
+      "nodeid": "backend/tests/test_mezan_ai_team_runtime.py::test_public_task_does_not_exempt_invalid_or_unbound_identifiers[non_string]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_runtime.py",
+      "name": "test_public_task_does_not_exempt_invalid_or_unbound_identifiers[missing_task_id]",
+      "nodeid": "backend/tests/test_mezan_ai_team_runtime.py::test_public_task_does_not_exempt_invalid_or_unbound_identifiers[missing_task_id]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_runtime.py",
+      "name": "test_public_task_lookup_argument_validation_rejects_invalid_identifiers[contains[redacted]]",
+      "nodeid": "backend/tests/test_mezan_ai_team_runtime.py::test_public_task_lookup_argument_validation_rejects_invalid_identifiers[contains[redacted]]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_runtime.py",
+      "name": "test_public_task_lookup_argument_validation_rejects_invalid_identifiers[contains space]",
+      "nodeid": "backend/tests/test_mezan_ai_team_runtime.py::test_public_task_lookup_argument_validation_rejects_invalid_identifiers[contains space]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_runtime.py",
+      "name": "test_public_task_lookup_argument_validation_rejects_invalid_identifiers[\\ninvalid]",
+      "nodeid": "backend/tests/test_mezan_ai_team_runtime.py::test_public_task_lookup_argument_validation_rejects_invalid_identifiers[\\ninvalid]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_runtime.py",
+      "name": "test_public_task_lookup_argument_validation_rejects_invalid_identifiers[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx]",
+      "nodeid": "backend/tests/test_mezan_ai_team_runtime.py::test_public_task_lookup_argument_validation_rejects_invalid_identifiers[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_runtime.py",
+      "name": "test_public_task_lookup_argument_validation_rejects_invalid_identifiers[identifier4]",
+      "nodeid": "backend/tests/test_mezan_ai_team_runtime.py::test_public_task_lookup_argument_validation_rejects_invalid_identifiers[identifier4]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_runtime.py",
+      "name": "test_public_task_lookup_argument_validation_rejects_invalid_identifiers[None]",
+      "nodeid": "backend/tests/test_mezan_ai_team_runtime.py::test_public_task_lookup_argument_validation_rejects_invalid_identifiers[None]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_runtime.py",
+      "name": "test_public_task_lookup_argument_validation_rejects_invalid_identifiers[149]",
+      "nodeid": "backend/tests/test_mezan_ai_team_runtime.py::test_public_task_lookup_argument_validation_rejects_invalid_identifiers[149]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_runtime.py",
+      "name": "test_public_task_keeps_the_existing_serialized_capacity_boundary",
+      "nodeid": "backend/tests/test_mezan_ai_team_runtime.py::test_public_task_keeps_the_existing_serialized_capacity_boundary",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_runtime.py",
+      "name": "test_public_task_checks_capacity_after_restoring_a_compressed_native_id",
+      "nodeid": "backend/tests/test_mezan_ai_team_runtime.py::test_public_task_checks_capacity_after_restoring_a_compressed_native_id",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_runtime.py",
+      "name": "test_emergency_stop_fences_enqueues_claims_and_running_commits",
+      "nodeid": "backend/tests/test_mezan_ai_team_runtime.py::test_emergency_stop_fences_enqueues_claims_and_running_commits",
+      "formerly_native_skip": true,
+      "prior_local_outcome": "SKIP"
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_runtime.py",
+      "name": "test_daily_schedule_runs_at_riyadh_clock",
+      "nodeid": "backend/tests/test_mezan_ai_team_runtime.py::test_daily_schedule_runs_at_riyadh_clock",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_runtime.py",
+      "name": "test_report_periods_use_riyadh_days_and_preserve_legacy_idempotency_shape",
+      "nodeid": "backend/tests/test_mezan_ai_team_runtime.py::test_report_periods_use_riyadh_days_and_preserve_legacy_idempotency_shape",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_runtime.py",
+      "name": "test_saved_reviews_use_canonical_read_boundary_and_keep_unknowns",
+      "nodeid": "backend/tests/test_mezan_ai_team_runtime.py::test_saved_reviews_use_canonical_read_boundary_and_keep_unknowns",
+      "formerly_native_skip": true,
+      "prior_local_outcome": "SKIP"
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_runtime.py",
+      "name": "test_canonical_saved_review_reads_real_native_sources_without_writes",
+      "nodeid": "backend/tests/test_mezan_ai_team_runtime.py::test_canonical_saved_review_reads_real_native_sources_without_writes",
+      "formerly_native_skip": true,
+      "prior_local_outcome": "SKIP"
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_runtime.py",
+      "name": "test_saved_native_margin_preserves_its_scope_unknown_net_profit_and_no_scale_authority[complete_margin-saved_finance_review]",
+      "nodeid": "backend/tests/test_mezan_ai_team_runtime.py::test_saved_native_margin_preserves_its_scope_unknown_net_profit_and_no_scale_authority[complete_margin-saved_finance_review]",
+      "formerly_native_skip": true,
+      "prior_local_outcome": "SKIP"
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_runtime.py",
+      "name": "test_saved_native_margin_preserves_its_scope_unknown_net_profit_and_no_scale_authority[complete_margin-saved_campaign_review]",
+      "nodeid": "backend/tests/test_mezan_ai_team_runtime.py::test_saved_native_margin_preserves_its_scope_unknown_net_profit_and_no_scale_authority[complete_margin-saved_campaign_review]",
+      "formerly_native_skip": true,
+      "prior_local_outcome": "SKIP"
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_runtime.py",
+      "name": "test_saved_native_margin_preserves_its_scope_unknown_net_profit_and_no_scale_authority[missing_margin-saved_finance_review]",
+      "nodeid": "backend/tests/test_mezan_ai_team_runtime.py::test_saved_native_margin_preserves_its_scope_unknown_net_profit_and_no_scale_authority[missing_margin-saved_finance_review]",
+      "formerly_native_skip": true,
+      "prior_local_outcome": "SKIP"
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_runtime.py",
+      "name": "test_saved_native_margin_preserves_its_scope_unknown_net_profit_and_no_scale_authority[missing_margin-saved_campaign_review]",
+      "nodeid": "backend/tests/test_mezan_ai_team_runtime.py::test_saved_native_margin_preserves_its_scope_unknown_net_profit_and_no_scale_authority[missing_margin-saved_campaign_review]",
+      "formerly_native_skip": true,
+      "prior_local_outcome": "SKIP"
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_runtime.py",
+      "name": "test_saved_native_margin_preserves_its_scope_unknown_net_profit_and_no_scale_authority[known_subtotal_only-saved_finance_review]",
+      "nodeid": "backend/tests/test_mezan_ai_team_runtime.py::test_saved_native_margin_preserves_its_scope_unknown_net_profit_and_no_scale_authority[known_subtotal_only-saved_finance_review]",
+      "formerly_native_skip": true,
+      "prior_local_outcome": "SKIP"
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_runtime.py",
+      "name": "test_saved_native_margin_preserves_its_scope_unknown_net_profit_and_no_scale_authority[known_subtotal_only-saved_campaign_review]",
+      "nodeid": "backend/tests/test_mezan_ai_team_runtime.py::test_saved_native_margin_preserves_its_scope_unknown_net_profit_and_no_scale_authority[known_subtotal_only-saved_campaign_review]",
+      "formerly_native_skip": true,
+      "prior_local_outcome": "SKIP"
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_runtime.py",
+      "name": "test_stop_interleaved_at_activation_cas_cannot_leave_an_active_schedule",
+      "nodeid": "backend/tests/test_mezan_ai_team_runtime.py::test_stop_interleaved_at_activation_cas_cannot_leave_an_active_schedule",
+      "formerly_native_skip": true,
+      "prior_local_outcome": "SKIP"
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_runtime.py",
+      "name": "test_aborted_first_namespace_commit_retries_same_task_identity",
+      "nodeid": "backend/tests/test_mezan_ai_team_runtime.py::test_aborted_first_namespace_commit_retries_same_task_identity",
+      "formerly_native_skip": true,
+      "prior_local_outcome": "SKIP"
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_runtime.py",
+      "name": "test_lost_commit_ack_retries_same_transaction_without_replaying_callback",
+      "nodeid": "backend/tests/test_mezan_ai_team_runtime.py::test_lost_commit_ack_retries_same_transaction_without_replaying_callback",
+      "formerly_native_skip": true,
+      "prior_local_outcome": "SKIP"
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_runtime.py",
+      "name": "test_native_read_timeout_retries_after_client_restart_without_duplicate_result[decision-finance_mcp_decision_read_timeout]",
+      "nodeid": "backend/tests/test_mezan_ai_team_runtime.py::test_native_read_timeout_retries_after_client_restart_without_duplicate_result[decision-finance_mcp_decision_read_timeout]",
+      "formerly_native_skip": true,
+      "prior_local_outcome": "SKIP"
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_runtime.py",
+      "name": "test_native_read_timeout_retries_after_client_restart_without_duplicate_result[finance-finance_mcp_read_timeout]",
+      "nodeid": "backend/tests/test_mezan_ai_team_runtime.py::test_native_read_timeout_retries_after_client_restart_without_duplicate_result[finance-finance_mcp_read_timeout]",
+      "formerly_native_skip": true,
+      "prior_local_outcome": "SKIP"
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_runtime.py",
+      "name": "test_native_timeout_retry_allowlist_does_not_retry_other_http_errors[403-detail0]",
+      "nodeid": "backend/tests/test_mezan_ai_team_runtime.py::test_native_timeout_retry_allowlist_does_not_retry_other_http_errors[403-detail0]",
+      "formerly_native_skip": true,
+      "prior_local_outcome": "SKIP"
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_runtime.py",
+      "name": "test_native_timeout_retry_allowlist_does_not_retry_other_http_errors[503.0-detail1]",
+      "nodeid": "backend/tests/test_mezan_ai_team_runtime.py::test_native_timeout_retry_allowlist_does_not_retry_other_http_errors[503.0-detail1]",
+      "formerly_native_skip": true,
+      "prior_local_outcome": "SKIP"
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_runtime.py",
+      "name": "test_native_timeout_retry_allowlist_does_not_retry_other_http_errors[403-detail2]",
+      "nodeid": "backend/tests/test_mezan_ai_team_runtime.py::test_native_timeout_retry_allowlist_does_not_retry_other_http_errors[403-detail2]",
+      "formerly_native_skip": true,
+      "prior_local_outcome": "SKIP"
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_runtime.py",
+      "name": "test_native_timeout_retry_allowlist_does_not_retry_other_http_errors[503-detail3]",
+      "nodeid": "backend/tests/test_mezan_ai_team_runtime.py::test_native_timeout_retry_allowlist_does_not_retry_other_http_errors[503-detail3]",
+      "formerly_native_skip": true,
+      "prior_local_outcome": "SKIP"
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_runtime.py",
+      "name": "test_native_timeout_retry_allowlist_does_not_retry_other_http_errors[503-detail4]",
+      "nodeid": "backend/tests/test_mezan_ai_team_runtime.py::test_native_timeout_retry_allowlist_does_not_retry_other_http_errors[503-detail4]",
+      "formerly_native_skip": true,
+      "prior_local_outcome": "SKIP"
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_runtime.py",
+      "name": "test_native_timeout_retry_allowlist_does_not_retry_other_http_errors[503-detail5]",
+      "nodeid": "backend/tests/test_mezan_ai_team_runtime.py::test_native_timeout_retry_allowlist_does_not_retry_other_http_errors[503-detail5]",
+      "formerly_native_skip": true,
+      "prior_local_outcome": "SKIP"
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_runtime.py",
+      "name": "test_native_timeout_retry_allowlist_does_not_retry_other_http_errors[503-finance_mcp_read_timeout]",
+      "nodeid": "backend/tests/test_mezan_ai_team_runtime.py::test_native_timeout_retry_allowlist_does_not_retry_other_http_errors[503-finance_mcp_read_timeout]",
+      "formerly_native_skip": true,
+      "prior_local_outcome": "SKIP"
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_runtime.py",
+      "name": "test_native_timeout_retry_allowlist_does_not_retry_other_http_errors[503-detail7]",
+      "nodeid": "backend/tests/test_mezan_ai_team_runtime.py::test_native_timeout_retry_allowlist_does_not_retry_other_http_errors[503-detail7]",
+      "formerly_native_skip": true,
+      "prior_local_outcome": "SKIP"
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_runtime.py",
+      "name": "test_native_timeout_retry_allowlist_does_not_retry_other_http_errors[503-detail8]",
+      "nodeid": "backend/tests/test_mezan_ai_team_runtime.py::test_native_timeout_retry_allowlist_does_not_retry_other_http_errors[503-detail8]",
+      "formerly_native_skip": true,
+      "prior_local_outcome": "SKIP"
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_runtime.py",
+      "name": "test_native_timeout_retry_allowlist_does_not_retry_other_http_errors[503-detail9]",
+      "nodeid": "backend/tests/test_mezan_ai_team_runtime.py::test_native_timeout_retry_allowlist_does_not_retry_other_http_errors[503-detail9]",
+      "formerly_native_skip": true,
+      "prior_local_outcome": "SKIP"
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_runtime.py",
+      "name": "test_native_timeout_retry_allowlist_does_not_retry_other_http_errors[409-detail10]",
+      "nodeid": "backend/tests/test_mezan_ai_team_runtime.py::test_native_timeout_retry_allowlist_does_not_retry_other_http_errors[409-detail10]",
+      "formerly_native_skip": true,
+      "prior_local_outcome": "SKIP"
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_runtime.py",
+      "name": "test_native_read_capacity_error_remains_terminal",
+      "nodeid": "backend/tests/test_mezan_ai_team_runtime.py::test_native_read_capacity_error_remains_terminal",
+      "formerly_native_skip": true,
+      "prior_local_outcome": "SKIP"
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_runtime.py",
+      "name": "test_native_read_timeout_respects_last_attempt_bound",
+      "nodeid": "backend/tests/test_mezan_ai_team_runtime.py::test_native_read_timeout_respects_last_attempt_bound",
+      "formerly_native_skip": true,
+      "prior_local_outcome": "SKIP"
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_runtime.py",
+      "name": "test_native_read_timeout_cannot_mutate_a_lost_lease",
+      "nodeid": "backend/tests/test_mezan_ai_team_runtime.py::test_native_read_timeout_cannot_mutate_a_lost_lease",
+      "formerly_native_skip": true,
+      "prior_local_outcome": "SKIP"
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_runtime.py",
+      "name": "test_native_read_timeout_does_not_resume_after_owner_revocation[stop]",
+      "nodeid": "backend/tests/test_mezan_ai_team_runtime.py::test_native_read_timeout_does_not_resume_after_owner_revocation[stop]",
+      "formerly_native_skip": true,
+      "prior_local_outcome": "SKIP"
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_runtime.py",
+      "name": "test_native_read_timeout_does_not_resume_after_owner_revocation[owner_disabled]",
+      "nodeid": "backend/tests/test_mezan_ai_team_runtime.py::test_native_read_timeout_does_not_resume_after_owner_revocation[owner_disabled]",
+      "formerly_native_skip": true,
+      "prior_local_outcome": "SKIP"
+    },
+    {
+      "path": "backend/tests/test_mezan_ai_team_runtime.py",
+      "name": "test_unknown_commit_exhaustion_never_replays_work_or_claims_failure",
+      "nodeid": "backend/tests/test_mezan_ai_team_runtime.py::test_unknown_commit_exhaustion_never_replays_work_or_claims_failure",
+      "formerly_native_skip": true,
+      "prior_local_outcome": "SKIP"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_write_tools_are_opt_in_and_scope_annotated",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_write_tools_are_opt_in_and_scope_annotated",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_memory_save_is_idempotent_safe_and_never_approved_authority",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_memory_save_is_idempotent_safe_and_never_approved_authority",
+      "formerly_native_skip": true,
+      "prior_local_outcome": "SKIP"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_agents_cannot_promote_owner_instructions_or_native_facts",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_agents_cannot_promote_owner_instructions_or_native_facts",
+      "formerly_native_skip": true,
+      "prior_local_outcome": "SKIP"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_scope_required_before_memory_write",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_scope_required_before_memory_write",
+      "formerly_native_skip": true,
+      "prior_local_outcome": "SKIP"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_tenant_get_and_literal_search_never_show_other_owner",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_tenant_get_and_literal_search_never_show_other_owner",
+      "formerly_native_skip": true,
+      "prior_local_outcome": "SKIP"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_read_native_histories_without_creating_parallel_decision_or_execution_rows",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_read_native_histories_without_creating_parallel_decision_or_execution_rows",
+      "formerly_native_skip": true,
+      "prior_local_outcome": "SKIP"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_task_enqueue_cannot_request_paid_analysis_or_provider_execute",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_task_enqueue_cannot_request_paid_analysis_or_provider_execute",
+      "formerly_native_skip": true,
+      "prior_local_outcome": "SKIP"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_explicit_report_window_is_persisted_without_changing_legacy_task_requests",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_explicit_report_window_is_persisted_without_changing_legacy_task_requests",
+      "formerly_native_skip": true,
+      "prior_local_outcome": "SKIP"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_invalid_operator_filters_and_oversized_pages_are_rejected",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_invalid_operator_filters_and_oversized_pages_are_rejected",
+      "formerly_native_skip": true,
+      "prior_local_outcome": "SKIP"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_owner_instructions_remain_separate_from_agent_replacement_suggestions",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_owner_instructions_remain_separate_from_agent_replacement_suggestions",
+      "formerly_native_skip": true,
+      "prior_local_outcome": "SKIP"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_signed_owner_routes_activate_schedules_and_staff_cannot",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_signed_owner_routes_activate_schedules_and_staff_cannot",
+      "formerly_native_skip": true,
+      "prior_local_outcome": "SKIP"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_public_native_id_roundtrip_memory_lookup_after_restart",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_public_native_id_roundtrip_memory_lookup_after_restart",
+      "formerly_native_skip": true,
+      "prior_local_outcome": "SKIP"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_public_native_id_roundtrip_schedule_activation_after_restart[False]",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_public_native_id_roundtrip_schedule_activation_after_restart[False]",
+      "formerly_native_skip": true,
+      "prior_local_outcome": "SKIP"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_public_native_id_roundtrip_schedule_activation_after_restart[True]",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_public_native_id_roundtrip_schedule_activation_after_restart[True]",
+      "formerly_native_skip": true,
+      "prior_local_outcome": "SKIP"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_public_memory_identifier_requires_typed_native_owner_binding[valid]",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_public_memory_identifier_requires_typed_native_owner_binding[valid]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_public_memory_identifier_requires_typed_native_owner_binding[missing_owner]",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_public_memory_identifier_requires_typed_native_owner_binding[missing_owner]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_public_memory_identifier_requires_typed_native_owner_binding[foreign_owner]",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_public_memory_identifier_requires_typed_native_owner_binding[foreign_owner]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_public_memory_identifier_requires_typed_native_owner_binding[unbound_owner]",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_public_memory_identifier_requires_typed_native_owner_binding[unbound_owner]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_public_memory_identifier_requires_typed_native_owner_binding[missing_native_id]",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_public_memory_identifier_requires_typed_native_owner_binding[missing_native_id]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_public_memory_identifier_requires_typed_native_owner_binding[mismatched_native_id]",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_public_memory_identifier_requires_typed_native_owner_binding[mismatched_native_id]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_public_memory_identifier_requires_typed_native_owner_binding[missing_record_id]",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_public_memory_identifier_requires_typed_native_owner_binding[missing_record_id]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_public_memory_identifier_requires_typed_native_owner_binding[uppercase]",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_public_memory_identifier_requires_typed_native_owner_binding[uppercase]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_public_memory_identifier_requires_typed_native_owner_binding[non_hex]",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_public_memory_identifier_requires_typed_native_owner_binding[non_hex]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_public_memory_identifier_requires_typed_native_owner_binding[short]",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_public_memory_identifier_requires_typed_native_owner_binding[short]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_public_memory_identifier_requires_typed_native_owner_binding[long]",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_public_memory_identifier_requires_typed_native_owner_binding[long]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_public_memory_identifier_requires_typed_native_owner_binding[non_string]",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_public_memory_identifier_requires_typed_native_owner_binding[non_string]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_public_memory_identifier_requires_typed_native_owner_binding[unknown_record_type]",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_public_memory_identifier_requires_typed_native_owner_binding[unknown_record_type]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_public_memory_identifier_requires_typed_native_owner_binding[secret_text]",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_public_memory_identifier_requires_typed_native_owner_binding[secret_text]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_public_memory_identifier_requires_typed_native_owner_binding[bson_code_value]",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_public_memory_identifier_requires_typed_native_owner_binding[bson_code_value]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_public_memory_identifier_requires_typed_native_owner_binding[bson_code_native_key]",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_public_memory_identifier_requires_typed_native_owner_binding[bson_code_native_key]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_public_memory_identifier_requires_typed_native_owner_binding[bson_code_owner]",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_public_memory_identifier_requires_typed_native_owner_binding[bson_code_owner]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_public_schedule_identifier_requires_typed_native_owner_binding[valid]",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_public_schedule_identifier_requires_typed_native_owner_binding[valid]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_public_schedule_identifier_requires_typed_native_owner_binding[missing_owner]",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_public_schedule_identifier_requires_typed_native_owner_binding[missing_owner]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_public_schedule_identifier_requires_typed_native_owner_binding[foreign_owner]",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_public_schedule_identifier_requires_typed_native_owner_binding[foreign_owner]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_public_schedule_identifier_requires_typed_native_owner_binding[unbound_owner]",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_public_schedule_identifier_requires_typed_native_owner_binding[unbound_owner]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_public_schedule_identifier_requires_typed_native_owner_binding[missing_native_id]",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_public_schedule_identifier_requires_typed_native_owner_binding[missing_native_id]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_public_schedule_identifier_requires_typed_native_owner_binding[mismatched_native_id]",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_public_schedule_identifier_requires_typed_native_owner_binding[mismatched_native_id]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_public_schedule_identifier_requires_typed_native_owner_binding[uppercase]",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_public_schedule_identifier_requires_typed_native_owner_binding[uppercase]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_public_schedule_identifier_requires_typed_native_owner_binding[non_hex]",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_public_schedule_identifier_requires_typed_native_owner_binding[non_hex]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_public_schedule_identifier_requires_typed_native_owner_binding[short]",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_public_schedule_identifier_requires_typed_native_owner_binding[short]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_public_schedule_identifier_requires_typed_native_owner_binding[long]",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_public_schedule_identifier_requires_typed_native_owner_binding[long]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_public_schedule_identifier_requires_typed_native_owner_binding[non_string]",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_public_schedule_identifier_requires_typed_native_owner_binding[non_string]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_public_schedule_identifier_requires_typed_native_owner_binding[unknown_kind]",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_public_schedule_identifier_requires_typed_native_owner_binding[unknown_kind]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_public_schedule_identifier_requires_typed_native_owner_binding[unknown_state]",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_public_schedule_identifier_requires_typed_native_owner_binding[unknown_state]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_public_schedule_identifier_requires_typed_native_owner_binding[non_string_kind]",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_public_schedule_identifier_requires_typed_native_owner_binding[non_string_kind]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_public_schedule_identifier_requires_typed_native_owner_binding[non_string_state]",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_public_schedule_identifier_requires_typed_native_owner_binding[non_string_state]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_public_schedule_identifier_requires_typed_native_owner_binding[boolean_revision]",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_public_schedule_identifier_requires_typed_native_owner_binding[boolean_revision]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_public_schedule_identifier_requires_typed_native_owner_binding[zero_revision]",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_public_schedule_identifier_requires_typed_native_owner_binding[zero_revision]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_public_schedule_identifier_requires_typed_native_owner_binding[bson_code_value]",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_public_schedule_identifier_requires_typed_native_owner_binding[bson_code_value]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_public_schedule_identifier_requires_typed_native_owner_binding[bson_code_native_key]",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_public_schedule_identifier_requires_typed_native_owner_binding[bson_code_native_key]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_public_schedule_identifier_requires_typed_native_owner_binding[bson_code_owner]",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_public_schedule_identifier_requires_typed_native_owner_binding[bson_code_owner]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_public_native_memory_foreign_lookup_stays_tenant_bound",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_public_native_memory_foreign_lookup_stays_tenant_bound",
+      "formerly_native_skip": true,
+      "prior_local_outcome": "SKIP"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_saved_memory_first_save_replay_get_search_after_restart",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_saved_memory_first_save_replay_get_search_after_restart",
+      "formerly_native_skip": true,
+      "prior_local_outcome": "SKIP"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_owner_overview_native_schedule_key_supports_actual_activation",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_owner_overview_native_schedule_key_supports_actual_activation",
+      "formerly_native_skip": true,
+      "prior_local_outcome": "SKIP"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_native_memory_and_schedule_envelope_capacity_after_restoration[mezan_ai_memory_get-record_id]",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_native_memory_and_schedule_envelope_capacity_after_restoration[mezan_ai_memory_get-record_id]",
+      "formerly_native_skip": true,
+      "prior_local_outcome": "SKIP"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_native_memory_and_schedule_envelope_capacity_after_restoration[mezan_ai_schedules-schedule_id]",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_native_memory_and_schedule_envelope_capacity_after_restoration[mezan_ai_schedules-schedule_id]",
+      "formerly_native_skip": true,
+      "prior_local_outcome": "SKIP"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_owner_instruction_first_save_replay_lookup_after_restart",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_owner_instruction_first_save_replay_lookup_after_restart",
+      "formerly_native_skip": true,
+      "prior_local_outcome": "SKIP"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_completed_task_reference_retrieves_owner_observation_without_privacy_bypass",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_completed_task_reference_retrieves_owner_observation_without_privacy_bypass",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_completed_observation_key_restore_is_top_level_only_and_keeps_projection",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_completed_observation_key_restore_is_top_level_only_and_keeps_projection",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_observation_key_exemption_rejects_uncompleted_unbound_or_untyped_rows[queued]",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_observation_key_exemption_rejects_uncompleted_unbound_or_untyped_rows[queued]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_observation_key_exemption_rejects_uncompleted_unbound_or_untyped_rows[running]",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_observation_key_exemption_rejects_uncompleted_unbound_or_untyped_rows[running]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_observation_key_exemption_rejects_uncompleted_unbound_or_untyped_rows[retry_wait]",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_observation_key_exemption_rejects_uncompleted_unbound_or_untyped_rows[retry_wait]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_observation_key_exemption_rejects_uncompleted_unbound_or_untyped_rows[failed]",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_observation_key_exemption_rejects_uncompleted_unbound_or_untyped_rows[failed]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_observation_key_exemption_rejects_uncompleted_unbound_or_untyped_rows[missing_status]",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_observation_key_exemption_rejects_uncompleted_unbound_or_untyped_rows[missing_status]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_observation_key_exemption_rejects_uncompleted_unbound_or_untyped_rows[missing_owner]",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_observation_key_exemption_rejects_uncompleted_unbound_or_untyped_rows[missing_owner]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_observation_key_exemption_rejects_uncompleted_unbound_or_untyped_rows[empty_owner]",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_observation_key_exemption_rejects_uncompleted_unbound_or_untyped_rows[empty_owner]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_observation_key_exemption_rejects_uncompleted_unbound_or_untyped_rows[foreign_owner]",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_observation_key_exemption_rejects_uncompleted_unbound_or_untyped_rows[foreign_owner]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_observation_key_exemption_rejects_uncompleted_unbound_or_untyped_rows[non_string_owner]",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_observation_key_exemption_rejects_uncompleted_unbound_or_untyped_rows[non_string_owner]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_observation_key_exemption_rejects_uncompleted_unbound_or_untyped_rows[bson_owner]",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_observation_key_exemption_rejects_uncompleted_unbound_or_untyped_rows[bson_owner]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_observation_key_exemption_rejects_uncompleted_unbound_or_untyped_rows[missing_task]",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_observation_key_exemption_rejects_uncompleted_unbound_or_untyped_rows[missing_task]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_observation_key_exemption_rejects_uncompleted_unbound_or_untyped_rows[missing_id]",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_observation_key_exemption_rejects_uncompleted_unbound_or_untyped_rows[missing_id]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_observation_key_exemption_rejects_uncompleted_unbound_or_untyped_rows[mismatched_task]",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_observation_key_exemption_rejects_uncompleted_unbound_or_untyped_rows[mismatched_task]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_observation_key_exemption_rejects_uncompleted_unbound_or_untyped_rows[mismatched_id]",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_observation_key_exemption_rejects_uncompleted_unbound_or_untyped_rows[mismatched_id]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_observation_key_exemption_rejects_uncompleted_unbound_or_untyped_rows[bson_task]",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_observation_key_exemption_rejects_uncompleted_unbound_or_untyped_rows[bson_task]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_observation_key_exemption_rejects_uncompleted_unbound_or_untyped_rows[bson_id]",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_observation_key_exemption_rejects_uncompleted_unbound_or_untyped_rows[bson_id]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_observation_key_exemption_rejects_uncompleted_unbound_or_untyped_rows[non_hex_observation]",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_observation_key_exemption_rejects_uncompleted_unbound_or_untyped_rows[non_hex_observation]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_observation_key_exemption_rejects_uncompleted_unbound_or_untyped_rows[uppercase_observation]",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_observation_key_exemption_rejects_uncompleted_unbound_or_untyped_rows[uppercase_observation]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_observation_key_exemption_rejects_uncompleted_unbound_or_untyped_rows[missing_observation]",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_observation_key_exemption_rejects_uncompleted_unbound_or_untyped_rows[missing_observation]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_observation_key_exemption_rejects_uncompleted_unbound_or_untyped_rows[non_string_observation]",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_observation_key_exemption_rejects_uncompleted_unbound_or_untyped_rows[non_string_observation]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "name": "test_observation_key_exemption_rejects_uncompleted_unbound_or_untyped_rows[bson_observation]",
+      "nodeid": "backend/tests/test_mezan_mcp_ai_team.py::test_observation_key_exemption_rejects_uncompleted_unbound_or_untyped_rows[bson_observation]",
+      "formerly_native_skip": false,
+      "prior_local_outcome": "PASS"
+    }
+  ]
+}

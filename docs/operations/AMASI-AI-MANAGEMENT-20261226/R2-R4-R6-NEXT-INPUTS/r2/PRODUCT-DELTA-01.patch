@@ -1,0 +1,16 @@
+--- a/backend/mezan_mcp/ads_decision_marketing.py
++++ b/backend/mezan_mcp/ads_decision_marketing.py
+@@ -198,6 +198,13 @@
+ 
+     async def catalogue_rows(collection, query, platform, account_id):
+         cursor = db[collection].find({"user_id": owner, **(query or {})}, COLLECTION_PROJECTIONS[collection])
++        from .ads_decision_sources import DecisionDatabase, MAX_ROWS as READ_MAX_ROWS
++        if (platform == "snapchat" and isinstance(db, DecisionDatabase)
++                and getattr(db.session, "in_transaction", False) is True):
++            # The existing snapshot cursor accounts every batch against the
++            # shared byte/row/deadline budget and closes on refusal. A raw or
++            # nontransactional caller retains the conservative 500-row path.
++            return [row async for row in cursor.limit(READ_MAX_ROWS + 1)]
+         rows = await cursor.limit(501).to_list(length=501)
+         if len(rows) > 500:
+             missing.append({"platform": platform, "account_id": account_id,
