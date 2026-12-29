@@ -1,0 +1,203 @@
+{
+  "presentation": "Parsed JSON projection; original private report bytes unchanged and SHA retained.",
+  "original_private_sha256": "9beecfde413d3172c2cd3bda28892c0a1b9ce57d1eb81f0a22ec3f05bb685c95",
+  "original_private_bytes": 11888,
+  "report": {
+    "state": "INDEPENDENT_FIRST_CI_FAILURE_CAUSE_CONFIRMED_EXPLICIT_ASYNC_MARKERS_MISSING_NO_SUBJECT_EXECUTION",
+    "reviewer": "r11_port_after_guard",
+    "scope": "Only current unified48de Draft2630 first Gateway Security google-read-write-boundary failure; not a verdict on other workflows or native21.",
+    "source": {
+      "head": "48decd54f6b99155683914a1ba73b2ed4942feaf",
+      "tree": "dac022e51fe02651569b81c07f95baf1904563d5",
+      "parent": "982f3b7492ab8863963275a6c98ec95ba4b556cd",
+      "branch": "codex/amasi-inventory-budget-next",
+      "initial_status_clean": true,
+      "test_path": "backend/tests/test_mezan_mcp_inventory_snapshot.py",
+      "test_Git_LF_bytes": 36520,
+      "test_Git_LF_sha256": "187ead59a371d9bc437942f3423b6df5ef15ef73eaa16a24011a11bad8dbc682",
+      "workflow_path": ".github/workflows/mezan-mcp-gateway-tests.yml",
+      "workflow_Git_LF_sha256": "438289c0e432ed72ef17a191fe8b76e119fdf5bc06aaeba2826bb7d2daed73ca"
+    },
+    "original_execution": {
+      "run_id": 52413708754,
+      "job_id": 162131812992,
+      "job_name": "google-read-write-boundary",
+      "head_sha_API": "48decd54f6b99155683914a1ba73b2ed4942feaf",
+      "conclusion": "failure",
+      "step6": {
+        "name": "Test MCP through native Google services with isolated provider transport",
+        "status": "completed",
+        "conclusion": "failure",
+        "number": 6,
+        "started_at": "2026-12-29T00:05:16Z",
+        "completed_at": "2026-12-29T00:05:37Z"
+      },
+      "actual_checkout": "e32834f532afea5b8af7e35fbf2fe9325502b97a",
+      "actual_checkout_tree": "dac022e51fe02651569b81c07f95baf1904563d5",
+      "ordered_parents": [
+        "982f3b7492ab8863963275a6c98ec95ba4b556cd",
+        "48decd54f6b99155683914a1ba73b2ed4942feaf"
+      ],
+      "literal_source_checkout": false,
+      "tree_equivalent_source": true,
+      "run_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52413708754",
+      "job_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52413708754/job/162131812992",
+      "original_log_bytes": 3106504,
+      "original_log_sha256": "bc0415703a7dc7106e946a252449e01d35d7449bb4300c26f023e3084e59bc1b",
+      "proof": "Original log171/173/200-201 checks out synthetic mergee328; original API binds its parents[982,48de] and tree to source48de. API head_sha is source; that is not literal checkout identity."
+    },
+    "finding": {
+      "kind": "CI test registration defect, not runtime/source assertion failure or absent dependency",
+      "location": "backend/tests/test_mezan_mcp_inventory_snapshot.py:181 and24 other collected async test definitions listed in proposal",
+      "cause": "The registered standard command is python -m pytest --noconftest -q over9 selected modules. pytest-asyncio1.4.0 is actually installed in the original log361, but25 newly carried async test functions lack explicit pytest.mark.asyncio. The original41 failure IDs match all41 parameter instances of precisely these functions. Each fails with async def functions are not natively supported before its async test body is driven.",
+      "configuration": "No tracked pytest.ini/.pytest.ini/tox.ini/setup.cfg or applicable root/backend pyproject exists; the only pyproject is unrelated backend/vendor/pillow_backport. This workflow neither requests asyncio_mode=auto nor sets PYTEST_ADDOPTS. No global environment/default claim beyond the actual unsupported-async result is needed.",
+      "denominator": {
+        "all_test_definitions": 30,
+        "all_module_cases": 49,
+        "all_async_definitions": 28,
+        "all_async_cases": 44,
+        "existing_marked_async_definitions": 3,
+        "existing_marked_async_cases": 3,
+        "unmarked_async_definitions": 25,
+        "unmarked_async_cases": 41,
+        "sync_definitions": 2,
+        "sync_cases": 5,
+        "actual_41_unique_failure_ids_exactly_cover_unmarked_async_cases": true,
+        "actual_job_summary": {
+          "failed": 41,
+          "passed": 230,
+          "seconds": 19.76
+        },
+        "other_selected_modules_count": 8,
+        "per_node_pass_XML_for_this_step": "NOT_PRESENT; avoid replacing aggregate quiet summary with individually retained PASS receipts."
+      },
+      "failure_line_range": [
+        375,
+        996
+      ],
+      "same_error_occurrences": 82,
+      "occurrence_qualification": "82 textual occurrences include41 detailed failures and41 repeated short-summary entries; actual unique failed cases=41."
+    },
+    "component_vs_standard_pytest": {
+      "prior_pure_harness_sha256": "8a7451c6a91662a2fe43cd0fb906d13166209a1b1d9f7a635a0a98a71710d748",
+      "data_only_trace": "Prior PURE-FAKE-HARNESS-02.py lines51-53 installs pytest_pyfunc_call that detects coroutines and runs them directly via loop.run_until_complete; it can drive unmarked async tests. That46PASS component result never proved standard CI asyncio registration.",
+      "native_control_qualification": "Module has3 original already-marked async native-control tests and5 synchronous cases; none is in the41 failure IDs. Quiet original step is aggregate230PASS and has no per-node XML here; do not convert it into separately retained native21 or per-case execution receipts."
+    },
+    "smallest_legitimate_repair": {
+      "source_paths": 1,
+      "path": "backend/tests/test_mezan_mcp_inventory_snapshot.py",
+      "operation": "Add one explicit @pytest.mark.asyncio to each of25 currently unmarked collected async test definitions, before its existing parametrization decorators if any. Leave the3 original async markers,2 synchronous definitions,async fixtures/helpers,all assertions/oracles/parameters and every runtime/workflow/config byte unchanged.",
+      "missing_definitions": [
+        "test_product_evidence_missing_catalogue_is_unknown_not_saved_status",
+        "test_original_default_status_remains_owner_bound_and_read_only",
+        "test_r1_product_evidence_continues_native_after_empty_saved_rows",
+        "test_r1_product_evidence_no_partial_receipt_positive",
+        "test_r1_product_evidence_variant_prescreen_and_no_foreign_row_borrow",
+        "test_r1_product_evidence_sentinel_and_original_financial_capacity_refuse",
+        "test_r1_product_evidence_real_snapshot_contract_has_no_unsupported_fallback",
+        "test_r1_product_evidence_post_session_deadline_and_generation_fences",
+        "test_r1_product_evidence_post_await_owner_and_release_fences",
+        "test_r1_product_evidence_requires_explicit_section_and_single_selector",
+        "test_product_evidence_review_documented_salla_only_item",
+        "test_product_evidence_review_large_saved_scope_does_not_block_native",
+        "test_product_evidence_review_unbound_product_is_not_borrowed",
+        "test_product_evidence_review_saved_financial_capacity_still_refuses",
+        "test_product_evidence_review_original_native_fixture_control",
+        "test_product_evidence_review_contradictory_product_fields_are_unproven",
+        "test_product_evidence_review_large_saved_scope_preserves_post_commit_deadline",
+        "test_product_evidence_review_large_saved_scope_preserves_native_byte_capacity",
+        "test_product_evidence_mixed_product_conflict_is_unproven",
+        "test_product_evidence_mixed_variant_conflict_is_unproven",
+        "test_product_evidence_mixed_unrelated_records_do_not_poison_scope",
+        "test_product_evidence_mixed_known_other_variant_conflicts_are_unrelated",
+        "test_product_evidence_array_identity_intersection_is_unproven",
+        "test_product_evidence_array_unrelated_records_preserve_scope",
+        "test_product_evidence_array_fix_preserves_valid_scalar_alias"
+      ],
+      "missing_marker_case_split": {
+        "existing_feature_async_instances": 27,
+        "new_array_repair_async_instances": 14,
+        "total": 41
+      },
+      "candidate_AST_proof": {
+        "source_file_sha256": "187ead59a371d9bc437942f3423b6df5ef15ef73eaa16a24011a11bad8dbc682",
+        "proposal_not_applied_to_source": true,
+        "added_explicit_asyncio_markers": 25,
+        "all_test_bodies_assertions_fixtures_parametrizations_existing_markers_and_other_AST_exact_after_removing_only_proposed_markers": true,
+        "insertion_before_existing_decorators_at_old_lines": [
+          181,
+          194,
+          315,
+          333,
+          346,
+          359,
+          375,
+          385,
+          407,
+          425,
+          442,
+          457,
+          475,
+          487,
+          498,
+          506,
+          514,
+          532,
+          559,
+          571,
+          583,
+          601,
+          615,
+          639,
+          663
+        ],
+        "functions": [
+          "test_product_evidence_missing_catalogue_is_unknown_not_saved_status",
+          "test_original_default_status_remains_owner_bound_and_read_only",
+          "test_r1_product_evidence_continues_native_after_empty_saved_rows",
+          "test_r1_product_evidence_no_partial_receipt_positive",
+          "test_r1_product_evidence_variant_prescreen_and_no_foreign_row_borrow",
+          "test_r1_product_evidence_sentinel_and_original_financial_capacity_refuse",
+          "test_r1_product_evidence_real_snapshot_contract_has_no_unsupported_fallback",
+          "test_r1_product_evidence_post_session_deadline_and_generation_fences",
+          "test_r1_product_evidence_post_await_owner_and_release_fences",
+          "test_r1_product_evidence_requires_explicit_section_and_single_selector",
+          "test_product_evidence_review_documented_salla_only_item",
+          "test_product_evidence_review_large_saved_scope_does_not_block_native",
+          "test_product_evidence_review_unbound_product_is_not_borrowed",
+          "test_product_evidence_review_saved_financial_capacity_still_refuses",
+          "test_product_evidence_review_original_native_fixture_control",
+          "test_product_evidence_review_contradictory_product_fields_are_unproven",
+          "test_product_evidence_review_large_saved_scope_preserves_post_commit_deadline",
+          "test_product_evidence_review_large_saved_scope_preserves_native_byte_capacity",
+          "test_product_evidence_mixed_product_conflict_is_unproven",
+          "test_product_evidence_mixed_variant_conflict_is_unproven",
+          "test_product_evidence_mixed_unrelated_records_do_not_poison_scope",
+          "test_product_evidence_mixed_known_other_variant_conflicts_are_unrelated",
+          "test_product_evidence_array_identity_intersection_is_unproven",
+          "test_product_evidence_array_unrelated_records_preserve_scope",
+          "test_product_evidence_array_fix_preserves_valid_scalar_alias"
+        ],
+        "no_module_global_mark_or_workflow_auto_mode_change": true,
+        "no_tests_executed": true
+      },
+      "proposal_status": "Computed and checked in memory only; NOT applied to Source and NOT executed.",
+      "reject_unnecessary_alternatives": [
+        "Global auto mode or module-wide mark affecting synchronous tests",
+        "Workflow/filter/deselect/skip/oracle/timeout waiver",
+        "Marking only the3 newest array test definitions, which would leave27 old-feature cases unregistered"
+      ],
+      "validation_boundary": "A future authorized distinct Source commit and its normal automatic checks must establish the repaired registration and actual body outcomes. This review predicts registration repair, not that all future test assertions will pass. No rerun of the frozen failing48de was requested or performed."
+    },
+    "retention": {
+      "original_failure_kept": true,
+      "no_workflow_rerun_cancel_dispatch_or_GET": true,
+      "source_SDK_helper_tests_service_provider_Code_guard_import_or_execution": 0,
+      "source_Git_or_config_writes": 0,
+      "other_CI_failures": "NOT_ASSESSED",
+      "old_native_failures_and_reply_retention_limits": "Unchanged; no native N19 or21 acceptance is inferred."
+    },
+    "output_availability": "Own privateD evidence only; no Git publication attempted; Root owns the failure checkpoint and next Source decision.",
+    "utc": "2026-12-29T00:14:47.774469+00:00"
+  }
+}

@@ -1,0 +1,105 @@
+{
+  "state": "CONFIRMED_TEST_ASYNC_REGISTRATION_INTEGRATION_DEFECT_READ_ONLY_SOURCE48DE",
+  "source": "48decd54f6b99155683914a1ba73b2ed4942feaf",
+  "PR": 2630,
+  "run": 52413708754,
+  "attempt": 1,
+  "job": 162131812992,
+  "actual_checkout_qualified": "Original log reports synthetic e32834f532afea5b8af7e35fbf2fe9325502b97a; Shared independently bound tree to source48. This report independently reads immutable source48, not an executed literal48 claim.",
+  "original_outcome": {
+    "FAIL": 41,
+    "PASS": 230,
+    "reason": "async def functions are not natively supported",
+    "failed_module": "backend/tests/test_mezan_mcp_inventory_snapshot.py",
+    "dependency_missing": false,
+    "pytest_asyncio_version_explicitly_installed": "1.4.0",
+    "original_log_bytes": 3106504,
+    "original_log_sha256": "bc0415703a7dc7106e946a252449e01d35d7449bb4300c26f023e3084e59bc1b",
+    "failed_observations_sha256": "e031b9f89da418de225ac8d499c84d3b625b47eed3a38c6db68436075c1a85a9"
+  },
+  "root_cause": {
+    "async_test_functions": 28,
+    "original_marked_async_functions_cases": 3,
+    "unmarked_async_functions": 25,
+    "unmarked_expanded_cases": 41,
+    "module_pytestmark": "ABSENT",
+    "failure_IDs_equal_unmarked_expansion_one_for_one": true,
+    "workflow": "Current Google job invokes this module directly under ordinary pytest --noconftest without asyncio auto mode; pytest-asyncio is installed. These unmarked coroutines are not claimed by the installed runner.",
+    "why_pure_proof_missed": "The earlier explicitly qualified custom pure harness inspected coroutines and drove them itself; it was not evidence of ordinary CI pytest registration. Source repair author omitted standard asyncio markers in appended reader tests."
+  },
+  "legitimate_minimum_fix_proposal": {
+    "file": "backend/tests/test_mezan_mcp_inventory_snapshot.py",
+    "change": "Add explicit @pytest.mark.asyncio to the25 currently unmarked async test functions only, matching the existing first3 native test style.",
+    "preserve": [
+      "All function bodies, fixtures, parameters, IDs and assertions",
+      "All synchronous tests and helper coroutine definitions",
+      "Inventory runtime/schema/permissions/resource/generation logic",
+      "CI workflow/dependency/default policy; no global auto-mode/deselection/skip/waiver",
+      "Failed48de run and immutable source as historical evidence"
+    ],
+    "fresh_verification_needed": "A separately authorized successor source/test-only commit and its own original CI; no rerun/waiver of the failed48de attempt. Subsequent actual assertion/integration failures must be investigated. Native source binding waits stable head."
+  },
+  "separate_inventory_descriptor_static_check": {
+    "factory_function": "inventory_read.descriptor at50",
+    "section_enum": [
+      "status",
+      "items",
+      "product_evidence"
+    ],
+    "default": "status",
+    "sku_product_id_variant_id": "Strings bounded min1/max128 and canonical pattern; only for explicit product_evidence by handler.",
+    "gateway_factory": "inputSchema object/additionalPropertiesFalse/readOnlyHint true unchanged, gateway50\u201375",
+    "argument_validation": "gateway204\u2013236 checks known fields, enum, string type/size/pattern and integer bounds. inventory_read374 rejects selectors outside product_evidence;379 requires expected_generation for items/product_evidence.",
+    "no_schema_assertion_failure_in_original41": "All41 fail on coroutine execution registration before these async test bodies. This is not independent acceptance that every schema/runtime requirement is correct.",
+    "descriptor_getter_HTTP_ChatGPT_or_tests_executed_by_reviewer": false
+  },
+  "evidence": {
+    "source_records": [
+      {
+        "path": "backend/tests/test_mezan_mcp_inventory_snapshot.py",
+        "bytes": 36520,
+        "sha256": "187ead59a371d9bc437942f3423b6df5ef15ef73eaa16a24011a11bad8dbc682"
+      },
+      {
+        "path": ".github/workflows/mezan-mcp-gateway-tests.yml",
+        "bytes": 6431,
+        "sha256": "438289c0e432ed72ef17a191fe8b76e119fdf5bc06aaeba2826bb7d2daed73ca"
+      },
+      {
+        "path": "backend/mezan_mcp/inventory_read.py",
+        "bytes": 25900,
+        "sha256": "b95d89a06e979282ef44f79af5c4e7bcce4e6010c0b528e6e20b8d7c035ef99a"
+      },
+      {
+        "path": "backend/mezan_mcp/gateway.py",
+        "bytes": 25401,
+        "sha256": "3b1ebef55e5589376e770fa827936a2ac1afcb8819b3fffaab7149c0ab1101ee"
+      }
+    ],
+    "standard_pytest_configs_found": [],
+    "workflow_anchors": {
+      "job": 123,
+      "dependencies": 138,
+      "pytest_asyncio": 146,
+      "test_step": 147,
+      "command": 152,
+      "inventory_file": 157
+    },
+    "test_anchors": {
+      "original_marked_decorators": [
+        45,
+        69,
+        85
+      ],
+      "first_unmarked": 181,
+      "last_unmarked": 664
+    }
+  },
+  "review_actions": {
+    "immutable_local_Git_and_file_AST_reads_only": true,
+    "Source_test_or_workflow_edits": 0,
+    "tests_helpers_native_SDK_services_provider_Code_guard_calls": 0,
+    "Git_writes_or_Actions_GET": 0
+  },
+  "utc": "2026-12-29T00:12:18.598095+00:00"
+}

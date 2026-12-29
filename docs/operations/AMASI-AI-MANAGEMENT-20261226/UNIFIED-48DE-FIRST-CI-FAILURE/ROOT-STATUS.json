@@ -1,0 +1,35 @@
+{
+  "state": "UNIFIED48_FIRST_CI_ASYNC_TEST_REGISTRATION_FAILURE_PRESERVED_NO_NATIVE_PLAN_FREEZE",
+  "recorded_utc": "2026-12-29T00:17:10.533856+00:00",
+  "source": "48decd54f6b99155683914a1ba73b2ed4942feaf",
+  "tree": "dac022e51fe02651569b81c07f95baf1904563d5",
+  "branch": "codex/amasi-inventory-budget-next",
+  "PR": 2630,
+  "first_failed_run": 52413708754,
+  "job": 162131812992,
+  "attempt": 1,
+  "original_outcome": "41 async-unsupported failures/230passes; those41 bodies were not executed, not Source assertion failures.",
+  "execution_identity": {
+    "actual_checkout": "e32834f532afea5b8af7e35fbf2fe9325502b97a",
+    "parents": [
+      "982f3b7492ab8863963275a6c98ec95ba4b556cd",
+      "48decd54f6b99155683914a1ba73b2ed4942feaf"
+    ],
+    "tree_equals_source48": true,
+    "literal48_checkout_claim": false
+  },
+  "diagnosis": "25 unmarked top-level async test functions expand one-for-one to41 failed nodeIDs; pytest-asyncio1.4.0 was installed. Earlier custom pure runner drove coroutines explicitly and did not establish standard CI registration.",
+  "legitimate_fix": "Only explicit @pytest.mark.asyncio registration for those25 defs; preserve all bodies/fixtures/names/parameters/othermarks/oracles. No globalauto-mode/skip/workflow/dependency waiver or runtime change.",
+  "Root_original_archive": {
+    "bytes": 487075,
+    "sha256": "dffde44190f82237eab4ed8a8daf51bf97f9b2bc58aa20fab1436fe6bb95b421",
+    "CRC_members": 37,
+    "hash_rows": 36,
+    "all_exact": true
+  },
+  "independent_peer_sha256": "9beecfde413d3172c2cd3bda28892c0a1b9ce57d1eb81f0a22ec3f05bb685c95",
+  "partial_CI_snapshot": "13workflows at captured firstfailure snapshot; remainingstates/skips/neutral preserved in originalreport. No all-current-CI acceptance.",
+  "native21_on_current_source": "NOT_RUN_NO_INPUT_FREEZE",
+  "production_changed": false,
+  "next_safe_action": "After remote confirmation/ledger of this firstfailure, authorize minimum25-marker source-test edit and verify through standard pytest-asyncio plus fresh exact-successor CI. Preserve48 failure and component81/6af history. Freeze native source/plan only after stable corrected head; no oldCALL or service reuse or production action."
+}

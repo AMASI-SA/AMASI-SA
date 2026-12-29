@@ -146,10 +146,10 @@
     "Net profit, valuation, productionPERF1 under2s, hardSAR15000 delivery cap and continuous ChatGPT execution remain uncertified.",
     "New B095 publication/merge and worker/ad/owner-plan activation are not authorized."
   ],
-  "next_safe_action": "Finish independent actual code review/source commit, then combine source with verified81f09 before fresh native source/plan/unused namespace/pins/Rootdecision/peer/checkpoint/RUN. Preserve all old79input pins/oracles; no existingservice reuse or oldCALL02 retry.",
+  "next_safe_action": "After remote confirmation/ledger of this firstfailure, authorize minimum25-marker source-test edit and verify through standard pytest-asyncio plus fresh exact-successor CI. Preserve48 failure and component81/6af history. Freeze native source/plan only after stable corrected head; no oldCALL or service reuse or production action.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2607",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "f95591d48423b6c3be5c0d06bb6d80b896d7b158",
+  "last_remote_checkpoint": "6ede7d25d28b6dda287ac272a32ce1327644c514",
   "production_advance_cc98": {
     "pull_request": 2569,
     "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
@@ -2107,7 +2107,7 @@
     "waiting_Qoyod_and_inventory": "No longer blocked by this lease; their owners must follow original protocol and existing approvals",
     "next": "Do not prepare another lease or republish for this closure. Preserve all original evidence; permit waiting releases. Reconcile R2/R3/R4 with fresh origin after their production advances. Ordinary native report/export financial acceptance remains pending a fully verified running release; read-only financial tool discovery can be checked separately."
   },
-  "last_updated_utc": "2026-12-28T23:57:45.285930+00:00",
+  "last_updated_utc": "2026-12-29T00:17:10.533856+00:00",
   "R1_authenticated_tools8_surface": {
     "document": "R1-AUTHENTICATED-TOOLS8-SURFACE.json",
     "called": 8,
@@ -3005,8 +3005,8 @@
     "independent_review": "5460aa7cef8c350954fb60c841eea1fffda39ac0",
     "original_final_CI_evidence": "2114a9db5de67c958f1462f4272602d361ce8b51"
   },
-  "checkpoint_parent_sha": "f95591d48423b6c3be5c0d06bb6d80b896d7b158",
-  "checkpoint_recorded_utc": "2026-12-28T23:57:45.285930+00:00",
+  "checkpoint_parent_sha": "6ede7d25d28b6dda287ac272a32ce1327644c514",
+  "checkpoint_recorded_utc": "2026-12-29T00:17:10.533856+00:00",
   "executive_capacity_followup": {
     "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
     "evidence_commit": "effddb04bd09797548bbe2387197bab2b6dc4c6c",
@@ -8103,5 +8103,40 @@
     "no_new_native_attempt_authorized": true,
     "next_source_recipe_private_sha256": "85f01884a4f9914bb46128eb08c7e47a595ad1739322db51f38c4fa60c2e7758",
     "next_safe_action": "Finish independent actual code review/source commit, then combine source with verified81f09 before fresh native source/plan/unused namespace/pins/Rootdecision/peer/checkpoint/RUN. Preserve all old79input pins/oracles; no existingservice reuse or oldCALL02 retry."
+  },
+  "unified_next_source": {
+    "state": "UNIFIED48_FIRST_CI_ASYNC_TEST_REGISTRATION_FAILURE_PRESERVED_NO_NATIVE_PLAN_FREEZE",
+    "recorded_utc": "2026-12-29T00:17:10.533856+00:00",
+    "source": "48decd54f6b99155683914a1ba73b2ed4942feaf",
+    "tree": "dac022e51fe02651569b81c07f95baf1904563d5",
+    "branch": "codex/amasi-inventory-budget-next",
+    "PR": 2630,
+    "first_failed_run": 52413708754,
+    "job": 162131812992,
+    "attempt": 1,
+    "original_outcome": "41 async-unsupported failures/230passes; those41 bodies were not executed, not Source assertion failures.",
+    "execution_identity": {
+      "actual_checkout": "e32834f532afea5b8af7e35fbf2fe9325502b97a",
+      "parents": [
+        "982f3b7492ab8863963275a6c98ec95ba4b556cd",
+        "48decd54f6b99155683914a1ba73b2ed4942feaf"
+      ],
+      "tree_equals_source48": true,
+      "literal48_checkout_claim": false
+    },
+    "diagnosis": "25 unmarked top-level async test functions expand one-for-one to41 failed nodeIDs; pytest-asyncio1.4.0 was installed. Earlier custom pure runner drove coroutines explicitly and did not establish standard CI registration.",
+    "legitimate_fix": "Only explicit @pytest.mark.asyncio registration for those25 defs; preserve all bodies/fixtures/names/parameters/othermarks/oracles. No globalauto-mode/skip/workflow/dependency waiver or runtime change.",
+    "Root_original_archive": {
+      "bytes": 487075,
+      "sha256": "dffde44190f82237eab4ed8a8daf51bf97f9b2bc58aa20fab1436fe6bb95b421",
+      "CRC_members": 37,
+      "hash_rows": 36,
+      "all_exact": true
+    },
+    "independent_peer_sha256": "9beecfde413d3172c2cd3bda28892c0a1b9ce57d1eb81f0a22ec3f05bb685c95",
+    "partial_CI_snapshot": "13workflows at captured firstfailure snapshot; remainingstates/skips/neutral preserved in originalreport. No all-current-CI acceptance.",
+    "native21_on_current_source": "NOT_RUN_NO_INPUT_FREEZE",
+    "production_changed": false,
+    "next_safe_action": "After remote confirmation/ledger of this firstfailure, authorize minimum25-marker source-test edit and verify through standard pytest-asyncio plus fresh exact-successor CI. Preserve48 failure and component81/6af history. Freeze native source/plan only after stable corrected head; no oldCALL or service reuse or production action."
   }
 }

@@ -1,0 +1,8 @@
+{
+  "state": "DOCUMENT_FORMAT_PREFLIGHT_REFUSAL_NOT_SOURCE_OR_CI_FAILURE",
+  "tool_chunk": "76e513",
+  "cause": "Original peer report did not meet this JSON presentation writer LF condition.",
+  "partial_files": "Two exact original report copies retained; no tracked/index/Source modification.",
+  "correction": "Writer02 accepts only those two exact own partial paths and emits a labelled parsed peer projection with unchanged original SHA.",
+  "no_CI_test_or_native_rerun": true
+}

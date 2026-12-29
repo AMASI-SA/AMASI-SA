@@ -1,0 +1,441 @@
+{
+  "schema_version": 1,
+  "state": "FIRST_CURRENT_HEAD_CI_FAILURE_PRESERVED_SOURCE48_NATIVE_INPUTS_ON_HOLD",
+  "frozen_UTC": "2026-12-29T00:11:55.887611+00:00",
+  "scope": "Bounded first failed-run custody, independent of remaining ongoing workflows; not a terminal Source48 CI acceptance report",
+  "source": "48decd54f6b99155683914a1ba73b2ed4942feaf",
+  "tree": "dac022e51fe02651569b81c07f95baf1904563d5",
+  "source_parent": [
+    "982f3b7492ab8863963275a6c98ec95ba4b556cd"
+  ],
+  "PR": 2630,
+  "run": 52413708754,
+  "run_URL": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52413708754",
+  "attempt": 1,
+  "failed_job": {
+    "id": 162131812992,
+    "name": "google-read-write-boundary",
+    "conclusion": "failure",
+    "head_sha_API": "48decd54f6b99155683914a1ba73b2ed4942feaf",
+    "step": {
+      "name": "Test MCP through native Google services with isolated provider transport",
+      "status": "completed",
+      "conclusion": "failure",
+      "number": 6,
+      "started_at": "2026-12-29T00:05:16Z",
+      "completed_at": "2026-12-29T00:05:37Z"
+    }
+  },
+  "actual_execution_checkout": {
+    "kind": "synthetic PR merge, not literal source checkout",
+    "sha": "e32834f532afea5b8af7e35fbf2fe9325502b97a",
+    "tree": "dac022e51fe02651569b81c07f95baf1904563d5",
+    "parents": [
+      "982f3b7492ab8863963275a6c98ec95ba4b556cd",
+      "48decd54f6b99155683914a1ba73b2ed4942feaf"
+    ],
+    "complete_tree_equal_current_source": true,
+    "original_log_command_line": 200,
+    "original_log_SHA_line": 201,
+    "Git_API_binding": "bindings/ACTUAL-MERGE-e32834f.json"
+  },
+  "first_failure": {
+    "reason": "async def functions are not natively supported.",
+    "failed_summary_IDs": 41,
+    "failed_unique_IDs": 41,
+    "one_reason_class": true,
+    "all_failed_ID_module": "backend/tests/test_mezan_mcp_inventory_snapshot.py",
+    "first_case": "test_product_evidence_missing_catalogue_is_unknown_not_saved_status",
+    "first_failure_lines": "380-387",
+    "summary_line": 996,
+    "summary_reported": {
+      "failed": 41,
+      "passed": 230,
+      "seconds": 19.76
+    },
+    "pytest_exit": 1,
+    "exit_line": 997,
+    "pytest_asyncio_install_succeeded": true,
+    "original_install_confirmation_line": 361,
+    "installed_pytest": "9.1.1",
+    "installed_pytest_asyncio": "1.4.0",
+    "CI_Python_setup": "3.12.16",
+    "original_command_lines": [
+      362,
+      363
+    ],
+    "command": "python -m pytest --noconftest -q [nine explicitly named modules including inventory snapshot]",
+    "explicit_asyncio_auto_flag_in_command": false,
+    "no_schema_AssertionError_observed_in_failed_summary": true,
+    "classification": "ASYNC_TEST_REGISTRATION_OR_RUNNER_MODE_INTEGRATION_FAILURE_NOT_A_MISSING_INSTALL_CLAIM",
+    "diagnostic_limit": "The failure rejects coroutine handling. It does not prove a product/schema/security assertion failure or establish passing security behavior for the41 cases. Strict-mode/unmarked coupling has peer static corroboration; no local or CI reproducer rerun was performed by this collector."
+  },
+  "original_log": {
+    "path": "logs/JOB-162131812992.log",
+    "UTF8_bytes": 3106504,
+    "sha256": "bc0415703a7dc7106e946a252449e01d35d7449bb4300c26f023e3084e59bc1b",
+    "connector_original": "logs/JOB-162131812992-CONNECTOR.json",
+    "transport": "Original connector-decoded string reencoded UTF-8, not raw HTTP or raw log-ZIP byte proof",
+    "full_decoded_file_retained": true,
+    "printed_tool_excerpts_were_truncated_not_original_retained_log": true
+  },
+  "failed_run_artifact_metadata": {
+    "artifacts": []
+  },
+  "JUnit_limit": "The completed failed-run artifacts API returned an empty list at acquisition. No JUnit artifact/individual passed IDs were acquired;41F+230P is original quiet output, not an invented XML total or unique business-coverage count.",
+  "other_jobs_in_failed_run": [
+    {
+      "id": 162131812992,
+      "name": "google-read-write-boundary",
+      "head_sha": "48decd54f6b99155683914a1ba73b2ed4942feaf",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "failure",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-29T00:04:34Z",
+          "completed_at": "2026-12-29T00:04:35Z"
+        },
+        {
+          "name": "Initialize containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-29T00:04:35Z",
+          "completed_at": "2026-12-29T00:05:02Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-29T00:05:02Z",
+          "completed_at": "2026-12-29T00:05:05Z"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-29T00:05:05Z",
+          "completed_at": "2026-12-29T00:05:05Z"
+        },
+        {
+          "name": "Install production-compatible Google test dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-29T00:05:05Z",
+          "completed_at": "2026-12-29T00:05:16Z"
+        },
+        {
+          "name": "Test MCP through native Google services with isolated provider transport",
+          "status": "completed",
+          "conclusion": "failure",
+          "number": 6,
+          "started_at": "2026-12-29T00:05:16Z",
+          "completed_at": "2026-12-29T00:05:37Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "skipped",
+          "number": 10,
+          "started_at": "2026-12-29T00:05:37Z",
+          "completed_at": "2026-12-29T00:05:37Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-29T00:05:37Z",
+          "completed_at": "2026-12-29T00:05:37Z"
+        },
+        {
+          "name": "Stop containers",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-29T00:05:37Z",
+          "completed_at": "2026-12-29T00:05:38Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-29T00:05:38Z",
+          "completed_at": "2026-12-29T00:05:38Z"
+        }
+      ]
+    },
+    {
+      "id": 162131813483,
+      "name": "products-boundary",
+      "head_sha": "48decd54f6b99155683914a1ba73b2ed4942feaf",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-29T00:04:34Z",
+          "completed_at": "2026-12-29T00:04:35Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-29T00:04:35Z",
+          "completed_at": "2026-12-29T00:04:39Z"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-29T00:04:39Z",
+          "completed_at": "2026-12-29T00:04:39Z"
+        },
+        {
+          "name": "Install product boundary test dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-29T00:04:39Z",
+          "completed_at": "2026-12-29T00:04:56Z"
+        },
+        {
+          "name": "Verify typed MCP and native product workflows",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-29T00:04:56Z",
+          "completed_at": "2026-12-29T00:05:11Z"
+        },
+        {
+          "name": "Verify read-only deployment checker entrypoint",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-29T00:05:11Z",
+          "completed_at": "2026-12-29T00:05:11Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 11,
+          "started_at": "2026-12-29T00:05:11Z",
+          "completed_at": "2026-12-29T00:05:11Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 12,
+          "started_at": "2026-12-29T00:05:11Z",
+          "completed_at": "2026-12-29T00:05:12Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-29T00:05:12Z",
+          "completed_at": "2026-12-29T00:05:12Z"
+        }
+      ]
+    },
+    {
+      "id": 162131813585,
+      "name": "read-only-boundary",
+      "head_sha": "48decd54f6b99155683914a1ba73b2ed4942feaf",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "steps": [
+        {
+          "name": "Set up job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 1,
+          "started_at": "2026-12-29T00:04:35Z",
+          "completed_at": "2026-12-29T00:04:36Z"
+        },
+        {
+          "name": "Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 2,
+          "started_at": "2026-12-29T00:04:36Z",
+          "completed_at": "2026-12-29T00:04:40Z"
+        },
+        {
+          "name": "Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 3,
+          "started_at": "2026-12-29T00:04:40Z",
+          "completed_at": "2026-12-29T00:04:44Z"
+        },
+        {
+          "name": "Install isolated test dependencies",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 4,
+          "started_at": "2026-12-29T00:04:44Z",
+          "completed_at": "2026-12-29T00:04:49Z"
+        },
+        {
+          "name": "Compile gateway and application entrypoint",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 5,
+          "started_at": "2026-12-29T00:04:49Z",
+          "completed_at": "2026-12-29T00:04:49Z"
+        },
+        {
+          "name": "Run MCP security and transport tests",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 6,
+          "started_at": "2026-12-29T00:04:49Z",
+          "completed_at": "2026-12-29T00:04:51Z"
+        },
+        {
+          "name": "Check Preview verifier entrypoint",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 7,
+          "started_at": "2026-12-29T00:04:51Z",
+          "completed_at": "2026-12-29T00:04:51Z"
+        },
+        {
+          "name": "Post Run actions/setup-python@v5",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 13,
+          "started_at": "2026-12-29T00:04:51Z",
+          "completed_at": "2026-12-29T00:04:51Z"
+        },
+        {
+          "name": "Post Run actions/checkout@v4",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 14,
+          "started_at": "2026-12-29T00:04:51Z",
+          "completed_at": "2026-12-29T00:04:51Z"
+        },
+        {
+          "name": "Complete job",
+          "status": "completed",
+          "conclusion": "success",
+          "number": 15,
+          "started_at": "2026-12-29T00:04:51Z",
+          "completed_at": "2026-12-29T00:04:51Z"
+        }
+      ]
+    }
+  ],
+  "complete_current_metadata_snapshot": {
+    "path": "snapshots\\20261229T000929483Z",
+    "workflow_count": 13,
+    "workflow_outcomes": {
+      "success": 7,
+      "in_progress": 5,
+      "failure": 1
+    },
+    "jobs": 31,
+    "job_outcomes": {
+      "failure": 1,
+      "success": 19,
+      "skipped": 6,
+      "in_progress": 5
+    },
+    "checks": 32,
+    "check_outcomes": {
+      "skipped": 6,
+      "neutral": 1,
+      "success": 19,
+      "in_progress": 5,
+      "failure": 1
+    },
+    "required4_App15368": [
+      {
+        "id": 162131814463,
+        "name": "Frontend build",
+        "app_id": 15368,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 162131814351,
+        "name": "Backend preflight",
+        "app_id": 15368,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 162131814002,
+        "name": "Backend security contracts",
+        "app_id": 15368,
+        "status": "completed",
+        "conclusion": "success"
+      },
+      {
+        "id": 162131813376,
+        "name": "Frontend dependency and CSP checks",
+        "app_id": 15368,
+        "status": "completed",
+        "conclusion": "success"
+      }
+    ],
+    "available_artifact_metadata_rows": 9,
+    "pending_workflows": [
+      {
+        "id": 52413708733,
+        "name": "Operational Stock Eligibility"
+      },
+      {
+        "id": 52413708717,
+        "name": "AMASI AI management contracts"
+      },
+      {
+        "id": 52413708708,
+        "name": "CodeQL"
+      },
+      {
+        "id": 52413708726,
+        "name": "Operational Balance Web"
+      },
+      {
+        "id": 52413708919,
+        "name": "G47 Focused Integration"
+      }
+    ],
+    "neutral_CodeQL_aggregate_retained_not_reclassified": true,
+    "actual_API_total13_not_inferred14": true
+  },
+  "peer_static_corroboration": "PEER-STATIC-CORROBORATION-INITIAL.json",
+  "suggested_next_scope_for_Root_only": "Explicit asyncio registration for exactly25 current unmarked async test definitions, preserving bodies/params/oracles and runtime/schema/workflow, is the peer-proposed minimal candidate. Root must independently decide, freeze a successor and obtain fresh CI; no edits or waivers made here.",
+  "preserved_limits": [
+    "Current Source48 remains failed even though required4 pass; no native input Plan is generated or authorized.",
+    "No Source81 CI or earlierSource/native proofs are transferred to Source48.",
+    "The remaining five workflows were still running at this bounded freeze; this packet does not wait for or assert their eventual outcomes.",
+    "31jobs include6conditional skips;32checks include6skips and1neutral. No blanket zero-skip/unique-count claim.",
+    "Source48 is a frozen current input; failure is not corrected by rerun, changing expectations, source edit or classifying it as stale schema.",
+    "Connector/plugin managed auth only; no direct GitHub credential/token/cookie/credential-file handling. No binary materialization was needed for this failed run.",
+    "No Git/index/Source/PR writes, CI dispatch/rerun/cancel, service/client/native/helper/SDK/source import, provider/Code/guard call or native-plan preparation by this task.",
+    "Collector authored the reservation-clock component; this is original CI custody/diagnosis, not independent semantic self-approval."
+  ]
+}
