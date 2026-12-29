@@ -1,0 +1,263 @@
+{
+  "state": "F166_ORIGINAL_30_WORKFLOWS_ACCEPTED_FOLLOWUPS134_READY_FOR_FIRST_CI",
+  "recorded_utc": "2026-12-29T23:10:51.480336+00:00",
+  "parent_Root_checkpoint": "5daf86428e7e8daf563ee1b50fb0d72da57d6cce",
+  "fresh_production_origin": "8657995ec31d4a88ffa5ecc6c1547c5a2611be5d",
+  "financial": {
+    "Source_A": "f166a1adb13d8ae2c99cf3ce4be5342a8fe95266",
+    "base": "8657995ec31d4a88ffa5ecc6c1547c5a2611be5d",
+    "tree": "9ccd8e06358ab6104e8c59a8d394b3136f228ef1",
+    "Draft_PR": 2660,
+    "kind": "NON_RELEASE_WIP",
+    "terminal": {
+      "snapshot_UTC": "2026-12-29T22:53:04.913Z",
+      "workflows": {
+        "count": 30,
+        "success": 30,
+        "all_attempt1": true,
+        "all_current_head": true
+      },
+      "jobs": {
+        "total": 62,
+        "success": 56,
+        "skipped": 6
+      },
+      "checks": {
+        "total": 63,
+        "success": 57,
+        "skipped": 6
+      },
+      "actual_steps": {
+        "success": 622,
+        "skipped": 1
+      },
+      "API_binding": "Raw current RUNS/CHECKS and all30 selected original JOBS API responses match derived identity/status/step fields; job IDs, not repeated names, used. No failed/cancelled/timedout/action-required step.",
+      "readiness4": {
+        "observed": [
+          {
+            "job_id": 162854078851,
+            "name": "Host Node 24.19.0 engine and dispatcher contract"
+          },
+          {
+            "job_id": 162854079247,
+            "name": "Host Node 20.20.2 engine and dispatcher contract"
+          },
+          {
+            "job_id": 162854079294,
+            "name": "Backend preflight"
+          },
+          {
+            "job_id": 162854079384,
+            "name": "Frontend build"
+          }
+        ],
+        "app_id": 15368,
+        "qualification": "These four source-contract readiness contexts succeeded; actual real-Host matrix/manual redeploy jobs are separate original SKIP. No fresh branch-protection required-context API receipt is claimed."
+      }
+    },
+    "coverage": {
+      "artifact_ZIPs": 25,
+      "XML_files": 24,
+      "all24_FES": [
+        0,
+        0,
+        0
+      ],
+      "completed_logs": 56,
+      "no_global_unique_total": true,
+      "original_headers_subtests": "Every original suite header retained. In particular G47 original611header/484parent nodes/127subtests remains unchanged; parent nodes across24 overlapping cohorts are not summed into unique coverage.",
+      "current_critical": {
+        "authority": {
+          "artifact": 18189117595,
+          "member": "amasi-ai-contracts.xml",
+          "module": "backend.tests.test_mezan_mcp_ai_ads_authority",
+          "cases": 107,
+          "FES": [
+            0,
+            0,
+            0
+          ],
+          "limits": "Whole current module identity/outcome, not107native cases, owner activation or guaranteedSAR15000cap."
+        },
+        "native_inventory": {
+          "artifact": 18189117595,
+          "member": "amasi-native-inventory.xml",
+          "cases": 93,
+          "split": {
+            "test_operational_balance_inventory_projection": 37,
+            "test_operational_salla_release": 56
+          },
+          "FES": [
+            0,
+            0,
+            0
+          ]
+        },
+        "MCP_inventory_snapshot": {
+          "job": 162854078816,
+          "source_module": "backend/tests/test_mezan_mcp_inventory_snapshot.py",
+          "evidence": "Explicit standard9-file pytest argv in original log362-363; whole cohort271passed at379, no quiet skips. Source current49-case module selected.",
+          "qualification": "No per-nodeMCP inventoryXML retained among24; do not relabel native-inventory93 as MCP49 or CodeQL extraction as execution."
+        },
+        "G47_priority": "Existing priority01 independently verifies484parentP/0FES, both new commits-once/pause-refused parameter IDs once, PaidBundle31, AtomicRecovery16 withrequired9subset, policy29 andparallel1. Their old detailed artifact proof is linked, not rerun or overwritten."
+      },
+      "combined_preparation": {
+        "job": 162854078678,
+        "step": 8,
+        "original_command_modules": [
+          "test_preparation_assignment_v2.py",
+          "test_preparation_freeform_service_bindings.py",
+          "test_combined_preparation_assignment_contract.py"
+        ],
+        "original_log": "95passed and executed95/realMongo/zeroFES validator after original pytest. Original jobstep succeeds.",
+        "retention_limit": "Artifact18190131688 contains exactly5 other XML members. combined-preparation-assignment.xml andorder-review-root.xml were not uploaded. No reconstructed XML, per-node95identity claim or new collection attempted.",
+        "review_root": "Separate original log reports32cases/22subtests and successful gate; its XML also not retained in that artifact."
+      }
+    },
+    "quiet_and_skips": {
+      "six_skipped_jobs": [
+        {
+          "job_id": 162856099285,
+          "name": "Backend settings and zero-write regressions",
+          "run": 52626571005,
+          "workflow": ".github/workflows/snapchat-settings-management-v2.yml",
+          "conclusion": "skipped",
+          "steps": 0,
+          "log_marker": "NOT_ACQUIRED_SKIPPED_JOB"
+        },
+        {
+          "job_id": 162856100164,
+          "name": "Frontend Snapchat settings tests and build",
+          "run": 52626571005,
+          "workflow": ".github/workflows/snapchat-settings-management-v2.yml",
+          "conclusion": "skipped",
+          "steps": 0,
+          "log_marker": "NOT_ACQUIRED_SKIPPED_JOB"
+        },
+        {
+          "job_id": 162856424068,
+          "name": "Emergent Host Node ${{ matrix.host-node }} clean-clone adapter rehearsal",
+          "run": 52626571082,
+          "workflow": ".github/workflows/mezan-production-release.yml",
+          "conclusion": "skipped",
+          "steps": 0,
+          "log_marker": "NOT_ACQUIRED_SKIPPED_JOB"
+        },
+        {
+          "job_id": 162856425274,
+          "name": "Emergent manual redeploy required",
+          "run": 52626571082,
+          "workflow": ".github/workflows/mezan-production-release.yml",
+          "conclusion": "skipped",
+          "steps": 0,
+          "log_marker": "NOT_ACQUIRED_SKIPPED_JOB"
+        },
+        {
+          "job_id": 162855175031,
+          "name": "Publication backend and existing write guards",
+          "run": 52626570830,
+          "workflow": ".github/workflows/snapchat-campaign-publication.yml",
+          "conclusion": "skipped",
+          "steps": 0,
+          "log_marker": "NOT_ACQUIRED_SKIPPED_JOB"
+        },
+        {
+          "job_id": 162855175311,
+          "name": "Publication frontend and existing media flow",
+          "run": 52626570830,
+          "workflow": ".github/workflows/snapchat-campaign-publication.yml",
+          "conclusion": "skipped",
+          "steps": 0,
+          "log_marker": "NOT_ACQUIRED_SKIPPED_JOB"
+        }
+      ],
+      "source_conditions": "Original source workflow text/context retained separately: settings scope-guard.run_tests, publication scope.applicable, realHost reviewed_intent predicate, manual handoff push-only. Runtime outputs not invented where not retained.",
+      "quiet_original_skip_deselect_rows": [
+        {
+          "job_id": 162854078112,
+          "line": 885,
+          "original": "2026-12-29T22:23:34.0167326Z 88 passed, 1 deselected, 6 warnings in 9.05s"
+        },
+        {
+          "job_id": 162854078112,
+          "line": 1017,
+          "original": "2026-12-29T22:24:06.6481859Z 57 passed, 104 skipped in 2.61s"
+        },
+        {
+          "job_id": 162854078364,
+          "line": 393,
+          "original": "2026-12-29T22:25:50.4342004Z 481 passed, 29 skipped, 6 warnings in 11.47s"
+        },
+        {
+          "job_id": 162854340387,
+          "line": 475,
+          "original": "2026-12-29T22:26:40.4972991Z 638 passed, 1 skipped in 44.09s"
+        },
+        {
+          "job_id": 162854077666,
+          "line": 362,
+          "original": "2026-12-29T22:22:42.3717416Z 69 passed, 21 skipped, 2 warnings in 2.60s"
+        }
+      ],
+      "qualification": "29/104/21/1skips and1deselected are kept in their original separate quiet cohorts, not summed or counted as PASS.24XML0FES is no global zero-skip assertion. One actual conditional step skipped as recorded."
+    },
+    "warnings": 58,
+    "original_report_sha256": "73b851cd054b665d7084b7745dd5baa415f187487e58babe27f79c6f291e3739",
+    "independent_priority_sha256": "0825a0216344bf831b8dd7a1a11c8ed6216651eab88bc74b84601be1aafdfcd0",
+    "independent_terminal_sha256": "fe6f91f20831e9343c724ee84d62f1692440241a23f85f9ffc8a67a1e20ed112",
+    "scope": "Exact f166/8657 only; no old/other-source acceptance, B freeze, actual Host/native/deployment or global business target acceptance."
+  },
+  "followups": {
+    "source_A": "134f9b798d861d8b1b46245e901e91e5333c777d",
+    "source_tree": "b319e9a447143b2856cda45ed8d908c1659a73ae",
+    "source_backend_tree": "e2f85505213c20cfed4b5333de49d6e4db09186e",
+    "sole_parent": "be83a5bc9a087d4efc04cfc1241451f7eaf4cacd",
+    "subject_baseline": "f166a1adb13d8ae2c99cf3ce4be5342a8fe95266",
+    "branch": "codex/amasi-ai-followups-native-ci-20261230",
+    "changed_paths_from_parent": 2,
+    "changed_paths_from_baseline": 24,
+    "whole_tree_records": 7747,
+    "six_functional_candidates_unchanged": true,
+    "current_intent": [
+      "100644",
+      "blob",
+      "f2d10cae5cb83034ae848bf00bbd4e2b13f005b7"
+    ],
+    "actual_full_history_intent_range_empty": true,
+    "raw_commit_object_exported": true
+  },
+  "followups_first_CI": {
+    "started": false,
+    "jobs": 3,
+    "expected_only": "R2 fresh500cap counterfactual then69GREEN/4Mongo cases; R4 exact142/426phases/61Mongo-dependent; R6 offline55+17matrix. Counts are prospective and overlapping, not native/all-case outcomes.",
+    "Root_decision": "First one-shot branch push after checkpoint/readback/ledger is authorized by continuing development scope; preserve first failure and cleanup, do not dispatch/rerun/cancel."
+  },
+  "followups_reviews": {
+    "03_F01_guard_sha256": "61391b0cb82ac71b2d4c944718536d9f65219a1ec8ff7e47faff07745fd5c3b5",
+    "H01_discovery_sha256": "90c2faffa937f0d723f0cd274a788c2a4080d8ae677c250fbf4d76313039eafd",
+    "04_author_sha256": "2e90ff2d5db5ffd828612e04a9587d98cb7d7111d63a87d729259a6d9675f006",
+    "04_nonauthor_sha256": "b1e2833998d6eee2fa414c47cb8de5127608ea94b18cd4fc34feb9630bc48cca",
+    "actual_object_peer": {
+      "path": "D:/CodexTaskEvidence/AMASI/R2_R4_R6_134F_LOCAL_OBJECT_REVIEW_20261230/metadata_capture_ff/REPORT-01.json",
+      "sha256": "831d7d46867259deded2bc7fe8b4b9caa9d118f30b9d6e747f73b4c35ddbaf73"
+    },
+    "Root_read": "Complete original and peer terminal reports,03/04 reports/independent review, all three drivers/workflow, complete six functional patch including missing middle, actual04delta/source dependency pins and reuse contract."
+  },
+  "history": "02 remains F01 HOLD;03/be83 remain preserved unrun H01 HOLD, ordinary successor134 corrects two recipe paths only. First04 constructor had4 readonly Git calls and map KeyError before index/ref; separate schema continuation all22Git commands0. No Source/SDK local execution or false product RED.",
+  "coordination": {
+    "authorized_chats": 4,
+    "shipping": "No urgent conflicting shipment release; accepts financial preparation up to90min after preparation. Latest13-item data is partial, no original2657 completion/inactive proof.",
+    "preparation": "2659 Ae18c9534/B85903976 on8657; owner confirmed six functional blobs equal previous2658/f166 and agreed window after publication/verify/native acceptance. Root actualsix comparison b733156ebdcdd8d9a25506d862151ac73610f0eb1a37052833767ef22849c63a.",
+    "ERP": "Human-authorized coordination continues; collecting original publisher evidence, no ERP/financial activation.",
+    "Qoyod": "Latest interrupted turn respected; prior recovered result reported but final original link/handoff not independently read. No Root override or financial send.",
+    "current_lease": "2657 actor pilot13-restock-2657; matching live identity reported by shipping but newerSucceeded/officialverify3/inactive still unproven toRoot. No foreign lease action.",
+    "window_started": false
+  },
+  "reuse": "Root read full f6b8f5108561a939a4c47155061274592abc17d874dd395eb4c86210035a1e8c contract: existing engine/proof sufficient. Future A/B/TAR/Host/space/Root decision absent; no old wrappers/stager execution or new framework.",
+  "privacy": "All original private CI corpus/logs/file references stay on D; no raw/private archive copied toGit.",
+  "Root_Main_lease_merge_publish_business_write": false,
+  "new_intent_B": null,
+  "publication_authority": false,
+  "unproven_business_targets": "Actual full profit/cost/stock coverage, coldreadunder2s, all-accountSAR15000 hardcap and worker/provider activation remain unproven.",
+  "next_safe_action": "Read back this exact Root checkpoint and ledger, normally push immutable134 branch once for its first three scoped diagnostics, collect originals without retry/cancel. Continue four-chat coordination: official2657 newer success/verify3/inactive, Qoyod handoff,2659 publication/verification/native assignment acceptance, then financial preparation up to90min. No financial final Source or publication identity before actual coordinated merge and separate release approval."
+}

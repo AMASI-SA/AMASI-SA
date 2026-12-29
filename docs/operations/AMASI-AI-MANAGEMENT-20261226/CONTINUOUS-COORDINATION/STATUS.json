@@ -1,12 +1,13 @@
 {
-  "state": "F166_DRAFT2660_FIRST_CI_RUNNING_FUTURE_RECIPE02_HOLD",
-  "checkpoint_record": "CHECKPOINT-46.json",
-  "source_A": "f166a1adb13d8ae2c99cf3ce4be5342a8fe95266",
-  "source_branch": "codex/amasi-finance-current-integration-ci-20261230",
-  "Source_CI": "ORIGINAL_FIRST_ATTEMPT_RUNNING",
+  "state": "F166_ORIGINAL_30_WORKFLOWS_ACCEPTED_FOLLOWUPS134_READY_FOR_FIRST_CI",
+  "checkpoint_record": "CHECKPOINT-47.json",
+  "financial_Source": "f166a1adb13d8ae2c99cf3ce4be5342a8fe95266",
   "Draft_PR": 2660,
+  "Source_CI": "30_ORIGINAL_WORKFLOW_SUCCESS_QUALIFIED",
+  "followups_Source": "134f9b798d861d8b1b46245e901e91e5333c777d",
+  "followups_CI": "NOT_STARTED",
   "intent_B": null,
   "publication_authority": false,
   "production_changed": false,
-  "next_safe_action": "Collect and independently review all original first-attempt PR2660 outcomes and artifacts, including both new restock identities, paid/native recovery and preparation interaction. Preserve every skip, warning, header/subtest denominator and producer checkout. Do not rerun/cancel/dispatch. Continue four authorized chats and require the actual PILOT13/newer-success/verify3/inactive handoff followed by preparation2659/Qoyod window. Review narrow future CI recipe03 after explicit optimize refusal; keep02 HOLD and all six candidates frozen. No Root Main, foreign lease or publication. Final financial release must inherit the then-actual coordinated production parent and receive its own immutable evidence and separate publication approval."
+  "next_safe_action": "Read back this exact Root checkpoint and ledger, normally push immutable134 branch once for its first three scoped diagnostics, collect originals without retry/cancel. Continue four-chat coordination: official2657 newer success/verify3/inactive, Qoyod handoff,2659 publication/verification/native assignment acceptance, then financial preparation up to90min. No financial final Source or publication identity before actual coordinated merge and separate release approval."
 }

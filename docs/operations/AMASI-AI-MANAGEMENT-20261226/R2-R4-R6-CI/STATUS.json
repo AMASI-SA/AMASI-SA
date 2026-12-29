@@ -1,0 +1,40 @@
+{
+  "state": "REVIEWED_ORDINARY134_SUCCESSOR_READY_FIRST_CI_NOT_RELEASE",
+  "source": {
+    "source_A": "134f9b798d861d8b1b46245e901e91e5333c777d",
+    "source_tree": "b319e9a447143b2856cda45ed8d908c1659a73ae",
+    "source_backend_tree": "e2f85505213c20cfed4b5333de49d6e4db09186e",
+    "sole_parent": "be83a5bc9a087d4efc04cfc1241451f7eaf4cacd",
+    "subject_baseline": "f166a1adb13d8ae2c99cf3ce4be5342a8fe95266",
+    "branch": "codex/amasi-ai-followups-native-ci-20261230",
+    "changed_paths_from_parent": 2,
+    "changed_paths_from_baseline": 24,
+    "whole_tree_records": 7747,
+    "six_functional_candidates_unchanged": true,
+    "current_intent": [
+      "100644",
+      "blob",
+      "f2d10cae5cb83034ae848bf00bbd4e2b13f005b7"
+    ],
+    "actual_full_history_intent_range_empty": true,
+    "raw_commit_object_exported": true
+  },
+  "CI": {
+    "started": false,
+    "jobs": 3,
+    "expected_only": "R2 fresh500cap counterfactual then69GREEN/4Mongo cases; R4 exact142/426phases/61Mongo-dependent; R6 offline55+17matrix. Counts are prospective and overlapping, not native/all-case outcomes.",
+    "Root_decision": "First one-shot branch push after checkpoint/readback/ledger is authorized by continuing development scope; preserve first failure and cleanup, do not dispatch/rerun/cancel."
+  },
+  "reviews": {
+    "03_F01_guard_sha256": "61391b0cb82ac71b2d4c944718536d9f65219a1ec8ff7e47faff07745fd5c3b5",
+    "H01_discovery_sha256": "90c2faffa937f0d723f0cd274a788c2a4080d8ae677c250fbf4d76313039eafd",
+    "04_author_sha256": "2e90ff2d5db5ffd828612e04a9587d98cb7d7111d63a87d729259a6d9675f006",
+    "04_nonauthor_sha256": "b1e2833998d6eee2fa414c47cb8de5127608ea94b18cd4fc34feb9630bc48cca",
+    "actual_object_peer": {
+      "path": "D:/CodexTaskEvidence/AMASI/R2_R4_R6_134F_LOCAL_OBJECT_REVIEW_20261230/metadata_capture_ff/REPORT-01.json",
+      "sha256": "831d7d46867259deded2bc7fe8b4b9caa9d118f30b9d6e747f73b4c35ddbaf73"
+    },
+    "Root_read": "Complete original and peer terminal reports,03/04 reports/independent review, all three drivers/workflow, complete six functional patch including missing middle, actual04delta/source dependency pins and reuse contract."
+  },
+  "next_safe_action": "Read back this exact Root checkpoint and ledger, normally push immutable134 branch once for its first three scoped diagnostics, collect originals without retry/cancel. Continue four-chat coordination: official2657 newer success/verify3/inactive, Qoyod handoff,2659 publication/verification/native assignment acceptance, then financial preparation up to90min. No financial final Source or publication identity before actual coordinated merge and separate release approval."
+}
