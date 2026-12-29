@@ -596,11 +596,16 @@
     "record": "CURRENT-B3B593-RELEASE/MAIN-STAGING/COLD-RELOCATION-INPUTS/STATUS.json",
     "fixture_decision": "CURRENT-B3B593-RELEASE/MAIN-STAGING/COLD-RELOCATION-INPUTS/PROBE-DECISION-01.json",
     "fixture_runs": 1,
-    "relocation_runs": 0,
-    "space_freed": 0,
+    "relocation_runs": 1,
+    "space_freed": null,
     "actual_fixture_acceptance": "CURRENT-B3B593-RELEASE/MAIN-STAGING/COLD-RELOCATION-INPUTS/PROBE-ACTUAL-ACCEPTANCE-01.json",
     "actual_fixture_peer_sha256": "828ec1d9433dd33f2348bcf3ac283a971c6f53e51112fff2828e954099a84b85",
     "actual_authorization": "CURRENT-B3B593-RELEASE/MAIN-STAGING/COLD-RELOCATION-INPUTS/ACTUAL-RELOCATION-AUTHORIZATION-01.json",
-    "actual_decision_sha256": "0c12dcf38a5306b0b25957e21bed4fe246d63d93505b0c061cd3524a8e0b7b49"
+    "actual_decision_sha256": "0c12dcf38a5306b0b25957e21bed4fe246d63d93505b0c061cd3524a8e0b7b49",
+    "actual_observation": "CURRENT-B3B593-RELEASE/MAIN-STAGING/COLD-RELOCATION-INPUTS/RELOCATION-ACTUAL-OBSERVATION-01.json",
+    "raw_D_custody_and_peer": "PENDING",
+    "retry_allowed": false,
+    "old_own_cache_filesystem_changed": true,
+    "governed_production_runtime_changed": false
   }
 }

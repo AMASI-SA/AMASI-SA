@@ -1,0 +1,66 @@
+{
+  "kind": "DERIVED_ROOT_CHROME_UI_OBSERVATION_NOT_ORIGINAL_OS_STREAM_ARTIFACT",
+  "authorization_checkpoint": "2f5efa20ea35c2a4a8f04cdd20ecca05ac7923f3",
+  "authorization_ledger": 8187247362,
+  "decision_sha256": "0c12dcf38a5306b0b25957e21bed4fe246d63d93505b0c061cd3524a8e0b7b49",
+  "exact_one_argv": [
+    "python3",
+    "-B",
+    "/tmp/amasi-relocation-input-hgqlvrcn/CAPTURE-RELOCATION-OUTER-02.py",
+    "--run"
+  ],
+  "uploaded_input_receipt_sha256": "c52f6c85225ae565f5ad4240b90c4d2f871cbb6a12be09396240f92fdec08fa8",
+  "upload_observation": "All five frozen input files were regular UID0/singlelink/dev66305 with exact byte/hash pins; existing carrier0700. Three new files uploaded through Chrome chooser once.",
+  "outer_root": "/tmp/amasi-relocation-outer-0wjb4_1o",
+  "outer_original_exit_visible": {
+    "utc": "2026-12-29T13:43:36.617150+00:00",
+    "parent_exit": 0,
+    "timeout": false,
+    "error": null,
+    "pid": 214564,
+    "global_or_descendant_settlement_proved": false,
+    "relocation_accepted": false,
+    "state": "DIRECT_PARENT_OS_EXIT_OBSERVED_NOT_RELOCATION_ACCEPTANCE"
+  },
+  "parent_root": "/tmp/amasi-date-fns-relocation-parent-x9f3a8r4",
+  "parent_target_visible": {
+    "parent_state": "TARGET_OS_EXIT_OBSERVED_NOT_RELOCATION_ACCEPTANCE",
+    "parent_error": null,
+    "target_exit": 0,
+    "target_error": null,
+    "target_wait_completed": true,
+    "five_parent_gates_exit0": true
+  },
+  "permanent_decision_marker": {
+    "path": "/tmp/amasi-relocation-input-hgqlvrcn/RELOCATION-CONSUMED-0c12dcf38a5306b0b25957e21bed4fe246d63d93505b0c061cd3524a8e0b7b49.json",
+    "bytes": 4573,
+    "sha256": "243beb8ece1b7b1728680c92801e627d7c3eeea68fc079def6140192c9c4ae17",
+    "created_and_fsynced": true,
+    "never_remove_or_reuse": true
+  },
+  "target_original_final_result_visible": {
+    "state": "OLD_EXPECTED_CACHE_RELOCATED_NOT_RELEASE_ACCEPTANCE",
+    "carrier": "/app/.release-preserved/AMASI-AI-MANAGEMENT-20261226-root-DATEFNS-COLD-0c12dcf38a5306b0b25957e2",
+    "preserved_tmp": "/tmp/amasi-date-fns-preserved-yl3v755r/date-fns",
+    "removed_entries": 5337,
+    "journal_used_bytes": 1101120,
+    "journal_capacity": 1167360,
+    "source_old_path": "absent, no symlink",
+    "Main": "fresh baseline stats-only/noalias unchanged",
+    "D_backup": "Root hash-pinned attestation, not independent Linux access to D",
+    "free_bytes_observed_after": 39895040,
+    "no_global_future_writer_exclusion": true,
+    "inode_restoration_claim": false,
+    "publication_authority": false
+  },
+  "target_original_stderr_visible": "empty",
+  "actual_target_invocations": 1,
+  "retries": 0,
+  "Main_stager_required_bytes": 40079360,
+  "observed_shortfall_bytes": 184320,
+  "fits_Main_stager_at_that_sample": false,
+  "governed_production_runtime_changed": false,
+  "own_old_untracked_cache_filesystem_changed": true,
+  "raw_D_custody_and_independent_actual_review": "PENDING; do not infer acceptance from visible exit0",
+  "next": "Preserve/export existing originals and full restored-copy/control data without rerunning target. Independent actual review first; then assess smallest safe artifact offload for remaining space. Never lower Main threshold or clear/reuse decision marker. No lease, prepare, publish, activation or business write."
+}

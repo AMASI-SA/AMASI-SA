@@ -2387,7 +2387,7 @@
     }
   },
   "current_blockers": [
-    "Exact #2637 owner publication answer pending. Latest UI appfree18,931,712B vs unchanged40,079,360B Main stager policy. Actual helper and full D backup independently accepted; distinct Root one-shot old-cache relocation decision/caller/outer02 frozen with current live checks still required, actual run0/spacefreed0. Original live guard visiblyinactive, no lease cleared. Future R2/R6/R4 inputs remain unintegrated; R4 Mongo-dependent CI preparation in progress.",
+    "Exact #2637 owner publication answer pending. One exact old-cache relocation ran, original held target and parent exit0 visibly observed,5337 expected entries removed and complete tmp copy/locator retained per original result. Raw original D custody and independent actual review pending; never rerun. Appfree sample39,895,040B is still184,320B below unchanged40,079,360B Main stager policy. Governed production runtime/source not changed; own old untracked cache filesystem changed. R4 Mongo-dependent CI preparation continues independently.",
     "Complete financial cost/profit coverage, physical quantities/valuation, production cold-read under2s and actual combined15000SAR delivery protection remain unproven.",
     "Frozen current A/B/#2637 are prepared; separate owner approval and actualD/source/space gates remain required. R2/R6 future runtime patches are not integrated. Advertising/worker/memory activation stays outside the current release."
   ],
@@ -9785,11 +9785,16 @@
     "record": "CURRENT-B3B593-RELEASE/MAIN-STAGING/COLD-RELOCATION-INPUTS/STATUS.json",
     "fixture_decision": "CURRENT-B3B593-RELEASE/MAIN-STAGING/COLD-RELOCATION-INPUTS/PROBE-DECISION-01.json",
     "fixture_runs": 1,
-    "relocation_runs": 0,
-    "space_freed": 0,
+    "relocation_runs": 1,
+    "space_freed": null,
     "actual_fixture_acceptance": "CURRENT-B3B593-RELEASE/MAIN-STAGING/COLD-RELOCATION-INPUTS/PROBE-ACTUAL-ACCEPTANCE-01.json",
     "actual_fixture_peer_sha256": "828ec1d9433dd33f2348bcf3ac283a971c6f53e51112fff2828e954099a84b85",
     "actual_authorization": "CURRENT-B3B593-RELEASE/MAIN-STAGING/COLD-RELOCATION-INPUTS/ACTUAL-RELOCATION-AUTHORIZATION-01.json",
-    "actual_decision_sha256": "0c12dcf38a5306b0b25957e21bed4fe246d63d93505b0c061cd3524a8e0b7b49"
+    "actual_decision_sha256": "0c12dcf38a5306b0b25957e21bed4fe246d63d93505b0c061cd3524a8e0b7b49",
+    "actual_observation": "CURRENT-B3B593-RELEASE/MAIN-STAGING/COLD-RELOCATION-INPUTS/RELOCATION-ACTUAL-OBSERVATION-01.json",
+    "raw_D_custody_and_peer": "PENDING",
+    "retry_allowed": false,
+    "old_own_cache_filesystem_changed": true,
+    "governed_production_runtime_changed": false
   }
 }

@@ -1,5 +1,5 @@
 {
-  "state": "ACTUAL_HELPER_ACCEPTED_DISTINCT_ROOT_ONE_SHOT_RELOCATION_DECISION_FROZEN_NOT_RUN",
+  "state": "ONE_ACTUAL_RELOCATION_TARGET_EXIT0_OBSERVED_ORIGINAL_D_CUSTODY_AND_PEER_PENDING",
   "decision": "PROBE-DECISION-01.json",
   "inputs": [
     {
@@ -19,10 +19,14 @@
     }
   ],
   "fixture_runs": 1,
-  "actual_relocation_runs": 0,
-  "space_freed": 0,
-  "next": "After normal push/ref/exactrecord/ledger readback, upload/check exact three active files and Root one outer02 invocation; no replay or lease/production release authority.",
+  "actual_relocation_runs": 1,
+  "space_freed": null,
+  "next": "Preserve/export existing originals and full restored-copy/control data without rerunning target. Independent actual review first; then assess smallest safe artifact offload for remaining space. Never lower Main threshold or clear/reuse decision marker. No lease, prepare, publish, activation or business write.",
   "actual_acceptance": "PROBE-ACTUAL-ACCEPTANCE-01.json",
   "actual_relocation_authorization": "ACTUAL-RELOCATION-AUTHORIZATION-01.json",
-  "actual_decision_sha256": "0c12dcf38a5306b0b25957e21bed4fe246d63d93505b0c061cd3524a8e0b7b49"
+  "actual_decision_sha256": "0c12dcf38a5306b0b25957e21bed4fe246d63d93505b0c061cd3524a8e0b7b49",
+  "actual_observation": "RELOCATION-ACTUAL-OBSERVATION-01.json",
+  "observed_app_free_after": 39895040,
+  "observed_Main_stager_shortfall": 184320,
+  "retry_allowed": false
 }
