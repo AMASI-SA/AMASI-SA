@@ -1,5 +1,5 @@
 {
-  "state": "DURABLE_CARRIER_TWO_PAYLOADS_VERIFIED_CONTROLLER01_HELD_SUCCESSOR_PENDING_NO_NATIVE2_RUN",
+  "state": "CONTROLLER03_STATIC_PASS_ROOT_OPERATOR_FS_PROBE_ONLY_DECISION_PENDING_UPLOAD_FRESH_GATES_NOT_RUN",
   "source_A": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
   "intent_B": "3b593eebec4aa0a82a02992320ff2f053967c40b",
   "draft_PR": 2637,
@@ -51,5 +51,73 @@
   },
   "production_changed": false,
   "new_owner_publication_authority_or_lease_or_business_write": false,
-  "next_safe_action": "Finish narrow controller02 and independent actual-byte review, retain held01. Upload/verify only accepted controller; publish a separate concrete Root decision binding actual carrier/sink/argv before one distinct recovery attempt. Write a fresh original Root gate after uploads/checkpoint, within120s of launch. Do not reuse old consumed CLI, clear leases or treat current CI/Host as Code outcome."
+  "next_safe_action": "Read back/log this probe-only decision; fresh original Code gates, upload and byteverify controller03/probe02, then exact one filesystem probe with original capture. Accept result before a separate native2 start checkpoint. Keep current SourceB and CI/Host evidence frozen, no publication until separate concrete owner authorization.",
+  "operator_probe_decision": {
+    "state": "CONTROLLER03_STATIC_PASS_ROOT_OPERATOR_FS_PROBE_ONLY_DECISION_PENDING_UPLOAD_FRESH_GATES_NOT_RUN",
+    "A": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
+    "J": "0c42a172cc85eda26e1781b50dbaebfd19d5176d",
+    "B": "3b593eebec4aa0a82a02992320ff2f053967c40b",
+    "draft_PR": 2637,
+    "original_native": "LOST_UNKNOWN_NOT_ACCEPTED",
+    "original_CLI_invocations": 1,
+    "recovery_native_invocations": 0,
+    "new_owner_publication_authority": false,
+    "controller03": {
+      "bytes": 24934,
+      "sha256": "03fa7fcddca7b6c7a0cea41b83bafe397a61caaccccc0aa56da0706c4d674ede",
+      "state": "Qualified independent static PASS, no runtime authority",
+      "author_units": "23run=22PASS/1WindowsOSsymlinkSKIP; fixtures/mockedPOSIXseams only, real Linux/Source/child not executed",
+      "predecessors": "01/307a HOLD N01/N02;02/a9d8 HOLD N03 exit-empty producer interleaving; originals unrun and retained",
+      "fixes": "Directory-link fsync, actual immutable helper/control/fixed-argv binding and terminal-only exit capture. All original Bootstrap/outer/helper and SourceA/B/intent unchanged."
+    },
+    "probe02": {
+      "bytes": 5936,
+      "sha256": "f69f031ee229f6dd27b6dfaae89b939e594ecf2a430e4ea496030454c4f81576",
+      "prior_probe01_sha256": "e083f24111659d10e8c60461852a88f6857b46b194395351718d1e8386791327",
+      "only_two_literal_changes": "target basename02->03 and exclusive result01->02; full inverse and AST verified independently",
+      "cases": 7,
+      "scope": "Only operator filesystem methods in bounded owned tmp fixtures; real directory fsync/open/rename/symlink/prefix checks. No launch/worker/Source/SDK/network/child by probe; audit guards before import. Small fixture budgets/free stubs are not runtime production CAP/FLOOR changes."
+    },
+    "independent_report_sha256": {
+      "controller03": "bfaeb73631681c2751385590c16b9663d6a309d8f957ca07d052b9c1f908e61b",
+      "probe01": "495cb0393b4cce94345c67772ba53f713c2ef1d42c1585b35770cc292a871529",
+      "probe02_binding": "48f804acfb785210062751b5c9dbb17b7102208178a05a0051c28ce706b41000",
+      "prepublication_status_baseline": "7835ebed7f1f0089e1682286236ed056d6d92fcdea3af8b29c4ddf9cbb5af0b5"
+    },
+    "actual_carrier": "/app/.release-preserved/AMASI-AI-MANAGEMENT-20261226-root-B3B-NATIVE-RECOVERY-INPUT-v69wa6s0",
+    "controller_and_probe_uploaded_or_executed_at_this_checkpoint": false,
+    "exact_probe_argv": [
+      "python3",
+      "-B",
+      "/app/.release-preserved/AMASI-AI-MANAGEMENT-20261226-root-B3B-NATIVE-RECOVERY-INPUT-v69wa6s0/OPERATOR-LINUX-FS-PROBE-02.py",
+      "--controller",
+      "/app/.release-preserved/AMASI-AI-MANAGEMENT-20261226-root-B3B-NATIVE-RECOVERY-INPUT-v69wa6s0/DURABLE-B3B-RECOVERY-03.py",
+      "--expected-sha256",
+      "03fa7fcddca7b6c7a0cea41b83bafe397a61caaccccc0aa56da0706c4d674ede"
+    ],
+    "Root_probe_only_decision": "After this task checkpoint is normally pushed, ref/readback and ledger recorded, Root may upload these two exact public-source files into the existing owned carrier and verify both byte hashes. After a fresh original Main inactive/no-incomplete guard and exactJ/prodbranch/trackedclean gate, invoke the exact probe argv ONCE. Capture original stdout/stderr before spawn and preserve actual exit/receipt hashes. Require exit0 plus full7PASS receipt and final parent fsync completion; an early error or PASS file followed by nonzero is not success. Do not repeat on failure without retained diagnosis.",
+    "runtime_capture_names": [
+      "OPERATOR-FS-PROBE-02.stdout",
+      "OPERATOR-FS-PROBE-02.stderr",
+      "OPERATOR-FS-PROBE-02-EXIT.json",
+      "OPERATOR-LINUX-FS-PROBE-RESULT-02.json"
+    ],
+    "Root_native2_decision": "NOT_GRANTED_BY_THIS_CHECKPOINT. Once actual operator probe is accepted, separately bind accepted controller/carrier/sink/exactargv and fresh <=120s Root gate in a pushed/read/logged native start decision. No Root/owner publication approval from any review/probe.",
+    "prepublication_baseline": {
+      "calls": 3,
+      "success": 3,
+      "repeat": 0,
+      "read_only": true,
+      "runtime_source": "d750e0a5219970a9efe1a346055e4a9a14e683c3",
+      "protocol": 5,
+      "scope": "Existing runtime status responses only, not B/deployment/frontend/UI/guard verification. No quantities or financial pages read.",
+      "balances": "ready/current-for-revision true, data_complete false, no capacity_failure/last_error reported by bounded status.",
+      "inventory": "ready; saved observation/snapshot and age checks positive; data_complete false, source_current/financial_revision unproved.",
+      "manifest": "Storage header only; selected content and aggregate/full financial coverage not proved.",
+      "capture_limit": "Raw private D exact-readback matched; read-only-handle fsync EPERM retained, no fsync durability claim. Connector roundtrip timings are not handler performance proof."
+    },
+    "production_changed": false,
+    "lease_or_merge_or_publish_or_business_action": false,
+    "next_safe_action": "Read back/log this probe-only decision; fresh original Code gates, upload and byteverify controller03/probe02, then exact one filesystem probe with original capture. Accept result before a separate native2 start checkpoint. Keep current SourceB and CI/Host evidence frozen, no publication until separate concrete owner authorization."
+  }
 }
