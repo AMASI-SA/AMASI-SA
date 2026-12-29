@@ -28,6 +28,7 @@ _OWNED = frozenset({
 })
 _STOCK_PDFS = "stock_preparation_documents_v1"
 _PROFILES = {
+    "customer_return_restock": frozenset({"warehouse_locations", "warehouse_location_events", "return_cases"}),
     "warehouse_lifecycle": frozenset({"warehouse_locations_cabinets", "warehouse_locations", "warehouse_location_events"}),
     "purchase_receiving": frozenset({"mz2_inventory_purchase_receipts_v1", "warehouse_locations", "mezan_inventory_receipts_v2", "warehouse_location_events", "operational_balance_states_v1"}),
     "standalone_inventory": frozenset({"mz2_standalone_inventory_entries_v1", "warehouse_locations", "mezan_inventory_receipts_v2", "warehouse_location_events"}),
@@ -361,6 +362,13 @@ class _Collection:
             name = self.__collection.name
             if name not in _PROFILES[self.__state["profile"]]:
                 _reject(self.__state)
+            if self.__state["profile"] == "customer_return_restock":
+                from customer_return_restock import authorized
+                expected = "insert_one" if name == "warehouse_location_events" else "update_one"
+                if (method != expected or kwargs or args[0].get("user_id") != self.__owner
+                        or not authorized(self.__state["db"], name, method, args)):
+                    _reject(self.__state)
+                return await getattr(self.__collection, method)(*args, session=self.__session)
             if name == _STOCK_PDFS:
                 # Only the immutable document bound to the workflow in this
                 # transaction. Keep PDFs out of the general _OWNED write set.
@@ -606,6 +614,8 @@ class _Collection:
         return await self.__collection.update_one(query, args[1], session=self.__session)
 
     def _document(self, name, doc):
+        if name == "warehouse_location_events" and doc.get("event_type") == "customer_return_restock":
+            _reject(self.__state)
         if self.__state["profile"] == "warehouse_lifecycle":
             from warehouse_cabinet_lifecycle import validate_insert
             if not validate_insert(name, doc):
@@ -912,7 +922,7 @@ async def operational_owner(db, owner, callback, *, profile="fulfillment", revie
     independent_profiles = {"standalone_inventory", "purchase_receiving"}
     if admission and len(admission) > 2 and admission[2] and profile not in independent_profiles:
         raise HTTPException(409, detail={"code": "standalone_inventory_profile_required"})
-    if profile in {"opening_inventory", *independent_profiles}:
+    if profile in {"opening_inventory", "customer_return_restock", *independent_profiles}:
         if (admission is None or admission[0] != owner
                 or (bool(admission[2]) if len(admission) > 2 else False) != (profile in independent_profiles)):
             raise HTTPException(409, detail={"code": "opening_inventory_admission_required"})
