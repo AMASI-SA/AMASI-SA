@@ -9,7 +9,7 @@
     "9daedc63ae8f112c5884a1b3140ab7c031259ce2",
     "37b02fd5abe635136506a219dcca1439600309de"
   ],
-  "state": "Immutable R4 A/B preserved;335 local tests and source readiness passed; exact-B CI pending; current stock lease/window retained",
+  "state": "335 local tests and exact-B release readiness passed;32 checks succeeded,6 conditional skips,2 general stock/balance checks pending; shared window held",
   "scope": "Resolve option-level free-form customization services, confirmed-abort assignment rejection and authoritative empty original snapshots; preserve all2657 stock logic",
   "changed_files": [
     ".github/workflows/review-completion-resumable.yml",
@@ -54,7 +54,7 @@
     "state": "Owner reports one deployment started00:29Riyadh on2026-12-30; newer visible success/original verify3/inactive and explicit window handoff pending",
     "foreign_lease": "Coordination data only; never use or clear another owner's lease"
   },
-  "native_state": "User previously signed in and original pending attempt/same-file controls confirmed on staff101; preserved, no new request or replay. Reinspect after verified R4 deployment.",
+  "native_state": "Existing isolated AVD had no process/device and was cold-started without wiping/reinstalling/clearing app data. Same package101/1.0.86 remains installed. Android is RUNNING_LOCKED at Pixel is starting; app activity remains unavailable before user unlock completes. Previous sign-in/pending attempt not reverified after this boot. No assignment replay or new key. Wait for normal startup; request user login only if actually shown.",
   "authorization": "Original user explicitly authorized fix, merge and publish; authorization persists. No additional publication permission required after gates and handoff.",
   "release_order": [
     "Finish current2657 original success/verify3/inactive by its owner",
@@ -71,14 +71,14 @@
   "production_assignment_verified": false,
   "task_complete": false,
   "next_safe_actions": [
-    "Complete exact-B CI including both host20/24 clean-clone adapter rehearsals; no current full-B acceptance yet",
+    "Complete the two pending general exact-B stock/balance CI checks; readiness and both host adapter rehearsals already succeeded",
     "Wait current2657 original success/verify3/inactive and explicit Qoyod coordinated processing-window handoff; do not change shared /app or take any lease",
     "Fresh origin, ordinary merge/tree proof; if governed production advances preserve this pair and create new source/intent",
     "Actual /app original-guard status inactive, tracked clean fast-forward preserving unrelated files, configured adapter rehearsal before own prepare/prepublish",
     "Single authorized publish, newer visible success and original verify3/inactive; then original native same-request resume and employee verification",
     "Explicit financial window handoff after completion; financial publication approval separate; no lease during CI"
   ],
-  "updated_at": "2026-12-29T21:54:04.425Z",
+  "updated_at": "2026-12-29T22:14:15.064Z",
   "status_only": true,
   "deployment_forbidden": true,
   "source_branch": "codex/preparation-service-release-r4-20261230",
@@ -123,5 +123,44 @@
     "critical_hashes": 6,
     "review": "Full Git source manifests and deterministic identity match. Official Linux source validation passed; Windows Git-object review is additional evidence and does not replace actual /app rehearsal."
   },
-  "A_B_contract": "B parent=A and only release/release-intent-v5.json changed. Preserve immutable pair; no squash/rebase or reuse after governed production advancement."
+  "A_B_contract": "B parent=A and only release/release-intent-v5.json changed. Preserve immutable pair; no squash/rebase or reuse after governed production advancement.",
+  "exact_B_readiness": {
+    "run_id": 52621766874,
+    "head_sha": "85903976294d319d227a9eafc2c80515113f3744",
+    "status": "completed",
+    "conclusion": "success",
+    "host_node20_adapter": "success",
+    "host_node24_adapter": "success",
+    "actual_deployment_host_rehearsal": "Not performed by this task; required after authentic handoff"
+  },
+  "exact_B_checks": {
+    "observed_at": "2026-12-29T22:11:44.531727+00:00",
+    "success": 32,
+    "skipped": 6,
+    "pending": [
+      "Operational Balance Backend",
+      "Stock eligibility, reservation and consumption on isolated Mongo"
+    ],
+    "failures": [],
+    "full_acceptance": false
+  },
+  "host_evidence_artifacts": [
+    {
+      "id": 18187326956,
+      "name": "release-v5-clean-clone-evidence-host-24.19.0",
+      "zip_sha256": "ce3ac0540bf97c24d45a517aa02b22bbdc8b1dd3a09ec3cf4b56faf6e04fb55f"
+    },
+    {
+      "id": 18186774842,
+      "name": "release-v5-clean-clone-evidence-host-20.20.2",
+      "zip_sha256": "2f37ed66e112a4e47d3685906a54ce38d0dc427b7cade6977c4be4158de1fcf3"
+    }
+  ],
+  "own_obsolete_A_cancellation": {
+    "run": 52620495889,
+    "head_sha": "e18c95340e02b2960cb4c3b8a00376388c57b311",
+    "workflow": "CodeQL",
+    "final_conclusion": "cancelled",
+    "scope": "Only own obsolete source-A run; all exact-B and foreign runs preserved"
+  }
 }
