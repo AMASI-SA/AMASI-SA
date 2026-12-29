@@ -1956,7 +1956,7 @@ async def reconcile_component_order_lifecycle(
     paid_attempt = False
     try:
         if eligible and not intent.get("cancelled") and decision is None:
-            workflow = await db[WORKFLOWS].find_one({"user_id": user_id, "order_number": order_number}) or {}
+            workflow = await db[WORKFLOWS].find_one({"user_id": user_id, "order_number": order_number}, {"_id": 0}) or {}
             frozen = workflow.get("fulfillment_decision") or {}
             if workflow.get("stock_route") and frozen.get("lines"):
                 # Replaying intake must not release the accepted child's reservation.

@@ -539,6 +539,7 @@ class PaidBundle(unittest.IsolatedAsyncioTestCase):
             payment_actions=dict(remaining_action=dict(has_remaining_amount=False,
                 paid_amount=dict(amount=100, currency="SAR"), remaining_amount=None)))
         for number in ("paid-test", "second-test"):
+            await self.db[f.WORKFLOWS].insert_one(dict(user_id="owner",order_number=number,stage="pending_review"))
             self.payload.update(id=number, reference_id=number)
             if number == "second-test":
                 self.payload["items"][0].update(options=[], id="other-line")
@@ -565,3 +566,13 @@ class PaidBundle(unittest.IsolatedAsyncioTestCase):
         with patch.dict("os.environ", {"MEZAN_STOCK_ORDER_FILES_V1":"0"}):
             self.assertEqual(await stock_route_observation(self.db, "owner", order), "disabled")
         self.assertEqual(await snapshot(), before)
+
+    async def test_gift_after_address(self):
+        await self.setup_offer()
+        self.payload.update(source="buy_as_gift", address_incomplete=True)
+        await self.check_review()
+        await self.assert_no_reservations()
+        self.payload.update(address_incomplete=False)
+        result = (await self.webhook(self.payload, "order.updated"))["auto_fulfillment"]
+        self.assertTrue(result.get("promoted"), str(result)[:400])
+        await self.assert_queue("full")
