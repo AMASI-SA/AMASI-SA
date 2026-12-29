@@ -1,0 +1,11 @@
+{
+  "state": "G47_ROOT02_ACTUAL_CHAIN_PEER_CLOSED_ONE_A_STRICT_CONDITIONAL_B_NOT_RUN",
+  "source": "f6ef40f667ae7c7a5a42a5a8f442e6ba4d620df1",
+  "tree": "78879b9089f13d9c6f094d360401cfe959c9b71a",
+  "backend_equal269": "420b72a7258cf9d821b0ac41f6a75c67e5792ec0",
+  "SDK02": "FAILEDpreserved; actualH07baseline+runtimeequality, no03",
+  "CI269": "13originalWFsuccess/26checksuccess6skip, independentcustodyPASS; noreleaseapproval",
+  "H07": "Qualified21localPASS22Sourcecalls/closurecomplete",
+  "native_G47": "NOT_RUN; conditionaloneoriginalA+oneBonlyafterstrictAFAIL",
+  "next_safe_action": "After this exact checkpoint is pushed, freshly ref-confirmed, read back and logged, Root may separately dispatch frozen CALL-G47-NATIVE-02.py once under the pinned existing interpreter. A PASS means not reproduced and B not run. B requires the exact known A commit-failure signature and all safety gates. First unexpected failure stops remaining admission; no rerun, patch or oracle waiver. Original outcomes remain distinct from cleanup and control. No production action."
+}

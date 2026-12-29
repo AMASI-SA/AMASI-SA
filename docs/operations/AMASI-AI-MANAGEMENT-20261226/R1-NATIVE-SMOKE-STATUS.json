@@ -41,7 +41,7 @@
     "originals_preserved_no_blind_retry": true,
     "public_custody_commit": "50ba92a454118573058f69e85ea16e37af5bff29"
   },
-  "next_safe_action": "Finish nativeactualchainreview andmetadata-onlyRoot02schema correction; then peer/checkpoint/separateRUN fororiginalA/strictconditionalB. No hypothesized runtimefix or passingCI rootcause claim.",
+  "next_safe_action": "After this exact checkpoint is pushed, freshly ref-confirmed, read back and logged, Root may separately dispatch frozen CALL-G47-NATIVE-02.py once under the pinned existing interpreter. A PASS means not reproduced and B not run. B requires the exact known A commit-failure signature and all safety gates. First unexpected failure stops remaining admission; no rerun, patch or oracle waiver. Original outcomes remain distinct from cleanup and control. No production action.",
   "local_case_scope": {
     "replica": [
       "N01",
@@ -939,10 +939,10 @@
     "private_original_namespaces_and_raw_data_not_copied_to_Git": true,
     "next_safe_action": "After this exact checkpoint is pushed/freshlyrefconfirmed/readback/logged, Root may send separate one-shot RUN for frozen CALL-H09-06-ATTEMPT-01.py under exact historical native interpreter. No production or G47 write is authorized. Preserve overallCIred and every prior failure; do not reuse oldCALL/service. If unexpectedfailurestopalllatercases/modes."
   },
-  "last_updated_utc": "2026-12-29T02:34:50.015111+00:00",
-  "checkpoint_recorded_utc": "2026-12-29T02:34:50.015111+00:00",
-  "checkpoint_parent_sha": "dd9047df48b6d03505d8a69b0f78fb7c8b3e21a1",
-  "last_remote_checkpoint": "dd9047df48b6d03505d8a69b0f78fb7c8b3e21a1",
+  "last_updated_utc": "2026-12-29T02:41:26.613778+00:00",
+  "checkpoint_recorded_utc": "2026-12-29T02:41:26.613778+00:00",
+  "checkpoint_parent_sha": "98d7bfc2f300619d0a0b743f4ac3f769f0694ae5",
+  "last_remote_checkpoint": "98d7bfc2f300619d0a0b743f4ac3f769f0694ae5",
   "unified_next_source": {
     "state": "CURRENT269_CI13_GREEN_H07_NATIVE21_PEER_PASS_G47_NATIVE_PREP_HOLD_SCHEMA",
     "source": "269726d527d1071fd1a9b53f829796db2d06ce18",
@@ -1477,5 +1477,112 @@
     "no_Source_or_library_patch_or_upgrade": true,
     "native01": "UNUSED_HOLD: Rootdecision omitted python requiredCommon43 andstdlib_async_case requiredARM119. R11 boundedreviewongoing, noservice/source/SDK/native call.",
     "next": "Finish nativeactualchainreview andmetadata-onlyRoot02schema correction; then peer/checkpoint/separateRUN fororiginalA/strictconditionalB. No hypothesized runtimefix or passingCI rootcause claim."
+  },
+  "G47_native_current": {
+    "state": "G47_ROOT02_ACTUAL_CHAIN_PEER_CLOSED_ONE_A_STRICT_CONDITIONAL_B_NOT_RUN",
+    "source": "f6ef40f667ae7c7a5a42a5a8f442e6ba4d620df1",
+    "tree": "78879b9089f13d9c6f094d360401cfe959c9b71a",
+    "backend_equal269": "420b72a7258cf9d821b0ac41f6a75c67e5792ec0",
+    "SDK02": "FAILEDpreserved; actualH07baseline+runtimeequality, no03",
+    "CI269": "13originalWFsuccess/26checksuccess6skip, independentcustodyPASS; noreleaseapproval",
+    "H07": "Qualified21localPASS22Sourcecalls/closurecomplete",
+    "native_G47": "NOT_RUN; conditionaloneoriginalA+oneBonlyafterstrictAFAIL",
+    "next_safe_action": "After this exact checkpoint is pushed, freshly ref-confirmed, read back and logged, Root may separately dispatch frozen CALL-G47-NATIVE-02.py once under the pinned existing interpreter. A PASS means not reproduced and B not run. B requires the exact known A commit-failure signature and all safety gates. First unexpected failure stops remaining admission; no rerun, patch or oracle waiver. Original outcomes remain distinct from cleanup and control. No production action."
+  },
+  "G47_native02_start_commitment": {
+    "state": "G47_ROOT02_ACTUAL_CHAIN_PEER_CLOSED_ONE_A_STRICT_CONDITIONAL_B_NOT_RUN",
+    "recorded_utc": "2026-12-29T02:41:26.613778+00:00",
+    "source": "f6ef40f667ae7c7a5a42a5a8f442e6ba4d620df1",
+    "source_tree": "78879b9089f13d9c6f094d360401cfe959c9b71a",
+    "source_backend_oid": "420b72a7258cf9d821b0ac41f6a75c67e5792ec0",
+    "actual_chain_pins": [
+      {
+        "role": "runtime_manifest",
+        "filename": "G47-RUNTIME-INPUT-MANIFEST-PREPARED-02.json",
+        "bytes": 3003,
+        "sha256": "feb367006888f8f8bb9f3b9e166db5bcc2d86d91243740c86c2acf52b4880a00"
+      },
+      {
+        "role": "plan",
+        "filename": "G47-PLAN-PREPARED-03.json",
+        "bytes": 5985,
+        "sha256": "55bc8f53b2914586398dbe133f686438068172565941efcca6fd440b438cc2e9"
+      },
+      {
+        "role": "controller",
+        "filename": "EXECUTE-G47-DIAGNOSTIC-PREPARED-01.py",
+        "bytes": 16566,
+        "sha256": "30fe6f41219e020937d1575ee7577c587db729611ad3e773e1f686d952cc6e25"
+      },
+      {
+        "role": "decision",
+        "filename": "ROOT-G47-NATIVE-DECISION-02.json",
+        "bytes": 6451,
+        "sha256": "9e0cfee835a99838e6e0d69354352e0306746c636af4cd41a4b18b3c0605220b"
+      },
+      {
+        "role": "caller",
+        "filename": "CALL-G47-NATIVE-02.py",
+        "bytes": 2835,
+        "sha256": "eb7346c03f66153950281a8268da3294a6db7bcf6318640a77c561d544b6dc30"
+      }
+    ],
+    "runtime_subject_sha256": {
+      "EXECUTE-G47-DIAGNOSTIC-PREPARED-01.py": "30fe6f41219e020937d1575ee7577c587db729611ad3e773e1f686d952cc6e25",
+      "G47-CONTROL-COMMON-01.py": "bdadee2a38585fed63a0b189d0cd219c0fa9995d815e955c180e7ee11a54e3b3",
+      "G47-BOOTSTRAP-01.py": "89927f59dadb65b7da7aba4c30e714d9d704b9946ee6b8149722c8c007f1c5a7",
+      "G47-ARM-RUNNER-02.py": "49c45b0fdd6d7007a7d644419d15b373df8f7d8e65dc7c2b7b2741b3a2a8f542",
+      "START-OWNED-G47-02.ps1": "0c0a15aab4f12ebecab08da27f5f5684a7103d4b05d7a6bff25e16c45aafa7da",
+      "STOP-OWNED-G47-01.ps1": "20bfaacad8d66981e5b80bc4f046b8f061bc194f01a159ee8a1fb36dca21ebeb",
+      "G47-SDK-ONLY-PREFLIGHT-02.py": "68a3245f1028ecdc82b57386913bafd4ee1b2c445a6f2feba17b60c11a2c444f",
+      "SDK-PREFLIGHT-INPUTS-02.json": "63fd92c0b7160725326029ce58a542847c3e78393da60e3ef60664cc1d20f230",
+      "H07-SDK-BASELINE-REFERENCE-01.json": "107bca05646b558237e8024b935cf7f2791e3c03530c5ab4984c2267ac514161",
+      "SOURCE-EXPORT-MANIFEST.json": "fc6d8b993bdd91d0f5fe89226dc2dd52f5a55ab6e2c9ea8dc685f7bc6d372d14",
+      "G47-PLAN-PREPARED-03.json": "55bc8f53b2914586398dbe133f686438068172565941efcca6fd440b438cc2e9"
+    },
+    "python": {
+      "path": "C:\\Users\\amasi\\.codex\\venvs\\amasi-native-numpy246-20261227\\Scripts\\python.exe",
+      "bytes": 255200,
+      "sha256": "72b29481593c5da37c99248c82777fbfb56217ea7809b771bc760d0a9ecb179b",
+      "version": "3.13.15"
+    },
+    "stdlib_async_case": {
+      "path": "C:\\Users\\amasi\\AppData\\Local\\Programs\\Python\\Python313\\Lib\\unittest\\async_case.py",
+      "bytes": 5776,
+      "sha256": "6f22c19861a0a6af9d1197a235f6bf0daba9372efe85815178caa49aee0aaf23"
+    },
+    "role_maxima": {
+      "bootstrap": 1,
+      "fixture_A": 1,
+      "fixture_B": 1
+    },
+    "original_A_max": 1,
+    "conditional_B_max": 1,
+    "native_invocations": 0,
+    "fullchain01_peer_sha256": "6845544839133304303b711a0fdbf14debb15a14f2f3e7286f48d27a97b592db",
+    "actual02_peer_sha256": "6f9ad1c3a4a0862626b44c396dc7cd73e637b7fff85ba11b95c74d80cbb10825",
+    "actual02_verdict": "QUALIFIED_STATIC_PASS_F1_CLOSED_NOT_RUN_AUTHORITY",
+    "prior01": "UnusedHOLDpreserved, missingpythonandstdlibfields. Root02addsONLYexacttwoobjectsfrommanifest; removingbothreturnsoldJSON. Caller3metadataonlyliterals inversefullbytes/ASTexact; no runtime/sourcechange.",
+    "actual_Source_binding": "Actual immutable f6ef D-export all3998files SHA/GitblobOID plus immutable Gitobject/tree/backend gates. Not a literal Gitcheckout. Backend equal269 only; no whole269execution claim. No unused CHEAD dependency.",
+    "actual_SDK_binding": "Actual H07runtime-object measurements beforeclients, notexpectedcopy. Current file/callable/version equality required again beforeeachG47role. SDK02FAIL immutable; no03 or guardPASS inferred.",
+    "H07_closed_handoff_sha256": "07d4d7bca8d7863082b090570b88e85a5b40c7597298eb8c6c8e9edad0ac9589",
+    "H07_independent_actual_full21_sha256": "c835c7e5c4c00f45727ebe9deb0ad509e660f170a4eed3e64a436db8f1f166e1",
+    "original_A": "Original inherited four-parallel operational-owner case once, originalfixture/method/query/assertions unchanged. PASS means not-reproduced and BNOTRUN. No operatorretry.",
+    "conditional_B": "Only after exactoriginalcommit-timeOperationFailure112/WriteConflict/TransientTransactionError/ownedDB.events namespace-conflict correlated withfailedcommit; allfourtasks+wire settled, exactownedUUIDcleanup/clientclosed, memorygates passed. Separate freshoriginalfixture and onlymajorityacknowledged emptyevents precreate before unchangedmethod once. AFAIL remainsFAIL evenifBpasses.",
+    "unexpected_failure_policy": "Anysetup/Source/safety/observer/ownership/timeout/cleanup/STOPfailure stopslateradmission. Preserve originaloutcomes/streams/decodedSDKdocuments/identity/role/settlement/cleanup, exactownedSTOP/freshOSempty/sourceafter. No blindretry or oraclewaiver.",
+    "resource_bounds": "Nativeownedloopback27847 only; pinnedMongo8.0.12/cache0.5GiB/transactionLifetime5s.≥2GiBavailableRAM beforeadmission, exactownedhandle RSSsoftenvelope observation, onefixtureprocessatonce; nohardRSSclaim. Onlyheldownedchildren maybestopped on declaredtimeout/controlfailure.",
+    "framework_and_guards": "StrictSource/provider/network/file guards; standardunittest with originalmethod and delegatedTaskfactoryrecords onlyfouractualwritecoroutines. Loopcreatedusingtrustedstdlib beforeSDK/Sourceimports, same-loopassertion via Python3.13 unittest.loop_factory; no broadasyncio socketexception/barrier/cancel/reschedule.",
+    "fixture_lifecycle": "Nestedoriginalfixture cleanup callbacks are not assumedrun by manualsetup/teardown. Externalfinalizer observes and performs explicitexactUUIDcleanup+close, separatefrom originaltestoutcome.",
+    "current_CI": "26913originalworkflowSUCCESSattempt1/currentCIpacketindependentreviewqualifiedPASS60148d96dc9fead7bbcc2365c3c003580127f92c35144626ce24ede77993977f; historicalf6failure/rootcause notwaived.",
+    "only_local_synthetic_native_fixture_writes_after_Root_RUN": true,
+    "production_provider_Source_edit_new_flag_CI_rerun_or_deployment_authority": false,
+    "raw_originals_namespace_or_environment_values_copied_to_Git": false,
+    "next_safe_action": "After this exact checkpoint is pushed, freshly ref-confirmed, read back and logged, Root may separately dispatch frozen CALL-G47-NATIVE-02.py once under the pinned existing interpreter. A PASS means not reproduced and B not run. B requires the exact known A commit-failure signature and all safety gates. First unexpected failure stops remaining admission; no rerun, patch or oracle waiver. Original outcomes remain distinct from cleanup and control. No production action."
+  },
+  "current269_independent_CI_review": {
+    "state": "QUALIFIED_CI_EXECUTION_CUSTODY_PASS",
+    "report_sha256": "60148d96dc9fead7bbcc2365c3c003580127f92c35144626ce24ede77993977f",
+    "not_semantic_acceptance_of_author_owned_R3_R4": true,
+    "not_release_approval": true
   }
 }

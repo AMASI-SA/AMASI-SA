@@ -1,0 +1,7 @@
+{
+  "verdict": "QUALIFIED_STATIC_PASS_F1_CLOSED_NOT_RUN_AUTHORITY",
+  "actual02_report_sha256": "6f9ad1c3a4a0862626b44c396dc7cd73e637b7fff85ba11b95c74d80cbb10825",
+  "prior_fullchain01_report_sha256": "6845544839133304303b711a0fdbf14debb15a14f2f3e7286f48d27a97b592db",
+  "scope": "Actual02metadataaddition/callerdelta against alreadyreadfull11filechain/sourceexport/baseline/ownership/safety. Static only; noNativePASSorRUNauthority.",
+  "original_private_reports_retained": true
+}
