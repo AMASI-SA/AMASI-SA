@@ -46,12 +46,13 @@
     "actual_D": null,
     "original_materialize_verify_prepare": "NOT_RUN"
   },
-  "next_safe_action": "Root-only one synthetic/tmp POSIX fixture after exact pushed/read/logged decision and fresh original gates; no actual relocation until original results/custody/independent acceptance and a new separate decision.",
+  "next_safe_action": "A distinct Root decision, frozen reviewed parent caller, fresh physical D backup/peer check, original live gates and full Source/Main/xattr/resource checks are still required before any actual old-leaf relocation. Main40,079,360B stager policy remains unchanged; #2637 owner publication answer pending.",
   "actual_FS_acceptance": "FS-PROBE-ACTUAL-ACCEPTANCE-01.json",
   "space_readiness_record": "SPACE-READINESS-01.json",
   "archive_only_decision": "ARCHIVE-ONLY-DECISION-02.json",
   "archive_only_state": "QUALIFIED_ACTUAL_ARCHIVE_ONLY_PASS_DURABLE_D_ROOT_AND_INDEPENDENT_REVIEW_NO_RELOCATION_AUTHORITY",
   "archive_actual_custody": "ARCHIVE-ACTUAL-CUSTODY-01.json",
   "archive_actual_acceptance": "ARCHIVE-ACTUAL-ACCEPTANCE-01.json",
-  "cold_relocation_preparation": "COLD-RELOCATION-INPUTS/STATUS.json"
+  "cold_relocation_preparation": "COLD-RELOCATION-INPUTS/STATUS.json",
+  "cold_relocation_actual_fixture": "COLD-RELOCATION-INPUTS/PROBE-ACTUAL-ACCEPTANCE-01.json"
 }

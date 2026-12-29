@@ -1,5 +1,5 @@
 {
-  "state": "STATIC_PREPARATION_PASS_UPLOADED_ONE_FIXTURE_DECISION_NO_RELOCATION_AUTHORITY",
+  "state": "QUALIFIED_ACTUAL_SYNTHETIC_FIXTURE_PASS_NO_ACTUAL_RELOCATION_AUTHORITY",
   "decision": "PROBE-DECISION-01.json",
   "inputs": [
     {
@@ -18,8 +18,9 @@
       "sha256": "6fd76ff2efd20114103f518741531b15819c52433e78bacfbb237b1a16b3c949"
     }
   ],
-  "fixture_runs": 0,
+  "fixture_runs": 1,
   "actual_relocation_runs": 0,
   "space_freed": 0,
-  "next": "Read back/ledger decision, then Root fresh original gates and one exact synthetic probe. Independent actual closure required before separate actual relocation decision."
+  "next": "A distinct Root decision, frozen reviewed parent caller, fresh physical D backup/peer check, original live gates and full Source/Main/xattr/resource checks are still required before any actual old-leaf relocation. Main40,079,360B stager policy remains unchanged; #2637 owner publication answer pending.",
+  "actual_acceptance": "PROBE-ACTUAL-ACCEPTANCE-01.json"
 }

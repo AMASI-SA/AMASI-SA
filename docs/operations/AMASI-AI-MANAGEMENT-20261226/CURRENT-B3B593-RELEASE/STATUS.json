@@ -595,8 +595,10 @@
   "cold_leaf_relocation_preparation": {
     "record": "CURRENT-B3B593-RELEASE/MAIN-STAGING/COLD-RELOCATION-INPUTS/STATUS.json",
     "fixture_decision": "CURRENT-B3B593-RELEASE/MAIN-STAGING/COLD-RELOCATION-INPUTS/PROBE-DECISION-01.json",
-    "fixture_runs": 0,
+    "fixture_runs": 1,
     "relocation_runs": 0,
-    "space_freed": 0
+    "space_freed": 0,
+    "actual_fixture_acceptance": "CURRENT-B3B593-RELEASE/MAIN-STAGING/COLD-RELOCATION-INPUTS/PROBE-ACTUAL-ACCEPTANCE-01.json",
+    "actual_fixture_peer_sha256": "828ec1d9433dd33f2348bcf3ac283a971c6f53e51112fff2828e954099a84b85"
   }
 }

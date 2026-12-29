@@ -1,0 +1,137 @@
+{
+  "state": "QUALIFIED_ACTUAL_SYNTHETIC_HELPER_AND_FULL_ORIGINAL_CUSTODY_PASS_NOT_ACTUAL_RELOCATION",
+  "decision": "PROBE-DECISION-01.json",
+  "decision_sha256": "2f715a3f7391ab01af4db7b3ed6d60ba6e301ea800f6cfc8f1c34a654ce9feb6",
+  "decision_checkpoint": "f223066ed19413aeb8057489a1c755b1204eeca3",
+  "ledger_comment": 8185286128,
+  "actual_fixture_invocations": 1,
+  "actual_relocation_invocations": 0,
+  "original_exit": 0,
+  "timeout": false,
+  "parent_error": null,
+  "original_stdout": {
+    "bytes": 1690,
+    "sha256": "61c7df89e1643cfa2219b3ad31507eb3f979e13003368e04de2904cac40a843d"
+  },
+  "original_stderr_bytes": 0,
+  "all_nine_groups": "PASS",
+  "forbidden_attempts": [],
+  "profile_restored": true,
+  "custody": {
+    "bytes": 67519,
+    "sha256": "b21e85a21c4d3bc9510f823baea16990fed7b844c5b20a7e4c77f8302b4516a3",
+    "CRC_members": 180,
+    "hash_rows": 179,
+    "manifest_sha256": "fa2c9afc55ac357b66f63811026014c6529925fc86d909a9342ec2be0c9e81fb",
+    "types": {
+      "dir": 73,
+      "file": 105,
+      "symlink": 1
+    }
+  },
+  "Root_receipt_sha256": "4db1c9343f21bc62cfb1d34c1ffdd799aaf062a30257def616dc7cf5fe3968e2",
+  "Root_exporter_receipt_sha256": "02fa99e80ed9daa748fd7ca74cfc0389412993c3a3435c995e6bf177f05c2192",
+  "original_exporter": {
+    "exit": 0,
+    "program_sha256": "7dd09c86b8fdca4057c4e0e75c15ab15bb548b1b041ef1a77700026d1f8f6ad2",
+    "streams": {
+      "stdout": {
+        "bytes": 433,
+        "sha256": "b349d9081937b0cd655f628cf7360f76aff24baf805f72605b37b929ec37ab48"
+      },
+      "stderr": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    "original_files": [
+      {
+        "download_name": "EXIT.json",
+        "original_name": "EXIT.json",
+        "bytes": 338,
+        "sha256": "ded5a361b6346d0230781df0c1b9a7a94af220a1a0425e80fa8f41a502ffe91b"
+      },
+      {
+        "download_name": "RESULT.json",
+        "original_name": "RESULT.json",
+        "bytes": 467,
+        "sha256": "78b8a62f9414380a5befbcea1a540ec265ad7f9d115529baec6a59138e7d2e6c"
+      },
+      {
+        "download_name": "stdout.txt",
+        "original_name": "stdout",
+        "bytes": 433,
+        "sha256": "b349d9081937b0cd655f628cf7360f76aff24baf805f72605b37b929ec37ab48"
+      },
+      {
+        "download_name": "stderr.txt",
+        "original_name": "stderr",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    ]
+  },
+  "non_author_actual_review_sha256": "828ec1d9433dd33f2348bcf3ac283a971c6f53e51112fff2828e954099a84b85",
+  "material_findings": [],
+  "Root_direct_review": "Root verified D exclusive copy/fsync/physical readback, all180 CRC members/all179 typed payload length/hash/Unix modes and exact manifest; read complete non-author report and raw exit/result/exporter controls. Non-author additionally recomputed every9 TAR/copy, retained namespace/link/xattr and14+2 callback journal records. No target rerun.",
+  "gates": {
+    "commands": 12,
+    "original_streams": 24,
+    "all_exits": 0,
+    "all_stderr_bytes": 0,
+    "groups": "Six input-preparation gates + six pre-invocation gates; no post-fixture Main gate in bundle",
+    "meaning": "Four active=false status replies; expected production branch/J HEAD, empty tracked status and fresh remote J twice. Incomplete-lease key absent in these replies is not an explicit false-field observation."
+  },
+  "cases": [
+    {
+      "name": "complete_roundtrip",
+      "proof": "Seven TAR entries/four files1077B; preserved copy exact body/type/uid/gid/mode/ns-mtime, different original/copy inodes; old/quarantine absent;14 before/removed journal entries for all7"
+    },
+    {
+      "name": "occupied",
+      "proof": "Original tree and preserved copy match TAR; occupied/keep remains exact, EEXIST oracle passed"
+    },
+    {
+      "name": "reappeared",
+      "proof": "Replacement foreign payload and full quarantine retained; empty journal/zero removals; copy/TAR intact"
+    },
+    {
+      "name": "parent_replaced",
+      "proof": "Original-parent and moved-parent different inode; replacement foreign payload/quarantine intact; empty journal/zero removals"
+    },
+    {
+      "name": "mutated",
+      "proof": "Quarantine body exact original+changed; preserved copy/TAR original; empty journal and no automatic return"
+    },
+    {
+      "name": "links",
+      "proof": "Only deliberate alias pair shares inode/nlink2; changed item is retained symlink, target sentinel payload untouched; link read as archived bytes only"
+    },
+    {
+      "name": "attributes",
+      "proof": "Only nonempty captured xattr is user.amasi_fixture=owned-test on source file; preserved copy/TAR remain original; exact xattr refusal oracle passed"
+    },
+    {
+      "name": "extra_restore",
+      "proof": "Unexpected restored entry retained; all expected original/copy bodies preserved; copy root mtime deliberately changed by extra entry, not claimed equal"
+    },
+    {
+      "name": "partial",
+      "proof": "Two journal records for first file (before/removed), remaining6 quarantine entries and complete7-entry copy; zero-progress/entered and positive-progress return refusal oracles passed"
+    }
+  ],
+  "limits": [
+    "Former exporter-terminal gap is closed by four separately preserved original files; originals remain outside ZIP. CAPTURE program SHA, exit0, original433B stdout/empty stderr and semantic RESULT bind the same67519B ZIP/180CRC/179rows/typed manifest. No timeout/PID/timing absent from exporter EXIT is inferred.",
+    "Negative cases retain executed expected-error oracles and final files, not individual raw caught exception objects. P06 changed symlink is refused by lstat identity before open, not a separately captured O_NOFOLLOW-on-symlink kernel error.",
+    "Journals are the fixture's fsynced JSONL callback. Actual Carrier.posix_fallocate/pwrite JOURNAL.bin, operator main/failure integration, live decision gates and app-device relocation are not exercised.",
+    "Synthetic one-device tmp7/2-entry cases do not prove original5337-entry tree, current app attributes/free-space/reclaim, current Main post-state, cross-device atomicity or actual archive relocation.",
+    "Python audit/profile and exact reviewed ctypes arguments are not a syscall-wide sandbox or global/future/open-FD writer exclusion. Timings are not performance evidence.",
+    "No source/target/SDK/fixture/exporter/operator/Git/Code/Main/network run or modification by this reviewer; no actual old-leaf removal or publication authority from this review."
+  ],
+  "correction": "The twelve parent commands are preparation plus pre-invocation samples, not post-fixture Main gates. Symlink case refuses at lstat identity, not observed kernel O_NOFOLLOW-on-symlink. JSONL callback journals do not exercise actual Carrier.bin integration.",
+  "browser_transport": "Original exporter folder recovered after Code disconnect. Multi-selection download yielded only CAPTURE.py; originalZIP and four separate existing control files were then individually downloaded. Browser events sometimes returned no path/timed out; actual complete local bytes were found and hashed without repeating the fixture/exporter.",
+  "space_freed": 0,
+  "production_changed": false,
+  "publication_authority": false,
+  "next": "A distinct Root decision, frozen reviewed parent caller, fresh physical D backup/peer check, original live gates and full Source/Main/xattr/resource checks are still required before any actual old-leaf relocation. Main40,079,360B stager policy remains unchanged; #2637 owner publication answer pending."
+}
