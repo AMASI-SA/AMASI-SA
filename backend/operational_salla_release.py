@@ -217,6 +217,12 @@ async def releases(db, owner, locations, evidence):
                 seen[rid] += 1
             else:
                 spent[rid] += int(a["quantity"])
+    if history:
+        from customer_return_restock import EVENT, EVENTS, apply_credits
+        credits = await read(EVENTS, {**scope, "event_type": EVENT, "receipt_id": {"$in": list(ids)}})
+        if len(credits) > 20000:
+            return {}
+        apply_credits(credits, history, spent, seen)
     if not _add_consumed_product_units(consumed_units, owner, rows, ids, evidence, spent, seen):
         return {}
     result = {}
