@@ -1,0 +1,48 @@
+{
+  "state": "STAGER02_QUALIFIED_STATIC_READY_UNRUN_OWNER_D_SPACE_NATIVE_FS_REQUIRED",
+  "A": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
+  "B": "3b593eebec4aa0a82a02992320ff2f053967c40b",
+  "PR": 2637,
+  "code": [
+    {
+      "path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/CURRENT-B3B593-RELEASE/MAIN-STAGING/STAGE-B3B-MAIN-GENERATED-01.py",
+      "bytes": 13691,
+      "sha256": "127361bd2da2e814e7224855dd749b37d1495e844de2b6d87aef00385ca55459"
+    },
+    {
+      "path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/CURRENT-B3B593-RELEASE/MAIN-STAGING/STAGE-B3B-MAIN-GENERATED-02.py",
+      "bytes": 16354,
+      "sha256": "09b1cb479d7516560eb504240f827275fdedf8dc3f43b51737c9fc59421783c9"
+    }
+  ],
+  "stager01": "HOLD/unrun: failed first-preflight raw output would be swallowed before task creation; not Source/Native failure.",
+  "stager02": "Only bounded raw first-refusal/timeout custody changed. Gate bodies, all14 other functions incl main/adopt/space remain inverse-byte/AST exact to01.",
+  "peer_report_sha256": {
+    "stager01_hold": "f16396c15547ef19235bb63abc174565a0809aa616cc089afbad879887f56cb4",
+    "stager02_static": "558728a2577c77c259e1521cce5e07fe88bf7e72104f1c8a2a5df84682a130d9"
+  },
+  "units": "15PASS/0FAIL/ERROR/SKIP, original11 plus4 custody/None-vs-zero/timeout/cap controls; mocked preflight and Windows seams, not actual Linux execution.",
+  "source_targets": [
+    "frontend/build",
+    "frontend/.release/reproducible-build.json",
+    "backend/release_identity.json"
+  ],
+  "selected_files": 395,
+  "selected_bytes": 12403210,
+  "tracked_intent_written": false,
+  "space": {
+    "policy": "Independent conservative24MiB stager floor, not AGENTS/originalguard rule",
+    "required_free_at4KiB": 40079360,
+    "old_point_in_time_free": 35217408,
+    "old_snapshot_fits": false,
+    "no_gate_lowering_or_cleanup": true
+  },
+  "execution": {
+    "uploaded": false,
+    "execute_invocations": 0,
+    "owner_answer_received": false,
+    "actual_D": null,
+    "original_materialize_verify_prepare": "NOT_RUN"
+  },
+  "next_safe_action": "Independently review a tiny actual Linux FS-only probe on owned/tmp fixtures for renameat2/extraction/modes, with original Main inactive/J gate before any rehearsal/upload. No main/preflight/execute by probe. Owner approval+normalmergeD/fresh Main+source+space gates and original downstream APIs remain mandatory."
+}

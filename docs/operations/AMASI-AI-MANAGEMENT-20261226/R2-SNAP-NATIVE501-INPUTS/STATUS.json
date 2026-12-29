@@ -1,0 +1,69 @@
+{
+  "state": "SEPARATE_R2_PATCH_UNIT_AND_STATIC_QUALIFIED_NATIVE_CI_PREPARATION_ONLY",
+  "base_B": "3b593eebec4aa0a82a02992320ff2f053967c40b",
+  "base_marketing_blob": "459172d2e124d60bbefe5ea38279ce01549c8a88",
+  "runtime_candidate_sha256": "668a91eb817093f18c0c019b58ad846f1a93459d4ee85b711e06b320ff49f437",
+  "files": [
+    {
+      "path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/R2-SNAP-NATIVE501-INPUTS/FINAL-UNIT-01.patch",
+      "bytes": 9965,
+      "sha256": "f0968e70223f5c5fce48417d2563eaf143da6a86be8fd66e72c8919087681a4f"
+    },
+    {
+      "path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/R2-SNAP-NATIVE501-INPUTS/PRODUCT-DELTA-01.patch",
+      "bytes": 1017,
+      "sha256": "dc33b3410a93ca1557d878d4a52272c89e1901508ada071b2aa174994b84f79b"
+    },
+    {
+      "path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/R2-SNAP-NATIVE501-INPUTS/FINAL-NATIVE-02.patch",
+      "bytes": 16639,
+      "sha256": "651f4413da5f1f7ac209786a3d402ea62d6197ac009293078fe259b94753d8b8"
+    },
+    {
+      "path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/R2-SNAP-NATIVE501-INPUTS/TESTS-NATIVE-02.py",
+      "bytes": 61128,
+      "sha256": "d28a3cddb9a054d67320990d4ac1febfb9bad17cebba892c7ae151cea27ba59a"
+    }
+  ],
+  "peer_report_sha256": {
+    "R2_author": "579f3a0a5115e5830a766eec04b8b62023e69c7d567977f5398903f381367aab",
+    "R2_independent": "2d9b6c0f16228dcf575dfdbfe22cdef567ae00ec14dd7bc02cf6c2da03830225"
+  },
+  "behavior": "Seven inserted lines use the existing globally bounded cursor only for Snapchat with actual DecisionDatabase and active transaction. Original owner/account/active/hierarchy/projection and all other/raw/no-transaction500 paths unchanged. Snapshot guarantee comes from unchanged native caller; a fake flag does not prove native Mongo.",
+  "unit_evidence": {
+    "genuine_RED03": "1FAIL/1PASS on oldB runtime; two initial NUL/socketpair setup refusals separately preserved, not productRED",
+    "same_inputs_GREEN01": "2PASS",
+    "full_original_and_10_new": "65PASS/3nativeMongoSKIP/0FAIL/ERROR",
+    "environment": "WindowsPython3.13.15/pytest9.0.3/pytestasyncio1.5.0/PyMongo4.20.3; no CI/Linux/native acceptance",
+    "raw131965_zip_sha256": "067996c2c03afd690d94a0bd8d7de8d6b02eabd3a3548381c63be9a886782057",
+    "CRC_members": 57,
+    "hash_rows": 56
+  },
+  "preserved_limits": [
+    "Existing16MiBBSON/20krows/15s reader gates and finally-close, not a hard RAM/wire/realtime reservation.",
+    "Response still previews100/configured limits only and completefalse; missing/unknown spend remains null, no commitment or lag evidence, no guaranteed SAR15000 hard cap/admission/activation.",
+    "A sufficiently large catalogue can now reach global capacity refusal; full catalogue UI/coverage is not proved by this slice."
+  ],
+  "native_successor02": {
+    "test_only_append": "ONE new native501 public-caller test; full candidate source packet pinned above. Original unit patch/report remain immutable.",
+    "new_case": "test_snap_budget_501_native_snapshot_via_public_caller",
+    "native1_case_actual_execution": "NOT_RUN",
+    "prior3Native": "Adjacent compatibility only; did not cover new501 branch.",
+    "actual_future_subject": "Exact baseB + pinned test overlay and seven-line product delta, not unmodifiedB or current deployment."
+  },
+  "local_resource_observation": {
+    "source": "Parsed visible Root PowerShell tool result only; not raw byte-exact OS archive or global installed-software inventory.",
+    "free_RAM_bytes": 1148653568,
+    "minimum_conservative_test_RAM_bytes": 2147483648,
+    "local_native_started": false,
+    "floor_lowered": false,
+    "C_free_bytes": 510246912,
+    "D_free_bytes": 309426528256,
+    "mongod_on_PATH_or_standard_ProgramFiles_candidates": false
+  },
+  "CI_preparation": "R11 privately preparing branch/path-gated minimal Python3.11 workflow/driver, exact packet+subject checkouts, reused Mongo8.0.26 loopback replica, ownership/URI/RAM/timeout/cleanup receipts, expected intended NativeRED then full69-case GREEN with all4native and0skip. No CI workflow pushed/run yet; independent review required.",
+  "frozen_current_release_A_B_changed": false,
+  "owner2637_question_answer_received": false,
+  "production_changed": false,
+  "next_safe_action": "Review native test addendum and exact CI workflow/driver, push only task-scoped test workflow after review and collect actual native results. Do not borrow unit/static evidence as native/production or alter current2637 A/B. Integrate any final R2 source later onto actual approved production ancestry before a new governed release."
+}

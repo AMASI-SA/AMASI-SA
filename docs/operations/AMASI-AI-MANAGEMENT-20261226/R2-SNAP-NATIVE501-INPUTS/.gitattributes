@@ -1,0 +1,3 @@
+# Unified-diff context markers on blank lines are significant artifact bytes.
+# Keep exact reviewed patch bytes; ordinary source whitespace checks still apply.
+*.patch -whitespace

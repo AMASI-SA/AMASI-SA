@@ -1,0 +1,165 @@
+--- a/backend/mezan_mcp/ads_decision_marketing.py
++++ b/backend/mezan_mcp/ads_decision_marketing.py
+@@ -198,6 +198,13 @@
+ 
+     async def catalogue_rows(collection, query, platform, account_id):
+         cursor = db[collection].find({"user_id": owner, **(query or {})}, COLLECTION_PROJECTIONS[collection])
++        from .ads_decision_sources import DecisionDatabase, MAX_ROWS as READ_MAX_ROWS
++        if (platform == "snapchat" and isinstance(db, DecisionDatabase)
++                and getattr(db.session, "in_transaction", False) is True):
++            # The existing snapshot cursor accounts every batch against the
++            # shared byte/row/deadline budget and closes on refusal. A raw or
++            # nontransactional caller retains the conservative 500-row path.
++            return [row async for row in cursor.limit(READ_MAX_ROWS + 1)]
+         rows = await cursor.limit(501).to_list(length=501)
+         if len(rows) > 500:
+             missing.append({"platform": platform, "account_id": account_id,
+--- a/backend/tests/test_mezan_mcp_ads_decision_marketing.py
++++ b/backend/tests/test_mezan_mcp_ads_decision_marketing.py
+@@ -849,3 +849,146 @@
+     assert row["profit_after_advertising_sar"] is None
+     assert row["spend_sar"] == 30 and row["platform_attribution"]["complete"] is True
+     assert row["complete"] is False and row["profitability_status"] == "unknown"
++
++
++# Pure regression: synthetic saved catalogues; no DB client or provider calls.
++def _synthetic_budget_catalogue(count=501):
++    return [{"ad_account_id": "synthetic-snap-account", "entity_type": "campaign",
++             "external_id": "synthetic-campaign-" + str(i), "active": True,
++             "status": "ACTIVE", "updated_at": NOW,
++             "raw": {"daily_budget_micro": 1000000}} for i in range(count)]
++
++
++@pytest.mark.asyncio
++async def test_snap_budget_501_uses_existing_snapshot_read_budget():
++    from types import SimpleNamespace
++    from mezan_mcp.ads_decision_sources import DecisionDatabase
++    from mezan_mcp.ads_decision_marketing import _budget_observations, SNAP_ENTITIES
++    session = SimpleNamespace(in_transaction=True)
++    raw = SnapshotDB(session, mezan_snapchat_entity_facts_v2=_synthetic_budget_catalogue())
++    db = DecisionDatabase(raw, "owner", session=session)
++    result = await _budget_observations(db, "owner",
++        {("snapchat", "synthetic-snap-account"): account("snapchat_ads", "synthetic-snap-account")},
++        {}, NOW, SCOPES)
++    assert not any(gap["reason"] == "saved_budget_catalogue_capacity" for gap in result["gaps"])
++    assert db.evidence[SNAP_ENTITIES]["records_read"] == 501
++    assert len(result["items"]) == 100 and result["complete"] is False
++    assert all(item["configured_limit_only"] and item["authority_eligible"] is False for item in result["items"])
++    assert raw.closed == len(raw.sessions) == 1
++
++
++@pytest.mark.asyncio
++async def test_snap_budget_501_without_guard_keeps_original_capacity_refusal():
++    from mezan_mcp.ads_decision_marketing import _budget_observations
++    raw = DB(mezan_snapchat_entity_facts_v2=_synthetic_budget_catalogue())
++    result = await _budget_observations(raw, "owner",
++        {("snapchat", "synthetic-snap-account"): account("snapchat_ads", "synthetic-snap-account")},
++        {}, NOW, SCOPES)
++    assert any(gap["reason"] == "saved_budget_catalogue_capacity" and gap["source_limit"] == 500
++               and gap["observed_rows"] == 501 for gap in result["gaps"])
++    assert len(result["items"]) == 100 and result["complete"] is False
++
++
++@pytest.mark.asyncio
++@pytest.mark.parametrize("active", [None, False])
++async def test_snap_budget_guard_without_active_transaction_keeps_500(active):
++    from types import SimpleNamespace
++    from mezan_mcp.ads_decision_sources import DecisionDatabase
++    from mezan_mcp.ads_decision_marketing import _budget_observations
++    session = None if active is None else SimpleNamespace(in_transaction=active)
++    raw = SnapshotDB(session, mezan_snapchat_entity_facts_v2=_synthetic_budget_catalogue())
++    result = await _budget_observations(DecisionDatabase(raw, "owner", session=session), "owner",
++        {("snapchat", "synthetic-snap-account"): account("snapchat_ads", "synthetic-snap-account")},
++        {}, NOW, SCOPES)
++    assert any(g["reason"] == "saved_budget_catalogue_capacity" and g["source_limit"] == 500 for g in result["gaps"])
++    assert result["complete"] is False and raw.closed == 1
++
++
++@pytest.mark.asyncio
++async def test_snap_budget_extended_catalogue_preserves_missing_tail_metadata():
++    from types import SimpleNamespace
++    from mezan_mcp.ads_decision_sources import DecisionDatabase
++    from mezan_mcp.ads_decision_marketing import _budget_observations
++    rows = _synthetic_budget_catalogue(); rows[-1]["raw"] = {}
++    session = SimpleNamespace(in_transaction=True)
++    raw = SnapshotDB(session, mezan_snapchat_entity_facts_v2=rows)
++    result = await _budget_observations(DecisionDatabase(raw, "owner", session=session), "owner",
++        {("snapchat", "synthetic-snap-account"): account("snapchat_ads", "synthetic-snap-account")},
++        {}, NOW, SCOPES)
++    assert any(g["reason"] == "saved_native_budget_value_unproven" for g in result["gaps"])
++    assert result["complete"] is False and len(result["items"]) == 100
++
++
++@pytest.mark.asyncio
++async def test_snap_budget_existing_owner_account_active_hierarchy_filters_remain():
++    from types import SimpleNamespace
++    from mezan_mcp.ads_decision_sources import DecisionDatabase
++    from mezan_mcp.ads_decision_marketing import _budget_observations, SNAP_ENTITIES
++    rows = _synthetic_budget_catalogue()
++    rows += [{**rows[0], "user_id": "synthetic-other-owner"},
++             {**rows[0], "ad_account_id": "synthetic-other-account"},
++             {**rows[0], "entity_type": "ad"}, {**rows[0], "active": False}]
++    session = SimpleNamespace(in_transaction=True)
++    raw = SnapshotDB(session, mezan_snapchat_entity_facts_v2=rows)
++    db = DecisionDatabase(raw, "owner", session=session)
++    result = await _budget_observations(db, "owner",
++        {("snapchat", "synthetic-snap-account"): account("snapchat_ads", "synthetic-snap-account")},
++        {}, NOW, SCOPES)
++    assert db.evidence[SNAP_ENTITIES]["records_read"] == 501
++    query = raw.reads[0][1]
++    assert query["user_id"] == "owner" and query["active"] is True
++    assert query["entity_type"] == {"$in": ["campaign", "ad_squad"]}
++    assert not any(g["reason"] == "saved_budget_catalogue_capacity" for g in result["gaps"])
++
++
++@pytest.mark.asyncio
++@pytest.mark.parametrize("resource", ["rows", "bytes", "time"])
++async def test_snap_budget_extended_catalogue_never_resets_global_budget(resource, monkeypatch):
++    from types import SimpleNamespace
++    from fastapi import HTTPException
++    from mezan_mcp import ads_decision_sources as source
++    from mezan_mcp.ads_decision_marketing import _budget_observations
++    assert (source.MAX_ROWS, source.MAX_BYTES, source.MAX_SECONDS) == (20000, 16 * 1024 * 1024, 15)
++    clock = [100]
++    if resource == "time":
++        monkeypatch.setattr(source, "time", SimpleNamespace(monotonic=lambda: clock[0]))
++        original = SnapshotCursor.to_list
++        async def delayed(self, length):
++            rows = await original(self, length); clock[0] = 116; return rows
++        monkeypatch.setattr(SnapshotCursor, "to_list", delayed)
++    session = SimpleNamespace(in_transaction=True)
++    raw = SnapshotDB(session, mezan_snapchat_entity_facts_v2=_synthetic_budget_catalogue())
++    db = source.DecisionDatabase(raw, "owner", session=session)
++    if resource == "rows": db.consume("prior_saved_hour_read", [{} for _ in range(source.MAX_ROWS - 400)])
++    if resource == "bytes": db.consume("prior_saved_hour_read", [{"padding": "x" * (source.MAX_BYTES - 4096)}])
++    with pytest.raises(HTTPException) as caught:
++        await _budget_observations(db, "owner",
++            {("snapchat", "synthetic-snap-account"): account("snapchat_ads", "synthetic-snap-account")},
++            {}, NOW, SCOPES)
++    assert caught.value.status_code == 503
++    assert caught.value.detail["code"] == "finance_mcp_decision_" + ("read_timeout" if resource == "time" else "source_capacity")
++    assert raw.closed == 1
++
++
++@pytest.mark.asyncio
++async def test_snap_budget_extended_catalogue_does_not_certify_spend_or_other_accounts():
++    from types import SimpleNamespace
++    from mezan_mcp.ads_decision_sources import DecisionDatabase
++    session = SimpleNamespace(in_transaction=True)
++    raw = SnapshotDB(session,
++        mezan_integration_accounts_v2=[account("snapchat_ads", "synthetic-snap-account"), account("meta_ads", "synthetic-meta-account")],
++        mezan_snapchat_entity_facts_v2=_synthetic_budget_catalogue(),
++        mezan_meta_campaign_performance_daily_v2=[{"ad_account_id": "synthetic-meta-account",
++            "campaign_id": "synthetic-meta-campaign", "date": NOW.date().isoformat(),
++            "daily_budget_native": 1, "status": "ACTIVE", "observed_at": NOW}])
++    db = DecisionDatabase(raw, "owner", session=session)
++    result = await budget_monitor(db, "owner", PERIOD, scopes=SCOPES)
++    assert result["complete"] is False and result["unknown_is_zero"] is False
++    assert result["total_spend_sar"] is None and result["remaining_sar"] is None
++    assert result["automatic_spend_enforcement"] is False
++    parts = [part for platform in result["platforms"] for part in platform["accounts"]]
++    assert {p["account_id"] for p in parts} == {"synthetic-snap-account", "synthetic-meta-account"}
++    assert all(p["complete"] is False and p["spend_sar"] is None for p in parts)
++    assert db.evidence["mezan_meta_campaign_performance_daily_v2"]["records_read"] == 1
++    assert result["budgets"]["complete"] is False and len(result["budgets"]["items"]) == 100
++    assert "nested_and_lifetime_limits_not_added" in result["budgets"]["aggregation"]
