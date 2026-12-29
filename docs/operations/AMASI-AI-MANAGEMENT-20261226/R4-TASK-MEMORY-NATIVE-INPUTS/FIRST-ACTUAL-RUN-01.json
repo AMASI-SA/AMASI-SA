@@ -1,0 +1,25 @@
+{
+  "state": "FIRST_ACTUAL_CI_RUN_FAILURE_ORIGINAL_ARTIFACT_AND_DIAGNOSIS_PENDING_NO_RERUN",
+  "code_sha": "c1e87b1878482c4d93c26589ab23f1bca3521a09",
+  "branch": "codex/amasi-r4-task-memory-native-ci-20261229",
+  "run_id": 52538727911,
+  "run_attempt": 1,
+  "event": "push",
+  "job_id": 162550649447,
+  "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52538727911",
+  "conclusion": "failure",
+  "steps": "Both checkout and exact dependency install passed; target capture step failed; final owned cleanup and artifact upload passed.",
+  "artifact": {
+    "id": 18152715647,
+    "bytes": 223930,
+    "sha256": "273158ee00499d4bce55b66586be4de91d83bb3e9523669323300bfada97332a",
+    "expired_at_observation": false
+  },
+  "remote_ref_verified": true,
+  "original_job_and_artifact_metadata_observed": true,
+  "diagnosis": "R11 reading original artifact/logs independently; no native case outcome or source cause inferred from a failed step alone.",
+  "next": "Save original artifact/CI logs privately, verify full raw XML/phases/origins/database cleanup, diagnose first failure before any proposed source/harness repair. No rerun merely to get green.",
+  "prior_81P61SKIP_preserved": true,
+  "runtime_integrated": false,
+  "production_changed": false
+}

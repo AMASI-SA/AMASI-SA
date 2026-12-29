@@ -1,0 +1,40 @@
+{
+  "state": "ROOT_AUTHORIZES_ONE_FIXED_ORIGINAL_DATA_EXPORT_AFTER_PUSH_READBACK_LEDGER_UPLOAD_HASH_NOT_RUN",
+  "exporter": {
+    "path": "CAPTURE-RELOCATION-ACTUAL-01.py",
+    "bytes": 22768,
+    "sha256": "06202c36f9c07b32c4e051d6a96bddcbaf5eb7a8cc9189d57115fc4033b70c36"
+  },
+  "non_author_static_peer_sha256": "df90f5ef30ddd07e875257c42e08af4be74fee323b4e1d238c2516d1db4094db",
+  "findings": [],
+  "Root_review": "Read complete exporter/contract and complete non-author report, plus exact producer delete_lines/command schema. Fixed original outer8/parent44/carrier10, seven selected pinned inputs and full5337 restored-copy bodies/stat/xattrs. No target/parent/gates/Source/SDK import or execution; only new owned tmp ZIP/RESULT and standard streams.",
+  "actual_relocation_observation": "RELOCATION-ACTUAL-OBSERVATION-01.json",
+  "one_export_argv": [
+    "python3",
+    "-B",
+    "/tmp/amasi-relocation-input-hgqlvrcn/CAPTURE-RELOCATION-ACTUAL-01.py",
+    "--export"
+  ],
+  "Root_conditions": [
+    "Read back this pushed decision/ref and ledger, upload exact file once to existing private tmp carrier, verify owned/regular/singlelink bytes/hash before one invocation.",
+    "Retain original exporter stdout/stderr before Popen and direct OSexit/timeout/error separately. No retry/cleanup/subject rerun on unexpected failure.",
+    "Complete typed manifest/CRC/hashes/modes, all source re-inventory and exporter closure then physical D custody and independent actual review required."
+  ],
+  "limits": [
+    "No exporter/target/parent/helper/Source/SDK or POSIX/runtime test execution by reviewer; only local reads/hash/stdlib AST and own D report writes. All actual export outcomes remain NOT_REVIEWED until Root supplies original files.",
+    "Root UI original target0 and marker are references at this stage, not independently read raw completion/custody. Separate outer own OS exit is not in the outer02 design; exporter correctly preserves that distinction.",
+    "Original source/current Main state, global/descendant/future-writer settlement, no-in-use and current app space are not established. Raw free-space sample shortfall is original-only and cannot lower the Main stager floor.",
+    "Code validates target gate record exits/full encoded streams; independent actual review must still assess each raw original command/output, not treat exporter summary as a release gate.",
+    "Caps bound declared payload/archive/entry sizes, not hard RSS/time. Exact explicit write callsites are statically fenced; this is not a syscall-wide sandbox or writer-exclusion guarantee.",
+    "All errors retain originals and any partial new output; Root must retain exporter raw stdout/stderr/OS exit/RESULT. No retry or acceptance from ZIP existence alone."
+  ],
+  "specific_qualifications": [
+    "Outer EXIT proves direct parent wait, not independently captured outer own OSexit.",
+    "Directory actual size/inode/dev/ctime are evidence, not cross-filesystem preservation guarantees.",
+    "Original sample39,895,040B is184,320B below40,079,360B; no fresh capacity or Main adoption authorization.",
+    "This exports existing originals only. No further old-cache mutation, metadata offload, lease, publish, business write or activation authorized."
+  ],
+  "exporter_invocations": 0,
+  "original_relocation_invocations": 1,
+  "publication_authority": false
+}

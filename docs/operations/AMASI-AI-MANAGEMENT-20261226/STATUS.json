@@ -2387,7 +2387,7 @@
     }
   },
   "current_blockers": [
-    "Exact #2637 owner publication answer pending. One old-cache relocation/target0 observed; raw D custody/actual review pending, no replay. Last appfree39,895,040B remains184,320B below unchanged Main40,079,360B threshold. Exact R4 native compatibility CI commit c1e87… locally prepared/static-reviewed for142cases/61Mongo-dependent, not yet pushed/run; R2/R6/R4 future runtime inputs remain unintegrated.",
+    "Exact #2637 owner publication answer pending. Old-cache actual target0 observed once; reviewed fixed original exporter frozen for one data-only capture, full D/peer acceptance pending, no relocation replay. Last appfree39,895,040B remains184,320B below unchanged Main40,079,360B. First R4 compatibility CI run52538727911/attempt1 failed; original artifact saved by GitHub and under independent diagnosis, no cause/native-count inference or rerun. Future R2/R6/R4 runtime inputs unintegrated.",
     "Complete financial cost/profit coverage, physical quantities/valuation, production cold-read under2s and actual combined15000SAR delivery protection remain unproven.",
     "Frozen current A/B/#2637 are prepared; separate owner approval and actualD/source/space gates remain required. R2/R6 future runtime patches are not integrated. Advertising/worker/memory activation stays outside the current release."
   ],
@@ -9774,8 +9774,9 @@
       "record": "R4-TASK-MEMORY-NATIVE-INPUTS/STATUS.json",
       "branch": "codex/amasi-r4-task-memory-native-ci-20261229",
       "commit": "c1e87b1878482c4d93c26589ab23f1bca3521a09",
-      "actual_run": null,
-      "runtime_integrated": false
+      "actual_run": 52538727911,
+      "runtime_integrated": false,
+      "state": "FIRST_ACTUAL_CI_RUN_FAILURE_ORIGINAL_ARTIFACT_AND_DIAGNOSIS_PENDING_NO_RERUN"
     }
   },
   "latest_independent_acceptance_31": {
@@ -9802,6 +9803,7 @@
     "raw_D_custody_and_peer": "PENDING",
     "retry_allowed": false,
     "old_own_cache_filesystem_changed": true,
-    "governed_production_runtime_changed": false
+    "governed_production_runtime_changed": false,
+    "original_export_decision": "CURRENT-B3B593-RELEASE/MAIN-STAGING/COLD-RELOCATION-INPUTS/ORIGINAL-EXPORT-DECISION-01.json"
   }
 }

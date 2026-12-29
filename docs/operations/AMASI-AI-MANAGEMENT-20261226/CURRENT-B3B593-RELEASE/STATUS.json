@@ -585,8 +585,9 @@
       "record": "R4-TASK-MEMORY-NATIVE-INPUTS/STATUS.json",
       "branch": "codex/amasi-r4-task-memory-native-ci-20261229",
       "commit": "c1e87b1878482c4d93c26589ab23f1bca3521a09",
-      "actual_run": null,
-      "runtime_integrated": false
+      "actual_run": 52538727911,
+      "runtime_integrated": false,
+      "state": "FIRST_ACTUAL_CI_RUN_FAILURE_ORIGINAL_ARTIFACT_AND_DIAGNOSIS_PENDING_NO_RERUN"
     }
   },
   "latest_independent_acceptance_31": {
@@ -613,6 +614,7 @@
     "raw_D_custody_and_peer": "PENDING",
     "retry_allowed": false,
     "old_own_cache_filesystem_changed": true,
-    "governed_production_runtime_changed": false
+    "governed_production_runtime_changed": false,
+    "original_export_decision": "CURRENT-B3B593-RELEASE/MAIN-STAGING/COLD-RELOCATION-INPUTS/ORIGINAL-EXPORT-DECISION-01.json"
   }
 }

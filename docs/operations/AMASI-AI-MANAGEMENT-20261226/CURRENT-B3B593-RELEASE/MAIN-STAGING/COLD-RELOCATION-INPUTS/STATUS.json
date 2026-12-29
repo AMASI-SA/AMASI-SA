@@ -21,12 +21,19 @@
   "fixture_runs": 1,
   "actual_relocation_runs": 1,
   "space_freed": null,
-  "next": "Preserve/export existing originals and full restored-copy/control data without rerunning target. Independent actual review first; then assess smallest safe artifact offload for remaining space. Never lower Main threshold or clear/reuse decision marker. No lease, prepare, publish, activation or business write.",
+  "next": "One fixed existing-original data export after pushed/read/logged decision and exact upload check. No relocation replay/offload/stager/release. D+actual peer acceptance next.",
   "actual_acceptance": "PROBE-ACTUAL-ACCEPTANCE-01.json",
   "actual_relocation_authorization": "ACTUAL-RELOCATION-AUTHORIZATION-01.json",
   "actual_decision_sha256": "0c12dcf38a5306b0b25957e21bed4fe246d63d93505b0c061cd3524a8e0b7b49",
   "actual_observation": "RELOCATION-ACTUAL-OBSERVATION-01.json",
   "observed_app_free_after": 39895040,
   "observed_Main_stager_shortfall": 184320,
-  "retry_allowed": false
+  "retry_allowed": false,
+  "actual_original_export": {
+    "decision": "ORIGINAL-EXPORT-DECISION-01.json",
+    "source": "CAPTURE-RELOCATION-ACTUAL-01.py",
+    "source_sha256": "06202c36f9c07b32c4e051d6a96bddcbaf5eb7a8cc9189d57115fc4033b70c36",
+    "runs": 0,
+    "Root_only": true
+  }
 }
