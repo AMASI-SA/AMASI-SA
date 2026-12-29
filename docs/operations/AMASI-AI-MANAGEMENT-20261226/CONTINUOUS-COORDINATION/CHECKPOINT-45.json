@@ -1,0 +1,346 @@
+{
+  "state": "REVIEWED_F166_NON_RELEASE_INTEGRATION_SOURCE_READY_FOR_FIRST_CI",
+  "parent_Root_checkpoint": "dffbcdcfdb91d1823b95e69887067ad81d398ad0",
+  "branch": "codex/mezan-ads-readonly-20261226",
+  "current_Git_production_at_Source_creation": "8657995ec31d4a88ffa5ecc6c1547c5a2611be5d",
+  "fresh_origin_at_checkpoint": "8657995ec31d4a88ffa5ecc6c1547c5a2611be5d",
+  "source_A": "f166a1adb13d8ae2c99cf3ce4be5342a8fe95266",
+  "source_tree": "9ccd8e06358ab6104e8c59a8d394b3136f228ef1",
+  "source_backend_tree": "e079037fee3292c3dc1d58d4617c3e242e442f17",
+  "source_sole_parent": "8657995ec31d4a88ffa5ecc6c1547c5a2611be5d",
+  "source_branch": "codex/amasi-finance-current-integration-ci-20261230",
+  "kind": "NON_RELEASE_INTEGRATION_WIP",
+  "source_pushed_before_this_checkpoint": false,
+  "new_intent_B": null,
+  "Source_CI_started": false,
+  "publication_authority": false,
+  "source_inputs": [
+    {
+      "path": ".github/workflows/g47-focused-integration.yml",
+      "operation": "modify",
+      "record": [
+        "100644",
+        "blob",
+        "dcde0929bb5c55d08f348264cdaa4218e4f3f594"
+      ],
+      "bytes": 24202,
+      "sha256": "32b00910b3daabac428949482b70033fc03cfb950ca667b20f2b047433497345"
+    },
+    {
+      "path": ".github/workflows/operational-balance-web.yml",
+      "operation": "modify",
+      "record": [
+        "100644",
+        "blob",
+        "3622dd882f99624058881e17c3347890e8be9afe"
+      ],
+      "bytes": 47229,
+      "sha256": "df90222c5c6fa057c80c7e955e1148bcae81b0d915b1ecb03e0b8611cb8bfb40"
+    },
+    {
+      "path": ".github/workflows/review-completion-resumable.yml",
+      "operation": "modify",
+      "record": [
+        "100644",
+        "blob",
+        "3d197ff2c197e04092edb128dfa2f4356233b8aa"
+      ],
+      "bytes": 27543,
+      "sha256": "1a397caeff388e3daa55131be6c9c1b40345c98cbd5ed0452581a3600c6a893b"
+    },
+    {
+      "path": "backend/accounting_atomic.py",
+      "operation": "modify",
+      "record": [
+        "100644",
+        "blob",
+        "7baff8a48138fe8567e001179388ec48403241a4"
+      ],
+      "bytes": 7362,
+      "sha256": "899459a6553e2bc26547b8de8c1009197f37f8bb50f15714b03f7c47d741c389"
+    },
+    {
+      "path": "backend/mezan_mcp/ai_ads_authority.py",
+      "operation": "modify",
+      "record": [
+        "100644",
+        "blob",
+        "c4bd713ba223c14d0a8ce8a49ae04529c879e698"
+      ],
+      "bytes": 44473,
+      "sha256": "461d43ff7de60faee138d698dc9a9a03ca129ef1b4832377ffb4cae2d9e3f929"
+    },
+    {
+      "path": "backend/mezan_mcp/inventory_evidence_read.py",
+      "operation": "add",
+      "record": [
+        "100644",
+        "blob",
+        "03efe03cda2725f8483192e706df166471de3d6a"
+      ],
+      "bytes": 23793,
+      "sha256": "07ecfe09a96929623e8233ec61762cdac65e8f0c9dc1fee8669b14673220e93b"
+    },
+    {
+      "path": "backend/mezan_mcp/inventory_read.py",
+      "operation": "modify",
+      "record": [
+        "100644",
+        "blob",
+        "696198ac890644bc71ee40d702391ac4f948e06d"
+      ],
+      "bytes": 25900,
+      "sha256": "b95d89a06e979282ef44f79af5c4e7bcce4e6010c0b528e6e20b8d7c035ef99a"
+    },
+    {
+      "path": "backend/mongo_transaction_retry.py",
+      "operation": "add",
+      "record": [
+        "100644",
+        "blob",
+        "94cba8cc08bf36f1ef279a8c8ccdaad51c2ce043"
+      ],
+      "bytes": 1255,
+      "sha256": "9b43ffb300a72094a351e3ca8fca8b81243efce3a2a4586672d17bd72ba3a50a"
+    },
+    {
+      "path": "backend/operational_atomic.py",
+      "operation": "modify",
+      "record": [
+        "100644",
+        "blob",
+        "7fe2bb51dcf9976491e8a15b7caf984d6f01db58"
+      ],
+      "bytes": 62933,
+      "sha256": "aa31113e510b36982e8f46ed9019e300f62306f6d0876e318088396a366c86ea"
+    },
+    {
+      "path": "backend/preparation_assignment_v2.py",
+      "operation": "modify",
+      "record": [
+        "100644",
+        "blob",
+        "c1ab1d5c33e6afeae8050087a21644b0af6fc705"
+      ],
+      "bytes": 39416,
+      "sha256": "7fe7be25dd559bcb653b4c337adf835db6f66c0814495693695934a5ef3234f7"
+    },
+    {
+      "path": "backend/preparation_piece_line_services.py",
+      "operation": "modify",
+      "record": [
+        "100644",
+        "blob",
+        "db5f62faa814c5e7af11df38c5b3a3458fb3034d"
+      ],
+      "bytes": 12379,
+      "sha256": "565eb7c861855e347743ccbc0bb937fc7b8fcd76e306e4420ec94f69c0297205"
+    },
+    {
+      "path": "backend/preparation_piece_operations.py",
+      "operation": "modify",
+      "record": [
+        "100644",
+        "blob",
+        "343e139c7a9b777d40243f816f05f09b0508c75b"
+      ],
+      "bytes": 222080,
+      "sha256": "20f77e0afb307da74b132ee4a39c289e6126128d9b6c2f5634b2246f7a2634d4"
+    },
+    {
+      "path": "backend/tests/test_customer_return_restock.py",
+      "operation": "modify",
+      "record": [
+        "100644",
+        "blob",
+        "6a9305f1fd205dc4d088e41708910a168f25cc4a"
+      ],
+      "bytes": 20060,
+      "sha256": "c427627cb77f549c3c3c32328dd5928116cb3bc5d88bff6a776f4f1057b5cc2d"
+    },
+    {
+      "path": "backend/tests/test_g47_operational_boundary.py",
+      "operation": "modify",
+      "record": [
+        "100644",
+        "blob",
+        "1a9c202edd58fb81819c72e31504bbd1f8e8d691"
+      ],
+      "bytes": 36489,
+      "sha256": "98cea113e7ac61b76c890962150c4707f151240b47f1344c8127574ec8f876d5"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_ads_authority.py",
+      "operation": "modify",
+      "record": [
+        "100644",
+        "blob",
+        "a896a5dd2d632bed9c9d6fd89188f207ca91b0fb"
+      ],
+      "bytes": 45491,
+      "sha256": "22a894aa756a878e4b1aa17e83d72fb46676940b2d65e1778b4da15d5f8a14e6"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_inventory_snapshot.py",
+      "operation": "modify",
+      "record": [
+        "100644",
+        "blob",
+        "fb17b0049046e049d94b90b01bb66aa678bf5b61"
+      ],
+      "bytes": 37045,
+      "sha256": "664c50cd44b14de86a4ffb9110b10cf2577097d27fe483b91cebf5e4fe811e95"
+    },
+    {
+      "path": "backend/tests/test_paid_bundle_files.py",
+      "operation": "modify",
+      "record": [
+        "100644",
+        "blob",
+        "daaabe190a45792adb9b4a0b77dd7819bb1e090d"
+      ],
+      "bytes": 45319,
+      "sha256": "b33e79d93086a70d50af1305557546bf1b4eb05bc20f1d43398b7772222b8b3c"
+    },
+    {
+      "path": "backend/tests/test_preparation_assignment_v2.py",
+      "operation": "modify",
+      "record": [
+        "100644",
+        "blob",
+        "adad2bfaa50ffa89d5d8391ff4d59651307b66cf"
+      ],
+      "bytes": 40649,
+      "sha256": "5815d510f8fe82cb17e8a1664ebcaa59b41f14f834729730b7962e3192cb3c71"
+    },
+    {
+      "path": "backend/tests/test_preparation_freeform_service_bindings.py",
+      "operation": "add",
+      "record": [
+        "100644",
+        "blob",
+        "9eb399f21dbcc616493c17b3d023769f8edb1796"
+      ],
+      "bytes": 6693,
+      "sha256": "29af75370b74af344148fcc0ed6b47efa9a1aaede6b2bec8efeeba6a45b01345"
+    },
+    {
+      "path": "docs/operations/PREPARATION-FREEFORM-SERVICE-RECOVERY-20261229/STATUS.json",
+      "operation": "add",
+      "record": [
+        "100644",
+        "blob",
+        "bcc3a2dba4fd84e9696d108f86e7c50c52a7b985"
+      ],
+      "bytes": 4922,
+      "sha256": "c5f6f3dc87c1f9425ee03859a2bae7c2fb378e73edfb1132ba8eb9b914fd48df"
+    }
+  ],
+  "preservation": {
+    "whole_tree_records": 7729,
+    "changed_paths": 20,
+    "added": 4,
+    "modified": 16,
+    "other_current_records_exact": 7709,
+    "current_intent": [
+      "100644",
+      "blob",
+      "f2d10cae5cb83034ae848bf00bbd4e2b13f005b7"
+    ],
+    "actual_intent_full_history_empty": true,
+    "old_Source_refs_and_outcomes_preserved": true
+  },
+  "actual_change": {
+    "operational_runtime": {
+      "bytes": 62933,
+      "sha256": "aa31113e510b36982e8f46ed9019e300f62306f6d0876e318088396a366c86ea",
+      "change": "Only monotonic/helper imports and the existing finite transaction-call wrapper are added to current pilot runtime; exact inverse recovers current8657."
+    },
+    "pilot_guards_preserved": [
+      "customer_return_restock dedicated write set",
+      "exact method/owner/no kwargs/scoped authorization",
+      "forged customer-return event rejection in other profiles",
+      "matching inventory admission"
+    ],
+    "native_regression": {
+      "bytes": 20060,
+      "sha256": "c427627cb77f549c3c3c32328dd5928116cb3bc5d88bff6a776f4f1057b5cc2d",
+      "original_prefix_bytes": 14475,
+      "parameter_ids": [
+        "commits-once",
+        "pause-refused"
+      ],
+      "executed": false,
+      "negative_scope": "Physical pause423, positive revision unchanged; no revision-change or total driver callback claim."
+    },
+    "G47_recipe": {
+      "bytes": 24202,
+      "sha256": "32b00910b3daabac428949482b70033fc03cfb950ca667b20f2b047433497345",
+      "change": "Adds the three existing customer/pilot modules and required suite names only; original native9/canary/URI/noFES/artifact/cleanup gates unchanged."
+    },
+    "PaidBundle": "All current30 definitions/full35138-byte prefix plus exact10181-byte canary03 =31 definitions, not31PASS."
+  },
+  "review_and_evidence": {
+    "author_preparation_sha256": "aa796df4fe40634d4f46978586b427d1d898d21bb87a109d28a91b461850e515",
+    "source_inputs_sha256": "315b1ee86e0725d5867390b3105ecab9deb7552aa968627d0d58b94498063064",
+    "independent_actual_adaptation_sha256": "7de347abce77d5696c6b40bb02ab8af23098a1debe8f0d0860da5403ede327bc",
+    "independent_actual_object_sha256": "b0919ad96accd07854188eab24192977b993f568f9c78f70873cb021f5dff239",
+    "actual_Git_receipts": 56,
+    "actual_raw_streams": 112,
+    "all_actual_Git_exits": 0,
+    "Root_review": "Read complete author, adaptation and actual-object reports and the complete runtime/regression/recipe diff; inspected actual twenty-record object and unchanged intent history. Static/input acceptance only.",
+    "qualifications": "Reader count/schema/TAR-mode/read-only-fsync refusals remain separate data-reader history; not product RED, target execution or waived evidence."
+  },
+  "coordination": {
+    "authorized_named_chats": [
+      "إسناد المنتج إلى نبيل",
+      "حل مشكلة إرسال الطلبات إلى قيود",
+      "متابعة شحن المنتجات المخزنية",
+      "إعادة تنظيم خطة AMASI ERP"
+    ],
+    "ERP_human_permission": "Direct yes in this turn; first coordination message confirmed delivered.",
+    "three_chat_messages": "All three destinations confirmed delivery; former unknown third-chat delivery resolved by the later successful authorized send and reply.",
+    "shipping": {
+      "handoff_comment": 8199296583,
+      "historical_deployment": 2654,
+      "window": "Explicitly accepted Qoyod, preparation, financial preparation up to90minutes, then later shipping; no urgent conflicting shipping batch."
+    },
+    "Qoyod": {
+      "PR": 2656,
+      "merge": "87b3356bdf9e97bf3d5016f29bd14af7df3ff025",
+      "state": "Owner chat recovered the original successful verify and inactive result after Escape. Original evidence link requested; no Root verification or foreign-lease action."
+    },
+    "inventory": {
+      "PR": 2657,
+      "merge": "8657995ec31d4a88ffa5ecc6c1547c5a2611be5d",
+      "actor": "pilot13-restock-2657",
+      "state": "PR owner reports one publication started and awaits official success/verify/inactive. Root does not infer current guard status or touch the lease."
+    },
+    "preparation": {
+      "PR": 2658,
+      "observed_A": "548be5f6d7e3e6f5be31ceb7494d3d98d080383b",
+      "observed_B": "8576c9980e5c72a8a7a30f188e73635ee1f06b8d",
+      "state": "Old-base34 successful checks with6 conditional skips reported; requires latest-base reconciliation and official window handoff. Seven functional reviewed records used only for independent integration WIP."
+    },
+    "financial_window": "Up to90minutes proposed after preparation official handoff; shipping agrees, ERP/preparation timing still being coordinated. No production lease during CI."
+  },
+  "safe_parallel_progress": {
+    "retry_and_current_pilot": "Merged candidate and new native regression prepared and independently reviewed, now actual local f166 Source object.",
+    "R2_R4_R6": "All six frozen candidates retained; current dependency/cost-estimateFalse guards checked. Inert native recipe generation now binds to exact f166 plus six; no active workflow or execution.",
+    "native_reuse": "Existing native/proof engines sufficient. Separate report1d2151b9... read; complete invocation contract and new actual A/B/TAR bindings remain required before use. No new framework or old-subject rerun.",
+    "old_owned_app_outputs": "Five-file offload remains NOT_RUN, no Root execution decision or space claim."
+  },
+  "workspace": {
+    "C_space_blocker_resolved": true,
+    "C_free_bytes_observed_on_resume": 21842251776,
+    "C_primary_safe_fast_forward": "checkpoint42 to checkpoint44, clean, no reset or branch switch; caches not deleted.",
+    "source_objects": "D bare metadata repository with preserved C object alternate; all new Source work isolated from Main."
+  },
+  "Source_SDK_native_test_execution_by_Root_this_checkpoint": false,
+  "local_runtime_limitation": "Default local Python3.13 has pytest/PyMongo but lacks Motor/FastAPI/httpx/pytest-asyncio, and mongod/Docker were not on PATH. No target test attempted under a false environment claim.",
+  "abandoned_early_J7_constructor": "Refused fresh production8657 after2 readonly Git calls; no Source/index/ref. Old model and refusal retained; no silent retarget.",
+  "production_changed_by_Root": false,
+  "Root_Main_lease_merge_publish_or_business_write": false,
+  "unproven_business_targets": "Full actual profit/cost/quantity coverage, valuation, cold-read under2s, actual all-account SAR15000 delivery cap and continuous ChatGPT/worker activation remain unproven and outside WIP test success.",
+  "next_safe_action": "Read back this exact remote checkpoint and continuation ledger, normally push the immutable f166 WIP branch, then open one new Draft for its first existing Source CI only after checking actual source/base/PR state. Preserve first original outcomes and all skips. Require exact checkout or explicitly same-tree merge, current pilot/paid/native recovery suites and both new restock parameter identities once with noFES. Continue four-chat coordination and independent six-candidate CI preparation. Do not change Main or any lease. Final financial release Source must later inherit the actual coordinated production merge and obtain its own candidate/B/CI/native/Host and separate publication approval; never retag f166."
+}

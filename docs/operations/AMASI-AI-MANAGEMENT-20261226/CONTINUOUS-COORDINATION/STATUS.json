@@ -1,0 +1,12 @@
+{
+  "state": "REVIEWED_F166_NON_RELEASE_INTEGRATION_SOURCE_READY_FOR_FIRST_CI",
+  "checkpoint_record": "CHECKPOINT-45.json",
+  "source_A": "f166a1adb13d8ae2c99cf3ce4be5342a8fe95266",
+  "source_branch": "codex/amasi-finance-current-integration-ci-20261230",
+  "Source_CI": "NOT_STARTED",
+  "Draft_PR": null,
+  "intent_B": null,
+  "publication_authority": false,
+  "production_changed": false,
+  "next_safe_action": "Read back this exact remote checkpoint and continuation ledger, normally push the immutable f166 WIP branch, then open one new Draft for its first existing Source CI only after checking actual source/base/PR state. Preserve first original outcomes and all skips. Require exact checkout or explicitly same-tree merge, current pilot/paid/native recovery suites and both new restock parameter identities once with noFES. Continue four-chat coordination and independent six-candidate CI preparation. Do not change Main or any lease. Final financial release Source must later inherit the actual coordinated production merge and obtain its own candidate/B/CI/native/Host and separate publication approval; never retag f166."
+}

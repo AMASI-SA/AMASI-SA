@@ -1,5 +1,5 @@
 {
-  "state": "ROOT_ACCEPTS_PINNED_J6_STATIC_INPUTS_NOT_A_CURRENT_RELEASE_OR_EXECUTED_SOURCE",
+  "state": "REVIEWED_F166_NON_RELEASE_INTEGRATION_SOURCE_READY_FOR_FIRST_CI",
   "checkpoint_record": "CHECKPOINT-43.json",
   "historical_financial_source": "e738f0fed439050f85750f76e559ddfb2b699ee1",
   "historical_source_base": "b9bfa7fe59b3aef714523aa34c76eb2811aac19a",
@@ -8,7 +8,8 @@
   "new_source_A": null,
   "intent_B": null,
   "current_base_CI": "NOT_RUN",
-  "next_safe_action": "Use the supplied owner-forwarded coordination draft and follow the Qoyod/Nabil release sequence. Root may continue independent D work while those chats finish. At the agreed financial window, freshly fetch actual production and inspect the original Code guard without clearing another lease. If the actual final base differs from pinned J6, reconcile its real delta and rederive the complete prefix/protected records/tree before any Source identity. Then create and independently inspect one explicit sole-parent financial Source preserving the complete final production tree and current intent, and run its own first original CI/candidate. No old e738 candidate transfer or B freeze/publication from this input acceptance.",
+  "next_safe_action": "Read back this exact remote checkpoint and continuation ledger, normally push the immutable f166 WIP branch, then open one new Draft for its first existing Source CI only after checking actual source/base/PR state. Preserve first original outcomes and all skips. Require exact checkout or explicitly same-tree merge, current pilot/paid/native recovery suites and both new restock parameter identities once with noFES. Continue four-chat coordination and independent six-candidate CI preparation. Do not change Main or any lease. Final financial release Source must later inherit the actual coordinated production merge and obtain its own candidate/B/CI/native/Host and separate publication approval; never retag f166.",
   "production_changed": false,
-  "pinned_J6_static_input_acceptance": "FINANCIAL-RECONCILIATION/J6-INPUT-ACCEPTANCE-01.json"
+  "pinned_J6_static_input_acceptance": "FINANCIAL-RECONCILIATION/J6-INPUT-ACCEPTANCE-01.json",
+  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-45.json"
 }
