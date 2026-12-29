@@ -1,0 +1,9 @@
+{
+  "state": "SDK02_ONE_ZERO_CLIENT_IMPORT_CAPTURE_FULL_CHAIN_PEER_CLOSED_NOT_RUN",
+  "source": "f6ef40f667ae7c7a5a42a5a8f442e6ba4d620df1",
+  "SDK02_executions": 0,
+  "SDK_Source_client_service_or_native_executions": 0,
+  "Root_RUN_sent": false,
+  "max_invocations": 1,
+  "next_safe_action": "After this exact checkpoint is pushed/freshlyrefconfirmed/readback/logged, Root may separatelydispatch exact CALL-SDK-ONLY-02.py ONCE under pinned existinginterpreter. FirstSDKimport/guard/cap failure is retainedFAIL; no repeat/install/stub/weakening. This grants no G47service/native or production operation."
+}

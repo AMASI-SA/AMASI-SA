@@ -1,0 +1,59 @@
+{
+  "state": "SDK02_ONE_ZERO_CLIENT_IMPORT_CAPTURE_FULL_CHAIN_PEER_CLOSED_NOT_RUN",
+  "recorded_utc": "2026-12-29T01:48:27.555953+00:00",
+  "source": "f6ef40f667ae7c7a5a42a5a8f442e6ba4d620df1",
+  "inputs": [
+    {
+      "role": "script",
+      "filename": "G47-SDK-ONLY-PREFLIGHT-02.py",
+      "bytes": 12448,
+      "sha256": "68a3245f1028ecdc82b57386913bafd4ee1b2c445a6f2feba17b60c11a2c444f"
+    },
+    {
+      "role": "inputs",
+      "filename": "SDK-PREFLIGHT-INPUTS-02.json",
+      "bytes": 41684,
+      "sha256": "63fd92c0b7160725326029ce58a542847c3e78393da60e3ef60664cc1d20f230"
+    },
+    {
+      "role": "decision",
+      "filename": "ROOT-SDK-ONLY-DECISION-02.json",
+      "bytes": 1700,
+      "sha256": "7b35947e617810483faa2382711db990fca392043c3090b78f5baacc5d7fab06"
+    },
+    {
+      "role": "caller",
+      "filename": "CALL-SDK-ONLY-02.py",
+      "bytes": 2825,
+      "sha256": "f498aee64c925f11e27d1d2d49a0c85810a4be00a782c70e5e00c673c47041cd"
+    }
+  ],
+  "expected_interpreter": {
+    "path": "C:\\Users\\amasi\\.codex\\venvs\\amasi-native-numpy246-20261227\\Scripts\\python.exe",
+    "version": "3.13.15",
+    "sha256": "72b29481593c5da37c99248c82777fbfb56217ea7809b771bc760d0a9ecb179b"
+  },
+  "versions": {
+    "pymongo": "4.20.3",
+    "motor": "3.7.1"
+  },
+  "max_invocations": 1,
+  "SDK_imports_authorized_only_after_separate_Root_RUN": true,
+  "Source_tests_helpers_clients_services_native_provider_or_OS_process_listener_queries_authorized": false,
+  "native_G47_authority": false,
+  "independent_peer_sha256": "0b6f96992a7fde6ea81d33f84eefcc672c4807e05db9000b6e9c29ffe525c401",
+  "peer_state": "QUALIFIED_STATIC_ACTUAL_SDK02_CHAIN_PASS_NO_RUN_AUTHORITY",
+  "material_findings": [],
+  "verified_successor_changes": "Only correct actualUnicodecanonicalSource-root input viaASCIIJSON plus25filesystemmutationauditeventdenials. Removing the one newbranch restores priorSDK01wholebytes/AST; allsixprovenancefunctions and originalguards/caps retained.",
+  "guard_boundary": "Fresh SDK/Source preload refusal, realconstructor/thread/provider/profileguards, socket/DNS/dotenv/Sourceimport+exec/filesystemguards beforeSDK import. No hostile-native-sandbox or hardRSS-cap claim.",
+  "actual_imported_origins_not_yet_proved": true,
+  "old_SDK114225_not_accepted_as_current_origin_proof": true,
+  "legitimate_existing_pth_path_resolution": "Measured importedfile/callable/version equality required; another existingvenv directory name alone is not a rejection.",
+  "caller": "One exact strictvenv child-B, enabledassertions/bytecodeoff,60secondstimeout, exclusive originalstdout/stderr/finally/returncode; no retry.",
+  "private_D_output": "Targetoutput02 and caller-capture02 absent. Actualnamespace/sourcepackagepaths and raworigins stayprivateD.",
+  "previous01": "UnusedHOLDoriginals/Rootdecision/caller andpeer2523e705bcefd3f82af019497221f7c881a0b996683dfdcdb6f112100a5d96be preserved. No SDKimport/client/service occurred.",
+  "H07": "Separate exactparentf6ef local21PASS/22Sourcecalls/bothownedSTOP+freshOSempty+Sourceclean alreadyrecorded e307859; completepeerreviewongoing.",
+  "overall_CI": "Currentf6efG47FAIL andBalance25mtimeout notwaived.45mfieldWIPsource269726d remotelysaved, nofullCIacceptance.",
+  "production_changed": false,
+  "next_safe_action": "After this exact checkpoint is pushed/freshlyrefconfirmed/readback/logged, Root may separatelydispatch exact CALL-SDK-ONLY-02.py ONCE under pinned existinginterpreter. FirstSDKimport/guard/cap failure is retainedFAIL; no repeat/install/stub/weakening. This grants no G47service/native or production operation."
+}

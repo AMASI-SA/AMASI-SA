@@ -146,10 +146,10 @@
     "Net profit, valuation, productionPERF1 under2s, hardSAR15000 delivery cap and continuous ChatGPT execution remain uncertified.",
     "New B095 publication/merge and worker/ad/owner-plan activation are not authorized."
   ],
-  "next_safe_action": "Await independent actualSDK02four-file chain review, remotely checkpoint exactscope and separatelyauthorize onezero-clientSDKcapture. Never reinterpret firstimport/guardfailure asPASS or weaken SourceCI.",
+  "next_safe_action": "After this exact checkpoint is pushed/freshlyrefconfirmed/readback/logged, Root may separatelydispatch exact CALL-SDK-ONLY-02.py ONCE under pinned existinginterpreter. FirstSDKimport/guard/cap failure is retainedFAIL; no repeat/install/stub/weakening. This grants no G47service/native or production operation.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2607",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "b172a7845b077560e4f425850ac4896d992959f2",
+  "last_remote_checkpoint": "e30785928710dfd6fc51be4a52372a740627c683",
   "production_advance_cc98": {
     "pull_request": 2569,
     "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
@@ -2107,7 +2107,7 @@
     "waiting_Qoyod_and_inventory": "No longer blocked by this lease; their owners must follow original protocol and existing approvals",
     "next": "Do not prepare another lease or republish for this closure. Preserve all original evidence; permit waiting releases. Reconcile R2/R3/R4 with fresh origin after their production advances. Ordinary native report/export financial acceptance remains pending a fully verified running release; read-only financial tool discovery can be checked separately."
   },
-  "last_updated_utc": "2026-12-29T01:42:58.945452+00:00",
+  "last_updated_utc": "2026-12-29T01:48:27.555953+00:00",
   "R1_authenticated_tools8_surface": {
     "document": "R1-AUTHENTICATED-TOOLS8-SURFACE.json",
     "called": 8,
@@ -3005,8 +3005,8 @@
     "independent_review": "5460aa7cef8c350954fb60c841eea1fffda39ac0",
     "original_final_CI_evidence": "2114a9db5de67c958f1462f4272602d361ce8b51"
   },
-  "checkpoint_parent_sha": "b172a7845b077560e4f425850ac4896d992959f2",
-  "checkpoint_recorded_utc": "2026-12-29T01:42:58.945452+00:00",
+  "checkpoint_parent_sha": "e30785928710dfd6fc51be4a52372a740627c683",
+  "checkpoint_recorded_utc": "2026-12-29T01:48:27.555953+00:00",
   "executive_capacity_followup": {
     "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
     "evidence_commit": "effddb04bd09797548bbe2387197bab2b6dc4c6c",
@@ -8534,24 +8534,71 @@
     "scope_qualification": "Only timeoutfield and taskstatus changed after parentf6ef. H07 native evidence names exactparent; no full childCI/45mcompletion implied."
   },
   "G47_SDK_current": {
-    "state": "SDK01_HELD_UNUSED_SDK02_ACTUAL_CHAIN_FROZEN_NOT_RUN_INDEPENDENT_REVIEW_PENDING",
-    "original01_peer_sha256": "2523e705bcefd3f82af019497221f7c881a0b996683dfdcdb6f112100a5d96be",
-    "original01_findings": [
-      "Third physicalSource root incorrectly encoded",
-      "Open-only guard omitted otherfilesystemmutationevents"
+    "state": "SDK02_ONE_ZERO_CLIENT_IMPORT_CAPTURE_FULL_CHAIN_PEER_CLOSED_NOT_RUN",
+    "source": "f6ef40f667ae7c7a5a42a5a8f442e6ba4d620df1",
+    "SDK02_executions": 0,
+    "SDK_Source_client_service_or_native_executions": 0,
+    "Root_RUN_sent": false,
+    "max_invocations": 1,
+    "next_safe_action": "After this exact checkpoint is pushed/freshlyrefconfirmed/readback/logged, Root may separatelydispatch exact CALL-SDK-ONLY-02.py ONCE under pinned existinginterpreter. FirstSDKimport/guard/cap failure is retainedFAIL; no repeat/install/stub/weakening. This grants no G47service/native or production operation."
+  },
+  "G47_SDK02_start_commitment": {
+    "state": "SDK02_ONE_ZERO_CLIENT_IMPORT_CAPTURE_FULL_CHAIN_PEER_CLOSED_NOT_RUN",
+    "recorded_utc": "2026-12-29T01:48:27.555953+00:00",
+    "source": "f6ef40f667ae7c7a5a42a5a8f442e6ba4d620df1",
+    "inputs": [
+      {
+        "role": "script",
+        "filename": "G47-SDK-ONLY-PREFLIGHT-02.py",
+        "bytes": 12448,
+        "sha256": "68a3245f1028ecdc82b57386913bafd4ee1b2c445a6f2feba17b60c11a2c444f"
+      },
+      {
+        "role": "inputs",
+        "filename": "SDK-PREFLIGHT-INPUTS-02.json",
+        "bytes": 41684,
+        "sha256": "63fd92c0b7160725326029ce58a542847c3e78393da60e3ef60664cc1d20f230"
+      },
+      {
+        "role": "decision",
+        "filename": "ROOT-SDK-ONLY-DECISION-02.json",
+        "bytes": 1700,
+        "sha256": "7b35947e617810483faa2382711db990fca392043c3090b78f5baacc5d7fab06"
+      },
+      {
+        "role": "caller",
+        "filename": "CALL-SDK-ONLY-02.py",
+        "bytes": 2825,
+        "sha256": "f498aee64c925f11e27d1d2d49a0c85810a4be00a782c70e5e00c673c47041cd"
+      }
     ],
-    "original01_files_decision_and_caller_preserved_unused": true,
-    "successor02": {
-      "script_sha256": "68a3245f1028ecdc82b57386913bafd4ee1b2c445a6f2feba17b60c11a2c444f",
-      "inputs_sha256": "63fd92c0b7160725326029ce58a542847c3e78393da60e3ef60664cc1d20f230",
-      "Root_decision_sha256": "7b35947e617810483faa2382711db990fca392043c3090b78f5baacc5d7fab06",
-      "Root_caller_sha256": "f498aee64c925f11e27d1d2d49a0c85810a4be00a782c70e5e00c673c47041cd",
-      "delta": "Correct actualUnicode Source root using ASCIIJSON and add25filesystemmutationdenialevents. Allsixprovenancefunctions, constructor/socket/thread/provider/caps unchanged.",
-      "Root_read": "Actualcanonicalbackendpath exists and exactUnicode/ASCIIJSON verified.",
-      "scope": "SDKimportsONLY; Source/tests/helpers/client/service/native/provider/OSqueries forbidden.",
-      "executions": 0,
-      "Root_RUN_sent": false
+    "expected_interpreter": {
+      "path": "C:\\Users\\amasi\\.codex\\venvs\\amasi-native-numpy246-20261227\\Scripts\\python.exe",
+      "version": "3.13.15",
+      "sha256": "72b29481593c5da37c99248c82777fbfb56217ea7809b771bc760d0a9ecb179b"
     },
-    "next": "Await independent actualSDK02four-file chain review, remotely checkpoint exactscope and separatelyauthorize onezero-clientSDKcapture. Never reinterpret firstimport/guardfailure asPASS or weaken SourceCI."
+    "versions": {
+      "pymongo": "4.20.3",
+      "motor": "3.7.1"
+    },
+    "max_invocations": 1,
+    "SDK_imports_authorized_only_after_separate_Root_RUN": true,
+    "Source_tests_helpers_clients_services_native_provider_or_OS_process_listener_queries_authorized": false,
+    "native_G47_authority": false,
+    "independent_peer_sha256": "0b6f96992a7fde6ea81d33f84eefcc672c4807e05db9000b6e9c29ffe525c401",
+    "peer_state": "QUALIFIED_STATIC_ACTUAL_SDK02_CHAIN_PASS_NO_RUN_AUTHORITY",
+    "material_findings": [],
+    "verified_successor_changes": "Only correct actualUnicodecanonicalSource-root input viaASCIIJSON plus25filesystemmutationauditeventdenials. Removing the one newbranch restores priorSDK01wholebytes/AST; allsixprovenancefunctions and originalguards/caps retained.",
+    "guard_boundary": "Fresh SDK/Source preload refusal, realconstructor/thread/provider/profileguards, socket/DNS/dotenv/Sourceimport+exec/filesystemguards beforeSDK import. No hostile-native-sandbox or hardRSS-cap claim.",
+    "actual_imported_origins_not_yet_proved": true,
+    "old_SDK114225_not_accepted_as_current_origin_proof": true,
+    "legitimate_existing_pth_path_resolution": "Measured importedfile/callable/version equality required; another existingvenv directory name alone is not a rejection.",
+    "caller": "One exact strictvenv child-B, enabledassertions/bytecodeoff,60secondstimeout, exclusive originalstdout/stderr/finally/returncode; no retry.",
+    "private_D_output": "Targetoutput02 and caller-capture02 absent. Actualnamespace/sourcepackagepaths and raworigins stayprivateD.",
+    "previous01": "UnusedHOLDoriginals/Rootdecision/caller andpeer2523e705bcefd3f82af019497221f7c881a0b996683dfdcdb6f112100a5d96be preserved. No SDKimport/client/service occurred.",
+    "H07": "Separate exactparentf6ef local21PASS/22Sourcecalls/bothownedSTOP+freshOSempty+Sourceclean alreadyrecorded e307859; completepeerreviewongoing.",
+    "overall_CI": "Currentf6efG47FAIL andBalance25mtimeout notwaived.45mfieldWIPsource269726d remotelysaved, nofullCIacceptance.",
+    "production_changed": false,
+    "next_safe_action": "After this exact checkpoint is pushed/freshlyrefconfirmed/readback/logged, Root may separatelydispatch exact CALL-SDK-ONLY-02.py ONCE under pinned existinginterpreter. FirstSDKimport/guard/cap failure is retainedFAIL; no repeat/install/stub/weakening. This grants no G47service/native or production operation."
   }
 }

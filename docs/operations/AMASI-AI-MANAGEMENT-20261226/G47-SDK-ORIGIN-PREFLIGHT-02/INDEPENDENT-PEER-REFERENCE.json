@@ -1,0 +1,7 @@
+{
+  "state": "QUALIFIED_STATIC_ACTUAL_SDK02_CHAIN_PASS_NO_RUN_AUTHORITY",
+  "original_private_report_sha256": "0b6f96992a7fde6ea81d33f84eefcc672c4807e05db9000b6e9c29ffe525c401",
+  "material_findings": [],
+  "scope": "Actual frozenSDK02script/inputs/Rootdecision/caller andtwoSDK01findingsclosure. Static only, no import/provenance/native success inferred.",
+  "private_report_retention": true
+}
