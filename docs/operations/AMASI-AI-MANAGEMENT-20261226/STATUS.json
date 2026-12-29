@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "ONE_PARENT_CURRENT0C42_SOURCE_REMOTE_CONFIRMED_DRAFT2636_FRESH_CI_IN_PROGRESS",
+  "status": "CURRENT_B0D0_INDEPENDENT_COMPOSITION_PASS_NATIVE_FINANCIAL16_LOG_PASS_FULL_CI_PENDING",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
@@ -146,7 +146,7 @@
     "Net profit, valuation, productionPERF1 under2s, hardSAR15000 delivery cap and continuous ChatGPT execution remain uncertified.",
     "New B095 publication/merge and worker/ad/owner-plan activation are not authorized."
   ],
-  "next_safe_action": "Collect original currenthead CI and candidate; require whole16native recovery file, exactnine AtomicRecoveryTests identities once with0FES and existing G47parallel case. Finish non-author integration review, then new v5 intent/build handoff. Reconcile any later production advance; never reuse269candidate identity.",
+  "next_safe_action": "Continue original currentCI/candidate collection and exact G47XML acceptance, preserving source and all failures/skips. Review candidate independently before consuming exactbytes into one intent-onlyB; fresh currentB CI and guarded isolated native rehearsal before separately authorized publication.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2607",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "98d7bfc2f300619d0a0b743f4ac3f769f0694ae5",
@@ -309,7 +309,7 @@
     "v5_release_readiness": "BLOCKED WIP lineage contains inherited intent merge; final source A requires a clean reviewed lineage from current production with task delta excluding inherited intent",
     "dashboard_runtime_gate": "FAILURE historical JSON metadata mismatch; baseline under independent verification; no golden update or gate waiver"
   },
-  "current_checkpoint": "ONE_PARENT_CURRENT0C42_SOURCE_REMOTE_CONFIRMED_DRAFT2636_FRESH_CI_IN_PROGRESS",
+  "current_checkpoint": "CURRENT_B0D0_INDEPENDENT_COMPOSITION_PASS_NATIVE_FINANCIAL16_LOG_PASS_FULL_CI_PENDING",
   "production_git_update_observed": {
     "head": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
     "preserve_changes": [
@@ -8906,5 +8906,59 @@
     "historical_production_baseline": "CURRENT982 approved publication and original internal3verification preserved; do not repeat. UI literal Deployment Succeeded was not observed; qualifier retained.",
     "Code_state": "User restored control; original /app guard status active:false observed before later source-only work. Fresh status required before any /app change/rehearsal.",
     "next_safe_action": "Collect original currenthead CI and candidate; require whole16native recovery file, exactnine AtomicRecoveryTests identities once with0FES and existing G47parallel case. Finish non-author integration review, then new v5 intent/build handoff. Reconcile any later production advance; never reuse269candidate identity."
+  },
+  "current0c42_native16_progress": {
+    "state": "CURRENT_B0D0_INDEPENDENT_COMPOSITION_PASS_NATIVE_FINANCIAL16_LOG_PASS_FULL_CI_PENDING",
+    "recorded_utc": "2026-12-29T03:57:25.345360+00:00",
+    "source_A": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
+    "source_tree": "6535c08a3c98ec72c896b7c0c178732ef4673188",
+    "J": "0c42a172cc85eda26e1781b50dbaebfd19d5176d",
+    "draft_PR": 2636,
+    "independent_source_review": {
+      "state": "QUALIFIED_PASS_NO_MATERIAL_FINDING",
+      "sha256": "60481874433afe6d01258cd66457a193b3d7a9500607e5e1d56dc6d4aed3b49f",
+      "scope": "Oneparent and all12 stock+16 reviewed records+7705other base records exact; intent fullhistory0B; unchanged resolver selects0c42. Git/AST/text only, no Source import/native/loader."
+    },
+    "preparation_path_review": {
+      "sha256": "ab08bb0a11adf5e1574d5d2082fccd00163aed670d064aa9b1de858c5e1b76e1",
+      "authorship": "Repair author read-only path/config guidance, not independent semantic approval. Current candidate then exact intent-onlyB/currentB Host20and24/package HTTP/authorized native rehearsal, no lease before publish approval."
+    },
+    "financial_native_log": {
+      "run": 52443927205,
+      "job": 162233515943,
+      "literal_checkout": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
+      "log_bytes": 112511,
+      "log_sha256": "41fea72944a16d80fd4833a657e57e5f6fcc11fee16a416cf94c7adfb550650f",
+      "runner_summary": "Ran16tests in12.899s / OK",
+      "atomic_recovery_identities": 16,
+      "required_nine_counts": {
+        "test_aborted_transient_commit_retries_one_native_sale": 1,
+        "test_unknown_commit_result_is_not_blindly_replayed": 1,
+        "test_ambiguous_commit_labels_preserve_unknown_result_boundary": 1,
+        "test_nontransient_commit_failure_aborts_without_retry": 1,
+        "test_transient_commit_retry_rechecks_owner_write_pause": 1,
+        "test_transient_commit_retry_has_finite_attempt_budget": 1,
+        "test_expired_retry_admission_does_not_start_another_transaction": 1,
+        "test_unlabelled_commit_conflict_does_not_authorize_retry": 1,
+        "test_cancelled_commit_is_not_replayed": 1
+      },
+      "Root_independent_reader": "Exacthash/size/literalhead/native16inlineOK/exactnineonce/summary passed. This is original unittest log evidence, not G47XML/fullCI."
+    },
+    "current_runtime_readonly": {
+      "manifest_reads": 1,
+      "read_only": true,
+      "runtime_source_A": "d750e0a5219970a9efe1a346055e4a9a14e683c3",
+      "runtime_release_id": "rg5-c30d1c00aa8934f0ddeaf7236ebdeaa527c121d6b4d290563f544fa2fb6bd75e",
+      "verified_identity_available": true,
+      "matches_current0c42_tracked_intent": true,
+      "J_exposed": false,
+      "full_financial_and_native_coverage": false,
+      "report_sha256": "85fc4490cc0e1825f2db1295608d3b0a34cdc5a8b3ec1b15c165bf5114f829a1",
+      "qualification": "Successful current connector read and identity comparison, not guard verify, UI success or deployment performed by this work. Raw business response privateD only."
+    },
+    "current_CI": "Original b0d runs ongoing; first native proof from MZ2. G47XML/parallel-case and all terminal workflows/candidate still pending. No rerun/cancel or oldSHA acceptance.",
+    "production_changed_by_this_work": false,
+    "intent_B_lease_rehearsal_publish_or_business_writes": false,
+    "next_safe_action": "Continue original currentCI/candidate collection and exact G47XML acceptance, preserving source and all failures/skips. Review candidate independently before consuming exactbytes into one intent-onlyB; fresh currentB CI and guarded isolated native rehearsal before separately authorized publication."
   }
 }

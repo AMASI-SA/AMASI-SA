@@ -12,7 +12,11 @@
   "root_checks": "All12 production and all16 reviewed path/mode/blob records exact; one-parent normal source; source clean; no intent edits; empty full-history J..A; previous-source..J diff exact intent only; predicates checked with original Git output, not adapter execution.",
   "diff_vs_held_b6df": "Only CURRENT-0C42-SOURCE.json continuity record; runtime/tests/workflows unchanged. No force-push/rebase/reset or gate edit.",
   "current_CI": "Fresh original CI in progress, first47check snapshot mixed active/queued with ordinary conditional skips; no currenthead pass or exactnine native evidence claimed yet. Actual workflow count collected rather than assuming old13.",
-  "independent_composition_review": "In progress; prior b6 code/interface review found no additional material runtime issue but full-history contract HOLD persists for b6.",
+  "independent_composition_review": {
+    "state": "QUALIFIED_PASS_NO_MATERIAL_FINDING",
+    "sha256": "60481874433afe6d01258cd66457a193b3d7a9500607e5e1d56dc6d4aed3b49f",
+    "scope": "Oneparent and all12 stock+16 reviewed records+7705other base records exact; intent fullhistory0B; unchanged resolver selects0c42. Git/AST/text only, no Source import/native/loader."
+  },
   "superseded_sources": {
     "2632": "269 green history/candidate preserved, not currenthead acceptance",
     "2635": "b6df contract HOLD; original CI not cancelled/rerun"
@@ -22,5 +26,39 @@
   "new_intent_B_rehearsal_lease_publication_or_activation": false,
   "historical_production_baseline": "CURRENT982 approved publication and original internal3verification preserved; do not repeat. UI literal Deployment Succeeded was not observed; qualifier retained.",
   "Code_state": "User restored control; original /app guard status active:false observed before later source-only work. Fresh status required before any /app change/rehearsal.",
-  "next_safe_action": "Collect original currenthead CI and candidate; require whole16native recovery file, exactnine AtomicRecoveryTests identities once with0FES and existing G47parallel case. Finish non-author integration review, then new v5 intent/build handoff. Reconcile any later production advance; never reuse269candidate identity."
+  "next_safe_action": "Collect original currenthead CI and candidate; require whole16native recovery file, exactnine AtomicRecoveryTests identities once with0FES and existing G47parallel case. Finish non-author integration review, then new v5 intent/build handoff. Reconcile any later production advance; never reuse269candidate identity.",
+  "latest_material_progress": "docs/operations/AMASI-AI-MANAGEMENT-20261226/CURRENT0C42-NATIVE16-PROGRESS-01.json",
+  "financial_native_log": {
+    "run": 52443927205,
+    "job": 162233515943,
+    "literal_checkout": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
+    "log_bytes": 112511,
+    "log_sha256": "41fea72944a16d80fd4833a657e57e5f6fcc11fee16a416cf94c7adfb550650f",
+    "runner_summary": "Ran16tests in12.899s / OK",
+    "atomic_recovery_identities": 16,
+    "required_nine_counts": {
+      "test_aborted_transient_commit_retries_one_native_sale": 1,
+      "test_unknown_commit_result_is_not_blindly_replayed": 1,
+      "test_ambiguous_commit_labels_preserve_unknown_result_boundary": 1,
+      "test_nontransient_commit_failure_aborts_without_retry": 1,
+      "test_transient_commit_retry_rechecks_owner_write_pause": 1,
+      "test_transient_commit_retry_has_finite_attempt_budget": 1,
+      "test_expired_retry_admission_does_not_start_another_transaction": 1,
+      "test_unlabelled_commit_conflict_does_not_authorize_retry": 1,
+      "test_cancelled_commit_is_not_replayed": 1
+    },
+    "Root_independent_reader": "Exacthash/size/literalhead/native16inlineOK/exactnineonce/summary passed. This is original unittest log evidence, not G47XML/fullCI."
+  },
+  "current_runtime_readonly": {
+    "manifest_reads": 1,
+    "read_only": true,
+    "runtime_source_A": "d750e0a5219970a9efe1a346055e4a9a14e683c3",
+    "runtime_release_id": "rg5-c30d1c00aa8934f0ddeaf7236ebdeaa527c121d6b4d290563f544fa2fb6bd75e",
+    "verified_identity_available": true,
+    "matches_current0c42_tracked_intent": true,
+    "J_exposed": false,
+    "full_financial_and_native_coverage": false,
+    "report_sha256": "85fc4490cc0e1825f2db1295608d3b0a34cdc5a8b3ec1b15c165bf5114f829a1",
+    "qualification": "Successful current connector read and identity comparison, not guard verify, UI success or deployment performed by this work. Raw business response privateD only."
+  }
 }
