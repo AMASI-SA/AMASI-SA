@@ -178,6 +178,7 @@ def R1_prepared(monkeypatch):
     return db,principal
 
 
+@pytest.mark.asyncio
 async def test_product_evidence_missing_catalogue_is_unknown_not_saved_status(monkeypatch):
     db,principal=R1_prepared(monkeypatch)
     result=await reads.invoke(db,'mezan_inventory_snapshot',principal,
@@ -191,6 +192,7 @@ async def test_product_evidence_missing_catalogue_is_unknown_not_saved_status(mo
     assert db.forbidden==[]
 
 
+@pytest.mark.asyncio
 async def test_original_default_status_remains_owner_bound_and_read_only(monkeypatch):
     db,principal=R1_prepared(monkeypatch)
     result=await reads.invoke(db,'mezan_inventory_snapshot',principal,{})
@@ -312,6 +314,7 @@ async def r1_evidence(db, principal):
         {'section': 'product_evidence', 'sku': 'SYN-R1-001', 'variant_id': '201', 'expected_generation': R1_GENERATION})
 
 
+@pytest.mark.asyncio
 async def test_r1_product_evidence_continues_native_after_empty_saved_rows(monkeypatch):
     db, principal = r1_seeded(monkeypatch)
     result = await r1_evidence(db, principal)
@@ -330,6 +333,7 @@ async def test_r1_product_evidence_continues_native_after_empty_saved_rows(monke
     assert db.forbidden == []
 
 
+@pytest.mark.asyncio
 async def test_r1_product_evidence_no_partial_receipt_positive(monkeypatch):
     db, principal = r1_seeded(monkeypatch)
     db.location_headers[0]['item_count'] = 2
@@ -343,6 +347,7 @@ async def test_r1_product_evidence_no_partial_receipt_positive(monkeypatch):
     assert all(evidence[key] is None for key in ('physical', 'reserved', 'held', 'available'))
 
 
+@pytest.mark.asyncio
 async def test_r1_product_evidence_variant_prescreen_and_no_foreign_row_borrow(monkeypatch):
     db, principal = r1_seeded(monkeypatch)
     db.product_header['variant_array_size'] = 9
@@ -356,6 +361,7 @@ async def test_r1_product_evidence_variant_prescreen_and_no_foreign_row_borrow(m
     assert result['evidence']['native_item_count'] is None
 
 
+@pytest.mark.asyncio
 async def test_r1_product_evidence_sentinel_and_original_financial_capacity_refuse(monkeypatch):
     from fastapi import HTTPException
     from mezan_mcp import ads_decision_sources as source
@@ -372,6 +378,7 @@ async def test_r1_product_evidence_sentinel_and_original_financial_capacity_refu
     assert raised.value.detail == {'code': 'finance_mcp_decision_source_capacity'}
 
 
+@pytest.mark.asyncio
 async def test_r1_product_evidence_real_snapshot_contract_has_no_unsupported_fallback(monkeypatch):
     from fastapi import HTTPException
     db, principal = r1_seeded(monkeypatch)
@@ -382,6 +389,7 @@ async def test_r1_product_evidence_real_snapshot_contract_has_no_unsupported_fal
     assert not any(row['collection'] == 'mezan_products_v2' for row in db.calls)
 
 
+@pytest.mark.asyncio
 async def test_r1_product_evidence_post_session_deadline_and_generation_fences(monkeypatch):
     from fastapi import HTTPException
     from mezan_mcp import inventory_evidence_read as helper
@@ -404,6 +412,7 @@ async def test_r1_product_evidence_post_session_deadline_and_generation_fences(m
     assert raised.value.detail == {'code': 'finance_mcp_inventory_generation_changed'}
 
 
+@pytest.mark.asyncio
 async def test_r1_product_evidence_post_await_owner_and_release_fences(monkeypatch):
     from fastapi import HTTPException
     db, principal = r1_seeded(monkeypatch)
@@ -422,6 +431,7 @@ async def test_r1_product_evidence_post_await_owner_and_release_fences(monkeypat
     assert raised.value.detail == {'code': 'finance_mcp_release_changed'}
 
 
+@pytest.mark.asyncio
 async def test_r1_product_evidence_requires_explicit_section_and_single_selector(monkeypatch):
     from fastapi import HTTPException
     db, principal = R1_prepared(monkeypatch)
@@ -439,6 +449,7 @@ import pytest
 from fastapi import HTTPException
 from mezan_mcp import inventory_evidence_read as helper
 
+@pytest.mark.asyncio
 @pytest.mark.parametrize('salla_id',['501',501])
 async def test_product_evidence_review_documented_salla_only_item(monkeypatch,salla_id):
     db,principal=r1_seeded(monkeypatch)
@@ -454,6 +465,7 @@ async def test_product_evidence_review_documented_salla_only_item(monkeypatch,sa
     assert all(evidence[k] is None for k in ('physical','reserved','held','available'))
     assert db.forbidden==[]
 
+@pytest.mark.asyncio
 async def test_product_evidence_review_large_saved_scope_does_not_block_native(monkeypatch):
     db,principal=r1_seeded(monkeypatch)
     pages=helper.MAX_CANONICAL_PAGES+1
@@ -472,6 +484,7 @@ async def test_product_evidence_review_large_saved_scope_does_not_block_native(m
     assert any(row['collection']=='warehouse_locations' for row in db.calls)
     assert db.forbidden==[]
 
+@pytest.mark.asyncio
 @pytest.mark.parametrize('conflict',['undeclared_product','conflicting_native'])
 async def test_product_evidence_review_unbound_product_is_not_borrowed(monkeypatch,conflict):
     db,principal=r1_seeded(monkeypatch)
@@ -484,6 +497,7 @@ async def test_product_evidence_review_unbound_product_is_not_borrowed(monkeypat
     assert result['evidence']['native_item_count'] is None
     assert db.forbidden==[]
 
+@pytest.mark.asyncio
 async def test_product_evidence_review_saved_financial_capacity_still_refuses(monkeypatch):
     db,principal=r1_seeded(monkeypatch)
     async def capacity_failure(*args,**kwargs):
@@ -495,6 +509,7 @@ async def test_product_evidence_review_saved_financial_capacity_still_refuses(mo
     assert not any(row['collection']=='warehouse_locations' for row in db.calls)
     assert db.forbidden==[]
 
+@pytest.mark.asyncio
 async def test_product_evidence_review_original_native_fixture_control(monkeypatch):
     db,principal=r1_seeded(monkeypatch)
     result=await r1_evidence(db,principal)
@@ -503,6 +518,7 @@ async def test_product_evidence_review_original_native_fixture_control(monkeypat
     assert db.forbidden==[]
 
 
+@pytest.mark.asyncio
 async def test_product_evidence_review_contradictory_product_fields_are_unproven(monkeypatch):
     db,principal=r1_seeded(monkeypatch)
     db.location_bodies[0]['occupancy']['items'][0]['product_id']='not-in-native-crosswalk'
@@ -511,6 +527,7 @@ async def test_product_evidence_review_contradictory_product_fields_are_unproven
     assert result['evidence']['native_item_count'] is None
     assert db.forbidden==[]
 
+@pytest.mark.asyncio
 async def test_product_evidence_review_large_saved_scope_preserves_post_commit_deadline(monkeypatch):
     db,principal=r1_seeded(monkeypatch)
     pages=helper.MAX_CANONICAL_PAGES+1
@@ -529,6 +546,7 @@ async def test_product_evidence_review_large_saved_scope_preserves_post_commit_d
     assert not any(row['collection']==inventory.PAGES for row in db.calls)
     assert db.forbidden==[]
 
+@pytest.mark.asyncio
 async def test_product_evidence_review_large_saved_scope_preserves_native_byte_capacity(monkeypatch):
     from mezan_mcp import ads_decision_sources as source
     db,principal=r1_seeded(monkeypatch)
@@ -556,6 +574,7 @@ def r1_mixed_candidate(db,changes):
     db.location_bodies[0]['occupancy']['items'].append(item)
 
 
+@pytest.mark.asyncio
 async def test_product_evidence_mixed_product_conflict_is_unproven(monkeypatch):
     db,principal=r1_seeded(monkeypatch)
     r1_mixed_candidate(db,{'mezan_product_id':'different-native','product_id':501,'variant_id':201})
@@ -568,6 +587,7 @@ async def test_product_evidence_mixed_product_conflict_is_unproven(monkeypatch):
     assert db.forbidden==[]
 
 
+@pytest.mark.asyncio
 async def test_product_evidence_mixed_variant_conflict_is_unproven(monkeypatch):
     db,principal=r1_seeded(monkeypatch)
     r1_mixed_candidate(db,{'variant_id':201,'salla_variant_id':202})
@@ -580,6 +600,7 @@ async def test_product_evidence_mixed_variant_conflict_is_unproven(monkeypatch):
     assert db.forbidden==[]
 
 
+@pytest.mark.asyncio
 @pytest.mark.parametrize('unrelated',[
     {'mezan_product_id':'other-product','product_id':'other-external','variant_id':201},
     {'variant_id':202,'salla_variant_id':202},
@@ -598,6 +619,7 @@ async def test_product_evidence_mixed_unrelated_records_do_not_poison_scope(monk
     assert db.forbidden==[]
 
 
+@pytest.mark.asyncio
 async def test_product_evidence_mixed_known_other_variant_conflicts_are_unrelated(monkeypatch):
     db,principal=r1_seeded(monkeypatch)
     r1_mixed_candidate(db,{'variant_id':202,'salla_variant_id':203})
@@ -612,6 +634,7 @@ async def test_product_evidence_mixed_known_other_variant_conflicts_are_unrelate
 
 # First-level malformed identity arrays may overlap the selected product in
 # native matching, but must never be promoted to a scalar identity witness.
+@pytest.mark.asyncio
 @pytest.mark.parametrize('changes', [
     {'mezan_product_id': None, 'product_id': ['native-product-1']},
     {'mezan_product_id': None, 'product_id': [501]},
@@ -636,6 +659,7 @@ async def test_product_evidence_array_identity_intersection_is_unproven(monkeypa
     assert db.forbidden == []
 
 
+@pytest.mark.asyncio
 @pytest.mark.parametrize('changes', [
     {'mezan_product_id': None, 'product_id': ['unrelated-product']},
     {'mezan_product_id': 'different-native', 'product_id': ['different-external']},
@@ -660,6 +684,7 @@ async def test_product_evidence_array_unrelated_records_preserve_scope(monkeypat
     assert db.forbidden == []
 
 
+@pytest.mark.asyncio
 @pytest.mark.parametrize('alias', [501, '501'], ids=['integer', 'string'])
 async def test_product_evidence_array_fix_preserves_valid_scalar_alias(monkeypatch, alias):
     db, principal = r1_seeded(monkeypatch)

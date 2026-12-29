@@ -1,7 +1,7 @@
 {
   "task_id": "AMASI-INVENTORY-BUDGET-NEXT",
-  "state": "EXACT_REVIEWED_SOURCE_COMPOSITION_WIP_CI_AND_FRESH_NATIVE21_PENDING",
-  "recorded_utc": "2026-12-29T00:02:10.059763+00:00",
+  "state": "EXACT_SOURCE_SUCCESSOR_25_ASYNC_MARKERS_STANDARD46_PASS_FRESH_CI_NATIVE21_PENDING",
+  "recorded_utc": "2026-12-29T00:27:56.055982+00:00",
   "branch": "codex/amasi-inventory-budget-next",
   "parent": "982f3b7492ab8863963275a6c98ec95ba4b556cd",
   "source_origins": {
@@ -75,5 +75,75 @@
   "release_intent_modified": false,
   "production_changed": false,
   "provider_financial_stock_worker_memory_advertising_activation": false,
-  "next_safe_action": "Push/freshly verify this exact single-parent source, open Draft unified PR and collect fresh exact-head CI. Freeze metadata-only H09 harness/plan/manifest/controller/decision with new source bindings and unused service namespace; independent review and Root remote checkpoint/RUN before ONE full21 attempt. No previousCALL retry or usednamespace reuse. No releaseB or production publication yet."
+  "next_safe_action": "Push/freshly confirm the exact marker-only successor and collect new automatic CI, particularly standard Gateway inventory49 cases. No global auto-mode/skip/waiver. Freeze metadata-only native plan against a stable reviewed current head and unused namespace, with independent peer/Rootdecision/remotecheckpoint/RUN before ONE full21 attempt. No Source48 retry or production action.",
+  "previous_source": "48decd54f6b99155683914a1ba73b2ed4942feaf",
+  "Source48_CI": "Final13workflows12SUCCESS1GatewayFAIL, allattempt1;41unsupported coroutines/230pass immutable. No rerun or transfer from AMASI0R1nodes.",
+  "test_registration_successor": {
+    "change": "Only25explicitpytest.mark.asyncio insertions on25testdefs;41expanded async cases. No body/fixture/parameter/name/othermark/runtime/schema/workflow change.",
+    "LF_test_sha256": "664c50cd44b14de86a4ffb9110b10cf2577097d27fe483b91cebf5e4fe811e95",
+    "inverse_complete_module_AST_and_bytes": true,
+    "standard_local": {
+      "test_run": "STANDARD-01",
+      "standard_pytest_asyncio_plugin": true,
+      "mode": "strict",
+      "custom_pytest_pyfunc_call": false,
+      "passed": 46,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "original_native_Mongo_cases_deselected": 3,
+      "standard_Coroutine_items": 41,
+      "standard_Function_items": 5,
+      "pytest_seconds": 6.47,
+      "outer_seconds": 10.031029899953865,
+      "outer_and_pytest_exit": 0,
+      "stderr_bytes": 0,
+      "warnings": [
+        "Existing Starlette multipart PendingDeprecationWarning, one warning."
+      ],
+      "41_original_CI_failures_exact_current_41_Coroutine_case_ids": true,
+      "ordered_46_case_suffixes_preserved": true,
+      "raw_nodeid_qualification": "Original custom runner stored unqualified ::case; standard runner stores backend/tests/test_mezan_mcp_inventory_snapshot.py::case. Exact ordered suffixes and source-test identity retained; no raw strings rewritten.",
+      "local_versions": {
+        "pytest": "9.0.3",
+        "pytest-asyncio": "1.5.0",
+        "pymongo": "4.20.3",
+        "motor": "3.7.1"
+      },
+      "original_failed_CI_versions": {
+        "pytest": "9.1.1",
+        "pytest-asyncio": "1.4.0"
+      },
+      "local_versions_equal_CI": false
+    },
+    "isolation_bounds": {
+      "child_environment": "minimal explicit allowlist, no URI or provider credentials; no dotenv input",
+      "real_MongoClient_and_AsyncMongoClient_class_construction_attempts": 0,
+      "both_real_class_guards_still_installed": true,
+      "audit_refusals": 0,
+      "framework_self_pipe_exception": "Only exact trusted stdlib asyncio _make_self_pipe + socketpair stack; no backend Source frame; local AF_INET/AF_INET6 stream ephemeral bind/peer match. All other socket events denied.",
+      "framework_self_pipe_event_counts": {
+        "socket.__new__": 82,
+        "socket.bind": 41,
+        "socket.connect": 41
+      },
+      "bounded_socket_event_cap": 2048,
+      "allowed_other_metadata": {
+        "socket.gethostname": 1,
+        "os.devnull-nonpersistent-sink": 1
+      },
+      "process_and_dotenv_guards": "subprocess/os.system/spawn/exec and dotenv open/import denied",
+      "file_guard_scope": "open writes confined to owned D evidence except exact normalized os.devnull sink; this is not a comprehensive operating-system filesystem monitor",
+      "namespace_stub_or_custom_coroutine_driver": false,
+      "source_loaded_modules": 222,
+      "source_exec_records": 222,
+      "base_Git_exact_other_loaded_source_files_after_explicit_CRLF_normalization": 221,
+      "test_source_exact_frozen_candidate": true,
+      "read_only_Git_origin_binding_only": true,
+      "source_guard_provider_or_service_execution": false
+    },
+    "writer_report_sha256": "963998f437ae090f0be1dc8a69d9dbe0057995e89b0106f4de04a40c5b9adbec",
+    "independent_actual_byte_review_sha256": "309b31b731e2bcdc80eeb727e210a868a86d73249dd84df96e06c7f419784660",
+    "source_not_literal_new_commit_at_run": "Actual unchanged candidate bytes tested before this commit; fresh exact-successor CI pending."
+  }
 }
