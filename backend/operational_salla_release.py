@@ -91,7 +91,7 @@ def _add_consumed_product_units(history, owner, rows, ids, evidence, spent, seen
 def candidate(owner, location, item, proof, entry, product, spent):
     from operational_balance_store import digest
     from operational_opening_inventory import projected_evidence, validate_insert
-    from option_preparation_policy import FIELD, _catalog
+    from option_preparation_policy import FIELD, _catalog, deferred_supplier_ids
     from fastapi import HTTPException
 
     pid = product.get("mezan_product_id")
@@ -128,17 +128,20 @@ def candidate(owner, location, item, proof, entry, product, spent):
         return None
     policy = product.get(FIELD) or {}
     deferred = (item.get("purchase_configuration") or {}).get("deferred_option_ids") or []
+    services = set()
     if policy or deferred:
         try:
-            token_hash = digest([pid, product.get("salla_product_id"), _catalog(product).get("options", [])])
+            options = _catalog(product).get("options", [])
+            token_hash = digest([pid, product.get("salla_product_id"), options])
+            services = set(deferred) & deferred_supplier_ids(policy, options)
         except (HTTPException, ValueError, KeyError, TypeError):
             return None
         if (policy.get("updated_by") != owner or policy.get("token") != token_hash
-                or not set(deferred).issubset({r["id"] for r in policy.get("options", []) if r.get("physical") is False})):
+                or not (set(deferred) - services).issubset({r["id"] for r in policy.get("options", []) if r.get("physical") is False})):
             return None
     if item.get("preparation_state") != ("requires_preparation" if deferred else "ready_complete"):
         return None
-    return {"operational_unit_cost": format(cost, ".2f"),
+    return sorted(services), {"operational_unit_cost": format(cost, ".2f"),
             "operational_inventory_value": format(cost * int(item["quantity"]), ".2f"),
             "operational_currency": "SAR", "financial_effect": "none"}
 
@@ -227,7 +230,8 @@ async def releases(db, owner, locations, evidence):
                           by_pid.get(item["product_id"], {}), spent[key[1]])
         if value:
             from copy import deepcopy
-            result[key] = _Verified(amounts=value, item=deepcopy(item), proof=deepcopy(proofs[0]),
+            services, amounts = value
+            result[key] = _Verified(amounts=amounts, supplier_service_ids=services, item=deepcopy(item), proof=deepcopy(proofs[0]),
                                     location=(loc.get("id"), loc.get("warehouse_id"), loc.get("state")))
     return result
 

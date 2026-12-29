@@ -12,6 +12,7 @@ from fastapi import HTTPException
 from pymongo import ReadPreference
 from pymongo.read_concern import ReadConcern
 from pymongo.write_concern import WriteConcern
+from product_fulfillment_rules import DIRECT_ASSEMBLY_CATALOG_FIELDS
 
 FENCES = "order_review_acceptance_config_versions"
 IDENTITY_FIELDS = {"id", "salla_product_id", "product_id", "parent_product_id", "sku", "barcode",
@@ -19,7 +20,8 @@ IDENTITY_FIELDS = {"id", "salla_product_id", "product_id", "parent_product_id", 
 FIELDS = {
     "order_review_product_option_defaults": {"product_key", "manual_hidden_spec_keys", "operational_templates", "revision"},
     "settings": {"g47_inventory.component_lifecycle_starts_at", "g47_inventory.revision", "g47_inventory.version"},
-    "mezan_products_v2": IDENTITY_FIELDS | {"mezan_product_id", "revision", "version"},
+    "mezan_products_v2": IDENTITY_FIELDS | DIRECT_ASSEMBLY_CATALOG_FIELDS | {"mezan_product_id", "revision", "version"},
+    "mezan_salla_opening_reviews_v1": {"product", "provider_id", "physical"},
     "salla_products": IDENTITY_FIELDS,
     "products": IDENTITY_FIELDS,
     "mezan_product_operation_profiles_v2": {"id", "salla_product_id", "fulfillment_type", "inventory_policy", "stockout_policy", "low_stock_threshold", "revision", "version"},

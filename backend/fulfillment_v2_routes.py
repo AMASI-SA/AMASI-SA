@@ -326,7 +326,7 @@ def _inventory_receipt_matches(location: dict, item: dict, receipt: dict) -> boo
         return False
 
 
-def _inventory_eligibility(location: dict, item: dict, evidence: dict) -> str | None:
+def _inventory_eligibility(location: dict, item: dict, evidence: dict, *, allow_supplier_service=False) -> str | None:
     """Fail closed unless current receipt or original opening adoption proves it."""
     if location.get("state") == "disabled" or "cabinet_archive" in location:
         return "location_disabled"
@@ -343,6 +343,8 @@ def _inventory_eligibility(location: dict, item: dict, evidence: dict) -> str | 
     certificate = evidence.get("verified_salla_openings", {}).get((_text(location.get("id")), lot))
     operational = (len(receipts) == len(direct) == 1 and direct[0].get("source_type") == "standalone_inventory_entry"
                    and matches_snapshot(location, item, direct[0], certificate))
+    if operational and certificate.get("supplier_service_ids") and not allow_supplier_service:
+        return "stock_supplier_service_required"
     # A historical adoption cannot override ANY current negative evidence.
     for row in (location, item, *receipts):
         # Only the exact standalone lot reconstructed from owner-approved evidence.
@@ -433,7 +435,7 @@ async def _pin_inventory_locations(db: Any, owner: str, locations: list[dict]) -
             raise HTTPException(409, detail={"code": "inventory_reservation_stock_conflict"})
 
 
-def _inventory_rows(locations: list[dict[str, Any]], evidence: dict | None = None) -> list[dict[str, Any]]:
+def _inventory_rows(locations: list[dict[str, Any]], evidence: dict | None = None, *, allow_supplier_service=False) -> list[dict[str, Any]]:
     rows = []
     for location in locations:
         if location.get("state") == "disabled" or "cabinet_archive" in location:
@@ -461,9 +463,12 @@ def _inventory_rows(locations: list[dict[str, Any]], evidence: dict | None = Non
                 if receipt_id
                 else f"{location.get('id') or location.get('code')}:{index}"
             )
-            reason = _inventory_eligibility(location, item, evidence or {})
+            reason = _inventory_eligibility(location, item, evidence or {}, allow_supplier_service=allow_supplier_service)
+            certificate = (evidence or {}).get("verified_salla_openings", {}).get((_text(location.get("id")), receipt_id))
+            services = (certificate or {}).get("supplier_service_ids")
             rows.append({
                 "key": row_key,
+                **({"supplier_service_ids": services} if services else {}),
                 "item_index": index,
                 "location_id": _text(location.get("id")),
                 "warehouse_id": warehouse_id,
@@ -606,7 +611,7 @@ async def _persist_order_inventory_reservations(
         if existing and existing.get("status") == "consumed":
             reservation_ids.append(_text(existing.get("id")))
             continue
-        stock = _inventory_rows(locations, evidence)
+        stock = _inventory_rows(locations, evidence, allow_supplier_service=line.get("option_preparation_route") == "supplier_file")
         holds = await db[INVENTORY_RESERVATIONS].find({"user_id": user_id, "status": "active"}).to_list(50001)
         if len(holds) > 50000 or len(locations) > 20000:
             raise HTTPException(409, detail={"code": "inventory_reservation_scope_reconciliation_required"})
@@ -618,7 +623,11 @@ async def _persist_order_inventory_reservations(
             amount = float(allocation.get("quantity") or 0)
             if len(matches) != 1 or not math.isfinite(amount) or amount <= 0 or matches[0]["remaining"] < amount:
                 raise HTTPException(409, detail={"code": "inventory_ineligible_or_unavailable_reconciliation_required"})
+            if matches[0].get("supplier_service_ids") != line.get("supplier_service_ids"):
+                raise HTTPException(409, detail={"code": "stock_service_changed"})
             matches[0]["remaining"] -= amount
+            if matches[0].get("supplier_service_ids"):
+                allocation["supplier_service_ids"] = matches[0]["supplier_service_ids"]
             allocation["eligibility_identity"] = matches[0]["eligibility_identity"]
         await _pin_inventory_locations(db, user_id, locations)
         reservation_id = (
@@ -724,6 +733,9 @@ async def _consume_order_inventory_reservations(
             if len(matches) != 1:
                 raise HTTPException(409, detail={"code": "reserved_inventory_identity_reconciliation_required"})
             item = matches[0]
+            proof = evidence.get("verified_salla_openings", {}).get((location.get("id"), item.get("receipt_id")))
+            if ((proof or {}).get("supplier_service_ids") or []) != (allocation.get("supplier_service_ids") or []):
+                raise HTTPException(409, detail={"code": "stock_service_changed"})
             snapshot = allocation.get("eligibility_identity")
             # Older reservations can prove a stable receipt and product identity,
             # but an index-only hold without an identity snapshot cannot be adopted.
@@ -751,7 +763,7 @@ async def _consume_order_inventory_reservations(
             item = items[index] if 0 <= index < len(items) else None
         if (
             not item
-            or _inventory_eligibility(location or {}, item, evidence)
+            or _inventory_eligibility(location or {}, item, evidence, allow_supplier_service=True)
             or not math.isfinite(target["quantity"]) or target["quantity"] <= 0
             or float(item.get("quantity") or 0) < target["quantity"]
         ):
@@ -936,6 +948,7 @@ async def build_order_fulfillment_decision(
     order: Any,
     operational_items: list[dict[str, Any]] | None = None,
     review_items: list[dict[str, Any]] | None = None,
+    paid_intake: bool = False,
 ) -> dict[str, Any]:
     """Resolve product rules and Mezan warehouse availability for one order."""
     await ensure_fulfillment_indexes(db)
@@ -946,6 +959,8 @@ async def build_order_fulfillment_decision(
     }
     product_ids = {_product_id(item) for item in order.items}
     product_ids.discard("")
+    from product_fulfillment_rules import DIRECT_ASSEMBLY_CATALOG_FIELDS, nonstock_service_assembly
+    from salla_stock_opening import physical_key, service_candidate
     products = await db[PRODUCTS].find(
         {
             "user_id": user_id,
@@ -958,11 +973,18 @@ async def build_order_fulfillment_decision(
             "mezan_preparation_routes_v1": 1,
             "sku": 1,
             "name": 1,
+            **dict.fromkeys(DIRECT_ASSEMBLY_CATALOG_FIELDS, 1),
         },
     ).to_list(length=max(1, len(product_ids)))
     products_by_salla = {
         _text(row.get("salla_product_id")): row for row in products
     }
+    physical_keys = [physical_key(user_id, product) for product in products if service_candidate(product)]
+    physical_reviews = await db["mezan_salla_opening_reviews_v1"].find(
+        {"user_id": user_id, "_id": {"$in": physical_keys}},
+        {"_id": 1, "product": 1, "provider_id": 1, "physical": 1, "revision": 1},
+    ).to_list(length=max(1, len(physical_keys))) if physical_keys else []
+    physical_by_key = {row["_id"]: row for row in physical_reviews}
     profiles = await db[PRODUCT_OPERATION_PROFILES].find(
         {
             "user_id": user_id,
@@ -1019,7 +1041,8 @@ async def build_order_fulfillment_decision(
         },
         {"_id": 0, "id": 1, "code": 1, "warehouse_id": 1, "state": 1, "occupancy": 1, **INVENTORY_LOCATION_ELIGIBILITY_FIELDS},
     ).to_list(length=20000)
-    stock_rows = _inventory_rows(locations, await _load_inventory_evidence(db, user_id, locations))
+    stock_rows = _inventory_rows(locations, await _load_inventory_evidence(db, user_id, locations),
+                                 allow_supplier_service=True)
     existing_reservations = await db[INVENTORY_RESERVATIONS].find(
         {
             "user_id": user_id,
@@ -1068,6 +1091,10 @@ async def build_order_fulfillment_decision(
         direct_assembly = (
             _text(review_state.get("preparation_route")) == "direct_assembly"
         )
+        if paid_intake and (not product.get("mezan_product_id") or not review_state
+                or not review_state.get("_resolve_options") or bundle_lines
+                or any(product.get(k) for k in ("deleted", "archived", "deleted_at", "is_deleted", "is_archived"))):
+            raise HTTPException(409, detail={"code": "stock_review_required"})
         bundle_line = bundle_lines.get(_text(getattr(item, "order_item_id", None)))
         if bundle_line is not None:
             # The sale offer is not another physical unit. Its frozen leaves
@@ -1084,14 +1111,23 @@ async def build_order_fulfillment_decision(
                 **({"bundle_supplier": True, **supplier_bundles[_text(getattr(item, "order_item_id", None))]}
                    if _text(getattr(item, "order_item_id", None)) in supplier_bundles else {}),
             }
-        elif direct_assembly:
-            # This is a stocked warehouse product. It skips supplier and
-            # preparation custody but still reserves/deducts real inventory.
+        elif direct_assembly or paid_intake:
+            # Assembly is a work destination, not proof of warehouse stock.
+            # Unlimited services retain that destination without inventing a
+            # product reservation; physical overrides/lots keep the stock gate.
+            nonstock = (not classification["requires_branch_inventory"]
+                and nonstock_service_assembly(product, profile,
+                    physical_by_key.get(physical_key(user_id, product)) if service_candidate(product) else None)
+                and len(locations) < 20000 and len(existing_reservations) < 50000)
+            if nonstock:
+                identifiers = {product_id, _text(product.get("mezan_product_id")),
+                               _text(product.get("sku")), _text(getattr(item, "sku", None))} - {""}
+                nonstock = not any(row["identifiers"] & identifiers for row in stock_rows)
             classification = {
                 **classification,
                 "resolved_type": FULFILLMENT_TYPE_INSTANT,
                 "requires_preparation": False,
-                "requires_branch_inventory": True,
+                "requires_branch_inventory": not nonstock,
                 "forcing_services": [],
                 "supplier_export_eligible": False,
                 "direct_assembly": True,
@@ -1125,16 +1161,31 @@ async def build_order_fulfillment_decision(
                 policy = await current_policy(db, user_id, product)
                 plan = resolve(policy, specifications,
                                {"salla_product_id": product_id, "mezan_product_id": product["mezan_product_id"]},
-                               quantity, stock_rows)
+                               quantity, stock_rows, variant_id=getattr(item, "variant_id", None))
                 if (review_state.get("supplier_export") is False
                         and review_state.get("route_source") != "product_default"
                         and plan["route"] == SUPPLIER):
                     raise ValueError("manual_exclusion")
+                if paid_intake:
+                    from option_preparation_plan import INTERNAL
+                    if plan["route"] == SUPPLIER or plan["direct_prefix"]:
+                        raise ValueError("supplier_required")
+                    if policy["default_route"] == INTERNAL or review_state.get("preparation_route") == INTERNAL:
+                        plan["route"] = INTERNAL
+                    if not plan["covered"] and not nonstock:
+                        raise ValueError("unproven_service")
                 apply_route(review_state, plan, order.order_number, item.order_item_id, quantity)
             except ValueError as exc:
                 raise HTTPException(409, detail={"code": "option_preparation_review",
                     "reason": str(exc), "order_item_id": item.order_item_id,
                     "message": "راجع خيارات التجهيز والكمية المطابقة قبل اعتماد الطلب."}) from exc
+        if paid_intake and not plan:
+            from option_preparation_plan import INTERNAL
+            # Legacy saved assembly destinations only exempt proven unlimited services.
+            if not nonstock or review_state.get("preparation_route") not in (READY, INTERNAL):
+                raise HTTPException(409, detail={"code": "stock_review_required"})
+            plan = dict(route=INTERNAL, covered=False, stock_quantity=0, direct_prefix=0)
+            apply_route(review_state, plan, order.order_number, item.order_item_id, quantity)
         if plan:
             direct_assembly = plan["route"] == READY
             classification = {
@@ -1145,6 +1196,7 @@ async def build_order_fulfillment_decision(
                 "supplier_export_eligible": plan["route"] == SUPPLIER,
                 "direct_assembly": direct_assembly,
                 "option_preparation_route": plan["route"],
+                **({"supplier_service_ids": plan["supplier_service_ids"]} if plan.get("supplier_service_ids") else {}),
                 "stock_quantity": plan["stock_quantity"],
                 "direct_prefix": plan["direct_prefix"],
                 "internal_units": int(quantity) if plan["route"] == "internal_preparation" else 0,
@@ -1152,7 +1204,7 @@ async def build_order_fulfillment_decision(
         if classification["requires_branch_inventory"]:
             selection = choose_inventory_rows(
                 rows=(allocation_rows(plan, stock_rows, {product_id, product.get("mezan_product_id")} - {None, ""})
-                      if plan else stock_rows),
+                      if plan else [r for r in stock_rows if not r.get("supplier_service_ids")]),
                 identifiers=identifiers,
                 quantity=plan["stock_quantity"] if plan else quantity,
                 order_specifications=plan["physical"] if plan else specifications,
@@ -1246,6 +1298,9 @@ async def build_order_fulfillment_decision(
     decision["direct_assembly_order_item_ids"] = [
         row.get("order_item_id") for row in direct_assembly_lines
     ]
+    if paid_intake and (decision["blockers"] or decision["supplier_export_order_required"]
+            or not any(line.get("requires_branch_inventory") for line in lines)):
+        raise HTTPException(409, detail={"code": "stock_review_required"})
     inventory_eligibility_blockers = _inventory_reservation_blockers(
         decision.get("blockers") or []
     )
@@ -1971,6 +2026,11 @@ async def _auto_route_instant_order(
             "decision": workflow.get("fulfillment_decision"),
             "reason": "workflow_locked",
         }
+    from paid_stock_routing import candidate, route
+    if candidate(order, workflow) and any(
+            line.get("stock_review_policy") for line in
+            (component_lifecycle.get("decision") or {}).get("lines", [])):
+        return await route(db, user_id, order, workflow, component_lifecycle)
     decision = await build_order_fulfillment_decision(
         db,
         user_id=user_id,
@@ -2065,6 +2125,11 @@ async def _apply_auto_route_decision(
             "decision": decision,
         }
 
+    return await _store_auto_route(db, user_id=user_id, order=order, workflow=workflow,
+        current_stage=current_stage, decision=decision, stock_fields=stock_fields)
+
+
+async def _store_auto_route(db, *, user_id, order, workflow, current_stage, decision, stock_fields):
     now = _now()
     if workflow:
         result = await db[WORKFLOWS].update_one(

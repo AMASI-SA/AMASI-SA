@@ -2,12 +2,34 @@
 Never use a preview as a reservation or authority to export a supplier file.
 """
 from math import isfinite
-from product_inventory_rules import canonical_specifications, normalize_specification_name
+from product_inventory_rules import (canonical_specifications, normalize_specification_name,
+                                     normalize_specification_text)
 
 READY = "direct_assembly"
 INTERNAL = "internal_preparation"
 SUPPLIER = "supplier_file"
 ROUTES = (READY, INTERNAL, SUPPLIER)
+
+
+def declined_order_option(rule, value):
+    """A declined yes/no add-on creates no work; physical choices remain exact.
+
+    Require the saved two-choice catalogue, never guess from a text value or
+    an option label. Older rules without that evidence retain their route.
+    """
+    choices = rule.get("values")
+    if (rule.get("physical") is not False or not isinstance(choices, list)
+            or len(choices) != 2 or any(not isinstance(row, dict)
+                                      or not isinstance(row.get("text"), str)
+                                      or not isinstance(row.get("id"), str)
+                                      or not row["id"].strip() for row in choices)):
+        return False
+    if len({row["id"] for row in choices}) != 2:
+        return False
+    texts = {normalize_specification_text(row["text"]) for row in choices}
+    selected = normalize_specification_text(value)
+    return any(texts == {yes, no} and selected == no
+               for yes, no in (("نعم", "لا"), ("yes", "no")))
 
 
 def _units(value):
@@ -52,6 +74,8 @@ def _line(line, pool):
                 or type(rule.get("physical")) is not bool):
             return review
         seen.add(oid)
+        if declined_order_option(rule, opt.get("value")):
+            continue
         if rule["physical"]:
             value = opt.get("value")
             if name in physical or not isinstance(value, str) or not value.strip():

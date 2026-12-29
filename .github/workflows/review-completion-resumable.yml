@@ -107,6 +107,12 @@ on:
       - "backend/server.py"
       - "backend/review_acceptance_config_guard.py"
       - "backend/tests/test_review_acceptance_config_guard.py"
+      - "backend/product_fulfillment_rules.py"
+      - "backend/option_preparation_plan.py"
+      - "backend/option_preparation_policy.py"
+      - "backend/tests/test_review_observed_failures.py"
+      - "backend/tests/test_option_preparation_plan.py"
+      - "backend/tests/test_option_preparation_policy.py"
       - "backend/fulfillment_v2_routes.py"
       - "backend/tests/test_review_completion_*.py"
       - "backend/tests/test_g47*.py"
@@ -169,6 +175,29 @@ jobs:
             sleep 1
           done
           docker exec review-rs mongosh --port 27018 --quiet --eval 'if(!db.hello().isWritablePrimary){quit(1)}'
+      - name: Verify declined add-ons and nonstock assembly review regressions
+        run: |
+          python -m pytest --noconftest -p no:cacheprovider -q --tb=short \
+            tests/test_review_observed_failures.py \
+            tests/test_option_preparation_plan.py \
+            tests/test_option_preparation_policy.py \
+            --junitxml="$RUNNER_TEMP/order-review-root.xml"
+          python - <<'PY'
+          import os
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+          cases = list(ET.parse(Path(os.environ["RUNNER_TEMP"]) / "order-review-root.xml").iter("testcase"))
+          required = {
+              "test_untracked_service_card_direct_assembly_does_not_invent_stock_requirement",
+              "test_service_classified_as_physical_still_requires_real_stock_reservation",
+              "test_physical_classification_changed_after_display_requires_new_approval",
+              "test_ordinary_personalized_order_with_auto_operational_cards",
+              "test_missing_conflicting_or_physical_facts_never_exempt_warehouse_stock",
+          }
+          assert required <= {row.attrib.get("name") for row in cases}, "Missing review regression contracts"
+          assert not [row.attrib for row in cases if any(row.find(tag) is not None for tag in ("skipped", "failure", "error"))]
+          print(f"Review root regressions: {len(cases)} cases, required contracts present, zero skips/failures/errors")
+          PY
       - name: Verify employee and supplier assignment in one real transaction
         run: |
           python -m pytest --noconftest -p no:cacheprovider -q --tb=short --asyncio-mode=auto \

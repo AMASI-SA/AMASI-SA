@@ -101,11 +101,56 @@ async def policy(db, user, product_id, payload=None):
                 default_route=current.get("default_route"), rules=rules)
 
 
-def resolve(policy, specs, ids, quantity, stock):
+def deferred_supplier_ids(policy, catalog):
+    """Only explicit, deferrable personalization. Never a stock dimension."""
+    from option_preparation_plan import SUPPLIER
+    permitted = {opt["id"] for opt in catalog
+                 if opt.get("inventory_role") == "customization"
+                 and opt.get("defer_allowed") is True and opt.get("stock_identity") is False
+                 and not opt.get("stock_count_variant") and not opt.get("role_locked")}
+    return {r["id"] for r in policy.get("options", [])
+            if r["id"] in permitted and r.get("physical") is True and r.get("route") == SUPPLIER}
+
+
+def resolve(policy, specs, ids, quantity, stock, *, variant_id=None):
+    """Prefer an exact finished item. Only a certified raw lot can defer physical work."""
+    from option_preparation_plan import SUPPLIER
+    from product_inventory_rules import canonical_specifications
+
+    product_ids = set(ids.values()) - {None, ""}
+    raw = [r for r in stock if r.get("supplier_service_ids")
+           and product_ids.intersection(r.get("partial_product_ids") or ())]
+    if not raw:
+        return _resolve(policy, specs, ids, quantity, stock)
+    ordinary = [r for r in stock if not r.get("supplier_service_ids")]
+    selected = canonical_specifications(specs)
+    service_ids = {r["id"] for r in policy["options"]
+                   if r["id"] in policy.get("_deferred_supplier_ids", ())
+                   and r["name"] in selected and selected[r["name"]].strip()}
+    if not service_ids:
+        raise ValueError("review_stock")
+    exact = _resolve(policy, specs, ids, quantity, ordinary)
+    if exact["stock_quantity"] == quantity:
+        return exact
+    if exact["covered"]:
+        raise ValueError("mixed_work")
+    # Reuse the order-only work planner for this lot only. Preserve original
+    # customer specs and the stored policy for ready items and service billing.
+    eligible = [r for r in raw if set(r["supplier_service_ids"]) == service_ids
+                and (not variant_id or r.get("salla_variant_id") == str(variant_id))]
+    projected = dict(policy, options=[dict(r, physical=False) if r["id"] in service_ids else r
+                                      for r in policy["options"]])
+    plan = _resolve(projected, specs, ids, quantity, eligible)
+    if (not plan["covered"] or plan["stock_quantity"] != quantity or plan["route"] != SUPPLIER):
+        raise ValueError("review_stock")
+    return dict(plan, supplier_service_ids=sorted(service_ids))
+
+
+def _resolve(policy, specs, ids, quantity, stock):
     """Reserve a contiguous prefix of ready units and export only the suffix.
     Combinations requiring independent internal and supplier work stop review.
     """
-    from option_preparation_plan import plan_options, INTERNAL, SUPPLIER
+    from option_preparation_plan import declined_order_option, plan_options, INTERNAL, SUPPLIER
     from product_inventory_rules import canonical_specifications
 
     by_name = {o["name"]: o for o in policy["options"]}
@@ -114,6 +159,8 @@ def resolve(policy, specs, ids, quantity, stock):
         if name not in by_name:
             raise ValueError("unknown_option")
         opt = by_name[name]
+        if declined_order_option(opt, value):
+            continue
         selected.append(dict(id=opt["id"], name=name, value=value))
         if opt["physical"]:
             physical[name] = value
@@ -170,8 +217,9 @@ def resolve(policy, specs, ids, quantity, stock):
         from stock_order_files import enabled
         if not enabled():
             raise ValueError("external_work_on_stock")
+    active_names = {option["name"] for option in selected}
     if route == SUPPLIER and any(o["route"] == INTERNAL for o in by_name.values()
-                                 if o["name"] in specs and not o["physical"]):
+                                 if o["name"] in active_names and not o["physical"]):
         raise ValueError("mixed_work")
     return dict(route=route, physical=physical, covered=bool(covered),
                 stock_quantity=int(covered), direct_prefix=int(covered) if split else 0,
@@ -205,7 +253,8 @@ async def current_policy(db, owner, product):
     token, legacy_token = _policy_tokens(row["mezan_product_id"], row.get("salla_product_id"), options)
     if not _matching_policy(saved, token, legacy_token, options) or row.get("salla_product_id") != product.get("salla_product_id"):
         raise ValueError("stale_catalog")
-    return saved
+    return dict(saved, _deferred_supplier_ids=sorted(deferred_supplier_ids(saved, options))
+                if saved.get("updated_by") == owner else [])
 
 
 def allocation_rows(plan, rows, ids):
@@ -219,6 +268,12 @@ def allocation_rows(plan, rows, ids):
                 or not ids.issuperset(row["partial_product_ids"])):
             continue
         config = row.get("purchase_configuration") or {}
+        required = set(plan.get("supplier_service_ids") or ())
+        if required != set(row.get("supplier_service_ids") or ()):
+            continue
+        if required and (config.get("state") != "raw" or row.get("preparation_state") != "requires_preparation"
+                         or not required.issubset(config.get("deferred_option_ids") or ())):
+            continue
         specs = canonical_specifications(row.get("specifications"))
         if "deferred_option_ids" in config:
             if specs != plan["stable"]:

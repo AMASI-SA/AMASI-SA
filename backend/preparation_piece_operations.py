@@ -2997,6 +2997,23 @@ async def _assembly_progress(
                 db, user_id=user_id, order_number=order_number,
                 stage="assembly_labeling", actor_id=actor_id, order_wide=True,
             )
+    if (workflow.get("paid_stock_intake") and workflow.get("stage") == "in_progress"
+            and not supplier_receipt_policy and total_count and ready_count == total_count):
+        # Upload starts work. Only full, current assembly coverage can finish it.
+        from stock_order_files import verify, units
+        current_order = current_order or await _current_assembly_order(
+            db, user_id=user_id, order_number=order_number)
+        if (current_order and workflow.get("salla_status_sync_state") == "sent"
+                and (workflow.get("stock_file") or {}).get("units") == units(workflow)
+                and _local_preparation_coverage_complete(current_order, workflow, [])
+                and set(workflow["fulfillment_decision"]["operational_assembly_item_ids"]) == {
+                    row["operational_item_id"] for row in workflow.get("operational_items") or []}):
+            await verify(db, workflow, current_order)
+            await _ensure_assembly_order_eligible(db, user_id=user_id, workflow=workflow,
+                current_order=current_order, allow_reviewed_virtual=True, piece=status_only_piece)
+            await enforce_stage_instructions(db, user_id=user_id, order_number=order_number,
+                stage="assembly_labeling", actor_id=actor_id, order_wide=True)
+            completed = True
     historical_reviewed_completion = False
     if (not supplier_receipt_policy and not completed and total_count and total_count == ready_count
             and workflow.get("completion_mode") is None

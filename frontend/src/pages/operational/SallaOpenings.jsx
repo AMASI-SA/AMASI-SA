@@ -27,18 +27,26 @@ export function reviewRows(products,items){
     groups.get(id).push(item);
   }
   function add(p,c,lots,type){
-    const sum=k=>lots.length&&lots.every(l=>l[k]!=null)?lots.reduce((a,l)=>a+Number(l[k]),0):null;
+    const sum=k=>lots.length&&lots.every(l=>l[k]!=null&&typeof l[k]!=='boolean'&&Number.isFinite(Number(l[k]))&&Number(l[k])>=0)
+      ?lots.reduce((a,l)=>a+Number(l[k]),0):null;
     const available=sum('available');
-    const state=type===3?5:c.excluded?2:c.unlimited?3:p.display_only?6:c.quantity==null?6:
-      available!=null?(available===c.quantity?1:4):lots.length||c.approved||!c.quantity||c.initial>c.quantity?6:0;
     const held=sum('held'),reserved=sum('reserved'),physical=sum('physical');
     const valuationHold=lots.some(l=>l.held>0&&l.availability_issues?.includes('inventory_valuation_reconciliation_required'));
-    const explained=state===4&&valuationHold&&reserved!=null&&held>0&&physical===reserved+available+held&&
-      c.quantity===available+held&&lots.every(l=>!l.held||(l.availability_issues?.length===1&&
-        l.availability_issues[0]==='inventory_valuation_reconciliation_required'));
+    // A hold blocks fulfillment, not the existence of the pieces. Compare
+    // Salla's selling count with unreserved physical stock, keeping the hold
+    // independent from any remaining quantity discrepancy.
+    const balanced=[physical,reserved,held,available].every(n=>n!=null)&&lots.every(l=>
+      Number(l.physical)===Number(l.reserved)+Number(l.available)+Number(l.held));
+    const comparisonQuantity=balanced?physical-reserved:null;
+    const quantityDifference=!c.unlimited&&c.quantity!=null&&comparisonQuantity!=null?c.quantity-comparisonQuantity:null;
+    const valuationOnly=valuationHold&&lots.every(l=>!l.held||(l.availability_issues?.length===1&&
+      l.availability_issues[0]==='inventory_valuation_reconciliation_required'));
+    const state=type===3?5:c.excluded?2:c.unlimited?3:p.display_only?6:c.quantity==null?6:
+      quantityDifference!=null?(quantityDifference!==0?4:held>0?(valuationOnly?7:6):1):
+        lots.length||c.approved||!c.quantity||c.initial>c.quantity?6:0;
     const costs=new Set(lots.map(l=>l.unit_cost==null?null:money(l.unit_cost)));
 
-    rows.push({...c,p,lots,type,state:explained?7:state,valuationHold,image:p.image_url||lots.find(l=>l.image_url)?.image_url,physical,reserved,held,available,
+    rows.push({...c,p,lots,type,state,valuationHold,comparisonQuantity,quantityDifference,image:p.image_url||lots.find(l=>l.image_url)?.image_url,physical,reserved,held,available,
       openingCost:c.approved?c.approved_cost:null,
       unit:costs.size===1?(lots[0].unit_cost??null):null});
   }
@@ -131,9 +139,11 @@ function Classification({row:r,close,done}){
     <h2>تصنيف المنتج في ميزان</h2>
     <h3>{r.p.name} · {r.p.sku}</h3>
     <p>التصنيف في سلة «خدمة». لن يتغير نوع المنتج أو ظهوره في سلة.</p>
+    <p>هذا التصنيف واحد للمنتج ويشمل جميع ألوانه وخياراته.</p>
     <p>{physical?'الرجوع إلى تصنيف سلة يمنع اعتماد أرصدة افتتاحية جديدة لهذا المنتج. تبقى الأرصدة المسجلة كما هي.':'إذا كانت لديك قطع فعلية من هذا المنتج، يمكنك تصنيفه كسلعة فعلية لجميع خياراته. لن يُعتمد أي رصيد من هذا التصنيف؛ راجع الكمية والموقع والتكلفة في الخطوة التالية.'}</p>
+    {physical&&r.p.salla_counts?.some(c=>c.approved)&&<p role="alert">الرجوع إلى خدمة يوقف إتاحة الأرصدة الافتتاحية المعتمدة لجميع ألوان المنتج في ميزان. تبقى الكميات مسجلة.</p>}
     <div className="line">
-      <button className="primary" disabled={busy} onClick={save}>{physical?'تأكيد الرجوع إلى خدمة':'تأكيد التصنيف كسلعة فعلية'}</button>
+      <button className="primary" disabled={busy} onClick={save}>{physical?'تأكيد إعادة التصنيف كخدمة':'تأكيد التصنيف كسلعة فعلية'}</button>
       <button disabled={busy} onClick={close}>إلغاء</button>
     </div>
     {error&&<p role="alert">{error}</p>}
@@ -200,6 +210,8 @@ function Review({row:r,catalog,close,done,onPolicy}){
     <div className="bar"><h2>{stage==='exclude'?'استبعاد من الافتتاحي':r.state===0?'مراجعة الرصيد الافتتاحي':'تفاصيل المخزون'}</h2><button disabled={busy||policyBusy||policyOpen} onClick={close}>إغلاق</button></div>
     <h3>{r.p.name} · {r.label}</h3>
     <p>سلة {r.unlimited?'غير محدود':r.quantity??'—'}　 •　 الافتتاحي {(r.approved?r.approved_quantity:r.initial)??'—'}　 •　 المتاح {r.available??'—'}</p>
+    {r.comparisonQuantity!=null&&!r.unlimited&&<p>رصيد ميزان غير المحجوز {r.comparisonQuantity} قطعة، ويشمل القطع الموقوفة.
+      {r.quantityDifference!=null&&<> الفرق في الكمية <bdi>{r.quantityDifference>0?'+':''}{r.quantityDifference}</bdi> قطعة.</>}</p>}
     <p>تكلفة سلة {money(r.cost)}　 •　 افتتاحية ميزان {money(r.openingCost)}　 •　 متوسط التكلفة الحالي {money(r.unit)} ر.س</p>
     {r.p.classification?.physical&&<p>سلعة فعلية في ميزان · خدمة في سلة</p>}
     {r.p.salla_hidden&&<p>المنتج مخفي في سلة. اعتماد الرصيد والتكلفة في ميزان لا يغيّر ظهوره في المتجر.</p>}
@@ -268,7 +280,7 @@ export default function SallaOpenings(){
   }
   useEffect(()=>{load();return ()=>{serial.current++;};},[]); // eslint-disable-line react-hooks/exhaustive-deps
   const rows=useMemo(()=>data?reviewRows(data.catalog.products,data.stock.items):[],[data]);
-  const found=rows.filter(r=>(!type||r.type===type)&&(status===-1||r.state===status)&&belongs(r,tab)&&
+  const found=rows.filter(r=>(!type||r.type===type)&&(status===-1||r.state===status||(status===7&&r.valuationHold))&&belongs(r,tab)&&
     [r.p.name,r.p.sku,r.label,...r.lots.map(spec)].join(' ').toLowerCase().includes(q.trim().toLowerCase()));
   const [editing,edit]=useState(null);
   const [classifying,classify]=useState(null);
@@ -293,7 +305,7 @@ export default function SallaOpenings(){
         const Icon=[Cube,Clock,Check,WarningCircle][i];
         return <button key={n} className={'card '+(tab===n?'selected':'')} onClick={()=>pick(n)}>
           <i className={'c'+[3,0,1,4][i]}><Icon size={22}/></i>{tabs[n]}<strong>{rows.filter(r=>belongs(r,n)).length}</strong>
-          <small>{['المنتجات وخياراتها','تحتاج مراجعة الكمية والتكلفة','المعتمدة من سلة','بين سلة والمتاح في ميزان'][i]}</small></button>;
+          <small>{['المنتجات وخياراتها','تحتاج مراجعة الكمية والتكلفة','المعتمدة من سلة','بين سلة والرصيد غير المحجوز في ميزان'][i]}</small></button>;
       })}</div>
       <section><nav>{tabs.map((t,i)=><button className={tab===i?'active':''} key={t} onClick={()=>pick(i)}>{t}<em>{rows.filter(r=>belongs(r,i)).length}</em></button>)}</nav>
         <div className="bar filters"><div className="line"><input type="search" aria-label="بحث المخزون" placeholder="ابحث باسم المنتج أو رقمه أو الخيار" value={q} onChange={e=>search(e.target.value)}/>
@@ -309,8 +321,10 @@ export default function SallaOpenings(){
             return map.set(key,(map.get(key)||0)+l.physical);
           },new Map()),([name,n])=><div key={name}>{name} · {n}</div>)}</details>}</td><td>{r.unlimited?'غير محدود':r.quantity??'—'}</td><td>{money(r.cost)}</td><td>{money(r.openingCost)}</td><td>{money(r.unit)}</td>
           <td>{r.approved?(r.approved_quantity??'—'):'—'}</td>{['physical','reserved','held','available'].map(k=><td key={k}>{r[k]??'—'}</td>)}
-          <td><span className={'badge c'+(r.state>4?2:r.state)}>{states[r.state]} {r.state===4&&<bdi>{r.quantity>r.available?'+':''}{r.quantity-r.available}</bdi>}</span>{r.lots.some(l=>l.fulfillment_eligible&&l.financially_pending>0&&l.available>0)&&<small>متاح تشغيليًا – بانتظار الترحيل المحاسبي</small>}</td>
-          <td>{r.p.id&&<button disabled={busy} onClick={()=>edit(r.p)}>طريقة التجهيز</button>}{r.p.classification&&<button disabled={busy} onClick={()=>classify(r)}>{r.p.classification.physical?'تعديل التصنيف':r.state===0?'تصنيف كسلعة فعلية ومراجعة':'تصنيف كسلعة فعلية'}</button>}
+          <td><span className={'badge c'+(r.state>4?2:r.state)}>{states[r.state]} {r.state===4&&<bdi>{r.quantityDifference>0?'+':''}{r.quantityDifference}</bdi>}</span>
+          {r.valuationHold&&r.state!==7&&<small><span className="badge c2">{states[7]}</span></small>}
+          {r.lots.some(l=>l.fulfillment_eligible&&l.financially_pending>0&&l.available>0)&&<small>متاح تشغيليًا – بانتظار الترحيل المحاسبي</small>}</td>
+          <td>{r.p.id&&<button disabled={busy} onClick={()=>edit(r.p)}>طريقة التجهيز</button>}{r.p.classification&&<button disabled={busy} onClick={()=>classify(r)}>{r.p.classification.physical?'إعادة تصنيف كخدمة':r.state===0?'تصنيف كسلعة فعلية ومراجعة':'تصنيف كسلعة فعلية'}</button>}
           {(r.state!==0||!r.p.classification||r.p.classification.physical)&&<button disabled={busy} onClick={()=>open(r)}>{r.state===0?'مراجعة':r.state===7?'سبب الإيقاف':r.state===4?'فحص الفرق':'التفاصيل'}</button>}{r.state===0&&<button disabled={busy} onClick={()=>select({...r,excludeOnly:true})}>استبعاد</button>}</td>
         </tr>)}</tbody></table></div>
         <footer className="bar"><span>عرض {Math.min(found.length,limit)} من {found.length}</span>{found.length>limit&&<button onClick={()=>more(limit+60)}>عرض المزيد</button>}<span>— رصيد غير مثبت　 •　 0 كمية مؤكدة تساوي صفرًا</span></footer>

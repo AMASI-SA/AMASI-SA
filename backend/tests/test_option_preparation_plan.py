@@ -42,3 +42,40 @@ class OptionPlanTest(unittest.TestCase):
         result = plan_options([self.line], [self.row])[0]
         self.assertTrue(result["review_required"])
         self.assertEqual(result["parts"][0]["route"], READY)
+
+    def test_only_proven_declined_order_choices_skip_work(self):
+        self.line["quantity"] = 1
+        for choices, value, expected in [
+            (["نعم", "لا"], "لا", READY),
+            (["Yes", "No"], " NO ", READY),
+            (["نعم", "لا"], "نعم", INTERNAL),
+            (["لا", "لاحقًا"], "لا", INTERNAL),
+            ([], "لا", INTERNAL),
+            (["لا", "لا"], "لا", INTERNAL),
+        ]:
+            with self.subTest(choices=choices, value=value):
+                line = {**self.line,
+                        "rules": {**self.line["rules"], "gift": dict(
+                            route=INTERNAL, physical=False,
+                            values=[dict(id=str(i), text=text) for i, text in enumerate(choices)])},
+                        "selected_options": [*self.line["selected_options"],
+                                             dict(id="gift", name="كرت إهداء", value=value)]}
+                result = plan_options([line], [self.row])[0]
+                self.assertFalse(result["review_required"])
+                self.assertEqual(result["parts"][0]["route"], expected)
+
+    def test_declined_unknown_choice_cannot_bypass_missing_rule(self):
+        self.line["selected_options"].append(dict(id="unknown", name="كرت", value="لا"))
+        self.assertTrue(plan_options([self.line], [self.row])[0]["review_required"])
+
+    def test_incomplete_choice_identity_does_not_skip_work(self):
+        self.line["quantity"] = 1
+        for values in ([dict(text="نعم"), dict(text="لا")],
+                       [dict(id="same", text="نعم"), dict(id="same", text="لا")]):
+            with self.subTest(values=values):
+                line = {**self.line,
+                        "rules": {**self.line["rules"], "gift": dict(
+                            route=INTERNAL, physical=False, values=values)},
+                        "selected_options": [*self.line["selected_options"],
+                                             dict(id="gift", name="كرت", value="لا")]}
+                self.assertEqual(plan_options([line], [self.row])[0]["parts"][0]["route"], INTERNAL)
