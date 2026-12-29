@@ -1,0 +1,84 @@
+{
+  "state": "QUALIFIED_ACTUAL_ARCHIVE_ONLY_PASS_DURABLE_D_ROOT_AND_INDEPENDENT_REVIEW_NO_RELOCATION_AUTHORITY",
+  "decision_checkpoint": "e5a90a83e36fa59c812e41d7b0bbf739acd5eccb",
+  "decision_ledger_comment": 8183220675,
+  "program_bytes": 20722,
+  "program_sha256": "8447747ccb95acb6bb73108f81aab98df5c38b340c4d83e82a14655280303e69",
+  "original_invocations": 1,
+  "original_exit": 0,
+  "original_timeout": false,
+  "original_stdout": {
+    "bytes": 725,
+    "sha256": "99e2f1644cc33d0609551bb7951e548143cccedf0a3ea123709c0b95cdc9b798"
+  },
+  "original_stderr": {
+    "bytes": 0,
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "source_scope": "Only old own preserved dependency leaf M8fc7/frontend/node_modules/date-fns; current Main dependency was not archived.",
+  "archive": {
+    "bytes": 20561920,
+    "sha256": "f7ba510bb516f77a9e4b329af9b189d7b4ebe7e258bc3cf321dc6d4943fa96bd"
+  },
+  "source_manifest": {
+    "bytes": 1901705,
+    "sha256": "65b3db04c2f9547ebb46cdaf1484288479cbc07195406e003681da1b9223d63d"
+  },
+  "source_entries": 5337,
+  "regular_files": 5136,
+  "directories": 201,
+  "logical_bytes": 10902084,
+  "observed_exclusive_file_allocated_bytes": 27754496,
+  "root_recomputed_all_TAR_paths_types_modes_uid_gid_exact_nanosecond_mtimes_sizes_body_hashes": true,
+  "original_gate_cohorts": 2,
+  "original_gate_records": 12,
+  "full_original_streams_verified": 24,
+  "original_Main": "J/prodbranch/trackedclean/freshoriginJ and original guard active=false in both cohorts.",
+  "roundtrip_qualification": "Exact original program assertions/result; Main inventories were not separately serialized for a second independent numeric comparison.",
+  "D_custody": {
+    "fsync_readback": true,
+    "outer_zip": {
+      "bytes": 3908279,
+      "sha256": "3f3f84f34847db66b9899e363260b2c8087e948debe817106cf4cd319b6b229f",
+      "crc_members": 15,
+      "hashed_rows": 14
+    },
+    "original_zip": {
+      "bytes": 2007647,
+      "sha256": "677454bd88886a04f2a87a11b46afb16d83a65467a777ed6ffadbbfcb415bbbc",
+      "crc_members": 37,
+      "hashed_rows": 36
+    },
+    "root_custody_sha256": "b95e7ed5da3e1007dab3581183e5a0758860204fdc5d87dde164bf342ac14d03",
+    "root_reader_sha256": "b75782f2ec84fd0bee7b7b18f820f1cc08a8c9bf3ab7e81dbf72027a28c93f3e"
+  },
+  "capture_qualification": [
+    "Original archive and original exporter each completed once; neither was repeated.",
+    "Bundler01 parse failure source preserved with derived terminal-only error receipt; not original raw stderr.",
+    "Bundler02 original exit1/stderr703B/two-member partial ZIP preserved. Assertion compared whole stat including atime; no paired vectors were recorded, so atime is a plausible explanation rather than a proved sole cause.",
+    "Bundler03 compared owned control-file identity excluding atime and preserved both prior failures; original archive/control bodies unchanged.",
+    "Bundler03 original OS exit/stdout/stderr are outside the outer ZIP. Exit0 is Root terminal/UI observation only; independent review verifies the final15/14 ZIP/code/manifest closure, not that raw OS exit.",
+    "Browser download wait timed out; exact complete bytes were found/readback/fsynced without redownload."
+  ],
+  "independent_actual_review": {
+    "report_sha256": "8024d1dadb10bf12491fd2ab6fa3c9010ed7dd886687510948f6e37ce02f2c2b",
+    "scope": "Non-author full original D archive/control data review; no original program or source command rerun.",
+    "all5337_TAR_entries": "5136 regular+201 directories; all names/order/types/UID/GID/modes/sizes/exact Decimal nanosecond mtimes and5136 bodies recomputed.",
+    "original_controls": "12 internal gates/24 full streams and12 parent preupload/invocation gates, all original exits0, guard inactive/prodJ/clean/freshremoteJ; original child0/no timeout/stderr0; original exporter0 separate.",
+    "custody": "37CRC36hash original packet and15CRC14hash private outer independently verified.",
+    "full_original_manifest": "65b3db04c2f9547ebb46cdaf1484288479cbc07195406e003681da1b9223d63d",
+    "limitations": [
+      "Main and after-copy Source cohorts were not separately serialized: verified original complete-check implementation and original exit0 support roundtrip; no second raw numeric live comparison.",
+      "No Main bodyhash, source relocation, guaranteed reclaim, writer exclusion or publication acceptance."
+    ],
+    "metadata_limit": "Requested standard Unix metadata/body and stat sidecar only; no ACL/xattr/securitylabel or filesystem/inode restoration completeness claim."
+  },
+  "source_changes": 0,
+  "space_freed": 0,
+  "no_in_use_or_writer_exclusion": "NOT_PROVEN",
+  "authority": "Root accepts archive/custody only. Separate reversible cold-leaf relocation program, fixture verification, non-author review and explicit Root decision remain required before any source removal. Existing frozen release owner approval is still pending.",
+  "native2_fixed_TAR": "Unchanged; not a cleanup target.",
+  "A_B_J_PR2637": "Unchanged; owner publication answer remains pending.",
+  "production_changed": false,
+  "observed_all_file_and_directory_allocated_bytes": 28708864
+}

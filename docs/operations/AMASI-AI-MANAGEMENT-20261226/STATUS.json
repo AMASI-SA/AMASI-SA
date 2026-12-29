@@ -2387,7 +2387,7 @@
     }
   },
   "current_blockers": [
-    "Exact #2637 owner publication answer pending. Current Main app space last25186304B vs40079360B policy; old dependency fullarchive completed once/exit0 and durableD/root full5337 closure accepted, independent actual review pending. No space freed or removal authority. R2 native69P/four native accepted; R6 successor03 unit55P awaiting independent review. Frozen A/B/J unchanged.",
+    "Exact #2637 owner publication answer pending. Current Main app space last25186304B vs40079360B policy; one original old-dependency archive/D backup/full5337 closure independently accepted. No bytes freed/removal authority. Separate reversible cold-leaf relocation preparation/tests/review pending. Future R2 native69P and R6 fixture55P/17matrix accepted within scope, not runtime-integrated. Frozen A/B/J unchanged.",
     "Complete financial cost/profit coverage, physical quantities/valuation, production cold-read under2s and actual combined15000SAR delivery protection remain unproven.",
     "Frozen current A/B/#2637 are prepared; separate owner approval and actualD/source/space gates remain required. R2/R6 future runtime patches are not integrated. Advertising/worker/memory activation stays outside the current release."
   ],
@@ -9744,12 +9744,13 @@
   },
   "R6_product_preview_preparation": {
     "record": "R6-PRODUCT-PREVIEW-INPUTS/STATUS.json",
-    "state": "WIP_FROZEN03_UNIT_EVIDENCE_PENDING_INDEPENDENT_REVIEW_AND_FUTURE_SOURCE_INTEGRATION",
+    "state": "QUALIFIED_STATIC_AND_ORIGINAL_FIXTURE_PASS_FROZEN_FUTURE_INPUT_NOT_RUNTIME_INTEGRATED",
     "unique_unit_cases": 55,
     "matrix_cases": 17,
     "patch_sha256": "6460136582f06dbb1a7d59a4ff191cb4921be77023270c37a113300abbafe732",
     "parent02": "HOLD_CONFIRMED_DRAFT_SIDE_EFFECT",
-    "current_A_B_unchanged": true
+    "current_A_B_unchanged": true,
+    "independent_report_sha256": "1a5c5ea092ee373ba6c758307430fdea14976e59a2933c5f67b6de4644fe1e01"
   },
   "latest_archive_actual_30": {
     "record": "CURRENT-B3B593-RELEASE/MAIN-STAGING/ARCHIVE-ACTUAL-CUSTODY-01.json",
@@ -9760,5 +9761,15 @@
     "space_freed": 0,
     "production_changed": false
   },
-  "R4_current_source_audit": "Private D-only existing engine/memory/CAS reuse and smallest proven gap audit started; no live tool/worker/schedule activation."
+  "R4_current_source_audit": "Private D-only existing engine/memory/CAS reuse and smallest proven gap audit started; no live tool/worker/schedule activation.",
+  "latest_independent_acceptance_31": {
+    "archive_record": "CURRENT-B3B593-RELEASE/MAIN-STAGING/ARCHIVE-ACTUAL-ACCEPTANCE-01.json",
+    "archive_peer_sha256": "8024d1dadb10bf12491fd2ab6fa3c9010ed7dd886687510948f6e37ce02f2c2b",
+    "R6_peer_sha256": "1a5c5ea092ee373ba6c758307430fdea14976e59a2933c5f67b6de4644fe1e01",
+    "R6_record": "R6-PRODUCT-PREVIEW-INPUTS/STATUS.json",
+    "source_changes": 0,
+    "space_freed": 0,
+    "owner2637_answer_received": false,
+    "production_changed": false
+  }
 }

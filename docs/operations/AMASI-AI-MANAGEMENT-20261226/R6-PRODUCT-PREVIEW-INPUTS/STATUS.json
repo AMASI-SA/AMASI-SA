@@ -1,5 +1,5 @@
 {
-  "state": "WIP_FROZEN03_UNIT_EVIDENCE_PENDING_INDEPENDENT_REVIEW_AND_FUTURE_SOURCE_INTEGRATION",
+  "state": "QUALIFIED_STATIC_AND_ORIGINAL_FIXTURE_PASS_FROZEN_FUTURE_INPUT_NOT_RUNTIME_INTEGRATED",
   "basis_B": "3b593eebec4aa0a82a02992320ff2f053967c40b",
   "scope": "Future product preview fallback only; reuses original strict numeric helper and native price selection. No price/provider execution change.",
   "runtime_insertions_from_B": 9,
@@ -69,5 +69,13 @@
     "Later actual production D must be the base for fresh integration and governed source/intent."
   ],
   "patch_attribute_scope": "Only literal patch context whitespace inside this input folder; product-source whitespace checks unchanged.",
-  "production_changed": false
+  "production_changed": false,
+  "independent_review": {
+    "report_sha256": "1a5c5ea092ee373ba6c758307430fdea14976e59a2933c5f67b6de4644fe1e01",
+    "findings": [],
+    "evidence": "75CRC74hash original03 and272CRC271hash parent02; fullbyte inverse one-line delta/32 otherdefinitions/originaltestprefix; RED1F→GREEN1P; full55unique0FES and17case matrix;438 original source-origin rows matched to archived bodies.",
+    "semantic_acceptance": "Early pure existing hash in qualified fallback preserves the approved native draft on rejected nested-NaN snapshot. Expected public error and proposal preparation_failed metadata remain.",
+    "own_reader_qualification": "First reviewer datareader used hardcoded line264; actual AST/trace line263. Original reader failure retained; corrected reader derives line from AST. No subject/authorhelper rerun.",
+    "bounds": "Synthetic Windows fixture/static acceptance only; no live-store incidence, native Mongo/LinuxCI/fullstartup/OAuth/ChatGPT UI or runtime deployment acceptance."
+  }
 }
