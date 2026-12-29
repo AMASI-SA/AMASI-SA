@@ -3,12 +3,18 @@
 The quarantine stays open during execution. Never convert an unproven
 attempt, product failure, partial payment or an old lock into authorization.
 """
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from decimal import Decimal, InvalidOperation
 
 
 class ReviewRequired(Exception):
     pass
+
+
+# This is a review-selection window, never an extension of invoice-absence
+# evidence. Every selected job still proves current payment/accounting facts
+# and performs the sender's live reference lookup before any provider write.
+REVIEW_SELECTION_GRACE = timedelta(hours=24)
 
 
 def reference_failure(error):
@@ -139,8 +145,9 @@ async def interruption_candidates(db, requested, *, reasons=None):
 
 async def reviewed_generation(db, owner, number, interrupted=False):
     # The display proof only limits selection. It never replaces the live GET.
+    # A failed/in-progress display refresh retains the last completed generation.
     doc = await db.qoyod_full_scans.find_one(
-        {"_id": "main", "status": "succeeded", "last_success.orders_user_id": str(owner)},
+        {"_id": "main", "last_success.orders_user_id": str(owner)},
         {"last_success.generation": 1, "last_success.unsent_meta": 1,
          "last_success.invoice_presence": 1})
     saved = (doc or {}).get("last_success") or {}
@@ -153,7 +160,7 @@ async def reviewed_generation(db, owner, number, interrupted=False):
         raise ReviewRequired() from exc
     if (not generation or proof.get("orders_user_id") != str(owner)
             or proof.get("complete") is not True or not expiry.tzinfo
-            or expiry <= datetime.now(timezone.utc)
+            or expiry <= datetime.now(timezone.utc) - REVIEW_SELECTION_GRACE
             or meta.get("from_date") != "2026-07-01"
             or meta.get("duplicate_qoyod_reference_count") != 0
             or meta.get("scan_truncated") is not False or meta.get("truncated") is not False

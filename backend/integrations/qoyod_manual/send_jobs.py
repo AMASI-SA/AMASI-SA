@@ -194,7 +194,7 @@ async def execute_send(db, row):
         from .reference_review import recover, ReviewRequired
         try:
             if not await db.qoyod_full_scans.find_one({
-                    "_id": "main", "status": "succeeded",
+                    "_id": "main",
                     "last_success.orders_user_id": str(row["orders_user_id"]),
                     "last_success.generation": row["review_generation"]}, {"_id": 1}):
                 raise ReviewRequired()

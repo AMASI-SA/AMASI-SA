@@ -525,7 +525,7 @@ export default function QoyodUnsentOrders() {
       </div>}
       {prepaidOnly && references.length > 0 && <section className="rounded-lg border p-4 space-y-2">
         <h2 className="font-bold">{interrupted ? "انقطاعات ثبت توقفها قبل الكتابة" : "مراجعة فشل البحث عن مرجع الفاتورة (404)"}</h2>
-        <p>مرشحة للمراجعة فقط ({references.length}). اختر حتى 300 رقم من المطابقة الحالية. عند اختيار أكثر من ثلاثة، تحفظ الطلبات على دفعات متتابعة في طابور المراجعة. الحفظ لا يؤكد الإرسال. اترك الصفحة مفتوحة حتى انتهاء الحفظ. سيُفحص الدفع والمرجع مباشرة لكل طلب، ويبقى الحجز حتى ثبوت الفاتورة والسداد.</p>
+        <p>مرشحة للمراجعة فقط ({references.length}). اختر حتى 300 رقم من آخر مطابقة مكتملة محفوظة. هذه القائمة ليست إثباتًا حاليًا لغياب الفاتورة. عند اختيار أكثر من ثلاثة، تحفظ الطلبات على دفعات متتابعة في طابور المراجعة. الحفظ لا يؤكد الإرسال. اترك الصفحة مفتوحة حتى انتهاء الحفظ. سيُفحص الدفع والمرجع مباشرة لكل طلب، ويبقى الحجز حتى ثبوت الفاتورة والسداد.</p>
         <details><summary>عرض الأرقام</summary><p dir="ltr">{references.join(", ")}</p></details>
         <input dir="ltr" className="border p-2" aria-label="أرقام مراجعة المرجع" value={reviewInput}
           disabled={sendFlowBusy} onChange={event => { setReviewInput(event.target.value); setReviewPlan(null); }} />

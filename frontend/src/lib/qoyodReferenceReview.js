@@ -1,8 +1,13 @@
+// A bounded review selection is separate from current invoice-absence proof.
+// The server repeats current payment, accounting, hold and live reference checks.
+const REVIEW_SELECTION_GRACE_MS = 24 * 60 * 60 * 1000;
+
 export function reviewReferences(data, now = Date.now(), interrupted = false) {
   const proof = data?.invoice_presence;
   if (!proof?.complete || data.truncated || data.scan_truncated
       || data.from_date !== "2026-07-01" || data.duplicate_qoyod_reference_count !== 0
-      || !(Date.parse(proof.expires_at) > now) || !Array.isArray(proof.order_numbers)) return [];
+      || !(Date.parse(proof.expires_at) + REVIEW_SELECTION_GRACE_MS > now)
+      || !Array.isArray(proof.order_numbers)) return [];
   const absent = new Set(proof.order_numbers.map(String));
   const selected = new Set();
   for (const row of data.orders || []) {
