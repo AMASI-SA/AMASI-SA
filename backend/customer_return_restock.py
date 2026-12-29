@@ -5,6 +5,7 @@ The issue and its proof remain immutable. No accounting, pricing or Salla write.
 """
 from collections import Counter
 from contextvars import ContextVar
+from decimal import Decimal
 
 from fastapi import HTTPException
 from pydantic import BaseModel, ConfigDict, Field
@@ -16,6 +17,7 @@ from inventory_write_gate import admitted, root_db
 from operational_atomic import operational_owner
 from operational_salla_release import SOURCE, units
 from purchase_receiving_service import now, stable_id
+from standalone_inventory_warehouse import allows_standalone_entry
 
 EVENT = "customer_return_restock"
 EVENTS = "warehouse_location_events"
@@ -44,16 +46,6 @@ def authorized(db, name, method, args):
     return _authorized.get() == (db, name, method, args)
 
 
-async def _write(db, name, method, *args):
-    token = _authorized.set((db, name, method, args))
-    try:
-        result = await getattr(db[name], method)(*args)
-        if method == "update_one":
-            check(result.modified_count == 1, "return_restock_conflict")
-    finally:
-        _authorized.reset(token)
-
-
 def issue_id(hold, index):
     return stable_id("inventory-issue", str(hold["_id"]), index)
 
@@ -65,11 +57,16 @@ def movement_id(owner, case, issue):
 def matches(event, hold, index):
     """Validate a committed credit against the immutable debit, not its SKU alone."""
     a = hold["allocations"][index]
+    identity = a.get("eligibility_identity") or {}
     issue = issue_id(hold, index)
     owner = hold["user_id"]
-    return (event.get("event_type") == EVENT and event.get("status") == "committed"
+    return (isinstance(identity, dict) and event.get("event_type") == EVENT and event.get("status") == "committed"
             and event.get("user_id") == owner == event.get("recorded_by")
-            and event.get("case_id") and event.get("occurred_at")
+            and event.get("case_id") and event.get("occurred_at") and event.get("financial_effect") == "none"
+            and event.get("product_id") == identity.get("product_id") and event.get("product_id")
+            and event.get("variant_id") == identity.get("salla_variant_id")
+            and event.get("configuration_key") == identity.get("configuration_key")
+            and event.get("salla_product_id") == str(hold.get("product_id"))
             and event.get("id") == event.get("_id") == movement_id(owner, event["case_id"], issue)
             and event.get("original_issue_id") == issue and event.get("allocation_index") == index
             and event.get("reservation_id") == hold.get("id") and hold.get("id")
@@ -86,13 +83,17 @@ def matches(event, hold, index):
 
 def apply_credits(events, history, spent, seen):
     """Net validated customer returns only against their own ordinary issues."""
+    events = [e for e in events if e.get("event_type") == EVENT]
     if not events:
         return
-    issues = {issue_id(h, i): (h, i) for h in history if "_id" in h
+    issues = {issue_id(h, i): (h, i) for h in history if "_id" in h and h.get("user_id")
               for i, a in enumerate(h.get("allocations") or []) if a.get("receipt_id") in spent}
     totals = Counter()
     for event in events:
         rid = event.get("receipt_id")
+        if not isinstance(rid, str):
+            seen.update(list(spent))
+            return
         issue = event.get("original_issue_id")
         if not isinstance(issue, str) or issue not in issues or not matches(event, *issues[issue]):
             seen[rid] += 1
@@ -113,12 +114,14 @@ async def unique(collection, **query):
 
 
 def inspected(case, request):
-    check(case["status"] == "inspected" and case["version"] == request.expected_version
-          and case["execution_gates"].get("inventory") == READY
+    check(case.get("status") == "inspected" and case.get("version") == request.expected_version
+          and (case.get("execution_gates") or {}).get("inventory") == READY
           and (case.get("approval") or {}).get("selected_option") in {"return_refund", "return_replace"},
           "return_restock_not_ready")
+    inspection = case.get("inspection") or {}
+    check(inspection.get("inspected_at") and (inspection.get("inspected_by") or {}).get("id") == case["user_id"])
     selected = one([r for r in case["selected_items"] if r["order_item_id"] == request.order_item_id])
-    rows = (case.get("inspection") or {}).get("items") or []
+    rows = inspection.get("items") or []
     line = one([r for r in rows if r["order_item_id"] == request.order_item_id])
     check(all(type(line.get(k)) is int for k in (
         "received_quantity", "accepted_quantity", "sellable_quantity", "damaged_quantity")))
@@ -131,10 +134,10 @@ def inspected(case, request):
     total = sum(r["sellable_quantity"] for r in rows)
     check(total == case["inspection"]["sellable_quantity"])
     complete = sum(e["quantity"] for e in previous) + request.quantity == total
-    return selected, complete
+    return selected, complete, line["sellable_quantity"] - credited
 
 
-async def original(db, owner, case, request, selected):
+async def original(db, owner, case, request, selected, remaining):
     hold = await unique(db[HOLDS], user_id=owner, order_number=case["order_number"],
                         line_key=request.order_item_id)
     check(hold.get("status") == "consumed" and hold.get("consumed_at") and hold.get("consumed_batch_id")
@@ -151,22 +154,29 @@ async def original(db, owner, case, request, selected):
     prior = await db[EVENTS].find({"user_id": owner, "event_type": EVENT,
                                    "original_issue_id": request.original_issue_id}).to_list(length=501)
     check(len(prior) <= 500 and all(matches(e, hold, index) for e in prior))
-    check(sum(e["quantity"] for e in prior) + request.quantity <= a["quantity"],
-          "return_restock_exceeds_issue")
+    available = int(a["quantity"]) - sum(e["quantity"] for e in prior)
+    check(request.quantity <= available, "return_restock_exceeds_issue")
+    # One deterministic credit per case and allocation. Do not strand a partial
+    # confirmation or allow a second request key to credit the same goods.
+    check(request.quantity == min(remaining, available), "return_restock_quantity_mismatch")
     return hold, index, a
 
 
 async def destination(db, owner, request, hold, allocation):
     from fulfillment_v2_routes import _inventory_identity_snapshot
     loc = await unique(db.warehouse_locations, user_id=owner, id=request.location_id)
+    witness = await unique(db.warehouse_locations, user_id=owner, **{
+        "$or": [{"occupancy.items.receipt_id": request.receipt_id}, {"occupancy.items.lot_id": request.receipt_id}]})
+    check(witness["_id"] == loc["_id"])
     warehouse = await unique(db.warehouse_locations_warehouses, user_id=owner, id=allocation["warehouse_id"])
-    check(warehouse.get("status") == "active" and not warehouse.get("deleted_at")
+    check(allows_standalone_entry(warehouse)
           and loc.get("warehouse_id") == allocation["warehouse_id"]
           and loc.get("state") in {"occupied", "empty"} and "cabinet_archive" not in loc
           and loc.get("purpose") not in {"returns", "damaged"})
     parsed = read_occupancy(loc)
     check(parsed is not None)
     items, total = parsed
+    check(total == Decimal(str(loc["occupancy"]["total_quantity"])))
     capacity = loc.get("max_items")
     check(capacity is None or (units(capacity) and total + request.quantity <= capacity),
           "return_restock_capacity_exceeded")
@@ -189,13 +199,17 @@ async def commit(db, owner, user, case_id, request):
     prior = await db[EVENTS].find_one({"_id": key, "user_id": owner})
     saved = [e for e in case["events"] if e.get("type") == EVENT and e.get("id") == key]
     if prior or saved:
-        check(prior and prior.get("status") == "committed" and prior.get("case_id") == case_id
+        check(prior and prior.get("event_type") == EVENT and prior.get("id") == key
+              and prior.get("recorded_by") == owner and prior.get("order_number") == case["order_number"]
+              and prior.get("status") == "committed" and prior.get("case_id") == case_id
               and all(prior.get(k) == v for k, v in request.model_dump().items())
               and saved == [case_event(prior)], "return_restock_replay_conflict")
         return public(prior)
-    selected, complete = inspected(case, request)
-    hold, index, a = await original(db, owner, case, request, selected)
+    selected, complete, remaining = inspected(case, request)
+    hold, index, a = await original(db, owner, case, request, selected, remaining)
     loc, position, item = await destination(db, owner, request, hold, a)
+    # A case inspection is not a commit. Only the following atomic operation
+    # records physical placement and the existing case exposes the same ID.
     stamp = now()
     event = dict(_id=key, id=key, user_id=owner, case_id=case_id, event_type=EVENT, status="committed",
                  order_number=case["order_number"], reservation_id=hold["id"], allocation_index=index,
@@ -204,8 +218,20 @@ async def commit(db, owner, user, case_id, request):
                  salla_product_id=str(hold["product_id"]), variant_id=item.get("salla_variant_id"),
                  configuration_key=item.get("configuration_key"), recorded_by=owner, occurred_at=stamp,
                  financial_effect="none", **request.model_dump())
-    await _write(db, EVENTS, "insert_one", event)
-    await _write(db, "warehouse_locations", "update_one",
+    check(matches(event, hold, index))
+
+    async def write(name, method, *args):
+        token = _authorized.set((db, name, method, args))
+        try:
+            result = await getattr(db[name], method)(*args)
+            if method == "update_one":
+                check(result.modified_count == 1, "return_restock_conflict")
+        finally:
+            _authorized.reset(token)
+
+
+    await write(EVENTS, "insert_one", event)
+    await write("warehouse_locations", "update_one",
                  {"user_id": owner, "_id": loc["_id"], "occupancy": loc["occupancy"], "state": loc["state"]},
                  {"$inc": {f"occupancy.items.{position}.quantity": request.quantity,
                            "occupancy.total_quantity": request.quantity},
@@ -214,7 +240,7 @@ async def commit(db, owner, user, case_id, request):
     updated = await unique(db.warehouse_locations, user_id=owner, id=request.location_id)
     evidence = await _load_inventory_evidence(db, owner, [updated])
     check(not _inventory_eligibility(updated, updated["occupancy"]["items"][position], evidence))
-    await _write(db, "return_cases", "update_one",
+    await write("return_cases", "update_one",
                  {"_id": case["_id"], "user_id": owner, "status": "inspected", "version": case["version"],
                   "execution_gates.inventory": READY},
                  {"$inc": {"version": 1}, "$push": {"events": case_event(event)},
@@ -227,7 +253,7 @@ def public(event):
 
 
 def case_event(event):
-    return dict(type=EVENT, at=event["occurred_at"], actor=event["recorded_by"],
+    return dict(type=EVENT, at=event["occurred_at"], actor={"id": event["recorded_by"]},
                 version=event["expected_version"] + 1, **public(event))
 
 
@@ -235,6 +261,9 @@ async def restock(db, user, case_id, request):
     db = root_db(db)
     owner = user["id"]
     require_owner(await fresh_actor(db, user))
-    return await admitted(db, owner, movement_id(owner, case_id, request.original_issue_id),
-        lambda: operational_owner(db, owner, lambda scoped: commit(scoped, owner, user, case_id, request),
-                                  profile=EVENT))
+
+    async def execute():
+        return await operational_owner(
+            db, owner, lambda scoped: commit(scoped, owner, user, case_id, request), profile=EVENT)
+
+    return await admitted(db, owner, movement_id(owner, case_id, request.original_issue_id), execute)
