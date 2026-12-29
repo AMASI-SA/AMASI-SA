@@ -1189,7 +1189,7 @@ async def build_order_fulfillment_decision(
                 raise HTTPException(409, detail={"code": "option_preparation_review",
                     "reason": str(exc), "order_item_id": item.order_item_id,
                     "message": "راجع خيارات التجهيز والكمية المطابقة قبل اعتماد الطلب."}) from exc
-        if paid_intake and review_state.get("preparation_route") == SUPPLIER:
+        if paid_intake and not plan and review_state.get("preparation_route") == SUPPLIER:
             raise HTTPException(409, detail={"code": "stock_service_requires_review"})
         if (paid_intake or approved_bundles) and bundle_line is not None:
             from paid_bundle_stock import prepare, split_tasks
