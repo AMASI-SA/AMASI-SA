@@ -1,5 +1,5 @@
 {
-  "state": "IMPORT_CLOSURE_FIXED_PURE_HELPER_SMOKE_PASS_DISTINCT_RESUMPTION_PREPARED_NOT_RUN",
+  "state": "ROOT_AUTHORIZES_ONE_DISTINCT_RESUMPTION_AFTER_REMOTE_CHECKPOINT_READBACK_AND_LEDGER",
   "source_A": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
   "J": "0c42a172cc85eda26e1781b50dbaebfd19d5176d",
   "source_tree": "6535c08a3c98ec72c896b7c0c178732ef4673188",
@@ -16,5 +16,6 @@
   "Root_resumption_run": false,
   "intent_B_created": false,
   "production_changed": false,
-  "next_safe_action": "Complete non-author actual resumption review, bind the new operator decision, push/read/log Root start commitment, then Root alone invokes DISTINCT RESUME-INTENT-B0D0-01.py once. Never invoke the consumed original freezer again. Preserve first resumption failure without blind retry. CurrentB/native/publication gates remain future work."
+  "next_safe_action": "Freshly ref-confirm/read/log this start checkpoint, then Root alone invokes privateD CALL-RESUMPTION-01.py once. If exactB succeeds, read backB/intent/sourceparent/tree and checkpoint/open draft for ORIGINALB CI/Host/package and reviewed isolatedLinux preparation; owner publication approval remains separate.",
+  "peer_review_sha256": "ec45a9b211e04b639c87d9beb9b2f516f597a17ea847db27526b2aac2f97b66f"
 }
