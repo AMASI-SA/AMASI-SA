@@ -95,6 +95,14 @@ async def classify(db, owner, order, decision, rows=None, *, intake=None):
             if not line.get("requires_branch_inventory"):
                 services += 1
                 continue
+        if intake is not None and line.get("bundle_picks"):
+            from paid_bundle_stock import places as bundle_places
+            from reviewed_products_catalog import reviewed_customer_spec_fields
+            specs = reviewed_customer_spec_fields(by_id[key].model_dump(mode="json"), state)
+            state.update(stock_pick=True, stock_specs=specs, specifications_snapshot=specs,
+                         stock_locations=await bundle_places(db, owner, number, line, decision))
+            count += 1
+            continue
         if not line.get("requires_branch_inventory") or line.get("bundle"):
             continue
         if line.get("direct_prefix") or (not internal and (state.get("option_plan") or {}).get("route") == "internal_preparation"):
@@ -151,13 +159,17 @@ def units(workflow):
             continue
         key = item["order_item_id"]
         for i, place in enumerate(item["stock_locations"], 1):
+            specs = item.get("stock_specs") or []
+            if "sale_index" in place:
+                specs = [dict(name="قطعة البكج", value=place["product_name"]), *specs]
             result.append({**place, "order_item_id": key, "unit_index": i, "quantity": 1,
-                "direct_piece_id": item["direct_assembly_piece_ids"][i-1],
+                "direct_piece_id": item["direct_assembly_piece_ids"][place.get("sale_index", i)-1],
                 "piece_id": preparation_piece_id(user_id=workflow["user_id"],
                     order_number=workflow["order_number"], order_item_id=key, unit_index=i),
-                "product_name": item.get("product_name"), "sku": item.get("sku"),
-                "image_url": item.get("selected_image_url") or item.get("image_url"),
-                "specifications": item.get("stock_specs") or []})
+                "product_name": place.get("product_name") or item.get("product_name"),
+                "sku": place.get("sku") or item.get("sku"),
+                "image_url": place.get("image_url") or item.get("selected_image_url") or item.get("image_url"),
+                "specifications": specs})
     return result
 
 
@@ -206,14 +218,18 @@ async def verify(db, workflow, order):
             if (route not in ("direct_assembly", "internal_preparation")
                     or route != line.get("option_preparation_route")
                     or item.get("supplier_export") is not False
-                    or bool(item.get("stock_pick")) != bool(line.get("requires_branch_inventory"))
+                    or bool(item.get("stock_pick")) != bool(line.get("requires_branch_inventory") or line.get("bundle_picks"))
                     or (not item.get("stock_pick") and route != "internal_preparation")
                     or item.get("direct_assembly_piece_ids") != [
                         _direct_identity(number, key, i+1) for i in range(current_items[key])]):
                 conflict("stock_identity_changed")
     for item in workflow["items"]:
-        if item.get("stock_pick") and item["stock_locations"] != await locations(
-                db, owner, number, lines[item["order_item_id"]], decision):
+        if not item.get("stock_pick"):
+            continue
+        from paid_bundle_stock import places as bundle_places
+        line = lines[item["order_item_id"]]
+        resolve = bundle_places if line.get("bundle_picks") else locations
+        if item["stock_locations"] != await resolve(db, owner, number, line, decision):
             conflict("stock_location_changed")
 
 

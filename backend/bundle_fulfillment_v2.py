@@ -74,6 +74,27 @@ def filled_options(line):
     return sorted({k[3:] for k, v in tokens if k.startswith("id:") and v == "id:filled" and k[3:] in present})
 
 
+def bundle_option_line(line):
+    """Salla id is the order answer. Only product_option_id identifies its catalogue option."""
+    rows = line.get("options_raw") or line.get("selected_options") or line.get("options") or []
+    if not isinstance(rows, list):
+        fail("ambiguous_option_identity")
+    resolved = []
+    for entry in rows:
+        if not isinstance(entry, dict) or entry.get("raw") and not isinstance(entry["raw"], dict):
+            fail("ambiguous_option_identity")
+        raw = entry.get("raw") or entry
+        oid = raw.get("product_option_id")
+        if oid is not None:
+            if (not isinstance(oid, (int, str)) or isinstance(oid, bool) or not str(oid).strip()
+                    or any(v is not None and str(v) != str(oid) for v in
+                           (raw.get("option_id"), entry.get("product_option_id"), entry.get("option_id")))):
+                fail("ambiguous_option_identity")
+            raw = dict(raw, option_id=str(oid))
+        resolved.append(raw if oid is not None else entry)
+    return dict(line, options_raw=resolved)
+
+
 async def capture_intake(db, owner, lines, previous, *, reporting_costs=None, blocked_intakes=None, order_created_at=None):
     """Freeze first ingestion without making financial evidence executable.
 
@@ -112,7 +133,9 @@ async def capture_intake(db, owner, lines, previous, *, reporting_costs=None, bl
         if not definition and financial_capture and frozen_financial:
             blocked_intakes[line_id] = "bundle_component_policy_unresolved"
             continue
-        original_selected = selected_ids(line)
+        # Keep financial fingerprints and the canonical order untouched.
+        operational = bundle_option_line(line) if definition else line
+        original_selected = selected_ids(operational)
         selected = original_selected
         choice_proof = None
         if financial_capture and definition:
@@ -126,8 +149,8 @@ async def capture_intake(db, owner, lines, previous, *, reporting_costs=None, bl
         try:
             snapshot = await expand_bundle(db, owner, line["product_id"],
                 variant_id=line.get("variant_id"), selected_options=selected,
-                option_answers=option_answers(line), capture_reporting=financial_capture,
-                present_option_ids=present_options(line), filled_option_ids=filled_options(line)) if definition else None
+                option_answers=option_answers(operational), capture_reporting=financial_capture,
+                present_option_ids=present_options(operational), filled_option_ids=filled_options(operational)) if definition else None
         except HTTPException as exc:
             if (financial_capture and frozen_financial and isinstance(exc.detail, dict)
                     and exc.detail.get("code") == "bundle_component_policy_unresolved"):

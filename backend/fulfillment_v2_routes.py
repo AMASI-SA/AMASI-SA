@@ -1092,7 +1092,7 @@ async def build_order_fulfillment_decision(
             _text(review_state.get("preparation_route")) == "direct_assembly"
         )
         if paid_intake and (not product.get("mezan_product_id") or not review_state
-                or not review_state.get("_resolve_options") or bundle_lines
+                or not review_state.get("_resolve_options")
                 or any(product.get(k) for k in ("deleted", "archived", "deleted_at", "is_deleted", "is_archived"))):
             raise HTTPException(409, detail={"code": "stock_review_required"})
         bundle_line = bundle_lines.get(_text(getattr(item, "order_item_id", None)))
@@ -1179,6 +1179,16 @@ async def build_order_fulfillment_decision(
                 raise HTTPException(409, detail={"code": "option_preparation_review",
                     "reason": str(exc), "order_item_id": item.order_item_id,
                     "message": "راجع خيارات التجهيز والكمية المطابقة قبل اعتماد الطلب."}) from exc
+        if paid_intake and bundle_line is not None:
+            from paid_bundle_stock import prepare
+            if (classification.get("bundle_supplier") or classification.get("forcing_services")
+                    or review_state.get("preparation_route") not in (None, READY)
+                    or product.get(FIELD) or len(locations) >= 20000 or len(existing_reservations) >= 50000):
+                raise HTTPException(409, detail={"code": "stock_bundle_requires_review"})
+            source = _component_order_lines(order, {})[item_index]
+            classification.update(await prepare(db, user_id, order.order_number, source, stock_rows))
+            plan = dict(route=READY, covered=False, stock_quantity=0, direct_prefix=0)
+            apply_route(review_state, plan, order.order_number, item.order_item_id, quantity)
         if paid_intake and not plan:
             from option_preparation_plan import INTERNAL
             # Legacy saved assembly destinations only exempt proven unlimited services.
@@ -1299,7 +1309,7 @@ async def build_order_fulfillment_decision(
         row.get("order_item_id") for row in direct_assembly_lines
     ]
     if paid_intake and (decision["blockers"] or decision["supplier_export_order_required"]
-            or not any(line.get("requires_branch_inventory") for line in lines)):
+            or not any(line.get("requires_branch_inventory") or line.get("bundle_picks") for line in lines)):
         raise HTTPException(409, detail={"code": "stock_review_required"})
     inventory_eligibility_blockers = _inventory_reservation_blockers(
         decision.get("blockers") or []
@@ -1317,7 +1327,7 @@ async def build_order_fulfillment_decision(
             db,
             user_id=user_id,
             order_number=_text(order.order_number),
-            lines=lines,
+            lines=lines + [hold for line in lines for hold in line.get("bundle_holds", [])],
         )
     decision.update({
         "id": uuid.uuid4().hex,
@@ -1871,6 +1881,10 @@ async def reconcile_component_order_lifecycle(
                 {**row, "prebuilt_receipts": frozen_lines[row["order_line_id"]].get("prebuilt_receipts") or []}
                 if row["order_line_id"] in frozen_lines else row for row in lines
             ]
+            from bundle_fulfillment_v2 import bundle_option_line
+            snapshots = current.get("bundle_intake_snapshots") or {}
+            acceptance_lines = [bundle_option_line(row) if snapshots.get(row["order_line_id"]) else row
+                                for row in acceptance_lines]
             result = await reserve_component_stock(
                 scoped, merchant_id=user_id, order_id=order_number, lines=acceptance_lines,
                 source_version=current["generation"], actor_id=actor_id,
@@ -1878,6 +1892,19 @@ async def reconcile_component_order_lifecycle(
                 warehouse_ids=(frozen_plan.get("warehouse_ids") if frozen_plan else (decision or {}).get("warehouse_ids")) or None,
             )
             state = "reserved"
+        if state == "cancelled":
+            # Only unissued, unclaimed paid sets. Printed work needs custody reconciliation.
+            pending = await scoped[WORKFLOWS].find_one({
+                "user_id": user_id, "order_number": order_number, "paid_stock_intake": True,
+                "stage": "ready_to_ship", "stock_route": "full", "stock_file": {"$exists": False},
+                "claim_batch_id": None, "fulfillment_decision.lines.bundle_picks": {"$exists": True}})
+            if pending:
+                await _release_order_inventory_reservations(
+                    scoped, user_id=user_id, order_number=order_number, reason="cancelled_before_bundle_file")
+                await scoped[WORKFLOWS].update_one(
+                    {"_id": pending["_id"], "revision": pending["revision"]},
+                    {"$unset": {"stock_route": ""}, "$inc": {"revision": 1},
+                     "$set": {"stage": "cancelled", "updated_at": _now()}})
         ticket = {
             "identity": identity, "generation": current["generation"],
             "snapshot_revision": intent.get("snapshot_revision"),
@@ -1898,11 +1925,16 @@ async def reconcile_component_order_lifecycle(
     try:
         if eligible and not intent.get("cancelled") and decision is None:
             workflow = await db[WORKFLOWS].find_one({"user_id": user_id, "order_number": order_number}) or {}
-            decision = await build_order_fulfillment_decision(
-                db, user_id=user_id, order=order,
-                operational_items=workflow.get("operational_items") or [],
-                review_items=workflow.get("items") or [],
-            )
+            frozen = workflow.get("fulfillment_decision") or {}
+            if workflow.get("stock_route") and any(r.get("bundle_picks") for r in frozen.get("lines", [])):
+                # Replaying intake must not release the accepted child's reservation.
+                decision = frozen
+            else:
+                decision = await build_order_fulfillment_decision(
+                    db, user_id=user_id, order=order,
+                    operational_items=workflow.get("operational_items") or [],
+                    review_items=workflow.get("items") or [],
+                )
             lines = _component_order_lines(order, decision)
         result = await operational_owner(db, user_id, apply)
     except Exception as exc:
@@ -2028,7 +2060,7 @@ async def _auto_route_instant_order(
         }
     from paid_stock_routing import candidate, route
     if candidate(order, workflow) and any(
-            line.get("stock_review_policy") for line in
+            line.get("stock_review_policy") or line.get("bundle") for line in
             (component_lifecycle.get("decision") or {}).get("lines", [])):
         return await route(db, user_id, order, workflow, component_lifecycle)
     decision = await build_order_fulfillment_decision(
@@ -2055,6 +2087,9 @@ async def _apply_auto_route_decision(
 ) -> dict[str, Any]:
     from stock_order_files import enabled, classify, manual_payment
     stock_fields = {}
+    if enabled() and current_stage == "pending_review" and any(
+            line.get("bundle") for line in decision.get("lines", [])):
+        return {"promoted": False, "stage": current_stage, "decision": decision, "reverted": False}
     if enabled() and decision.get("ready_to_ship") and any(
             line.get("requires_branch_inventory") for line in decision.get("lines", [])):
         if workflow and (workflow.get("items") or workflow.get("review_completion_operation_id")):
