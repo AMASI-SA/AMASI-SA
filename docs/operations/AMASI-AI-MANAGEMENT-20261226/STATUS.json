@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "ONE_NATIVE_ATTEMPT_LAUNCHED_ACTUAL_BUILD_RUNNING_RESULT_PENDING",
+  "status": "ORIGINAL_NATIVE_OUTCOME_UNKNOWN_TMP_EVIDENCE_LOST_AFTER_CODE_RECONNECT",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
@@ -146,7 +146,7 @@
     "Net profit, valuation, productionPERF1 under2s, hardSAR15000 delivery cap and continuous ChatGPT execution remain uncertified.",
     "New B095 publication/merge and worker/ad/owner-plan activation are not authorized."
   ],
-  "next_safe_action": "Monitor only these owned artifacts; never repeat consumed launch. Retain settled result whether success or failure, export owned complete controls/logs/outputs and compare to actual currentB Hosts independently. Root is sole Code/Git writer. Separate owner approval still required for new publication.",
+  "next_safe_action": "Finish and independently review small durable recovery capture design. Preserve original unknown attempt and current CI/Host proofs separately. No new native execution or publication until corresponding concrete Root/owner boundaries are met.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2607",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "98d7bfc2f300619d0a0b743f4ac3f769f0694ae5",
@@ -309,7 +309,7 @@
     "v5_release_readiness": "BLOCKED WIP lineage contains inherited intent merge; final source A requires a clean reviewed lineage from current production with task delta excluding inherited intent",
     "dashboard_runtime_gate": "FAILURE historical JSON metadata mismatch; baseline under independent verification; no golden update or gate waiver"
   },
-  "current_checkpoint": "ONE_NATIVE_ATTEMPT_LAUNCHED_ACTUAL_BUILD_RUNNING_RESULT_PENDING",
+  "current_checkpoint": "ORIGINAL_NATIVE_OUTCOME_UNKNOWN_TMP_EVIDENCE_LOST_AFTER_CODE_RECONNECT",
   "production_git_update_observed": {
     "head": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
     "preserve_changes": [
@@ -2387,7 +2387,7 @@
     }
   },
   "current_blockers": [
-    "CurrentB CI and Host reviews closed qualified PASS. One actual native Code rehearsal pending; fresh source/guard gates mandatory. No new owner publication approval.",
+    "Original Code native outcome unknown after reconnect and lost tmp roots; no native acceptance. Distinct durable capture under review, no new execution/publication authority. CurrentB CI/Host proofs retained separately.",
     "Complete financial cost/profit coverage, physical quantities/valuation, production cold-read under2s and actual combined15000SAR delivery protection remain unproven.",
     "No new release publication approval or intent-only B; advertising/worker/memory activation remains outside this source work."
   ],
@@ -9396,5 +9396,45 @@
     "next_safe_action": "Monitor only these owned artifacts; never repeat consumed launch. Retain settled result whether success or failure, export owned complete controls/logs/outputs and compare to actual currentB Hosts independently. Root is sole Code/Git writer. Separate owner approval still required for new publication.",
     "production_changed": false,
     "lease_prepare_or_abort_or_merge_or_publish_or_business_action": false
+  },
+  "original_native_final_observation": {
+    "state": "ORIGINAL_NATIVE_OUTCOME_UNKNOWN_TMP_EVIDENCE_LOST_AFTER_CODE_RECONNECT",
+    "source_A": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
+    "intent_B": "3b593eebec4aa0a82a02992320ff2f053967c40b",
+    "draft_PR": 2637,
+    "original_attempt_decision": "fa9d1e916cf8a8864c810dd7edbcfe03b4b927dc",
+    "original_launch_checkpoint": "d837de7a455155bc6b2566d35a34456e138ffeee",
+    "original_CLI_invocations": 1,
+    "Root_UI_observed_sequence": [
+      "Actual build running after command229; Main original status inactive and trackedclean.",
+      "Readonly progress query produced no new visible output, terminal focus refused; screenshot then showed reconnect dialog. No new native invocation.",
+      "One Reconnect Now, original project Code wake, fresh Code tab Starting IDE then connected terminal. No publish or service/process action.",
+      "Fresh readonly Main check matched J0c42/prodbranch/trackedclean/guardhash4e56 and originalguardactive:false.",
+      "All four original owned tmp roots absent; original observed monitor PID absent in current namespace. No native RESULT/MANIFEST/COMPLETION available."
+    ],
+    "recovered_current_resources": {
+      "cgroup_memory_max_bytes": 8589934592,
+      "memory_current_bytes": 1738469376,
+      "memory_peak_bytes": 2204438528,
+      "memory_events": {
+        "low": 0,
+        "high": 0,
+        "max": 0,
+        "oom": 0,
+        "oom_kill": 0,
+        "oom_group_kill": 0
+      },
+      "app_free_bytes": 52768768,
+      "tmp_free_bytes": 268880420864,
+      "host_node": "24.19.0"
+    },
+    "qualification": "Root terminal/UI observations, no original raw artifact retrieved. Absence in current namespace does not establish original exit code, global process settlement, cause of workspace replacement or a Source/code failure. Current memory counters are not historical counters for the lost attempt.",
+    "native_result": "UNKNOWN_NOT_ACCEPTED",
+    "source_failure_from_environment_loss": false,
+    "production_changed": false,
+    "new_publication_authority": false,
+    "recovery_plan": "Prepare a distinct bounded capture controller with durable owned evidence under app/.release-preserved while all working clone/cache/build remain tmp. Keep exact reviewed helper/Bootstrap/outer and all source/intent/lease/environment gates; review controller before any new attempt. Original input/CLI consumed, not rerun. New attempt requires separate explicit Root decision after durable carrier and fresh original gates.",
+    "old_exporter": "R11 D-only oldroot exporter edf72ce01d1e19d772c86c2c314ffdd8e755e7ba7a41310f8d99a6283101cbd8 unused; refuses missing/unknown settlement. No fake archive or recovered raw evidence claimed.",
+    "next_safe_action": "Finish and independently review small durable recovery capture design. Preserve original unknown attempt and current CI/Host proofs separately. No new native execution or publication until corresponding concrete Root/owner boundaries are met."
   }
 }
