@@ -1,0 +1,119 @@
+{
+  "state": "ROOT_AUTHORIZES_ONE_FROZEN_OLD_CACHE_RELOCATION_AFTER_PUSH_READBACK_LEDGER_UPLOAD_AND_FRESH_ORIGINAL_GATES_NOT_RUN",
+  "scope": "Only Root-owned preserved M8fc7 old date-fns leaf; preserve complete verified copy in tmp plus already physical full D TAR/manifest and durable app restore locator before detach. No current Main dependency change, release/financial/provider write or activation.",
+  "decision": "RELOCATION-DECISION-01.json",
+  "decision_sha256": "0c12dcf38a5306b0b25957e21bed4fe246d63d93505b0c061cd3524a8e0b7b49",
+  "frozen_inputs": [
+    {
+      "path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/CURRENT-B3B593-RELEASE/MAIN-STAGING/COLD-RELOCATION-INPUTS/CAPTURE-RELOCATION-PARENT-01.py",
+      "bytes": 16076,
+      "sha256": "f1ca6228e69d99f276aa5cc564dcc57264e33d9f2e6b893e77a0af52c0b020dc"
+    },
+    {
+      "path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/CURRENT-B3B593-RELEASE/MAIN-STAGING/COLD-RELOCATION-INPUTS/RELOCATION-DECISION-01.json",
+      "bytes": 781,
+      "sha256": "0c12dcf38a5306b0b25957e21bed4fe246d63d93505b0c061cd3524a8e0b7b49"
+    },
+    {
+      "path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/CURRENT-B3B593-RELEASE/MAIN-STAGING/COLD-RELOCATION-INPUTS/CAPTURE-RELOCATION-OUTER-01.py",
+      "bytes": 4267,
+      "sha256": "7b0d2780afa4982864af6d5ec7cbcbdc3950dfe974837f813b2176f528eb4220"
+    },
+    {
+      "path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/CURRENT-B3B593-RELEASE/MAIN-STAGING/COLD-RELOCATION-INPUTS/CAPTURE-RELOCATION-OUTER-02.py",
+      "bytes": 4419,
+      "sha256": "1955a22b7eaba407a7b165ec2e56aa89262a19061b44f1e0d3ea34f6ecdc4f36"
+    }
+  ],
+  "operator_and_common": [
+    "d70b629bcfc6cffe1328127315c755a4e2af67b647b5ff6d0f928f1a9c075880",
+    "8447747ccb95acb6bb73108f81aab98df5c38b340c4d83e82a14655280303e69"
+  ],
+  "prior_actual_helper_acceptance": {
+    "checkpoint": "67c0baa863e0348854917edd4971f6f533e5844f",
+    "record": "PROBE-ACTUAL-ACCEPTANCE-01.json",
+    "sha256": "5a33b179c4d163a0142432a9e4a3054f2264780d172a2bad63badaea1666eb98",
+    "non_author_peer": "828ec1d9433dd33f2348bcf3ac283a971c6f53e51112fff2828e954099a84b85"
+  },
+  "actual_D_backup_fresh_physical_recheck_sha256": "e94ad2a7554650cfddf421c3136f5eba84db35c4929a0a0c793928c58182b217",
+  "actual_D_backup_bound_bytes": [
+    {
+      "name": "ARCHIVE-OLD-DATEFNS-02-PRIVATE-03.zip",
+      "bytes": 3908279,
+      "sha256": "3f3f84f34847db66b9899e363260b2c8087e948debe817106cf4cd319b6b229f"
+    },
+    {
+      "name": "ORIGINAL\\archive\\date-fns.tar",
+      "bytes": 20561920,
+      "sha256": "f7ba510bb516f77a9e4b329af9b189d7b4ebe7e258bc3cf321dc6d4943fa96bd"
+    },
+    {
+      "name": "ORIGINAL\\archive\\SOURCE-MANIFEST.json",
+      "bytes": 1901705,
+      "sha256": "65b3db04c2f9547ebb46cdaf1484288479cbc07195406e003681da1b9223d63d"
+    },
+    {
+      "name": "ROOT-CUSTODY-30.json",
+      "bytes": 3008,
+      "sha256": "b95e7ed5da3e1007dab3581183e5a0758860204fdc5d87dde164bf342ac14d03"
+    }
+  ],
+  "archive_actual_peer_sha256": "8024d1dadb10bf12491fd2ab6fa3c9010ed7dd886687510948f6e37ce02f2c2b",
+  "caller_non_author_static_peer_sha256": "86b4f2e2dcb545ee1bfbb431ab9697c1f4404efa049ddc61770b31127f5c8b41",
+  "outer02_non_author_static_peer_sha256": "94f8b87a5400521fdcadc31752ad9a97f9b6db3baffce79cd4dbee6c2b815e42",
+  "outer01": {
+    "state": "HOLD_NOT_RUN",
+    "finding": "Fsync outer root files/directory did not separately fsync the new naming link in /tmp.",
+    "narrow02": "Only152 bytes add opening/fsync/close of root.parent before Popen; inverse bytes to01 and AST/compile pass. No old evidence rewritten or target run."
+  },
+  "Root_full_code_review": "Root read complete frozen operator/companion/fixture previously and actual independent data, then complete parent/contract and both outer versions. Current Linux helper9PASS is qualified and does not prove actual Carrier/main/5337/app-device paths; eventual controls refuse before detach if unsupported or drifted.",
+  "one_exact_future_argv": [
+    "python3",
+    "-B",
+    "/tmp/amasi-relocation-input-hgqlvrcn/CAPTURE-RELOCATION-OUTER-02.py",
+    "--run"
+  ],
+  "Root_run_conditions": [
+    "Normal push, fresh remote ref/exact record and ledger readback complete for this authorization, then Chrome upload only frozen parent/decision/outer02 into existing private tmp input carrier and exact Linux owned/regular/singlelink bytes readback.",
+    "Outer captures original parent streams before Popen; caller fixed decision O_EXCL marker is never removed/reused, even on partial reservation, failure or UNKNOWN. No automatic second target/capture invocation.",
+    "Caller fresh original3pins/inactive/no-incomplete/prodJ/trackedclean/fresh originJ/input pins and rechecks; target independently repeats its8pins/original gates/nativeTAR/full original Source/noalias/Main stats/xattrs/resource/process controls before detach and before removal.",
+    "Target first verifies archived TAR and restores/fsyncs a full exact standard metadata/body tmp copy, then fsynced app locator/decision/source manifest/Main baseline and preallocated journal before same-device NOREPLACE detach.",
+    "Only unchanged expected entries may be removed; unknown/reappeared name or attributes refuse. Before-loop unchanged whole return is no-overwrite only; entered loop/partial state never automatically returned. Preserve all originals/copies/locator/journal on any failure.",
+    "No lease/prepare/publish or Main generated adoption; original #2637 owner publication answer remains pending. Main stager must later independently recheck40,079,360B, not infer fit from allocated old bytes."
+  ],
+  "residual_race_acknowledgment": "Root explicitly accepts the bounded residual same-UID future-writer/stat-to-unlink/open-FD risk for this own old rehearsal cache under this preservation-first one-shot plan. No global writer exclusion, inode-conditional unlink, no-use, original inode restoration, guaranteed quota reclaim or permanent tmp durability is claimed. Full physically reread D backup remains available for controlled fresh no-overwrite recovery.",
+  "last_UI_observation": {
+    "kind": "DERIVED_ROOT_CHROME_UI_OBSERVATION_NOT_RAW_CAPTURED_OS_STREAMS",
+    "tab": "766762722",
+    "workspace": "/app",
+    "original_guard_status_argv": [
+      "python",
+      "-B",
+      "scripts/production_release_guard.py",
+      "status"
+    ],
+    "visible_original_guard_stdout": {
+      "active": false
+    },
+    "capacity_observation": {
+      "/app": {
+        "free_bytes": 18931712,
+        "device": 66347
+      },
+      "/tmp": {
+        "free_bytes": 265581817856,
+        "device": 66305
+      }
+    },
+    "Main_stager_required_bytes": 40079360,
+    "fits_now": false,
+    "limits": "Visible completed command outputs and returned bash prompt only; no separately saved original OS exit/streams. Not future guard or capacity proof. No exact relocation run, app source changes, lease, prepare or publish. Unsaved Untitled-1 preserved.",
+    "production_changed": false
+  },
+  "acceptance_after_run": "Direct held target OSexit0 plus original full final state, all controls/journal/preserved data custody and independent actual review. Outer/caller exit0 alone is not acceptance. UNKNOWN means inspect retained paths/held PID evidence without starting again; no kill/cleanup/foreign lease action.",
+  "actual_relocation_runs": 0,
+  "space_freed": 0,
+  "owner2637_answer_received": false,
+  "production_changed": false,
+  "publication_authority": false
+}

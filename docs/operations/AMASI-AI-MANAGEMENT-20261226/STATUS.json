@@ -2387,7 +2387,7 @@
     }
   },
   "current_blockers": [
-    "Exact #2637 owner publication answer pending. App last23,826,432B vs unchanged40,079,360B Main stager policy. Full old-cache archive/D backup and actual nine-group synthetic helper fixture independently accepted; no actual relocation or space reclaim yet. Distinct Root decision/caller/fresh live controls remain. Future R2/R6/R4 fixes qualified within stated scopes, not integrated; frozen A/B/J unchanged.",
+    "Exact #2637 owner publication answer pending. Latest UI appfree18,931,712B vs unchanged40,079,360B Main stager policy. Actual helper and full D backup independently accepted; distinct Root one-shot old-cache relocation decision/caller/outer02 frozen with current live checks still required, actual run0/spacefreed0. Original live guard visiblyinactive, no lease cleared. Future R2/R6/R4 inputs remain unintegrated; R4 Mongo-dependent CI preparation in progress.",
     "Complete financial cost/profit coverage, physical quantities/valuation, production cold-read under2s and actual combined15000SAR delivery protection remain unproven.",
     "Frozen current A/B/#2637 are prepared; separate owner approval and actualD/source/space gates remain required. R2/R6 future runtime patches are not integrated. Advertising/worker/memory activation stays outside the current release."
   ],
@@ -9788,6 +9788,8 @@
     "relocation_runs": 0,
     "space_freed": 0,
     "actual_fixture_acceptance": "CURRENT-B3B593-RELEASE/MAIN-STAGING/COLD-RELOCATION-INPUTS/PROBE-ACTUAL-ACCEPTANCE-01.json",
-    "actual_fixture_peer_sha256": "828ec1d9433dd33f2348bcf3ac283a971c6f53e51112fff2828e954099a84b85"
+    "actual_fixture_peer_sha256": "828ec1d9433dd33f2348bcf3ac283a971c6f53e51112fff2828e954099a84b85",
+    "actual_authorization": "CURRENT-B3B593-RELEASE/MAIN-STAGING/COLD-RELOCATION-INPUTS/ACTUAL-RELOCATION-AUTHORIZATION-01.json",
+    "actual_decision_sha256": "0c12dcf38a5306b0b25957e21bed4fe246d63d93505b0c061cd3524a8e0b7b49"
   }
 }

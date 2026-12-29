@@ -1,0 +1,13 @@
+{
+  "action": "ROOT_APPROVED_ONE_OLD_DATEFNS_RELOCATION_AFTER_D_REVIEW",
+  "operator_sha256": "d70b629bcfc6cffe1328127315c755a4e2af67b647b5ff6d0f928f1a9c075880",
+  "common_sha256": "8447747ccb95acb6bb73108f81aab98df5c38b340c4d83e82a14655280303e69",
+  "source_manifest_sha256": "65b3db04c2f9547ebb46cdaf1484288479cbc07195406e003681da1b9223d63d",
+  "tar_sha256": "f7ba510bb516f77a9e4b329af9b189d7b4ebe7e258bc3cf321dc6d4943fa96bd",
+  "expected_J": "0c42a172cc85eda26e1781b50dbaebfd19d5176d",
+  "D_custody_verified": true,
+  "D_receipt_sha256": "b95e7ed5da3e1007dab3581183e5a0758860204fdc5d87dde164bf342ac14d03",
+  "actual_peer_sha256": "8024d1dadb10bf12491fd2ab6fa3c9010ed7dd886687510948f6e37ce02f2c2b",
+  "ack_residual_same_UID_writer_race": true,
+  "publication_authority": false
+}

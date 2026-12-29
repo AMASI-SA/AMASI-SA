@@ -37,7 +37,9 @@
     "old_snapshot_fits": false,
     "no_gate_lowering_or_cleanup": true,
     "latest_archived_app_free_bytes": 23826432,
-    "latest_archived_snapshot_fits": false
+    "latest_archived_snapshot_fits": false,
+    "latest_UI_observed_app_free_bytes": 18931712,
+    "latest_UI_observation_is_not_raw_OS_capture": true
   },
   "execution": {
     "uploaded": true,
@@ -46,7 +48,12 @@
     "actual_D": null,
     "original_materialize_verify_prepare": "NOT_RUN"
   },
-  "next_safe_action": "A distinct Root decision, frozen reviewed parent caller, fresh physical D backup/peer check, original live gates and full Source/Main/xattr/resource checks are still required before any actual old-leaf relocation. Main40,079,360B stager policy remains unchanged; #2637 owner publication answer pending.",
+  "next_safe_action": [
+    "python3",
+    "-B",
+    "/tmp/amasi-relocation-input-hgqlvrcn/CAPTURE-RELOCATION-OUTER-02.py",
+    "--run"
+  ],
   "actual_FS_acceptance": "FS-PROBE-ACTUAL-ACCEPTANCE-01.json",
   "space_readiness_record": "SPACE-READINESS-01.json",
   "archive_only_decision": "ARCHIVE-ONLY-DECISION-02.json",
@@ -54,5 +61,6 @@
   "archive_actual_custody": "ARCHIVE-ACTUAL-CUSTODY-01.json",
   "archive_actual_acceptance": "ARCHIVE-ACTUAL-ACCEPTANCE-01.json",
   "cold_relocation_preparation": "COLD-RELOCATION-INPUTS/STATUS.json",
-  "cold_relocation_actual_fixture": "COLD-RELOCATION-INPUTS/PROBE-ACTUAL-ACCEPTANCE-01.json"
+  "cold_relocation_actual_fixture": "COLD-RELOCATION-INPUTS/PROBE-ACTUAL-ACCEPTANCE-01.json",
+  "cold_relocation_authorization": "COLD-RELOCATION-INPUTS/ACTUAL-RELOCATION-AUTHORIZATION-01.json"
 }

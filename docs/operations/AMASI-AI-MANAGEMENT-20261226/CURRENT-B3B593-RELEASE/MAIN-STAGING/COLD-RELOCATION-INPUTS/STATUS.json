@@ -1,5 +1,5 @@
 {
-  "state": "QUALIFIED_ACTUAL_SYNTHETIC_FIXTURE_PASS_NO_ACTUAL_RELOCATION_AUTHORITY",
+  "state": "ACTUAL_HELPER_ACCEPTED_DISTINCT_ROOT_ONE_SHOT_RELOCATION_DECISION_FROZEN_NOT_RUN",
   "decision": "PROBE-DECISION-01.json",
   "inputs": [
     {
@@ -21,6 +21,8 @@
   "fixture_runs": 1,
   "actual_relocation_runs": 0,
   "space_freed": 0,
-  "next": "A distinct Root decision, frozen reviewed parent caller, fresh physical D backup/peer check, original live gates and full Source/Main/xattr/resource checks are still required before any actual old-leaf relocation. Main40,079,360B stager policy remains unchanged; #2637 owner publication answer pending.",
-  "actual_acceptance": "PROBE-ACTUAL-ACCEPTANCE-01.json"
+  "next": "After normal push/ref/exactrecord/ledger readback, upload/check exact three active files and Root one outer02 invocation; no replay or lease/production release authority.",
+  "actual_acceptance": "PROBE-ACTUAL-ACCEPTANCE-01.json",
+  "actual_relocation_authorization": "ACTUAL-RELOCATION-AUTHORIZATION-01.json",
+  "actual_decision_sha256": "0c12dcf38a5306b0b25957e21bed4fe246d63d93505b0c061cd3524a8e0b7b49"
 }
