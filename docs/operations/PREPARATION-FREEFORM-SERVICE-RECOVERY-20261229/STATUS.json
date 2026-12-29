@@ -1,61 +1,92 @@
 {
-  "task_id": "PREPARATION-FREEFORM-SERVICE-RECOVERY-20261229",
+  "task_id": "preparation-freeform-service-recovery-20261229",
   "repository": "AMASI-SA/AMASI-SA",
-  "branch": "codex/preparation-309296347-rootfix-20261229",
-  "implementation_commit": "9daedc63ae8f112c5884a1b3140ab7c031259ce2",
-  "verified_production_base": "57615f5507f16b1a48bc1583fecc695ccd4de1a5",
-  "scope": "Recognize nonempty legacy __option__ and modern filled customization bindings during preparation; report aborted validation as not_applied only with same-token lease proof. Unknown commit replies retain recovery.",
-  "verification": {
-    "result": "265 passed in 131.85s, zero skips/failures/errors across all 12 affected modules; real isolated Mongo/HTTP and service/materialization/stock/invoice regressions.",
-    "exit_status": 0,
-    "command": "PYTHONPATH=backend:backend/tests python -m pytest --noconftest --asyncio-mode=auto -q -p no:cacheprovider --tb=short backend/tests/test_preparation_assignment_v2.py backend/tests/test_preparation_freeform_service_bindings.py backend/tests/test_combined_preparation_assignment_contract.py backend/tests/test_preparation_piece_operations.py backend/tests/test_preparation_piece_line_services.py backend/tests/test_supplier_option_service_policy.py backend/tests/test_preparation_file_failure_safety.py backend/tests/test_preparation_supplier_dispatch.py backend/tests/test_stock_order_files.py backend/tests/test_stock_supplier_customization.py backend/tests/test_supplier_invoice_service_eligibility.py backend/tests/test_supplier_invoice_service_candidates.py",
-    "additional": "Python syntax, workflow YAML and git diff checks passed. New regressions included in real-Mongo CI job. Local test replica shut down.",
-    "followup": "New empty-original cases failed on first implementation (2), passed with preloaded untouched-base matcher (2), then 49 service/snapshot/policy cases and full265 passed after correction. Initial baseline CLI run was not accepted without module provenance; corrected run asserted the baseline path/matcher."
-  },
-  "authorization": "User explicitly requested merge and production publication in the current chat. Native employee assignment was previously authorized.",
-  "state": "implementation_265_passed_wait_priority_Qoyod2652_then_fresh_base_A_B",
-  "production_changed": false,
-  "live_acceptance_complete": false,
-  "release_lease_created": false,
-  "limitations": [
-    "Original production exception trace unavailable; matching live legacy binding configuration and exact-shape deterministic reproduction establish the defect.",
-    "No production recovery or native assignment success claimed before deployment acceptance."
+  "branch": "codex/preparation-service-recovery-status-20261229",
+  "implementation_sha": "585d0948b236b45af70f582b31ff603326ca4812",
+  "production_base": "87b3356bdf9e97bf3d5016f29bd14af7df3ff025",
+  "original_implementation_commits": [
+    "9daedc63ae8f112c5884a1b3140ab7c031259ce2",
+    "37b02fd5abe635136506a219dcca1439600309de"
   ],
-  "preserved": "Shared dirty checkout and unrelated work untouched. No stock, resource links, costs, financial/provider/advertising settings changed.",
-  "next_safe_action": "After Qoyod2652 (or its explicitly linked successor) is officially published/verified and shared guard is inactive, create a fresh branch from current reviewed production. Cherry-pick implementation commits 9daedc63ae8f112c5884a1b3140ab7c031259ce2 then37b02fd5abe635136506a219dcca1439600309de, add fresh status, retest on that base, obtain new governed source A/intent-only B and exact-B CI. Preserve old A/B; no old intent reuse. Then authorized merge, actual /app rehearsal/prepare/prepublish/publication/verify3 and original native ADB acceptance.",
-  "source_A": "1aaad340bcd27d9344c86f150e2dbe24d7a4aab9",
-  "intent_B": "a3dd18267219b23000ba343e2174a49a95c354eb",
-  "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2647",
-  "runtime_release_id": "rg5-bb7fb7bac0be9a7c665789071e02607600608a41328d1eca9065c117159984c8",
-  "never_deploy_this_status_branch": true,
-  "release_evidence": {
-    "source_readiness_run": 52583455256,
-    "source_readiness_result": "success; Linux exact-source two-clean-build and full load_candidate_release_intent gate passed",
-    "candidate_artifact_id": 18173140403,
-    "artifact_zip_sha256": "50e43ad370c43498fe55c8c743beabdf4b5154bf06234dc54762d6b68b2c57be",
-    "intent_json_sha256": "d13280c709568cb95c44b85ae9f5d44cff2cd5b27111291a8b0df4fed5a47a8f",
-    "source_review": "1507 frontend Git blobs/modes/byte hashes, full 1767-file Backend and 372-file control manifests match A/J; 2 Backend and 1 workflow changes. A..B changes intent only.",
-    "windows_limit": "Local official filesystem candidate load rejected NTFS 0666 mode; not represented as passing. Unchanged Linux exact-B and actual /app gates remain mandatory.",
-    "exact_B_CI": "Owned incomplete old-base runs intentionally cancelled after owner-priority Qoyod coordination. Completed evidence retained; no full exact-B acceptance claimed. Fresh source/intent and exact-B CI required after Qoyod release.",
-    "old_pair_historical_only": true
+  "state": "Immutable reviewed A/B checkpoint; exact-B CI pending; wait priority Qoyod verified publication",
+  "scope": "Resolve option-level free-form customization services; return not_applied only after confirmed assignment publication rollback; retain authoritative empty original snapshots",
+  "changed_files": [
+    ".github/workflows/review-completion-resumable.yml",
+    "backend/preparation_assignment_v2.py",
+    "backend/preparation_piece_operations.py",
+    "backend/preparation_piece_line_services.py",
+    "backend/tests/test_preparation_assignment_v2.py",
+    "backend/tests/test_preparation_freeform_service_bindings.py"
+  ],
+  "verification": {
+    "integrated_test_sha": "13f694585fb59c02b3dbc1215a5b77797b22e6b7",
+    "result": "265 passed in 75.13s; zero skipped, failed or errored tests; pytest exit0; JUnit independently parsed",
+    "command": "python -B -m pytest --noconftest --asyncio-mode=auto -q -p no:cacheprovider -o asyncio_default_fixture_loop_scope=function --tb=short --junitxml=<evidence>/q2656-integration-regression.xml backend/tests/test_preparation_assignment_v2.py backend/tests/test_preparation_freeform_service_bindings.py backend/tests/test_combined_preparation_assignment_contract.py backend/tests/test_preparation_piece_operations.py backend/tests/test_preparation_piece_line_services.py backend/tests/test_supplier_option_service_policy.py backend/tests/test_preparation_file_failure_safety.py backend/tests/test_preparation_supplier_dispatch.py backend/tests/test_stock_order_files.py backend/tests/test_stock_supplier_customization.py backend/tests/test_supplier_invoice_service_eligibility.py backend/tests/test_supplier_invoice_service_candidates.py",
+    "source_equivalence": "git diff --exit-code b6c9511ecf397da3fddbe3dd2db13c29394ea2f6 585d0948b236b45af70f582b31ff603326ca4812 -- backend frontend scripts .github: exit0; all governed code identical to the fresh test tree",
+    "diff_check": "git diff --check 87b3356bdf9e97bf3d5016f29bd14af7df3ff025 585d0948b236b45af70f582b31ff603326ca4812: exit0",
+    "priority_merge_tree": "Production merge 87b3356bdf9e97bf3d5016f29bd14af7df3ff025 exactly matches reviewed Qoyod B 05a05363b532459a6e9d33f2ab980d6ca27eaa08",
+    "database": "Isolated local Mongo 7.0.16; fixtures absent and own replica gracefully shut down",
+    "original_trace_limit": "Original production exception trace unavailable; live legacy binding configuration and exact-shape reproduction support the identified failure mechanism"
   },
-  "coordination": {
-    "priority": "Qoyod PR2652 supersedes PR2648 after production moved to c24b5581e7a47770d9f1726d65bedff912aeb9c7. Keep this task merge/publication held until its verified release.",
-    "financial_work": "PR2643 source reconciliation remains independent; no financial release approval inferred",
-    "own_release_lease": false,
-    "shared_app_changed_by_this_task": false,
-    "observed_prior_release": "Emergent finished 2026-12-29 21:22 Asia/Riyadh; public health source 178811b48d1ed53287f63847e301122fb8702647, identity rg5-24f36c7f5a709218808b26ddd78a5367df1a3549811f18d54af402a7294fe0e1. Original guard verification/status inactive not observed by this task.",
-    "development_host": "Code initially unreachable; documented Resume and Try again reached Waking up your app. No production mutation/rehearsal/prepare by this task.",
-    "runner_priority": "Cancelled 11 owned incomplete workflows; one cancellation raced a completed workflow. No workflow from Qoyod2648, financial2643 or any other task was touched."
+  "priority_release": "https://github.com/AMASI-SA/AMASI-SA/pull/2656",
+  "priority_release_state": "Merged; owner preparing publication. This task holds its production merge/publish until Qoyod official verify3 and inactive lease.",
+  "native_state": "User signed in; original durable pending attempt and same-file resume/verify controls freshly confirmed on staff101. No replay or new file before official deployment verification.",
+  "previous_checkpoints": [
+    "b6c9511ecf397da3fddbe3dd2db13c29394ea2f6",
+    "37b02fd5abe635136506a219dcca1439600309de"
+  ],
+  "historical_pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2647",
+  "historical_release_pair": "Old A 1aaad340bcd27d9344c86f150e2dbe24d7a4aab9 and B a3dd18267219b23000ba343e2174a49a95c354eb are immutable historical proofs only; incomplete CI cancelled for priority Qoyod; no full-B acceptance",
+  "source_A": "548be5f6d7e3e6f5be31ceb7494d3d98d080383b",
+  "current_intent_B": "8576c9980e5c72a8a7a30f188e73635ee1f06b8d",
+  "current_release_identity": null,
+  "production_changed_by_this_task": false,
+  "own_shared_app_mutations": false,
+  "own_release_lease_or_deployment_started": false,
+  "production_assignment_verified": false,
+  "next_safe_actions": [
+    "Push immutable source A and create Draft PR; complete source readiness",
+    "Review Linux CI candidate artifact and exact Git manifests; freeze new intent-only B without rewriting A",
+    "Complete exact-B CI and Node20/24 clean-clone adapter rehearsals",
+    "After priority Qoyod verified release and inactive shared guard: ordinary merge; assert merge tree equals B",
+    "Actual /app status, clean fast-forward preserving unrelated files, configured adapter rehearsal, own prepare/prepublish and authorized publication",
+    "Require newer visible deployment success, official verify3 and inactive lease; resume original native request and verify requested employee"
+  ],
+  "updated_at": "2026-12-29T20:47:03.424Z",
+  "current_checkpoint": "8576c9980e5c72a8a7a30f188e73635ee1f06b8d",
+  "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2658",
+  "source_readiness_run": 52609046727,
+  "workspace": "C:\\Users\\amasi\\.codex\\worktrees\\preparation-309296347-resume-20261229\\mezan",
+  "physical_workspace": "D:\\codex-evidence\\mezan-preparation-309296347-20261229\\resume-worktrees\\mezan",
+  "git_metadata": "D:\\codex-evidence\\mezan-preparation-309296347-20261229\\resume-repository.git",
+  "ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/1006#issuecomment-6238092776",
+  "status_only": true,
+  "deployment_forbidden": true,
+  "source_branch": "codex/preparation-service-release-r3-20261229",
+  "intent_B": "8576c9980e5c72a8a7a30f188e73635ee1f06b8d",
+  "source_readiness": {
+    "run_id": 52609046727,
+    "status": "completed",
+    "conclusion": "success",
+    "frontend_build": "success",
+    "backend_preflight": "success",
+    "host_node20_engine": "success",
+    "host_node24_engine": "success",
+    "source_A_clean_clone_rehearsals": "conditional skip; exact-B rehearsals mandatory"
   },
-  "current_implementation": {
-    "branch": "codex/preparation-service-original-snapshot-20261229",
-    "head": "37b02fd5abe635136506a219dcca1439600309de",
-    "transplant_commits_in_order": [
-      "9daedc63ae8f112c5884a1b3140ab7c031259ce2",
-      "37b02fd5abe635136506a219dcca1439600309de"
-    ],
-    "tested_base": "57615f5507f16b1a48bc1583fecc695ccd4de1a5",
-    "scope": "Original free-form service/aborted-request fix plus authoritative empty original service snapshots, preventing merchant PDF wording from selecting a customer service."
-  }
+  "exact_B_readiness_run": 52610061294,
+  "candidate_runtime_release_id": "rg5-4e92c47cf9a7d3f3d2e546508bc001b0a8ff412415aff824130c2e3dc46e7c35",
+  "candidate_artifact": {
+    "artifact_id": 18183160259,
+    "zip_sha256": "59eb631ca9a0bfd30f94c3a19d551177e4e65043d2248caea9b89471ba6a532e",
+    "intent_sha256": "36158fa4ef2f5059254f1551dfded27f215839e868bc5c155443fb71f81aa1f7",
+    "git_blob_equals_reviewed_artifact": true,
+    "frontend_source_count": 1507,
+    "backend_source_count": 1767,
+    "control_source_count": 372,
+    "critical_hash_count": 6,
+    "git_review": "Complete Git source manifests and deterministic identity bindings match. This Windows Git-object review does not replace official Linux validation or actual /app rehearsal."
+  },
+  "A_B_contract": "B parent is exact A; only release/release-intent-v5.json changed. No A/B rewrite, squash or rebase.",
+  "obsolete_source_A_CI": "After intent-only B was pushed, only own incomplete source-A runs were requested for cancellation. Successful exact-A readiness retained. Exact-B and other task runs untouched; no full non-readiness A acceptance claimed."
 }
