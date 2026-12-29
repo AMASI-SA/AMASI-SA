@@ -1,0 +1,94 @@
+{
+  "task_id": "AMASI-AI-RESERVATION-CLOCK",
+  "state": "DRAFT_SOURCE_LOCAL_PROTOCOL_VERIFIED_NATIVE_CI_PENDING",
+  "recorded_utc": "2026-12-28T23:18:22.147553+00:00",
+  "branch": "codex/mezan-ads-reservation-clock",
+  "base": "982f3b7492ab8863963275a6c98ec95ba4b556cd",
+  "scope": [
+    "backend/mezan_mcp/ai_ads_authority.py",
+    "backend/tests/test_mezan_mcp_ai_ads_authority.py"
+  ],
+  "problem": "reserve_native_action validated the entry time then awaited account/policy/storage responses. A delayed response could admit or refresh a stale-budget or prior-Riyadh-day reservation. The separate final native dispatch fence already rechecked time; no provider overspend was demonstrated.",
+  "behavior": "reserve_native_action now reuses the existing final clock validator after awaited budget/account/policy work and after acknowledged reservation CAS, including reserved replay refresh. Entry Riyadh day is retained; stale/day-changed/expired admission is denied. An acknowledged late reservation remains conservatively reserved, without refund, duplicate reservation or dispatch authority.",
+  "implementation": "Only reserve_native_action changes; reuse _recheck_native_dispatch_clock after awaited read work and after successful new/reserved-replay CAS. No new budget formula, CAS query, grant, activation or native dispatcher.",
+  "canonical_source_records": [
+    {
+      "path": "backend/mezan_mcp/ai_ads_authority.py",
+      "LF_bytes": 44473,
+      "LF_sha256": "461d43ff7de60faee138d698dc9a9a03ca129ef1b4832377ffb4cae2d9e3f929",
+      "LF_Git_blob": "c4bd713ba223c14d0a8ce8a49ae04529c879e698"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_ads_authority.py",
+      "LF_bytes": 45491,
+      "LF_sha256": "22a894aa756a878e4b1aa17e83d72fb46676940b2d65e1778b4da15d5f8a14e6",
+      "LF_Git_blob": "a896a5dd2d632bed9c9d6fd89188f207ca91b0fb"
+    }
+  ],
+  "writer_evidence": {
+    "report_sha256": "3881a9e84396dd7f5f0aa9d784cba98599d5b6287b2bd93004955b911a529f0f",
+    "original_RED": {
+      "selected": 20,
+      "failed": 14,
+      "passed": 6,
+      "errors": 0,
+      "skips": 0,
+      "deselected": 84,
+      "failure": "Expected HTTPException not raised by original source across storage await/CAS response boundaries.",
+      "runtime_bytes_equal_base": true,
+      "pytest_exit": 1
+    },
+    "same20_GREEN": {
+      "same_original20_node_ids_and_test_bytes": true,
+      "passed": 20,
+      "FES": 0,
+      "deselected": 84,
+      "pytest_exit": 0
+    },
+    "final_local23_GREEN": {
+      "passed": 23,
+      "FES": 0,
+      "deselected": 84,
+      "pytest_exit": 0,
+      "additional_controls": [
+        "::test_reservation_clock_protocol_defensive_zero_needs_no_budget[pause]",
+        "::test_reservation_clock_protocol_defensive_zero_needs_no_budget[reduce_budget]",
+        "::test_reservation_clock_protocol_existing_shared_cap_is_not_per_agent"
+      ]
+    },
+    "raw": {
+      "path": "RESERVATION-CLOCK-LOCAL-01.zip",
+      "bytes": 92074,
+      "sha256": "43a702b1589bc00f7c4c0138eda1fee4f4df06f017b5fe1c3e157b3432f7ca63",
+      "members": 56,
+      "hash_rows": 55,
+      "all_hashes_CRC": true
+    }
+  },
+  "Root_independent_run": {
+    "command": "Existing native interpreter -B launch_phase.py INDEPENDENT-01; minimal child env/--noconftest/no gateway initializer/no network or client constructor allowed.",
+    "exit": 0,
+    "JUnit": {
+      "tests": 23,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "stdout_sha256": "2e9ad9a3ab79d546182b48a46f0680c4afe35ba7a4e6406a63b24c88602a37d5",
+    "stderr_bytes": 0,
+    "guards": {},
+    "source_unchanged": true,
+    "elapsed_seconds": 3.304555800044909,
+    "same23_regressions_not_additive46_unique_tests": true
+  },
+  "qualification": [
+    "Local storage-protocol proof only; no Mongo/CAS/concurrent native writer or owner activation acceptance.",
+    "The original84 native cases were deselected in both focused local runs, not passed or skipped. Native full-module CI is pending.",
+    "One preexisting python_multipart PendingDeprecationWarning retained; no all-stderr-warning-free claim.",
+    "No real provider delivery/hardcombined15000SAR cap guarantee follows.",
+    "Budget collector still fails closed when required native evidence is missing.",
+    "No merge/publication, intent freeze, production guard or owner activation authority included."
+  ],
+  "production_changed": false,
+  "next_safe_action": "Create Draft PR against current production branch, run existing AMASI AI management native CI and review exact head. Preserve source pair and all prior work. Resolve any concrete finding before release preparation; do not merge/deploy/activate this draft."
+}
