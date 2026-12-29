@@ -1,0 +1,73 @@
+{
+  "state": "WIP_FROZEN03_UNIT_EVIDENCE_PENDING_INDEPENDENT_REVIEW_AND_FUTURE_SOURCE_INTEGRATION",
+  "basis_B": "3b593eebec4aa0a82a02992320ff2f053967c40b",
+  "scope": "Future product preview fallback only; reuses original strict numeric helper and native price selection. No price/provider execution change.",
+  "runtime_insertions_from_B": 9,
+  "changed_runtime_path": "backend/mezan_mcp/products_write.py",
+  "changed_test_path": "backend/tests/test_mezan_mcp_products_write.py",
+  "runtime_sha256": "6fc853dc167727a94d8ae0acf0a0dd32138ed362f29270424fbb4db3af39062f",
+  "test_sha256": "544c79aa25639efccfc39fe4eb3de22a0740758568c89c94cbe642f392108a20",
+  "patch": {
+    "path": "FINAL-03.patch",
+    "bytes": 11124,
+    "sha256": "6460136582f06dbb1a7d59a4ff191cb4921be77023270c37a113300abbafe732"
+  },
+  "report_sha256": "4d41ead9718a8aacaedde5043b87569e0a266783da233dbd3991c74b1d1a1195",
+  "parent02": "HOLD: synthetic nested NaN survives amount selection but full snapshot hashing fails after native draft supersede/save. Original 54P/17matrix does not cover this edge.",
+  "parent02_peer_sha256": "75a70ee53780d6ed52593ce5566df5dee4bfa2f333b5556cba4614ad8b1b8212",
+  "03_delta": "One early existing _hash(before) call inside new fallback, before any native draft save. Other32 definitions, publisher, execution, owner/idempotency/schema and existing accepted-path behavior retained.",
+  "edge_RED02": {
+    "failed": 1,
+    "errors": 0,
+    "skips": 0,
+    "preview_calls": 1,
+    "native_drafts_before": 1,
+    "native_drafts_after": 2,
+    "provider_mutations": 0
+  },
+  "edge_GREEN03": {
+    "passed": 1,
+    "preview_isError": true,
+    "error": "products_mcp_invalid_arguments/ValueError",
+    "native_drafts_before": 1,
+    "native_drafts_after": 1,
+    "prior_approved_draft_preserved": true,
+    "provider_reads": 1,
+    "provider_mutations": 0,
+    "proposal_failure_metadata_may_be_written": true
+  },
+  "full_units": {
+    "unique_cases": 55,
+    "original_cases": 43,
+    "new_cases": 12,
+    "failures": 0,
+    "errors": 0,
+    "skips": 0,
+    "exit": 0,
+    "XML_sha256": "58e31d246e9b05a8a389cb5add61f8c6b84bc0a31edfbf36587c443e6ec23f8e"
+  },
+  "matrix": {
+    "cases": 17,
+    "unchanged_to02": true,
+    "report_sha256": "a670ba19229b12cf87e1940f29ab5e86277cbec5390bfed2f5ca1d46edb2f307"
+  },
+  "source_origins": 116,
+  "forbidden_attempts": [],
+  "allowed_framework_IPC_events": 102,
+  "private_custody": {
+    "zip_bytes": 209859,
+    "zip_sha256": "405411cb9a4df0043641c170722107d8519e4669a8f62120e168a91bd59ad5c0",
+    "crc_members": 75,
+    "hash_rows": 74,
+    "manifest_sha256": "0451fe178ba84169b95a124f662797f2ef082c28266477fa3ec0ca08343280a6"
+  },
+  "limits": [
+    "Synthetic fake DB/provider and original authenticated ASGI fixture on Windows only.",
+    "No live store occurrence, native Mongo, real OAuth, ChatGPT UI, production or zeroDBwrites claim.",
+    "Raw fixture identifiers/events/XML/member manifests remain private D-only.",
+    "Patch is stored as future WIP input, not applied to any runtime tree or current frozen A/B.",
+    "Later actual production D must be the base for fresh integration and governed source/intent."
+  ],
+  "patch_attribute_scope": "Only literal patch context whitespace inside this input folder; product-source whitespace checks unchanged.",
+  "production_changed": false
+}

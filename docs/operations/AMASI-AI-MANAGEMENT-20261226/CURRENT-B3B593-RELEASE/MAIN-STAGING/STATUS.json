@@ -46,9 +46,10 @@
     "actual_D": null,
     "original_materialize_verify_prepare": "NOT_RUN"
   },
-  "next_safe_action": "Root-only fresh original gates, exacttmp upload/hash and one bounded archive-only invocation. Then full durableD custody+independent verification before any separately reviewed source relocation decision. No source/Main mutation or publication.",
+  "next_safe_action": "Finish independent full original archive review. Prepare separate reversible cold-leaf relocation code/tests/review and Root decision before any source removal; current app space remains short and no bytes freed. Continue R6 independent review/R4 existing-engine gap audit while exact2637 answer pending.",
   "actual_FS_acceptance": "FS-PROBE-ACTUAL-ACCEPTANCE-01.json",
   "space_readiness_record": "SPACE-READINESS-01.json",
   "archive_only_decision": "ARCHIVE-ONLY-DECISION-02.json",
-  "archive_only_state": "02STATIC_QUALIFIED_ROOT_COPY_DECISION_AFTER_FRESH_GATES_UNRUN"
+  "archive_only_state": "ONE_ACTUAL_ARCHIVE_COPY_DURABLE_D_AND_ROOT_FULL_DATA_PASS_PENDING_INDEPENDENT_ACTUAL_REVIEW",
+  "archive_actual_custody": "ARCHIVE-ACTUAL-CUSTODY-01.json"
 }

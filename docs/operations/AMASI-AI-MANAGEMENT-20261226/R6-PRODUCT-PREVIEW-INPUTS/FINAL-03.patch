@@ -1,0 +1,195 @@
+--- a/backend/mezan_mcp/products_write.py
++++ b/backend/mezan_mcp/products_write.py
+@@ -253,6 +253,15 @@
+             if action == "update":
+                 changes = values["changes"]
+                 regular = _money(changes.get("price", raw.get("regular_price", raw.get("price"))))
++                if regular is None and "price" not in changes:
++                    from .products_provider import _number
++                    from product_control_center_routes import _price_snapshot
++                    # Qualify new fallback evidence before reusing native selection.
++                    # Existing accepted paths and sale-price parsing stay unchanged.
++                    fallback = _number(raw.get("price"))
++                    if fallback is not None and _price_snapshot(raw)["price"] == fallback:
++                        _hash(before)
++                        regular = fallback
+                 sale = _money(changes.get("sale_price", raw.get("sale_price")))
+                 if ("sale_price" in changes or "price" in changes) and sale not in (None, 0):
+                     if regular is None or sale >= regular:
+--- a/backend/tests/test_mezan_mcp_products_write.py
++++ b/backend/tests/test_mezan_mcp_products_write.py
+@@ -650,3 +650,174 @@
+         "content_revision": "", "content_fingerprint": ""}, "$set": {"status": "approved"}})
+     result = await routes["publish_draft"](draft["id"], {"confirmation": creation.PUBLISH_CONFIRMATION}, OWNER)
+     assert result["verified"] and provider.products["700"]["price"] == 279
++
++
++@pytest.mark.asyncio
++@pytest.mark.parametrize("regular", [None, ""], ids=["null", "empty"])
++async def test_preview_regular_price_fallback_uses_native_snapshot_without_publishing(h, regular):
++    db, provider = h
++    await seed(db, provider)
++    provider.products["123"].update(regular_price=regular, price={"amount": 279, "currency": "SAR"})
++    await db[PRODUCTS].update_one({"user_id": OWNER["id"]}, {"$set": {"base_cost": 71, "quantity": 19}})
++    saved_before = await db[PRODUCTS].find_one({"user_id": OWNER["id"]})
++    remote_before = deepcopy(provider.products["123"])
++    assert control._price_snapshot(remote_before)["price"] == 279
++    proposal = await bridge.preview(db, OWNER, {
++        "action": "update", "product_id": "123", "idempotency_key": "native-fallback-" + str(regular),
++        "changes": {"sale_price": 239},
++    })
++    assert proposal["status"] == "ready" and proposal["provider_write_attempted"] is False
++    assert proposal["planned"] == {"changes": {"sale_price": 239}}
++    assert proposal["verified"] is False
++    assert len(proposal["confirmation_digest"]) == 64
++    assert await db[PRODUCTS].find_one({"user_id": OWNER["id"]}) == saved_before
++    assert provider.products["123"] == remote_before and not provider.writes
++    draft = await db[control.DRAFTS].find_one({"id": proposal["draft_id"], "user_id": OWNER["id"]})
++    assert draft["status"] == "draft" and draft["changes"] == {"sale_price": 239}
++
++
++@pytest.mark.asyncio
++async def test_preview_regular_price_still_precedes_already_discounted_price(h):
++    db, provider = h
++    await seed(db, provider)
++    provider.products["123"].update(regular_price={"amount": 279}, price={"amount": 249})
++    proposal = await bridge.preview(db, OWNER, {
++        "action": "update", "product_id": "123", "idempotency_key": "canonical-price-precedence",
++        "changes": {"sale_price": 259},
++    })
++    assert proposal["status"] == "ready" and proposal["planned"] == {"changes": {"sale_price": 259}}
++    assert not provider.writes
++
++
++@pytest.mark.asyncio
++@pytest.mark.parametrize("price,sale", [(None, 239), (279, 279)], ids=["unknown", "not-below"])
++async def test_preview_regular_price_fallback_preserves_unknown_and_sale_boundary(h, price, sale):
++    db, provider = h
++    await seed(db, provider)
++    provider.products["123"].update(regular_price=None, price=price)
++    with pytest.raises(HTTPException) as error:
++        await bridge.preview(db, OWNER, {
++            "action": "update", "product_id": "123", "idempotency_key": "unqualified-sale-price",
++            "changes": {"sale_price": sale},
++        })
++    assert error.value.detail["code"] == "product_mcp_sale_price_must_be_below_price"
++    assert await db[control.DRAFTS].count_documents({"user_id": OWNER["id"]}) == 0
++    assert not provider.writes
++
++
++@pytest.mark.asyncio
++async def test_preview_explicit_regular_price_keeps_precedence_over_unknown_remote(h):
++    db, provider = h
++    await seed(db, provider)
++    provider.products["123"].update(regular_price=None, price=None)
++    proposal = await bridge.preview(db, OWNER, {
++        "action": "update", "product_id": "123", "idempotency_key": "explicit-price-kept",
++        "changes": {"price": 279, "sale_price": 239},
++    })
++    assert proposal["status"] == "ready" and proposal["planned"] == {"changes": {"price": 279, "sale_price": 239}}
++    assert not provider.writes
++
++
++@pytest.mark.asyncio
++@pytest.mark.parametrize("price,sale", [(True, 0.5), ({"amount": True}, 0.5), (float("nan"), 239), (float("inf"), 239)],
++                         ids=["bool-price", "bool-amount", "nan", "infinity"])
++async def test_preview_new_fallback_rejects_malformed_price_before_native_draft(h, price, sale):
++    db, provider = h
++    await seed(db, provider)
++    provider.products["123"].update(regular_price=None, price=price)
++    with pytest.raises(HTTPException) as error:
++        await bridge.preview(db, OWNER, {
++            "action": "update", "product_id": "123", "idempotency_key": "malformed-price-refusal",
++            "changes": {"sale_price": sale},
++        })
++    assert error.value.detail["code"] == "product_mcp_sale_price_must_be_below_price"
++    assert await db[control.DRAFTS].count_documents({"user_id": OWNER["id"]}) == 0
++    assert not provider.writes
++
++
++@pytest.mark.asyncio
++async def test_native_price_fallback_through_existing_public_product_preview(h, monkeypatch):
++    from contextlib import asynccontextmanager
++    from jsonschema import Draft202012Validator
++    from tests.test_mezan_mcp_products_gateway_writes import gateway
++    db, provider = h
++    await seed(db, provider)
++    provider.products["123"].update(regular_price=None, price={"amount": 279, "currency": "SAR"})
++    # Reuse the original authenticated ASGI fixture, including its normal
++    # finally-close through the async context manager. No OAuth or HTTP socket.
++    async with asynccontextmanager(gateway.__wrapped__)(h, monkeypatch) as (_, _, rpc, call):
++        before = (await rpc("tools/list"))["result"]["tools"]
++        schema = next(row["inputSchema"] for row in before if row["name"] == "mezan_product_preview")
++        arguments = {"action": "update", "product_id": "123", "idempotency_key": "public-native-fallback",
++                     "changes": {"sale_price": 239}}
++        Draft202012Validator(schema).validate(arguments)
++        result = await call("mezan_product_preview", arguments)
++        assert result["isError"] is False, result
++        proposal = result["structuredContent"]
++        assert proposal["status"] == "ready" and proposal["planned"] == {"changes": {"sale_price": 239}}
++        assert proposal["provider_write_attempted"] is False
++        assert (await rpc("tools/list"))["result"]["tools"] == before
++        assert not provider.writes
++
++
++@pytest.mark.asyncio
++async def test_new_price_fallback_rejects_nonserializable_snapshot_before_superseding_draft(h, monkeypatch, tmp_path):
++    import json
++    from contextlib import asynccontextmanager
++    from pathlib import Path
++    import sys
++    from tests.test_mezan_mcp_products_gateway_writes import gateway
++    db, provider = h
++    await seed(db, provider)
++    provider.products["123"].update(regular_price=None, price={"amount": 279, "value": float("nan")})
++    await db[control.DRAFTS].insert_one({
++        "id": "prior-approved-content", "user_id": OWNER["id"], "salla_product_id": "123",
++        "status": "approved", "source": "human", "changes": {"name": "Existing reviewed content"},
++        "created_at": bridge._now(), "updated_at": bridge._now(),
++    })
++    projection = {"_id": 0, "id": 1, "status": 1, "changes": 1}
++    before = await db[control.DRAFTS].find({"user_id": OWNER["id"]}, projection).sort("id", 1).to_list(length=10)
++    catalogue_before = await db[PRODUCTS].find_one({"user_id": OWNER["id"]})
++    source_file = Path(bridge.__file__).resolve()
++    prior_trace = sys.gettrace()
++    events = []
++    observer_capacity = False
++    result = None
++    def observe(frame, event, arg):
++        nonlocal observer_capacity
++        if Path(frame.f_code.co_filename).resolve() != source_file:
++            return None
++        if event == "exception" and frame.f_code.co_name in {"_json", "_hash", "preview"}:
++            if len(events) == 16:
++                observer_capacity = True
++            else:
++                message = str(arg[1])
++                events.append({"function": frame.f_code.co_name, "line": frame.f_lineno,
++                               "exception_type": arg[0].__name__, "message": message[:512],
++                               "message_truncated": len(message) > 512})
++        return observe
++    try:
++        sys.settrace(observe)
++        async with asynccontextmanager(gateway.__wrapped__)(h, monkeypatch) as (_, _, _, call):
++            result = await call("mezan_product_preview", {
++                "action": "update", "product_id": "123", "idempotency_key": "snapshot-serializability-edge",
++                "changes": {"sale_price": 239},
++            })
++    finally:
++        sys.settrace(prior_trace)
++        after = await db[control.DRAFTS].find({"user_id": OWNER["id"]}, projection).sort("id", 1).to_list(length=10)
++        proposals = await db[bridge.PROPOSALS].find({"user_id": OWNER["id"]},
++            {"_id": 0, "status": 1, "provider_write_started": 1, "error_code": 1}).to_list(length=10)
++        witness = {"public_calls": 1, "returned_result": result, "before_drafts": before,
++                   "after_drafts": after, "proposal_metadata": proposals,
++                   "provider_mutations": len(provider.writes), "provider_read_calls": len(provider.calls),
++                   "exception_events": events, "observer_capacity_reached": observer_capacity,
++                   "observer_restored": sys.gettrace() is prior_trace,
++                   "observer_scope": "Passive exception metadata from exact bridge source, current thread only; no locals or query/method replacement"}
++        (tmp_path / "snapshot-edge-witness-private.json").write_text(json.dumps(witness, allow_nan=False, indent=2) + "\n", encoding="utf-8")
++    assert not observer_capacity and sys.gettrace() is prior_trace
++    assert result["isError"] is True
++    assert any(row["exception_type"] == "ValueError" and row["function"] == "_hash" for row in events)
++    assert not provider.writes
++    assert await db[PRODUCTS].find_one({"user_id": OWNER["id"]}) == catalogue_before
++    assert after == before, "native_draft_changed_after_rejected_preview"

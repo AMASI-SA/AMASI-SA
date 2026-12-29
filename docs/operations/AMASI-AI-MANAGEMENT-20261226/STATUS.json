@@ -2387,9 +2387,9 @@
     }
   },
   "current_blockers": [
-    "Exact2637 owner answer pending. Main source/actualD/space unresolved; freshapp25,186,304B vs40,079,360B policy. Cold old-dependency singleleaf archive-only preparation under independent review; no movement yet. Separate R2 native69P4native0skip accepted; frozen A/B/J unchanged.",
+    "Exact #2637 owner publication answer pending. Current Main app space last25186304B vs40079360B policy; old dependency fullarchive completed once/exit0 and durableD/root full5337 closure accepted, independent actual review pending. No space freed or removal authority. R2 native69P/four native accepted; R6 successor03 unit55P awaiting independent review. Frozen A/B/J unchanged.",
     "Complete financial cost/profit coverage, physical quantities/valuation, production cold-read under2s and actual combined15000SAR delivery protection remain unproven.",
-    "No new release publication approval or intent-only B; advertising/worker/memory activation remains outside this source work."
+    "Frozen current A/B/#2637 are prepared; separate owner approval and actualD/source/space gates remain required. R2/R6 future runtime patches are not integrated. Advertising/worker/memory activation stays outside the current release."
   ],
   "R6_current_independent_work": {
     "document": "R6-FINANCE-PROVENANCE-COMPONENT.json",
@@ -9743,11 +9743,22 @@
     "production_changed": false
   },
   "R6_product_preview_preparation": {
-    "state": "PRIVATE_CANDIDATE02_54UNITPASS_17CASEMATRIX_INDEPENDENT_EDGE_INVESTIGATION_PENDING",
-    "runtime_insertions": 8,
-    "report_sha256": "2e211efff5cdb0aff5e4f6b0affe42fde49cd83ddb266ea3fbb6c7f751788200",
-    "patch_sha256": "c74f9f0a05a46b55e0f263ab3afd9be1008ad888467255a44f823df6e7ef5e69",
-    "limits": "Synthetic Windows Git-export+overlay/ASGI fixture only, no store/native/ChatGPTUI. First naivecandidate HOLD; independent extra nestednonfinite snapshot/draft-before-error edge is unconfirmed pendingoneauthorfixture. No integration/acceptance yet.",
-    "source_worktree_or_current_A_B_changed": false
-  }
+    "record": "R6-PRODUCT-PREVIEW-INPUTS/STATUS.json",
+    "state": "WIP_FROZEN03_UNIT_EVIDENCE_PENDING_INDEPENDENT_REVIEW_AND_FUTURE_SOURCE_INTEGRATION",
+    "unique_unit_cases": 55,
+    "matrix_cases": 17,
+    "patch_sha256": "6460136582f06dbb1a7d59a4ff191cb4921be77023270c37a113300abbafe732",
+    "parent02": "HOLD_CONFIRMED_DRAFT_SIDE_EFFECT",
+    "current_A_B_unchanged": true
+  },
+  "latest_archive_actual_30": {
+    "record": "CURRENT-B3B593-RELEASE/MAIN-STAGING/ARCHIVE-ACTUAL-CUSTODY-01.json",
+    "state": "ONE_ACTUAL_ARCHIVE_COPY_DURABLE_D_AND_ROOT_FULL_DATA_PASS_PENDING_INDEPENDENT_ACTUAL_REVIEW",
+    "actual_archive_calls": 1,
+    "original_exit": 0,
+    "D_custody": true,
+    "space_freed": 0,
+    "production_changed": false
+  },
+  "R4_current_source_audit": "Private D-only existing engine/memory/CAS reuse and smallest proven gap audit started; no live tool/worker/schedule activation."
 }
