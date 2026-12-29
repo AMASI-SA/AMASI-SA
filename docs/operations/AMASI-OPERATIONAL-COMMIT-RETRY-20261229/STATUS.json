@@ -1,0 +1,55 @@
+{
+  "task": "AMASI shared accounting transaction retry reuse",
+  "state": "WIP_FOUR_CODE_PATHS_LOCAL29_GREEN_INDEPENDENT_REVIEW_AND_CURRENT_CI_PENDING",
+  "parent_source": "269726d527d1071fd1a9b53f829796db2d06ce18",
+  "branch": "codex/amasi-operational-commit-retry-269",
+  "change": "Extract the existing accounting retry admission policy to a neutral callable helper and reuse it at the existing accounting and operational session.with_transaction entry points. Existing guards/options/callback/domain restrictions preserved.",
+  "policy": {
+    "exception": "OperationFailure only",
+    "required_label": "TransientTransactionError",
+    "excluded_even_dual_label": "UnknownTransactionCommitResult",
+    "max_calls": 3,
+    "retry_admission_seconds": 120,
+    "not_total_execution_timeout": true,
+    "fresh_awaitable_each_call": true,
+    "accounting_monotonic_patch_targets_and_constants_preserved": true
+  },
+  "exact_four_code_file_sha256": {
+    "backend/mongo_transaction_retry.py": "9b43ffb300a72094a351e3ca8fca8b81243efce3a2a4586672d17bd72ba3a50a",
+    "backend/accounting_atomic.py": "899459a6553e2bc26547b8de8c1009197f37f8bb50f15714b03f7c47d741c389",
+    "backend/operational_atomic.py": "f69530c163e0fa4b5924ab19abaf04248d38e48dcb327e9e182944b1206d4c0a",
+    "backend/tests/test_g47_operational_boundary.py": "98cea113e7ac61b76c890962150c4707f151240b47f1344c8127574ec8f876d5"
+  },
+  "author_report_sha256": "8621e20161164ab07414898fb8239359d531b5b19458419730697c3eb6288834",
+  "private_RAW": {
+    "bytes": 87590,
+    "CRC_entries": 47,
+    "hash_rows": 46,
+    "sha256": "56e53efd1805c5fae9f3a21b8c9820af8f951d82fe1ebd22f6dc1f739fe0b6a6"
+  },
+  "original_RED": {
+    "same_unit_case_bytes": 29,
+    "pass": 22,
+    "failure": 3,
+    "error": 4,
+    "skip": 0,
+    "setup_failures": 0
+  },
+  "original_GREEN": {
+    "same_cases": 29,
+    "pass": 29,
+    "failure": 0,
+    "error": 0,
+    "skip": 0,
+    "accounting_protocol_controls": 14,
+    "actual_client_provider_thread_network_env_write_guard_attempts": 0
+  },
+  "source_scope": "Exact dirty269 four-file overlay in a new privateD test source,131 loaded source imports bound to hashes. Not a literal futurecommit execution.",
+  "native_compatibility": "Original nativeclassAST and nine original financial recovery cases unchanged, NOT_RUN locally. No Native/DB/client/provider actions; hostRAM admission for separateG47 diagnostic was below2GiB. Current CI on new head must execute existing native cases.",
+  "historical_failure_scope": "Originalf6ef namespace conflict and implicit Motor commit trace preserved; policy repair addresses escaped labelled aborted commits, not a claim that namespace preconditions are repaired.",
+  "independent_semantic_review": "Shared agent in progress; no merge/readiness assertion yet.",
+  "parent_CI": "All13original269workflows passed atattempt1; this is baseline evidence only. Parentcandidate/source269/PR2632 remains unchanged.",
+  "production_guard_rehearsal_publish_or_activation": false,
+  "next_safe_action": "Preserve WIP taskbranch remotely, complete independent code/behavior review, apply any justified fixes and run full fresh CI before release preparation. No owner publish authorization for this branch.",
+  "utc": "2026-12-29T03:22:24.618155+00:00"
+}
