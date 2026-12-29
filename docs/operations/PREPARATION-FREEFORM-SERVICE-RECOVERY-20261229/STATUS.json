@@ -8,7 +8,7 @@
     "9daedc63ae8f112c5884a1b3140ab7c031259ce2",
     "37b02fd5abe635136506a219dcca1439600309de"
   ],
-  "state": "Immutable A/B; exact-B Release Readiness succeeded; four affected integration/security checks pending; wait explicit Qoyod handoff",
+  "state": "Ready for authorized merge/publication after explicit Qoyod window handoff; exact-B full acceptance passed; production unchanged by this task",
   "scope": "Resolve option-level free-form customization services; return not_applied only after confirmed assignment publication rollback; retain authoritative empty original snapshots",
   "changed_files": [
     ".github/workflows/review-completion-resumable.yml",
@@ -29,7 +29,7 @@
     "original_trace_limit": "Original production exception trace unavailable; live legacy binding configuration and exact-shape reproduction support the identified failure mechanism"
   },
   "priority_release": "https://github.com/AMASI-SA/AMASI-SA/pull/2656",
-  "priority_release_state": "Qoyod owner reports native build, prepare and prepublish succeeded; published once at 23:46 Riyadh on 2026-12-29 and packaging is in progress. Hold PR2658 outside production until explicit Qoyod release-window handoff, including post-verify paid-order recovery/stability. Guard inactive alone is insufficient to hand off this coordinated window.",
+  "priority_release_state": "Qoyod owner reported newer Deployment finished23:59 Riyadh on2026-12-29 and is completing verification/paid-order recovery. Await explicit release-window handoff; do not infer handoff from an inactive lease.",
   "native_state": "User signed in; original durable pending attempt and same-file resume/verify controls freshly confirmed on staff101. No replay or new file before official deployment verification.",
   "previous_checkpoints": [
     "b6c9511ecf397da3fddbe3dd2db13c29394ea2f6",
@@ -45,14 +45,15 @@
   "own_release_lease_or_deployment_started": false,
   "production_assignment_verified": false,
   "next_safe_actions": [
-    "Finish exact-B CI and Node20/24 clean-clone adapter rehearsals; preserve A/B unchanged",
-    "Wait explicit Qoyod release-window handoff after official verify3, inactive lease and stable paid-order recovery; do not merge or modify shared /app before handoff",
-    "Freshly fetch actual production; if governed source advanced, preserve this frozen pair and create a fresh source/intent pair",
-    "After handoff and successful checks: ordinary merge, prove merge tree equals reviewed B",
-    "Actual /app status and clean fast-forward preserving unrelated files; configured adapter rehearsal, own prepare and fresh prepublish, single authorized publication",
-    "Require newer visible deployment success plus official verify3/inactive guard; resume original native pending request and verify requested employee without duplicate file"
+    "Wait explicit Qoyod release-window handoff; preserve immutable A/B and completed checks",
+    "Freshly fetch production and confirm expected base87b3356bdf9e97bf3d5016f29bd14af7df3ff025; if governed source advanced preserve this pair and create fresh A/B",
+    "After handoff: mark Draft ready, ordinary merge without squash/rebase; prove production merge tree equals B and A-to-merge content diff is intent-only",
+    "Actual /app fresh status inactive, clean fast-forward preserving unrelated files; configured adapter rehearsal before own lease",
+    "Own prepare and fresh prepublish; single authorized publish; newer visible explicit success plus official verify3/inactive guard",
+    "Resume original native pending attempt, verify requested unit/order and employee without duplicate file or unsolicited send",
+    "Announce completion/handoff for the financial window; no additional production batch before its priority"
   ],
-  "updated_at": "2026-12-29T20:54:43.395Z",
+  "updated_at": "2026-12-29T21:14:00.831Z",
   "current_checkpoint": "8576c9980e5c72a8a7a30f188e73635ee1f06b8d",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2658",
   "source_readiness_run": 52609046727,
@@ -92,7 +93,7 @@
   "priority_lease_owner": "qoyod-paid-2656-01a2c2da-8408-7bd0-a19e-74d6438559c1",
   "priority_runtime_release_id": "rg5-39a4fee6a38115091d863ba4d8f873bbb8209be0ad65812393e7f220103da4ae",
   "priority_lease_identity_use": "Coordination information only; never use or clear another owner's lease.",
-  "exact_B_observed_state": "29 pass,4 pending,7 expected conditional/neutral checks. Remaining: Operational Balance Backend, real-mongo-review, stock eligibility/reservation/consumption and CodeQL python. No full-B acceptance yet.",
+  "exact_B_observed_state": "All exact-B checks complete:34 pass,6 expected conditional skips; no failed,cancelled or pending checks. Includes real-Mongo review, stock eligibility/reservation/consumption, operational balances, CodeQL and both Node20/24 adapters.",
   "exact_B_readiness": {
     "run_id": 52610061294,
     "head_sha": "8576c9980e5c72a8a7a30f188e73635ee1f06b8d",
@@ -121,5 +122,19 @@
     }
   ],
   "exact_B_package_evidence": "Both CI rehearsal reports bind sourceA548be5f6 and candidate rg5-4e92c47c; isolated Frontend artifact, isolated Backend and Backend health verified; build metadata content-type contract application/json. Reports/logs downloaded durably. These CI rehearsals do not prove actual Emergent packaging; actual /app rehearsal and live verification remain mandatory.",
-  "full_B_acceptance": false
+  "full_B_acceptance": true,
+  "exact_B_checks_command": "gh pr checks 2658 --repo AMASI-SA/AMASI-SA --json name,state,bucket,link; exact head8576c9980e5c72a8a7a30f188e73635ee1f06b8d verified",
+  "exact_B_check_counts": {
+    "pass": 34,
+    "skipping": 6,
+    "pending": 0,
+    "fail": 0,
+    "cancel": 0
+  },
+  "agreed_release_order": [
+    "Priority Qoyod #2656: official verification and stable paid-order recovery; explicit window handoff required",
+    "Preparation #2658: authorized merge/publication, official verification and original native employee-assignment acceptance",
+    "Financial task: proposed window up to90minutes after our explicit completion/handoff; financial publication authorization remains separate; no lease during its CI"
+  ],
+  "additional_production_after_this_release": "Financial priority before any further production batch from this task; preserve independent coding/testing."
 }
