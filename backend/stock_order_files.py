@@ -181,7 +181,27 @@ def units(workflow):
     return result
 
 
-async def verify(db, workflow, order, *, assembled=False):
+def _same_carrier_reprint(source, workflow):
+    """Undo only a duplicate carrier alias added on refresh of a confirmed file."""
+    from order_review_completion import source_fingerprint
+    if (workflow.get("stage") != "in_progress" or not workflow.get("stock_file")
+            or workflow.get("salla_status_sync_state") != "sent"):
+        return False
+    raw = (source.get("raw_by_source") or {}).get("salla_direct") or {}
+    shipping = raw.get("shipping")
+    if not isinstance(shipping, dict):
+        return False
+    company = shipping.get("company")
+    name = company.get("name") if isinstance(company, dict) else company
+    if not isinstance(name, str) or not name.strip() or shipping.get("company_name") != name:
+        return False
+    original = dict(shipping)
+    original.pop("company_name")
+    candidate = {"raw_by_source": {"salla_direct": {**raw, "shipping": original}}}
+    return source_fingerprint(candidate) == workflow["stock_source"]
+
+
+async def verify(db, workflow, order, *, assembled=False, reading_pdf=False):
     from order_review_completion import source_fingerprint
     from review_local_policy import (
         execution_status_allowed, load_local_assignment_workflows,
@@ -189,19 +209,33 @@ async def verify(db, workflow, order, *, assembled=False):
     )
     owner, number = workflow["user_id"], workflow["order_number"]
     source = await db.unified_orders.find_one({"user_id": owner, "order_number": number})
-    if (not source or source_fingerprint(source) != workflow["stock_source"]
-            or not order_is_active(order) or not shipping_address_is_complete(order.shipping)
-            or not payment_is_eligible(order.payment) or workflow.get("claim_batch_id")):
-        conflict("stock_review_required")
+    def reject(reason):
+        conflict("stock_pdf_" + reason if reading_pdf else "stock_review_required")
+
+    if not source:
+        reject("source_missing")
+    if not order_is_active(order):
+        reject("order_inactive")
+    if not shipping_address_is_complete(order.shipping):
+        reject("address_incomplete")
+    if not payment_is_eligible(order.payment):
+        reject("payment_ineligible")
+    if workflow.get("claim_batch_id"):
+        reject("shipping_claimed")
+    if (source_fingerprint(source) != workflow["stock_source"]
+            and not (reading_pdf and _same_carrier_reprint(source, workflow))):
+        reject("source_changed")
     require_gift_address(source)
     if not execution_status_allowed(order.status, getattr(order, "status_native", None)):
-        conflict("stock_review_required")
+        reject("status_ineligible")
     if workflow.get("stock_auto"):
         current = await load_source_current_assignment_workflows(db, user_id=owner, workflows=[workflow])
         if number not in current:
             conflict("stock_source_not_current")
-        if manual_payment(order) or workflow["stage"] not in ("ready_to_ship", "in_progress"):
-            conflict("stock_review_required")
+        if workflow["stage"] not in ("ready_to_ship", "in_progress"):
+            reject("stage_changed")
+        if manual_payment(order):
+            reject("manual_review_required")
     else:
         approved = await load_local_assignment_workflows(db, user_id=owner, workflows=[workflow])
         if not local_review_stage_eligible(order, approved.get(number), {"reviewed", "in_progress"}):
@@ -218,7 +252,7 @@ async def verify(db, workflow, order, *, assembled=False):
                 or set(lines) != set(current_items)
                 or float(getattr(order.payment, "remaining_amount", None) or 0) != 0
                 or getattr(order.payment, "has_remaining_amount", False)):
-            conflict("stock_review_required")
+            reject("intake_mismatch")
         for item in workflow["items"]:
             key = item["order_item_id"]
             line = lines[key]
@@ -474,9 +508,13 @@ def mount(router, db, current_user):
             raise HTTPException(404)
         await access(db, user, w["stock_route"])
         order = await get_order(MongoOrderRepository(db), user_id=owner, order_number=w["order_number"])
-        await verify(db, w, order)
+        await verify(db, w, order, reading_pdf=True)
+        if w["stock_file"].get("units") != units(w):
+            conflict("stock_pdf_units_changed")
         await instructions(db, w, effective_operation_actor(user, ctx), read_only=True)
-        document = await db[FILES].find_one({"user_id": owner, "_id": batch_id})
+        document = await db[FILES].find_one({"user_id": owner, "_id": batch_id,
+            "order_number": w["order_number"], "stock_route": w["stock_route"],
+            "file_number": w["stock_file"]["file_number"]})
         if not document:
             raise HTTPException(404)
         return Response(document["pdf"], media_type="application/pdf", headers={"Cache-Control": "no-store"})
