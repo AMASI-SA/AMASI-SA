@@ -1,0 +1,84 @@
+{
+  "state": "ROOT_ONE_DISTINCT_EXISTING_BRANCH_TRIGGER_REQUEST_NOT_YET_PUSHED_TO_CI",
+  "parent": "04fcafbb9968b5593612be95cfeb0bc1ea7ffea3",
+  "CI_branch": "codex/amasi-r2-snap-native501-ci-20261229",
+  "maximum_new_trigger_pushes": 1,
+  "authority": "Root uses existing owner authorization for reversible isolated testing. This is a new explicit trigger diagnostic after no run existed, not an automatic native retry or publication authority.",
+  "first_push_observation": {
+    "run_count": 0,
+    "check_runs": 0,
+    "check_suites": 0,
+    "statuses": 0,
+    "workflow_registry_target_rows": 0,
+    "registry_total_unique": 461,
+    "cause": "NOT_ESTABLISHED",
+    "report_sha256": "bc9e6e6616e28f25e052e9ead5544b927602ed959849f655ef3f68185005b774",
+    "collector_checkpoint_sha256": "8527906cd4a1d138de9a14167b71ec31923167a19a32e09e2be8c64494c402ac"
+  },
+  "fresh_Root_direct_GET": "Immediately before this checkpoint exact old CIbranch head04fc and exactbranch/head/push total_count0 were read and preserved privately.",
+  "operation": "ONE marker JSON is the only change from parent04fc. Normally push checkpoint to Root branch, exact-ref/record readback and ledger first; then normal FF same commit on existing CIbranch only if still at04fc and no old run has appeared. No force, rerun, dispatch, default/prod change or security/access changes.",
+  "preserved_six_files": [
+    {
+      "repository_path": ".github/workflows/r2-snap-native501.yml",
+      "bytes": 2826,
+      "sha256": "eb3ca9813bc000c88fa64684db78e9e2c9e974d5e8ccf55770f303e3a650e3c4"
+    },
+    {
+      "repository_path": "scripts/ci_r2_snap_native501.py",
+      "bytes": 22277,
+      "sha256": "b2edb9d449d749b2e195d488884d05b3a27c01f49079e836ab17d9e800539e7e"
+    },
+    {
+      "repository_path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/R2-SNAP-NATIVE501-INPUTS/INPUTS.json",
+      "bytes": 3022,
+      "sha256": "3fa741b366e28a5d5392b168af5a076331c57b680342cb11b7973f003aff446b"
+    },
+    {
+      "repository_path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/R2-SNAP-NATIVE501-INPUTS/PRODUCT-DELTA-01.patch",
+      "bytes": 1017,
+      "sha256": "dc33b3410a93ca1557d878d4a52272c89e1901508ada071b2aa174994b84f79b"
+    },
+    {
+      "repository_path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/R2-SNAP-NATIVE501-INPUTS/TESTS-NATIVE-02.py",
+      "bytes": 61128,
+      "sha256": "d28a3cddb9a054d67320990d4ac1febfb9bad17cebba892c7ae151cea27ba59a"
+    },
+    {
+      "repository_path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/R2-SNAP-NATIVE501-INPUTS/FINAL-NATIVE-02.patch",
+      "bytes": 16639,
+      "sha256": "651f4413da5f1f7ac209786a3d402ea62d6197ac009293078fe259b94753d8b8"
+    }
+  ],
+  "subject_B": "3b593eebec4aa0a82a02992320ff2f053967c40b",
+  "CI02_static_peer_sha256": "181a19c012790b66bf7a5efba4e311fbb3a5030cb2657969c19877715a9e0016",
+  "acceptance": "New actual run/attempt/head/artifacts/raw native RED for intended capacity assertion followed by69GREEN/four native/zero skips, exact original streams/exits and owned cleanup still required. No run or setup refusal is never product pass/failure. If this distinct trigger remains absent, stop further automatic trigger attempts and preserve the limit.",
+  "FS_probe_progress": {
+    "source_probe_sha256": "25b01d125b9a85c71505cf9cc792d5b07bb7393b14eaab69aa66eba4dd1001e9",
+    "stager02_sha256": "09b1cb479d7516560eb504240f827275fdedf8dc3f43b51737c9fc59421783c9",
+    "one_original_child_exit": 0,
+    "passed": 7,
+    "failed": 0,
+    "not_run": 0,
+    "forbidden_attempts": 0,
+    "stderr_bytes": 0,
+    "raw_zip_bytes": 53537,
+    "raw_zip_sha256": "1ffca35ad9261ab6bb644cea36cf14beac7c07974fcce9c8be2f7513cb377827",
+    "CRC_members": 60,
+    "manifest_rows": 59,
+    "actual_fixture_records": 462,
+    "independent_actual_review": "PENDING",
+    "Main_stage_or_original_materialize_verify_prepare": "NOT_RUN",
+    "post_original_Main_J_inactive": true,
+    "wrapper_qualification": "Caller used wrong incomplete_publication name. Original before/start/post objects are exactly activefalse and satisfy the original guard absent-field contract; independent pinned guard semantics review pending. No universal wrapper assurance."
+  },
+  "Main_space_observation": {
+    "app_free_point_in_time_bytes": 27267072,
+    "stager_independent_policy_required_bytes": 40079360,
+    "fit_at_observation": false,
+    "no_cleanup_or_gate_lowering": true
+  },
+  "owner2637_answer_received": false,
+  "frozen_current_A_B_J_changed": false,
+  "production_changed": false,
+  "scope": "Only synthetic test trigger and private FS-evidence checkpoint. No live finance/ad/provider writes, AI worker/memory activation, merge, lease or publication."
+}
