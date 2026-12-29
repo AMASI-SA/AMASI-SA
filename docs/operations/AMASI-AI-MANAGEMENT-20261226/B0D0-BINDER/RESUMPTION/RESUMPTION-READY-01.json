@@ -1,0 +1,15 @@
+{
+  "state": "VERIFIED_NO_WRITE_IMPORT_RECOVERY_READY_FOR_ROOT_RESUMPTION",
+  "source": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
+  "base": "0c42a172cc85eda26e1781b50dbaebfd19d5176d",
+  "original_program_consumed_no_rerun": true,
+  "original_outcome_sha256": "28751cdf6b8731f2fefbe60637cb5550d99e9ed45f174e3fbc7052ea4cf14dd8",
+  "original_journal_sha256": "cd6ded0343dd53491fa5e1704ff15a09a8ef5fc6b1029e5847872bade12aa3a5",
+  "pure_helper_smoke_sha256": "00e73c9fa78c5fb134f1c0eeb5c3524a896270709b5439142ddcf9079eb11704",
+  "import_closure_peer_sha256": "9e8086337dc32a77574f87eaa6fdb7b7b0d1f33a7be89b823f0463b30c8ede33",
+  "source_gate_attestation_sha256": "f9727fa94467e0d578bb903b9c87075815ea4ea98c8a32b44c3ad84a6bec58ce",
+  "historical_source_gate_operator_state_not_current_operator_authority": true,
+  "distinct_program_and_new_journal_required": true,
+  "Root_resumption_run_decision": "PENDING_NON_AUTHOR_REVIEW_AND_REMOTE_CHECKPOINT",
+  "production_Code_lease_publish_or_business_action": false
+}

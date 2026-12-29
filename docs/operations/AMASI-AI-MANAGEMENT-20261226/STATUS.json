@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "ORIGINAL_BINDER_EXIT1_PARTIAL_PURE_HELPER_IMPORT_MISSING_SPARSE_DEPENDENCY_BEFORE_INTENT_WRITE",
+  "status": "IMPORT_CLOSURE_FIXED_PURE_HELPER_SMOKE_PASS_DISTINCT_RESUMPTION_PREPARED_NOT_RUN",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
@@ -146,7 +146,7 @@
     "Net profit, valuation, productionPERF1 under2s, hardSAR15000 delivery cap and continuous ChatGPT execution remain uncertified.",
     "New B095 publication/merge and worker/ad/owner-plan activation are not authorized."
   ],
-  "next_safe_action": "Preserve this original attempt and checkpoint. Materialize only the missing exact Git dependency; inspect complete top-level import closure including Try nodes and run a bound pure-helper smoke separately. Then prepare and independently review a distinct one-time resumption program/decision with fresh Git guards and a new journal. Do not replay the consumed original freezer, weaken imports, stub dependencies or change candidate/source bytes.",
+  "next_safe_action": "Complete non-author actual resumption review, bind the new operator decision, push/read/log Root start commitment, then Root alone invokes DISTINCT RESUME-INTENT-B0D0-01.py once. Never invoke the consumed original freezer again. Preserve first resumption failure without blind retry. CurrentB/native/publication gates remain future work.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2607",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "98d7bfc2f300619d0a0b743f4ac3f769f0694ae5",
@@ -309,7 +309,7 @@
     "v5_release_readiness": "BLOCKED WIP lineage contains inherited intent merge; final source A requires a clean reviewed lineage from current production with task delta excluding inherited intent",
     "dashboard_runtime_gate": "FAILURE historical JSON metadata mismatch; baseline under independent verification; no golden update or gate waiver"
   },
-  "current_checkpoint": "ORIGINAL_BINDER_EXIT1_PARTIAL_PURE_HELPER_IMPORT_MISSING_SPARSE_DEPENDENCY_BEFORE_INTENT_WRITE",
+  "current_checkpoint": "IMPORT_CLOSURE_FIXED_PURE_HELPER_SMOKE_PASS_DISTINCT_RESUMPTION_PREPARED_NOT_RUN",
   "production_git_update_observed": {
     "head": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
     "preserve_changes": [
@@ -9153,5 +9153,25 @@
     "SDK_business_provider_calls_or_production_changes": false,
     "original_program_must_not_be_rerun": true,
     "next_safe_action": "Preserve this original attempt and checkpoint. Materialize only the missing exact Git dependency; inspect complete top-level import closure including Try nodes and run a bound pure-helper smoke separately. Then prepare and independently review a distinct one-time resumption program/decision with fresh Git guards and a new journal. Do not replay the consumed original freezer, weaken imports, stub dependencies or change candidate/source bytes."
+  },
+  "current_b0d0_import_recovery": {
+    "state": "IMPORT_CLOSURE_FIXED_PURE_HELPER_SMOKE_PASS_DISTINCT_RESUMPTION_PREPARED_NOT_RUN",
+    "source_A": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
+    "J": "0c42a172cc85eda26e1781b50dbaebfd19d5176d",
+    "source_tree": "6535c08a3c98ec72c896b7c0c178732ef4673188",
+    "repair": "Only materialize the existing tracked frontend_build_identity.py Git bytes27060/SHA7896dfa2c9b4fea8c426b47c5b75e331380c0a4a3f947028aa4f5afa101f9d87; no Source/Git tree/candidate change. Clean HEADb0 before/after.",
+    "recursive_startup_import_closure": "Protocol localTry+flat fallback→frontendidentity; adapter→protocol; remaining startup importsstdlib. Non-author static closure review9e8086337dc32a77574f87eaa6fdb7b7b0d1f33a7be89b823f0463b30c8ede33 qualifies prior de12/0c49 which did not prove closure.",
+    "pure_helper_smoke_sha256": "00e73c9fa78c5fb134f1c0eeb5c3524a896270709b5439142ddcf9079eb11704",
+    "actual_smoke": "Three exact Source module file/hash witnesses and original pure origin/RG functions passed; no audited network/process/write attempts. Not pytest/native/fullNTFSloader/build/freeze.",
+    "original_failure": "Attempt01/c3program remains consumed; original11Git streams/journal/outcome unmodified. No candidateexecutioncopy/intentwrite/B/commit/push reached.",
+    "resumption_program_sha256": "e331fa7ee99d40f9dbfc96c319dfe0c69bf9189303751e98ff0fed0467e9b91e",
+    "resumption_ready_sha256": "074a07b8db1ac716fb2d3dc7c838037084103e88c360137e1d630be626ad8eee",
+    "resumption_scope": "Distinct program/new journal asserts exact prior no-write failure+11journal+noB, actual smoke/3modulebytes, then retains every original freshGit/source/tree/branch/clean/origin/candidate/originRG/exactrawintent/normalcommitpush guard. Original Source-gates receipt retained byteexact as historical attestation, not current operator authority.",
+    "current_source_gates": "23originalCI+independent8d7/candidate26da/composition6048/repair6038 remain accepted; no rerun/waiver/rebinding.",
+    "peer_review": "Shared non-author current resumption program/actual data review pending. Root new run decision and pushed/read/logged start checkpoint mandatory before sole invocation.",
+    "Root_resumption_run": false,
+    "intent_B_created": false,
+    "production_changed": false,
+    "next_safe_action": "Complete non-author actual resumption review, bind the new operator decision, push/read/log Root start commitment, then Root alone invokes DISTINCT RESUME-INTENT-B0D0-01.py once. Never invoke the consumed original freezer again. Preserve first resumption failure without blind retry. CurrentB/native/publication gates remain future work."
   }
 }

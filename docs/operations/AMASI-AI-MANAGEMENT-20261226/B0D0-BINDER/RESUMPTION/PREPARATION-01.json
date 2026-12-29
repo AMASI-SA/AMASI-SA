@@ -1,0 +1,12 @@
+{
+  "state": "DISTINCT_RESUMPTION_PREPARED_NOT_RUN_PEER_AND_ROOT_START_REQUIRED",
+  "program_bytes": 9961,
+  "program_sha256": "e331fa7ee99d40f9dbfc96c319dfe0c69bf9189303751e98ff0fed0467e9b91e",
+  "ready_sha256": "074a07b8db1ac716fb2d3dc7c838037084103e88c360137e1d630be626ad8eee",
+  "source_gate_sha256": "f9727fa94467e0d578bb903b9c87075815ea4ea98c8a32b44c3ad84a6bec58ce",
+  "pure_helper_smoke_sha256": "00e73c9fa78c5fb134f1c0eeb5c3524a896270709b5439142ddcf9079eb11704",
+  "original_program_journal_and_outcome_unchanged": true,
+  "Git_wrapper_and_all_fresh_source_origin_candidate_identity_gates_retained": true,
+  "source_or_candidate_change": false,
+  "production_changed": false
+}

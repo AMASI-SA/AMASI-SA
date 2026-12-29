@@ -1,0 +1,90 @@
+{
+  "state": "EXACT_SPARSE_DEPENDENCY_MATERIALIZED_STARTUP_CLOSURE_AND_PURE_HELPER_SMOKE_PASS_NOT_FREEZE_OR_LOADER",
+  "source": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
+  "sparse_added_only": "backend/frontend_build_identity.py",
+  "source_clean_before_after": true,
+  "startup_closure": [
+    {
+      "module": "release_protocol_v5",
+      "startup_imports_including_compound_Try": [
+        "__future__",
+        "hashlib",
+        "importlib._bootstrap_external",
+        "json",
+        "os",
+        "re",
+        "stat",
+        "sys",
+        "unicodedata",
+        "pathlib",
+        "typing",
+        "frontend_build_identity",
+        "frontend_build_identity"
+      ]
+    },
+    {
+      "module": "frontend_build_identity",
+      "startup_imports_including_compound_Try": [
+        "__future__",
+        "hashlib",
+        "json",
+        "os",
+        "re",
+        "stat",
+        "subprocess",
+        "html.parser",
+        "pathlib",
+        "typing",
+        "urllib.parse"
+      ]
+    },
+    {
+      "module": "scripts.emergent_deployment_adapter",
+      "startup_imports_including_compound_Try": [
+        "__future__",
+        "argparse",
+        "hashlib",
+        "json",
+        "os",
+        "platform",
+        "shutil",
+        "stat",
+        "subprocess",
+        "sys",
+        "tempfile",
+        "urllib.parse",
+        "pathlib",
+        "typing",
+        "release_protocol_v5"
+      ]
+    }
+  ],
+  "actual_source_module_witnesses": [
+    {
+      "module": "release_protocol_v5",
+      "path": "backend/release_protocol_v5.py",
+      "bytes": 61486,
+      "sha256": "54ace456e6b04f825e5d0582962d754c115d6c8cd0d00e65c87e76a32b9cbd69",
+      "actual_file_matches": true
+    },
+    {
+      "module": "frontend_build_identity",
+      "path": "backend/frontend_build_identity.py",
+      "bytes": 27060,
+      "sha256": "7896dfa2c9b4fea8c426b47c5b75e331380c0a4a3f947028aa4f5afa101f9d87",
+      "actual_file_matches": true
+    },
+    {
+      "module": "scripts.emergent_deployment_adapter",
+      "path": "scripts/emergent_deployment_adapter.py",
+      "bytes": 75902,
+      "sha256": "17a15c0bbfeebed20b8bc3d17e7fc385684f7b4c345a4e805b7095bb12abd3e4",
+      "actual_file_matches": true
+    }
+  ],
+  "pure_origin_and_RG_assertions_pass": true,
+  "audited_network_process_or_write_denials": [],
+  "candidate_intent_write_commit_push_native_build_lease_or_business_action": false,
+  "full_NTFS_loader_claim": false,
+  "original_consumed_binder_rerun": false
+}
