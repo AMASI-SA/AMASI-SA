@@ -1720,7 +1720,7 @@
       "mezan_ai_executive_dashboard"
     ],
     "ChatGPT_settings_path": "/settings/plugins-settings/plugin_asdk_app_6b11ed3be9948191a95fed88e450b854",
-    "actual_UI": "Existing Mezan account connected; correct endpoint; native button ط·ع¾ط·آ­ط·آ¯ط¸ظ¹ط·آ« ط·آ§ط¸â€‍ط·آ£ط·آ¯ط¸ث†ط·آ§ط·ع¾ observed and clicked once. Button later re-enabled without visible error; no explicit success toast was observed.",
+    "actual_UI": "Existing Mezan account connected; correct endpoint; native button ط·آ·ط¹آ¾ط·آ·ط¢آ­ط·آ·ط¢آ¯ط·آ¸ط¸آ¹ط·آ·ط¢آ« ط·آ·ط¢آ§ط·آ¸أ¢â‚¬â€چط·آ·ط¢آ£ط·آ·ط¢آ¯ط·آ¸ط«â€ ط·آ·ط¢آ§ط·آ·ط¹آ¾ observed and clicked once. Button later re-enabled without visible error; no explicit success toast was observed.",
     "client_permission_scope_changed": false,
     "OAuth_grant_or_binding_changed": false,
     "plugin_package_uploaded": false,
@@ -1728,7 +1728,7 @@
     "next": "After official native verify succeeds, inspect refreshed ChatGPT catalogue and perform all8 small authorized read calls; existing runtime discovery may require a new client context. Never extract OAuth tokens or forge backend credentials.",
     "ChatGPT_actual_UI_catalogue": {
       "observed_utc": "2026-12-27T01:41:44.41855+03:00",
-      "dialog": "ط¸â€¦ط¸ظ¹ط·آ²ط·آ§ط¸â€  أ¢â‚¬â€‌ Mezan",
+      "dialog": "ط·آ¸أ¢â‚¬آ¦ط·آ¸ط¸آ¹ط·آ·ط¢آ²ط·آ·ط¢آ§ط·آ¸أ¢â‚¬آ  ط£آ¢أ¢â€ڑآ¬أ¢â‚¬â€Œ Mezan",
       "visible_tool_names": 71,
       "new_finance8_visible": [
         "mezan_product_profitability",
@@ -1798,7 +1798,7 @@
     "not_official_verify3_or_financial_accuracy_proof": true,
     "ChatGPT_discovery": {
       "observed_utc": "2026-12-27T01:41:44.41855+03:00",
-      "dialog": "ط¸â€¦ط¸ظ¹ط·آ²ط·آ§ط¸â€  أ¢â‚¬â€‌ Mezan",
+      "dialog": "ط·آ¸أ¢â‚¬آ¦ط·آ¸ط¸آ¹ط·آ·ط¢آ²ط·آ·ط¢آ§ط·آ¸أ¢â‚¬آ  ط£آ¢أ¢â€ڑآ¬أ¢â‚¬â€Œ Mezan",
       "visible_tool_names": 71,
       "new_finance8_visible": [
         "mezan_product_profitability",
@@ -2387,7 +2387,7 @@
     }
   },
   "current_blockers": [
-    "Exact2637 owner answer pending. CurrentB CI/Host/Native and stagerFS accepted, Main actualD/space unresolved. Separate R2 Snap7line fix nativeRED/GREEN69P4native0skip accepted but not integrated into a new governed production source. No publication or activation authority.",
+    "Exact2637 owner answer pending. Main source/actualD/space unresolved; freshapp25,186,304B vs40,079,360B policy. Cold old-dependency singleleaf archive-only preparation under independent review; no movement yet. Separate R2 native69P4native0skip accepted; frozen A/B/J unchanged.",
     "Complete financial cost/profit coverage, physical quantities/valuation, production cold-read under2s and actual combined15000SAR delivery protection remain unproven.",
     "No new release publication approval or intent-only B; advertising/worker/memory activation remains outside this source work."
   ],
@@ -7010,7 +7010,7 @@
       "state": "OWNER_EXPLICITLY_APPROVED_NORMAL_MERGE_PUBLICATION_AND_VERIFICATION",
       "recorded_utc": "2026-12-28T19:35:37.072791+00:00",
       "questionItemId": "[request_user_input_async,call_b46a367562f144e89c8f8048e621e9f5,0]",
-      "owner_answer": "ط·آ£ط¸ث†ط·آ§ط¸ظ¾ط¸â€ڑ ط·آ¹ط¸â€‍ط¸â€° ط·آ§ط¸â€‍ط·آ¯ط¸â€¦ط·آ¬ ط¸ث†ط·آ§ط¸â€‍ط¸â€ ط·آ´ط·آ± ط¸ث†ط·آ§ط¸â€‍ط·ع¾ط·آ­ط¸â€ڑط¸â€ڑ",
+      "owner_answer": "ط·آ·ط¢آ£ط·آ¸ط«â€ ط·آ·ط¢آ§ط·آ¸ط¸آ¾ط·آ¸أ¢â‚¬ع‘ ط·آ·ط¢آ¹ط·آ¸أ¢â‚¬â€چط·آ¸أ¢â‚¬آ° ط·آ·ط¢آ§ط·آ¸أ¢â‚¬â€چط·آ·ط¢آ¯ط·آ¸أ¢â‚¬آ¦ط·آ·ط¢آ¬ ط·آ¸ط«â€ ط·آ·ط¢آ§ط·آ¸أ¢â‚¬â€چط·آ¸أ¢â‚¬آ ط·آ·ط¢آ´ط·آ·ط¢آ± ط·آ¸ط«â€ ط·آ·ط¢آ§ط·آ¸أ¢â‚¬â€چط·آ·ط¹آ¾ط·آ·ط¢آ­ط·آ¸أ¢â‚¬ع‘ط·آ¸أ¢â‚¬ع‘",
       "PR": 2625,
       "A": "a23f7b54e111e43ca751a4fa88ba265ffd0f381a",
       "B": "8cc3bf068ae6eda9285c3d2f63b57e0ee6f00a2e",
@@ -7634,7 +7634,7 @@
       "state": "CHATGPT_UI_TARGET_READ_TOOL_AVAILABILITY_CONFIRMED_AFTER_ONE_REFRESH",
       "recorded_utc": "2026-12-28T22:44:58.183713+00:00",
       "surface": "Chrome / ChatGPT plugin details and settings / Mezan Primary connection",
-      "app_display_name": "ط¸â€¦ط¸ظ¹ط·آ²ط·آ§ط¸â€  أ¢â‚¬â€‌ Mezan",
+      "app_display_name": "ط·آ¸أ¢â‚¬آ¦ط·آ¸ط¸آ¹ط·آ·ط¢آ²ط·آ·ط¢آ§ط·آ¸أ¢â‚¬آ  ط£آ¢أ¢â€ڑآ¬أ¢â‚¬â€Œ Mezan",
       "observed_connected_server_url": "https://mezansalla.com/api/ai/mcp",
       "connected_primary_account_observed": true,
       "connected_signal": "Existing Disconnect control and Primary account shown before refresh",
@@ -8599,7 +8599,7 @@
     "Sourcecalls": 22,
     "controller_commands": 28,
     "controller_commands_exit0": 28,
-    "per_mode": "Bootstrap1closedأ¢â€ â€™fixture1closed/maxlive1;Sourcector+businesswriteAPIs0;24loaded+24executed files/48rawLF Gitwitnesses independently verified.",
+    "per_mode": "Bootstrap1closedط£آ¢أ¢â‚¬آ أ¢â‚¬â„¢fixture1closed/maxlive1;Sourcector+businesswriteAPIs0;24loaded+24executed files/48rawLF Gitwitnesses independently verified.",
     "settlement_cleanup_STOP": "All5coordinators settled, exactUUIDcleanup, bothoriginalownedSTOP+separatefreshOSempty, sourcef6ef/tree78879 clean.",
     "wire": "1063replica+75standalone exactstart-terminalpairs;twoexpectedstandalonecode20failures retained,0overlap/orphan.",
     "wire_reuse_qualification": "Connection+request-only reuses750/31; fullcontextualevent_key reuses72/11. Sequential reuse is not overlap and pairing uses startSequence.",
@@ -8658,10 +8658,10 @@
       "callables": 11,
       "unique_files": 13
     },
-    "measurement_not_expected_copy": "Frozenb9e harness240capture_pymongo,366capture_motorأ¢â€ â€™bundle,367saveactualruntime,368compareexpected before373construct_role. Realruntimeobjects; equalbyteswitholdexpecteddoNOTmeanitwascopied.",
+    "measurement_not_expected_copy": "Frozenb9e harness240capture_pymongo,366capture_motorط£آ¢أ¢â‚¬آ أ¢â‚¬â„¢bundle,367saveactualruntime,368compareexpected before373construct_role. Realruntimeobjects; equalbyteswitholdexpecteddoNOTmeanitwascopied.",
     "Root_and_independent_evidence": "R11 actualfull21review andSharedread-onlyaudit confirm this; Root rehashedbothactualartifacts andall13currentSDKsourcefiles/bytes.",
     "native_baseline_use": "Bind actualH07artifact/privateoriginalhistory and corefiles as futureG47expectedbaseline, then compare current actualmodule/file/callable/version measurements again beforeeachrole. NotSDK02guardPASS, notG47Sourceclosure/fresh-import/cacheexclusivity or hostile-native sandbox proof.",
-    "probe_static_addendum": "Separate later ModuleSpec lookupfound_winregNone withoutimport andwinregbuilt-in. Trusted pool_shared.py469أ¢â‚¬â€œ471 has optionalfallback;483+mayreadWindowsTCPkeepaliveregistryatimport. This isnotanSDK02runtimeobservation andno generalno-OS-query claim. Nativecommonhasnogenericimportallowlist toremove; nopolicyrelaxation or03 created.",
+    "probe_static_addendum": "Separate later ModuleSpec lookupfound_winregNone withoutimport andwinregbuilt-in. Trusted pool_shared.py469ط£آ¢أ¢â€ڑآ¬أ¢â‚¬إ“471 has optionalfallback;483+mayreadWindowsTCPkeepaliveregistryatimport. This isnotanSDK02runtimeobservation andno generalno-OS-query claim. Nativecommonhasnogenericimportallowlist toremove; nopolicyrelaxation or03 created.",
     "new_native_authority": false
   },
   "current269_CI_complete": {
@@ -8833,7 +8833,7 @@
     "original_A": "Original inherited four-parallel operational-owner case once, originalfixture/method/query/assertions unchanged. PASS means not-reproduced and BNOTRUN. No operatorretry.",
     "conditional_B": "Only after exactoriginalcommit-timeOperationFailure112/WriteConflict/TransientTransactionError/ownedDB.events namespace-conflict correlated withfailedcommit; allfourtasks+wire settled, exactownedUUIDcleanup/clientclosed, memorygates passed. Separate freshoriginalfixture and onlymajorityacknowledged emptyevents precreate before unchangedmethod once. AFAIL remainsFAIL evenifBpasses.",
     "unexpected_failure_policy": "Anysetup/Source/safety/observer/ownership/timeout/cleanup/STOPfailure stopslateradmission. Preserve originaloutcomes/streams/decodedSDKdocuments/identity/role/settlement/cleanup, exactownedSTOP/freshOSempty/sourceafter. No blindretry or oraclewaiver.",
-    "resource_bounds": "Nativeownedloopback27847 only; pinnedMongo8.0.12/cache0.5GiB/transactionLifetime5s.أ¢â€°آ¥2GiBavailableRAM beforeadmission, exactownedhandle RSSsoftenvelope observation, onefixtureprocessatonce; nohardRSSclaim. Onlyheldownedchildren maybestopped on declaredtimeout/controlfailure.",
+    "resource_bounds": "Nativeownedloopback27847 only; pinnedMongo8.0.12/cache0.5GiB/transactionLifetime5s.ط£آ¢أ¢â‚¬آ°ط¢آ¥2GiBavailableRAM beforeadmission, exactownedhandle RSSsoftenvelope observation, onefixtureprocessatonce; nohardRSSclaim. Onlyheldownedchildren maybestopped on declaredtimeout/controlfailure.",
     "framework_and_guards": "StrictSource/provider/network/file guards; standardunittest with originalmethod and delegatedTaskfactoryrecords onlyfouractualwritecoroutines. Loopcreatedusingtrustedstdlib beforeSDK/Sourceimports, same-loopassertion via Python3.13 unittest.loop_factory; no broadasyncio socketexception/barrier/cancel/reschedule.",
     "fixture_lifecycle": "Nestedoriginalfixture cleanup callbacks are not assumedrun by manualsetup/teardown. Externalfinalizer observes and performs explicitexactUUIDcleanup+close, separatefrom originaltestoutcome.",
     "current_CI": "26913originalworkflowSUCCESSattempt1/currentCIpacketindependentreviewqualifiedPASS60148d96dc9fead7bbcc2365c3c003580127f92c35144626ce24ede77993977f; historicalf6failure/rootcause notwaived.",
@@ -9160,7 +9160,7 @@
     "J": "0c42a172cc85eda26e1781b50dbaebfd19d5176d",
     "source_tree": "6535c08a3c98ec72c896b7c0c178732ef4673188",
     "repair": "Only materialize the existing tracked frontend_build_identity.py Git bytes27060/SHA7896dfa2c9b4fea8c426b47c5b75e331380c0a4a3f947028aa4f5afa101f9d87; no Source/Git tree/candidate change. Clean HEADb0 before/after.",
-    "recursive_startup_import_closure": "Protocol localTry+flat fallbackأ¢â€ â€™frontendidentity; adapterأ¢â€ â€™protocol; remaining startup importsstdlib. Non-author static closure review9e8086337dc32a77574f87eaa6fdb7b7b0d1f33a7be89b823f0463b30c8ede33 qualifies prior de12/0c49 which did not prove closure.",
+    "recursive_startup_import_closure": "Protocol localTry+flat fallbackط£آ¢أ¢â‚¬آ أ¢â‚¬â„¢frontendidentity; adapterط£آ¢أ¢â‚¬آ أ¢â‚¬â„¢protocol; remaining startup importsstdlib. Non-author static closure review9e8086337dc32a77574f87eaa6fdb7b7b0d1f33a7be89b823f0463b30c8ede33 qualifies prior de12/0c49 which did not prove closure.",
     "pure_helper_smoke_sha256": "00e73c9fa78c5fb134f1c0eeb5c3524a896270709b5439142ddcf9079eb11704",
     "actual_smoke": "Three exact Source module file/hash witnesses and original pure origin/RG functions passed; no audited network/process/write attempts. Not pytest/native/fullNTFSloader/build/freeze.",
     "original_failure": "Attempt01/c3program remains consumed; original11Git streams/journal/outcome unmodified. No candidateexecutioncopy/intentwrite/B/commit/push reached.",
@@ -9723,6 +9723,15 @@
     "state": "QUALIFIED_B_PLUS_PATCH_NATIVE69P4NATIVE0SKIP",
     "owner2637_answer_received": false,
     "current_release_A_B_J_changed": false,
+    "production_changed": false
+  },
+  "Main_space_preparation_28": {
+    "record": "CURRENT-B3B593-RELEASE/MAIN-STAGING/SPACE-READINESS-01.json",
+    "observed_app_free_bytes": 25186304,
+    "required_bytes": 40079360,
+    "space_freed": 0,
+    "phase": "READONLY_EVIDENCE_ARCHIVE_ONLY_CODE_PREPARATION",
+    "owner2637_answer_received": false,
     "production_changed": false
   }
 }

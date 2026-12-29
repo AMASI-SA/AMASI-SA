@@ -1,0 +1,61 @@
+{
+  "state": "FRESH_READONLY_SPACE_EVIDENCE_ARCHIVE_ONLY_PREPARATION_NO_MOVEMENT_AUTHORITY",
+  "packet": {
+    "bytes": 20895,
+    "sha256": "c8609c85f857e238bef24f0f6626b1c725aafa3914011d9ee5010cede02e2187",
+    "CRC_members": 33,
+    "manifest_rows": 32
+  },
+  "original_controls": "Pinned original guard/source3 hashes, production branch/HEAD J/trackedclean/freshremoteJ, correct incomplete_lease_directory predicate before observations; original postguard inactive. Metadata only, not lease/adoption.",
+  "J": "0c42a172cc85eda26e1781b50dbaebfd19d5176d",
+  "filesystems": {
+    "/app": {
+      "dev": 66347,
+      "uid": 0,
+      "free_bytes": 25186304,
+      "fragment_bytes": 4096,
+      "filesystem_id": 10302610274364548900
+    },
+    "/tmp": {
+      "dev": 66305,
+      "uid": 0,
+      "free_bytes": 266378264576,
+      "fragment_bytes": 4096,
+      "filesystem_id": 6717264294603147866
+    },
+    "/app/.release-preserved": {
+      "dev": 66347,
+      "uid": 0,
+      "free_bytes": 25186304,
+      "fragment_bytes": 4096,
+      "filesystem_id": 10302610274364548900
+    }
+  },
+  "stager_policy_required_bytes": 40079360,
+  "observed_app_free_bytes": 25186304,
+  "observed_shortfall_bytes": 14893056,
+  "inventory_qualification": "Initial metadata walk deliberately stopped at global16384-entry cap in first root, markedpartial. A separately retained narrow du/shallowstat command observed all5 explicit roots with exit0. Neither is a bytewise file-content inventory or permission to remove.",
+  "legacy_candidate": {
+    "root": "/app/.release-preserved/AMASI-AI-MANAGEMENT-20261226-root-M8fc7",
+    "leaf": "frontend/node_modules/date-fns",
+    "du_allocated_bytes": 28708864,
+    "current_Main_node_modules": "Independent real nonsymlink directory at observation",
+    "old_controls": "Original1512B PRESERVATION records atomic ignored-node_modules/other target preservation at8fc7. Exact old releaseabort and postinactive captured. No old control/index was rewritten.",
+    "process_observation": "32 ownUID cmdline/cwd/exe snapshots showed no positive legacyroot reference; no environment/credential capture. Not fd/maps/global/no-future-consumer proof.",
+    "not_yet_measured": [
+      "Exact selected leaf file hashes/type/UID/symlink/hardlink/inode cohort",
+      "Main leaf alias/content dependency",
+      "Actual reclaimable unique allocated bytes",
+      "Full durableD payload backup and restore mapping"
+    ]
+  },
+  "inadequate_alternative": "Original Native2 nonfixed-TAR files total4,575,466 logicalB, insufficient for even the older12,812,288B shortfall. Fixed Native2 TAR remains in exact required path; no accepted sink/index is moved or rewritten.",
+  "next_authorized_preparation": "R11 prepares an inert exact-leaf ARCHIVE-ONLY operator for independent review. Future Root-controlled read/copy may produce fresh owned/tmp TAR+full source snapshot, with source/TAR roundtrip checks and no old-source/main mutation. Download/fsync/readback/independent full archive verification onD must precede any separately reviewed relocation decision. No rm/move/unlink/cleanup in archive-only stage.",
+  "helper_qualification": "Root custody helper completed sourcehash/copy/fsync/33CRC/32rows/modes and saved reports, then optional final debug print used the closed ZIP and exited1. Original failure/source retained; this checkpoint directly rechecks original ZIP. No Source/native execution or evidence normalization.",
+  "space_freed": 0,
+  "source_or_Main_targets_moved": false,
+  "archive_operator_uploaded_or_run": false,
+  "Main_stager_execute": 0,
+  "owner2637_answer_received": false,
+  "production_changed": false
+}
