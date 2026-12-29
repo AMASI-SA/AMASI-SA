@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "WIP_HISTORICAL_SOURCE_CI_ACCEPTED_CURRENT_PRODUCTION_RECONCILIATION_IN_PROGRESS",
+  "status": "ROOT_ACCEPTS_PINNED_J6_STATIC_INPUTS_NOT_A_CURRENT_RELEASE_OR_EXECUTED_SOURCE",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
@@ -100,9 +100,9 @@
       ]
     },
     "release": {
-      "state": "WIP_HISTORICAL_SOURCE_CI_ACCEPTED_CURRENT_PRODUCTION_RECONCILIATION_IN_PROGRESS",
+      "state": "ROOT_ACCEPTS_PINNED_J6_STATIC_INPUTS_NOT_A_CURRENT_RELEASE_OR_EXECUTED_SOURCE",
       "open": [
-        "Production advanced through #2642, #2646 and #2654 after historical e738/J3 CI; preserve later stock/Qoyod/Nabil changes and review a fresh explicit single-parent Source before its own CI and new intent.",
+        "Two pinned J6 compatibility reviews and the two-line focused test registration review are complete, static/NOT_RUN. Final production window/base, actual new Source and its own first CI remain pending after Qoyod/Nabil coordination.",
         "C is full. The cleanup command was blocked before execution. New Git metadata work is on D; the clean C checkout stays at checkpoint42 until a safe future fast-forward.",
         "No current-base financial B, Host/native rehearsal, original live guard result or owner publication approval. Old approvals and the historical e738 candidate cannot be reused."
       ]
@@ -139,12 +139,12 @@
     "notes": "Google campaign totals and account daily series have distinct scopes; no diagnostic write performed. Need campaign-specific conversion actions/event diagnostics and exact Salla order attribution."
   },
   "blockers": [
-    "Production advanced through #2642, #2646 and #2654 after historical e738/J3 CI; preserve later stock/Qoyod/Nabil changes and review a fresh explicit single-parent Source before its own CI and new intent.",
+    "Two pinned J6 compatibility reviews and the two-line focused test registration review are complete, static/NOT_RUN. Final production window/base, actual new Source and its own first CI remain pending after Qoyod/Nabil coordination.",
     "C is full. The cleanup command was blocked before execution. New Git metadata work is on D; the clean C checkout stays at checkpoint42 until a safe future fast-forward.",
     "No current-base financial B, Host/native rehearsal, original live guard result or owner publication approval. Old approvals and the historical e738 candidate cannot be reused.",
     "Complete profit/cost coverage, physical quantities/valuation, production cold-read under2s and actual combined SAR15000 delivery protection remain unproven; R2/R4/R6 inputs and all ad/worker/memory activation remain separate."
   ],
-  "next_safe_action": "Continue the two independent pinned J6 compatibility reviews on D while Qoyod and Nabil complete their release work. Root uses the D bare repository for new Git metadata; preserve the clean C checkpoint42 checkout and all C object storage. After a coordinated release window and fresh exact origin, create an explicit new single-parent financial Source retaining the complete latest stock/Qoyod/Nabil tree plus the reviewed twelve-path delta. Review the actual object and run its own first CI; never transfer e738/J3 candidate acceptance. No new intent/B, Main mutation, lease, publish, ad/worker/memory activation or business write from this checkpoint.",
+  "next_safe_action": "Use the supplied owner-forwarded coordination draft and follow the Qoyod/Nabil release sequence. Root may continue independent D work while those chats finish. At the agreed financial window, freshly fetch actual production and inspect the original Code guard without clearing another lease. If the actual final base differs from pinned J6, reconcile its real delta and rederive the complete prefix/protected records/tree before any Source identity. Then create and independently inspect one explicit sole-parent financial Source preserving the complete final production tree and current intent, and run its own first original CI/candidate. No old e738 candidate transfer or B freeze/publication from this input acceptance.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2607",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "98d7bfc2f300619d0a0b743f4ac3f769f0694ae5",
@@ -2385,7 +2385,7 @@
     }
   },
   "current_blockers": [
-    "Production advanced through #2642, #2646 and #2654 after historical e738/J3 CI; preserve later stock/Qoyod/Nabil changes and review a fresh explicit single-parent Source before its own CI and new intent.",
+    "Two pinned J6 compatibility reviews and the two-line focused test registration review are complete, static/NOT_RUN. Final production window/base, actual new Source and its own first CI remain pending after Qoyod/Nabil coordination.",
     "C is full. The cleanup command was blocked before execution. New Git metadata work is on D; the clean C checkout stays at checkpoint42 until a safe future fast-forward.",
     "No current-base financial B, Host/native rehearsal, original live guard result or owner publication approval. Old approvals and the historical e738 candidate cannot be reused.",
     "Complete profit/cost coverage, physical quantities/valuation, production cold-read under2s and actual combined SAR15000 delivery protection remain unproven; R2/R4/R6 inputs and all ad/worker/memory activation remain separate."
@@ -9814,7 +9814,7 @@
     "independent_actual_peer_sha256": "e5f1f668b234df63dc1a51c0ac58fe6938c0cde99ab20f34fe35e09be3040ff7",
     "actual_acceptance": "CURRENT-B3B593-RELEASE/MAIN-STAGING/COLD-RELOCATION-INPUTS/RELOCATION-ACTUAL-ACCEPTANCE-01.json"
   },
-  "state": "WIP_HISTORICAL_SOURCE_CI_ACCEPTED_CURRENT_PRODUCTION_RECONCILIATION_IN_PROGRESS",
+  "state": "ROOT_ACCEPTS_PINNED_J6_STATIC_INPUTS_NOT_A_CURRENT_RELEASE_OR_EXECUTED_SOURCE",
   "current_production_baseline": {
     "J4": "57615f5507f16b1a48bc1583fecc695ccd4de1a5",
     "J4_PR": 2642,
@@ -9837,5 +9837,6 @@
     "current_base_release_accepted": false,
     "publication_authority": false
   },
-  "latest_checkpoint_record": "FINANCIAL-RECONCILIATION/CHECKPOINT-43.json"
+  "latest_checkpoint_record": "FINANCIAL-RECONCILIATION/J6-INPUT-ACCEPTANCE-01.json",
+  "pinned_J6_static_input_acceptance": "FINANCIAL-RECONCILIATION/J6-INPUT-ACCEPTANCE-01.json"
 }

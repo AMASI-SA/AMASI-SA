@@ -1,0 +1,164 @@
+{
+  "state": "ROOT_ACCEPTS_PINNED_J6_STATIC_INPUTS_NOT_A_CURRENT_RELEASE_OR_EXECUTED_SOURCE",
+  "Root_parent_checkpoint": "0f7a934501ffc5d0002d93583ca8ec2efb5a966f",
+  "pinned_base_J6": "5eefc853d014bc55f1243bab5b1af365966a4c8f",
+  "fresh_origin_at_checkpoint": "5eefc853d014bc55f1243bab5b1af365966a4c8f",
+  "pinned_base_still_observed_at_checkpoint": true,
+  "actual_release_window": "Still requires coordination; a matching branch observation is not a freeze or a live deployment proof.",
+  "historical_financial_source": "e738f0fed439050f85750f76e559ddfb2b699ee1",
+  "historical_PR": 2643,
+  "new_source_A": null,
+  "intent_B": null,
+  "new_source_CI": "NOT_RUN",
+  "reviewed_source_input_records": [
+    {
+      "path": ".github/workflows/operational-balance-web.yml",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "3622dd882f99624058881e17c3347890e8be9afe"
+    },
+    {
+      "path": "backend/accounting_atomic.py",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "7baff8a48138fe8567e001179388ec48403241a4"
+    },
+    {
+      "path": "backend/mezan_mcp/ai_ads_authority.py",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "c4bd713ba223c14d0a8ce8a49ae04529c879e698"
+    },
+    {
+      "path": "backend/mezan_mcp/inventory_evidence_read.py",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "03efe03cda2725f8483192e706df166471de3d6a"
+    },
+    {
+      "path": "backend/mezan_mcp/inventory_read.py",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "696198ac890644bc71ee40d702391ac4f948e06d"
+    },
+    {
+      "path": "backend/mongo_transaction_retry.py",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "94cba8cc08bf36f1ef279a8c8ccdaad51c2ce043"
+    },
+    {
+      "path": "backend/operational_atomic.py",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "5ca1e644d4909a2ee0fc7a9f38cfc24f1d61bb51"
+    },
+    {
+      "path": "backend/tests/test_g47_operational_boundary.py",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "1a9c202edd58fb81819c72e31504bbd1f8e8d691"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_ads_authority.py",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "a896a5dd2d632bed9c9d6fd89188f207ca91b0fb"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_inventory_snapshot.py",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "fb17b0049046e049d94b90b01bb66aa678bf5b61"
+    },
+    {
+      "path": ".github/workflows/g47-focused-integration.yml",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "6eaedba548cd44f48adb30d7b25c9c413fb793e8",
+      "bytes": 23953,
+      "sha256": "85c269e083aa9e8c10099377c5452f24388e7a5adbb397504a8bc1d031994756"
+    },
+    {
+      "path": "backend/tests/test_paid_bundle_files.py",
+      "mode": "100644",
+      "type": "blob",
+      "blob": "daaabe190a45792adb9b4a0b77dd7819bb1e090d",
+      "bytes": 45319,
+      "sha256": "b33e79d93086a70d50af1305557546bf1b4eb05bc20f1d43398b7772222b8b3c"
+    }
+  ],
+  "PaidBundle": {
+    "current_prefix_bytes": 35138,
+    "current_prefix_sha256": "7b71329a0f279192091a3441af81280598c747f1d0efe232102bac024f3a67cf",
+    "current_tests_preserved": 30,
+    "all_current_AST_exact": true,
+    "new_current_tests": [
+      "test_two_realistic_paid_orders_share_opening_without_replay",
+      "test_route_observation_read_only",
+      "test_gift_after_address",
+      "test_supplier_default_without_verified_policy_stays_in_review"
+    ],
+    "canary_bytes": 10181,
+    "canary_sha256": "cbef28787f934e8c080fd48a212879ad0bf025da78d399b254826711c09fbe1f",
+    "recovery_from_remote": "Read backend/tests/test_paid_bundle_files.py at e738. Verify its original30696-byte prefix and extract only bytes30696:40877 as the exact10181-byte canary03 suffix. Append after the entire current J6 prefix; never replay the whole old file.",
+    "composed_bytes": 45319,
+    "composed_test_definitions": 31,
+    "composed_sha256": "b33e79d93086a70d50af1305557546bf1b4eb05bc20f1d43398b7772222b8b3c",
+    "executed31PASS_claim": false
+  },
+  "G47_addition": {
+    "base_recipe_source": "e738f0fed439050f85750f76e559ddfb2b699ee1",
+    "base_recipe_sha256": "77bdb5e1b09a89ecf4e7024e64c6600bc5f261c66a4ca71d05ea35d8fea09054",
+    "persisted_patch": "INPUTS/G47-OPENING-POLICY-ADDITIVE-01.patch",
+    "patch_sha256": "e58479b344e2fd7a0fc907826beb28d23813b388446ea0358fc05922a857f5c0",
+    "changed_lines": 2,
+    "full_byte_inverse_exact": true,
+    "reason": "Explicit focused selection and required-suite membership for the existing unchanged opening-policy compatibility module. Canary does not cover its new legacy-token branch.",
+    "new_test_or_oracle_or_URI_or_fixture_or_native_gate_change": false,
+    "global_CI_absence_claim": false,
+    "executed_test_claim": false
+  },
+  "preservation_model_only": {
+    "J6_tree": "ec8993ac60bed9eab3eec2fdd460e2ced52638ef",
+    "expected_source_tree": "b80e90130b461b9d8d4e265b1405a88bf3eb660a",
+    "leaf_records": 7721,
+    "other_current_J6_records_exact": 7709,
+    "current_intent_blob": "b0414f82b7e6ad71b3acfcbb7841c1a698c66a49",
+    "current_intent_sha256": "1cec2e635c2b88f7de99980bacd2724488079bb74ab9f66d85e3d098e66071fb",
+    "actual_new_Source_tree_or_commit_or_ref_created": false
+  },
+  "semantic_limits": [
+    "Legacy supplier admission still requires the retained full verified READY policy/quantity and rejects unresolved supplier services. Financial input transfer preserves those current runtime bytes.",
+    "The exact canary still uses real Motor, UUID fixture DB and the same client/session; real abort, owner/workflow rollback and public workflow_locked replay assertions stay unchanged. This is static seam preservation only.",
+    "Canary does not test the new supplier-default or legacy opening-token branches. Preserve all current tests and run the existing opening-policy test separately in focused CI.",
+    "Virtual tasks are not physical dispatch. Commit-boundary count2 is not total driver callbacks or a hard global retry-time cap.",
+    "This is not broader correctness approval of current stock changes or reviewer-authored financial retry runtime, actual SDK binding, current-base CI, raw Mongo proof, ChatGPT UI or live-store acceptance."
+  ],
+  "independent_reviews": {
+    "composition": {
+      "sha256": "596e170b0b3fd700b8ba402c93f88a3de115f5ffcd9b0821e30a4fa06130bd5a",
+      "scope": "Current stock compatibility/preservation; reviewer authored related old retry implementation, not independently reapproved here."
+    },
+    "canary_semantics": {
+      "sha256": "a7bd6bc298265c1fae86093d5665968cb225bc3adfea8b27e4ed0303c1b50454",
+      "scope": "Nonauthor of canary03 and current J6 stock changes; all56 exported body/OID bindings verified; static/NOT_RUN."
+    },
+    "two_line_recipe": {
+      "sha256": "9345ca1e3075ecbda27660e9b8461f7e25a815feed14309d0d4367a6dd8022f9",
+      "scope": "Nonauthor of Root two-line recipe adaptation; all other workflow bytes and accepted gates unchanged."
+    },
+    "Root_review": "Read all three reports fully, the complete new runtime/test diff and complete recipe two-line patch. Reviewed the original accepted canary03 body/contract in the earlier checkpoint. Accept qualified static inputs only."
+  },
+  "minimum_new_source_evidence": [
+    "Actual chosen Source parent/tree/current intent and full-history predicate, with every protected latest production record retained.",
+    "Original whole PaidBundle31 identities once each if this exact J6 input remains, existing opening-policy identity once, no FES, preserved estimate/reprint/native16/native9/policy29/parallel/inventory/authority coverage.",
+    "Original head or proven same-tree merge checkout, actual runtime dependencies and owned Mongo cleanup evidence; retain actual XML/subtests/skips independently.",
+    "New canonical candidate, intent-only B, exact Host/native/rehearsal/space gates and separate owner publication approval before original prepare/prepublish/publish/verify3."
+  ],
+  "D_git_state": "Only D bare metadata is current; C primary remains the clean checkpoint42 checkout. Preserve C object storage referenced by the D alternate.",
+  "old_owned_app_offload": "Still unexecuted; checkpoint43 constraints and pending actual decision remain.",
+  "publication_or_activation_authority": false,
+  "production_changed": false,
+  "next_safe_action": "Use the supplied owner-forwarded coordination draft and follow the Qoyod/Nabil release sequence. Root may continue independent D work while those chats finish. At the agreed financial window, freshly fetch actual production and inspect the original Code guard without clearing another lease. If the actual final base differs from pinned J6, reconcile its real delta and rederive the complete prefix/protected records/tree before any Source identity. Then create and independently inspect one explicit sole-parent financial Source preserving the complete final production tree and current intent, and run its own first original CI/candidate. No old e738 candidate transfer or B freeze/publication from this input acceptance."
+}

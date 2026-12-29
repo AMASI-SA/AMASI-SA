@@ -1,5 +1,5 @@
 {
-  "state": "WIP_HISTORICAL_SOURCE_CI_ACCEPTED_CURRENT_PRODUCTION_RECONCILIATION_IN_PROGRESS",
+  "state": "ROOT_ACCEPTS_PINNED_J6_STATIC_INPUTS_NOT_A_CURRENT_RELEASE_OR_EXECUTED_SOURCE",
   "source_A": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
   "source_tree": "6535c08a3c98ec72c896b7c0c178732ef4673188",
   "J": "0c42a172cc85eda26e1781b50dbaebfd19d5176d",
@@ -105,7 +105,7 @@
   "production_changed_by_this_work": false,
   "new_publication_authorization_lease_Code_rehearsal_build_business_write_activation": false,
   "desktop_attachment": "Draft2637 created; desktopattachment refused existing100identitylimit, directlink usable; nothing deleted.",
-  "next_safe_action": "Continue the two independent pinned J6 compatibility reviews on D while Qoyod and Nabil complete their release work. Root uses the D bare repository for new Git metadata; preserve the clean C checkpoint42 checkout and all C object storage. After a coordinated release window and fresh exact origin, create an explicit new single-parent financial Source retaining the complete latest stock/Qoyod/Nabil tree plus the reviewed twelve-path delta. Review the actual object and run its own first CI; never transfer e738/J3 candidate acceptance. No new intent/B, Main mutation, lease, publish, ad/worker/memory activation or business write from this checkpoint.",
+  "next_safe_action": "Use the supplied owner-forwarded coordination draft and follow the Qoyod/Nabil release sequence. Root may continue independent D work while those chats finish. At the agreed financial window, freshly fetch actual production and inspect the original Code guard without clearing another lease. If the actual final base differs from pinned J6, reconcile its real delta and rederive the complete prefix/protected records/tree before any Source identity. Then create and independently inspect one explicit sole-parent financial Source preserving the complete final production tree and current intent, and run its own first original CI/candidate. No old e738 candidate transfer or B freeze/publication from this input acceptance.",
   "current_B_host_peer_sha256": "9496e06e1190dc35c831b360a14a7e6c0a9dbbc9769b79c76f278dd041e54b4d",
   "current_BCI": {
     "report_sha256": "23d6cf7cd9ea370987ebf8b4e9f480efe61a0c5fefd3fa902fdb70530d2ac227",
@@ -641,5 +641,6 @@
     "publication_authority": false
   },
   "new_reconciliation": "../FINANCIAL-RECONCILIATION/STATUS.json",
-  "old_publication_authority": false
+  "old_publication_authority": false,
+  "pinned_J6_static_input_acceptance": "FINANCIAL-RECONCILIATION/J6-INPUT-ACCEPTANCE-01.json"
 }

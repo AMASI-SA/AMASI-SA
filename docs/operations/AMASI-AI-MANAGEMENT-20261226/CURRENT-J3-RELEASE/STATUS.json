@@ -1,5 +1,5 @@
 {
-  "state": "WIP_HISTORICAL_SOURCE_CI_ACCEPTED_CURRENT_PRODUCTION_RECONCILIATION_IN_PROGRESS",
+  "state": "ROOT_ACCEPTS_PINNED_J6_STATIC_INPUTS_NOT_A_CURRENT_RELEASE_OR_EXECUTED_SOURCE",
   "production_Git_baseline": "b9bfa7fe59b3aef714523aa34c76eb2811aac19a",
   "production_tree": "c60ca4c284cd0d01aae6d83e8e9234fd388a66c0",
   "base_PR": 2639,
@@ -29,11 +29,12 @@
     "current_capacity": "No current J3 measurement; earlier J2 sample32,555,008B is historical",
     "release_requirement": "New artifact/rehearsal admission not calculated; old40079360B is not a new-source approval"
   },
-  "next_safe_action": "Continue the two independent pinned J6 compatibility reviews on D while Qoyod and Nabil complete their release work. Root uses the D bare repository for new Git metadata; preserve the clean C checkpoint42 checkout and all C object storage. After a coordinated release window and fresh exact origin, create an explicit new single-parent financial Source retaining the complete latest stock/Qoyod/Nabil tree plus the reviewed twelve-path delta. Review the actual object and run its own first CI; never transfer e738/J3 candidate acceptance. No new intent/B, Main mutation, lease, publish, ad/worker/memory activation or business write from this checkpoint.",
+  "next_safe_action": "Use the supplied owner-forwarded coordination draft and follow the Qoyod/Nabil release sequence. Root may continue independent D work while those chats finish. At the agreed financial window, freshly fetch actual production and inspect the original Code guard without clearing another lease. If the actual final base differs from pinned J6, reconcile its real delta and rederive the complete prefix/protected records/tree before any Source identity. Then create and independently inspect one explicit sole-parent financial Source preserving the complete final production tree and current intent, and run its own first original CI/candidate. No old e738 candidate transfer or B freeze/publication from this input acceptance.",
   "publication_authority": false,
   "production_changed_by_Root": false,
   "production_base_J3": "b9bfa7fe59b3aef714523aa34c76eb2811aac19a",
   "final_peer_sha256": "0b8c603261ccb65ca75ea5c09b97e5d78b6d641874a8aa3bf99777fe4c59a47e",
   "actual_CI_acceptance": "CI-ACTUAL-ACCEPTANCE-01.json",
-  "new_reconciliation": "../FINANCIAL-RECONCILIATION/STATUS.json"
+  "new_reconciliation": "../FINANCIAL-RECONCILIATION/STATUS.json",
+  "pinned_J6_static_input_acceptance": "FINANCIAL-RECONCILIATION/J6-INPUT-ACCEPTANCE-01.json"
 }
