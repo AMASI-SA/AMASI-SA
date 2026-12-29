@@ -63,5 +63,12 @@
     "findings": [],
     "scope": "R11 only reviews R4 he did not author; no self-review of his relocation operator. Lookup reference is not authority/existence/commercial completeness; original owner queries/content redaction/final cap remain.",
     "limits": "Static review only; original81P/61nativeSKIP acceptance remains Root data review, not reviewer rerun or native/CI/deployment proof."
+  },
+  "native_compatibility_CI_preparation": {
+    "status": "../R4-TASK-MEMORY-NATIVE-INPUTS/STATUS.json",
+    "CI_branch": "codex/amasi-r4-task-memory-native-ci-20261229",
+    "CI_commit": "c1e87b1878482c4d93c26589ab23f1bca3521a09",
+    "state": "NOT_RUN",
+    "scope": "61 original Mongo-dependent cases and full142 suite. New follow-link remains existing mongomock fixture; no new native follow-link oracle."
   }
 }

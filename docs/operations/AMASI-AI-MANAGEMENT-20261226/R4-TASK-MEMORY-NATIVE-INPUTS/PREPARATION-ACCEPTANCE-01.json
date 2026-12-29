@@ -1,0 +1,81 @@
+{
+  "state": "QUALIFIED_STATIC_R4_CI_PREPARATION_FROZEN_EXACT_LOCAL_COMMIT_NOT_PUSHED",
+  "branch": "codex/amasi-r4-task-memory-native-ci-20261229",
+  "CI_commit": "c1e87b1878482c4d93c26589ab23f1bca3521a09",
+  "CI_tree": "7c48c613b7a084ce3b9982878f6a342f4eab26ef",
+  "sole_parent": "3b593eebec4aa0a82a02992320ff2f053967c40b",
+  "public_inputs": [
+    {
+      "path": ".github/workflows/r4-task-memory-native.yml",
+      "bytes": 2925,
+      "sha256": "0358b0ad2bdde36ecb41f91b122e9d37f4e26975d84e53b98aaac448a5ac0acd",
+      "git_blob": "a1e2d87ad01458b4665a065bffe2e5c85bfb79de"
+    },
+    {
+      "path": "scripts/ci_r4_task_memory_native.py",
+      "bytes": 24976,
+      "sha256": "ec451d2004398e0b13eb42b20be166f6b511be1d0cdf17e44e5bdbd9a678e265",
+      "git_blob": "b38bfa2c6f6d6861169c8f07dafdc56a00ec5f91"
+    },
+    {
+      "path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/R4-TASK-MEMORY-NATIVE-INPUTS/INPUTS.json",
+      "bytes": 4812,
+      "sha256": "7af487f71b366cfbf33bcbfbfaca17cd1c76311f09116800f19c52aedeaa1010",
+      "git_blob": "c26d213d7c45b1badd36d65e506d815dbebebcce"
+    },
+    {
+      "path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/R4-TASK-MEMORY-NATIVE-INPUTS/FULL-PATCH-01.patch",
+      "bytes": 13622,
+      "sha256": "a92205b010f732037bab4ca89fc093a8893230ef443477346a7edce701b3705d",
+      "git_blob": "57113b2c147b5799945592cc004d7f44138043f6"
+    },
+    {
+      "path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/R4-TASK-MEMORY-NATIVE-INPUTS/EXPECTED-CASES-01.json",
+      "bytes": 55798,
+      "sha256": "beea96a4f446eea11cf206afc3dff4a0af406effc5567085dd098dbff2589e65",
+      "git_blob": "74c22c5756a85903e37792c2edbb865b36214fd6"
+    }
+  ],
+  "additional_attribute": {
+    "path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/R4-TASK-MEMORY-NATIVE-INPUTS/.gitattributes",
+    "bytes": 64,
+    "sha256": "c1028b4739404f4c64991a0e0d1ee7279d0c25779527b52d564bbf4edcefe1ec",
+    "git_blob": "43329333409cf504c60c240a6ed8f249f550ba5c",
+    "body": "*.patch -whitespace\nEXPECTED-CASES-01.json whitespace=cr-at-eol\n",
+    "scope": "Only stored patch literal context and exact original Golden CRLF. All five accepted input bytes/pins unchanged; runtime/source whitespace gates unchanged."
+  },
+  "retained_first_preparation_failure": {
+    "state": "LOCAL_GIT_DIFF_CHECK_EXIT2_NOT_NATIVE_TEST_FAILURE",
+    "raw_stdout": [
+      {
+        "path": "GIT-29.stdout",
+        "bytes": 179566,
+        "sha256": "3adb90ce27ca4c522d4f8b2904b490389e6fd8743579adbb2b0d7d4c978049be",
+        "issue_count": 999,
+        "issue_paths": [
+          "docs/operations/AMASI-AI-MANAGEMENT-20261226/R4-TASK-MEMORY-NATIVE-INPUTS/EXPECTED-CASES-01.json"
+        ]
+      }
+    ],
+    "cause": "All999 lines of byte-pinned Golden reference retain original CRLF. Original narrow patch attribute already worked. Added only Golden-specific cr-at-eol; no Golden/INPUTS/code reserialization.",
+    "original_helper": "PREPARE-R4-CI-37.py",
+    "actual_CI_or_test_runs": 0
+  },
+  "Root_review": "Root read full driver/workflow/INPUTS/contract/complete scoped peer review and independently checked all nine B source blobs in first preparation and exact five indexed public file bodies in successor. Own nonce-labeled local RS and UUID DB fences, original142/426 identities/0skip/stream/origin/cleanup controls retained. No local target/import/test/service run.",
+  "scoped_peer_sha256": "8975dd39fededba5a67f98f4e0fa5ba10bb37798124e65c2e1fb4b23890c4583",
+  "peer_authorship_boundary": "Peer did not author R4 adaptation; authored inherited R2 template. Root is non-author of both, read full new driver; original R2 actual independent acceptance remains separate.",
+  "expected_cases": 142,
+  "Mongo_dependent_cases": 61,
+  "limits": [
+    "Original61 Mongo-dependent cases include existing mocks/fault/auth seams; new23/follow-link remains mongomock.",
+    "No new native follow-link/unmodifiedB/release/continuous-worker/publication acceptance.",
+    "Actual CI may fail; retain first original actual outcome and inspect, no retry or fixture rewrite merely to obtain green."
+  ],
+  "next": "Root remote checkpoint/ref/exactrecord/ledger first, then normal push exact prepared CI commit once and inspect actual eventSHA/run/original outcome.",
+  "actual_CI_runs": 0,
+  "Code_Main_or_production_changed": false,
+  "Root_checkpoint_parent": "5f2f5f4de43a2d640016848496fc37b4e0d1ac5f",
+  "launch_authority": "Root may normal push exact frozen CI commit once after this Root checkpoint is pushed/ref/exactrecord/ledger read back. No workflow dispatch or production/Code action.",
+  "actual_CI_run": null,
+  "later_actual_review_required": true
+}

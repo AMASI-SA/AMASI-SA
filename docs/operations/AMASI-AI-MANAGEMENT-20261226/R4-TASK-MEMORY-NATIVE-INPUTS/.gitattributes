@@ -1,0 +1,2 @@
+*.patch -whitespace
+EXPECTED-CASES-01.json whitespace=cr-at-eol
