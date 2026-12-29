@@ -11,7 +11,7 @@ import hashlib
 from datetime import datetime, timedelta, timezone
 from typing import Any, Callable
 
-from fastapi import APIRouter, Depends, Query
+from fastapi import APIRouter, Depends, HTTPException, Query
 
 from order_engine.repository import MongoOrderRepository
 from order_engine.service import get_orders
@@ -419,6 +419,9 @@ def aggregate_reviewed_products(
             if not group.get("image_url") and image:
                 group["image_url"] = image
             customer_spec_fields = reviewed_customer_spec_fields(item, state)
+            if state.get("supplier_base_leaf") and state.get("stock_pick"):
+                from paid_bundle_stock import SUPPLIER_SPEC
+                customer_spec_fields = [dict(SUPPLIER_SPEC), *customer_spec_fields]
             source_line = {
                 **({"stock_service_only": True, "stock_locations": state["stock_locations"]}
                    if state.get("stock_service_only") else {}),
@@ -924,6 +927,14 @@ async def _load_catalog_pairs(db, *, user_id, workflows, historical=False):
             workflow = dict(workflow)
             states = {_text(row.get("order_item_id")): dict(row) for row in workflow.get("items", []) if isinstance(row, dict)}
             for line_id in bundle_lines[number]:
+                if states.get(line_id, {}).get("supplier_base_leaf") and number in approved:
+                    from paid_bundle_stock import approved_supplier_base
+                    try:
+                        if await approved_supplier_base(db, user_id, number, line_id):
+                            continue
+                    except HTTPException as exc:
+                        if exc.status_code != 409:
+                            raise
                 supported = supplier_bundles.get(number, {}).get(line_id)
                 states[line_id] = {**states.get(line_id, {}), "order_item_id": line_id,
                     **({"bundle_supplier": True, "bundle_requirements_route": False, **supported}

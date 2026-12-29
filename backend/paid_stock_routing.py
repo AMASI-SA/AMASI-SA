@@ -1,5 +1,4 @@
 """Paid intake only. File eligibility never certifies assembly completion."""
-from fastapi import HTTPException
 
 from option_preparation_plan import INTERNAL, READY
 from stock_order_files import (classify, conflict, enabled, manual_payment, order_is_active,
@@ -73,39 +72,36 @@ async def intake_rows(db, owner, order):
     return rows, cards
 
 
-async def route(db, owner, order, workflow, ticket):
+async def promote_accepted(scoped, owner, order, workflow, ticket):
     from fulfillment_v2_routes import (WORKFLOWS, assert_component_acceptance,
-        build_order_fulfillment_decision, operational_owner, _store_auto_route)
+        build_order_fulfillment_decision, _store_auto_route)
     selector = {"user_id": owner, "order_number": order.order_number}
 
-    async def promote(scoped):
-        await assert_component_acceptance(scoped, ticket=ticket)
-        latest = await scoped[WORKFLOWS].find_one(selector, {"_id": 0})
-        if latest != workflow or not candidate(order, latest):
-            conflict("stock_review_changed")
-        rows, cards = await intake_rows(scoped, owner, order)
-        decision = await build_order_fulfillment_decision(
-            scoped, user_id=owner, order=order, review_items=rows, operational_items=cards,
-            paid_intake=True)
-        for row in rows:
-            row.pop("_resolve_options")
-        fields = await classify(scoped, owner, order, decision, intake=rows)
-        fields.update(operational_items=cards, paid_stock_intake=True)
-        await verify(scoped, {**selector, **fields, "stage": "ready_to_ship",
-                              "fulfillment_decision": decision}, order)
-        result = await _store_auto_route(scoped, user_id=owner, order=order, workflow=latest,
-            current_stage="pending_review", decision=decision, stock_fields=fields)
-        if not result["promoted"]:
-            conflict("stock_review_changed")
-        return result
+    await assert_component_acceptance(scoped, ticket=ticket)
+    latest = await scoped[WORKFLOWS].find_one(selector, {"_id": 0})
+    if latest != workflow or not candidate(order, latest):
+        conflict("stock_review_changed")
+    rows, cards = await intake_rows(scoped, owner, order)
+    decision = await build_order_fulfillment_decision(
+        scoped, user_id=owner, order=order, review_items=rows, operational_items=cards,
+        paid_intake=True)
+    for row in rows:
+        row.pop("_resolve_options")
+    fields = await classify(scoped, owner, order, decision, intake=rows)
+    fields.update(operational_items=cards, paid_stock_intake=True)
+    await verify(scoped, {**selector, **fields, "stage": "ready_to_ship",
+                          "fulfillment_decision": decision}, order)
+    result = await _store_auto_route(scoped, user_id=owner, order=order, workflow=latest,
+        current_stage="pending_review", decision=decision, stock_fields=fields)
+    if not result["promoted"]:
+        conflict("stock_review_changed")
+    return result
 
-    try:
-        return await operational_owner(db, owner, promote)
-    except HTTPException as error:
-        # Catch outside the transaction. A rejected file must leave no partial holds.
-        code = error.detail.get("code") if isinstance(error.detail, dict) else None
-        if error.status_code != 409 or not code or not code.startswith((
-                "option_", "stock_", "invalid_stock_", "gift_recipient_", "preparation_catalog",
-                "inventory_ineligible_", "inventory_reservation_")):
-            raise
-        return {"promoted": False, "reverted": False, "stage": "pending_review", "reason": code}
+
+def review_reason(error):
+    code = error.detail.get("code") if isinstance(error.detail, dict) else None
+    if error.status_code == 409 and isinstance(code, str) and code.startswith((
+            "option_", "stock_", "invalid_stock_", "gift_recipient_", "preparation_catalog",
+            "inventory_ineligible_", "inventory_reservation_")):
+        return code
+    return None

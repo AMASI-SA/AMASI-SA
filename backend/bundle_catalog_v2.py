@@ -69,7 +69,7 @@ def _public(doc):
     return {k: deepcopy(v) for k, v in doc.items() if k not in {"_id", "history", "user_id"}}
 
 
-async def expand_bundle(db, owner, product_id, *, variant_id=None, selected_options=None, present_option_ids=None, filled_option_ids=None, option_answers=None, frozen_definitions=None, strict=True, capture_reporting=False, _overrides=None):
+async def expand_bundle(db, owner, product_id, *, variant_id=None, selected_options=None, present_option_ids=None, filled_option_ids=None, option_answers=None, frozen_definitions=None, strict=True, capture_reporting=False, _overrides=None, legacy_split=False):
     async def catalog_product(reference):
         # Frozen definitions originate from the server-owned sale snapshot.
         # Resolve their aliases before touching a subsequently edited/deleted catalog.
@@ -774,7 +774,10 @@ async def expand_bundle(db, owner, product_id, *, variant_id=None, selected_opti
     if reporting_base_additions or reporting_base_coverages:
         from bundle_reporting_cost import freeze_reporting_cost
         result["reporting_cost"] = freeze_reporting_cost(result, reporting_base_additions, reporting_base_coverages)
-    if strict and unresolved_components:
+    if legacy_split:
+        from paid_bundle_stock import split_base
+        split_base(result)
+    if strict and result["unresolved_components"]:
         from bundle_reporting_cost import verified_reporting_cost
         if not capture_reporting or verified_reporting_cost(result) is None:
             raise HTTPException(409, detail={"code": "bundle_component_policy_unresolved", "components": unresolved_components})

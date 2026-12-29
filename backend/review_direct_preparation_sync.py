@@ -38,7 +38,8 @@ def _direct_identity(number: str, item_id: str, index: int) -> str:
 
 
 def has_direct_route(workflow: dict) -> bool:
-    return any(isinstance(row, dict) and (row.get("preparation_route") == "direct_assembly" or (row.get("option_plan") or {}).get("direct_prefix")
+    return any(isinstance(row, dict) and (row.get("supplier_base_leaf") and row.get("stock_pick")
+                                         or row.get("preparation_route") == "direct_assembly" or (row.get("option_plan") or {}).get("direct_prefix")
                                          or (row.get("option_plan") or {}).get("route") == "internal_preparation")
                for row in workflow.get("items") or [])
 
@@ -86,7 +87,7 @@ async def preparation_routing_coverage(db, *, user_id: str, order, workflow: dic
         return None
     fields = ("quantity", "preparation_route", "supplier_export", "direct_assembly_piece_ids", "option_plan")
     if workflow.get("stock_route"):
-        fields += ("stock_pick", "stock_service_only", "stock_locations", "stock_specs")
+        fields += ("stock_pick", "stock_service_only", "stock_locations", "stock_specs", "supplier_base_leaf")
     if any(any(state.get(key) != frozen[item_id].get(key) for key in fields) for item_id, state in states.items()):
         return None
     data = order.model_dump(mode="json")
@@ -119,6 +120,10 @@ async def preparation_routing_coverage(db, *, user_id: str, order, workflow: dic
         elif state.get("supplier_export") is False or state.get("preparation_route") not in (None, "", "supplier_file"):
             return None
         else:
+            if state.get("supplier_base_leaf"):
+                if workflow.get("stock_route") != "mixed" or not state.get("stock_pick"):
+                    return None
+                direct += quantity
             prefix = (state.get("option_plan") or {}).get("direct_prefix", 0)
             if prefix:
                 if (not 0 < prefix < quantity or by_item.get(item_id, set()).intersection(range(1, prefix + 1))

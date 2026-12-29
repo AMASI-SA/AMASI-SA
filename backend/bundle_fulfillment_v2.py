@@ -95,7 +95,7 @@ def bundle_option_line(line):
     return dict(line, options_raw=resolved)
 
 
-async def capture_intake(db, owner, lines, previous, *, reporting_costs=None, blocked_intakes=None, order_created_at=None):
+async def capture_intake(db, owner, lines, previous, *, reporting_costs=None, blocked_intakes=None, order_created_at=None, legacy_order=None):
     """Freeze first ingestion without making financial evidence executable.
 
     Optional financial sinks are for lifecycle registration only. A priced but
@@ -147,7 +147,11 @@ async def capture_intake(db, owner, lines, previous, *, reporting_costs=None, bl
                 selected, choice_proof = recover_financial_choices(
                     line, product, original_selected, line_fingerprint(line))
         try:
-            snapshot = await expand_bundle(db, owner, line["product_id"],
+            split = False
+            if legacy_order and definition and not choice_proof and not frozen_financial:
+                from fulfillment_v2_routes import legacy_component_cohort
+                split = await legacy_component_cohort(db, user_id=owner, order_number=legacy_order)
+            snapshot = await expand_bundle(db, owner, line["product_id"], legacy_split=split,
                 variant_id=line.get("variant_id"), selected_options=selected,
                 option_answers=option_answers(operational), capture_reporting=financial_capture,
                 present_option_ids=present_options(operational), filled_option_ids=filled_options(operational)) if definition else None
@@ -158,6 +162,7 @@ async def capture_intake(db, owner, lines, previous, *, reporting_costs=None, bl
                 continue
             raise
         if snapshot is not None:
+            snapshot["option_identity_version"] = "product_option_id_v1"
             snapshot["sale_quantity"] = line["quantity"]
             snapshot["line_fingerprint"] = line_fingerprint(line)
             if choice_proof is not None:

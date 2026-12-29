@@ -993,6 +993,17 @@ async def load_order_cost_authority(db: Any, user_id: str, orders: list[dict], *
     return result
 
 
+def unpriced_legacy_bundle(record):
+    """Only a proved, unpriced operational intake may request a current estimate."""
+    snap = record.get("bundle_snapshot") or {}
+    return (snap.get("option_identity_version") == "product_option_id_v1"
+            and snap.get("historical_cost_verified") is False
+            and snap.get("line_fingerprint") and snap["line_fingerprint"] == record.get("line_fingerprint")
+            and not record.get("_verified_applied_correction") and not record.get("bundle_financial")
+            and not snap.get("reporting_cost") and not snap.get("operational_blocked")
+            and (record.get("cost") or {}).get("missing_cost_reasons") == ["historical_bundle_cost_unproven"])
+
+
 def resolve_order_line_cost(item: dict, *, order_number: str, catalog_cost: dict,
                             authority: dict | None, product_id: Any = None,
                             include_service_scope_proof: bool = False) -> dict:
@@ -1023,7 +1034,15 @@ def resolve_order_line_cost(item: dict, *, order_number: str, catalog_cost: dict
         if saved_options is not None and (not saved_options or isinstance(saved_options[0], dict)):
             from bundle_fulfillment_v2 import selected_ids
             saved = {(str(o.get("option_id")), str(o.get("value_id"))) for o in saved_options}
-            current = {(str(o.get("option_id")), str(o.get("value_id"))) for o in selected_ids(economic_item(row))}
+            original = economic_item(row)
+            if frozen.get("option_identity_version") == "product_option_id_v1" and not recovered_financial:
+                from bundle_fulfillment_v2 import bundle_option_line
+                from fastapi import HTTPException
+                try:
+                    original = bundle_option_line(original)
+                except HTTPException:
+                    return _unknown(row.get("quantity"), "bundle_selected_options_mismatch")
+            current = {(str(o.get("option_id")), str(o.get("value_id"))) for o in selected_ids(original)}
             if saved != current and not recovered_financial:
                 # The financial-only recovery has a frozen exact-label/ID
                 # proof and the unchanged provider line fingerprint above.
@@ -1040,6 +1059,10 @@ def resolve_order_line_cost(item: dict, *, order_number: str, catalog_cost: dict
                 or pair[0].startswith("name:") and pair[1].startswith("name:")}
             if legacy(saved) != legacy(current) or not saved and _economic_tokens(row):
                 return _unknown(row.get("quantity"), "cost_snapshot_selected_options_mismatch")
+        if unpriced_legacy_bundle(record):
+            estimate = (authority.get("current_bundle_estimates") or {}).get((str(order_number), line_id(row)))
+            if estimate is not None:
+                return deepcopy(estimate)
         cost = deepcopy(record.get("cost") or _stored_cost(record))
         cost["historical_cost_verified"] = bool(cost.get("calculation_cost_available")) and cost.get("historical_cost_verified", True)
         # A legacy verified amount may have no original line fingerprint. New

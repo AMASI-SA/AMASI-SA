@@ -243,19 +243,50 @@ def _recipe_selection(row: dict, product: dict, pairs: set) -> bool | None:
     return False if any(chosen == oid for chosen, _ in pairs) else None
 
 
+def _selected_slot_variant(row, product, pairs, sale_variant):
+    """Resolve a single physical unit only from a proved, unambiguous recipe."""
+    slots = row.get("slots") or []
+    if not isinstance(slots, list) or len(slots) != 1 or not isinstance(slots[0], dict):
+        _fail("current_bundle_current_product_variant_unresolved")
+    slot = slots[0]
+    rules = slot.get("variant_rules", [])
+    if not isinstance(rules, list) or len(rules) > 100:
+        _fail("current_bundle_slot_invalid")
+    matches = set()
+    for rule in rules:
+        if not isinstance(rule, dict) or set(rule) != {"variant_id", "conditions"}:
+            _fail("current_bundle_slot_invalid")
+        conditions = rule["conditions"]
+        key = _id(rule["variant_id"])
+        if not key or not isinstance(conditions, list) or not 0 < len(conditions) <= 100:
+            _fail("current_bundle_slot_invalid")
+        states = [_recipe_selection({"condition": c}, product, pairs) for c in conditions
+                  if isinstance(c, dict)]
+        if len(states) != len(conditions) or None in states:
+            _fail("current_bundle_slot_selection_unavailable")
+        if all(states):
+            matches.add(key)
+    variants = product.get("variants") or product.get("skus") or []
+    resolved = next(iter(matches), "") or _id(slot.get("variant_id")) or _id(row.get("variant_id"))
+    if (not resolved or len(matches) > 1 or sale_variant and sale_variant != resolved
+            or not isinstance(variants, list)
+            or sum(isinstance(v, dict) and _id(v.get("id")) == resolved for v in variants) != 1):
+        _fail("current_bundle_current_product_variant_unresolved")
+    return resolved
+
+
 def _current_product_quantity(row: dict, product: dict, pairs: set,
                               variant: str, selected: bool) -> Decimal:
     """Price a simple physical repeat; slot choices only describe each piece.
 
-    Variant assignment, text customization and component overrides still need
-    the full frozen composition engine. Sourcing does not change this current
+    A single variant can be priced after resolving its selection. Multi-slot
+    customizations need the frozen engine. Sourcing does not change this current
     catalog estimate into evidence of receipt or actual supplier cost.
     """
     count = _number(row.get("quantity", 1))
     if count != count.to_integral_value() or count > 100:
         _fail("current_bundle_current_product_quantity_invalid")
-    if row.get("variant_id") or selected and (
-            variant or product.get("variants") or product.get("skus") or product.get("variants_count")):
+    if row.get("variant_id") and not variant:
         _fail("current_bundle_current_product_variant_unresolved")
     if row.get("sourcing_mode", "stock") not in {"auto", "stock", "supplier"}:
         _fail("current_bundle_current_product_source_invalid")
@@ -282,7 +313,8 @@ def _current_product_quantity(row: dict, product: dict, pairs: set,
         if not sid or sid in seen:
             _fail("current_bundle_slot_identity_invalid")
         seen.add(sid)
-        if slot.get("variant_id") or slot.get("variant_rules", []) != [] or slot.get("customization_option_ids", []) != []:
+        if (slot.get("customization_option_ids", []) != [] or
+                (slot.get("variant_id") or slot.get("variant_rules", []) != []) and not variant):
             _fail("current_bundle_advanced_slot_unresolved")
         choices = slot.get("selection_option_ids", [])
         if (not isinstance(choices, list) or len(choices) > 100 or
@@ -343,7 +375,8 @@ def _build_line_cost(item: dict, root: str, definitions: dict, products: dict,
         cell("root:choice:" + oid, label, "service", "unresolved")
         missing_reasons.append("current_bundle_sale_selection_unavailable:" + oid)
 
-    def price(pid: str, pairs: set, variant: str, stack: tuple, scale=Decimal(1), path="root") -> tuple[Decimal, Decimal, Decimal]:
+    def price(pid: str, pairs: set, variant: str, stack: tuple, scale=Decimal(1), path="root",
+              overrides=()) -> tuple[Decimal, Decimal, Decimal]:
         nonlocal mezan_complete
         if pid not in products or pid in stack or len(stack) >= 5:
             _fail("current_bundle_product_missing_or_recursive")
@@ -360,6 +393,9 @@ def _build_line_cost(item: dict, root: str, definitions: dict, products: dict,
             if row.get("kind") == "current_product":
                 has_current = True
                 selection = _recipe_selection(row, product, pairs)
+                if selection is True and (variant or product.get("variants") or product.get("skus")
+                        or product.get("variants_count") or row.get("variant_id")):
+                    variant = _selected_slot_variant(row, product, pairs, variant)
                 count = _current_product_quantity(row, product, pairs, variant, selection is True)
                 current_unresolved |= selection is None
                 if selection is True:
@@ -369,7 +405,18 @@ def _build_line_cost(item: dict, root: str, definitions: dict, products: dict,
         if len(current) > 1:
             _fail("current_bundle_overlapping_current_rules_unresolved")
         current_count = sum(current, Decimal(0))
-        base, from_mezan = _cost(product, profile, variant)
+        # A v2 sales wrapper is not a purchased component. Respect explicit
+        # parent pricing, physical current-product units and legacy base rules.
+        wrapper = (doc and doc.get("schema_version") == 2 and not has_current
+                   and any(r.get("kind") == "product" for r in items))
+        policy = profile.get("bundle_reporting_cost_policy") or {}
+        if wrapper and (not isinstance(policy, dict) or type(policy.get("include_parent_base", False)) is not bool):
+            _fail("current_bundle_parent_policy_invalid")
+        omit_parent = wrapper and policy.get("include_parent_base") is not True
+        if wrapper and not omit_parent and (type(policy.get("revision")) is not int
+                or policy["revision"] <= 0 or not str(policy.get("evidence_ref") or "").strip()):
+            _fail("current_bundle_parent_policy_invalid")
+        base, from_mezan = (Decimal(0), True) if omit_parent else _cost(product, profile, variant)
         if base is not None:
             mezan_complete &= from_mezan
             # A selected physical repeat already covers the parent base.
@@ -378,7 +425,8 @@ def _build_line_cost(item: dict, root: str, definitions: dict, products: dict,
         base_key = "root:base" if path == "root" else path
         cell(base_key, product.get("name") or pid,
              "product" if path == "root" else "component",
-             "missing_cost" if base is None else "costed", base * scale if base is not None else None)
+             "not_required" if omit_parent else "missing_cost" if base is None else "costed",
+             base * scale if base is not None else None)
         if base is None:
             missing_reasons.append("current_bundle_base_missing:" + base_key)
             base = Decimal(0)  # Known subtotal only; completeness remains false.
@@ -399,6 +447,8 @@ def _build_line_cost(item: dict, root: str, definitions: dict, products: dict,
             return count * current_count
 
         if doc:
+            if wrapper and not any(r.get("kind") == "product" and _recipe_selection(r, product, pairs) is True for r in items):
+                _fail("current_bundle_physical_selection_unresolved")
             seen_recipe_items = set()
             for recipe_index, row in enumerate(items):
                 recipe_key = path + ":recipe:" + str(row.get("id") or recipe_index)
@@ -416,7 +466,10 @@ def _build_line_cost(item: dict, root: str, definitions: dict, products: dict,
                 seen_recipe_items.add(signature)
                 if ("slots" in row and row.get("kind") != "current_product" or
                         any(k in row for k in ("variant_rules", "option_mappings",
-                                               "customization_mappings", "component_overrides"))):
+                                               "customization_mappings"))
+                        or "component_overrides" in row and (
+                            row.get("kind") != "product" or doc.get("schema_version") != 2
+                            or not isinstance(row["component_overrides"], list))):
                     _fail("current_bundle_advanced_recipe_unresolved")
                 selection = _recipe_selection(row, product, pairs)
                 if selection is not True:
@@ -440,7 +493,8 @@ def _build_line_cost(item: dict, root: str, definitions: dict, products: dict,
                             _fail("current_bundle_nested_selection_invalid")
                         child_pairs.add((_id(choice.get("option_id")), _id(choice.get("value_id"))))
                     child_base, child_physical, child_services = price(
-                        child, child_pairs, _id(row.get("variant_id")), stack + (pid,), scale * count, recipe_key)
+                        child, child_pairs, _id(row.get("variant_id")), stack + (pid,), scale * count,
+                        recipe_key, row.get("component_overrides", []))
                     physical += count * (child_base + child_physical)
                     services += count * child_services
                 elif kind == "resource":
@@ -474,6 +528,17 @@ def _build_line_cost(item: dict, root: str, definitions: dict, products: dict,
              False if any(oid == _id(row.get("option_id")) for oid, _ in pairs) else None)
             for index, row in enumerate(options.get(pid, []))
         ]
+        usage = {}
+        for override in overrides:
+            if (doc or not isinstance(override, dict)
+                    or set(override) != {"binding_kind", "binding_id", "use"}
+                    or override["binding_kind"] not in ("product_resource", "option_resource")
+                    or type(override["use"]) is not bool or not _id(override["binding_id"])):
+                _fail("current_bundle_override_invalid")
+            identity = (override["binding_kind"], _id(override["binding_id"]))
+            if identity in usage:
+                _fail("current_bundle_override_duplicate")
+            usage[identity] = override["use"]
         seen_bindings = set()
         for kind, binding, selection in current_option_bindings:
             bid = _id(binding.get("id"))
@@ -481,8 +546,19 @@ def _build_line_cost(item: dict, root: str, definitions: dict, products: dict,
             detail_key = path + ":" + kind + ":" + (bid or str(binding.get("resource_id") or "unknown"))
             detail_label = resource.get("name") or binding.get("name") or binding.get("value_name") or binding.get("option_name") or bid
             detail_kind = "service" if resource.get("kind") == "service" or kind == "option" and binding.get("mode") == "direct" else "component"
-            policy = ((profile.get("composition_components") or {}).get(
-                ("option_resource:" if kind == "option" else "product_resource:") + bid) or {})
+            binding_type = "option_resource" if kind == "option" else "product_resource"
+            policy = ((profile.get("composition_components") or {}).get(binding_type + ":" + bid) or {})
+            if (binding_type, bid) in usage:
+                if binding.get("mode") == "direct" or not binding.get("resource_id"):
+                    _fail("current_bundle_override_invalid")
+                if not usage.pop((binding_type, bid)):
+                    if (policy.get("assembly_origin") != "inhouse"
+                            or policy.get("cost_treatment") != "independent"
+                            or not policy.get("evidence_ref") or (kind, bid) in seen_bindings):
+                        _fail("current_bundle_override_unconfirmed")
+                    seen_bindings.add((kind, bid))
+                    cell(detail_key, detail_label, detail_kind, "not_required")
+                    continue
             included = policy.get("cost_treatment") == "included_in_base" or binding.get("cost_treatment") == "included_in_base"
             if kind == "option" and selection is not True:
                 if included:
@@ -535,6 +611,8 @@ def _build_line_cost(item: dict, root: str, definitions: dict, products: dict,
                 physical += q * unit
             else:
                 services += q * unit
+        if usage:
+            _fail("current_bundle_override_missing_binding")
         return base, physical, services
 
     base, physical, services = price(root, selected, _id(item.get("variant_id")), ())
@@ -588,7 +666,7 @@ async def load_current_bundle_estimates(
     protected Dashboard V2 / Sold Products reducer. In the absence of missing
     composite lines, it performs zero additional MongoDB reads.
     """
-    from order_cost_authority import _request_parallel_reads
+    from order_cost_authority import _request_parallel_reads, unpriced_legacy_bundle
     owned_reads = _request_parallel_reads(db, owner, owned_reads)
 
     def read(cursor):
@@ -613,8 +691,9 @@ async def load_current_bundle_estimates(
             if not isinstance(item, dict):
                 continue
             key = line_id(item)
-            if not number or not key or aliases[(number, key)] != 1 or (
-                    number, key) in authority.get("lines", {}):
+            prior = authority.get("lines", {}).get((number, key))
+            if (not number or not key or aliases[(number, key)] != 1
+                    or prior is not None and not unpriced_legacy_bundle(prior)):
                 continue
             pid = _id(item.get("parent_product_id") or item.get("product_id"))
             if pid in composite:

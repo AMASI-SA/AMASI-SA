@@ -486,7 +486,8 @@ async def _complete_review_operation(db, *, user_id, actor_id, actor_name,
         if local:
             document["completion_mode"] = LOCAL_COMPLETION_MODE
             from stock_order_files import classify, enabled
-            if enabled() and any(line.get("requires_branch_inventory") for line in final_decision.get("lines", [])):
+            if enabled() and any(line.get("requires_branch_inventory") or line.get("bundle_picks")
+                                 for line in final_decision.get("lines", [])):
                 if document.get("stock_file"):
                     _conflict("stock_file_already_issued")
                 document.update(await classify(scoped, user_id, current, final_decision, op["items"]))
@@ -520,6 +521,8 @@ async def _complete_review_operation(db, *, user_id, actor_id, actor_name,
             response.update(state="completed", completion_mode=LOCAL_COMPLETION_MODE)
         commit_fields = {"items": op["items"]} if local and any(
             item.get("option_plan") or item.get("stock_locations") for item in op["items"]) else {}
+        if local and any(i.get("supplier_base_leaf") for i in op["items"]):
+            commit_fields["operational_items"] = op["operational_items"]
         if readback_binding is not None:
             from review_completion_readback import committed_proof
             commit_fields["committed_revision"] = revision + 1
@@ -569,6 +572,13 @@ async def _complete_review_operation(db, *, user_id, actor_id, actor_name,
             source_revision=int(watermark.get("revision") or 0),
             source_updated_at=watermark.get("source_updated_at"),
         )
+        from stock_order_files import enabled
+        if enabled() and any(r.get("bundle") for r in decision["lines"]):
+            from paid_bundle_stock import review_projection
+            if await review_projection(scoped, user_id, number, decision, local_op["items"]):
+                decision = await build_order_fulfillment_decision(
+                    scoped, user_id=user_id, order=current, approved_bundles=True,
+                    operational_items=local_op["operational_items"], review_items=local_op["items"])
         REVIEW_STAGE.set("finalize")
         current = await validate(scoped, local_op)
         await assert_component_acceptance(scoped, ticket=ticket)
