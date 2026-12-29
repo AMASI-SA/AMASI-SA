@@ -99,8 +99,9 @@ def build_line_service_plans(
             continue
         product_id = _text(line.get("product_id"))
         service_line = dict(line)
-        if line.get("service_spec_fields"):
-            service_line["file_spec_fields"] = list(line["service_spec_fields"])
+        if "service_spec_fields" in line:
+            # An empty original snapshot must not fall back to edited PDF text.
+            service_line["file_spec_fields"] = list(line.get("service_spec_fields") or [])
             service_line["product_options"] = {}
             service_line["size"] = None
             service_line["color"] = None
