@@ -1,3 +1,5 @@
+EVIDENCE BRANCH ONLY — do not merge or deploy this branch.
+
 # Qoyod paid-order recovery — 2026-12-29
 
 State: source checkpoint; not deployed; no new provider accounting write.
@@ -112,3 +114,31 @@ sent by this task. Last Code access failed with 502 after reading the previous
 owner's active stock-release lease. Fresh inactive status is required before
 any shared workspace change/rehearsal. A newer successful deploy and official
 verify3/inactive remain mandatory before any financial recovery write.
+
+Current checkpoint: all final B checks passed; PR #2656 is ready and merged.
+Production merge M is `87b3356bdf9e97bf3d5016f29bd14af7df3ff025`, with tree
+`1138993a963adc940c8201a35190373156028f63`, exactly the reviewed B tree.
+Parents are J `5eefc853d014bc55f1243bab5b1af365966a4c8f` and B
+`05a05363b532459a6e9d33f2ab980d6ca27eaa08`. A/B remain immutable.
+The original combined Operational Balance backend check passed 9716 tests and
+173 subtests, then 115 durable checks and 16 preservation tests plus 18 subtests.
+Both original Host 20/24 adapter rehearsals passed. Prior driver-concurrency
+failure is green on this exact B. No source was weakened to obtain that result.
+
+The stock-route-2654 deployment visibly finished at 22:56 Riyadh, with healthy
+source 206a2b8de252801f321f6b42a041f1a00a836383 and all reported source/Frontend/
+critical checks true. A pending original guard status call in dedicated Terminal
+6 has now returned active=false. This task never cleared that other lease.
+No /app source edit, own prepare or Qoyod financial send has occurred yet.
+
+Next: fresh inactive status, tracked-clean check and exact origin M fetch in
+/app, fast-forward without reset, original `cd frontend; REACT_APP_BACKEND_URL=
+https://mezansalla.com yarn build` native adapter. Preserve native output and
+prepare record under /app/.release-preserved/QOYOD-PAID-2656-R2. Only after
+successful matching native rehearsal may this chat prepare its own lease,
+prepublish, publish once, observe newer explicit success, and official verify3 /
+inactive. Then bounded paid-only preview/admission and actual invoice/payment
+readback. Do not perform financial writes before those gates.
+
+This documentation checkpoint is on a separate evidence branch to preserve
+frozen A/B and the exact Production merge tree. It is not a deployment source.
