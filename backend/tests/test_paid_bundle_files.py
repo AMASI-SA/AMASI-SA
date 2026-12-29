@@ -519,6 +519,8 @@ class PaidBundle(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(await self.db[f.INVENTORY_RESERVATIONS].count_documents({**self.selector,"status":"active"}),2)
 
     async def test_two_realistic_paid_orders_share_opening_without_replay(self):
+        from order_review_export_controls import ASSIGNMENT_DEFAULTS
+        await self.db[ASSIGNMENT_DEFAULTS].insert_one(dict(user_id="owner", product_key="product:123", preparation_route="supplier_file"))
         from salla_stock_opening import physical_key
         from stock_route_observation import stock_route_observation
         from order_engine.service import get_order
@@ -576,3 +578,11 @@ class PaidBundle(unittest.IsolatedAsyncioTestCase):
         result = (await self.webhook(self.payload, "order.updated"))["auto_fulfillment"]
         self.assertTrue(result.get("promoted"), str(result)[:400])
         await self.assert_queue("full")
+
+    async def test_supplier_default_without_verified_policy_stays_in_review(self):
+        from order_review_export_controls import ASSIGNMENT_DEFAULTS
+        await self.setup_offer()
+        await self.db[ASSIGNMENT_DEFAULTS].insert_one(dict(
+            user_id="owner", product_key="product:root", preparation_route="supplier_file"))
+        await self.check_review()
+        await self.assert_no_reservations()
