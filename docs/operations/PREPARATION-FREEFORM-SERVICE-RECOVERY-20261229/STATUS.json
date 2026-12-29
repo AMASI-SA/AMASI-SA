@@ -9,7 +9,7 @@
     "9daedc63ae8f112c5884a1b3140ab7c031259ce2",
     "37b02fd5abe635136506a219dcca1439600309de"
   ],
-  "state": "R4 source pushed and Draft2659 opened; isolated integration and source readiness pending; current2657 lease intact",
+  "state": "Immutable R4 A/B preserved;335 local tests and source readiness passed; exact-B CI pending; current stock lease/window retained",
   "scope": "Resolve option-level free-form customization services, confirmed-abort assignment rejection and authoritative empty original snapshots; preserve all2657 stock logic",
   "changed_files": [
     ".github/workflows/review-completion-resumable.yml",
@@ -27,13 +27,17 @@
     "operational_atomic_blob": "16fee2443373643d5338463d65258ec9f1b51bf0",
     "four_guards_preserved": "customer_return_restock profile; private authorized write/owner/method fence; generic event insertion rejection; admission fence",
     "proof_command": "git diff --exit-code 8657995ec31d4a88ffa5ecc6c1547c5a2611be5d HEAD -- <all nine2657 backend paths>: exit0",
-    "scope_check": "Only original six functional/test/CI paths changed before this status document; diff --check exit0"
+    "scope_check": "Only original six functional/test/CI paths changed before this status document; diff --check exit0",
+    "all_nine_files_rechecked_after_B": true
   },
   "verification": {
-    "R4_local": "pending",
+    "R4_local": "335 passed in131.33s, no skipped/failures/errors, pytest exit0; JUnit independently parsed",
     "planned_command": "python -B -m pytest --noconftest --asyncio-mode=auto -q -p no:cacheprovider -o asyncio_default_fixture_loop_scope=function --tb=short --junitxml=<evidence>/r4/integration-regression.xml backend/tests/test_preparation_assignment_v2.py backend/tests/test_preparation_freeform_service_bindings.py backend/tests/test_combined_preparation_assignment_contract.py backend/tests/test_preparation_piece_operations.py backend/tests/test_preparation_piece_line_services.py backend/tests/test_supplier_option_service_policy.py backend/tests/test_preparation_file_failure_safety.py backend/tests/test_preparation_supplier_dispatch.py backend/tests/test_stock_order_files.py backend/tests/test_stock_supplier_customization.py backend/tests/test_supplier_invoice_service_eligibility.py backend/tests/test_supplier_invoice_service_candidates.py backend/tests/test_opening_stock_policy_compat.py backend/tests/test_operational_salla_release.py backend/tests/test_customer_return_restock.py backend/tests/test_inventory_pilot_handoff.py backend/tests/test_pilot13_restock_coverage.py",
     "environment": "Disposable loopback Mongo replica only; no provider, ERP, accounting or production writes",
-    "original_trace_limit": "Original production incident trace unavailable; live legacy binding and exact-shape reproduction support matching mechanism"
+    "original_trace_limit": "Original production incident trace unavailable; live legacy binding and exact-shape reproduction support matching mechanism",
+    "tested_source": "e18c95340e02b2960cb4c3b8a00376388c57b311",
+    "database": "Own loopback Mongo7.0.16 replica; all fixture databases absent after tests and own process gracefully shut down",
+    "logs": "r4/integration-regression.log and .xml retained locally; full command above"
   },
   "historical_R3": {
     "PR": 2658,
@@ -59,26 +63,26 @@
     "Financial proposed90minute window after our handoff; financial publication approval separate; no lease during CI"
   ],
   "source_A": "e18c95340e02b2960cb4c3b8a00376388c57b311",
-  "intent_B": null,
-  "candidate_runtime_release_id": null,
+  "intent_B": "85903976294d319d227a9eafc2c80515113f3744",
+  "candidate_runtime_release_id": "rg5-22e92b01dc5f8d8e30638faef9cfd9e6e5869251a2a5677f86e9630df5c9eae8",
   "production_changed_by_this_task": false,
   "own_shared_app_mutations": false,
   "own_release_lease_or_deployment_started": false,
   "production_assignment_verified": false,
   "task_complete": false,
   "next_safe_actions": [
-    "Run original affected integration suite plus five reviewed stock return/opening/handoff modules; record actual collected result",
-    "Review new candidate full manifests/provenance and freeze new intent-only B; preserve R3 pair",
-    "Complete exact-B checks and Node20/24 adapter rehearsals",
-    "Wait original2657 verification/inactive plus explicit release-window handoff before production merge or /app changes",
-    "Fresh origin, ordinary merge/tree proof, actual /app status and governed rehearsal, own prepare/prepublish, one publish and newer visible success/original verify3",
-    "Resume same native pending attempt and verify requested employee; then hand off financial window"
+    "Complete exact-B CI including both host20/24 clean-clone adapter rehearsals; no current full-B acceptance yet",
+    "Wait current2657 original success/verify3/inactive and explicit Qoyod coordinated processing-window handoff; do not change shared /app or take any lease",
+    "Fresh origin, ordinary merge/tree proof; if governed production advances preserve this pair and create new source/intent",
+    "Actual /app original-guard status inactive, tracked clean fast-forward preserving unrelated files, configured adapter rehearsal before own prepare/prepublish",
+    "Single authorized publish, newer visible success and original verify3/inactive; then original native same-request resume and employee verification",
+    "Explicit financial window handoff after completion; financial publication approval separate; no lease during CI"
   ],
-  "updated_at": "2026-12-29T21:46:29.705Z",
+  "updated_at": "2026-12-29T21:54:04.425Z",
   "status_only": true,
   "deployment_forbidden": true,
   "source_branch": "codex/preparation-service-release-r4-20261230",
-  "current_checkpoint": "e18c95340e02b2960cb4c3b8a00376388c57b311",
+  "current_checkpoint": "85903976294d319d227a9eafc2c80515113f3744",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2659",
   "source_readiness_run": 52620496115,
   "full_B_acceptance": false,
@@ -95,5 +99,29 @@
     "record": "https://github.com/AMASI-SA/AMASI-SA/pull/2656#issuecomment-8200624425",
     "original_stdout_sha256": "9b8b4a2364ddeb46275298ac7a9c075fe6157a4afbb0f347e234fa3057dc27dc",
     "evidence_origin": "Recovered original report by its owner; not repeated or executed by this task"
-  }
+  },
+  "exact_B_readiness_run": 52621766874,
+  "source_readiness": {
+    "run_id": 52620496115,
+    "head_sha": "e18c95340e02b2960cb4c3b8a00376388c57b311",
+    "status": "completed",
+    "conclusion": "success",
+    "frontend_build": "success",
+    "backend_preflight": "success",
+    "host_node20_engine": "success",
+    "host_node24_engine": "success",
+    "source_A_adapter_rehearsals": "conditional skip; exact-B adapters required"
+  },
+  "artifact": {
+    "id": 18187007780,
+    "zip_sha256": "0144572e11ff94c8bba7e9cc7447738289194c4c5845d179f780e4b65bfe2d01",
+    "intent_sha256": "a3f44f134296cee2565dbfbee428aa1b2132697e9d8787a36f11e424ef838c13",
+    "frozen_Git_blob_equals_artifact": true,
+    "frontend_files": 1507,
+    "backend_files": 1769,
+    "control_files": 372,
+    "critical_hashes": 6,
+    "review": "Full Git source manifests and deterministic identity match. Official Linux source validation passed; Windows Git-object review is additional evidence and does not replace actual /app rehearsal."
+  },
+  "A_B_contract": "B parent=A and only release/release-intent-v5.json changed. Preserve immutable pair; no squash/rebase or reuse after governed production advancement."
 }
