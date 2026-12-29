@@ -645,6 +645,19 @@ async def prepare_preparation_piece_documents(
         active = _ACTIVE.get()
         if not active or active["db"] is not db or active["owner"] != user_id or active["profile"] != "preparation_assignment":
             raise HTTPException(409, detail={"code": "bundle_supplier_assignment_transaction_required"})
+        from paid_bundle_stock import approved_supplier_base, SUPPLIER_SPEC
+        groups = defaultdict(list)
+        for row in batch["lines"]:
+            number, key = _text(row.get("order_number")), _text(row.get("order_item_id"))
+            if key in bundle_lines[number]:
+                groups[number, key].append(row)
+        for (number, key), rows in groups.items():
+            if any(SUPPLIER_SPEC in (r.get("file_spec_fields") or []) for r in rows):
+                # Exempt a signed supplier base only after checking every selected unit.
+                if not await approved_supplier_base(db, user_id, number, key, selections=rows):
+                    raise HTTPException(409, detail={"code": "stock_split_changed"})
+                bundle_lines[number].remove(key)
+        has_bundle = any(key in bundle_lines[number] for number, key in groups)
     history = await db[PIECES].find(
         {
             "user_id": user_id,
@@ -3008,7 +3021,7 @@ async def _assembly_progress(
                 and _local_preparation_coverage_complete(current_order, workflow, [])
                 and set(workflow["fulfillment_decision"]["operational_assembly_item_ids"]) == {
                     row["operational_item_id"] for row in workflow.get("operational_items") or []}):
-            await verify(db, workflow, current_order)
+            await verify(db, workflow, current_order, assembled=True)
             await _ensure_assembly_order_eligible(db, user_id=user_id, workflow=workflow,
                 current_order=current_order, allow_reviewed_virtual=True, piece=status_only_piece)
             await enforce_stage_instructions(db, user_id=user_id, order_number=order_number,
@@ -3085,11 +3098,20 @@ async def _assembly_progress(
         if total_count and total_count == ready_count and workflow.get("stage") != "completed":
             # An unallocated supplier line must not disappear from the work
             # required merely because only direct assembly pieces exist yet.
-            local_decision = await build_order_fulfillment_decision(
-                db, user_id=user_id, order=current_order,
-                review_items=list(workflow.get("items") or []),
-                operational_items=list(workflow.get("operational_items") or []),
-            )
+            frozen = workflow.get("fulfillment_decision") or {}
+            if workflow.get("stock_route") and any(l.get("bundle_picks") for l in frozen.get("lines", [])):
+                from stock_order_files import verify, units
+                if (workflow.get("stock_file") or {}).get("units") != units(workflow):
+                    raise HTTPException(409, detail={"code":"stock_file_not_confirmed"})
+                await verify(db, workflow, current_order, assembled=True)
+                # Rebuilding the parent here would release its approved child holds.
+                local_decision = frozen
+            else:
+                local_decision = await build_order_fulfillment_decision(
+                    db, user_id=user_id, order=current_order,
+                    review_items=list(workflow.get("items") or []),
+                    operational_items=list(workflow.get("operational_items") or []),
+                )
             expanded_preparation_complete = expanded_review and _local_preparation_coverage_complete(
                 current_order, {**workflow, "fulfillment_decision": local_decision}, physical,
             )

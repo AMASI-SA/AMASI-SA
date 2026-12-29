@@ -571,8 +571,13 @@ async def movements(db, user):
             cost=row.get("unit_purchase_cost"), value=row.get("total_purchase_cost"))
     for unit in await records("mezan_component_consumption_units_v1", {"state": "consumed"}, "consumed_at"):
         for index, allocation in enumerate(unit.get("allocations") or []):
+            item = {**allocation.get("inventory_identity", {}), **allocation}
+            if (item.get("item_type") == "product" and item.get("product_id")
+                    and str(item.get("resource_id")).startswith("bundle-product:")):
+                # The opaque lookup key isn't a component SKU.
+                item.pop("resource_id")
             add(stable_id("inventory-issue", str(unit["_id"]), index), "component_consumption", unit.get("order_id"), unit.get("consumed_at"),
-                {**allocation.get("inventory_identity", {}), **allocation}, allocation.get("quantity"), "out")
+                item, allocation.get("quantity"), "out")
     for reservation in await records("mezan_inventory_reservations_v2", {"status": "consumed"}, "consumed_at"):
         for index, allocation in enumerate(reservation.get("allocations") or []):
             add(stable_id("inventory-issue", str(reservation["_id"]), index), "order_fulfillment", reservation.get("order_number"), reservation.get("consumed_at"),

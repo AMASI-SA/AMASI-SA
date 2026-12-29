@@ -88,13 +88,26 @@ async def classify(db, owner, order, decision, rows=None, *, intake=None):
     for line in lines:
         key = line["order_item_id"]
         state = states[key]
-        internal = intake is not None and (state.get("option_plan") or {}).get("route") == "internal_preparation"
+        internal = ((state.get("option_plan") or {}).get("route") == "internal_preparation"
+                    or (not automatic and state.get("preparation_route") == "internal_preparation"
+                        and not line.get("requires_branch_inventory") and not line.get("bundle")
+                        and state.get("supplier_export") is False))
         if internal:
             from reviewed_products_catalog import reviewed_customer_spec_fields
             state["specifications_snapshot"] = reviewed_customer_spec_fields(by_id[key].model_dump(mode="json"), state)
-            if not line.get("requires_branch_inventory"):
+            if not line.get("requires_branch_inventory") and not line.get("bundle_picks"):
                 services += 1
                 continue
+        if (intake is not None or not automatic) and line.get("bundle_picks"):
+            from paid_bundle_stock import places as bundle_places
+            from reviewed_products_catalog import reviewed_customer_spec_fields
+            specs = reviewed_customer_spec_fields(by_id[key].model_dump(mode="json"), state)
+            if line.get("supplier_base_leaf"):
+                specs = [dict(name="التجهيز", value="قطعة المخزون فقط، المنتج الأساسي لدى المورد")]
+            state.update(stock_pick=True, stock_specs=specs, specifications_snapshot=specs,
+                         stock_locations=await bundle_places(db, owner, number, line, decision))
+            count += 1
+            continue
         if not line.get("requires_branch_inventory") or line.get("bundle"):
             continue
         if line.get("direct_prefix") or (not internal and (state.get("option_plan") or {}).get("route") == "internal_preparation"):
@@ -139,7 +152,8 @@ async def classify(db, owner, order, decision, rows=None, *, intake=None):
     if not source or not (source.get("raw_by_source") or {}).get("salla_direct", {}).get("items"):
         conflict("stock_source_missing")
     require_gift_address(source)
-    return {"stock_route": "full" if count + services == len(rows) else "mixed",
+    return {"stock_route": "full" if count + services == len(rows) and not any(
+                r.get("supplier_base_leaf") for r in lines) else "mixed",
             "stock_created_at": order.created_at.isoformat(), "stock_carrier": order.shipping.company,
             "stock_source": source_fingerprint(source), "stock_auto": automatic, "items": rows}
 
@@ -151,17 +165,23 @@ def units(workflow):
             continue
         key = item["order_item_id"]
         for i, place in enumerate(item["stock_locations"], 1):
+            specs = item.get("stock_specs") or []
+            if "sale_index" in place:
+                specs = [dict(name="قطعة البكج", value=place["product_name"]), *specs]
+                if place.get("packing"):
+                    specs.append(dict(name="التغليف", value=place["packing"]))
             result.append({**place, "order_item_id": key, "unit_index": i, "quantity": 1,
-                "direct_piece_id": item["direct_assembly_piece_ids"][i-1],
+                "direct_piece_id": place.get("stock_task") or item["direct_assembly_piece_ids"][place.get("sale_index", i)-1],
                 "piece_id": preparation_piece_id(user_id=workflow["user_id"],
-                    order_number=workflow["order_number"], order_item_id=key, unit_index=i),
-                "product_name": item.get("product_name"), "sku": item.get("sku"),
-                "image_url": item.get("selected_image_url") or item.get("image_url"),
-                "specifications": item.get("stock_specs") or []})
+                    order_number=workflow["order_number"], order_item_id=place.get("stock_task") or key, unit_index=i),
+                "product_name": place.get("product_name") or item.get("product_name"),
+                "sku": place.get("sku") or item.get("sku"),
+                "image_url": place.get("image_url") or item.get("selected_image_url") or item.get("image_url"),
+                "specifications": specs})
     return result
 
 
-async def verify(db, workflow, order):
+async def verify(db, workflow, order, *, assembled=False):
     from order_review_completion import source_fingerprint
     from review_local_policy import (
         execution_status_allowed, load_local_assignment_workflows,
@@ -206,14 +226,34 @@ async def verify(db, workflow, order):
             if (route not in ("direct_assembly", "internal_preparation")
                     or route != line.get("option_preparation_route")
                     or item.get("supplier_export") is not False
-                    or bool(item.get("stock_pick")) != bool(line.get("requires_branch_inventory"))
+                    or bool(item.get("stock_pick")) != bool(line.get("requires_branch_inventory") or line.get("bundle_picks"))
                     or (not item.get("stock_pick") and route != "internal_preparation")
                     or item.get("direct_assembly_piece_ids") != [
                         _direct_identity(number, key, i+1) for i in range(current_items[key])]):
                 conflict("stock_identity_changed")
     for item in workflow["items"]:
-        if item.get("stock_pick") and item["stock_locations"] != await locations(
-                db, owner, number, lines[item["order_item_id"]], decision):
+        if not item.get("stock_pick"):
+            continue
+        from paid_bundle_stock import places as bundle_places
+        line = lines[item["order_item_id"]]
+        if line.get("supplier_base_leaf"):
+            tasks = [p.get("stock_task") for p in item["stock_locations"]]
+            actual = [t.get("operational_item_id") for t in workflow.get("operational_items", [])
+                      if t.get("source_order_item_id") == item["order_item_id"] and t.get("mezan_only")
+                      and t.get("blocks_order_completion") and t.get("operational_item_id") in tasks]
+            if (workflow.get("stock_route") != "mixed" or item.get("supplier_base_leaf") != line["supplier_base_leaf"]
+                    or not tasks or not all(tasks) or len(set(tasks)) != len(tasks) or actual != tasks
+                    or item.get("supplier_export") is not True):
+                conflict("stock_split_changed")
+        if assembled and line.get("bundle_unit_proof"):
+            from paid_bundle_stock import verify_issue
+            if ((workflow.get("stock_file") or {}).get("units") != units(workflow)
+                    or workflow.get("salla_status_sync_state") != "sent"):
+                conflict("stock_file_not_confirmed")
+            await verify_issue(db, owner, number, line)
+            continue
+        resolve = bundle_places if line.get("bundle_picks") else locations
+        if item["stock_locations"] != await resolve(db, owner, number, line, decision):
             conflict("stock_location_changed")
 
 
@@ -265,6 +305,7 @@ def card(w):
     saved = w.get("stock_file") or {}
     picked = units(w)
     ready = {key for row in w["items"] for key in row.get("assembly_ready_piece_ids") or []}
+    ready.update(t.get("operational_item_id") for t in w.get("operational_items", []) if t.get("assembly_status") == "ready")
     return {"order_number": w["order_number"], "revision": w["revision"],
             "order_created_at": w.get("stock_created_at"), "shipping_company": w.get("stock_carrier"),
             "total_count": len(picked), "ready_count": sum(u["direct_piece_id"] in ready for u in picked),

@@ -477,8 +477,10 @@ def _inventory_rows(locations: list[dict[str, Any]], evidence: dict | None = Non
                     _text(item.get("product_id")), _text(item.get("mezan_product_id")),
                 ) if value},
                 "on_hand": quantity,
+                "reserved_quantity": (evidence or {}).get("bundle_product_holds", {}).get(
+                    (_text(location.get("id")), receipt_id or _text(item.get("lot_id"))), 0.0),
                 "remaining": 0.0 if reason else max(0.0, quantity - (evidence or {}).get("bundle_product_holds", {}).get(
-                    (_text(location.get("id")), _text(item.get("receipt_id") or item.get("lot_id"))), 0.0)),
+                    (_text(location.get("id")), receipt_id or _text(item.get("lot_id"))), 0.0)),
                 "eligibility_reason": reason,
                 "eligibility_identity": _inventory_identity_snapshot(item),
                 "receipt_id": receipt_id or None,
@@ -949,6 +951,8 @@ async def build_order_fulfillment_decision(
     operational_items: list[dict[str, Any]] | None = None,
     review_items: list[dict[str, Any]] | None = None,
     paid_intake: bool = False,
+    approved_bundles: bool = False,
+    preview_stock: bool = False,
 ) -> dict[str, Any]:
     """Resolve product rules and Mezan warehouse availability for one order."""
     await ensure_fulfillment_indexes(db)
@@ -1092,7 +1096,7 @@ async def build_order_fulfillment_decision(
             _text(review_state.get("preparation_route")) == "direct_assembly"
         )
         if paid_intake and (not product.get("mezan_product_id") or not review_state
-                or not review_state.get("_resolve_options") or bundle_lines
+                or not review_state.get("_resolve_options")
                 or any(product.get(k) for k in ("deleted", "archived", "deleted_at", "is_deleted", "is_archived"))):
             raise HTTPException(409, detail={"code": "stock_review_required"})
         bundle_line = bundle_lines.get(_text(getattr(item, "order_item_id", None)))
@@ -1179,6 +1183,22 @@ async def build_order_fulfillment_decision(
                 raise HTTPException(409, detail={"code": "option_preparation_review",
                     "reason": str(exc), "order_item_id": item.order_item_id,
                     "message": "راجع خيارات التجهيز والكمية المطابقة قبل اعتماد الطلب."}) from exc
+        if (paid_intake or approved_bundles) and bundle_line is not None:
+            from paid_bundle_stock import prepare, split_tasks
+            if (classification.get("bundle_supplier")
+                    or product.get(FIELD) or len(locations) >= 20000 or len(existing_reservations) >= 50000):
+                raise HTTPException(409, detail={"code": "stock_bundle_requires_review"})
+            source = _component_order_lines(order, {})[item_index]
+            projected = await prepare(db, user_id, order.order_number, source, stock_rows, approved=approved_bundles)
+            classification.update(projected)
+            if projected.get("supplier_base_leaf"):
+                split_tasks(user_id, order.order_number, item.order_item_id, projected, review_state, operational_items)
+                classification.update(supplier_export_eligible=True, requires_preparation=True, resolved_type="requires_preparation")
+            else:
+                if classification.get("forcing_services") or review_state.get("preparation_route") not in (None, READY):
+                    raise HTTPException(409, detail={"code": "stock_bundle_requires_review"})
+                plan = dict(route=READY, covered=False, stock_quantity=0, direct_prefix=0)
+                apply_route(review_state, plan, order.order_number, item.order_item_id, quantity)
         if paid_intake and not plan:
             from option_preparation_plan import INTERNAL
             # Legacy saved assembly destinations only exempt proven unlimited services.
@@ -1298,8 +1318,11 @@ async def build_order_fulfillment_decision(
     decision["direct_assembly_order_item_ids"] = [
         row.get("order_item_id") for row in direct_assembly_lines
     ]
+    if preview_stock and any(r.get("stock_review_policy") or r.get("bundle") for r in lines):
+        # The component reservation, child holds and queue entry commit together.
+        return decision
     if paid_intake and (decision["blockers"] or decision["supplier_export_order_required"]
-            or not any(line.get("requires_branch_inventory") for line in lines)):
+            or not any(line.get("requires_branch_inventory") or line.get("bundle_picks") for line in lines)):
         raise HTTPException(409, detail={"code": "stock_review_required"})
     inventory_eligibility_blockers = _inventory_reservation_blockers(
         decision.get("blockers") or []
@@ -1317,7 +1340,7 @@ async def build_order_fulfillment_decision(
             db,
             user_id=user_id,
             order_number=_text(order.order_number),
-            lines=lines,
+            lines=lines + [hold for line in lines for hold in line.get("bundle_holds", [])],
         )
     decision.update({
         "id": uuid.uuid4().hex,
@@ -1718,6 +1741,19 @@ async def reconcile_component_order_lifecycle(
     identity = hashlib.sha256(f"{user_id}:{order_number}".encode()).hexdigest()
     cancelled = _component_order_cancelled(order)
     eligible = order_is_active(order) and payment_is_eligible(order.payment)
+    from stock_order_files import enabled
+    from paid_stock_routing import candidate
+    pending = None
+    if enabled() and not strict and not cancelled and eligible:
+        from order_review_routes import _is_pending_review_order
+        pending = await db[WORKFLOWS].find_one(
+            {"user_id": user_id, "order_number": order_number}, {"_id": 0}) or {}
+        if _is_pending_review_order(order) and pending.get("stage", "pending_review") == "pending_review":
+            from review_gift_address import gift_address_review
+            source = await db.unified_orders.find_one({"user_id": user_id, "order_number": order_number}) or {}
+            raw = (source.get("raw_by_source") or {}).get("salla_direct") or {}
+            eligible = bool(candidate(order, pending) and not raw.get("address_incomplete")
+                            and not raw.get("notes") and not gift_address_review(source)["blocked"])
     created_at = component_source_time(getattr(order, "created_at", None))
     version = component_source_time(source_updated_at)
     lines = [] if cancelled else _component_order_lines(order, decision or {})
@@ -1752,7 +1788,8 @@ async def reconcile_component_order_lifecycle(
                 return {**previous, "stale": True}
         if not version and previous_version and not strict and not cancelled:
             return {**previous, "stale": True}
-        if previous.get("source_fingerprint") == fingerprint and (not version or version == previous_version):
+        if (previous.get("source_fingerprint") == fingerprint and (not version or version == previous_version)
+                and previous.get("eligible") == eligible):
             return {**previous, "snapshot_revision": watermark.get("revision")}
         generation = int(previous.get("generation") or 0) + 1
         from bundle_fulfillment_v2 import capture_intake
@@ -1762,7 +1799,7 @@ async def reconcile_component_order_lifecycle(
         bundle_intake = await capture_intake(
             scoped, user_id, lines, previous.get("bundle_intake_snapshots"),
             reporting_costs=reporting_costs, blocked_intakes=blocked_bundle_intakes,
-            order_created_at=canonical_sale_created_at(snapshot))
+            order_created_at=canonical_sale_created_at(snapshot), legacy_order=order_number if enabled() else None)
         from order_cost_authority import capture_reporting_costs
         reporting_costs = await capture_reporting_costs(
             scoped, user_id, lines, reporting_costs, bundle_intake)
@@ -1871,6 +1908,10 @@ async def reconcile_component_order_lifecycle(
                 {**row, "prebuilt_receipts": frozen_lines[row["order_line_id"]].get("prebuilt_receipts") or []}
                 if row["order_line_id"] in frozen_lines else row for row in lines
             ]
+            from bundle_fulfillment_v2 import bundle_option_line
+            snapshots = current.get("bundle_intake_snapshots") or {}
+            acceptance_lines = [bundle_option_line(row) if snapshots.get(row["order_line_id"]) else row
+                                for row in acceptance_lines]
             result = await reserve_component_stock(
                 scoped, merchant_id=user_id, order_id=order_number, lines=acceptance_lines,
                 source_version=current["generation"], actor_id=actor_id,
@@ -1878,6 +1919,19 @@ async def reconcile_component_order_lifecycle(
                 warehouse_ids=(frozen_plan.get("warehouse_ids") if frozen_plan else (decision or {}).get("warehouse_ids")) or None,
             )
             state = "reserved"
+        if state == "cancelled":
+            # Only unissued, unclaimed full stock files. Printed work needs custody reconciliation.
+            pending = await scoped[WORKFLOWS].find_one({
+                "user_id": user_id, "order_number": order_number,
+                "stage": {"$in": ["ready_to_ship", "reviewed"]}, "stock_route": "full",
+                "stock_file": {"$exists": False}, "claim_batch_id": None})
+            if pending:
+                await _release_order_inventory_reservations(
+                    scoped, user_id=user_id, order_number=order_number, reason="cancelled_before_bundle_file")
+                await scoped[WORKFLOWS].update_one(
+                    {"_id": pending["_id"], "revision": pending["revision"]},
+                    {"$unset": {"stock_route": ""}, "$inc": {"revision": 1},
+                     "$set": {"stage": "cancelled", "updated_at": _now()}})
         ticket = {
             "identity": identity, "generation": current["generation"],
             "snapshot_revision": intent.get("snapshot_revision"),
@@ -1893,20 +1947,43 @@ async def reconcile_component_order_lifecycle(
             await scoped.unified_orders.update_one({"user_id": user_id, "order_number": order_number,
                 "g47_salla_snapshot.revision": intent["snapshot_revision"]},
                 {"$set": {"g47_salla_snapshot.component_pending": False}})
+        if paid_attempt and ticket["accepted"]:
+            from paid_stock_routing import promote_accepted
+            ticket["routing_result"] = await promote_accepted(
+                scoped, user_id, order, workflow or None, ticket)
         return ticket
 
+    paid_attempt = False
     try:
         if eligible and not intent.get("cancelled") and decision is None:
             workflow = await db[WORKFLOWS].find_one({"user_id": user_id, "order_number": order_number}) or {}
-            decision = await build_order_fulfillment_decision(
-                db, user_id=user_id, order=order,
-                operational_items=workflow.get("operational_items") or [],
-                review_items=workflow.get("items") or [],
-            )
+            frozen = workflow.get("fulfillment_decision") or {}
+            if workflow.get("stock_route") and frozen.get("lines"):
+                # Replaying intake must not release the accepted child's reservation.
+                decision = frozen
+            else:
+                decision = await build_order_fulfillment_decision(
+                    db, user_id=user_id, order=order,
+                    operational_items=workflow.get("operational_items") or [],
+                    review_items=workflow.get("items") or [],
+                    preview_stock=pending is not None and candidate(order, workflow),
+                )
             lines = _component_order_lines(order, decision)
+            paid_attempt = (pending is not None and candidate(order, workflow)
+                            and any(line.get("stock_review_policy") or line.get("bundle")
+                                    for line in decision.get("lines", [])))
         result = await operational_owner(db, user_id, apply)
     except Exception as exc:
         detail = getattr(exc, "detail", None)
+        if paid_attempt and isinstance(exc, HTTPException):
+            from paid_stock_routing import review_reason
+            reason = review_reason(exc)
+            if reason:
+                await db[COMPONENT_LIFECYCLES].update_one(
+                    {"_id": identity, "generation": intent["generation"], "state": "pending"},
+                    {"$set": {"state": "awaiting_eligibility", "accepted": False,
+                              "retry_required": False, "error_code": reason, "updated_at": _now()}})
+                return {"state": "awaiting_eligibility", "accepted": False, "error_code": reason}
         code = detail.get("code") if isinstance(detail, dict) else "component_lifecycle_retry_required"
         # Separate durable evidence survives rollback of every stock mutation.
         await db[COMPONENT_LIFECYCLES].update_one(
@@ -2006,6 +2083,8 @@ async def _auto_route_instant_order(
     component_lifecycle = await reconcile_component_order_lifecycle(
         db, user_id=user_id, order=order, source_updated_at=source_updated_at, source_revision=source_revision,
     )
+    if "routing_result" in component_lifecycle:
+        return component_lifecycle["routing_result"]
     if component_lifecycle.get("accepted") is not True:
         return {"promoted": False, "reverted": False, "stage": current_stage,
                 "component_lifecycle": component_lifecycle, "reason": "component_acceptance_blocked"}
@@ -2026,11 +2105,6 @@ async def _auto_route_instant_order(
             "decision": workflow.get("fulfillment_decision"),
             "reason": "workflow_locked",
         }
-    from paid_stock_routing import candidate, route
-    if candidate(order, workflow) and any(
-            line.get("stock_review_policy") for line in
-            (component_lifecycle.get("decision") or {}).get("lines", [])):
-        return await route(db, user_id, order, workflow, component_lifecycle)
     decision = await build_order_fulfillment_decision(
         db,
         user_id=user_id,
@@ -2055,6 +2129,9 @@ async def _apply_auto_route_decision(
 ) -> dict[str, Any]:
     from stock_order_files import enabled, classify, manual_payment
     stock_fields = {}
+    if enabled() and current_stage == "pending_review" and any(
+            line.get("bundle") for line in decision.get("lines", [])):
+        return {"promoted": False, "stage": current_stage, "decision": decision, "reverted": False}
     if enabled() and decision.get("ready_to_ship") and any(
             line.get("requires_branch_inventory") for line in decision.get("lines", [])):
         if workflow and (workflow.get("items") or workflow.get("review_completion_operation_id")):
