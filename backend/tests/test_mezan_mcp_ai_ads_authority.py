@@ -1,8 +1,10 @@
 """Global AI admission tests use only a disposable local Mongo database."""
 import asyncio
+from copy import deepcopy
 from dataclasses import replace
 from datetime import datetime, timedelta, timezone
 import os
+from types import SimpleNamespace, coroutine
 from urllib.parse import urlsplit
 from uuid import uuid4
 
@@ -662,3 +664,194 @@ async def test_combined_complete_witness_cas_miss_then_expiry_never_claims_or_re
     stored = after["days"][claim["day"]]["claims"][claim["reservation_id"]]
     assert stored == before["days"][claim["day"]]["claims"][claim["reservation_id"]]
     assert stored["state"] == "reserved" and stored["reserved_halalas"] > 0
+
+
+@coroutine
+def _reservation_protocol_pause():
+    """A deterministic suspension, without an event loop or network client."""
+    yield None
+
+
+def _finish_reservation_protocol(awaitable):
+    iterator = awaitable.__await__()
+    for _ in range(100):
+        try:
+            assert iterator.send(None) is None
+        except StopIteration as result:
+            return result.value
+    iterator.close()
+    raise AssertionError("reservation protocol coroutine did not finish")
+
+
+class _ReservationClockProtocol:
+    """Storage boundary double, not native Mongo/CAS or owner activation proof.
+
+    Real reserve/_verified_budget/_load/_cas functions run against this tiny
+    find/replace protocol. No budget, expiry or reservation logic is duplicated.
+    """
+    def __init__(self, start, later, seam):
+        self.clock, self.later, self.seam = start, later, seam
+        self.fired = False
+        self.replacements = 0
+        self.matched = 0
+        self.row = {**authority._base("owner"), "_id": authority._control_id("owner"),
+            "revision": 1, "enabled": True, "ever_activated": True,
+            "activation_version": authority.FENCE_VERSION, "activation_revision": 1,
+            "activated_by": "owner", "activated_at": start.isoformat(),
+            "expires_at": (start + timedelta(hours=1)).isoformat(),
+            "grants": {"snap_specialist": {**grant(),
+                "expires_at": (start + timedelta(hours=1)).isoformat()}}}
+
+    def __getitem__(self, collection):
+        assert collection in {authority.CONTROLS, "mezan_integration_accounts_v2"}
+        return self
+
+    def _advance(self, seam):
+        if self.seam == seam and not self.fired:
+            self.fired, self.clock = True, self.later
+
+    async def find_one(self, query, projection):
+        assert query == {"_id": authority._control_id("owner"), "user_id": "owner"}
+        result = {k: deepcopy(v) for k, v in self.row.items() if projection.get(k) != 0}
+        await _reservation_protocol_pause()
+        self._advance("load")
+        return result
+
+    def find(self, query, projection):
+        assert query["user_id"] == "owner" and query["connection_provenance"] == "api_connection"
+        return self
+
+    def limit(self, limit):
+        assert limit == 201
+        return self
+
+    async def to_list(self, length):
+        assert length == 201
+        await _reservation_protocol_pause()
+        self._advance("accounts")
+        return [{"provider": p + "_ads", "external_account_id": "account",
+                 "connection_status": "connected"} for p in ("snapchat", "google")]
+
+    async def replace_one(self, query, value):
+        self.replacements += 1
+        await _reservation_protocol_pause()
+        if self.seam == "cas_retry" and not self.fired:
+            self.row["sequence"] += 1  # simulated concurrent storage writer
+            self._advance("cas_retry")
+        matched = all(self.row.get(k) == v for k, v in query.items())
+        if matched:
+            self.row = deepcopy(value)
+            self.matched += 1
+            self._advance("cas_committed")
+        return SimpleNamespace(matched_count=int(matched))
+
+    def claims(self):
+        return [c for b in self.row["days"].values() for c in b.get("claims", {}).values()]
+
+
+def _reservation_clock_protocol(monkeypatch, boundary, seam):
+    start = NOW if boundary == "budget_stale" else NOW.replace(hour=20, minute=59, second=59)
+    later = start + timedelta(seconds=11 if boundary == "budget_stale" else 2)
+    store = _ReservationClockProtocol(start, later, seam)
+    native_clock = authority._now
+    monkeypatch.setattr(authority, "_now", lambda value=None:
+                        native_clock(store.clock if value is None else value))
+    monkeypatch.setattr(authority, "enabled", lambda: True)
+    monkeypatch.setattr(authority, "installed_platform_fences", lambda: set(authority.PLATFORMS))
+    value = replace(permit(), observed_at=start, fx_observed_at=start,
+                    native_policy_expires_at=start + timedelta(hours=1))
+    evidence = replace(budget(), day=start.astimezone(authority.RIYADH).date().isoformat(),
+                       observed_at=start - timedelta(seconds=80) if boundary == "budget_stale" else start)
+    return store, start, value, evidence
+
+
+@pytest.mark.parametrize("boundary", ["budget_stale", "riyadh_day"])
+@pytest.mark.parametrize("seam", ["accounts", "load", "cas_retry", "cas_committed"])
+def test_reservation_clock_protocol_denies_late_admission(monkeypatch, boundary, seam):
+    store, start, value, evidence = _reservation_clock_protocol(monkeypatch, boundary, seam)
+    with pytest.raises(HTTPException) as error:
+        _finish_reservation_protocol(authority.reserve_native_action(store, "owner", value, evidence))
+    assert store.fired
+    assert error_code(error) == ("ai_ads_budget_coverage_incomplete" if boundary == "budget_stale"
+                                 else "ai_ads_reservation_day_changed")
+    claims = store.claims()
+    if seam == "cas_committed":
+        assert len(claims) == store.matched == 1
+        assert claims[0]["state"] == "reserved" and claims[0]["reserved_halalas"] == 100000
+        assert claims[0]["day"] == evidence.day  # never refunded or rebased
+    else:
+        assert claims == [] and store.matched == 0
+
+
+@pytest.mark.parametrize("seam", ["accounts", "load", "cas_retry", "cas_committed"])
+def test_reservation_clock_protocol_preserves_explicit_time(monkeypatch, seam):
+    store, start, value, evidence = _reservation_clock_protocol(monkeypatch, "riyadh_day", seam)
+    result = _finish_reservation_protocol(
+        authority.reserve_native_action(store, "owner", value, evidence, now=start))
+    assert store.fired and result["state"] == "reserved"
+    assert len(store.claims()) == store.matched == 1
+    assert store.claims()[0]["day"] == evidence.day
+
+
+@pytest.mark.parametrize("boundary", ["budget_stale", "riyadh_day"])
+@pytest.mark.parametrize("seam", ["accounts", "cas_retry", "cas_committed"])
+def test_reservation_clock_protocol_denies_late_reserved_refresh(monkeypatch, boundary, seam):
+    store, start, value, evidence = _reservation_clock_protocol(monkeypatch, boundary, None)
+    first = _finish_reservation_protocol(
+        authority.reserve_native_action(store, "owner", value, evidence, now=start))
+    original = deepcopy(store.claims()[0])
+    store.seam = seam
+    with pytest.raises(HTTPException) as error:
+        _finish_reservation_protocol(authority.reserve_native_action(store, "owner", value, evidence))
+    assert store.fired
+    assert error_code(error) == ("ai_ads_budget_coverage_incomplete" if boundary == "budget_stale"
+                                 else "ai_ads_reservation_day_changed")
+    assert store.claims() == [original]  # no refund, second reservation or dispatch
+    assert first["reservation_id"] == original["reservation_id"]
+
+
+def test_reservation_clock_protocol_same_execution_and_terminal_replay_stay_read_only(monkeypatch):
+    store, start, value, evidence = _reservation_clock_protocol(monkeypatch, "budget_stale", None)
+    first = _finish_reservation_protocol(authority.reserve_native_action(store, "owner", value, evidence))
+    repeated = _finish_reservation_protocol(authority.reserve_native_action(store, "owner", value, evidence))
+    assert first["reservation_id"] == repeated["reservation_id"] and repeated["idempotent_replay"]
+    assert len(store.claims()) == 1
+    day = evidence.day
+    store.row["days"][day]["claims"][first["reservation_id"]]["state"] = "uncertain"
+    before, writes = deepcopy(store.row), store.replacements
+    result = _finish_reservation_protocol(authority.reserve_native_action(store, "owner", value, evidence))
+    assert result["state"] == "uncertain" and result["idempotent_replay"]
+    assert store.row == before and store.replacements == writes
+
+
+def test_reservation_clock_protocol_missing_evidence_still_denies(monkeypatch):
+    store, start, value, evidence = _reservation_clock_protocol(monkeypatch, "budget_stale", None)
+    with pytest.raises(HTTPException) as error:
+        _finish_reservation_protocol(authority.reserve_native_action(store, "owner", value, None))
+    assert error_code(error) == "ai_ads_budget_coverage_incomplete"
+    assert store.claims() == [] and store.replacements == 0
+
+
+@pytest.mark.parametrize("action", ["pause", "reduce_budget"])
+def test_reservation_clock_protocol_defensive_zero_needs_no_budget(monkeypatch, action):
+    store, start, value, evidence = _reservation_clock_protocol(monkeypatch, "budget_stale", "load")
+    value = replace(value, action=action, additional_commitment_native="0")
+    result = _finish_reservation_protocol(authority.reserve_native_action(store, "owner", value, None))
+    assert store.fired and result["state"] == "reserved"
+    assert store.claims()[0]["reserved_halalas"] == 0
+    assert "source_as_of" not in store.row["days"][evidence.day]
+
+
+def test_reservation_clock_protocol_existing_shared_cap_is_not_per_agent(monkeypatch):
+    store, start, value, evidence = _reservation_clock_protocol(monkeypatch, "budget_stale", None)
+    store.row["grants"]["google_specialist"] = {
+        **grant("google_specialist", "google"), "expires_at": (start + timedelta(hours=1)).isoformat()}
+    first = replace(value, additional_commitment_native="7000")
+    second = replace(permit("second", "7000", "google"), observed_at=start,
+                     fx_observed_at=start, native_policy_expires_at=start + timedelta(hours=1))
+    _finish_reservation_protocol(authority.reserve_native_action(store, "owner", first, evidence))
+    with pytest.raises(HTTPException) as error:
+        _finish_reservation_protocol(authority.reserve_native_action(store, "owner", second, evidence))
+    assert error_code(error) == "ai_ads_global_cap_exceeded"
+    assert len(store.claims()) == store.matched == 1
+    assert store.claims()[0]["reserved_halalas"] == 700000
