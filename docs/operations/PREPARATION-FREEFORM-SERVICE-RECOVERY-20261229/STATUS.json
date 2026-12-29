@@ -12,7 +12,7 @@
     "additional": "Python syntax, workflow YAML and git diff checks passed. New regressions included in real-Mongo CI job. Local test replica shut down."
   },
   "authorization": "User explicitly requested merge and production publication in the current chat. Native employee assignment was previously authorized.",
-  "state": "verified_source_checkpoint_release_ci_pending",
+  "state": "immutable_A_B_checkpoint_exact_B_CI_running_queue_after_Qoyod_2648",
   "production_changed": false,
   "live_acceptance_complete": false,
   "release_lease_created": false,
@@ -21,5 +21,27 @@
     "No production recovery or native assignment success claimed before deployment acceptance."
   ],
   "preserved": "Shared dirty checkout and unrelated work untouched. No stock, resource links, costs, financial/provider/advertising settings changed.",
-  "next_safe_action": "Open draft PR; run exact-source CI/readiness, review candidate intent, freeze intent-only B without rewriting A, run exact-B required gates, merge and use actual /app status/rehearsal/prepare/prepublish and verified publication. Resume only the original native attempt through ADB."
+  "next_safe_action": "Finish exact-B CI and retain immutable checkpoint; wait Qoyod2648 release/official verification and inactive shared guard. After origin moves, create a fresh source branch from the new reviewed production base and transplant implementation without rewriting this A/B pair; run fresh governed A/B and gates. Then authorized merge/publication and original ADB acceptance.",
+  "source_A": "1aaad340bcd27d9344c86f150e2dbe24d7a4aab9",
+  "intent_B": "a3dd18267219b23000ba343e2174a49a95c354eb",
+  "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2647",
+  "runtime_release_id": "rg5-bb7fb7bac0be9a7c665789071e02607600608a41328d1eca9065c117159984c8",
+  "never_deploy_this_status_branch": true,
+  "release_evidence": {
+    "source_readiness_run": 52583455256,
+    "source_readiness_result": "success; Linux exact-source two-clean-build and full load_candidate_release_intent gate passed",
+    "candidate_artifact_id": 18173140403,
+    "artifact_zip_sha256": "50e43ad370c43498fe55c8c743beabdf4b5154bf06234dc54762d6b68b2c57be",
+    "intent_json_sha256": "d13280c709568cb95c44b85ae9f5d44cff2cd5b27111291a8b0df4fed5a47a8f",
+    "source_review": "1507 frontend Git blobs/modes/byte hashes, full 1767-file Backend and 372-file control manifests match A/J; 2 Backend and 1 workflow changes. A..B changes intent only.",
+    "windows_limit": "Local official filesystem candidate load rejected NTFS 0666 mode; not represented as passing. Unchanged Linux exact-B and actual /app gates remain mandatory."
+  },
+  "coordination": {
+    "priority": "Qoyod PR2648 before this task next production merge/publication, per owner-authorized coordination received in this chat",
+    "financial_work": "PR2643 source reconciliation remains independent; no financial release approval inferred",
+    "own_release_lease": false,
+    "shared_app_changed_by_this_task": false,
+    "observed_prior_release": "Emergent finished 2026-12-29 21:22 Asia/Riyadh; public health source 178811b48d1ed53287f63847e301122fb8702647, identity rg5-24f36c7f5a709218808b26ddd78a5367df1a3549811f18d54af402a7294fe0e1. Original guard verification/status inactive not observed by this task.",
+    "development_host": "Code initially unreachable; documented Resume and Try again reached Waking up your app. No production mutation/rehearsal/prepare by this task."
+  }
 }
