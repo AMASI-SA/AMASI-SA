@@ -71,7 +71,9 @@
     "mongomock-motor": "0.0.36",
     "mongomock": "4.3.0",
     "openpyxl": "3.1.5",
-    "et_xmlfile": "2.0.0"
+    "et_xmlfile": "2.0.0",
+    "jsonschema": "4.26.0",
+    "jsonschema-specifications": "2025.9.1"
   },
   "expected_cases": "docs/operations/AMASI-AI-MANAGEMENT-20261226/R2-R4-R6-NEXT-INPUTS/r6/EXPECTED-CASES-01.json",
   "expected_cases_sha256": "ebf5cb1e530847291a3ef19a22ac71fde81b567c3f2db23222b3257e4ccb8e7a",
