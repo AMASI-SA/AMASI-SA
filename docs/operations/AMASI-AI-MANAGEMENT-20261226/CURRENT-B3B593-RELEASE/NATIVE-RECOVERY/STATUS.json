@@ -1,11 +1,11 @@
 {
-  "state": "ROOT_DISTINCT_NATIVE2_START_DECISION_GATE_BOUND_NOT_RUN",
+  "state": "NATIVE2_ROOT_UI_OBSERVED_RAW_CLOSURE_EXPORT_AND_INDEPENDENT_ACCEPTANCE_PENDING",
   "source_A": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
   "intent_B": "3b593eebec4aa0a82a02992320ff2f053967c40b",
   "draft_PR": 2637,
   "original_attempt": "LOST_UNKNOWN_NOT_ACCEPTED_NO_GLOBAL_SETTLEMENT_PROOF",
   "original_CLI_invocations": 1,
-  "recovery_subject_invocations": 0,
+  "recovery_subject_invocations": 1,
   "durable_carrier_Root_UI_observation": {
     "path": "/app/.release-preserved/AMASI-AI-MANAGEMENT-20261226-root-B3B-NATIVE-RECOVERY-INPUT-v69wa6s0",
     "suggested_exclusive_sink_not_created": "/app/.release-preserved/AMASI-AI-MANAGEMENT-20261226-root-B3B-NATIVE-RECOVERY-RUN-88c00530e42f4628959368b80f959d0c",
@@ -51,7 +51,7 @@
   },
   "production_changed": false,
   "new_owner_publication_authority_or_lease_or_business_write": false,
-  "next_safe_action": "Read back/log this gate-bound decision, invoke the exact one native2 argv within gate age, monitor only the resulting owned sink and original receipts, preserve every outcome and obtain independent actual review before concrete owner publication approval.",
+  "next_safe_action": "Review the small exact-sink raw exporter independently, fresh original inactive guard before any app write, then Root-only capture/download of final original owned sink with complete byte/mode/hash manifest to private D. Independently validate settlement, commands, Main and the complete generated files against current Host20/24; only then prepare a concrete owner handoff for Draft2637. Do not rerun native2 or old consumed CLI.",
   "operator_probe_decision": {
     "state": "CONTROLLER03_STATIC_PASS_ROOT_OPERATOR_FS_PROBE_ONLY_DECISION_PENDING_UPLOAD_FRESH_GATES_NOT_RUN",
     "A": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
@@ -174,5 +174,57 @@
     "new_owner_publication_authority": false,
     "production_changed": false,
     "next_safe_action": "Read back/log this gate-bound decision, invoke the exact one native2 argv within gate age, monitor only the resulting owned sink and original receipts, preserve every outcome and obtain independent actual review before concrete owner publication approval."
+  },
+  "native2_latest_observation": {
+    "state": "NATIVE2_ROOT_UI_OBSERVED_RAW_CLOSURE_EXPORT_AND_INDEPENDENT_ACCEPTANCE_PENDING",
+    "A": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
+    "B": "3b593eebec4aa0a82a02992320ff2f053967c40b",
+    "J": "0c42a172cc85eda26e1781b50dbaebfd19d5176d",
+    "RG": "rg5-aaa12e7b07837829e465e6ac0b8bbb4cef19bfcccd135a8474141e7cea5a286c",
+    "candidate_sha256": "e30a67d96eb0eae266be8794c5e8e8527db3bee107603b2141011959ad440c21",
+    "draft_PR": 2637,
+    "start_decision_checkpoint": "5e64d68f93f56471bf8220d07192c82621e7081c",
+    "start_decision_ledger": 8177360538,
+    "gate_sha256": "adca406ee7008a155f74d619e183bee04a06b1af73202d7a4d609e73a28217c7",
+    "controller_sha256": "03fa7fcddca7b6c7a0cea41b83bafe397a61caaccccc0aa56da0706c4d674ede",
+    "input_root": "/app/.release-preserved/AMASI-AI-MANAGEMENT-20261226-root-B3B-NATIVE-RECOVERY-INPUT-v69wa6s0",
+    "sink": "/app/.release-preserved/AMASI-AI-MANAGEMENT-20261226-root-B3B-NATIVE-RECOVERY-RUN-88c00530e42f4628959368b80f959d0c",
+    "root_only_native2_launch_invocations": 1,
+    "launch_state": "LAUNCH_ONLY",
+    "controller_pid": 31016,
+    "held_outer_pid": 31018,
+    "roots": {
+      "launcher": "/tmp/amasi-b0d0-b3b-launch-wigkl6c9",
+      "native": "/tmp/amasi-v5-linux-rehearsal-jjvunse9",
+      "outer": "/tmp/amasi-b0d0-b3b-outer-_4m3fw2k"
+    },
+    "first_preserved_partial_observation": {
+      "utc": "2026-12-29T07:01:11.706359+00:00",
+      "state": "RUNNING_PARTIAL",
+      "outer_exit": 0,
+      "native_settlement": "NOT_INFERRED",
+      "app_free_bytes": 43499520,
+      "memory_peak_bytes": 7984214016,
+      "memory_max_bytes": 8589934592,
+      "memory_events_at_observation": "all recorded counts zero; not an old-attempt cause or global settlement proof"
+    },
+    "final_STATUS_SLOT_Root_UI_observation": {
+      "utc": "2026-12-29T07:01:24.434414+00:00",
+      "state": "SETTLED_RAW_CLOSURE_NOT_ACCEPTANCE",
+      "error": null,
+      "native_result_if_observed": "ISOLATED_LINUX_BUILD_PACKAGE_REHEARSAL_PASSED_NOT_DEPLOYMENT",
+      "native_finished_utc": "2026-12-29T07:01:20.928324+00:00",
+      "observed_main_state_acceptable": true
+    },
+    "evidence_limit": "Root read actual owned STATUS-SLOT.json and selected original mirrored controls through the Chrome Code terminal. Raw original sink has not yet been exported, independently checked or accepted. No acceptance from UI/author result alone, outer0 or PID absence.",
+    "native1": "LOST_UNKNOWN_RETAINED_NO_GLOBAL_SETTLEMENT_OR_CAUSE_INFERRED",
+    "controller01_02": "HOLD_RETAINED_UNRUN",
+    "raw_original_export": "PENDING",
+    "generated_native_vs_current_Host20_24_full_comparison": "PENDING",
+    "independent_actual_native_acceptance": "PENDING",
+    "new_owner_publication_authority": false,
+    "production_changed": false,
+    "lease_prepare_abort_merge_publish_or_business_write": false,
+    "next_safe_action": "Review the small exact-sink raw exporter independently, fresh original inactive guard before any app write, then Root-only capture/download of final original owned sink with complete byte/mode/hash manifest to private D. Independently validate settlement, commands, Main and the complete generated files against current Host20/24; only then prepare a concrete owner handoff for Draft2637. Do not rerun native2 or old consumed CLI."
   }
 }
