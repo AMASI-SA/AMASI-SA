@@ -645,16 +645,19 @@ async def prepare_preparation_piece_documents(
         active = _ACTIVE.get()
         if not active or active["db"] is not db or active["owner"] != user_id or active["profile"] != "preparation_assignment":
             raise HTTPException(409, detail={"code": "bundle_supplier_assignment_transaction_required"})
-    if has_bundle:
         from paid_bundle_stock import approved_supplier_base, SUPPLIER_SPEC
+        groups = defaultdict(list)
         for row in batch["lines"]:
             number, key = _text(row.get("order_number")), _text(row.get("order_item_id"))
-            if (key in bundle_lines[number] and SUPPLIER_SPEC in (row.get("file_spec_fields") or [])
-                    and await approved_supplier_base(db, user_id, number, key)):
-                # One ordinary, approved supplier base. The stock child has its own QR.
+            if key in bundle_lines[number]:
+                groups[number, key].append(row)
+        for (number, key), rows in groups.items():
+            if any(SUPPLIER_SPEC in (r.get("file_spec_fields") or []) for r in rows):
+                # Exempt a signed supplier base only after checking every selected unit.
+                if not await approved_supplier_base(db, user_id, number, key, selections=rows):
+                    raise HTTPException(409, detail={"code": "stock_split_changed"})
                 bundle_lines[number].remove(key)
-        has_bundle = any(_text(row.get("order_item_id")) in bundle_lines[_text(row.get("order_number"))]
-                         for row in batch["lines"])
+        has_bundle = any(key in bundle_lines[number] for number, key in groups)
     history = await db[PIECES].find(
         {
             "user_id": user_id,

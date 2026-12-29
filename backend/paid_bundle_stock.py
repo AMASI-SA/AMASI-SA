@@ -336,7 +336,7 @@ SUPPLIER_SPEC = dict(spec_key="supplier_base_only", name="نطاق المورد"
     value="المنتج الأساسي فقط، قطع المخزون منفصلة", text="نطاق المورد — المنتج الأساسي فقط، قطع المخزون منفصلة")
 
 
-async def approved_supplier_base(db, owner, number, key):
+async def approved_supplier_base(db, owner, number, key, *, selections=None):
     """Both catalog and assignment require the same durable local approval and child holds."""
     from review_local_policy import WORKFLOWS, OPERATIONS, LOCAL_COMPLETION_MODE
     from stock_order_files import verify
@@ -363,4 +363,17 @@ async def approved_supplier_base(db, owner, number, key):
     if not order:
         return False
     await verify(db, w, order)
+    if selections is not None:
+        item = next(i for i in order.items if i.order_item_id == key)
+        seen = set()
+        for selection in selections:
+            indices = selection.get("unit_indices")
+            if (SUPPLIER_SPEC not in (selection.get("file_spec_fields") or [])
+                    or str(selection.get("product_id")) != str(item.product_id)
+                    or not isinstance(indices, list) or not indices
+                    or type(selection.get("quantity")) is not int or len(indices) != selection["quantity"]
+                    or any(type(i) is not int or not 1 <= i <= positive(item.quantity) for i in indices)
+                    or len(set(indices)) != len(indices) or seen.intersection(indices)):
+                conflict("stock_split_selection_changed")
+            seen.update(indices)
     return True

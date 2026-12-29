@@ -422,11 +422,23 @@ class PaidBundle(unittest.IsolatedAsyncioTestCase):
         import preparation_piece_operations as pieces
         from review_direct_preparation_sync import preparation_routing_coverage, PREPARATION_UNIT_ALLOCATIONS
         from operational_atomic import operational_owner
-        async def build(scoped):
-            return await pieces.prepare_preparation_piece_documents(scoped, user_id="owner",
-                registry=dict(assignment_request_id="test", file_number="sample"),
-                batch=dict(id="test",allocated_quantity=1,lines=[dict(line,unit_indices=[1])]))
-        rows = await operational_owner(self.db,"owner",build,profile="preparation_assignment")
+        from fastapi import HTTPException
+        from bundle_supplier_pieces import supplier_bundle_print_preview
+        selected = dict(line, unit_indices=[1])
+        cards, references = await supplier_bundle_print_preview(self.db, "owner", [selected], "test")
+        self.assertEqual((cards, references), ([selected], {}))
+        async def assign(lines):
+            async def build(scoped):
+                return await pieces.prepare_preparation_piece_documents(scoped, user_id="owner",
+                    registry=dict(assignment_request_id="test", file_number="sample"),
+                    batch=dict(id="test",allocated_quantity=len(lines),lines=lines))
+            return await operational_owner(self.db,"owner",build,profile="preparation_assignment")
+        for invalid in ([selected, selected], [selected, dict(selected, file_spec_fields=[])],
+                        [dict(selected, unit_indices=[2])], [dict(selected, product_id="necklace")]):
+            with self.assertRaises(HTTPException) as failure:
+                await assign(invalid)
+            self.assertEqual(failure.exception.detail["code"], "stock_split_selection_changed")
+        rows = await assign([selected])
         self.assertEqual(len(rows),1)
         self.assertNotEqual(rows[0]["piece_id"],files.units(w)[0]["piece_id"])
         self.assertEqual(rows[0]["product_id"],"root")
