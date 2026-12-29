@@ -1,0 +1,56 @@
+{
+  "task_id": "preparation-freeform-service-recovery-20261229",
+  "repository": "AMASI-SA/AMASI-SA",
+  "branch": "codex/preparation-service-release-r3-20261229",
+  "implementation_sha": "585d0948b236b45af70f582b31ff603326ca4812",
+  "production_base": "87b3356bdf9e97bf3d5016f29bd14af7df3ff025",
+  "original_implementation_commits": [
+    "9daedc63ae8f112c5884a1b3140ab7c031259ce2",
+    "37b02fd5abe635136506a219dcca1439600309de"
+  ],
+  "state": "Formal source candidate A; candidate intent artifact and exact-B CI pending; no production action yet",
+  "scope": "Resolve option-level free-form customization services; return not_applied only after confirmed assignment publication rollback; retain authoritative empty original snapshots",
+  "changed_files": [
+    ".github/workflows/review-completion-resumable.yml",
+    "backend/preparation_assignment_v2.py",
+    "backend/preparation_piece_operations.py",
+    "backend/preparation_piece_line_services.py",
+    "backend/tests/test_preparation_assignment_v2.py",
+    "backend/tests/test_preparation_freeform_service_bindings.py"
+  ],
+  "verification": {
+    "integrated_test_sha": "13f694585fb59c02b3dbc1215a5b77797b22e6b7",
+    "result": "265 passed in 75.13s; zero skipped, failed or errored tests; pytest exit0; JUnit independently parsed",
+    "command": "python -B -m pytest --noconftest --asyncio-mode=auto -q -p no:cacheprovider -o asyncio_default_fixture_loop_scope=function --tb=short --junitxml=<evidence>/q2656-integration-regression.xml backend/tests/test_preparation_assignment_v2.py backend/tests/test_preparation_freeform_service_bindings.py backend/tests/test_combined_preparation_assignment_contract.py backend/tests/test_preparation_piece_operations.py backend/tests/test_preparation_piece_line_services.py backend/tests/test_supplier_option_service_policy.py backend/tests/test_preparation_file_failure_safety.py backend/tests/test_preparation_supplier_dispatch.py backend/tests/test_stock_order_files.py backend/tests/test_stock_supplier_customization.py backend/tests/test_supplier_invoice_service_eligibility.py backend/tests/test_supplier_invoice_service_candidates.py",
+    "source_equivalence": "git diff --exit-code b6c9511ecf397da3fddbe3dd2db13c29394ea2f6 585d0948b236b45af70f582b31ff603326ca4812 -- backend frontend scripts .github: exit0; all governed code identical to the fresh test tree",
+    "diff_check": "git diff --check 87b3356bdf9e97bf3d5016f29bd14af7df3ff025 585d0948b236b45af70f582b31ff603326ca4812: exit0",
+    "priority_merge_tree": "Production merge 87b3356bdf9e97bf3d5016f29bd14af7df3ff025 exactly matches reviewed Qoyod B 05a05363b532459a6e9d33f2ab980d6ca27eaa08",
+    "database": "Isolated local Mongo 7.0.16; fixtures absent and own replica gracefully shut down",
+    "original_trace_limit": "Original production exception trace unavailable; live legacy binding configuration and exact-shape reproduction support the identified failure mechanism"
+  },
+  "priority_release": "https://github.com/AMASI-SA/AMASI-SA/pull/2656",
+  "priority_release_state": "Merged; owner preparing publication. This task holds its production merge/publish until Qoyod official verify3 and inactive lease.",
+  "native_state": "User signed in; original durable pending attempt and same-file resume/verify controls freshly confirmed on staff101. No replay or new file before official deployment verification.",
+  "previous_checkpoints": [
+    "b6c9511ecf397da3fddbe3dd2db13c29394ea2f6",
+    "37b02fd5abe635136506a219dcca1439600309de"
+  ],
+  "historical_pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2647",
+  "historical_release_pair": "Old A 1aaad340bcd27d9344c86f150e2dbe24d7a4aab9 and B a3dd18267219b23000ba343e2174a49a95c354eb are immutable historical proofs only; incomplete CI cancelled for priority Qoyod; no full-B acceptance",
+  "source_A": "Exact source commit recorded externally in PR and continuation ledger to avoid self-reference",
+  "current_intent_B": null,
+  "current_release_identity": null,
+  "production_changed_by_this_task": false,
+  "own_shared_app_mutations": false,
+  "own_release_lease_or_deployment_started": false,
+  "production_assignment_verified": false,
+  "next_safe_actions": [
+    "Push immutable source A and create Draft PR; complete source readiness",
+    "Review Linux CI candidate artifact and exact Git manifests; freeze new intent-only B without rewriting A",
+    "Complete exact-B CI and Node20/24 clean-clone adapter rehearsals",
+    "After priority Qoyod verified release and inactive shared guard: ordinary merge; assert merge tree equals B",
+    "Actual /app status, clean fast-forward preserving unrelated files, configured adapter rehearsal, own prepare/prepublish and authorized publication",
+    "Require newer visible deployment success, official verify3 and inactive lease; resume original native request and verify requested employee"
+  ],
+  "updated_at": "2026-12-29T23:38:26.3591214+03:00"
+}
