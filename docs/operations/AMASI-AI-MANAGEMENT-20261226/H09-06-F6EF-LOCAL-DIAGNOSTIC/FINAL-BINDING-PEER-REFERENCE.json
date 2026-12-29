@@ -1,0 +1,9 @@
+{
+  "original_private_sha256": "95fe3863876289bbd1d4c4246bf74695d099f08c44d2034577b8c72921a3ddef",
+  "scope": "Actual-byte finaldecision/controller/launcher/caller binding; no runtimeexecution or releaseacceptance.",
+  "verdict": "QUALIFIED_INDEPENDENT_H06_FINAL_STATIC_ROOT_BINDING_PASS_NO_RUN_AUTHORITY_SOURCE_CI_FAIL_SEPARATE",
+  "source": "f6ef40f667ae7c7a5a42a5a8f442e6ba4d620df1",
+  "material_findings": [],
+  "report_private_filename": "REPORT.json",
+  "original_report_kept_private_with_namespace_values": true
+}

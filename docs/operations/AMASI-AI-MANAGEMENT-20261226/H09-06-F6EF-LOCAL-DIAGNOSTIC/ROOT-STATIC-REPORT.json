@@ -1,0 +1,12 @@
+{
+  "state": "ROOT_H06_ACTUAL96PINS_AND_SOURCE_ONLY_HARNESS_INVERSE_READ_NOT_RUN",
+  "manifest_pins": 96,
+  "old79exact": true,
+  "harness_inverse_complete_bytes_exact": true,
+  "controller_AST_parsed_not_executed": true,
+  "source": "f6ef40f667ae7c7a5a42a5a8f442e6ba4d620df1",
+  "new_service_and_prepared_output_absent": true,
+  "source_CI_G47_first_failure": "Separate overallreleaseCIred; no acceptanceorwaiver from thisstaticread.",
+  "legacy_metadata_labels": "ActualcurrentSource/hash/filenames authoritative; inheritedoldH09-04/H09_05/state/descriptive0b915labels not newSource acceptance.",
+  "source_SDK_client_service_native_executions": 0
+}

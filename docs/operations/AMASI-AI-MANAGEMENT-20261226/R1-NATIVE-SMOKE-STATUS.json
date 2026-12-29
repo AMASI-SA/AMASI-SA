@@ -1,6 +1,6 @@
 {
-  "state": "A874_STANDARD_ASYNC_MARKER_SUCCESSOR_FROZEN_FRESH_CI_AND_NATIVE_PREPARATION_IN_PARALLEL",
-  "recorded_utc": "2026-12-29T00:31:32.223263+00:00",
+  "state": "ROOT_H06_ONE_LOCAL_SYNTHETIC_DIAGNOSTIC_AUTHORIZED_FINAL_PEER_CLOSED_NOT_RUN",
+  "recorded_utc": "2026-12-29T01:07:41.751803+00:00",
   "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
   "tree": "36ca1d08b6126df1facbbdd7705f7be8b900a4d3",
   "excluded_from_current_release_B": true,
@@ -41,7 +41,7 @@
     "originals_preserved_no_blind_retry": true,
     "public_custody_commit": "50ba92a454118573058f69e85ea16e37af5bff29"
   },
-  "next_safe_action": "Collect fresha874CI with actualGatewayinventory49execution. Finish metadata-only source/harness/plan/newunusednamespace/manifest/controller pins preserving79oldinputs/oracles/SDK. Independentlyreview exactpreparedbytes, then newRootdecision+caller/launcher+remotecheckpoint+separateRUN before one full21 attempt. No originalCALL/service reuse, Source48CIretry or production action.",
+  "next_safe_action": "After this exact checkpoint is pushed/freshlyrefconfirmed/readback/logged, Root may send separate one-shot RUN for frozen CALL-H09-06-ATTEMPT-01.py under exact historical native interpreter. No production or G47 write is authorized. Preserve overallCIred and every prior failure; do not reuse oldCALL/service. If unexpectedfailurestopalllatercases/modes.",
   "local_case_scope": {
     "replica": [
       "N01",
@@ -815,5 +815,128 @@
     "production_changed": false,
     "native_prep_recipe_sha256": "85f01884a4f9914bb46128eb08c7e47a595ad1739322db51f38c4fa60c2e7758",
     "next_safe_action": "Collect fresha874CI with actualGatewayinventory49execution. Finish metadata-only source/harness/plan/newunusednamespace/manifest/controller pins preserving79oldinputs/oracles/SDK. Independentlyreview exactpreparedbytes, then newRootdecision+caller/launcher+remotecheckpoint+separateRUN before one full21 attempt. No originalCALL/service reuse, Source48CIretry or production action."
+  },
+  "current_source_f6ef": {
+    "state": "F6EF_FRESH_B293_SOURCE_LOCAL_H06_READY_NOT_RUN_OVERALL_CI_G47_FAIL",
+    "source": "f6ef40f667ae7c7a5a42a5a8f442e6ba4d620df1",
+    "tree": "78879b9089f13d9c6f094d360401cfe959c9b71a",
+    "parent": "b293572365c639a25c9574e8ea145c36cecb658a",
+    "branch": "codex/amasi-inventory-budget-b293",
+    "PR": 2631,
+    "superseded_PRs": [
+      2628,
+      2630
+    ],
+    "draft": true,
+    "production_base_advance": "b293 stockPR2629 observed through fresh GitHub ref; current runtimepublication of that separateconversation not asserted.",
+    "composition": "Eightpriorfeatureblobs retainedbeforeSTATUSupdate,7newstock/intentpaths exact; finalSource differsfrompreviousCImergedtreeonlycontinuityrecord.",
+    "native_commitment_document": "H09-06-F6EF-LOCAL-DIAGNOSTIC/ROOT-LOCAL-START-COMMITMENT-01.json",
+    "overall_CI": "FAIL_G47_First112_Unlocalized; othercurrentstatescollectedseparately",
+    "H09_05_partial_a874": "HELD_NOT_RUN15files/79oldpins preserved; plan/manifest/top notwritten.",
+    "next_safe_action": "After this exact checkpoint is pushed/freshlyrefconfirmed/readback/logged, Root may send separate one-shot RUN for frozen CALL-H09-06-ATTEMPT-01.py under exact historical native interpreter. No production or G47 write is authorized. Preserve overallCIred and every prior failure; do not reuse oldCALL/service. If unexpectedfailurestopalllatercases/modes."
+  },
+  "H09_06_local_start_commitment": {
+    "state": "ROOT_H06_ONE_LOCAL_SYNTHETIC_DIAGNOSTIC_AUTHORIZED_FINAL_PEER_CLOSED_NOT_RUN",
+    "recorded_utc": "2026-12-29T01:07:41.751803+00:00",
+    "source": "f6ef40f667ae7c7a5a42a5a8f442e6ba4d620df1",
+    "source_tree": "78879b9089f13d9c6f094d360401cfe959c9b71a",
+    "source_parent": "b293572365c639a25c9574e8ea145c36cecb658a",
+    "source_branch": "codex/amasi-inventory-budget-b293",
+    "PR": 2631,
+    "draft": true,
+    "previous_source_branches_and_failures_kept": true,
+    "inputs": [
+      {
+        "role": "decision",
+        "filename": "ROOT-H09-06-FULL21-START-DECISION-01.json",
+        "bytes": 4708,
+        "sha256": "83a802667c536a417c5741b9b92b473ef3e8cfb04002643edda1695f6b307764",
+        "original_private_retention": "Exact original on non-ephemeral D; no fixture namespace body copied to Git."
+      },
+      {
+        "role": "controller",
+        "filename": "EXECUTE-H09-06-FULL21-AUTHORIZED-01.py",
+        "bytes": 13487,
+        "sha256": "c6a43e7b608f4bc124bf64f9e0ac5931fb97d4e2822a6a200e7c857d880cfd13",
+        "original_private_retention": "Exact original on non-ephemeral D; no fixture namespace body copied to Git."
+      },
+      {
+        "role": "launcher",
+        "filename": "LAUNCH-H09-06-01.py",
+        "bytes": 3345,
+        "sha256": "a7ece0af0fe0c2dfcada71d8856084e0a15c2ddddca8a13e6b118a836a220a0f",
+        "original_private_retention": "Exact original on non-ephemeral D; no fixture namespace body copied to Git."
+      },
+      {
+        "role": "caller",
+        "filename": "CALL-H09-06-ATTEMPT-01.py",
+        "bytes": 2223,
+        "sha256": "32edcfc986d1f68061bbce460f7c92b853fc7c71bb2f7ad63de1d7c6c2f77bc9",
+        "original_private_retention": "Exact original on non-ephemeral D; no fixture namespace body copied to Git."
+      }
+    ],
+    "manifest96_sha256": "f173b4f8e0c6a1730b4b26836722596d704fc4e116a93f9935070c6f4ff313b7",
+    "plan_sha256": "71607624c05e979cab1bc3f618c439eff8a53bf6bac9189ec72f08544786d7aa",
+    "prepared_input_peer_sha256": "9275a571c64abec5611f852854c8da0c71a0e0e2a441930e51ee4fab82cdf6dc",
+    "final_binding_peer_sha256": "95fe3863876289bbd1d4c4246bf74695d099f08c44d2034577b8c72921a3ddef",
+    "controller_two_literal_inverse_full_bytes_AST_exact": true,
+    "interpreter": {
+      "path": "C:\\Users\\amasi\\.codex\\venvs\\amasi-native-numpy246-20261227\\Scripts\\python.exe",
+      "bytes": 255200,
+      "sha256": "72b29481593c5da37c99248c82777fbfb56217ea7809b771bc760d0a9ecb179b",
+      "prefix": "C:\\Users\\amasi\\.codex\\venvs\\amasi-native-numpy246-20261227",
+      "SDK_metadata": {
+        "pymongo": "4.20.3",
+        "motor": "3.7.1"
+      }
+    },
+    "replica_cases": [
+      "N01",
+      "N20",
+      "N19",
+      "N02",
+      "N03",
+      "N04",
+      "N05",
+      "N06",
+      "N07",
+      "N08",
+      "N09",
+      "N10",
+      "N11",
+      "N12",
+      "N21",
+      "N13",
+      "N14",
+      "N15",
+      "N17",
+      "N16"
+    ],
+    "standalone_cases": [
+      "N18"
+    ],
+    "planned_source_calls_if_all_pass": 22,
+    "attempts_authorized": 1,
+    "native_executions": 0,
+    "operator": "metadata_capture_ff only after separate exact Root RUN",
+    "source_worktree_must_remain_frozen_during_attempt": true,
+    "Root_readiness": "Root independently read current96pins/old79exact/harness SOURCE-only inverse/currentpreparedcontrollerAST; no Source/SDK/client/service execution.",
+    "historical_metadata_label_qualification": "Actual f6ef Source fields/hashes/SOURCE literal, Plan10/H06 filenames and96pins are authoritative. Old H09-04/H09_05/descriptive0b915 strings are historical metadata, never an alternative source or waived control.",
+    "failure_policy": "First unexpectedfailure stops latercases/modes; retainoriginalstreams/APIreturns/monitorjournals/Sourcebeforeafter/fixturesettlement/exactUUIDcleanup/roleclose/ownedSTOP/freshOSempty. No retry, source patch or oracle waiver.",
+    "overall_release_CI": "FAIL: current G47OperationalBoundary parallelfirstopstest commit-time112/TransientTransactionError. Not waived or attributed to fixture/infra/flakiness. Localread-diagnostic matrix is independent, not release acceptance.",
+    "G47_first_failure": {
+      "run": 52419206555,
+      "job": 162150533911,
+      "case": "OperationalBoundaryTests.test_parallel_first_operations_share_one_owner_serialization_row",
+      "operator_first_report_sha256": "5cac09cb8dfe86762db636780f34d0b783eca64b435cf60f1ddb479d6bb38807",
+      "native_result": "359parentcases358PASS1FAIL;127subtestobservationsnotaddedasuniquetests.",
+      "cause": "Observedinheritedb293-exactoperationaltransactionpath; source/fixturecause remainsunlocalized."
+    },
+    "source_base_reconciliation": "Currentb293sevenstock/intentpaths exact; allpriorfeaturecode/testblobs retained. Pre-recordwhole-tree5c2equalpreviousactualCImerge; newf6efGateway271PASSusescurrentequivalentmergecdc663/tree78879, no per-caseJUnit claim.",
+    "production_changed": false,
+    "production_guard_App_provider_financial_stock_worker_memory_advertising_actions_authorized": false,
+    "quantity_cost_valuation_complete_inventory_acceptance": false,
+    "private_original_namespaces_and_raw_data_not_copied_to_Git": true,
+    "next_safe_action": "After this exact checkpoint is pushed/freshlyrefconfirmed/readback/logged, Root may send separate one-shot RUN for frozen CALL-H09-06-ATTEMPT-01.py under exact historical native interpreter. No production or G47 write is authorized. Preserve overallCIred and every prior failure; do not reuse oldCALL/service. If unexpectedfailurestopalllatercases/modes."
   }
 }
