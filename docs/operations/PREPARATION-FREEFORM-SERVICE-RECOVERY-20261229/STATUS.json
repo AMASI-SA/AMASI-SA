@@ -9,7 +9,7 @@
     "9daedc63ae8f112c5884a1b3140ab7c031259ce2",
     "37b02fd5abe635136506a219dcca1439600309de"
   ],
-  "state": "R4 exact-B CI accepted:34 successful checks,6 expected conditional skips;335 local tests passed. Native session and same-file recovery controls restored; shared publication window still held.",
+  "state": "R4 exact-B CI accepted and native pending controls restored; fresh original /app status confirms foreign2657 lease ACTIVE; authentic handoff still pending",
   "scope": "Resolve option-level free-form customization services, confirmed-abort assignment rejection and authoritative empty original snapshots; preserve all2657 stock logic",
   "changed_files": [
     ".github/workflows/review-completion-resumable.yml",
@@ -51,7 +51,7 @@
     "actor": "pilot13-restock-2657",
     "source": "4dbe0ed30bd177d7583eda94ef4a9772bada05b6",
     "runtime": "rg5-9a5fef179fb3aef00e3c4e86bd2a97e102247017c048f773fcfb32a0965568a4",
-    "state": "Owner reports one deployment started00:29Riyadh on2026-12-30; newer visible success/original verify3/inactive and explicit window handoff pending",
+    "state": "Fresh original guard status confirms ACTIVE lease belonging to pilot13-restock-2657; newer visible success/original verify3/inactive and Qoyod coordinated handoff still pending",
     "foreign_lease": "Coordination data only; never use or clear another owner's lease"
   },
   "native_state": "Existing isolated AVD cold-started without wipe/reinstall/data clear. Normal Android user unlock completed, original installed package101/1.0.86 launched, authenticated session restored. Reviewed stage shows persisted same-file resume and previous-file verification controls at the same bounds as before. No pending-request replay, replacement key, new file or assignment verification. Keep until own verified production release; verify original payload/receipt then.",
@@ -71,13 +71,13 @@
   "production_assignment_verified": false,
   "task_complete": false,
   "next_safe_actions": [
-    "Read current original shared-/app guard status only; preserve any foreign lease; require owner2657 newer success/original verify3/inactive and explicit Qoyod/coordinator processing-window handoff before production merge or /app change",
+    "Wait current2657 owner newer visible success/original verify3/inactive and explicit Qoyod/coordinator processing-window handoff. Fresh original status is active=true. Do not merge or change shared /app, publish, replay native attempt or clear foreign lease.",
     "After handoff refetch origin; ordinary merge/tree proof if governed base unchanged. If advanced preserve R4 and create a fresh immutable A/B pair",
     "Actual /app original guard inactive, tracked-clean fast-forward preserving unrelated files, configured adapter rehearsal before own prepare/prepublish",
     "One authorized publish; newer explicit visible success plus original verify3/inactive; only then original native same-file resume and actual receipt/unit/employee acceptance",
     "Explicit financial window handoff after our one release/native acceptance; financial publication approval separate; no lease during CI"
   ],
-  "updated_at": "2026-12-29T22:19:13.745Z",
+  "updated_at": "2026-12-29T22:31:14.643Z",
   "status_only": true,
   "deployment_forbidden": true,
   "source_branch": "codex/preparation-service-release-r4-20261230",
@@ -160,5 +160,20 @@
     "final_conclusion": "cancelled",
     "scope": "Only own obsolete source-A run; all exact-B and foreign runs preserved"
   },
-  "exact_B_CI_acceptance": true
+  "exact_B_CI_acceptance": true,
+  "current_original_guard_status": {
+    "observed_at_utc": "2026-12-29 22:31:14 UTC",
+    "method": "Original /app python -B scripts/production_release_guard.py status through an isolated Code browser terminal; compact JSON fields only",
+    "active": true,
+    "actor": "pilot13-restock-2657",
+    "protocol_version": 5,
+    "source_git_sha": "4dbe0ed30bd177d7583eda94ef4a9772bada05b6",
+    "deployment_git_sha": "8657995ec31d4a88ffa5ecc6c1547c5a2611be5d",
+    "release_id": "rg5-9a5fef179fb3aef00e3c4e86bd2a97e102247017c048f773fcfb32a0965568a4",
+    "prepared_at": "2026-12-29T21:28:58.894664+00:00",
+    "own_workspace_source_mutations": false,
+    "own_prepare_or_publish": false,
+    "foreign_lease_unchanged": true,
+    "temporary_browser_tab_closed": true
+  }
 }
