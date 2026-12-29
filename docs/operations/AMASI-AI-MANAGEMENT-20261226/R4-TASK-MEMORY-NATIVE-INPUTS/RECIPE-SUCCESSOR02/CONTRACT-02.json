@@ -1,0 +1,59 @@
+{
+  "state": "RECIPE_ONLY_SUCCESSOR02_NOT_RUN_ROOT_REVIEW_REQUIRED",
+  "actual_first_failure": {
+    "run": 52538727911,
+    "attempt": 1,
+    "head_prefix": "c1e87",
+    "retained_report_owner": "r11_port_after_guard",
+    "report_sha256": "f814263172f5cdb5d7ef8a03415136ff19b95487df58ecb7e17416d4eb40670e",
+    "original_artifact_sha256": "273158ee00499d4bce55b66586be4de91d83bb3e9523669323300bfada97332a",
+    "summary": "142 cases:136PASS/6FAIL/0ERROR/SKIP; six native margin parameter call failures at lazy import openpyxl before final margin assertions. These are retained environment recipe failures, not serializer SourceRED or missing-environment skip.",
+    "native_scope": "R11 original-data reports55 native-dependent PASS plus6 failed and81 other PASS; no new acceptance transferred to successor02",
+    "stdout_sha256": "9ee46f5ddafb5ca4575b47b5815062ed1681883185a3546d8407de56521e75f1"
+  },
+  "only_delta": {
+    "workflow": "Add one install line openpyxl==3.1.5 et_xmlfile==2.0.0",
+    "INPUTS": "Append exactly those two version_packages entries; unchanged driver automatically measures/requires them",
+    "source_of_versions": "Exact B backend/requirements.txt SHA a66c37b5f3a17c16433140e52858ebffdc09a5cf390f012765d6775cd4732b8c"
+  },
+  "unchanged": {
+    "driver": {
+      "bytes": 24976,
+      "sha256": "ec451d2004398e0b13eb42b20be166f6b511be1d0cdf17e44e5bdbd9a678e265"
+    },
+    "full_patch_sha256": "a92205b010f732037bab4ca89fc093a8893230ef443477346a7edce701b3705d",
+    "golden_sha256": "beea96a4f446eea11cf206afc3dff4a0af406effc5567085dd098dbff2589e65",
+    "source_B": "3b593eebec4aa0a82a02992320ff2f053967c40b",
+    "runtime_candidate_sha256": "cc4ab72fed2f666ca08de76f6eeaea157c52fa3bcbb995089260880ba5e5d515",
+    "guards": "All Source hashes,142 identities/61 conditional cases/426 phase reports/0FES requirement, native fixture bodies/oracles, URI/tenant/owner/release fences, Docker/resource/cleanup/timeout/optimization/one-shot semantics remain exact."
+  },
+  "import_graph": {
+    "entry": "_payment -> dashboard_payment_fees -> excel_parser:14 openpyxl, then payment_methods",
+    "followed_eager_local_modules": 33,
+    "also_checked_payment_local_imports": [
+      {
+        "line": 474,
+        "module": "dashboard_payment_fees"
+      },
+      {
+        "line": 475,
+        "module": "order_currency"
+      },
+      {
+        "line": 476,
+        "module": "operational_statement_payment"
+      }
+    ],
+    "external_roots": [
+      "bson",
+      "fastapi",
+      "openpyxl",
+      "pymongo"
+    ],
+    "obvious_additional_required_import_not_already_in_recipe_found": null,
+    "limit": "Static bounded eager graph and adjacent explicit imports only; no module import/install/run and no claim to every future lazy/dynamic import or function branch."
+  },
+  "inverse_proof": "Both changed files return to original01 exact bytes after reversing the one install line/two version entries. YAML all other fields and JSON all other fields equal; other three public files byte-exact.",
+  "execution": "NONE: no Source/SDK/native/service/test/generated driver/CI run, no Git writes or rerun/dispatch; original SourceB/failure/01 artifacts untouched.",
+  "authority": "Root/non-author must review these frozen bytes. Root alone may checkpoint and decide a new normal-push commit/run; preparation grants no run/publication/activation authority."
+}

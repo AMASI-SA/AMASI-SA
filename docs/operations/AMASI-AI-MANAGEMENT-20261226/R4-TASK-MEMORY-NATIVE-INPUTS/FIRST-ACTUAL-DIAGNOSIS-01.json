@@ -1,0 +1,64 @@
+{
+  "state": "FIRST_ACTUAL_CI_RECIPE_DEPENDENCY_FAILURE_ORIGINALS_RETAINED",
+  "run": {
+    "id": 52538727911,
+    "attempt": 1,
+    "event": "push",
+    "head_sha": "c1e87b1878482c4d93c26589ab23f1bca3521a09",
+    "branch": "codex/amasi-r4-task-memory-native-ci-20261229",
+    "conclusion": "failure",
+    "job": 162550649447,
+    "job_step6": "failure",
+    "cleanup_and_upload": "success",
+    "post_setup_python_step14": "skipped retained; not a testcase skip"
+  },
+  "artifact": {
+    "id": 18152715647,
+    "bytes": 223930,
+    "sha256": "273158ee00499d4bce55b66586be4de91d83bb3e9523669323300bfada97332a",
+    "CRC_members": 127,
+    "regular_hashes_readback": 127,
+    "original_unchanged": true
+  },
+  "result": {
+    "cases": 142,
+    "passed": 136,
+    "call_failed": 6,
+    "setup_pass": 142,
+    "teardown_pass": 142,
+    "errors": 0,
+    "skips": 0,
+    "native_dependent": {
+      "passed": 55,
+      "dependency_failed": 6
+    },
+    "other_mock_pure_cases_passed": 81
+  },
+  "cause": "ModuleNotFoundError: No module named 'openpyxl'",
+  "trace": "test_mezan_ai_team_runtime.py419 -> ads_order_cost_evidence.py702 _payment474 -> dashboard_payment_fees.py13 -> excel_parser.py14 import openpyxl",
+  "cleanup": {
+    "remaining_databases": [
+      "admin",
+      "config",
+      "local"
+    ],
+    "database_cleanup_error": null,
+    "container_cleanup_error": null,
+    "owned_ID_removed_and_absent": true,
+    "Python_guard_refusals": []
+  },
+  "origin_qualification": "Worker physical file hashes retained; automatic LOADED-SOURCE-BINDING/EXACT-CASE-VALIDATION/final-after-diff validators not reached after worker rc1, never counted PASS.",
+  "independent_original_report_sha256": "f814263172f5cdb5d7ef8a03415136ff19b95487df58ecb7e17416d4eb40670e",
+  "limits": [
+    "Prior81P61SKIP retained separately, not converted or summed into actual native acceptance",
+    "New23 public follow-link regression remains mongomock; actual81 other cases do not prove native follow-link",
+    "No Source/SDK/test/native/service/Code/guard execution or Git write by reviewer; original GitHub artifact/log/API reads only plus read-only local Git metadata attempts",
+    "Local old root-source.git could not resolve B/tree under GIT_NO_LAZY_FETCH; both128 streams retained as I/O/store qualification, not missing product path or Source failure. Root direct immutable requirements read is attributed to Root, not claimed independently read here.",
+    "Artifact direct fetch metadata connector rejected endpoint allowlist400; supported artifact list succeeded. Initial oversized node materializer rejected before execution and kernel-assets unavailable before execution; stdlib copied original downloaded fileref once. No successful GitHub payload downloaded twice.",
+    "Original logs are connector-decoded UTF8 and envelope retained; not independent raw HTTP byte provenance",
+    "All raw envelopes/signed artifact fileref and synthetic native traces remain PRIVATE_D_ONLY. No raw/credentials/provider/customer data copied to Git.",
+    "Result.outcome literal NOT_RUN is retained unchanged but not used as case-execution truth: original worker/XML prove142 actual calls,136P6F.",
+    "No CI rerun/fixture edits/skip normalization/production mutation/publication authority"
+  ],
+  "production_changed": false
+}

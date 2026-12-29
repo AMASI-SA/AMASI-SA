@@ -1,0 +1,38 @@
+{
+  "state": "ROOT_FULL_D_ORIGINAL_DATA_CUSTODY_PASS_INDEPENDENT_ACTUAL_REVIEW_PENDING",
+  "D_custody_receipt_sha256": "f671282a3afbb4a923fe7daa49c7dae662630209dc3f02c947d0ed58d1db16e8",
+  "transport": {
+    "bytes": 3411435,
+    "sha256": "1a5cd2b7a0c2bbb6353df39bd60aec73344d25e9d8b4821e5895af40c8cde800",
+    "CRC": 9,
+    "rows": 8
+  },
+  "original": {
+    "bytes": 4340109,
+    "sha256": "5ba54fabe7510614eda212c8a3589cc4fd071075004547f556ad084754c3b149",
+    "CRC": 5412,
+    "rows": 5411,
+    "manifest_sha256": "c4a784bcd206d6ecfb3fe50d399eacb92c9bc5a6ce86035133c6073c2825f860"
+  },
+  "Root_checks": "All outer9CRC/8hash rows, inner5412CRC/5411unique typed rows with exact set/length/SHA/mode, full5337 preserved-copy names/standard metadata/xattrs/all5136 bodies. Exact Source manifest and permanent consumed marker, original direct target0 and exporter0 with full raw stdout/stderr/RESULT. Journal10675 events and zero unused suffix. Exclusive D writes/fsync/physical readback; raw originals D-only.",
+  "original_target_exit": 0,
+  "original_parent_exit": 0,
+  "original_exporter_exit": 0,
+  "raw_journal_records": 10675,
+  "original_relocation_invocations": 1,
+  "original_exporter_invocations": 1,
+  "independent_actual_review": "Metadata agent reading the full original D packet; not yet accepted at this checkpoint.",
+  "limitations": [
+    "Transport bundler own OSexit is not separately raw-captured; final data closure is independently read here.",
+    "Original outer.EXIT proves parent wait, not independently captured outer own OSexit.",
+    "Directory actual sizes are not cross-filesystem equality. Current Main live body hashes/guard/currentspace/globalwriter/release acceptance not supplied by capture.",
+    "No additional artifact offload, staging, lease or publish acceptance from this receipt.",
+    "Full journal event correlation and all original gate outputs remain under independent review. No new serialized full Main-after body-hash cohort or global no-writer proof."
+  ],
+  "last_original_appfree": 39895040,
+  "Main_required_bytes": 40079360,
+  "sample_shortfall": 184320,
+  "next": "Finish independent original-data review; then fresh guard/capacity observation. No replay of successful target/exporter and no further metadata offload/staging/publish acceptance from this custody.",
+  "production_runtime_changed": false,
+  "own_old_cache_namespace_changed": true
+}

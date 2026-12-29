@@ -1,0 +1,67 @@
+{
+  "state": "ROOT_ACCEPTS_NARROW_DEPENDENCY_RECIPE02_DISTINCT_PUSH_ALLOWED_AFTER_THIS_REMOTE_READBACK_AND_LEDGER",
+  "branch": "codex/amasi-r4-task-memory-native-ci-20261229",
+  "CI_commit": "9e84513259f75c01f58f34dffe70264aa107e7c6",
+  "CI_tree": "8593b0e46065c2733a40509b6b978cc70dfdaf0f",
+  "sole_parent": "c1e87b1878482c4d93c26589ab23f1bca3521a09",
+  "changed_paths": [
+    ".github/workflows/r4-task-memory-native.yml",
+    "docs/operations/AMASI-AI-MANAGEMENT-20261226/R4-TASK-MEMORY-NATIVE-INPUTS/INPUTS.json"
+  ],
+  "public_inputs": [
+    {
+      "path": ".github/workflows/r4-task-memory-native.yml",
+      "bytes": 2969,
+      "sha256": "25c5ef50bbb3448c592307455e2b49f29787db8ad4d71420fc48e4e57cd9619a",
+      "old_sha256": "0358b0ad2bdde36ecb41f91b122e9d37f4e26975d84e53b98aaac448a5ac0acd",
+      "unchanged": false,
+      "git_blob": "27ae13d1b44a805e47fe392854a87c584785b69f"
+    },
+    {
+      "path": "scripts/ci_r4_task_memory_native.py",
+      "bytes": 24976,
+      "sha256": "ec451d2004398e0b13eb42b20be166f6b511be1d0cdf17e44e5bdbd9a678e265",
+      "old_sha256": "ec451d2004398e0b13eb42b20be166f6b511be1d0cdf17e44e5bdbd9a678e265",
+      "unchanged": true,
+      "git_blob": "b38bfa2c6f6d6861169c8f07dafdc56a00ec5f91"
+    },
+    {
+      "path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/R4-TASK-MEMORY-NATIVE-INPUTS/INPUTS.json",
+      "bytes": 4864,
+      "sha256": "7e5a2bf68bbf3655f0638b48c870eae8a097762bd65c33b2a387a10d714ab0fe",
+      "old_sha256": "7af487f71b366cfbf33bcbfbfaca17cd1c76311f09116800f19c52aedeaa1010",
+      "unchanged": false,
+      "git_blob": "c7f529ad4363f6f77e59ad42ae98fe50d21bbcc0"
+    },
+    {
+      "path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/R4-TASK-MEMORY-NATIVE-INPUTS/FULL-PATCH-01.patch",
+      "bytes": 13622,
+      "sha256": "a92205b010f732037bab4ca89fc093a8893230ef443477346a7edce701b3705d",
+      "old_sha256": "a92205b010f732037bab4ca89fc093a8893230ef443477346a7edce701b3705d",
+      "unchanged": true,
+      "git_blob": "57113b2c147b5799945592cc004d7f44138043f6"
+    },
+    {
+      "path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/R4-TASK-MEMORY-NATIVE-INPUTS/EXPECTED-CASES-01.json",
+      "bytes": 55798,
+      "sha256": "beea96a4f446eea11cf206afc3dff4a0af406effc5567085dd098dbff2589e65",
+      "old_sha256": "beea96a4f446eea11cf206afc3dff4a0af406effc5567085dd098dbff2589e65",
+      "unchanged": true,
+      "git_blob": "74c22c5756a85903e37792c2edbb865b36214fd6"
+    }
+  ],
+  "first_failure_report_sha256": "f814263172f5cdb5d7ef8a03415136ff19b95487df58ecb7e17416d4eb40670e",
+  "independent_static_peer_sha256": "ae6a70a1f6311d17b5f887b9e2adb440ec9aefcd93cb0634a1be06a203dd3666",
+  "Root_review": "Read entire original actual failure report and scoped peer, new workflow/INPUTS/contract/delta; independently compared all five frozen old/new bodies, byte-inversed both changed files, and verified exact B requirements. Only two existing dependencies added; original driver, fixtures,142 identities,426 phases and all isolation/cleanup/origin controls unchanged.",
+  "first_actual_outcome_retained": "run52538727911 attempt1 exact C1:136PASS6FAIL0ES. Six openpyxl import failures before final margin assertions; not product R4 RED.",
+  "next": "Durable Root checkpoint, remote exact readback and ledger first; then one normal push of this exact distinct CI commit. Preserve the new original result, no blind rerun.",
+  "limits": [
+    "Static recipe acceptance is not future GREEN.",
+    "Original61 native compatibility cases do not establish a new native follow-link regression; new follow-link remains mongomock.",
+    "No production/runtime integration, lease, publication or activation authority."
+  ],
+  "actual_new_runs": 0,
+  "production_changed": false,
+  "actual_first_failure": "FIRST-ACTUAL-DIAGNOSIS-01.json",
+  "authorization": "One normal push of exact local CI commit9e84513259f75c01f58f34dffe70264aa107e7c6 after Root remote/ref/exact-record/ledger readback. No workflow_dispatch or retry of C1; preserve next original result."
+}

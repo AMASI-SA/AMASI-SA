@@ -1,11 +1,18 @@
 {
-  "state": "FIRST_ACTUAL_CI_RUN_FAILURE_ORIGINAL_ARTIFACT_AND_DIAGNOSIS_PENDING_NO_RERUN",
+  "state": "RECIPE02_PREPARED_DISTINCT_CI_PUSH_PENDING",
   "acceptance": "PREPARATION-ACCEPTANCE-01.json",
   "CI_branch": "codex/amasi-r4-task-memory-native-ci-20261229",
   "CI_commit": "c1e87b1878482c4d93c26589ab23f1bca3521a09",
   "subject": "Independent immutable B plus exact accepted R4 two-file patch; no runtime integration.",
   "actual_run": 52538727911,
-  "next": "Save original artifact/CI logs privately, verify full raw XML/phases/origins/database cleanup, diagnose first failure before any proposed source/harness repair. No rerun merely to get green.",
+  "next": "Durable Root checkpoint, remote exact readback and ledger first; then one normal push of this exact distinct CI commit. Preserve the new original result, no blind rerun.",
   "production_changed": false,
-  "first_actual_record": "FIRST-ACTUAL-RUN-01.json"
+  "first_actual_record": "FIRST-ACTUAL-RUN-01.json",
+  "first_actual_diagnosis": "FIRST-ACTUAL-DIAGNOSIS-01.json",
+  "successor02": {
+    "CI_commit": "9e84513259f75c01f58f34dffe70264aa107e7c6",
+    "sole_parent": "c1e87b1878482c4d93c26589ab23f1bca3521a09",
+    "acceptance": "RECIPE-SUCCESSOR02/PREPARATION-ACCEPTANCE-02.json",
+    "new_runs": 0
+  }
 }

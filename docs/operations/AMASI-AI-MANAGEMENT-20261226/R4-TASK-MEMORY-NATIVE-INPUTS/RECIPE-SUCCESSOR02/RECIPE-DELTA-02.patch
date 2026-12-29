@@ -1,0 +1,23 @@
+--- a/.github/workflows/r4-task-memory-native.yml
++++ b/.github/workflows/r4-task-memory-native.yml
+@@ -38,6 +38,7 @@
+           python-multipart==0.0.31 cryptography==50.0.0
+           PyJWT==2.15.0 bcrypt==4.1.3 python-dotenv==1.2.2
+           pillow==13.0.0 openai==1.99.9 google-ads==33.0.0
++          openpyxl==3.1.5 et_xmlfile==2.0.0
+           pytest==9.0.3 pytest-asyncio==1.4.0 mongomock-motor==0.0.36 mongomock==4.3.0
+       - name: Apply exact R4 patch then capture both whole modules once
+         shell: bash
+--- a/docs/operations/AMASI-AI-MANAGEMENT-20261226/R4-TASK-MEMORY-NATIVE-INPUTS/INPUTS.json
++++ b/docs/operations/AMASI-AI-MANAGEMENT-20261226/R4-TASK-MEMORY-NATIVE-INPUTS/INPUTS.json
+@@ -103,7 +103,9 @@
+     "httpx": "0.28.1",
+     "python-dotenv": "1.2.2",
+     "mongomock-motor": "0.0.36",
+-    "mongomock": "4.3.0"
++    "mongomock": "4.3.0",
++    "openpyxl": "3.1.5",
++    "et_xmlfile": "2.0.0"
+   },
+   "previous_RED": "R4 original public consumer RED02 then same input GREEN; no reexecution in this preparation or new native RED prerequisite",
+   "reference_R2_run": 52488949567,

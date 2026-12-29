@@ -1,5 +1,5 @@
 {
-  "state": "ONE_ACTUAL_RELOCATION_TARGET_EXIT0_OBSERVED_ORIGINAL_D_CUSTODY_AND_PEER_PENDING",
+  "state": "ROOT_FULL_D_ORIGINAL_DATA_CUSTODY_PASS_INDEPENDENT_ACTUAL_REVIEW_PENDING",
   "decision": "PROBE-DECISION-01.json",
   "inputs": [
     {
@@ -21,7 +21,7 @@
   "fixture_runs": 1,
   "actual_relocation_runs": 1,
   "space_freed": null,
-  "next": "One fixed existing-original data export after pushed/read/logged decision and exact upload check. No relocation replay/offload/stager/release. D+actual peer acceptance next.",
+  "next": "Finish independent original-data review; then fresh guard/capacity observation. No replay of successful target/exporter and no further metadata offload/staging/publish acceptance from this custody.",
   "actual_acceptance": "PROBE-ACTUAL-ACCEPTANCE-01.json",
   "actual_relocation_authorization": "ACTUAL-RELOCATION-AUTHORIZATION-01.json",
   "actual_decision_sha256": "0c12dcf38a5306b0b25957e21bed4fe246d63d93505b0c061cd3524a8e0b7b49",
@@ -33,7 +33,8 @@
     "decision": "ORIGINAL-EXPORT-DECISION-01.json",
     "source": "CAPTURE-RELOCATION-ACTUAL-01.py",
     "source_sha256": "06202c36f9c07b32c4e051d6a96bddcbaf5eb7a8cc9189d57115fc4033b70c36",
-    "runs": 0,
+    "runs": 1,
     "Root_only": true
-  }
+  },
+  "D_custody_acceptance": "RELOCATION-D-CUSTODY-ACCEPTANCE-01.json"
 }
