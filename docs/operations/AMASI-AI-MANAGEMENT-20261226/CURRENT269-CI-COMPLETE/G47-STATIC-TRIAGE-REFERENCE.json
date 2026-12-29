@@ -1,0 +1,18 @@
+{
+  "state": "G47_STATIC_TRIAGE_AND_OFFICIAL_MOTOR_CONTROL_FLOW_CONFIRMED_NATIVE_NOT_RUN",
+  "original_private_report_sha256": "f081c442752c0117e48c5deae1bc1e814b9004c61b608e445356e549efd6d8b2",
+  "control_flow_proof_sha256": "7637ee5a476f34451a4746c98d5ddb849bc823660623ee9c68bb961b480030ca",
+  "observed_case_duration_seconds": 0.119,
+  "retry120s_exhaustion": "Not supported; cohort132.80s is not case duration.",
+  "confirmed_facts": [
+    "Manually called nested fixture setup/teardown does not execute inner registeredcleanupstack.",
+    "Events indexes initialized lazily by five requesthandlers; no dedicatedserverstartup path found, directparallelcase bypasseshandlers.",
+    "PinnedactualMotor3.7.1core asyncwithtransactioncontext commits on __aexit__; this implicitcommit lies outside the callback exception handler and before the later explicitcommit retryloop. CItrace matchesimplicitcommitpath, butCI SDKfilebytes are not retained."
+  ],
+  "official_source_review": "Root browsed upstreamMotor3.7.1core and its publicAPI. Samecontrolflow visible; API documents retry on transientcommiterror. No upstreambyteidentity or complete rootcause from version/trace alone.",
+  "official_source_url": "https://raw.githubusercontent.com/mongodb/motor/3.7.1/motor/core.py",
+  "official_API_url": "https://motor.readthedocs.io/en/3.7.1/api-asyncio/asyncio_motor_client_session.html",
+  "no_Source_or_library_patch_or_upgrade": true,
+  "native01": "UNUSED_HOLD: Rootdecision omitted python requiredCommon43 andstdlib_async_case requiredARM119. R11 boundedreviewongoing, noservice/source/SDK/native call.",
+  "next": "Finish nativeactualchainreview andmetadata-onlyRoot02schema correction; then peer/checkpoint/separateRUN fororiginalA/strictconditionalB. No hypothesized runtimefix or passingCI rootcause claim."
+}

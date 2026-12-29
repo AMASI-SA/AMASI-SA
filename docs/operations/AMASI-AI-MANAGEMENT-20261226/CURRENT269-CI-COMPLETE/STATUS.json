@@ -1,0 +1,15 @@
+{
+  "state": "CURRENT269_CI13_GREEN_H07_NATIVE21_PEER_PASS_G47_NATIVE_PREP_HOLD_SCHEMA",
+  "source": "269726d527d1071fd1a9b53f829796db2d06ce18",
+  "tree": "528a56fa2fe9b8504349a6826462dc053c287d43",
+  "parent": "f6ef40f667ae7c7a5a42a5a8f442e6ba4d620df1",
+  "branch": "codex/amasi-ci-balance-timeout-f6ef",
+  "PR": 2632,
+  "draft": true,
+  "CI": "13originalworkflowSUCCESS attempt1;26checkSUCCESS6SKIP. Exactsource/equivalentmerge and backendproof qualified.",
+  "H07": "Exactparentf6eflocal21PASS22Sourcecalls independentlyclosedc835; childbackendbyteequal, no wholeSourceNativeexecution transfer.",
+  "G47_native": "PreparedoriginalA+conditionalB only; Root01decision/callerunusedHOLDmissingmetadatafields, no service/client/Source/native execution.",
+  "SDK": "SDK02FAILpreserved, no03; futurebaselineactualH07measuredcore+runtimeequality.",
+  "publication": "No new Bintent/merge/rehearsal/lease/publish or ownerpublishauthorization. Current greenCI alone not fullreleaseacceptance.",
+  "next_safe_action": "Finish nativeactualchainreview andmetadata-onlyRoot02schema correction; then peer/checkpoint/separateRUN fororiginalA/strictconditionalB. No hypothesized runtimefix or passingCI rootcause claim."
+}

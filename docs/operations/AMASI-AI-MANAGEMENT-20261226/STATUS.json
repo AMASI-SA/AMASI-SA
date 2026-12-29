@@ -146,10 +146,10 @@
     "Net profit, valuation, productionPERF1 under2s, hardSAR15000 delivery cap and continuous ChatGPT execution remain uncertified.",
     "New B095 publication/merge and worker/ad/owner-plan activation are not authorized."
   ],
-  "next_safe_action": "Continue original269CIcapture without rerun/cancel; finishfrozenG47nativeactualinputs/controller/Rootdecision review andremotecheckpoint beforeseparateone-shot nativeauthority. SDK02remainsFAIL; no03.",
+  "next_safe_action": "Finish nativeactualchainreview andmetadata-onlyRoot02schema correction; then peer/checkpoint/separateRUN fororiginalA/strictconditionalB. No hypothesized runtimefix or passingCI rootcause claim.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2607",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
-  "last_remote_checkpoint": "0fad6028e0c4bcfd78f29628fc8edb38ed49bf7f",
+  "last_remote_checkpoint": "dd9047df48b6d03505d8a69b0f78fb7c8b3e21a1",
   "production_advance_cc98": {
     "pull_request": 2569,
     "source": "verified pre-cutover Salla availability and current physical classification/opening receipt/consumed history",
@@ -2107,7 +2107,7 @@
     "waiting_Qoyod_and_inventory": "No longer blocked by this lease; their owners must follow original protocol and existing approvals",
     "next": "Do not prepare another lease or republish for this closure. Preserve all original evidence; permit waiting releases. Reconcile R2/R3/R4 with fresh origin after their production advances. Ordinary native report/export financial acceptance remains pending a fully verified running release; read-only financial tool discovery can be checked separately."
   },
-  "last_updated_utc": "2026-12-29T02:09:13.275135+00:00",
+  "last_updated_utc": "2026-12-29T02:34:50.015111+00:00",
   "R1_authenticated_tools8_surface": {
     "document": "R1-AUTHENTICATED-TOOLS8-SURFACE.json",
     "called": 8,
@@ -3005,8 +3005,8 @@
     "independent_review": "5460aa7cef8c350954fb60c841eea1fffda39ac0",
     "original_final_CI_evidence": "2114a9db5de67c958f1462f4272602d361ce8b51"
   },
-  "checkpoint_parent_sha": "0fad6028e0c4bcfd78f29628fc8edb38ed49bf7f",
-  "checkpoint_recorded_utc": "2026-12-29T02:09:13.275135+00:00",
+  "checkpoint_parent_sha": "dd9047df48b6d03505d8a69b0f78fb7c8b3e21a1",
+  "checkpoint_recorded_utc": "2026-12-29T02:34:50.015111+00:00",
   "executive_capacity_followup": {
     "source": "6317feb5c46f9bfd6d1afc054b1c5a6be7ed9629",
     "evidence_commit": "effddb04bd09797548bbe2387197bab2b6dc4c6c",
@@ -8105,42 +8105,19 @@
     "next_safe_action": "Finish independent actual code review/source commit, then combine source with verified81f09 before fresh native source/plan/unused namespace/pins/Rootdecision/peer/checkpoint/RUN. Preserve all old79input pins/oracles; no existingservice reuse or oldCALL02 retry."
   },
   "unified_next_source": {
-    "state": "H07_FULL21_INDEPENDENT_PASS_NEW269_DRAFT_CI_RUNNING_G47_DIAGNOSTIC_PREP",
+    "state": "CURRENT269_CI13_GREEN_H07_NATIVE21_PEER_PASS_G47_NATIVE_PREP_HOLD_SCHEMA",
     "source": "269726d527d1071fd1a9b53f829796db2d06ce18",
     "tree": "528a56fa2fe9b8504349a6826462dc053c287d43",
     "parent": "f6ef40f667ae7c7a5a42a5a8f442e6ba4d620df1",
     "branch": "codex/amasi-ci-balance-timeout-f6ef",
     "PR": 2632,
     "draft": true,
-    "superseded_PR2631": "Closedunmerged, sourcebranchf6efpreserved.",
-    "production_base_fresh_before_PR": "b293572365c639a25c9574e8ea145c36cecb658a",
-    "actual_CI_merge": "b915e6f0da9b286ad9672fab049f81dbeb3bb980",
-    "merge_parents": [
-      "b293572365c639a25c9574e8ea145c36cecb658a",
-      "269726d527d1071fd1a9b53f829796db2d06ce18"
-    ],
-    "merge_tree_equivalent_to_source": true,
-    "backend_tree_equals_parent_f6ef": "420b72a7258cf9d821b0ac41f6a75c67e5792ec0",
-    "H07": "Exactparentf6ef21PASS/22Sourcecalls nowindependentfullpacketPASS; childbackendunchanged, fullchildCIstillpending.",
-    "current269_CI_observed_snapshot": {
-      "workflow_total": 13,
-      "success": 9,
-      "running": 4,
-      "failure_observed": 0,
-      "all_attempt": 1,
-      "G47_run": 52429480795,
-      "G47_job": 162185124452,
-      "G47_current": "SUCCESS:doesnotresolveoriginalf6ef112causeorwaiveitsrecord",
-      "Balance45m_run": 52429480806,
-      "Balance_backend_job": 162185125294,
-      "Balance_current": "RUNNING; completionnotyetproven"
-    },
-    "why_new_PR_now": "Verify theindependent45mBalancewindowinparallelwithG47localdiagnosticpreparation. SourcechangedfieldmeansneworiginalCI,notmanualworkflowrerun.",
-    "G47_native_prep": "FrozenDexportf6ef3998files exactGitblob+SHA; preferactualexportandimmutablef6efobjectSourcegatesratherthanunusedCHEAD. C_sourceworktree stillf6ef;269hasseparatecheckout. OriginalA+strictconditionalB, noG47nativeRUNyet.",
-    "SDK02": "SDK02_SINGLE_CAPTURE_FAILED_AT_IMPORT_ALLOWLIST_NO_RETRY",
-    "SDK_baseline": "ROOT_SELECTED_REUSE_OF_ACTUAL_H07_MEASURED_CORE_SDK_BASELINE",
-    "no_current_source_CI_or_release_acceptance": true,
-    "next_safe_action": "Continue original269CIcapture without rerun/cancel; finishfrozenG47nativeactualinputs/controller/Rootdecision review andremotecheckpoint beforeseparateone-shot nativeauthority. SDK02remainsFAIL; no03."
+    "CI": "13originalworkflowSUCCESS attempt1;26checkSUCCESS6SKIP. Exactsource/equivalentmerge and backendproof qualified.",
+    "H07": "Exactparentf6eflocal21PASS22Sourcecalls independentlyclosedc835; childbackendbyteequal, no wholeSourceNativeexecution transfer.",
+    "G47_native": "PreparedoriginalA+conditionalB only; Root01decision/callerunusedHOLDmissingmetadatafields, no service/client/Source/native execution.",
+    "SDK": "SDK02FAILpreserved, no03; futurebaselineactualH07measuredcore+runtimeequality.",
+    "publication": "No new Bintent/merge/rehearsal/lease/publish or ownerpublishauthorization. Current greenCI alone not fullreleaseacceptance.",
+    "next_safe_action": "Finish nativeactualchainreview andmetadata-onlyRoot02schema correction; then peer/checkpoint/separateRUN fororiginalA/strictconditionalB. No hypothesized runtimefix or passingCI rootcause claim."
   },
   "H09_06_local_start_commitment": {
     "state": "ROOT_H06_ONE_LOCAL_SYNTHETIC_DIAGNOSTIC_AUTHORIZED_FINAL_PEER_CLOSED_NOT_RUN",
@@ -8688,5 +8665,82 @@
     "native_baseline_use": "Bind actualH07artifact/privateoriginalhistory and corefiles as futureG47expectedbaseline, then compare current actualmodule/file/callable/version measurements again beforeeachrole. NotSDK02guardPASS, notG47Sourceclosure/fresh-import/cacheexclusivity or hostile-native sandbox proof.",
     "probe_static_addendum": "Separate later ModuleSpec lookupfound_winregNone withoutimport andwinregbuilt-in. Trusted pool_shared.py469–471 has optionalfallback;483+mayreadWindowsTCPkeepaliveregistryatimport. This isnotanSDK02runtimeobservation andno generalno-OS-query claim. Nativecommonhasnogenericimportallowlist toremove; nopolicyrelaxation or03 created.",
     "new_native_authority": false
+  },
+  "current269_CI_complete": {
+    "state": "CURRENT269_ORIGINAL_CI_ALL13_SUCCESS_NO_RELEASE_APPROVAL",
+    "recorded_utc": "2026-12-29T02:34:50.015111+00:00",
+    "source": "269726d527d1071fd1a9b53f829796db2d06ce18",
+    "tree": "528a56fa2fe9b8504349a6826462dc053c287d43",
+    "parent": "f6ef40f667ae7c7a5a42a5a8f442e6ba4d620df1",
+    "PR": 2632,
+    "draft": true,
+    "branch": "codex/amasi-ci-balance-timeout-f6ef",
+    "base": "b293572365c639a25c9574e8ea145c36cecb658a",
+    "merge": "b915e6f0da9b286ad9672fab049f81dbeb3bb980",
+    "merge_tree_equal_source": true,
+    "backend_oid_same_as_f6ef": "420b72a7258cf9d821b0ac41f6a75c67e5792ec0",
+    "workflow_counts": {
+      "success": 13,
+      "all_attempt1": true,
+      "failure": 0,
+      "incomplete": 0
+    },
+    "job_counts": {
+      "success": 25,
+      "skipped": 6,
+      "total": 31,
+      "failed_steps": 0
+    },
+    "check_counts": {
+      "success": 26,
+      "skipped": 6,
+      "total": 32,
+      "incomplete": 0
+    },
+    "original_report_sha256": "cae3a1ce22a375c6eeee5e90b0d33ce1f2599ae73e0bff0b703bcbb6f925e7ee",
+    "public_RAW": {
+      "bytes": 13571,
+      "CRC_entries": 7,
+      "hash_rows": 6,
+      "sha256": "d1d357f26cdec2b7dcb9cbeb3e8d1dc7266b78f536f906d74b11152e8bfdf2f7"
+    },
+    "private_RAW_NEVER_GIT": {
+      "bytes": 6155632,
+      "CRC_entries": 148,
+      "hash_rows": 147,
+      "sha256": "786bc2282250a8da88bd0a5d33d2a71aebbe7e6d35745ccf8a39b070912a1a1e"
+    },
+    "original_logs": 25,
+    "original_API_digest_verified_ZIPs": 16,
+    "actual_checkout_observations": {
+      "literal269": 14,
+      "equivalent_merge_b915": 11
+    },
+    "XML_qualification": "13overlappingcohorts/20518rawtestcaseentries/0FES; not unique or additive cases.",
+    "Balance": "Actualbackend16m58s, less than former25m limit.45m field verified; no causal claim timeout increase caused thispass. Historical25mtimeout annotation remains true.",
+    "G47": "CurrentoriginalgateSUCCESS onunchangedbackend; historicalf6efcase0.119s implicitcommit112 remainsunlocalized. No blindrerun or sourcefix inferred.",
+    "Root_fresh_API_readback": "All13workflowruns completedSUCCESS atattempt1;32checks26SUCCESS6SKIP independentlyread byRoot.",
+    "independent_complete_packet_review": "Sharedagent inprogress; no source/releaseapproval fromcollector.",
+    "candidate": "Artifact18105003838 INPUT_ONLY, currentSource269/runtimeidprefixrg5-6fb1efe4; no loader/build/rehearsal run underthischeckpoint.",
+    "production_changed": false,
+    "no_CI_rerun_dispatch_cancel": true
+  },
+  "G47_static_triage": {
+    "state": "G47_STATIC_TRIAGE_AND_OFFICIAL_MOTOR_CONTROL_FLOW_CONFIRMED_NATIVE_NOT_RUN",
+    "original_private_report_sha256": "f081c442752c0117e48c5deae1bc1e814b9004c61b608e445356e549efd6d8b2",
+    "control_flow_proof_sha256": "7637ee5a476f34451a4746c98d5ddb849bc823660623ee9c68bb961b480030ca",
+    "observed_case_duration_seconds": 0.119,
+    "retry120s_exhaustion": "Not supported; cohort132.80s is not case duration.",
+    "confirmed_facts": [
+      "Manually called nested fixture setup/teardown does not execute inner registeredcleanupstack.",
+      "Events indexes initialized lazily by five requesthandlers; no dedicatedserverstartup path found, directparallelcase bypasseshandlers.",
+      "PinnedactualMotor3.7.1core asyncwithtransactioncontext commits on __aexit__; this implicitcommit lies outside the callback exception handler and before the later explicitcommit retryloop. CItrace matchesimplicitcommitpath, butCI SDKfilebytes are not retained."
+    ],
+    "official_source_review": "Root browsed upstreamMotor3.7.1core and its publicAPI. Samecontrolflow visible; API documents retry on transientcommiterror. No upstreambyteidentity or complete rootcause from version/trace alone.",
+    "official_source_url": "https://raw.githubusercontent.com/mongodb/motor/3.7.1/motor/core.py",
+    "official_API_url": "https://motor.readthedocs.io/en/3.7.1/api-asyncio/asyncio_motor_client_session.html",
+    "no_Source_or_library_patch_or_upgrade": true,
+    "native01": "UNUSED_HOLD: Rootdecision omitted python requiredCommon43 andstdlib_async_case requiredARM119. R11 boundedreviewongoing, noservice/source/SDK/native call.",
+    "next": "Finish nativeactualchainreview andmetadata-onlyRoot02schema correction; then peer/checkpoint/separateRUN fororiginalA/strictconditionalB. No hypothesized runtimefix or passingCI rootcause claim."
   }
 }

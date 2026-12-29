@@ -1,0 +1,59 @@
+{
+  "state": "CURRENT269_ORIGINAL_CI_ALL13_SUCCESS_NO_RELEASE_APPROVAL",
+  "recorded_utc": "2026-12-29T02:34:50.015111+00:00",
+  "source": "269726d527d1071fd1a9b53f829796db2d06ce18",
+  "tree": "528a56fa2fe9b8504349a6826462dc053c287d43",
+  "parent": "f6ef40f667ae7c7a5a42a5a8f442e6ba4d620df1",
+  "PR": 2632,
+  "draft": true,
+  "branch": "codex/amasi-ci-balance-timeout-f6ef",
+  "base": "b293572365c639a25c9574e8ea145c36cecb658a",
+  "merge": "b915e6f0da9b286ad9672fab049f81dbeb3bb980",
+  "merge_tree_equal_source": true,
+  "backend_oid_same_as_f6ef": "420b72a7258cf9d821b0ac41f6a75c67e5792ec0",
+  "workflow_counts": {
+    "success": 13,
+    "all_attempt1": true,
+    "failure": 0,
+    "incomplete": 0
+  },
+  "job_counts": {
+    "success": 25,
+    "skipped": 6,
+    "total": 31,
+    "failed_steps": 0
+  },
+  "check_counts": {
+    "success": 26,
+    "skipped": 6,
+    "total": 32,
+    "incomplete": 0
+  },
+  "original_report_sha256": "cae3a1ce22a375c6eeee5e90b0d33ce1f2599ae73e0bff0b703bcbb6f925e7ee",
+  "public_RAW": {
+    "bytes": 13571,
+    "CRC_entries": 7,
+    "hash_rows": 6,
+    "sha256": "d1d357f26cdec2b7dcb9cbeb3e8d1dc7266b78f536f906d74b11152e8bfdf2f7"
+  },
+  "private_RAW_NEVER_GIT": {
+    "bytes": 6155632,
+    "CRC_entries": 148,
+    "hash_rows": 147,
+    "sha256": "786bc2282250a8da88bd0a5d33d2a71aebbe7e6d35745ccf8a39b070912a1a1e"
+  },
+  "original_logs": 25,
+  "original_API_digest_verified_ZIPs": 16,
+  "actual_checkout_observations": {
+    "literal269": 14,
+    "equivalent_merge_b915": 11
+  },
+  "XML_qualification": "13overlappingcohorts/20518rawtestcaseentries/0FES; not unique or additive cases.",
+  "Balance": "Actualbackend16m58s, less than former25m limit.45m field verified; no causal claim timeout increase caused thispass. Historical25mtimeout annotation remains true.",
+  "G47": "CurrentoriginalgateSUCCESS onunchangedbackend; historicalf6efcase0.119s implicitcommit112 remainsunlocalized. No blindrerun or sourcefix inferred.",
+  "Root_fresh_API_readback": "All13workflowruns completedSUCCESS atattempt1;32checks26SUCCESS6SKIP independentlyread byRoot.",
+  "independent_complete_packet_review": "Sharedagent inprogress; no source/releaseapproval fromcollector.",
+  "candidate": "Artifact18105003838 INPUT_ONLY, currentSource269/runtimeidprefixrg5-6fb1efe4; no loader/build/rehearsal run underthischeckpoint.",
+  "production_changed": false,
+  "no_CI_rerun_dispatch_cancel": true
+}
