@@ -1,0 +1,23 @@
+{
+  "state": "WIP_SOURCE_TIMEOUT_FIX_COMMITTED_PUSHED_REMOTE_READBACK_PENDING",
+  "HEAD": "269726d527d1071fd1a9b53f829796db2d06ce18",
+  "tree": "528a56fa2fe9b8504349a6826462dc053c287d43",
+  "parent": "f6ef40f667ae7c7a5a42a5a8f442e6ba4d620df1",
+  "branch": "codex/amasi-ci-balance-timeout-f6ef",
+  "changed_paths": [
+    ".github/workflows/operational-balance-web.yml",
+    "docs/operations/AMASI-AI-MANAGEMENT-20261226/CI-BALANCE-TIMEOUT-20261229/STATUS.json"
+  ],
+  "runtime_and_tests_changed": false,
+  "original_workflow_inverse_and_whole_YAML_verified": true,
+  "PR_created": false,
+  "workflow_dispatch_or_rerun_requested": false,
+  "production_changed": false,
+  "overall_G47_blocker": "Still unresolved; no waiver",
+  "utc": "2026-12-29T01:39:12.580753+00:00",
+  "remote_ref_freshly_confirmed": true,
+  "full_workflow_readback_blob": "3622dd882f99624058881e17c3347890e8be9afe",
+  "task_status_readback_blob": "3e59568aa686fd32f179822b68c44958a81564a2",
+  "ledger_comment": 8170715968,
+  "scope_qualification": "Only timeoutfield and taskstatus changed after parentf6ef. H07 native evidence names exactparent; no full childCI/45mcompletion implied."
+}

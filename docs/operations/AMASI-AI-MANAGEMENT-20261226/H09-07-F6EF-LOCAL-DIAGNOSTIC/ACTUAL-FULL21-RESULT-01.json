@@ -1,0 +1,79 @@
+{
+  "state": "H07_LOCAL_SYNTHETIC_FULL21_PASS_ORIGINAL_CUSTODY_CLOSED_INDEPENDENT_FULL_REVIEW_PENDING",
+  "recorded_utc": "2026-12-29T01:42:58.945452+00:00",
+  "original_report_sha256": "23e7d27551781544039b10e8f19570d3386625a21be11777d9f2793cba8cbfa1",
+  "original_manifest_sha256": "b86407b1880228ee1bdff94bedb2941c15d11b7de25dc9a34b9f890c31f11b0c",
+  "private_RAW": {
+    "bytes": 1071920,
+    "CRC_entries": 475,
+    "content_hash_rows": 474,
+    "sha256": "b44d980eeb641f47f566b7f77cb04c1e552047ae85a47f2e20c726453fb38604"
+  },
+  "Root_independent_original_case_and_STOP_review": {
+    "state": "ROOT_H07_ORIGINAL_CASES_AND_OWNED_STOP_RECEIPTS_REVIEWED",
+    "source": "f6ef40f667ae7c7a5a42a5a8f442e6ba4d620df1",
+    "tree": "78879b9089f13d9c6f094d360401cfe959c9b71a",
+    "PASS": 21,
+    "FAIL": 0,
+    "NOT_RUN": 0,
+    "source_calls": 22,
+    "modes": [
+      {
+        "mode": "replica",
+        "PASS": 20,
+        "FAIL": 0,
+        "source_calls": 20,
+        "original_STOP_sha256": "c12890e5818686c1b0d11ff9c68f63adff96859fbba8d52526dc69fb8a3eb411",
+        "original_STOP_and_fresh_OS_empty": true,
+        "source_constructors_and_business_write_APIs": 0,
+        "maxlive": 1,
+        "native_result_sha256": "d268e314b6500c562ec91cc16c1d15a4c0c1be1921974c9ed56d85453cf3c768"
+      },
+      {
+        "mode": "standalone",
+        "PASS": 1,
+        "FAIL": 0,
+        "source_calls": 2,
+        "original_STOP_sha256": "18e3fd6672541015ce8831aeea08c2115ad8e46c727592bca608d1f166d616cd",
+        "original_STOP_and_fresh_OS_empty": true,
+        "source_constructors_and_business_write_APIs": 0,
+        "maxlive": 1,
+        "native_result_sha256": "3cdd03f5cac9a56c421ab4e5948765e6f92204d862e95d956af3facdbfc11e9d"
+      }
+    ],
+    "N19": "PASS on fixed currentSourcef6ef",
+    "Source_after_clean": true,
+    "scope": "Local synthetic read diagnostic only. Original case results and STOP/OS receipts independently read; full wire/SDK/source-origin/custody review retained separately. Not actual quantity/cost/valuation/fullinventory/latency/production acceptance.",
+    "overall_CI": "G47FAIL and Balance25mtimeout remain unresolved, no releasewaiver",
+    "utc": "2026-12-29T01:35:04.703712+00:00"
+  },
+  "author_additional_original_observations": {
+    "per_mode": {
+      "loaded_code_files": 24,
+      "executed_code_files": 24,
+      "raw_LF_Git_witnesses": 48
+    },
+    "replica_wire": {
+      "events": 2126,
+      "start": 1063,
+      "success": 1063
+    },
+    "standalone_wire": {
+      "events": 150,
+      "start": 75,
+      "success": 73,
+      "expected_code20_failures": 2
+    },
+    "correlation": "Exact startSequence/case/phase/role/connection/name, no overlap/orphan/pending; independent fullpacket review pending.",
+    "native_coordinators": 5,
+    "coordinator_settlement": "Triggered callbacks/futures settled with no coordinator errors.",
+    "N19": "PASS: actual native MQL precondition/types and Source API return retained. Full decoded Mongo body NOT_RETAINED; no reconstruction or completeness inference.",
+    "N20_N21": "Decoded replies and checksum retained privately."
+  },
+  "previous_failures_kept": true,
+  "postrun_reader_qualification": "Two author postrun metadata readers had schema errors, retained separately. No Subject rerun or new acquisition.",
+  "raw_fixture_namespace_session_command_and_business_payloads_not_copied_to_Git": true,
+  "production_changed": false,
+  "quantity_cost_valuation_complete_inventory_latency_or_release_acceptance": false,
+  "next": "Independent fullactual H07review underway; continue separately reviewed G47SDK02 zero-clientcapture preparation. No G47 service/native authority yet."
+}
