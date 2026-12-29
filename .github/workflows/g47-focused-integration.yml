@@ -30,6 +30,7 @@ jobs:
     timeout-minutes: 25
     env:
       MZ2_TEST_MONGO_URI: mongodb://127.0.0.1:27018/?replicaSet=g47test
+      OPERATIONAL_TEST_MONGO_URI: mongodb://127.0.0.1:27018/?replicaSet=g47test
       MZ2_TEST_STANDALONE_URI: mongodb://127.0.0.1:27019/?directConnection=true
       PYTHONDONTWRITEBYTECODE: "1"
     defaults:
