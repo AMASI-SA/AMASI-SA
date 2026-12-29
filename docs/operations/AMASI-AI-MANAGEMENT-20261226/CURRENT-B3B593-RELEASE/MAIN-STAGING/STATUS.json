@@ -1,5 +1,5 @@
 {
-  "state": "STAGER02_QUALIFIED_STATIC_READY_UNRUN_OWNER_D_SPACE_NATIVE_FS_REQUIRED",
+  "state": "STAGER02_STATIC_AND_ACTUAL_FS_QUALIFIED_MAIN_UNRUN_OWNER_D_SPACE_REQUIRED",
   "A": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
   "B": "3b593eebec4aa0a82a02992320ff2f053967c40b",
   "PR": 2637,
@@ -35,14 +35,17 @@
     "required_free_at4KiB": 40079360,
     "old_point_in_time_free": 35217408,
     "old_snapshot_fits": false,
-    "no_gate_lowering_or_cleanup": true
+    "no_gate_lowering_or_cleanup": true,
+    "latest_archived_app_free_bytes": 27267072,
+    "latest_archived_snapshot_fits": false
   },
   "execution": {
-    "uploaded": false,
+    "uploaded": true,
     "execute_invocations": 0,
     "owner_answer_received": false,
     "actual_D": null,
     "original_materialize_verify_prepare": "NOT_RUN"
   },
-  "next_safe_action": "Independently review a tiny actual Linux FS-only probe on owned/tmp fixtures for renameat2/extraction/modes, with original Main inactive/J gate before any rehearsal/upload. No main/preflight/execute by probe. Owner approval+normalmergeD/fresh Main+source+space gates and original downstream APIs remain mandatory."
+  "next_safe_action": "Owner2637 answer and actual normalmergeD required. Fresh original Main/source/guard/space gates before any Main staging. FS acceptance does not satisfy Main40,079,360B policy; preserve originals and do not lower policy.",
+  "actual_FS_acceptance": "FS-PROBE-ACTUAL-ACCEPTANCE-01.json"
 }

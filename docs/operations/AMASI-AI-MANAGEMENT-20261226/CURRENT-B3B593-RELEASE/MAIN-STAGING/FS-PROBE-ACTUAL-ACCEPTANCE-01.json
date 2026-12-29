@@ -1,0 +1,41 @@
+{
+  "state": "QUALIFIED_ACTUAL_LINUX_FS_PROBE_ACCEPTED_NOT_MAIN_ADOPTION",
+  "independent_report_sha256": "50b06ac8ca5114c7b1945bc5c2fc7ef6687558c3eba54400eddc47bc32512f3f",
+  "probe_sha256": "25b01d125b9a85c71505cf9cc792d5b07bb7393b14eaab69aa66eba4dd1001e9",
+  "stager02_sha256": "09b1cb479d7516560eb504240f827275fdedf8dc3f43b51737c9fc59421783c9",
+  "original_execution": {
+    "invocations": 1,
+    "child_exit": 0,
+    "passed": 7,
+    "failed": 0,
+    "not_run": 0,
+    "forbidden_attempts": 0,
+    "stderr_bytes": 0
+  },
+  "original_packet": {
+    "bytes": 53537,
+    "manifest_rows_hash_size_mode": 59,
+    "members_crc": 60,
+    "sha256": "1ffca35ad9261ab6bb644cea36cf14beac7c07974fcce9c8be2f7513cb377827"
+  },
+  "independent_content_comparison": {
+    "adopted_files": 395,
+    "bytes": 12403210,
+    "all_path_size_mode_hash_equal_recomputed_nativeTAR": true,
+    "native_directory_modes": 6,
+    "all_fixture_directory_modes": 47,
+    "other_synthetic_files": 20,
+    "post_exit_record_identities": 462,
+    "tracked_intent_extracted": false
+  },
+  "original_Main_controls": "Before-upload9/start9/post6 original commands all0; five original status streams exactly activefalse, exact J/prod/trackedclean/freshorigin before/start/post. Pinned guard68995/4e56 status978-990 independently read.",
+  "caller_qualification": "Root wrappers used wrong optional incomplete_publication name. Correct original activefalse objects independently inspected show no lease and no incomplete directory; no general correct-wrapper guarantee. Future callers explicitly check incomplete_lease_directory.",
+  "identity_qualification": "Original exact code asserts before/after identity equality and12-event adoption order; numeric pre-move snapshots are not separately serialized. Independent comparison covers retained post-exit fingerprints/identities versus originalTAR, not a separate numeric pre/post comparison or live installed-body rehash.",
+  "boundaries": [
+    "Owned/tmp fixture adoption only; real renameat2/fsync/extraction, no Main targets or stager.main/preflight execution.",
+    "ctypes rename bounded by reviewed code/args, not syscall-wide isolation. No race-free O_NOFOLLOW, hostile writer or power-loss claim.",
+    "No Main appspace/newD/materialize/prepare/lease/publication or business/activation acceptance."
+  ],
+  "owner2637_answer_received": false,
+  "production_changed": false
+}

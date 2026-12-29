@@ -1,0 +1,18 @@
+{
+  "state": "ACTUAL_CI_RUN_COMPLETED_SUCCESS_METADATA_ONLY_RAW_AND_PEER_ACCEPTANCE_PENDING",
+  "run_id": 52488949567,
+  "attempt": 1,
+  "workflow_id": 472741559,
+  "head": "21761fa15acc70e20c567fb40c9b4614f8402f3d",
+  "branch": "codex/amasi-r2-snap-native501-ci-20261229",
+  "event": "push",
+  "URL": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52488949567",
+  "governed_trigger_checkpoint": "21761fa15acc70e20c567fb40c9b4614f8402f3d",
+  "governed_trigger_ledger": 8180568234,
+  "subject_B": "3b593eebec4aa0a82a02992320ff2f053967c40b",
+  "same6_reviewed_files_workflow_driver": true,
+  "actual_test_results": "NOT_ACCEPTED_FROM_METADATA; Meta collecting original logs/XML/source/guard/cleanup packet, Shared independent reviewer.",
+  "original_absent_first_trigger_cause": "NOT_ESTABLISHED; later started after distinct marker event, no causal reconstruction.",
+  "owner2637_answer_received": false,
+  "production_changed": false
+}
