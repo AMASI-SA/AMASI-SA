@@ -14,7 +14,7 @@ from uuid import uuid4
 import httpx
 import pytest
 import pytest_asyncio
-from fastapi import FastAPI, Header, Request
+from fastapi import FastAPI, Header, HTTPException, Request
 from motor.motor_asyncio import AsyncIOMotorClient
 
 import preparation_assignment_v2 as assignment
@@ -218,6 +218,78 @@ async def test_explicit_defer_remains_waiting_and_does_not_dispatch(db):
             Path(path).write_text(json.dumps(sample, ensure_ascii=False, indent=2))
 
 
+async def seed_stock_name_service(db, *, value_id="__option__", linked=True):
+    await seed(db)
+    await db[PRODUCT_RESOURCE_BINDINGS].delete_many({})
+    await db[PRODUCTS].update_one({}, {"$set": {
+        "options": [{"id": "name-option", "name": "الاسم", "type": "text", "required": True, "values": []}],
+        "mezan_inventory_option_policy": {"revision": 1, "roles": {"name-option": "customization"}},
+    }})
+    await db.unified_orders.update_one({}, {"$set": {
+        "raw_by_source.salla_direct.items.0.options": [{"id": "name-option", "name": "الاسم", "value": "اسم تجريبي"}],
+    }})
+    await db[catalog.WORKFLOWS].update_one({}, {"$set": {
+        "items.0.stock_service_only": True,
+        "items.0.stock_locations": [{"cabinet_number": "024", "display_code": "024-10-1"}],
+    }})
+    await db[RESOURCES].update_one({}, {"$set": {"unit_cost": 5}})
+    if linked:
+        await db[pieces.BINDINGS].insert_one({"user_id": OWNER, "salla_product_id": "p",
+            "option_id": "name-option", "option_name": "الاسم", "value_id": value_id,
+            "value_name": "الاسم" if value_id == "__option__" else "عند تعبئة الحقل",
+            "mode": "resource", "resource_id": "service", "quantity": 1})
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("value_id", ["__option__", "filled"])
+async def test_stock_name_service_commits_employee_and_recovers_original_request(db, value_id):
+    await seed_stock_name_service(db, value_id=value_id)
+    before_bindings = await db[pieces.BINDINGS].find({}, {"_id": 0}).to_list(10)
+    async with client_for(db) as client:
+        command, _ = await command_for(db, client, mode="defer")
+        response = await client.post(BASE + "/requests", json=command)
+        assert response.status_code == 200 and response.json()["state"] == "COMMITTED", response.text
+        result = response.json()
+        piece = await db[pieces.PIECES].find_one({})
+        assert piece["stock_service_only"] is True and piece["cabinet_number"] == "024"
+        assert piece["responsible_employee_id"] == EMPLOYEE
+        assert piece["services"][0]["service_id"] == "service"
+        assert piece["services"][0]["condition"]["value_id"] == value_id
+        assert piece["services"][0]["reference_unit_cost"] == 5
+        assert piece["services"][0]["customer_selected"] is True
+        assert result["receipt"]["destination"] == "waiting"
+        assert (await client.get(BASE + "/requests/" + command["client_request_id"])).json() == result
+        assert (await client.post(BASE + "/requests", json=command)).json() == result
+        assert await db[pieces.PIECES].count_documents({}) == 1
+        assert await db[registry.REGISTRY].count_documents({}) == 1
+        assert await db[catalog.PREPARATION_UNIT_ALLOCATIONS].count_documents({}) == 1
+        assert await db[dispatch.DISPATCHES].count_documents({}) == 0
+        assert await db[pieces.BINDINGS].find({}, {"_id": 0}).to_list(10) == before_bindings
+        assert await db.warehouse_locations.count_documents({}) == 0
+
+
+@pytest.mark.asyncio
+async def test_missing_stock_service_proves_not_applied_and_can_resume_same_request(db):
+    await seed_stock_name_service(db, linked=False)
+    async with client_for(db) as client:
+        command, _ = await command_for(db, client, mode="defer")
+        rejected = await client.post(BASE + "/requests", json=command)
+        assert rejected.status_code == 409, rejected.text
+        assert rejected.json()["detail"]["code"] == "stock_service_link_required"
+        assert rejected.json()["detail"]["not_applied"] is True
+        await assert_no_publication(db)
+        original = await db[assignment.REQUESTS].find_one({})
+        assert original["prepare_lease_until"] <= datetime.now(timezone.utc)
+        await db[pieces.BINDINGS].insert_one({"user_id": OWNER, "salla_product_id": "p",
+            "option_id": "name-option", "option_name": "الاسم", "value_id": "__option__", "value_name": "الاسم",
+            "mode": "resource", "resource_id": "service", "quantity": 1})
+        resumed = await client.post(BASE + "/requests", json=command)
+        assert resumed.status_code == 200 and resumed.json()["state"] == "COMMITTED", resumed.text
+        assert resumed.json()["receipt"]["file"]["file_number"] == original["file_number"]
+        assert await db[assignment.REQUESTS].count_documents({}) == 1
+        assert await db[pieces.PIECES].count_documents({}) == 1
+
+
 PUBLICATION_COLLECTIONS = [registry.REGISTRY, batches.BATCHES, catalog.PREPARATION_UNIT_ALLOCATIONS,
     pieces.PIECES, dispatch.DISPATCHES, dispatch.DISPATCH_EVENTS, pieces.PIECE_EVENTS, assignment.EVENTS]
 
@@ -245,6 +317,55 @@ async def test_mid_dispatch_failure_rolls_back_file_units_dispatch_and_receipt(d
         pending = await client.get(BASE + "/requests/" + command["client_request_id"])
         assert pending.json()["state"] == "PENDING" and pending.json()["receipt"] is None
         assert pending.json()["command"]["supplier_assignment"] == command["supplier_assignment"]
+
+
+@pytest.mark.asyncio
+async def test_publication_validation_error_rolls_back_and_releases_own_lease(db, monkeypatch):
+    await seed(db)
+    original = dispatch.publish_supplier_dispatch
+    async def reject_after_dispatch(*args, **kwargs):
+        await original(*args, **kwargs)
+        raise HTTPException(409, detail={"code": "synthetic_dispatch_validation"})
+    monkeypatch.setattr(dispatch, "publish_supplier_dispatch", reject_after_dispatch)
+    async with client_for(db) as client:
+        command, _ = await command_for(db, client)
+        rejected = await client.post(BASE + "/requests", json=command)
+        assert rejected.status_code == 409, rejected.text
+        assert rejected.json()["detail"] == {"code": "synthetic_dispatch_validation", "not_applied": True}
+        await assert_no_publication(db)
+        row = await db[assignment.REQUESTS].find_one({})
+        assert row["state"] == "PENDING" and "receipt" not in row
+        assert row["prepare_lease_until"] <= datetime.now(timezone.utc)
+        monkeypatch.setattr(dispatch, "publish_supplier_dispatch", original)
+        replay = await client.post(BASE + "/requests", json=command)
+        assert replay.status_code == 200 and replay.json()["state"] == "COMMITTED", replay.text
+        assert replay.json()["receipt"]["file"]["file_number"] == row["file_number"]
+        assert await db[dispatch.DISPATCHES].count_documents({}) == 1
+
+
+@pytest.mark.asyncio
+async def test_unknown_commit_reply_keeps_recovery_and_never_claims_not_applied(db, monkeypatch):
+    from pymongo.errors import AutoReconnect
+    await seed(db)
+    original = assignment.operational_owner
+    async def lose_committed_reply(db, owner, callback, **kwargs):
+        result = await original(db, owner, callback, **kwargs)
+        if isinstance(result, dict) and result.get("state") == "COMMITTED":
+            raise AutoReconnect("synthetic lost commit reply")
+        return result
+    monkeypatch.setattr(assignment, "operational_owner", lose_committed_reply)
+    async with client_for(db) as client:
+        command, _ = await command_for(db, client)
+        uncertain = await client.post(BASE + "/requests", json=command)
+        assert uncertain.status_code == 500 and "not_applied" not in uncertain.text
+        recovered = await client.get(BASE + "/requests/" + command["client_request_id"])
+        assert recovered.status_code == 200 and recovered.json()["state"] == "COMMITTED", recovered.text
+        row = await db[assignment.REQUESTS].find_one({})
+        assert "safe_failure" not in row
+        monkeypatch.setattr(assignment, "operational_owner", original)
+        assert (await client.post(BASE + "/requests", json=command)).json() == recovered.json()
+        assert await db[registry.REGISTRY].count_documents({}) == 1
+        assert await db[dispatch.DISPATCHES].count_documents({}) == 1
 
 
 @pytest.mark.asyncio

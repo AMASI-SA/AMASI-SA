@@ -607,8 +607,21 @@ def make_preparation_assignment_v2_router(db: Any, current_user: Callable) -> AP
                 not_applied=not_applied)
         # Once publication starts, unknown commit replies remain uncertain. A
         # read-only status lookup, never a second generated command, resolves it.
-        committed = await operational_owner(db, owner,
-            lambda tx: _publish_assignment(tx, owner, reviewer, row, prepared, token), profile=PROFILE)
+        try:
+            committed = await operational_owner(db, owner,
+                lambda tx: _publish_assignment(tx, owner, reviewer, row, prepared, token), profile=PROFILE)
+        except HTTPException as exc:
+            # A validation exception aborts the publication transaction. Only
+            # this token may release its lease and prove no effects applied.
+            # Unknown database/commit errors must retain read-only recovery.
+            latest, not_applied = await operational_owner(db, owner,
+                lambda tx: _abandon_preparation(tx, owner, parsed.client_request_id, token, type(exc).__name__),
+                profile=PROFILE)
+            if latest and latest.get("state") == "COMMITTED":
+                actor, _ = await _authority(db, owner, reviewer)
+                return await _response(db, owner, actor, parsed.client_request_id, latest)
+            detail = exc.detail if isinstance(exc.detail, dict) else {"code": "preparation_assignment_publish_failed"}
+            raise HTTPException(exc.status_code, detail={**detail, "not_applied": not_applied}) from exc
         try:
             batch = await db[batch_module.BATCHES].find_one({"user_id": owner, "id": row["batch_id"]}, {"_id": 0})
             reconciliation = await batch_module._reconcile_batch_orders(db, user_id=owner, batch=batch, actor=reviewer)
