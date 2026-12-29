@@ -1,5 +1,5 @@
 {
-  "state": "ROOT_H06_ONE_LOCAL_SYNTHETIC_DIAGNOSTIC_AUTHORIZED_FINAL_PEER_CLOSED_NOT_RUN",
+  "state": "H06_SINGLE_ATTEMPT_STOPPED_PRE_SPAWN_OLD_SOURCE_ASSERTION_ALL21_NOT_RUN",
   "recorded_utc": "2026-12-29T01:07:41.751803+00:00",
   "source": "0b915a36bc42dc85b5c012fad25e72b159694d3f",
   "tree": "36ca1d08b6126df1facbbdd7705f7be8b900a4d3",
@@ -41,7 +41,7 @@
     "originals_preserved_no_blind_retry": true,
     "public_custody_commit": "50ba92a454118573058f69e85ea16e37af5bff29"
   },
-  "next_safe_action": "After this exact checkpoint is pushed/freshlyrefconfirmed/readback/logged, Root may send separate one-shot RUN for frozen CALL-H09-06-ATTEMPT-01.py under exact historical native interpreter. No production or G47 write is authorized. Preserve overallCIred and every prior failure; do not reuse oldCALL/service. If unexpectedfailurestopalllatercases/modes.",
+  "next_safe_action": "Prepare a distinct H07 attempt with an exact current Source pin in the lifecycle successor and a full executable dependency/source-assertion audit. Independent actual-chain review, remote checkpoint and separate one-shot Root RUN remain required. Source f6ef stays frozen; no production action.",
   "local_case_scope": {
     "replica": [
       "N01",
@@ -938,5 +938,214 @@
     "quantity_cost_valuation_complete_inventory_acceptance": false,
     "private_original_namespaces_and_raw_data_not_copied_to_Git": true,
     "next_safe_action": "After this exact checkpoint is pushed/freshlyrefconfirmed/readback/logged, Root may send separate one-shot RUN for frozen CALL-H09-06-ATTEMPT-01.py under exact historical native interpreter. No production or G47 write is authorized. Preserve overallCIred and every prior failure; do not reuse oldCALL/service. If unexpectedfailurestopalllatercases/modes."
+  },
+  "last_updated_utc": "2026-12-29T01:14:53.061762+00:00",
+  "checkpoint_recorded_utc": "2026-12-29T01:14:53.061762+00:00",
+  "checkpoint_parent_sha": "282c24e056c92f7a888e5bec16222c7105e31aa0",
+  "last_remote_checkpoint": "282c24e056c92f7a888e5bec16222c7105e31aa0",
+  "unified_next_source": {
+    "state": "H06_SINGLE_ATTEMPT_STOPPED_PRE_SPAWN_OLD_SOURCE_ASSERTION_ALL21_NOT_RUN",
+    "source": "f6ef40f667ae7c7a5a42a5a8f442e6ba4d620df1",
+    "tree": "78879b9089f13d9c6f094d360401cfe959c9b71a",
+    "parent": "b293572365c639a25c9574e8ea145c36cecb658a",
+    "branch": "codex/amasi-inventory-budget-b293",
+    "PR": 2631,
+    "superseded_PRs": [
+      2628,
+      2630
+    ],
+    "draft": true,
+    "production_base_advance": "b293 stockPR2629 observed through fresh GitHub ref; current runtimepublication of that separateconversation not asserted.",
+    "composition": "Eightpriorfeatureblobs retainedbeforeSTATUSupdate,7newstock/intentpaths exact; finalSource differsfrompreviousCImergedtreeonlycontinuityrecord.",
+    "native_commitment_document": "H09-06-F6EF-LOCAL-DIAGNOSTIC/ROOT-LOCAL-START-COMMITMENT-01.json",
+    "overall_CI": "TERMINAL_13_ATTEMPT1_11SUCCESS_1G47FAIL_1BALANCECANCELLED",
+    "H09_05_partial_a874": "HELD_NOT_RUN15files/79oldpins preserved; plan/manifest/top notwritten.",
+    "next_safe_action": "Prepare a distinct H07 attempt with an exact current Source pin in the lifecycle successor and a full executable dependency/source-assertion audit. Independent actual-chain review, remote checkpoint and separate one-shot Root RUN remain required. Source f6ef stays frozen; no production action.",
+    "H06_actual_document": "H09-06-F6EF-LOCAL-DIAGNOSTIC/ACTUAL-START-REFUSAL-01.json",
+    "cancel_reason_or_actor": "Not established. The observed 25m16s duration is consistent with the configured 25m job timeout, not proof of cause or actor."
+  },
+  "H09_06_actual_start_refusal": {
+    "state": "H06_SINGLE_ATTEMPT_STOPPED_PRE_SPAWN_OLD_SOURCE_ASSERTION_ALL21_NOT_RUN",
+    "recorded_utc": "2026-12-29T01:14:53.061762+00:00",
+    "source": "f6ef40f667ae7c7a5a42a5a8f442e6ba4d620df1",
+    "original_operator_report_sha256": "109e1c0d7495ad860261dd929ca8c69fc3be045a1c9ec404a0750a0bc623bba0",
+    "original_manifest_sha256": "030b7db8a14fbabf0e20850cd8fd2722f1d64d2651e1ac86c897e9a6005c1488",
+    "private_RAW": {
+      "bytes": 381661,
+      "zip_CRC_entries": 168,
+      "operator_content_hash_rows": 167,
+      "sha256": "43b2a3be6f19b15d90eb78b4db12731c809a71a46047058395038e6abc4b6942"
+    },
+    "original_ROOT_actual_review": {
+      "state": "ROOT_H06_ACTUAL_ORIGINAL_REFUSAL_AND_CUSTODY_READ",
+      "report_sha256": "109e1c0d7495ad860261dd929ca8c69fc3be045a1c9ec404a0750a0bc623bba0",
+      "archive_sha256": "43b2a3be6f19b15d90eb78b4db12731c809a71a46047058395038e6abc4b6942",
+      "archive_bytes": 381661,
+      "CRC_entries": 168,
+      "original_stderr_bytes": 333,
+      "original_stderr_sha256": "249ed5d71069660850fa497f3ee389c6f996bef14926529b5dbf755b4f8469a8",
+      "actual_failure": "START05 line48 still pins0b while current planSourcef6ef; pre-spawn source-binding refusal, not Source regression",
+      "native_cases": {
+        "executed": 0,
+        "PASS": 0,
+        "FAIL": 0,
+        "NOT_RUN": 21
+      },
+      "original_start": 1,
+      "spawn": 0,
+      "outer": 0,
+      "STOP": 0,
+      "Source_calls": 0,
+      "original_pre_and_post_OS_observations": "query succeeded and endpoint empty",
+      "service_root_absent": true,
+      "source_after": "f6ef/tree78879 clean",
+      "qualification": "Prior static Source-only inverse and hash proofs were true; whole-chain readiness missed the executable lifecycle Source assertion. Original files remain unchanged. No retry or new runtime authorization. ZIP CRC and receipt assertions reviewed here; full internal content manifest delegated independently.",
+      "utc": "2026-12-29T01:13:15.506095+00:00"
+    },
+    "custody_scope": "Original raw streams, lifecycle/output receipts, frozen inputs and private fixture namespace retained on non-ephemeral D. No raw namespace or business payload copied to Git.",
+    "native_outcome": "No native case executed; no Source regression assertion was reached. No service spawned. STOP was not invoked and is not claimed successful.",
+    "dispatch_consumed": true,
+    "no_retry_or_existing_capture_reuse": true,
+    "next_safe_action": "Prepare a distinct H07 attempt with an exact current Source pin in the lifecycle successor and a full executable dependency/source-assertion audit. Independent actual-chain review, remote checkpoint and separate one-shot Root RUN remain required. Source f6ef stays frozen; no production action."
+  },
+  "H09_06_static_readiness_qualification": {
+    "state": "PRIOR_STATIC_READINESS_SCOPE_CORRECTED_ORIGINALS_PRESERVED",
+    "previous_prepared_peer_sha256": "9275a571c64abec5611f852854c8da0c71a0e0e2a441930e51ee4fab82cdf6dc",
+    "previous_final_peer_sha256": "95fe3863876289bbd1d4c4246bf74695d099f08c44d2034577b8c72921a3ddef",
+    "still_proven": "Exact input hashes, Source-only harness inversion and two-literal controller/launcher/caller binding facts remain true.",
+    "missed_binding": "START05 executable assertion pinned 0b915a36bc42dc85b5c012fad25e72b159694d3f while the current plan pins f6ef. The prior review did not establish complete lifecycle admission compatibility.",
+    "correction": "Do not call the whole chain executable-ready from hash equality alone. Audit source assertions and dispatch targets in every active lifecycle/outer/fixture/harness/controller input. Preserve the refusal as setup evidence.",
+    "new_execution_authority": false
+  },
+  "current_f6ef_terminal_CI": {
+    "state": "F6EF_FRESH_GITHUB_WORKFLOW_TERMINAL_METADATA_READBACK",
+    "source": "f6ef40f667ae7c7a5a42a5a8f442e6ba4d620df1",
+    "total": 13,
+    "counts": {
+      "success": 11,
+      "failure": 1,
+      "cancelled": 1
+    },
+    "runs": [
+      {
+        "id": 52419206673,
+        "name": "Operational Stock Eligibility",
+        "status": "completed",
+        "conclusion": "success",
+        "attempt": 1,
+        "head": "f6ef40f667ae7c7a5a42a5a8f442e6ba4d620df1",
+        "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52419206673"
+      },
+      {
+        "id": 52419206555,
+        "name": "G47 Focused Integration",
+        "status": "completed",
+        "conclusion": "failure",
+        "attempt": 1,
+        "head": "f6ef40f667ae7c7a5a42a5a8f442e6ba4d620df1",
+        "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52419206555"
+      },
+      {
+        "id": 52419206191,
+        "name": "Security Gate",
+        "status": "completed",
+        "conclusion": "success",
+        "attempt": 1,
+        "head": "f6ef40f667ae7c7a5a42a5a8f442e6ba4d620df1",
+        "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52419206191"
+      },
+      {
+        "id": 52419206225,
+        "name": "AMASI AI management contracts",
+        "status": "completed",
+        "conclusion": "success",
+        "attempt": 1,
+        "head": "f6ef40f667ae7c7a5a42a5a8f442e6ba4d620df1",
+        "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52419206225"
+      },
+      {
+        "id": 52419206337,
+        "name": "CodeQL",
+        "status": "completed",
+        "conclusion": "success",
+        "attempt": 1,
+        "head": "f6ef40f667ae7c7a5a42a5a8f442e6ba4d620df1",
+        "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52419206337"
+      },
+      {
+        "id": 52419206237,
+        "name": "Mezan Release Readiness",
+        "status": "completed",
+        "conclusion": "success",
+        "attempt": 1,
+        "head": "f6ef40f667ae7c7a5a42a5a8f442e6ba4d620df1",
+        "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52419206237"
+      },
+      {
+        "id": 52419206692,
+        "name": "Qoyod Payment Freshness",
+        "status": "completed",
+        "conclusion": "success",
+        "attempt": 1,
+        "head": "f6ef40f667ae7c7a5a42a5a8f442e6ba4d620df1",
+        "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52419206692"
+      },
+      {
+        "id": 52419206600,
+        "name": "WhatsApp product commercial facts offline",
+        "status": "completed",
+        "conclusion": "success",
+        "attempt": 1,
+        "head": "f6ef40f667ae7c7a5a42a5a8f442e6ba4d620df1",
+        "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52419206600"
+      },
+      {
+        "id": 52419206202,
+        "name": "Snapchat MCP native management",
+        "status": "completed",
+        "conclusion": "success",
+        "attempt": 1,
+        "head": "f6ef40f667ae7c7a5a42a5a8f442e6ba4d620df1",
+        "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52419206202"
+      },
+      {
+        "id": 52419206566,
+        "name": "Snapchat Settings Management V2",
+        "status": "completed",
+        "conclusion": "success",
+        "attempt": 1,
+        "head": "f6ef40f667ae7c7a5a42a5a8f442e6ba4d620df1",
+        "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52419206566"
+      },
+      {
+        "id": 52419206301,
+        "name": "Mezan MCP Gateway security tests",
+        "status": "completed",
+        "conclusion": "success",
+        "attempt": 1,
+        "head": "f6ef40f667ae7c7a5a42a5a8f442e6ba4d620df1",
+        "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52419206301"
+      },
+      {
+        "id": 52419206596,
+        "name": "Snapchat Direct Active Publication",
+        "status": "completed",
+        "conclusion": "success",
+        "attempt": 1,
+        "head": "f6ef40f667ae7c7a5a42a5a8f442e6ba4d620df1",
+        "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52419206596"
+      },
+      {
+        "id": 52419206419,
+        "name": "Operational Balance Web",
+        "status": "completed",
+        "conclusion": "cancelled",
+        "attempt": 1,
+        "head": "f6ef40f667ae7c7a5a42a5a8f442e6ba4d620df1",
+        "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52419206419"
+      }
+    ],
+    "qualification": "Fresh GET metadata only. No operator rerun/cancel/dispatch. Full original log/case/artifact custody retained separately. Cancel reason/actor not established by this metadata.",
+    "utc": "2026-12-29T01:14:02.359Z"
   }
 }

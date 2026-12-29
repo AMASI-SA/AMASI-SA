@@ -1,5 +1,5 @@
 {
-  "state": "F6EF_FRESH_B293_SOURCE_LOCAL_H06_READY_NOT_RUN_OVERALL_CI_G47_FAIL",
+  "state": "H06_SINGLE_ATTEMPT_STOPPED_PRE_SPAWN_OLD_SOURCE_ASSERTION_ALL21_NOT_RUN",
   "source": "f6ef40f667ae7c7a5a42a5a8f442e6ba4d620df1",
   "tree": "78879b9089f13d9c6f094d360401cfe959c9b71a",
   "parent": "b293572365c639a25c9574e8ea145c36cecb658a",
@@ -13,7 +13,9 @@
   "production_base_advance": "b293 stockPR2629 observed through fresh GitHub ref; current runtimepublication of that separateconversation not asserted.",
   "composition": "Eightpriorfeatureblobs retainedbeforeSTATUSupdate,7newstock/intentpaths exact; finalSource differsfrompreviousCImergedtreeonlycontinuityrecord.",
   "native_commitment_document": "H09-06-F6EF-LOCAL-DIAGNOSTIC/ROOT-LOCAL-START-COMMITMENT-01.json",
-  "overall_CI": "FAIL_G47_First112_Unlocalized; othercurrentstatescollectedseparately",
+  "overall_CI": "TERMINAL_13_ATTEMPT1_11SUCCESS_1G47FAIL_1BALANCECANCELLED",
   "H09_05_partial_a874": "HELD_NOT_RUN15files/79oldpins preserved; plan/manifest/top notwritten.",
-  "next_safe_action": "After this exact checkpoint is pushed/freshlyrefconfirmed/readback/logged, Root may send separate one-shot RUN for frozen CALL-H09-06-ATTEMPT-01.py under exact historical native interpreter. No production or G47 write is authorized. Preserve overallCIred and every prior failure; do not reuse oldCALL/service. If unexpectedfailurestopalllatercases/modes."
+  "next_safe_action": "Prepare a distinct H07 attempt with an exact current Source pin in the lifecycle successor and a full executable dependency/source-assertion audit. Independent actual-chain review, remote checkpoint and separate one-shot Root RUN remain required. Source f6ef stays frozen; no production action.",
+  "H06_actual_document": "H09-06-F6EF-LOCAL-DIAGNOSTIC/ACTUAL-START-REFUSAL-01.json",
+  "cancel_reason_or_actor": "Not established. The observed 25m16s duration is consistent with the configured 25m job timeout, not proof of cause or actor."
 }

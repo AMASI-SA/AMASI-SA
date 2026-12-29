@@ -1,0 +1,131 @@
+{
+  "state": "F6EF_FRESH_GITHUB_WORKFLOW_TERMINAL_METADATA_READBACK",
+  "source": "f6ef40f667ae7c7a5a42a5a8f442e6ba4d620df1",
+  "total": 13,
+  "counts": {
+    "success": 11,
+    "failure": 1,
+    "cancelled": 1
+  },
+  "runs": [
+    {
+      "id": 52419206673,
+      "name": "Operational Stock Eligibility",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "head": "f6ef40f667ae7c7a5a42a5a8f442e6ba4d620df1",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52419206673"
+    },
+    {
+      "id": 52419206555,
+      "name": "G47 Focused Integration",
+      "status": "completed",
+      "conclusion": "failure",
+      "attempt": 1,
+      "head": "f6ef40f667ae7c7a5a42a5a8f442e6ba4d620df1",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52419206555"
+    },
+    {
+      "id": 52419206191,
+      "name": "Security Gate",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "head": "f6ef40f667ae7c7a5a42a5a8f442e6ba4d620df1",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52419206191"
+    },
+    {
+      "id": 52419206225,
+      "name": "AMASI AI management contracts",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "head": "f6ef40f667ae7c7a5a42a5a8f442e6ba4d620df1",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52419206225"
+    },
+    {
+      "id": 52419206337,
+      "name": "CodeQL",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "head": "f6ef40f667ae7c7a5a42a5a8f442e6ba4d620df1",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52419206337"
+    },
+    {
+      "id": 52419206237,
+      "name": "Mezan Release Readiness",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "head": "f6ef40f667ae7c7a5a42a5a8f442e6ba4d620df1",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52419206237"
+    },
+    {
+      "id": 52419206692,
+      "name": "Qoyod Payment Freshness",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "head": "f6ef40f667ae7c7a5a42a5a8f442e6ba4d620df1",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52419206692"
+    },
+    {
+      "id": 52419206600,
+      "name": "WhatsApp product commercial facts offline",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "head": "f6ef40f667ae7c7a5a42a5a8f442e6ba4d620df1",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52419206600"
+    },
+    {
+      "id": 52419206202,
+      "name": "Snapchat MCP native management",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "head": "f6ef40f667ae7c7a5a42a5a8f442e6ba4d620df1",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52419206202"
+    },
+    {
+      "id": 52419206566,
+      "name": "Snapchat Settings Management V2",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "head": "f6ef40f667ae7c7a5a42a5a8f442e6ba4d620df1",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52419206566"
+    },
+    {
+      "id": 52419206301,
+      "name": "Mezan MCP Gateway security tests",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "head": "f6ef40f667ae7c7a5a42a5a8f442e6ba4d620df1",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52419206301"
+    },
+    {
+      "id": 52419206596,
+      "name": "Snapchat Direct Active Publication",
+      "status": "completed",
+      "conclusion": "success",
+      "attempt": 1,
+      "head": "f6ef40f667ae7c7a5a42a5a8f442e6ba4d620df1",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52419206596"
+    },
+    {
+      "id": 52419206419,
+      "name": "Operational Balance Web",
+      "status": "completed",
+      "conclusion": "cancelled",
+      "attempt": 1,
+      "head": "f6ef40f667ae7c7a5a42a5a8f442e6ba4d620df1",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52419206419"
+    }
+  ],
+  "qualification": "Fresh GET metadata only. No operator rerun/cancel/dispatch. Full original log/case/artifact custody retained separately. Cancel reason/actor not established by this metadata.",
+  "utc": "2026-12-29T01:14:02.359Z"
+}

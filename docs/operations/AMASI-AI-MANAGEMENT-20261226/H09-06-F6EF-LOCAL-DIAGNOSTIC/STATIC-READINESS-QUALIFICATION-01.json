@@ -1,0 +1,9 @@
+{
+  "state": "PRIOR_STATIC_READINESS_SCOPE_CORRECTED_ORIGINALS_PRESERVED",
+  "previous_prepared_peer_sha256": "9275a571c64abec5611f852854c8da0c71a0e0e2a441930e51ee4fab82cdf6dc",
+  "previous_final_peer_sha256": "95fe3863876289bbd1d4c4246bf74695d099f08c44d2034577b8c72921a3ddef",
+  "still_proven": "Exact input hashes, Source-only harness inversion and two-literal controller/launcher/caller binding facts remain true.",
+  "missed_binding": "START05 executable assertion pinned 0b915a36bc42dc85b5c012fad25e72b159694d3f while the current plan pins f6ef. The prior review did not establish complete lifecycle admission compatibility.",
+  "correction": "Do not call the whole chain executable-ready from hash equality alone. Audit source assertions and dispatch targets in every active lifecycle/outer/fixture/harness/controller input. Preserve the refusal as setup evidence.",
+  "new_execution_authority": false
+}

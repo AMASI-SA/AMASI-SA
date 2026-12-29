@@ -1,0 +1,44 @@
+{
+  "state": "H06_SINGLE_ATTEMPT_STOPPED_PRE_SPAWN_OLD_SOURCE_ASSERTION_ALL21_NOT_RUN",
+  "recorded_utc": "2026-12-29T01:14:53.061762+00:00",
+  "source": "f6ef40f667ae7c7a5a42a5a8f442e6ba4d620df1",
+  "original_operator_report_sha256": "109e1c0d7495ad860261dd929ca8c69fc3be045a1c9ec404a0750a0bc623bba0",
+  "original_manifest_sha256": "030b7db8a14fbabf0e20850cd8fd2722f1d64d2651e1ac86c897e9a6005c1488",
+  "private_RAW": {
+    "bytes": 381661,
+    "zip_CRC_entries": 168,
+    "operator_content_hash_rows": 167,
+    "sha256": "43b2a3be6f19b15d90eb78b4db12731c809a71a46047058395038e6abc4b6942"
+  },
+  "original_ROOT_actual_review": {
+    "state": "ROOT_H06_ACTUAL_ORIGINAL_REFUSAL_AND_CUSTODY_READ",
+    "report_sha256": "109e1c0d7495ad860261dd929ca8c69fc3be045a1c9ec404a0750a0bc623bba0",
+    "archive_sha256": "43b2a3be6f19b15d90eb78b4db12731c809a71a46047058395038e6abc4b6942",
+    "archive_bytes": 381661,
+    "CRC_entries": 168,
+    "original_stderr_bytes": 333,
+    "original_stderr_sha256": "249ed5d71069660850fa497f3ee389c6f996bef14926529b5dbf755b4f8469a8",
+    "actual_failure": "START05 line48 still pins0b while current planSourcef6ef; pre-spawn source-binding refusal, not Source regression",
+    "native_cases": {
+      "executed": 0,
+      "PASS": 0,
+      "FAIL": 0,
+      "NOT_RUN": 21
+    },
+    "original_start": 1,
+    "spawn": 0,
+    "outer": 0,
+    "STOP": 0,
+    "Source_calls": 0,
+    "original_pre_and_post_OS_observations": "query succeeded and endpoint empty",
+    "service_root_absent": true,
+    "source_after": "f6ef/tree78879 clean",
+    "qualification": "Prior static Source-only inverse and hash proofs were true; whole-chain readiness missed the executable lifecycle Source assertion. Original files remain unchanged. No retry or new runtime authorization. ZIP CRC and receipt assertions reviewed here; full internal content manifest delegated independently.",
+    "utc": "2026-12-29T01:13:15.506095+00:00"
+  },
+  "custody_scope": "Original raw streams, lifecycle/output receipts, frozen inputs and private fixture namespace retained on non-ephemeral D. No raw namespace or business payload copied to Git.",
+  "native_outcome": "No native case executed; no Source regression assertion was reached. No service spawned. STOP was not invoked and is not claimed successful.",
+  "dispatch_consumed": true,
+  "no_retry_or_existing_capture_reuse": true,
+  "next_safe_action": "Prepare a distinct H07 attempt with an exact current Source pin in the lifecycle successor and a full executable dependency/source-assertion audit. Independent actual-chain review, remote checkpoint and separate one-shot Root RUN remain required. Source f6ef stays frozen; no production action."
+}
