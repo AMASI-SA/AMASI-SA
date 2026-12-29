@@ -77,7 +77,7 @@
     "One authorized publish; newer explicit visible success plus original verify3/inactive; only then original native same-file resume and actual receipt/unit/employee acceptance",
     "Explicit financial window handoff after our one release/native acceptance; financial publication approval separate; no lease during CI"
   ],
-  "updated_at": "2026-12-29T22:31:14.643Z",
+  "updated_at": "2026-12-29T22:41:29.480Z",
   "status_only": true,
   "deployment_forbidden": true,
   "source_branch": "codex/preparation-service-release-r4-20261230",
@@ -175,5 +175,35 @@
     "own_prepare_or_publish": false,
     "foreign_lease_unchanged": true,
     "temporary_browser_tab_closed": true
+  },
+  "R3_R4_functional_equivalence": {
+    "old_PR": 2658,
+    "new_PR": 2659,
+    "old_A": "548be5f6d7e3e6f5be31ceb7494d3d98d080383b",
+    "new_A": "e18c95340e02b2960cb4c3b8a00376388c57b311",
+    "all_six_git_blobs_identical": true,
+    "files": {
+      ".github/workflows/review-completion-resumable.yml": "3d197ff2c197e04092edb128dfa2f4356233b8aa",
+      "backend/preparation_assignment_v2.py": "c1ab1d5c33e6afeae8050087a21644b0af6fc705",
+      "backend/preparation_piece_operations.py": "343e139c7a9b777d40243f816f05f09b0508c75b",
+      "backend/preparation_piece_line_services.py": "db5f62faa814c5e7af11df38c5b3a3458fb3034d",
+      "backend/tests/test_preparation_assignment_v2.py": "adad2bfaa50ffa89d5d8391ff4d59651307b66cf",
+      "backend/tests/test_preparation_freeform_service_bindings.py": "9eb399f21dbcc616493c17b3d023769f8edb1796"
+    },
+    "command": "git diff --stat 548be5f6d7e3e6f5be31ceb7494d3d98d080383b e18c95340e02b2960cb4c3b8a00376388c57b311 -- <six listed paths> (exit0, empty), plus git rev-parse <A>:<path> for both refs",
+    "scope_of_other_differences": "New production2657 nine backend paths, task status and prior base intent; no new functional preparation changes",
+    "financial_integration_PR": 2660,
+    "financial_integration_source": "f166a1adb13d8ae2c99cf3ce4be5342a8fe95266",
+    "financial_all_six_inputs_match_R4": true,
+    "finance_proof": "GitHub recursive Git tree at the exact immutable finance source; all six blob IDs equal current R4; response not truncated",
+    "test_reruns": "No additional rerun of already passed preparation tests; no preparation source delta"
+  },
+  "financial_window_agreement": {
+    "maximum_minutes": 90,
+    "state": "Agreed sequence, not started or time-reserved yet",
+    "start_condition": "Explicit handoff after this task's one officially verified release (original verify3/inactive) and original native assignment acceptance",
+    "no_guard_lease_during_financial_CI": true,
+    "financial_publication_approval": "Separate, not granted by this coordination",
+    "handoff_proof": "Link original platform/guard proof only when actually obtained; none yet"
   }
 }
