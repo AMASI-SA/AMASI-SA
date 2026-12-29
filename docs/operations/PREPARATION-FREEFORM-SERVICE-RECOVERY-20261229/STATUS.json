@@ -8,7 +8,7 @@
     "9daedc63ae8f112c5884a1b3140ab7c031259ce2",
     "37b02fd5abe635136506a219dcca1439600309de"
   ],
-  "state": "Immutable reviewed A/B checkpoint; exact-B CI pending; wait priority Qoyod verified publication",
+  "state": "Immutable A/B; exact-B Release Readiness succeeded; four affected integration/security checks pending; wait explicit Qoyod handoff",
   "scope": "Resolve option-level free-form customization services; return not_applied only after confirmed assignment publication rollback; retain authoritative empty original snapshots",
   "changed_files": [
     ".github/workflows/review-completion-resumable.yml",
@@ -52,7 +52,7 @@
     "Actual /app status and clean fast-forward preserving unrelated files; configured adapter rehearsal, own prepare and fresh prepublish, single authorized publication",
     "Require newer visible deployment success plus official verify3/inactive guard; resume original native pending request and verify requested employee without duplicate file"
   ],
-  "updated_at": "2026-12-29T20:48:24.635Z",
+  "updated_at": "2026-12-29T20:54:43.395Z",
   "current_checkpoint": "8576c9980e5c72a8a7a30f188e73635ee1f06b8d",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2658",
   "source_readiness_run": 52609046727,
@@ -92,5 +92,34 @@
   "priority_lease_owner": "qoyod-paid-2656-01a2c2da-8408-7bd0-a19e-74d6438559c1",
   "priority_runtime_release_id": "rg5-39a4fee6a38115091d863ba4d8f873bbb8209be0ad65812393e7f220103da4ae",
   "priority_lease_identity_use": "Coordination information only; never use or clear another owner's lease.",
-  "exact_B_observed_state": "21 checks passed,12 pending,6 conditional skips; Backend preflight, Frontend build and both host engine contracts succeeded. Exact-B Node20 and Node24 clean-clone adapter rehearsals are in progress. No full-B acceptance yet."
+  "exact_B_observed_state": "29 pass,4 pending,7 expected conditional/neutral checks. Remaining: Operational Balance Backend, real-mongo-review, stock eligibility/reservation/consumption and CodeQL python. No full-B acceptance yet.",
+  "exact_B_readiness": {
+    "run_id": 52610061294,
+    "head_sha": "8576c9980e5c72a8a7a30f188e73635ee1f06b8d",
+    "status": "completed",
+    "conclusion": "success",
+    "frontend_build": "success",
+    "backend_preflight": "success",
+    "host_node20_engine": "success",
+    "host_node24_engine": "success",
+    "node20_clean_clone_adapter": "success",
+    "node24_clean_clone_adapter": "success",
+    "manual_redeploy_notice": "conditional skip"
+  },
+  "exact_B_rehearsal_evidence": [
+    {
+      "artifact_id": 18182557186,
+      "host_node": "20.20.2",
+      "artifact_name": "release-v5-clean-clone-evidence-host-20.20.2",
+      "digest": "sha256:0dde4e00a16f045a7f77d6d6e634cdc5c43cc037132f462bf14c4bfb4c1aa53a"
+    },
+    {
+      "artifact_id": 18182957348,
+      "host_node": "24.19.0",
+      "artifact_name": "release-v5-clean-clone-evidence-host-24.19.0",
+      "digest": "sha256:0f3fd812421cfebc48424aa7c0be1c703b0c53193a82f9bf8422de946622c73d"
+    }
+  ],
+  "exact_B_package_evidence": "Both CI rehearsal reports bind sourceA548be5f6 and candidate rg5-4e92c47c; isolated Frontend artifact, isolated Backend and Backend health verified; build metadata content-type contract application/json. Reports/logs downloaded durably. These CI rehearsals do not prove actual Emergent packaging; actual /app rehearsal and live verification remain mandatory.",
+  "full_B_acceptance": false
 }
