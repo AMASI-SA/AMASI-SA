@@ -43,6 +43,8 @@
     "Only after inactive shared guard: authorized merge, actual /app rehearsal, prepare/prepublish, publish, visible success, official verify3",
     "Resume original native attempt through ADB and verify responsible employee without duplicate file"
   ],
-  "updated_at": "2026-12-29T23:02:24.3106649+03:00",
-  "native_state": "ADB currently has no connected emulator; original pending attempt not touched; identifying existing AVD"
+  "updated_at": "2026-12-29T23:16:26.2373060+03:00",
+  "native_state": "User completed sign-in. Original stored attempt banner and resume/verify controls freshly confirmed in installed staff101 on the original AVD. Preserve request; no replay or new assignment before official release verification.",
+  "native_acceptance_remaining": "After verified deployment, resume the same stored request; verify requested order/unit and responsible employee; avoid duplicate file and unsolicited send",
+  "priority_ci": "Qoyod PR2656 exact B 05a05363b532459a6e9d33f2ab980d6ca27eaa08: 25 pass, 6 conditional skips; ready for merge; its deployment remains ahead of this task"
 }
