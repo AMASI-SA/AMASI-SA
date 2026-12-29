@@ -1,6 +1,6 @@
 {
   "task": "AMASI shared accounting transaction retry reuse",
-  "state": "WIP_FOUR_CODE_PATHS_LOCAL29_GREEN_INDEPENDENT_REVIEW_AND_CURRENT_CI_PENDING",
+  "state": "WIP_RETRY_REPAIR29_INDEPENDENT_GREEN_NATIVE_RECOVERY_CI_REGISTRATION_ADDED",
   "parent_source": "269726d527d1071fd1a9b53f829796db2d06ce18",
   "branch": "codex/amasi-operational-commit-retry-269",
   "change": "Extract the existing accounting retry admission policy to a neutral callable helper and reuse it at the existing accounting and operational session.with_transaction entry points. Existing guards/options/callback/domain restrictions preserved.",
@@ -47,9 +47,32 @@
   "source_scope": "Exact dirty269 four-file overlay in a new privateD test source,131 loaded source imports bound to hashes. Not a literal futurecommit execution.",
   "native_compatibility": "Original nativeclassAST and nine original financial recovery cases unchanged, NOT_RUN locally. No Native/DB/client/provider actions; hostRAM admission for separateG47 diagnostic was below2GiB. Current CI on new head must execute existing native cases.",
   "historical_failure_scope": "Originalf6ef namespace conflict and implicit Motor commit trace preserved; policy repair addresses escaped labelled aborted commits, not a claim that namespace preconditions are repaired.",
-  "independent_semantic_review": "Shared agent in progress; no merge/readiness assertion yet.",
+  "independent_semantic_review": {
+    "state": "QUALIFIED_PASS_NO_MATERIAL_FINDING",
+    "report_sha256": "603842a70e462b0795a751af55d6cd8aa4f05d1b6c9e18ffb41033ec3ca8ecc5",
+    "independent_protocol_run": "29PASS/0FAIL/0ERROR/0SKIP once, no actual clients/native/providers",
+    "four_implementation_bytes_unchanged": true,
+    "AST_scope": "Declared helper/import/delegation changes only; original22nativecase class unchanged."
+  },
   "parent_CI": "All13original269workflows passed atattempt1; this is baseline evidence only. Parentcandidate/source269/PR2632 remains unchanged.",
   "production_guard_rehearsal_publish_or_activation": false,
-  "next_safe_action": "Preserve WIP taskbranch remotely, complete independent code/behavior review, apply any justified fixes and run full fresh CI before release preparation. No owner publish authorization for this branch.",
-  "utc": "2026-12-29T03:22:24.618155+00:00"
+  "next_safe_action": "Commit/push registration and open a draft for full newheadCI, retaining original nine-case identities. No production or release approval.",
+  "utc": "2026-12-29T03:32:27.836730+00:00",
+  "implementation_commit": "dd95edd32d461f70086aaced76fb9beded092bc5",
+  "required_CI_registration": {
+    "workflow": ".github/workflows/g47-focused-integration.yml",
+    "workflow_sha256": "8e9b54e9df0dc8ca89ec8e82350b92ff5903df885a93393f71a713de1a762449",
+    "whole_unchanged_file": "tests/test_mz2_atomic_recovery.py",
+    "static_methods": 16,
+    "required_exact_financial_recovery_names": 9,
+    "new_gate": "All nine AtomicRecoveryTests identities exactly once; existing global0FES and suite checks preserved.",
+    "existing_fixtures": "Explicit MZ2 replica/standalone URI variables and Docker fixtures already configured; no new resources/providers.",
+    "actual269_baseline_coverage": "None of the nine methods in13originalXML; CodeQL extraction is not test execution.",
+    "local_check": "YAML and five embedded Python AST gates parsed; exactnames/class verified against unchanged18836B/sourceSHAc5ccb832e8c9836872cc22d5c2a6f9b265635cbdc154089c33b44cd9ee7f1479.",
+    "independent_registration_review": "Meta qualified STATIC PASS; exact inverse returns full oldworkflow; all otherselectors/resources/25m/gates/artifacts preserved.",
+    "native_execution": "NOT_RUN; newheadCI must prove actual identities and0FES",
+    "mapping_report_sha256": "76304236cdb7f64eccd1a58cc222bb0b8a523560485f27d6895c2dd95519a69c",
+    "independent_actual_registration_report_sha256": "e619a3a946ddbfabb5d1436b1f35b37cf78520f96d2e283c974cc8edc3914e0d"
+  },
+  "Root_metadata_reader_qualification": "Earlier status-reader found committed taskdoc absent from sparse worktree after adding workflow pattern. No write/Source/test run occurred; exact committed doc was materialized via sparse-checkout add before this update."
 }
