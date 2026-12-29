@@ -1,0 +1,79 @@
+{
+  "task_id": "AMASI-INVENTORY-BUDGET-NEXT",
+  "state": "EXACT_REVIEWED_SOURCE_COMPOSITION_WIP_CI_AND_FRESH_NATIVE21_PENDING",
+  "recorded_utc": "2026-12-29T00:02:10.059763+00:00",
+  "branch": "codex/amasi-inventory-budget-next",
+  "parent": "982f3b7492ab8863963275a6c98ec95ba4b556cd",
+  "source_origins": {
+    "R1": "6afdb2e63c1f712a3933b9415b842e76e5bae06b",
+    "reservation_clock": "81f09d4ac38a36f14dea657eaca84f1eb7de776d"
+  },
+  "selection": "Two reviewed source commits applied without altering their blobs into one new single-parent source. Original branches/commits and every prior failure retained. No production merge.",
+  "files": [
+    {
+      "path": "backend/mezan_mcp/inventory_evidence_read.py",
+      "origin": "6afdb2e63c1f712a3933b9415b842e76e5bae06b",
+      "LF_bytes": 23793,
+      "LF_sha256": "07ecfe09a96929623e8233ec61762cdac65e8f0c9dc1fee8669b14673220e93b",
+      "Git_blob": "03efe03cda2725f8483192e706df166471de3d6a"
+    },
+    {
+      "path": "backend/mezan_mcp/inventory_read.py",
+      "origin": "6afdb2e63c1f712a3933b9415b842e76e5bae06b",
+      "LF_bytes": 25900,
+      "LF_sha256": "b95d89a06e979282ef44f79af5c4e7bcce4e6010c0b528e6e20b8d7c035ef99a",
+      "Git_blob": "696198ac890644bc71ee40d702391ac4f948e06d"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_inventory_snapshot.py",
+      "origin": "6afdb2e63c1f712a3933b9415b842e76e5bae06b",
+      "LF_bytes": 36520,
+      "LF_sha256": "187ead59a371d9bc437942f3423b6df5ef15ef73eaa16a24011a11bad8dbc682",
+      "Git_blob": "f863efb577c68c548642438ce0608369dca194f1"
+    },
+    {
+      "path": "docs/operations/AMASI-R1-NATIVE-ARRAY-SCOPE-20261229/STATUS.json",
+      "origin": "6afdb2e63c1f712a3933b9415b842e76e5bae06b",
+      "LF_bytes": 4796,
+      "LF_sha256": "b4c4295f35db747d602655a96bde11b4a61e88a22604b6c7cfc7e2bcaeba7f2f",
+      "Git_blob": "289bc83068065540f6f651c7ceecabb63ec222b3"
+    },
+    {
+      "path": "backend/mezan_mcp/ai_ads_authority.py",
+      "origin": "81f09d4ac38a36f14dea657eaca84f1eb7de776d",
+      "LF_bytes": 44473,
+      "LF_sha256": "461d43ff7de60faee138d698dc9a9a03ca129ef1b4832377ffb4cae2d9e3f929",
+      "Git_blob": "c4bd713ba223c14d0a8ce8a49ae04529c879e698"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_ads_authority.py",
+      "origin": "81f09d4ac38a36f14dea657eaca84f1eb7de776d",
+      "LF_bytes": 45491,
+      "LF_sha256": "22a894aa756a878e4b1aa17e83d72fb46676940b2d65e1778b4da15d5f8a14e6",
+      "Git_blob": "a896a5dd2d632bed9c9d6fd89188f207ca91b0fb"
+    },
+    {
+      "path": "docs/operations/AMASI-AI-RESERVATION-CLOCK-20261229/STATUS.json",
+      "origin": "81f09d4ac38a36f14dea657eaca84f1eb7de776d",
+      "LF_bytes": 4696,
+      "LF_sha256": "2ec1142ca1366fda4d3a13b9fa4c46121d571743b9a0fe0e07be8c07293a1c9e",
+      "Git_blob": "f96bf6200004eaefec166ed4684106e768816b04"
+    }
+  ],
+  "behavior": [
+    "Optional inventory product_evidence provides bounded native-header diagnostics; quantities/stock coverage remain unproven.",
+    "Intersecting first-level array identifiers deny diagnostic scope while unrelated/variant/component controls remain.",
+    "Reservation clock rechecks after read/CAS waits retain late committed claims without refund or dispatch."
+  ],
+  "component_evidence": {
+    "R1_pure46": "Genuine5F41P then46P; Root same46 independently. Native21 on corrected source NOT_RUN.",
+    "R1_peer_sha256": "868c44260469317faa55c2c15fdf52ce680e4b26d0c25a1d7b54d03ecfe5da4b",
+    "budget": "Exact81f09 all12CI attempt1 success/4required success,6conditional job skips;23protocol+84originalauthority in1472 main.",
+    "budget_peer_sha256": "e78eb056eee28b756171b1ce2de8b7f2cf7fea4a408a0d38e581d5f3d1a4bcf9",
+    "no_combined_head_test_acceptance_transferred": true
+  },
+  "release_intent_modified": false,
+  "production_changed": false,
+  "provider_financial_stock_worker_memory_advertising_activation": false,
+  "next_safe_action": "Push/freshly verify this exact single-parent source, open Draft unified PR and collect fresh exact-head CI. Freeze metadata-only H09 harness/plan/manifest/controller/decision with new source bindings and unused service namespace; independent review and Root remote checkpoint/RUN before ONE full21 attempt. No previousCALL retry or usednamespace reuse. No releaseB or production publication yet."
+}
