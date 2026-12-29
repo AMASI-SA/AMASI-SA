@@ -1,0 +1,579 @@
+{
+  "Balance": {
+    "completed": "2026-12-29T04:16:50Z",
+    "configured_budget_minutes": 45,
+    "elapsed_seconds": 1418.0,
+    "job": 162233516892,
+    "qualification": "Original current runtime only; no causal claim that timeout extension repaired Source or that any historical failure was waived",
+    "started": "2026-12-29T03:53:12Z"
+  },
+  "PR": 2636,
+  "XML_cohorts": {
+    "count": 24,
+    "qualification": "Raw per-file testcase entries. Overlapping cohorts; no global unique-test total or protocol cumulative sum.",
+    "rows": [
+      {
+        "XML": "track-f-results.xml",
+        "artifact": 18110854381,
+        "bytes": 145297,
+        "errors": 0,
+        "failures": 0,
+        "raw_case_entries": 891,
+        "sha256": "a045f2bc779714c4eab4fe09d6c0e25bff3512c18e557ff1f40304dd77ddb2fa",
+        "skips": 0
+      },
+      {
+        "XML": "amasi-ai-contracts.xml",
+        "artifact": 18111064939,
+        "bytes": 253651,
+        "errors": 0,
+        "failures": 0,
+        "raw_case_entries": 1472,
+        "sha256": "dcb650edd414394d25dfb852e5545a96f4e0208a6939ffd42d487b3cc57ad21b",
+        "skips": 0
+      },
+      {
+        "XML": "amasi-fee-contracts.xml",
+        "artifact": 18111064939,
+        "bytes": 6439,
+        "errors": 0,
+        "failures": 0,
+        "raw_case_entries": 33,
+        "sha256": "d5faa63553dd010584b0420fe19e1d6b8556e9b67b23bca4e5591f7d9acbac2b",
+        "skips": 0
+      },
+      {
+        "XML": "amasi-owner-navigation.xml",
+        "artifact": 18111064939,
+        "bytes": 3290,
+        "errors": 0,
+        "failures": 0,
+        "raw_case_entries": 20,
+        "sha256": "1585bb13d5ccc35806c1780d703c62577b87290d1a1c1eeb12f36003db07fa6c",
+        "skips": 0
+      },
+      {
+        "XML": "amasi-native-inventory.xml",
+        "artifact": 18111064939,
+        "bytes": 16648,
+        "errors": 0,
+        "failures": 0,
+        "raw_case_entries": 93,
+        "sha256": "9ff58b37d638e82932efdfc07cb74196fbd6d3dad1d83597e569f7bcaf07d3bb",
+        "skips": 0
+      },
+      {
+        "XML": "operational-worker.xml",
+        "artifact": 18111919232,
+        "bytes": 864,
+        "errors": 0,
+        "failures": 0,
+        "raw_case_entries": 4,
+        "sha256": "aa5fb916829db20bd57c7a54e3db0891475ece4b64b9e21f80ae66128ecb8191",
+        "skips": 0
+      },
+      {
+        "XML": "review-completion.xml",
+        "artifact": 18111949009,
+        "bytes": 179047,
+        "errors": 0,
+        "failures": 0,
+        "raw_case_entries": 1082,
+        "sha256": "68abe48267d855f47e9c10353a395729d0de20c33aff1a47e8052d6f623deb20",
+        "skips": 0
+      },
+      {
+        "XML": "review-acceptance-guard.xml",
+        "artifact": 18111949009,
+        "bytes": 424,
+        "errors": 0,
+        "failures": 0,
+        "raw_case_entries": 1,
+        "sha256": "cc52bbde42028d7a172ae6e9ad4e7a27747c12fee6827eb078877035e394db4d",
+        "skips": 0
+      },
+      {
+        "XML": "source-snapshot.xml",
+        "artifact": 18111949009,
+        "bytes": 24429,
+        "errors": 0,
+        "failures": 0,
+        "raw_case_entries": 139,
+        "sha256": "4952881acee1feeedfaf68246478821eb84bd75d427b121dfab865b06f49e890",
+        "skips": 0
+      },
+      {
+        "XML": "android-operations.xml",
+        "artifact": 18111949009,
+        "bytes": 58510,
+        "errors": 0,
+        "failures": 0,
+        "raw_case_entries": 356,
+        "sha256": "09ad45e8bad66e88adb404e34efec172ab17295734ee2090de582d6c2811dc2d",
+        "skips": 0
+      },
+      {
+        "XML": "preparation-refresh-recovery.xml",
+        "artifact": 18111949009,
+        "bytes": 6480,
+        "errors": 0,
+        "failures": 0,
+        "raw_case_entries": 35,
+        "sha256": "d4b624382a6943829302feffd3463544abdea8bd29499ede8a483ee986a0951e",
+        "skips": 0
+      },
+      {
+        "XML": "salla-products-projection.xml",
+        "artifact": 18112023116,
+        "bytes": 46871,
+        "errors": 0,
+        "failures": 0,
+        "raw_case_entries": 291,
+        "sha256": "71a83886b5e0aaf75a2a53a554baf45a256395580cad07ef41de5d098ec59788",
+        "skips": 0
+      },
+      {
+        "XML": "salla-recovery.xml",
+        "artifact": 18112082400,
+        "bytes": 146307,
+        "errors": 0,
+        "failures": 0,
+        "raw_case_entries": 897,
+        "sha256": "cdbbc041ee192f7a53ba5884f328a84d34b2ae80d5fbd9ad952882823989d347",
+        "skips": 0
+      },
+      {
+        "XML": "native-inventory.xml",
+        "artifact": 18112269003,
+        "bytes": 11467,
+        "errors": 0,
+        "failures": 0,
+        "raw_case_entries": 68,
+        "sha256": "5ddb05358fb5be099cdf2c3ddabf732fdf74adb66fd7ed2a79688589e2b92a2a",
+        "skips": 0
+      },
+      {
+        "XML": "eligibility-backend.xml",
+        "artifact": 18112309308,
+        "bytes": 1362243,
+        "errors": 0,
+        "failures": 0,
+        "raw_case_entries": 7794,
+        "sha256": "2e992883f73421a0380ec496a3af992d14ba835365aae779711e35df12e84e3d",
+        "skips": 0
+      },
+      {
+        "XML": "backend.xml",
+        "artifact": 18112571984,
+        "bytes": 46314,
+        "errors": 0,
+        "failures": 0,
+        "raw_case_entries": 290,
+        "sha256": "452b9b5257dfe9c6bfde3385a9c8657df8812543b712cdc6ffc92d7728c5a858",
+        "skips": 0
+      },
+      {
+        "XML": "track-g-backend.xml",
+        "artifact": 18112626345,
+        "bytes": 25959,
+        "errors": 0,
+        "failures": 0,
+        "raw_case_entries": 159,
+        "sha256": "c2a9d1f02a4acf897154880aa915d2aaf2362281c6398302249a9c7843f547d3",
+        "skips": 0
+      },
+      {
+        "XML": "g47-order-cost.xml",
+        "artifact": 18112921645,
+        "bytes": 68361,
+        "errors": 0,
+        "failures": 0,
+        "raw_case_entries": 436,
+        "sha256": "80c1f6cdbe634be2d786ccb3f4875fddbb95d35f13527aeb53ab9cdda4bee646",
+        "skips": 0
+      },
+      {
+        "XML": "cabinet-archive-results.xml",
+        "artifact": 18113190869,
+        "bytes": 14999,
+        "errors": 0,
+        "failures": 0,
+        "raw_case_entries": 92,
+        "sha256": "6facfeef590e7b79b979216d9daba6f9e2a5a621e57d1645657c2978f44264d2",
+        "skips": 0
+      },
+      {
+        "XML": "g47-backend.xml",
+        "artifact": 18113246647,
+        "bytes": 63348,
+        "errors": 0,
+        "failures": 0,
+        "raw_case_entries": 404,
+        "sha256": "f4079152c06123c0183c231d0b1154f74a71d5b5917eea8e75082cd5c3605a8f",
+        "skips": 0
+      },
+      {
+        "XML": "backend.xml",
+        "artifact": 18113310028,
+        "bytes": 56499,
+        "errors": 0,
+        "failures": 0,
+        "raw_case_entries": 351,
+        "sha256": "d08f919a89ca7b8d2106ef66548470a7d1a3da70c076868acba157ca6c185b05",
+        "skips": 0
+      },
+      {
+        "XML": "supplier-bundle.xml",
+        "artifact": 18113710249,
+        "bytes": 18549,
+        "errors": 0,
+        "failures": 0,
+        "raw_case_entries": 120,
+        "sha256": "2e2eaed32d80df76a4edf5309a07e93439977fbdfb03a4435b4d48747906187e",
+        "skips": 0
+      },
+      {
+        "XML": "operational-backend.xml",
+        "artifact": 18113721613,
+        "bytes": 1759494,
+        "errors": 0,
+        "failures": 0,
+        "raw_case_entries": 9714,
+        "sha256": "f6377ce28e2201fecdcf167b29912a1f7312256773874f3ea7deaecd2bc075df",
+        "skips": 0
+      },
+      {
+        "XML": "operational-demand-read.xml",
+        "artifact": 18113721613,
+        "bytes": 19639,
+        "errors": 0,
+        "failures": 0,
+        "raw_case_entries": 115,
+        "sha256": "0a24dcdc064b22d8c458654a90eeaf0cfb48c0888084a2d04f602de5843f23f4",
+        "skips": 0
+      }
+    ]
+  },
+  "all_non_skipped_job_logs": {
+    "count": 46,
+    "details": "ACTUAL-CHECKOUTS.json",
+    "literal_source": 30,
+    "synthetic_merge": 16
+  },
+  "artifacts": {
+    "all_API_size_SHA_CRC_member_hashes": "PASS",
+    "count": 23,
+    "details": "ARTIFACT-MEMBERS.json remains private D-only"
+  },
+  "branch": "codex/amasi-0c42-linear-source",
+  "candidate_INPUT_ONLY": {
+    "JSON_bytes": 1796716,
+    "JSON_sha256": "e30a67d96eb0eae266be8794c5e8e8527db3bee107603b2141011959ad440c21",
+    "NativeLinuxFreeze11Retain12": "Original successful producer, not collector loader/build/NTFS emulation",
+    "RG": "rg5-aaa12e7b07837829e465e6ac0b8bbb4cef19bfcccd135a8474141e7cea5a286c",
+    "ZIP_bytes": 512680,
+    "ZIP_sha256": "3817f0932b6ee785acf73eff7873d0ed77cccccf90a650cbe0bee906ea86b548",
+    "artifact": 18111413498,
+    "independent_input_review_report_sha256": "26da7777aa82e76b41fdc05a3cf3f7f31943d26fe5dafa7e850cf6ec284ab8a0",
+    "not_B_or_rehearsal_or_publish_approval": true,
+    "producer_packet_REPORT_sha256": "5f8c52e3ab1e5bc456cadd38112601498590373c4e4b846a48f04614ca23ccd2"
+  },
+  "limits": [
+    "Current23workflow results only; old269 and heldb6 outcomes not transferred.",
+    "No Source/SDK imports, tests/native/local service or production actions by collector; no Git/index/Source writes.",
+    "No dispatch/rerun/cancel; original skips remain skipped.",
+    "Actual checkout/tree binding is not a current runtime module-load map or live acceptance.",
+    "NativeG47Root02 RAM refusal remains separate no Source/spawn/STOP and no retry.",
+    "Private logs/API/artifacts may contain synthetic test namespaces and remain D-only; Root sole Git writer."
+  ],
+  "merge_parents": [
+    "0c42a172cc85eda26e1781b50dbaebfd19d5176d",
+    "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182"
+  ],
+  "merge_tree_equals_source_tree": true,
+  "observed_synthetic_merge": "65757b49c56b2787f9486fb1a8c0488d4142360b",
+  "original_checks": {
+    "conclusions": {
+      "skipped": 6,
+      "success": 47
+    },
+    "count": 53,
+    "not_converted_to_job_or_test_count": true
+  },
+  "original_jobs": {
+    "conclusions": {
+      "skipped": 6,
+      "success": 46
+    },
+    "count": 52,
+    "failed_or_cancelled_steps": [],
+    "original_skipped_jobs": [
+      {
+        "id": 162233884306,
+        "name": "Backend settings and zero-write regressions",
+        "run": 52443927360
+      },
+      {
+        "id": 162233885671,
+        "name": "Frontend Snapchat settings tests and build",
+        "run": 52443927360
+      },
+      {
+        "id": 162235420092,
+        "name": "Emergent Host Node ${{ matrix.host-node }} clean-clone adapter rehearsal",
+        "run": 52443927259
+      },
+      {
+        "id": 162235727598,
+        "name": "Emergent manual redeploy required",
+        "run": 52443927259
+      },
+      {
+        "id": 162233664212,
+        "name": "Publication frontend and existing media flow",
+        "run": 52443927227
+      },
+      {
+        "id": 162233664445,
+        "name": "Publication backend and existing write guards",
+        "run": 52443927227
+      }
+    ]
+  },
+  "original_log_transport": "Connector decoded UTF8 exact persisted bytes, not raw HTTP/compressed octets",
+  "original_workflows": {
+    "all_attempt1": true,
+    "conclusions": {
+      "success": 23
+    },
+    "count": 23,
+    "rows": [
+      {
+        "artifacts": 0,
+        "attempt": 1,
+        "conclusion": "success",
+        "id": 52443927360,
+        "jobs": 3,
+        "name": "Snapchat Settings Management V2"
+      },
+      {
+        "artifacts": 1,
+        "attempt": 1,
+        "conclusion": "success",
+        "id": 52443927169,
+        "jobs": 1,
+        "name": "MZ2 Employee Salary and Password"
+      },
+      {
+        "artifacts": 1,
+        "attempt": 1,
+        "conclusion": "success",
+        "id": 52443927444,
+        "jobs": 1,
+        "name": "Qoyod Payment Freshness"
+      },
+      {
+        "artifacts": 0,
+        "attempt": 1,
+        "conclusion": "success",
+        "id": 52443927329,
+        "jobs": 1,
+        "name": "WhatsApp product commercial facts offline"
+      },
+      {
+        "artifacts": 0,
+        "attempt": 1,
+        "conclusion": "success",
+        "id": 52443927195,
+        "jobs": 2,
+        "name": "Security Gate"
+      },
+      {
+        "artifacts": 1,
+        "attempt": 1,
+        "conclusion": "success",
+        "id": 52443927153,
+        "jobs": 1,
+        "name": "Salla durable ingress and daily refresh"
+      },
+      {
+        "artifacts": 0,
+        "attempt": 1,
+        "conclusion": "success",
+        "id": 52443927197,
+        "jobs": 3,
+        "name": "Mezan MCP Gateway security tests"
+      },
+      {
+        "artifacts": 0,
+        "attempt": 1,
+        "conclusion": "success",
+        "id": 52443927205,
+        "jobs": 3,
+        "name": "MZ2 Accounting Module"
+      },
+      {
+        "artifacts": 1,
+        "attempt": 1,
+        "conclusion": "success",
+        "id": 52443927145,
+        "jobs": 2,
+        "name": "Warehouse Cabinet Archive"
+      },
+      {
+        "artifacts": 1,
+        "attempt": 1,
+        "conclusion": "success",
+        "id": 52443927255,
+        "jobs": 2,
+        "name": "MZ2 Track G SSOT contracts"
+      },
+      {
+        "artifacts": 1,
+        "attempt": 1,
+        "conclusion": "success",
+        "id": 52443927204,
+        "jobs": 1,
+        "name": "MZ2 Track F native shipping"
+      },
+      {
+        "artifacts": 0,
+        "attempt": 1,
+        "conclusion": "success",
+        "id": 52443927302,
+        "jobs": 2,
+        "name": "Shipping Print Boundary"
+      },
+      {
+        "artifacts": 1,
+        "attempt": 1,
+        "conclusion": "success",
+        "id": 52443927259,
+        "jobs": 6,
+        "name": "Mezan Release Readiness"
+      },
+      {
+        "artifacts": 0,
+        "attempt": 1,
+        "conclusion": "success",
+        "id": 52443927487,
+        "jobs": 2,
+        "name": "Snapchat MCP native management"
+      },
+      {
+        "artifacts": 0,
+        "attempt": 1,
+        "conclusion": "success",
+        "id": 52443927442,
+        "jobs": 2,
+        "name": "Store Delivery V1"
+      },
+      {
+        "artifacts": 1,
+        "attempt": 1,
+        "conclusion": "success",
+        "id": 52443927301,
+        "jobs": 6,
+        "name": "MZ2 A+B source integration"
+      },
+      {
+        "artifacts": 1,
+        "attempt": 1,
+        "conclusion": "success",
+        "id": 52443927151,
+        "jobs": 1,
+        "name": "AMASI AI management contracts"
+      },
+      {
+        "artifacts": 0,
+        "attempt": 1,
+        "conclusion": "success",
+        "id": 52443927226,
+        "jobs": 2,
+        "name": "CodeQL"
+      },
+      {
+        "artifacts": 6,
+        "attempt": 1,
+        "conclusion": "success",
+        "id": 52443927198,
+        "jobs": 2,
+        "name": "G47 Focused Integration"
+      },
+      {
+        "artifacts": 1,
+        "attempt": 1,
+        "conclusion": "success",
+        "id": 52443927201,
+        "jobs": 1,
+        "name": "Review Completion Resumable"
+      },
+      {
+        "artifacts": 0,
+        "attempt": 1,
+        "conclusion": "success",
+        "id": 52443927227,
+        "jobs": 3,
+        "name": "Snapchat Direct Active Publication"
+      },
+      {
+        "artifacts": 1,
+        "attempt": 1,
+        "conclusion": "success",
+        "id": 52443927386,
+        "jobs": 1,
+        "name": "Operational Stock Eligibility"
+      },
+      {
+        "artifacts": 6,
+        "attempt": 1,
+        "conclusion": "success",
+        "id": 52443927291,
+        "jobs": 4,
+        "name": "Operational Balance Web"
+      }
+    ]
+  },
+  "priority_current_native_evidence": {
+    "G47": {
+      "FES": [
+        0,
+        0,
+        0
+      ],
+      "XML_cases": 404,
+      "artifact": 18113246647,
+      "financial_recovery16": 16,
+      "job": 162233516417,
+      "original_parallel_case_once": 1,
+      "protocol_classes": {
+        "AccountingCommitRetryPolicyTests": 14,
+        "OperationalCommitRetryPolicyTests": 15
+      },
+      "protocol_exact_once": 29,
+      "run": 52443927198,
+      "target_nine_exact_once": 9
+    },
+    "MZ2_independent_native_log": {
+      "OK_line": 442,
+      "Ran16_in12_899s_line": 440,
+      "actual_literal_head_line": 126,
+      "all16_inline_ok_lines": [
+        422,
+        437
+      ],
+      "job": 162233515943,
+      "kind": "Original verbose unittest log, not XML or a second added16case count",
+      "run": 52443927205,
+      "verbose_section_lines": [
+        409,
+        449
+      ]
+    },
+    "no_protocol_cumulative_sum": "29 proven in this one original G47 XML; no cross-cohort or old-run sum"
+  },
+  "sole_parent": "0c42a172cc85eda26e1781b50dbaebfd19d5176d",
+  "source": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
+  "source_tree": "6535c08a3c98ec72c896b7c0c178732ef4673188",
+  "state": "CURRENT_B0_ORIGINAL_CI_CUSTODY_CLOSED_NOT_PRODUCTION_ACCEPTANCE"
+}

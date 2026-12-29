@@ -1,0 +1,16 @@
+{
+  "Root_sole_remote_writer": true,
+  "files": [
+    {
+      "bytes": 16582,
+      "name": "REPORT.json",
+      "sha256": "93d83d6d26b729a27621bad7707070998ca0769d61e700ada333c57466cf32ef"
+    },
+    {
+      "bytes": 22751,
+      "name": "ACTUAL-CHECKOUTS.json",
+      "sha256": "218124ee5c09f5f0dbad134be311aeddd733178299480bcf6623fd9cee136d8d"
+    }
+  ],
+  "private_originals": "D_ONLY_RAW_ARCHIVE"
+}

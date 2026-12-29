@@ -1,0 +1,43 @@
+{
+  "state": "PUBLIC_TEXT_PREPARED_NOT_RUN_NEW_B_AND_CALLER_BINDING_REQUIRED",
+  "source_A": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
+  "J": "0c42a172cc85eda26e1781b50dbaebfd19d5176d",
+  "files": [
+    {
+      "name": "linux_rehearsal.py",
+      "original_bytes": 24271,
+      "original_sha256": "7fcda9469348654201ceded2e8b6a5f2b682e3a685b497e4c101e0de92ae9457",
+      "public_bytes": 24271,
+      "public_sha256": "7fcda9469348654201ceded2e8b6a5f2b682e3a685b497e4c101e0de92ae9457",
+      "transform": "CRLF/CR to LF only",
+      "same_Python_AST_or_JSON_value": true
+    },
+    {
+      "name": "proof_check.py",
+      "original_bytes": 4331,
+      "original_sha256": "5303e40fce095078264d159557f9ed6fc912cb9f767c9aca03b7dcb6762e9429",
+      "public_bytes": 4331,
+      "public_sha256": "5303e40fce095078264d159557f9ed6fc912cb9f767c9aca03b7dcb6762e9429",
+      "transform": "CRLF/CR to LF only",
+      "same_Python_AST_or_JSON_value": true
+    },
+    {
+      "name": "REVIEWED-ENTRYPOINTS.json",
+      "original_bytes": 5345,
+      "original_sha256": "0ac293f89e2f75f189fc7403bce8496153e9985bb48d1ed1839bcdaa83566efb",
+      "public_bytes": 5233,
+      "public_sha256": "b161ed24bb468da8977b28e3ad353b2c27adcf69f58a8977f8a1ac3f619046c8",
+      "transform": "CRLF/CR to LF only",
+      "same_Python_AST_or_JSON_value": true
+    }
+  ],
+  "reason": "Preserve readable recovery code in repository without CR trailing-whitespace or ignored ZIP. Original bytes remain privateD; only newline representation changes and full AST/JSON equality is proved. No guard/data/path/role/hash/timeout/command change.",
+  "reviewed_subject_roles": 17,
+  "reviewed_subject_paths": 14,
+  "current_source_subjects_match_original_reviewed_Git_bytes": true,
+  "generic_runner_author": "R11 historical helper; Root independently read all runner/proof guards and behavior for current reuse. Historical audit_source_fixture remains descriptive, not release selection.",
+  "future_execution": "Only original inactive/app status, isolated/tmp public clone, exact A/J/B/RG/candidate SHA and observed allowed Host20or24. No source defaults; no old bootstrap/caller reuse. CurrentB and new reviewed caller/Root decision/checkpoint still required.",
+  "Source_import_native_guard_rehearsal_or_Git_execution": false,
+  "new_B_known": false,
+  "production_changed": false
+}

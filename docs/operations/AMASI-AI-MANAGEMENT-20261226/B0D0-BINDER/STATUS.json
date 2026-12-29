@@ -1,5 +1,5 @@
 {
-  "state": "DURABLE_CODE_COPY_STATIC_PEER_PASS_NOT_RUN_READY_ABSENT",
+  "state": "SOURCE_GATES_CLOSED_READY_STAGED_BINDING_REVIEW_PENDING_NOT_RUN",
   "recorded_utc": "2026-12-29T04:13:14.304580+00:00",
   "source_A": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
   "base_J": "0c42a172cc85eda26e1781b50dbaebfd19d5176d",
@@ -13,9 +13,10 @@
   "scope_limits": "Pure origin/RG helpers only after Git gates. Original Linux candidate loader/data input review remains required; full local NTFS/POSIX loader and future B/Host/package/native/production acceptance are not claimed.",
   "new_branch": "codex/amasi-b0d-intent-freeze",
   "checkout_clean_at_source": true,
-  "READY_exists": false,
+  "READY_exists": true,
   "executed": false,
   "intent_B_created": false,
   "production_changed": false,
-  "next_safe_action": "Finish actual current23 SourceCI and independent full packet review; create the new actual READY gate, independently check its bindings, and push/log Root start commitment before the sole Root invocation. Any error is preserved without rerunning the freezer."
+  "next_safe_action": "Finish actual READY binding review, push/read/log Root one-time start commitment, then Root invokes only the prepared privateD binder once. Preserve any error/transport failure separately; do not rerun freezer. Fresh origin must still0c42. After exact intent-onlyB and remote readback, open new draft and collect originalB CI/Host/package/HTTP, concurrently prepare guarded isolated/tmp Linux rehearsal with newB pins. Separate publication approval remains required.",
+  "READY_sha256": "f9727fa94467e0d578bb903b9c87075815ea4ea98c8a32b44c3ad84a6bec58ce"
 }

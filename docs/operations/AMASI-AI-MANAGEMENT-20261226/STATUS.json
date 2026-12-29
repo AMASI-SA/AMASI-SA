@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "CURRENT_B0D0_G47_404_AND_CANDIDATE_INPUT_PASS_FULL_SOURCE_CI_STILL_PENDING",
+  "status": "SOURCE_B0D0_ALL23_ORIGINAL_CI_AND_INDEPENDENT_REVIEW_PASS_READY_STAGED_NOT_RUN",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
@@ -146,7 +146,7 @@
     "Net profit, valuation, productionPERF1 under2s, hardSAR15000 delivery cap and continuous ChatGPT execution remain uncertified.",
     "New B095 publication/merge and worker/ad/owner-plan activation are not authorized."
   ],
-  "next_safe_action": "Finish actual current23 SourceCI and independent full packet review; create the new actual READY gate, independently check its bindings, and push/log Root start commitment before the sole Root invocation. Any error is preserved without rerunning the freezer.",
+  "next_safe_action": "Finish actual READY binding review, push/read/log Root one-time start commitment, then Root invokes only the prepared privateD binder once. Preserve any error/transport failure separately; do not rerun freezer. Fresh origin must still0c42. After exact intent-onlyB and remote readback, open new draft and collect originalB CI/Host/package/HTTP, concurrently prepare guarded isolated/tmp Linux rehearsal with newB pins. Separate publication approval remains required.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2607",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "98d7bfc2f300619d0a0b743f4ac3f769f0694ae5",
@@ -309,7 +309,7 @@
     "v5_release_readiness": "BLOCKED WIP lineage contains inherited intent merge; final source A requires a clean reviewed lineage from current production with task delta excluding inherited intent",
     "dashboard_runtime_gate": "FAILURE historical JSON metadata mismatch; baseline under independent verification; no golden update or gate waiver"
   },
-  "current_checkpoint": "CURRENT_B0D0_G47_404_AND_CANDIDATE_INPUT_PASS_FULL_SOURCE_CI_STILL_PENDING",
+  "current_checkpoint": "SOURCE_B0D0_ALL23_ORIGINAL_CI_AND_INDEPENDENT_REVIEW_PASS_READY_STAGED_NOT_RUN",
   "production_git_update_observed": {
     "head": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
     "preserve_changes": [
@@ -2387,7 +2387,7 @@
     }
   },
   "current_blockers": [
-    "Current b0d remaining original SourceCI and full independent review pending; currentG47XML404/native16/nine/protocol29 and candidate DATA input accepted only within their scopes.",
+    "Source23CI and independent review complete; actual READY data binding/Root start checkpoint pending before intent-onlyB. BCI/Host/package and authorized isolated native rehearsal remain required.",
     "Complete financial cost/profit coverage, physical quantities/valuation, production cold-read under2s and actual combined15000SAR delivery protection remain unproven.",
     "No new release publication approval or intent-only B; advertising/worker/memory activation remains outside this source work."
   ],
@@ -9058,5 +9058,49 @@
     "intent_B_created": false,
     "production_changed": false,
     "next_safe_action": "Finish actual current23 SourceCI and independent full packet review; create the new actual READY gate, independently check its bindings, and push/log Root start commitment before the sole Root invocation. Any error is preserved without rerunning the freezer."
+  },
+  "current_b0d0_source_final": {
+    "state": "SOURCE_B0D0_ALL23_ORIGINAL_CI_AND_INDEPENDENT_REVIEW_PASS_READY_STAGED_NOT_RUN",
+    "recorded_utc": "2026-12-29T04:30:44.754565+00:00",
+    "source_A": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
+    "tree": "6535c08a3c98ec72c896b7c0c178732ef4673188",
+    "sole_parent_J": "0c42a172cc85eda26e1781b50dbaebfd19d5176d",
+    "draft_PR": 2636,
+    "source_CI": {
+      "original_workflows": 23,
+      "all_success_attempt1": true,
+      "jobs": {
+        "success": 46,
+        "skipped": 6,
+        "total": 52
+      },
+      "checks": {
+        "success": 47,
+        "skipped": 6,
+        "total": 53
+      },
+      "four_readiness_gates_App15368_success": true,
+      "logs": 46,
+      "literal_head_logs": 30,
+      "tree_equivalent_merge_logs": 16,
+      "artifact_ZIPs": 23,
+      "XML_cohorts": 24,
+      "global_unique_test_count_not_claimed": true,
+      "report_sha256": "93d83d6d26b729a27621bad7707070998ca0769d61e700ada333c57466cf32ef",
+      "independent_final_review_sha256": "8d7ba78ea84c311a2b223290e7b7d04caef04652cf028a317bc2f1023d4e6c75",
+      "qualifications": "All original conditional6 jobs stay skipped; current literalhead/merge-tree proof not runtime module map/live acceptance; historical failures and SDK/RAM refusals preserved. Independent execution/custody review, not semantic approval of reviewer-authored historicR3/R4."
+    },
+    "target_native_acceptance": "CurrentG47XML404P0FES/exact financial16 includingnine once/protocol29/parallelonce; separate MZ2native16log. No additive cross-cohort test total. Balance1418s<old25min, no causal45min claim.",
+    "READY_sha256": "f9727fa94467e0d578bb903b9c87075815ea4ea98c8a32b44c3ad84a6bec58ce",
+    "READY_bytes": 2344,
+    "binder_sha256": "c3e18491eaee2c7f9e765927a97a1110d81fca84612335aaa11e0b54d98f14e2",
+    "READY_binding_peer": "Pending R11 current actual data-only binding review; Source gates are approved, operator invocation is not started.",
+    "Root_binder_run": false,
+    "new_intent_B": false,
+    "production_changed_by_this_work": false,
+    "Code_rehearsal_build_lease_publish_business_write_or_activation": false,
+    "native_preparation": "Generic historical runner/proof preserved byte-exact in tracked recovery code; entrypoint JSON newline-only normalized with exact value equality. R11 transformation-only peer361fff. Root non-author read complete runner/proof and matched all17roles/14 protected Git records to currentSource. ActualB/caller/Host observation/Root run decision remain future work; old A23 bootstrap/caller never reused.",
+    "privacy": "Only collector-declared safe REPORT/ACTUAL-CHECKOUTS/public manifest copied. All logs/API binary artifacts/raw/member manifest, synthetic namespaces and live financial response remain privateD. Native files are public source code only.",
+    "next_safe_action": "Finish actual READY binding review, push/read/log Root one-time start commitment, then Root invokes only the prepared privateD binder once. Preserve any error/transport failure separately; do not rerun freezer. Fresh origin must still0c42. After exact intent-onlyB and remote readback, open new draft and collect originalB CI/Host/package/HTTP, concurrently prepare guarded isolated/tmp Linux rehearsal with newB pins. Separate publication approval remains required."
   }
 }

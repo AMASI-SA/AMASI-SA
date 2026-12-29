@@ -1,0 +1,602 @@
+{
+  "rows": [
+    {
+      "actual_checkout": {
+        "command_line": 3420,
+        "sha": "65757b49c56b2787f9486fb1a8c0488d4142360b",
+        "sha_line": 3421
+      },
+      "binding": "literal source or observed PR synthetic merge with exact source tree",
+      "job": 162233516684,
+      "log_bytes": 531237,
+      "log_sha256": "e0c821f2407b9f2ee3b9371158f327793726cf306c0ae7a629d00ee315cdfe1c",
+      "name": "Fail-closed settings and multi-account scope guard",
+      "tree": "6535c08a3c98ec72c896b7c0c178732ef4673188"
+    },
+    {
+      "actual_checkout": {
+        "command_line": 123,
+        "sha": "65757b49c56b2787f9486fb1a8c0488d4142360b",
+        "sha_line": 124
+      },
+      "binding": "literal source or observed PR synthetic merge with exact source tree",
+      "job": 162233515840,
+      "log_bytes": 63642,
+      "log_sha256": "5a57d8c10188d605eff4d429357df9a02c627d6220d8650287ebb9c0b5d1474f",
+      "name": "employee-contract",
+      "tree": "6535c08a3c98ec72c896b7c0c178732ef4673188"
+    },
+    {
+      "actual_checkout": {
+        "command_line": 123,
+        "sha": "65757b49c56b2787f9486fb1a8c0488d4142360b",
+        "sha_line": 124
+      },
+      "binding": "literal source or observed PR synthetic merge with exact source tree",
+      "job": 162233516768,
+      "log_bytes": 21398,
+      "log_sha256": "1ec0d89da22c5a43130b5f65a05a609bab0228d1fa0c260ff1972299645c0195",
+      "name": "backend-unit",
+      "tree": "6535c08a3c98ec72c896b7c0c178732ef4673188"
+    },
+    {
+      "actual_checkout": {
+        "command_line": 200,
+        "sha": "65757b49c56b2787f9486fb1a8c0488d4142360b",
+        "sha_line": 201
+      },
+      "binding": "literal source or observed PR synthetic merge with exact source tree",
+      "job": 162233516105,
+      "log_bytes": 154822,
+      "log_sha256": "13b78c501d7bf3d1bd93c39992e227c74875a87af038f9f15a33acba83810084",
+      "name": "offline",
+      "tree": "6535c08a3c98ec72c896b7c0c178732ef4673188"
+    },
+    {
+      "actual_checkout": {
+        "command_line": 122,
+        "sha": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
+        "sha_line": 123
+      },
+      "binding": "literal source or observed PR synthetic merge with exact source tree",
+      "job": 162233516082,
+      "log_bytes": 873575,
+      "log_sha256": "5383f0e8a40072239aff893d2f762a01f75a8eeaa36c89778b6f88d893667095",
+      "name": "Frontend dependency and CSP checks",
+      "tree": "6535c08a3c98ec72c896b7c0c178732ef4673188"
+    },
+    {
+      "actual_checkout": {
+        "command_line": 126,
+        "sha": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
+        "sha_line": 127
+      },
+      "binding": "literal source or observed PR synthetic merge with exact source tree",
+      "job": 162233516456,
+      "log_bytes": 110611,
+      "log_sha256": "dd0ab13ff7bbf993eb046a8a5d3a1995b8d673c25c490e420e3d36f528146985",
+      "name": "Backend security contracts",
+      "tree": "6535c08a3c98ec72c896b7c0c178732ef4673188"
+    },
+    {
+      "actual_checkout": {
+        "command_line": 129,
+        "sha": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
+        "sha_line": 130
+      },
+      "binding": "literal source or observed PR synthetic merge with exact source tree",
+      "job": 162233516260,
+      "log_bytes": 48072,
+      "log_sha256": "6602eed34eb5c04320d65811e86a9bcf82f61216a4742e55c5852a9bf8ce4630",
+      "name": "durable-ingress",
+      "tree": "6535c08a3c98ec72c896b7c0c178732ef4673188"
+    },
+    {
+      "actual_checkout": {
+        "command_line": 199,
+        "sha": "65757b49c56b2787f9486fb1a8c0488d4142360b",
+        "sha_line": 200
+      },
+      "binding": "literal source or observed PR synthetic merge with exact source tree",
+      "job": 162233516172,
+      "log_bytes": 3074828,
+      "log_sha256": "c928ec252141b87ba50fa4d33e244157e3f94071c0ed34a3f55f38e231a0f86a",
+      "name": "google-read-write-boundary",
+      "tree": "6535c08a3c98ec72c896b7c0c178732ef4673188"
+    },
+    {
+      "actual_checkout": {
+        "command_line": 121,
+        "sha": "65757b49c56b2787f9486fb1a8c0488d4142360b",
+        "sha_line": 122
+      },
+      "binding": "literal source or observed PR synthetic merge with exact source tree",
+      "job": 162233516510,
+      "log_bytes": 28158,
+      "log_sha256": "9f93012604a3b510ec8e46540d52bdb3734fa6ae94a407b610d6501d59635011",
+      "name": "read-only-boundary",
+      "tree": "6535c08a3c98ec72c896b7c0c178732ef4673188"
+    },
+    {
+      "actual_checkout": {
+        "command_line": 121,
+        "sha": "65757b49c56b2787f9486fb1a8c0488d4142360b",
+        "sha_line": 122
+      },
+      "binding": "literal source or observed PR synthetic merge with exact source tree",
+      "job": 162233516532,
+      "log_bytes": 34508,
+      "log_sha256": "e55c9136119d331325ba8c781e8077e1a090f6e4e6cbc6f33e1db1ea87913b45",
+      "name": "products-boundary",
+      "tree": "6535c08a3c98ec72c896b7c0c178732ef4673188"
+    },
+    {
+      "actual_checkout": {
+        "command_line": 122,
+        "sha": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
+        "sha_line": 123
+      },
+      "binding": "literal source or observed PR synthetic merge with exact source tree",
+      "job": 162233515633,
+      "log_bytes": 16947,
+      "log_sha256": "94af4c72762a4fcfa34c015957007d6fc161b085cff93fca87ca0c94c7c5ce64",
+      "name": "Accounting backend contract",
+      "tree": "6535c08a3c98ec72c896b7c0c178732ef4673188"
+    },
+    {
+      "actual_checkout": {
+        "command_line": 122,
+        "sha": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
+        "sha_line": 123
+      },
+      "binding": "literal source or observed PR synthetic merge with exact source tree",
+      "job": 162233515901,
+      "log_bytes": 80543,
+      "log_sha256": "5bdc7e0081661cefdbb17bee8c8d724dc8f9d9bf0826c410343c08bd30d2bee5",
+      "name": "Accounting frontend contract",
+      "tree": "6535c08a3c98ec72c896b7c0c178732ef4673188"
+    },
+    {
+      "actual_checkout": {
+        "command_line": 125,
+        "sha": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
+        "sha_line": 126
+      },
+      "binding": "literal source or observed PR synthetic merge with exact source tree",
+      "job": 162233515943,
+      "log_bytes": 112511,
+      "log_sha256": "41fea72944a16d80fd4833a657e57e5f6fcc11fee16a416cf94c7adfb550650f",
+      "name": "Manual tax and atomic recovery (real isolated Mongo)",
+      "tree": "6535c08a3c98ec72c896b7c0c178732ef4673188"
+    },
+    {
+      "actual_checkout": {
+        "command_line": 128,
+        "sha": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
+        "sha_line": 129
+      },
+      "binding": "literal source or observed PR synthetic merge with exact source tree",
+      "job": 162233515873,
+      "log_bytes": 38514,
+      "log_sha256": "023ab15fad92ab2919e60d2025d2e5afd53fcc6436277dd7a85db15b7e4c50ff",
+      "name": "Cabinet archive atomic contracts",
+      "tree": "6535c08a3c98ec72c896b7c0c178732ef4673188"
+    },
+    {
+      "actual_checkout": {
+        "command_line": 122,
+        "sha": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
+        "sha_line": 123
+      },
+      "binding": "literal source or observed PR synthetic merge with exact source tree",
+      "job": 162233516269,
+      "log_bytes": 24974,
+      "log_sha256": "826379e19d85c5ecbcc6497399c240368a322afee1680b76e801d0cafdd64049",
+      "name": "Cabinet archive interface contracts",
+      "tree": "6535c08a3c98ec72c896b7c0c178732ef4673188"
+    },
+    {
+      "actual_checkout": {
+        "command_line": 126,
+        "sha": "65757b49c56b2787f9486fb1a8c0488d4142360b",
+        "sha_line": 127
+      },
+      "binding": "literal source or observed PR synthetic merge with exact source tree",
+      "job": 162233516198,
+      "log_bytes": 47797,
+      "log_sha256": "e362407c680cabad18e7176a775b9de80bffc5c1c597ace10b00cc4eaf8515f5",
+      "name": "contracts",
+      "tree": "6535c08a3c98ec72c896b7c0c178732ef4673188"
+    },
+    {
+      "actual_checkout": {
+        "command_line": 121,
+        "sha": "65757b49c56b2787f9486fb1a8c0488d4142360b",
+        "sha_line": 122
+      },
+      "binding": "literal source or observed PR synthetic merge with exact source tree",
+      "job": 162233516656,
+      "log_bytes": 24711,
+      "log_sha256": "215ac8df3da01a95e297c21832af5ecb91401f407a87868453e80962734d7eb4",
+      "name": "frontend",
+      "tree": "6535c08a3c98ec72c896b7c0c178732ef4673188"
+    },
+    {
+      "actual_checkout": {
+        "command_line": 127,
+        "sha": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
+        "sha_line": 128
+      },
+      "binding": "literal source or observed PR synthetic merge with exact source tree",
+      "job": 162233515671,
+      "log_bytes": 42948,
+      "log_sha256": "14eb1d68beee085bd05ed40af6d4f79f494e3047a012a35f353419d0bae0f61c",
+      "name": "native-contract",
+      "tree": "6535c08a3c98ec72c896b7c0c178732ef4673188"
+    },
+    {
+      "actual_checkout": {
+        "command_line": 3422,
+        "sha": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
+        "sha_line": 3423
+      },
+      "binding": "literal source or observed PR synthetic merge with exact source tree",
+      "job": 162233516391,
+      "log_bytes": 504957,
+      "log_sha256": "994536fa6f7d7f61a103b5ec4b7ab1f52b7254e7a0ca337dbce5463ac4c01c39",
+      "name": "scope",
+      "tree": "6535c08a3c98ec72c896b7c0c178732ef4673188"
+    },
+    {
+      "actual_checkout": {
+        "command_line": 126,
+        "sha": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
+        "sha_line": 127
+      },
+      "binding": "literal source or observed PR synthetic merge with exact source tree",
+      "job": 162233826980,
+      "log_bytes": 44660,
+      "log_sha256": "6eddefc2aa92c4ab5604cb203211aa57b83f049694d9ca0ec7e9b6abac1481fe",
+      "name": "shipping-mongo",
+      "tree": "6535c08a3c98ec72c896b7c0c178732ef4673188"
+    },
+    {
+      "actual_checkout": {
+        "command_line": 3427,
+        "sha": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
+        "sha_line": 3428
+      },
+      "binding": "literal source or observed PR synthetic merge with exact source tree",
+      "job": 162233516384,
+      "log_bytes": 910102,
+      "log_sha256": "876c985adb9f5a711a5fd830fba60f94b2f34f2eec0c90cacab56ad3e9b247cf",
+      "name": "Frontend build",
+      "tree": "6535c08a3c98ec72c896b7c0c178732ef4673188"
+    },
+    {
+      "actual_checkout": {
+        "command_line": 123,
+        "sha": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
+        "sha_line": 124
+      },
+      "binding": "literal source or observed PR synthetic merge with exact source tree",
+      "job": 162233516542,
+      "log_bytes": 17976,
+      "log_sha256": "e7ce9098386335715baf170c326b30e7401fc7c91d173cc84fbef3611a91ea8f",
+      "name": "Host Node 24.19.0 engine and dispatcher contract",
+      "tree": "6535c08a3c98ec72c896b7c0c178732ef4673188"
+    },
+    {
+      "actual_checkout": {
+        "command_line": 123,
+        "sha": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
+        "sha_line": 124
+      },
+      "binding": "literal source or observed PR synthetic merge with exact source tree",
+      "job": 162233516619,
+      "log_bytes": 20214,
+      "log_sha256": "3b8964025ff9de887d72db54bff9411bd13413606d9d3e73e05e8841c9dbaa1a",
+      "name": "Host Node 20.20.2 engine and dispatcher contract",
+      "tree": "6535c08a3c98ec72c896b7c0c178732ef4673188"
+    },
+    {
+      "actual_checkout": {
+        "command_line": 124,
+        "sha": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
+        "sha_line": 125
+      },
+      "binding": "literal source or observed PR synthetic merge with exact source tree",
+      "job": 162233516698,
+      "log_bytes": 16819,
+      "log_sha256": "6cc17163283af659d32cb55faaa24610ea6bb3bb2022c7a42eff607c43a663a7",
+      "name": "Backend preflight",
+      "tree": "6535c08a3c98ec72c896b7c0c178732ef4673188"
+    },
+    {
+      "actual_checkout": {
+        "command_line": 125,
+        "sha": "65757b49c56b2787f9486fb1a8c0488d4142360b",
+        "sha_line": 126
+      },
+      "binding": "literal source or observed PR synthetic merge with exact source tree",
+      "job": 162233516926,
+      "log_bytes": 41841,
+      "log_sha256": "9ee7501ee1c3ae48f0e97b56b84d8dc7e923c57952c10db6610b1d76c9cc96ac",
+      "name": "backend",
+      "tree": "6535c08a3c98ec72c896b7c0c178732ef4673188"
+    },
+    {
+      "actual_checkout": {
+        "command_line": 121,
+        "sha": "65757b49c56b2787f9486fb1a8c0488d4142360b",
+        "sha_line": 122
+      },
+      "binding": "literal source or observed PR synthetic merge with exact source tree",
+      "job": 162233517202,
+      "log_bytes": 27259,
+      "log_sha256": "38b6d8bc096b51335f27c4dd7600304b0c7a8ab2bb05611fa7358a43def51948",
+      "name": "frontend",
+      "tree": "6535c08a3c98ec72c896b7c0c178732ef4673188"
+    },
+    {
+      "actual_checkout": {
+        "command_line": 121,
+        "sha": "65757b49c56b2787f9486fb1a8c0488d4142360b",
+        "sha_line": 122
+      },
+      "binding": "literal source or observed PR synthetic merge with exact source tree",
+      "job": 162233516978,
+      "log_bytes": 121374,
+      "log_sha256": "12af3fae48dd51492f6ce7a02febf5237a4cbd6c6d3809e7560fa26c0dd5a9b5",
+      "name": "Store Delivery Frontend Build",
+      "tree": "6535c08a3c98ec72c896b7c0c178732ef4673188"
+    },
+    {
+      "actual_checkout": {
+        "command_line": 123,
+        "sha": "65757b49c56b2787f9486fb1a8c0488d4142360b",
+        "sha_line": 124
+      },
+      "binding": "literal source or observed PR synthetic merge with exact source tree",
+      "job": 162233517195,
+      "log_bytes": 42628,
+      "log_sha256": "f0bf3158fc1ec763f5b35da227fac53ed6f5d5f3ffc88d4ce90c61b3070bf575",
+      "name": "Store Delivery Backend",
+      "tree": "6535c08a3c98ec72c896b7c0c178732ef4673188"
+    },
+    {
+      "actual_checkout": {
+        "command_line": 122,
+        "sha": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
+        "sha_line": 123
+      },
+      "binding": "literal source or observed PR synthetic merge with exact source tree",
+      "job": 162233516060,
+      "log_bytes": 15556,
+      "log_sha256": "552594af270af0ae41e6f1583484034659b0946e481349d47c7f1e2808346b7d",
+      "name": "Backend preflight (source only)",
+      "tree": "6535c08a3c98ec72c896b7c0c178732ef4673188"
+    },
+    {
+      "actual_checkout": {
+        "command_line": 127,
+        "sha": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
+        "sha_line": 128
+      },
+      "binding": "literal source or observed PR synthetic merge with exact source tree",
+      "job": 162233516396,
+      "log_bytes": 34535,
+      "log_sha256": "67209ccc62ccc649d687dcf0eae2fafeb91e01af59fa993c423edd7199b00481",
+      "name": "Auth Passkey backend regression",
+      "tree": "6535c08a3c98ec72c896b7c0c178732ef4673188"
+    },
+    {
+      "actual_checkout": {
+        "command_line": 3423,
+        "sha": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
+        "sha_line": 3424
+      },
+      "binding": "literal source or observed PR synthetic merge with exact source tree",
+      "job": 162233516402,
+      "log_bytes": 581819,
+      "log_sha256": "f75bac1003b61f7be6711ee06b1fa959f5239a17f74b1df5a33b2c88c7d670b8",
+      "name": "Clean-clone source build and release contract tests",
+      "tree": "6535c08a3c98ec72c896b7c0c178732ef4673188"
+    },
+    {
+      "actual_checkout": {
+        "command_line": 127,
+        "sha": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
+        "sha_line": 128
+      },
+      "binding": "literal source or observed PR synthetic merge with exact source tree",
+      "job": 162233516479,
+      "log_bytes": 36617,
+      "log_sha256": "ac837ff0d6f323504e06d796f66dcc9d7f176332f70630d493094fb35eec221d",
+      "name": "Supplier Policy backend regression",
+      "tree": "6535c08a3c98ec72c896b7c0c178732ef4673188"
+    },
+    {
+      "actual_checkout": {
+        "command_line": 129,
+        "sha": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
+        "sha_line": 130
+      },
+      "binding": "literal source or observed PR synthetic merge with exact source tree",
+      "job": 162233516489,
+      "log_bytes": 523953,
+      "log_sha256": "255ddc814811dd569eee026f236a470cd1b2561e2d995e1e6b320c6527228a64",
+      "name": "connected-source",
+      "tree": "6535c08a3c98ec72c896b7c0c178732ef4673188"
+    },
+    {
+      "actual_checkout": {
+        "command_line": 127,
+        "sha": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
+        "sha_line": 128
+      },
+      "binding": "literal source or observed PR synthetic merge with exact source tree",
+      "job": 162233516576,
+      "log_bytes": 35214,
+      "log_sha256": "1ae8b9cb4e8295d2de71bed9f2322f319d0dd18e6e5d3dd7c0c0f55b01443470",
+      "name": "Production Preparation backend regression",
+      "tree": "6535c08a3c98ec72c896b7c0c178732ef4673188"
+    },
+    {
+      "actual_checkout": {
+        "command_line": 130,
+        "sha": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
+        "sha_line": 131
+      },
+      "binding": "literal source or observed PR synthetic merge with exact source tree",
+      "job": 162233515346,
+      "log_bytes": 62211,
+      "log_sha256": "8aeafb7f0604338452a75db106bc85b0049c9019b3a860ea6a3602a9df5a8d9d",
+      "name": "native-contracts",
+      "tree": "6535c08a3c98ec72c896b7c0c178732ef4673188"
+    },
+    {
+      "actual_checkout": {
+        "command_line": 123,
+        "sha": "65757b49c56b2787f9486fb1a8c0488d4142360b",
+        "sha_line": 124
+      },
+      "binding": "literal source or observed PR synthetic merge with exact source tree",
+      "job": 162233515776,
+      "log_bytes": 793295,
+      "log_sha256": "0cbb4b3363c5682428c73e02cdd69b627a0c2ac355c9943416307e2dadef4798",
+      "name": "CodeQL (javascript-typescript)",
+      "tree": "6535c08a3c98ec72c896b7c0c178732ef4673188"
+    },
+    {
+      "actual_checkout": {
+        "command_line": 123,
+        "sha": "65757b49c56b2787f9486fb1a8c0488d4142360b",
+        "sha_line": 124
+      },
+      "binding": "literal source or observed PR synthetic merge with exact source tree",
+      "job": 162233516296,
+      "log_bytes": 943066,
+      "log_sha256": "f5e41d53d8276c89dbfac93e25780a7ca5453bc1354df87961c3d77f0db0927e",
+      "name": "CodeQL (python)",
+      "tree": "6535c08a3c98ec72c896b7c0c178732ef4673188"
+    },
+    {
+      "actual_checkout": {
+        "command_line": 127,
+        "sha": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
+        "sha_line": 128
+      },
+      "binding": "literal source or observed PR synthetic merge with exact source tree",
+      "job": 162233516417,
+      "log_bytes": 93422,
+      "log_sha256": "d8119346ae83f8523b0e25a31f2ef2a48f01b5369788d84ccebeb875540a4597",
+      "name": "G47 real Mongo purchase, payment, opening and component lifecycle",
+      "tree": "6535c08a3c98ec72c896b7c0c178732ef4673188"
+    },
+    {
+      "actual_checkout": {
+        "command_line": 123,
+        "sha": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
+        "sha_line": 124
+      },
+      "binding": "literal source or observed PR synthetic merge with exact source tree",
+      "job": 162233516821,
+      "log_bytes": 86242,
+      "log_sha256": "5dec981ff154eef52779a7d179d9e2adb5027313be72a11a9ee8c3a67eee3c9b",
+      "name": "G47 purchase and receiving UI tests and build",
+      "tree": "6535c08a3c98ec72c896b7c0c178732ef4673188"
+    },
+    {
+      "actual_checkout": {
+        "command_line": 130,
+        "sha": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
+        "sha_line": 131
+      },
+      "binding": "literal source or observed PR synthetic merge with exact source tree",
+      "job": 162233516071,
+      "log_bytes": 84091,
+      "log_sha256": "36534acaa8698c2b41a82c5b708956769f017b18a27999709fd9d235f43b7783",
+      "name": "real-mongo-review",
+      "tree": "6535c08a3c98ec72c896b7c0c178732ef4673188"
+    },
+    {
+      "actual_checkout": {
+        "command_line": 3420,
+        "sha": "65757b49c56b2787f9486fb1a8c0488d4142360b",
+        "sha_line": 3421
+      },
+      "binding": "literal source or observed PR synthetic merge with exact source tree",
+      "job": 162233515971,
+      "log_bytes": 502960,
+      "log_sha256": "a65cc9345f58bda534464335564711c57580a6a7caa939eedeeca58d6a8dc2f8",
+      "name": "scope",
+      "tree": "6535c08a3c98ec72c896b7c0c178732ef4673188"
+    },
+    {
+      "actual_checkout": {
+        "command_line": 130,
+        "sha": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
+        "sha_line": 131
+      },
+      "binding": "literal source or observed PR synthetic merge with exact source tree",
+      "job": 162233516735,
+      "log_bytes": 65333,
+      "log_sha256": "ac72f3933917d79171aa8c7df1a0539d681dd3a47f70abf2f64a4e152977ab4e",
+      "name": "Stock eligibility, reservation and consumption on isolated Mongo",
+      "tree": "6535c08a3c98ec72c896b7c0c178732ef4673188"
+    },
+    {
+      "actual_checkout": {
+        "command_line": 129,
+        "sha": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
+        "sha_line": 130
+      },
+      "binding": "literal source or observed PR synthetic merge with exact source tree",
+      "job": 162233516546,
+      "log_bytes": 109278,
+      "log_sha256": "2c0ba70bbf05e46584f7abc45a1035a31c00d310f7e513441eec8269709515fb",
+      "name": "Canonical worker excludes operational balance jobs",
+      "tree": "6535c08a3c98ec72c896b7c0c178732ef4673188"
+    },
+    {
+      "actual_checkout": {
+        "command_line": 129,
+        "sha": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
+        "sha_line": 130
+      },
+      "binding": "literal source or observed PR synthetic merge with exact source tree",
+      "job": 162233516892,
+      "log_bytes": 112682,
+      "log_sha256": "150ac0c1e37ec0ca63080d8666a4c7a94cb6268d15c5540069f60d7ccc316460",
+      "name": "Operational Balance Backend",
+      "tree": "6535c08a3c98ec72c896b7c0c178732ef4673188"
+    },
+    {
+      "actual_checkout": {
+        "command_line": 127,
+        "sha": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
+        "sha_line": 128
+      },
+      "binding": "literal source or observed PR synthetic merge with exact source tree",
+      "job": 162233516955,
+      "log_bytes": 100337,
+      "log_sha256": "a162539e111187a45fcd30ad5cabfba4b457a3f66a04bc4ffbffccc809eaace5",
+      "name": "Operational balances browser, mobile and visibility acceptance",
+      "tree": "6535c08a3c98ec72c896b7c0c178732ef4673188"
+    },
+    {
+      "actual_checkout": {
+        "command_line": 125,
+        "sha": "b0d0f8e57cbf71ea7f3e5a8204b8767d7eb2f182",
+        "sha_line": 126
+      },
+      "binding": "literal source or observed PR synthetic merge with exact source tree",
+      "job": 162233517023,
+      "log_bytes": 47557,
+      "log_sha256": "bfda3a463d4dd490c5d5fb01d330c82d4d4ec5ad359046d52857cb16809f9598",
+      "name": "Operational Balance Frontend",
+      "tree": "6535c08a3c98ec72c896b7c0c178732ef4673188"
+    }
+  ]
+}
