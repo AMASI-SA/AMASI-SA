@@ -1,0 +1,61 @@
+{
+  "state": "FUTURE_INPUT_ROOT_STATIC_AND_ORIGINAL_DATA_VERIFIED_R11_SEMANTIC_REVIEW_PENDING",
+  "basis_B": "3b593eebec4aa0a82a02992320ff2f053967c40b",
+  "scope": "Pure completed-task output serialization; existing team memory/queue/worker reused. No new continuous execution engine.",
+  "defect": "Original sanitizer can alter a generated observation lookup key as phone-like text. Following the returned task reference then fails original schema validation although direct same-owner lookup succeeds.",
+  "fix": "Inside existing valid task_id==_id guard, restore only top-level source_observation_id for completed plain-string owner/task/observation and exact same-owner producer-derived key. Final32KiB cap remains after restoration; content/copies/other IDs stay sanitized.",
+  "runtime_path": "backend/mezan_ai_team_runtime.py",
+  "runtime_sha256": "cc4ab72fed2f666ca08de76f6eeaea157c52fa3bcbb995089260880ba5e5d515",
+  "test_path": "backend/tests/test_mezan_mcp_ai_team.py",
+  "test_sha256": "6d531e5ce5d99db74dec25e6fa104cdad64af6de290a4de13f44093df7cfbe80",
+  "runtime_delta": "Six inserted lines plus two comment replacements; exact approved proposal67077ae825c5dc0bdf165a81a64568ce54abd4e9cbcffdde2208a1d5c6d4f472.",
+  "patch": {
+    "path": "FULL-PATCH-01.patch",
+    "bytes": 13622,
+    "sha256": "a92205b010f732037bab4ca89fc093a8893230ef443477346a7edce701b3705d"
+  },
+  "unchanged": [
+    "All other runtime module AST including producer transaction/CAS/leases/checkpoint/retry.",
+    "Existing task_id guard, owner queries/auth/schema, worker/schedule/default flags.",
+    "Original test prefix bytes; new imports do not overwrite any original test global.",
+    "Relevant existing CI already installs mongomock-motor0.0.36."
+  ],
+  "original_failure": "RED01 retained as fixture-wrapper result-key failure, not completed product RED. RED02 preserves all six original public HTTP200 envelopes: direct canonical record found; returned reference yields JSON-RPC-32602/no result.",
+  "verification": {
+    "same_focused_input": "RED02 genuine1FAIL/0E/S -> identical fixture GREEN01 1PASS/0FES; no input ID substitution.",
+    "whole_modules": {
+      "unique_cases": 142,
+      "passed": 81,
+      "original_passed": 58,
+      "new_passed": 23,
+      "skipped": 61,
+      "failures": 0,
+      "errors": 0
+    },
+    "skip_reason": "All61 are original native Mongo tests requiring explicitly disposable environment. No URI/mongod supplied; no native acceptance.",
+    "controls": "Wrong reference, wrong task association, other authorized owner, content/PII copies, no stored-row changes, queued/running/failed/missing/malformed/BSON string subclass shapes, projection and post-restoration capacity.",
+    "Root_review": {
+      "path": "ROOT-REVIEW-01.json",
+      "sha256": "238ac14cbf9149dfcf23e68643c51ee53d17958c75d56a3fda10f78819811840",
+      "full_capsule_members": 316,
+      "manifest_rows": 315,
+      "source_origin_rows": 287,
+      "unchanged_B_Git_body_rows": 281,
+      "scope": "Non-author data/AST/original fixture/static check. Additional independent R11 semantic check pending; no source/helper rerun."
+    }
+  },
+  "private_custody": {
+    "zip_bytes": 1546647,
+    "zip_sha256": "5ecf26317a8cf51fe5bd2347a2872c8872dc7acd42aa00fe640db625be03827a",
+    "manifest_sha256": "a477126e216e44932c03681a4964c54c92576ae4f579c3f26c2d78d2285a5bec",
+    "author_report_sha256": "102daf0f1eaec3b24c00b8fecfda3b04102cb0c0a2f9ba0a2b6cf5bded26f88d"
+  },
+  "limits": [
+    "Synthetic Windows ASGI/principal/release/FakeDB fixture; no live incidence, real OAuth, ChatGPT UI, fullstartup, native, CI or deployment acceptance.",
+    "Task/MEMORY producer atomicity is unchanged code, not newly proven by this seeded read fixture.",
+    "No worker activation, new schedule/plan, model/provider/accounting action or zero hosting cost claim.",
+    "Private fixture IDs, raw envelopes/XML/origins/capsule stay D-only.",
+    "Integrate only onto later actual production D, with fresh source CI and governed intent; current A/B untouched."
+  ],
+  "production_changed": false
+}

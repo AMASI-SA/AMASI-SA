@@ -1,0 +1,74 @@
+{
+  "state": "ROOT_NON_AUTHOR_STATIC_AND_ORIGINAL_FIXTURE_EVIDENCE_VERIFIED",
+  "capsule_CRC": 316,
+  "manifest_rows": 315,
+  "outer_rows": 4,
+  "all287_source_origin_bodies_recomputed": true,
+  "unchanged_B_Git_bodies_recomputed": 281,
+  "all_other_module_AST_exact": true,
+  "old_test_prefix_bytes_exact": true,
+  "exact_runtime_proposal_SHA": "67077ae825c5dc0bdf165a81a64568ce54abd4e9cbcffdde2208a1d5c6d4f472",
+  "full_patch_SHA": "a92205b010f732037bab4ca89fc093a8893230ef443477346a7edce701b3705d",
+  "phases": {
+    "RED-01": {
+      "passed": 0,
+      "failed": 1,
+      "errors": 0,
+      "skipped": 0,
+      "origin_rows": 24,
+      "framework_loop_events": 2
+    },
+    "RED-02": {
+      "passed": 0,
+      "failed": 1,
+      "errors": 0,
+      "skipped": 0,
+      "origin_rows": 24,
+      "framework_loop_events": 2
+    },
+    "GREEN-01": {
+      "passed": 1,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "origin_rows": 24,
+      "framework_loop_events": 2
+    },
+    "GREEN-FULL-01": {
+      "passed": 81,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 61,
+      "origin_rows": 215,
+      "framework_loop_events": 2
+    }
+  },
+  "focused_oracles": [
+    {
+      "phase": "RED-02",
+      "public_calls": 6,
+      "expected_result_checked": true
+    },
+    {
+      "phase": "GREEN-01",
+      "public_calls": 6,
+      "expected_result_checked": true
+    },
+    {
+      "phase": "GREEN-FULL-01",
+      "public_calls": 6,
+      "expected_result_checked": true
+    }
+  ],
+  "original_test_import_collisions": [],
+  "semantic_review": "Only completed same-owner producer-derived opaque top-level observation ID restored inside existing valid task ID guard. Existing sanitizer/content/copies/role/query/producer/CAS/worker/activation unchanged; final capacity check remains after restoration.",
+  "findings": [],
+  "limits": [
+    "Synthetic original authenticated ASGI fixture; not real OAuth/ChatGPT UI or store incidence.",
+    "81 passed and61 native Mongo skips are separate; no native/fullstartup/CI/deployment acceptance.",
+    "RED01 wrapper failure retained, not a product RED. RED02 genuine public link failure preserved.",
+    "Stored-row equality is an executed original assertion/witness, not serialized complete before/after database dumps.",
+    "No target/helper/source command rerun or product integration; raw identifiers/envelopes stay private D."
+  ],
+  "production_changed": false
+}
