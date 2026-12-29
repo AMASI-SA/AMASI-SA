@@ -1,0 +1,84 @@
+{
+  "state": "F166_DRAFT2660_FIRST_CI_RUNNING_FUTURE_RECIPE02_HOLD",
+  "recorded_utc": "2026-12-29T22:41:21.350293+00:00",
+  "parent_Root_checkpoint": "b37f0d21432a548d957cf6e45c2a875f55d0aaaf",
+  "branch": "codex/mezan-ads-readonly-20261226",
+  "fresh_origin_at_checkpoint": "8657995ec31d4a88ffa5ecc6c1547c5a2611be5d",
+  "source_A": "f166a1adb13d8ae2c99cf3ce4be5342a8fe95266",
+  "source_tree": "9ccd8e06358ab6104e8c59a8d394b3136f228ef1",
+  "source_backend_tree": "e079037fee3292c3dc1d58d4617c3e242e442f17",
+  "source_sole_parent": "8657995ec31d4a88ffa5ecc6c1547c5a2611be5d",
+  "source_branch": "codex/amasi-finance-current-integration-ci-20261230",
+  "kind": "NON_RELEASE_INTEGRATION_WIP",
+  "normally_pushed_and_remote_ref_verified": true,
+  "PR": 2660,
+  "draft": true,
+  "merged": false,
+  "new_intent_B": null,
+  "publication_authority": false,
+  "first_original_CI": {
+    "index": "F166-FIRST-CI-LAUNCH.json",
+    "workflows": 30,
+    "attempt": 1,
+    "final_acceptance": false,
+    "provisional_collector_snapshot": "28 successful and2 in_progress; full original receipt and final all-run status pending Root review.",
+    "collector_reported_priority": "G47 native484 testcase nodes/noFES, both new commits-once/pause-refused exactly once; remaining XML436/68/120/291 noFES. Header/subtest counts and native/policy/current identities still being derived.",
+    "qualification": "Provisional collector observation, not Root final or independent semantic approval. No current-source outcome imported from historical e738 or old B."
+  },
+  "actual_merge_ref": {
+    "sha": "fff47f2cac6776da00b1695231d79849da004ef2",
+    "ordered_parents": [
+      "8657995ec31d4a88ffa5ecc6c1547c5a2611be5d",
+      "f166a1adb13d8ae2c99cf3ce4be5342a8fe95266"
+    ],
+    "tree": "9ccd8e06358ab6104e8c59a8d394b3136f228ef1",
+    "scope": "Collector original Git API binding; Root original-review report still pending."
+  },
+  "four_chat_coordination": {
+    "human_authorized": [
+      "إسناد المنتج إلى نبيل",
+      "حل مشكلة إرسال الطلبات إلى قيود",
+      "متابعة شحن المنتجات المخزنية",
+      "إعادة تنظيم خطة AMASI ERP"
+    ],
+    "shipping": "Actual reply confirms no urgent conflicting release; agrees Qoyod/preparation/financial preparation up to90min/later shipping.",
+    "PILOT13": {
+      "PR": 2657,
+      "merge": "8657995ec31d4a88ffa5ecc6c1547c5a2611be5d",
+      "actor": "pilot13-restock-2657",
+      "last_original_PR_body": "One publication started; no newer succeeded/verify3/inactive original proof read by Root. Do not republish or touch foreign lease."
+    },
+    "preparation": {
+      "PR": 2659,
+      "A": "e18c95340e02b2960cb4c3b8a00376388c57b311",
+      "B": "85903976294d319d227a9eafc2c80515113f3744",
+      "base": "8657995ec31d4a88ffa5ecc6c1547c5a2611be5d",
+      "state": "Draft/unmerged; original PR body335local/34checks success+6conditional skips, inactive handoff pending. Historical2658 superseded.",
+      "Root_followup": "Delivered current financial2660 status, requested functional diff if changed and official post-verification90minute preparation window."
+    },
+    "Qoyod": "Latest turn interrupted; original successful recovered verification/inactive had been reported earlier, link requested. Do not override interruption or independently resume financial writes.",
+    "ERP": "Current public reply is collecting original publication and opening data; Root delivered current2657/2659/2660 identities and requested coordinated window. No ERP or financial activation requested.",
+    "window": "Preparation90min requested after actual verified preparation handoff; shipping accepted, ERP/preparation final timing unconfirmed. This is not a production lease."
+  },
+  "independent_future_recipe": {
+    "package": "F166-BOUND-02",
+    "state": "HOLD",
+    "finding": "F01: R6 optimization refusal relies on assert; -O removes identity/hash preflight gates. Explicit entrypoint RuntimeError required before parser/main.",
+    "review_sha256": "dfb0ccd1cd54530e681325740cdfd9b253f4ceb9f29ebf647db3495b789bf183",
+    "other_material_findings_reported": 0,
+    "successor03_requested": true,
+    "six_candidates_changed": false,
+    "SDK_or_native_executed": false,
+    "future_branch": "codex/amasi-ai-followups-native-ci-20261230",
+    "created_or_pushed": false
+  },
+  "qualifications": [
+    "Original initial launch index is not final CI outcome.",
+    "Two bounded wait_threads snapshots including ChatGPT exceeded expected read latency and only the read-only function cell was terminated; no chat, CI run, process or production action was canceled. Targeted reads recovered actual public replies.",
+    "Old checkpoint45 remains immutable and accurately predates Source push/PR creation."
+  ],
+  "Root_Main_lease_merge_publish_or_business_write": false,
+  "production_changed_by_Root": false,
+  "unproven_business_targets": "Actual full financial/cost/stock coverage, cold read under2s, combined all-account SAR15000 delivery cap and continuous worker/ChatGPT activation remain outside WIP CI acceptance.",
+  "next_safe_action": "Collect and independently review all original first-attempt PR2660 outcomes and artifacts, including both new restock identities, paid/native recovery and preparation interaction. Preserve every skip, warning, header/subtest denominator and producer checkout. Do not rerun/cancel/dispatch. Continue four authorized chats and require the actual PILOT13/newer-success/verify3/inactive handoff followed by preparation2659/Qoyod window. Review narrow future CI recipe03 after explicit optimize refusal; keep02 HOLD and all six candidates frozen. No Root Main, foreign lease or publication. Final financial release must inherit the then-actual coordinated production parent and receive its own immutable evidence and separate publication approval."
+}

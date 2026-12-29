@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "REVIEWED_F166_NON_RELEASE_INTEGRATION_SOURCE_READY_FOR_FIRST_CI",
+  "status": "F166_DRAFT2660_FIRST_CI_RUNNING_FUTURE_RECIPE02_HOLD",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
@@ -100,10 +100,10 @@
       ]
     },
     "release": {
-      "state": "REVIEWED_F166_NON_RELEASE_INTEGRATION_SOURCE_READY_FOR_FIRST_CI",
+      "state": "F166_DRAFT2660_FIRST_CI_RUNNING_FUTURE_RECIPE02_HOLD",
       "open": [
-        "Current8657 return-restock overlap is merged and independently reviewed; local f166 object verified. First normal WIP push/Draft/CI pending exact checkpoint readback. Publication window follows inventory/preparation handoffs; final deployable Source requires the then-real production parent and its own fresh evidence.",
-        "C-space obstruction is resolved; primary safely fast-forwarded and all unrelated data preserved. Default local Python lacks native test dependencies; no false local PASS.",
+        "Financial2660 original first CI running; priority G47 success reported, full original acceptance pending. Shared production window awaits official2657 inactive then2659/Qoyod handoff; no new financial publication authorization.",
+        "Future separate R2/R4/R6 recipe02 held for explicit R6 optimize refusal; all six functional candidates remain frozen. Source/SDK/native NOT_RUN for that future subject.",
         "No current-base financial B, Host/native rehearsal, original live guard result or owner publication approval. Old approvals and the historical e738 candidate cannot be reused."
       ]
     },
@@ -139,12 +139,12 @@
     "notes": "Google campaign totals and account daily series have distinct scopes; no diagnostic write performed. Need campaign-specific conversion actions/event diagnostics and exact Salla order attribution."
   },
   "blockers": [
-    "Current8657 return-restock overlap is merged and independently reviewed; local f166 object verified. First normal WIP push/Draft/CI pending exact checkpoint readback. Publication window follows inventory/preparation handoffs; final deployable Source requires the then-real production parent and its own fresh evidence.",
-    "C-space obstruction is resolved; primary safely fast-forwarded and all unrelated data preserved. Default local Python lacks native test dependencies; no false local PASS.",
+    "Financial2660 original first CI running; priority G47 success reported, full original acceptance pending. Shared production window awaits official2657 inactive then2659/Qoyod handoff; no new financial publication authorization.",
+    "Future separate R2/R4/R6 recipe02 held for explicit R6 optimize refusal; all six functional candidates remain frozen. Source/SDK/native NOT_RUN for that future subject.",
     "No current-base financial B, Host/native rehearsal, original live guard result or owner publication approval. Old approvals and the historical e738 candidate cannot be reused.",
     "Complete profit/cost coverage, physical quantities/valuation, production cold-read under2s and actual combined SAR15000 delivery protection remain unproven; R2/R4/R6 inputs and all ad/worker/memory activation remain separate."
   ],
-  "next_safe_action": "Read back this exact remote checkpoint and continuation ledger, normally push the immutable f166 WIP branch, then open one new Draft for its first existing Source CI only after checking actual source/base/PR state. Preserve first original outcomes and all skips. Require exact checkout or explicitly same-tree merge, current pilot/paid/native recovery suites and both new restock parameter identities once with noFES. Continue four-chat coordination and independent six-candidate CI preparation. Do not change Main or any lease. Final financial release Source must later inherit the actual coordinated production merge and obtain its own candidate/B/CI/native/Host and separate publication approval; never retag f166.",
+  "next_safe_action": "Collect and independently review all original first-attempt PR2660 outcomes and artifacts, including both new restock identities, paid/native recovery and preparation interaction. Preserve every skip, warning, header/subtest denominator and producer checkout. Do not rerun/cancel/dispatch. Continue four authorized chats and require the actual PILOT13/newer-success/verify3/inactive handoff followed by preparation2659/Qoyod window. Review narrow future CI recipe03 after explicit optimize refusal; keep02 HOLD and all six candidates frozen. No Root Main, foreign lease or publication. Final financial release must inherit the then-actual coordinated production parent and receive its own immutable evidence and separate publication approval.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2607",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "98d7bfc2f300619d0a0b743f4ac3f769f0694ae5",
@@ -2385,8 +2385,8 @@
     }
   },
   "current_blockers": [
-    "Current8657 return-restock overlap is merged and independently reviewed; local f166 object verified. First normal WIP push/Draft/CI pending exact checkpoint readback. Publication window follows inventory/preparation handoffs; final deployable Source requires the then-real production parent and its own fresh evidence.",
-    "C-space obstruction is resolved; primary safely fast-forwarded and all unrelated data preserved. Default local Python lacks native test dependencies; no false local PASS.",
+    "Financial2660 original first CI running; priority G47 success reported, full original acceptance pending. Shared production window awaits official2657 inactive then2659/Qoyod handoff; no new financial publication authorization.",
+    "Future separate R2/R4/R6 recipe02 held for explicit R6 optimize refusal; all six functional candidates remain frozen. Source/SDK/native NOT_RUN for that future subject.",
     "No current-base financial B, Host/native rehearsal, original live guard result or owner publication approval. Old approvals and the historical e738 candidate cannot be reused.",
     "Complete profit/cost coverage, physical quantities/valuation, production cold-read under2s and actual combined SAR15000 delivery protection remain unproven; R2/R4/R6 inputs and all ad/worker/memory activation remain separate."
   ],
@@ -9814,7 +9814,7 @@
     "independent_actual_peer_sha256": "e5f1f668b234df63dc1a51c0ac58fe6938c0cde99ab20f34fe35e09be3040ff7",
     "actual_acceptance": "CURRENT-B3B593-RELEASE/MAIN-STAGING/COLD-RELOCATION-INPUTS/RELOCATION-ACTUAL-ACCEPTANCE-01.json"
   },
-  "state": "REVIEWED_F166_NON_RELEASE_INTEGRATION_SOURCE_READY_FOR_FIRST_CI",
+  "state": "F166_DRAFT2660_FIRST_CI_RUNNING_FUTURE_RECIPE02_HOLD",
   "current_production_baseline": {
     "observed_Git_head": "8657995ec31d4a88ffa5ecc6c1547c5a2611be5d",
     "Source_base": "8657995ec31d4a88ffa5ecc6c1547c5a2611be5d",
@@ -9827,10 +9827,11 @@
     "base": "8657995ec31d4a88ffa5ecc6c1547c5a2611be5d",
     "branch": "codex/amasi-finance-current-integration-ci-20261230",
     "kind": "NON_RELEASE_WIP",
-    "CI_started": false,
+    "CI_started": true,
+    "Draft_PR": 2660,
     "record": "CONTINUOUS-COORDINATION/STATUS.json",
     "publication_authority": false
   },
-  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-45.json",
+  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-46.json",
   "pinned_J6_static_input_acceptance": "FINANCIAL-RECONCILIATION/J6-INPUT-ACCEPTANCE-01.json"
 }
