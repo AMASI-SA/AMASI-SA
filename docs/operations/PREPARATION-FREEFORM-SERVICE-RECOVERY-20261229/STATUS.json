@@ -9,7 +9,7 @@
     "9daedc63ae8f112c5884a1b3140ab7c031259ce2",
     "37b02fd5abe635136506a219dcca1439600309de"
   ],
-  "state": "R4 exact-B CI accepted and native pending controls restored; fresh original /app status confirms foreign2657 lease ACTIVE; authentic handoff still pending",
+  "state": "Own R4 CI and native recovery controls ready; finance2660 integration30 workflows/95 combined assignment cases verified from original logs; last original foreign lease active22:31UTC, explicit release-window handoff still not supplied",
   "scope": "Resolve option-level free-form customization services, confirmed-abort assignment rejection and authoritative empty original snapshots; preserve all2657 stock logic",
   "changed_files": [
     ".github/workflows/review-completion-resumable.yml",
@@ -77,7 +77,7 @@
     "One authorized publish; newer explicit visible success plus original verify3/inactive; only then original native same-file resume and actual receipt/unit/employee acceptance",
     "Explicit financial window handoff after our one release/native acceptance; financial publication approval separate; no lease during CI"
   ],
-  "updated_at": "2026-12-29T22:41:29.480Z",
+  "updated_at": "2026-12-29T22:58:12.308Z",
   "status_only": true,
   "deployment_forbidden": true,
   "source_branch": "codex/preparation-service-release-r4-20261230",
@@ -205,5 +205,42 @@
     "no_guard_lease_during_financial_CI": true,
     "financial_publication_approval": "Separate, not granted by this coordination",
     "handoff_proof": "Link original platform/guard proof only when actually obtained; none yet"
+  },
+  "financial_integration_verification": {
+    "PR": 2660,
+    "source": "f166a1adb13d8ae2c99cf3ce4be5342a8fe95266",
+    "snapshot_observed_at": "2026-12-29T22:55:44.813008+00:00",
+    "workflow_count": 30,
+    "workflow_success": 30,
+    "all_attempt1": true,
+    "REST_snapshot": "r4/finance2660-source-CI-latest.json",
+    "review_completion_run": 52626570894,
+    "review_completion_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52626570894",
+    "combined_assignment": {
+      "executed": 95,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "seconds": 27.67,
+      "evidence_kind": "Original workflow execution log, not reconstructed JUnit",
+      "execution_lines": [
+        "2026-12-29T22:24:44.6342642Z 95 passed in 27.67s",
+        "2026-12-29T22:24:44.9534519Z Combined preparation assignment: 95 executed; real Mongo; zero skips/failures/errors"
+      ],
+      "log_archive_sha256": "65fc6623d1cee682f3d74f1c7d5c359c07902466aac3facb175429db8d95d502",
+      "local_receipt": "r4/finance2660-review-log-receipt.json",
+      "group_XML_received": false,
+      "group_XML_generated": false
+    },
+    "release_scope": "Integration candidate only; not our exact-B CI, not the final financial release. Final finance source must derive from our actual future production merge with its own identity and checks",
+    "our_files_six_git_blobs_unchanged": true
+  },
+  "latest_window_check": {
+    "observed_at": "2026-12-29T22:55:44.813008+00:00",
+    "production_origin": "8657995ec31d4a88ffa5ecc6c1547c5a2611be5d",
+    "owner2657_PR_last_update": "2026-12-29T21:29:53Z",
+    "newer_owner_success_verify_inactive_proof_received": false,
+    "explicit_Qoyod_processing_window_handoff_received": false,
+    "no_new_shared_app_read_or_mutation": true
   }
 }
