@@ -34,6 +34,14 @@ Verification completed before checkpoint:
   errors or skips, exit 0. This includes unpaid/partial/changed facts, unknown
   locks, wrong owner/generation, receipt mismatch and active-cycle protections.
 - `git diff --check` passes.
+- The affected HTTP/job/prepaid comparison set passes: 69 tests and 45 subtests,
+  exit 0, with JUnit retained outside the checkout. This includes the 27 unit
+  cases above; the counts are overlapping, not additive.
+- Nineteen direct Node assertions pass for recent expired selection, its
+  24-hour cutoff, malformed/incomplete proof, duplicate/truncated snapshots,
+  COD, unknown payment, wrong status/reference and prior unknown outcomes.
+- Existing background-worker CI now explicitly includes the reference-review
+  backend regressions and frontend selector suite, including their path triggers.
 
 Tests run against an isolated full tracked backend mirror on drive D because
 the shared Windows system drive lacked space for a complete checkout. Runtime
@@ -41,7 +49,7 @@ files copied to that mirror are the exact task-worktree bytes. Test dependencies
 are isolated outside the repository. No production environment or provider data
 is included in fixtures or this checkpoint.
 
-Remaining: affected HTTP/job/prepaid tests and frontend tests, source CI/review,
+Remaining: original frontend suites and source CI/review,
 a new governed v5 source/intent handoff, a fresh inactive shared guard, authorized
 publication with explicit success and official verify3/inactive, then bounded
 live recovery and per-order invoice/payment readback. Existing release identities
