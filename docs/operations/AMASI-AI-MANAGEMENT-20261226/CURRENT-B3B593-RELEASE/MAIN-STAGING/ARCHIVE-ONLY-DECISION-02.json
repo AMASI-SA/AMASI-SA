@@ -1,0 +1,35 @@
+{
+  "state": "ROOT_AUTHORIZES_ONE_EXACT_ARCHIVE_ONLY_COPY_AFTER_FRESH_GATES_NOT_UPLOADED_OR_RUN",
+  "authority": "Existing owner instruction authorizes reversible project preparation and parallel tests while publication is pending. Root approves only one bounded read/copy into owned/tmp; no relocation/removal or publication.",
+  "program": {
+    "path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/CURRENT-B3B593-RELEASE/MAIN-STAGING/ARCHIVE-OLD-DATEFNS-02.py",
+    "bytes": 20722,
+    "sha256": "8447747ccb95acb6bb73108f81aab98df5c38b340c4d83e82a14655280303e69"
+  },
+  "static_peer_sha256": "f381a02d69a002a369c9230e9519975f587642e89c05c24e301dfb2297a6f66d",
+  "original01": "HOLD/unrun immutable2cbc; wrong derived READINESS pinned as originaloldRoot, plus Mainhash overclaim. Reportb37a97071bf59fe37afb3a15cd423b8bb905bb42b4722458a5f5f67c9cfe5f46. No original fabricated or source run.",
+  "successor_delta": "Exactly remove that unestablished pin, leaving3Source+5physicallegacy=8, and label Source_hash_stat_and_Main_stat_roundtrip. Full inversebytes/AST01,20otherdefs/15oldrows exact. Five metadataAST controls pass; historical7Windows controls with originalctime/fchmod seams are not Linux proof.",
+  "upload": "Exact reviewed file into existing owned/tmp carrier only, not app. Pin actual uploaded UID/type/realpath/length/hash and argv before any launch.",
+  "argv": [
+    "python3",
+    "-B",
+    "/tmp/amasi-root-main-space-jz_7jktb/ARCHIVE-OLD-DATEFNS-02.py",
+    "--archive",
+    "--expected-j",
+    "0c42a172cc85eda26e1781b50dbaebfd19d5176d"
+  ],
+  "fresh_external_gate": "Root verifies original3pinhashes, correct activefalse/incomplete_lease_directoryfalse, prod/J/trackedclean/freshoriginJ before upload and invocation. Do not abort any lease or clear environment. Stop any drift; internal8pins/leaf/Main/resource checks must pass independently.",
+  "parent_capture": "New owned/tmp invocation record; stdout/stderr exclusive-open beforePopen, originalchildexit/wait/error retained. One invocation with bounded180s parent observation; preserve timeout/partial failure and no automatic retry/cleanup. No universal syscall/cancellation or global process settlement claim.",
+  "copy_scope": "Exact oldM8fc7/frontend/node_modules/date-fns only. All old/Main entries ownerUID0/dev/nlink1/nofollow/type/cap checks, fullSourcehashstat/Mainstat/noalias, streaming96MiBTAR and fullSource/TAR/metadata roundtrip. No source/Main move/delete/rename/extract or historical index change; fixedNative2TAR untouched.",
+  "acceptance": "Require originalexit0 AND full original Source/cohort/TAR/result/control closure, inputhash/args, sourcechange0, independently recheck/archive all members. Full archive+manifest must download/fsync/readback and be independently verified onD BEFORE any separate relocation/removal proposal. BodyRESULT alone is insufficient.",
+  "limits": [
+    "Read-copy cannot free app bytes; current40,079,360B stager policy unchanged.",
+    "Source currentownership/links/Mainalias/size and realLinuxdirfd/noatime/fsync/gates remain NOT_RUN until actual attempt.",
+    "No writer exclusion/no-in-use or guaranteedreclaim/quota/performance claim.",
+    "Current A/B/J/#2637 unchanged; owner publication approval still pending."
+  ],
+  "actual_invocations": 0,
+  "space_freed": 0,
+  "owner2637_answer_received": false,
+  "production_changed": false
+}
