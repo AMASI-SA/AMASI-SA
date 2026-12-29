@@ -1,0 +1,51 @@
+{
+  "state": "ROOT_APPROVED_ONE_TASK_BRANCH_SYNTHETIC_CI_RUN_NOT_YET_PUSHED_OR_RUN",
+  "authority": "Existing owner project instruction explicitly authorizes parallel implementation, tests and independent work while publication approval is pending. Root approves this reversible diagnostic only.",
+  "branch": "codex/amasi-r2-snap-native501-ci-20261229",
+  "branch_absent_at_preparation": true,
+  "input_files": [
+    {
+      "repository_path": ".github/workflows/r2-snap-native501.yml",
+      "bytes": 2826,
+      "sha256": "eb3ca9813bc000c88fa64684db78e9e2c9e974d5e8ccf55770f303e3a650e3c4"
+    },
+    {
+      "repository_path": "scripts/ci_r2_snap_native501.py",
+      "bytes": 22277,
+      "sha256": "b2edb9d449d749b2e195d488884d05b3a27c01f49079e836ab17d9e800539e7e"
+    },
+    {
+      "repository_path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/R2-SNAP-NATIVE501-INPUTS/INPUTS.json",
+      "bytes": 3022,
+      "sha256": "3fa741b366e28a5d5392b168af5a076331c57b680342cb11b7973f003aff446b"
+    },
+    {
+      "repository_path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/R2-SNAP-NATIVE501-INPUTS/PRODUCT-DELTA-01.patch",
+      "bytes": 1017,
+      "sha256": "dc33b3410a93ca1557d878d4a52272c89e1901508ada071b2aa174994b84f79b"
+    },
+    {
+      "repository_path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/R2-SNAP-NATIVE501-INPUTS/TESTS-NATIVE-02.py",
+      "bytes": 61128,
+      "sha256": "d28a3cddb9a054d67320990d4ac1febfb9bad17cebba892c7ae151cea27ba59a"
+    },
+    {
+      "repository_path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/R2-SNAP-NATIVE501-INPUTS/FINAL-NATIVE-02.patch",
+      "bytes": 16639,
+      "sha256": "651f4413da5f1f7ac209786a3d402ea62d6197ac009293078fe259b94753d8b8"
+    }
+  ],
+  "independent_CI02_report_sha256": "181a19c012790b66bf7a5efba4e311fbb3a5030cb2657969c19877715a9e0016",
+  "CI01": "HOLD retained; optimized Python could disable assert guards. CI02 adds two non-assert refusal lines before every mode. No original CI01 run.",
+  "operation": "After this checkpoint has been pushed, exact-record/ref read back and ledger persisted, Root may push THIS SAME immutable commit to the absent dedicated branch once, without force. No workflow_dispatch/retry or Source freeze follows.",
+  "subject": {
+    "base": "3b593eebec4aa0a82a02992320ff2f053967c40b",
+    "runtime": "Exact seven-line bounded Snap reader patch",
+    "tests": "Full test overlay d28a3cdd; expected one intended native501 RED on original runtime then all69/four native/zero skip GREEN"
+  },
+  "isolation": "Own loopback127.0.0.1:27472 Mongo8.0.26 replica/container with nonce ownership, explicit URI, 2GiB resource gate, bounded execution and original failure/cleanup evidence. Existing focused Python3.11 recipe reused.",
+  "acceptance": "Collect actual run/attempt, head, original artifacts/streams/exits/XML/source hashes and cleanup absence. Any setup refusal, other RED cause, skip, guard event or cleanup failure remains a failure/refusal. No automatic rerun.",
+  "production_changed": false,
+  "owner2637_answer_received": false,
+  "limits": "Static/pure seam tests are not native or Source acceptance. This does not change current A/B/J or authorize merge, lease, publication, live financial/provider/ad writes or worker activation."
+}

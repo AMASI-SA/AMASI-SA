@@ -1,0 +1,32 @@
+{
+  "state": "ROOT_APPROVED_ONE_FS_ONLY_LINUX_PROBE_AFTER_FRESH_ORIGINAL_GATES_NOT_UPLOADED_OR_RUN",
+  "probe": {
+    "path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/CURRENT-B3B593-RELEASE/MAIN-STAGING/OPERATOR-LINUX-STAGER-FS-PROBE-01.py",
+    "bytes": 12750,
+    "sha256": "25b01d125b9a85c71505cf9cc792d5b07bb7393b14eaab69aa66eba4dd1001e9"
+  },
+  "stager02_sha256": "09b1cb479d7516560eb504240f827275fdedf8dc3f43b51737c9fc59421783c9",
+  "independent_static_report_sha256": "977db9f19f5b4dfe8dc2d2df05a174d2bd1e65b428dcfa4e6a6705fa76089f8f",
+  "gate": "Before upload and again before running: original /app guard inactive/no incomplete publication, HEAD=J, production branch, tracked clean, original three guard pins, fresh origin=J. Stop on any drift, foreign lease or unsupported FS.",
+  "J": "0c42a172cc85eda26e1781b50dbaebfd19d5176d",
+  "operation": "Root-only Chrome Code exact-byte upload into the existing owned app input carrier. Nonoptimized python3 -B, fixed stager02 operator and accepted fixed Native2 TAR, one call, stdout/stderr opened before child and original exit retained. No execute/expected-D/main/preflight call.",
+  "cases": [
+    "directory_sync_filehash",
+    "native_extraction",
+    "noreplace_success",
+    "noreplace_occupied",
+    "adopt_three",
+    "staged_tamper",
+    "target_tamper"
+  ],
+  "mutations": "Fresh owned /tmp fixtures only; all originals and failure receipts kept. Actual renameat2 and extraction, no cleanup or overwrite fallback. No Main generated target mutation.",
+  "acceptance": "Original exit0 AND all7PASS/no failure/no forbidden attempt, exact before/after input hashes, original bounded receipt and streams downloaded to D, independent actual-data review. Body PASS alone is insufficient.",
+  "limits": [
+    "ctypes rename is fenced by exact reviewed arguments, not Python syscall sandboxing.",
+    "Real-path ancestry checking is not race-free O_NOFOLLOW or external-writer exclusion.",
+    "No Main disk-fit, actual-D, publication, power-loss or global durability proof. Main40,079,360B policy is unchanged."
+  ],
+  "owner2637_answer_received": false,
+  "production_changed": false,
+  "all7": "NOT_RUN"
+}

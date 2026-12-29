@@ -1,3 +1,5 @@
 # Unified-diff context markers on blank lines are significant artifact bytes.
 # Keep exact reviewed patch bytes; ordinary source whitespace checks still apply.
 *.patch -whitespace
+# The reviewed JSON packet uses CRLF; retain bytes and all ordinary whitespace rules.
+INPUTS.json whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
