@@ -176,11 +176,19 @@ async def _read(db, owner):
     units = await holds("mezan_component_consumption_units_v1", UNIT, "inventory_identity", False)
     hold_ids = {h["id"] for h in reservations if h.get("id")}
     check(len(hold_ids) == len(reservations))
+    # Read both saved decisions independently. A mismatch is evidence, not permission to repair.
+    orders = {"order_number": {"$in": list({h["order_number"] for h in reservations if h.get("order_number")})}}
+    decision_fields = "id evaluated_at inventory_reservation_status inventory_reservation_ids"
     decisions = []
-    for doc in await rows(FULFILLMENT_DECISIONS, {"inventory_reservation_ids": {"$in": list(hold_ids)}},
-                          fields("id order_number evaluated_at inventory_reservation_ids")):
-        decisions.append({**pick(doc, "id order_number evaluated_at"),
-                          "inventory_reservation_ids": [i for i in doc["inventory_reservation_ids"] if i in hold_ids]})
+    for collection, prefix in ((FULFILLMENT_DECISIONS, ""), ("order_review_workflows", "fulfillment_decision.")):
+        projection = {"order_number": 1, **fields(decision_fields, prefix)}
+        for doc in await rows(collection, orders, projection):
+            decision = (doc.get("fulfillment_decision") or {}) if prefix else doc
+            refs = decision.get("inventory_reservation_ids")
+            check(refs is None or isinstance(refs, list))
+            decisions.append({"collection": collection, **pick(doc, "order_number"),
+                              **pick(decision, "id evaluated_at inventory_reservation_status"),
+                              "inventory_reservation_ids": None if refs is None else [i for i in refs if i in hold_ids]})
 
     events = []
     for doc in await rows("warehouse_location_events", {"$or": links("") + [{"proof_id": {"$in": proof_ids}}]},

@@ -88,8 +88,10 @@ async def test_real_snapshot_owner_isolation_and_linked_exits(monkeypatch):
         await db.mezan_inventory_reservations_v2.insert_many([
             {**own, "status": state, "id": state, "order_number": state, "line_key": "line",
              "allocations": [link]} for state in ("active", "consumed")])
-        await db[pilot.FULFILLMENT_DECISIONS].insert_one({**own, "id": "decision",
+        await db[pilot.FULFILLMENT_DECISIONS].insert_one({**own, "id": "decision", "order_number": "active",
             "inventory_reservation_ids": ["active", "DO_NOT_EXPORT"]})
+        await db.order_review_workflows.insert_one({**own, "order_number": "active",
+            "fulfillment_decision": {"id": "different", "inventory_reservation_ids": ["DO_NOT_EXPORT"]}})
         await db.mezan_component_consumption_units_v1.insert_one({**own, "state": "consumed",
             "consumption_id": "unit", "allocations": [{"lot_id": "DO_NOT_EXPORT"},
                 {"inventory_identity": item, "lot_id": rid, "location_id": "bin", "quantity": "1"}]})
@@ -132,7 +134,8 @@ async def test_real_snapshot_owner_isolation_and_linked_exits(monkeypatch):
         assert {h["id"] for h in data["reservations"]} == {"active", "consumed"}
         assert data["reservations"][0]["allocations"][0]["inventory_row_key"] == "receipt:" + rid
         assert data["component_units"][0]["allocations"][0]["index"] == 1
-        assert data["decisions"][0]["inventory_reservation_ids"] == ["active"]
+        assert {d["id"]: d["inventory_reservation_ids"] for d in data["decisions"]} == {
+            "decision": ["active"], "different": []}
         assert {e["id"] for e in data["warehouse_events"]} == {"return", "exit"}
         assert data["posted_differences"][0]["line"]["difference"] == "1"
         assert data["actual_restock"] is None
