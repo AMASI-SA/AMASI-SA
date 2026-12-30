@@ -7,6 +7,58 @@ owner approval; it does not activate the committed network or channel switches.
 
 ## Current source candidate — symmetric evidence and gated native reads
 
+### Verified source checkpoint
+
+Exact runtime/test/workflow source:
+`d7941f8ae2e04561dfc62b4ccd39aab5c2ab695b` on
+`codex/marketplace-hub-2677`. The following handoff commit changes only this
+status document; it does not alter that verified implementation.
+
+- Coordinator full backend run: **725 passed / 0 failures/errors/skips** in
+  110.40 seconds: 717 Marketplace cases plus eight existing page-access cases.
+  **84 actual Mongo cases** comprise the original nine identities, 30 durable
+  review cases, 36 symmetric terminal-evidence cases and nine native read
+  control-plane cases, each distributed across all three Saudi channels.
+- Command: explicit tracked `backend/tests/test_marketplace_hub*.py` paths plus
+  `backend/tests/test_web_page_access.py`; scoped virtualenv Python with
+  `--noconftest -p pytest_asyncio.plugin -q --tb=short
+  -o asyncio_default_fixture_loop_scope=function`. Owned MongoDB 8.0.12 with
+  `MARKETPLACE_HUB_REQUIRE_REAL_MONGO=1`, dotenv disabled and no operational URI.
+  Local JUnit: `.venv/marketplace-final-native.xml`. Every collection mutation in
+  these tests targets disposable synthetic databases; provider HTTP is mocked.
+- Coordinator frontend: **112 passed / 10 suites / 0 skips**, frozen dependency
+  install, explicit Marketplace/navigation/owner/operational-route patterns.
+  Complete Vite source build exit 0; existing global CSS/chunk warnings only.
+- The compiled App was reloaded after the final build. Actual browser date input
+  accepted milliseconds with no step mismatch, saved a synthetic reference while
+  native reads stayed disabled, and preserved that date after reload. STOP
+  completed without redeployment/provider calls. An ordinary conflict was
+  excluded, explicitly reviewed through HTTP and remained resolved after reload.
+  Browser fixture authentication and MongoMock are synthetic, not production or
+  live-provider proof. The fixture server is stopped after review.
+- `compileall` and `git diff --check` pass. No dependency lock or existing
+  inventory/Qoyod/accounting writer was modified. Production source 7c0c is
+  preserved; there is no merge, lease, intent, /app change or deployment.
+
+Exact-final-head CI, JUnit artifact/digest and the acceptance handoff are recorded
+in [#2677](https://github.com/AMASI-SA/AMASI-SA/issues/2677) and
+[Draft #2680](https://github.com/AMASI-SA/AMASI-SA/pull/2680) after the run finishes.
+The Marketplace workflow requires every original and expanded real-Mongo case
+and rejects any skip/error/failure. Local results do not substitute for it.
+Acceptance remains the PM's decision. This is a source candidate for the current
+isolated read/staging phase, not completion of all eleven operational integration
+tracks or a governed v5 release. Provider grants and account compatibility remain
+private and unproved by fixtures; product/inventory/shipping/finance/ads writes
+and operational employee workflows require their remaining contracts and gates.
+
+Resume: fetch this task branch, read the latest #2677/#2680 checkpoint and verify
+its full SHA before editing; consult current PM comments. Follow the exact-head
+CI evidence there. Keep native switches off and continue only within the owner's
+approved scope. #1006 is unavailable at GitHub's comment limit. No other chat's
+release, worker or monitoring state is owned by this task.
+
+### Verification history for this candidate
+
 Follow-up to exact pushed source `f5d0c11efc55aaa007b55c896600688433a2a5ed`:
 the first complete root run executed 725 cases (717 Marketplace plus eight
 original page-access cases), with 722 passed and only three obsolete staging
