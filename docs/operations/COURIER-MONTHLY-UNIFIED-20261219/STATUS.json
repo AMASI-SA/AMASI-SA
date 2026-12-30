@@ -248,11 +248,11 @@
     "status_document": "docs/operations/COURIER-MONTH-SOURCE-20261230/STATUS.json",
     "branch": "codex/courier-month-source-20261230",
     "base_sha": "3af65660a1fa9bc661d9b30ac461675c730c4de5",
-    "state": "WIP: authenticated Chrome Production source review restored; 127 distinct unassigned cases counted over all 13 pages. Prior unsaved 31-order review cohort matched, plus one known refused/cancelled case. No production behavior correction or financial acceptance.",
+    "state": "WIP: read-only historical fee preview archive-expansion fix has intended RED2 then GREEN48 real-Mongo evidence; separate monthly source scope25 pass. No publication, financial source save or complete-account acceptance.",
     "prior_authoritative_metadata": "baeeeffe27810a8928354423c5a88f8c3290e4cb",
     "production_changed": false,
     "financial_writes": false,
     "other_chat_coordination": false,
-    "next_safe_action": "Use current original evidence to demonstrate the actual defect or prepare bounded historical source review; retain complete-source, cutoff, fee, cash and archive guards."
+    "next_safe_action": "Fresh-base CI/review of the narrow preview reader fix, then current original-source matching. Native monthly balances and print remain OPEN; no source/closing safeguard was weakened."
   }
 }
