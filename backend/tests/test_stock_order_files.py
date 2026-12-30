@@ -140,6 +140,12 @@ async def exercise_upload(monkeypatch, replica=None):
         assert (await client.post(root, json={**payload, "client_request_id": "two"})).status_code == 409
         work = (await client.get(root+"/orders?scope=full&state=working")).json()
         assert work["working_count"] == 1 and work["waiting_count"] == 0
+        for field, value in (("order_status", "ملغي"), ("order_status_slug", "cancelled"),
+                             ("raw_by_source.salla_direct.status", {"slug": "canceled"})):
+            await db.unified_orders.update_one({}, {"$set": {field: value}})
+            hidden = (await client.get(root+"/orders?scope=full&state=working")).json()
+            assert hidden["working_count"] == hidden["total"] == 0 and not hidden["items"]
+            await db.unified_orders.update_one({}, {"$unset": {field: ""}})
         url = root+"/"+res.json()["batch_id"]+"/pdf"
         pdf = (await client.get(url)).content
         assert pdf.startswith(b"%PDF") and (await client.get(url)).content == pdf
@@ -596,3 +602,73 @@ async def test_stock_check_reports_source_reason_without_file_or_write(monkeypat
         assert not result.json()["stock_check_passed"]
     assert await db[stock.WORKFLOWS].find_one({}) == before
     assert await db[stock.FILES].count_documents({}) == 0
+
+
+def test_paid_business_source_keeps_customer_intent_and_ignores_tracking():
+    from copy import deepcopy
+
+    o = order()
+    data = {"order_id": "11", "order_number": "12345",
+            "items": [{"order_item_id": "i", "sku": "AMS100", "quantity": 1,
+                       "options_raw": [{"name": "gift", "value": "A"}]}],
+            "shipping": {"company": "AMASI", "address": {"street": "A"}, "status": "pending"},
+            "payment": {"method": "mada", "paid_amount": 105}, "totals": {"total": 105}}
+    o.model_dump = lambda **kw: deepcopy(data)
+    raw = {"id": 11, "items": [{"id": "i"}], "customer": {"id": 1}}
+    source = {"raw_by_source": {"salla_direct": raw}}
+    proof = stock._paid_business_source(source, o)
+    assert proof
+    w = dict(stock_auto=True, paid_stock_intake=True, stock_route="full", stock_carrier="AMASI",
+             paid_business_source_v1=proof)
+    data["shipping"].update(status="creating", tracking_number="123")
+    raw["status"] = "in_progress"
+    assert stock._same_paid_business_source(source, w, o)
+    for change in [{"stock_auto": False}, {"paid_business_source_v1": None}, {"stock_route": "mixed"}]:
+        assert not stock._same_paid_business_source(source, {**w, **change}, o)
+    for obj, field, value in [(data["items"][0], "sku", "AMS101"), (data["items"][0], "quantity", 2),
+                               (data["items"][0], "options_raw", []), (data["payment"], "paid_amount", 0),
+                               (data["shipping"], "address", {"street": "B"}), (raw, "customer", {"id": 2})]:
+        old = obj[field]
+        obj[field] = value
+        assert not stock._same_paid_business_source(source, w, o)
+        obj[field] = old
+
+
+@pytest.mark.asyncio
+async def test_legacy_auto_stock_revalidates_hold_without_replacement():
+    from product_inventory_rules import order_item_specifications
+    from copy import deepcopy
+
+    db, o, w = await fixture()
+    w.update(paid_stock_intake=True)
+    item = o.items[0]
+    item.product_id = "123"
+    row = w["items"][0]
+    row.update(product_id="123", option_plan={"route": "direct_assembly"})
+    line = w["fulfillment_decision"]["lines"][0]
+    line.update(sku=item.sku, salla_product_id="123", order_specifications=order_item_specifications(item),
+                option_preparation_route="direct_assembly")
+    o.payment.paid_amount = 105
+    o.totals = SimpleNamespace(total=105)
+    await db.unified_orders.update_one({}, {"$set": {
+        "raw_by_source.salla_direct.reference_id": 12345,
+        "raw_by_source.salla_direct.customer": {"updated_at": "later"}}})
+    holds = db.mezan_inventory_reservations_v2
+    before = await holds.find_one({})
+    await stock.verify(db, w, o)
+    w.update(stage="in_progress", salla_status_sync_state="sent", stock_file={"units": stock.units(w)})
+    o.status = "in_progress"
+    await stock.verify(db, w, o, assembled=True)
+    await stock.verify(db, w, o, reading_pdf=True)
+    assert await holds.find_one({}) == before
+    assert await holds.count_documents({}) == 1
+    for key, value in [("sku", "other"), ("product_id", "999"), ("quantity", 1),
+                       ("options_normalized", {"اللون": "فضي"})]:
+        original = deepcopy(getattr(item, key))
+        setattr(item, key, value)
+        with pytest.raises(HTTPException):
+            await stock.verify(db, w, o, assembled=True)
+        setattr(item, key, original)
+    await holds.update_one({}, {"$set": {"status": "released"}})
+    with pytest.raises(HTTPException):
+        await stock.verify(db, w, o, assembled=True)
