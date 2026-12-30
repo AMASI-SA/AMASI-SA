@@ -15,6 +15,11 @@ const BUTTON = "rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm 
 const PRIMARY = "rounded-xl bg-emerald-700 px-4 py-2.5 text-sm font-bold text-white disabled:opacity-40";
 const MAX_GOOGLE_PRODUCTS = 8;
 const PRODUCT_MAPPING_NOTE = "مطابقة عرض جوجل بمنتج المتجر اختيار يدوي منك ولم تُثبت تلقائيًا. راجع التطابق؛ أهلية العرض لا تثبت أنه المنتج نفسه.";
+export function googleProposalBudgetMode(proposal) {
+    const proof = proposal?.native_budget_period_proof;
+    return proof?.source === "proposal_before_snapshot" && proof.known === true && ["DAILY", "TOTAL"].includes(proof.mode) ? proof.mode : null;
+}
+
 const ASSET_FIELDS = [
     ["image_assets", "صور أفقية", "IMAGE"], ["square_image_assets", "صور مربعة", "IMAGE"],
     ["portrait_image_assets", "صور عمودية", "IMAGE"], ["logo_assets", "شعار مربع", "IMAGE"],
@@ -179,6 +184,7 @@ export function GoogleProposalReview({ proposal, summary, assets = [], productNa
     const rows = Object.entries(planned).filter(([key]) => SUMMARY_LABELS[key]);
     const canApprove = googleProposalCanApprove(proposal, executionStarted);
     const pending = googleProposalNeedsReconcile(proposal, executionStarted);
+    const financialBudgetMode = proposal?.campaign_id ? googleProposalBudgetMode(proposal) : proposal?.financial_bound?.period === "lifetime" || proposal?.financial_bound?.budget_mode === "TOTAL" ? "TOTAL" : "DAILY";
     const expiry = proposal?.expires_at ? new Date(proposal.expires_at).toLocaleString("ar-SA") : null;
     const tooEarly = proposal?.reconcile_after && Date.parse(proposal.reconcile_after) > Date.now();
     return <section data-testid="google-proposal-review" className="space-y-4 rounded-2xl border border-emerald-200 bg-white p-5" dir="rtl" aria-label="معاينة العملية المعتمدة">
@@ -194,7 +200,7 @@ export function GoogleProposalReview({ proposal, summary, assets = [], productNa
         {proposal?.reason && <p className="text-sm text-slate-600">سبب العملية: {proposal.reason}</p>}
         {proposal?.ai_source && <p className="rounded-xl bg-violet-50 p-3 text-xs leading-6 text-violet-900">توصية ذكاء ميزان من تحليل محفوظ للفترة {proposal.ai_source.date_from} ← {proposal.ai_source.date_to}. المعاينة لا تغيّر الحملة؛ التنفيذ يتبع اعتمادك لهذه النسخة.</p>}
         {(proposal?.warnings || []).map((warning, index) => <p key={index} className="rounded-xl bg-amber-50 p-3 text-sm text-amber-900">{typeof warning === "string" ? warning : warning.message || warning.title}</p>)}
-        {proposal?.financial_bound && <p className="rounded-xl bg-amber-50 p-3 text-sm text-amber-900">الميزانية المعتمدة: {proposal.financial_bound.maximum_native || proposal.financial_bound.budget_native || "كما في المعاينة"} {proposal.currency} · {proposal.financial_bound.period === "lifetime" || proposal.financial_bound.budget_mode === "TOTAL" ? "إجمالية لعمر الحملة" : "متوسط يومي وفق قواعد جوجل"}.</p>}
+        {proposal?.financial_bound && <p className="rounded-xl bg-amber-50 p-3 text-sm text-amber-900">الميزانية المعتمدة: {proposal.financial_bound.maximum_native || proposal.financial_bound.budget_native || "كما في المعاينة"} {proposal.currency} · {financialBudgetMode === "TOTAL" ? "إجمالية لعمر الحملة" : financialBudgetMode === "DAILY" ? "متوسط يومي وفق قواعد جوجل" : "نوع الميزانية غير معروف"}.</p>}
         {proposal?.safe_error?.message && <p role="alert" className="rounded-xl bg-rose-50 p-3 text-sm text-rose-800">{proposal.safe_error.message}</p>}
         {canApprove && <><label className="flex items-start gap-3 text-sm font-semibold"><input type="checkbox" className="mt-1 h-4 w-4" aria-label="اعتماد معاينة جوجل المحددة" disabled={busy || !canExecute} checked={approved} onChange={(event) => onApprovalChange(event.target.checked)} />أعتمد هذه النسخة المحددة والإعدادات ومواد الإعلان وعملة التنفيذ المعروضة.</label><div className="flex flex-wrap gap-2"><button type="button" className={PRIMARY} disabled={!approved || busy || !canExecute} onClick={onExecute}>اعتماد وتنفيذ في جوجل</button>{onEdit && <button type="button" className={BUTTON} disabled={busy} onClick={onEdit}>العودة للتعديل</button>}</div></>}
         {entityVerified(proposal) && <p role="status" className="rounded-xl bg-emerald-50 p-3 text-sm font-bold text-emerald-900">تأكدت الإعدادات بقراءة مستقلة من جوجل.{["create", "create_campaign"].includes(proposal.action) && " الحملة موقوفة؛ يمكن تفعيلها من إدارة الحملة بعد مراجعة جاهزيتها."}</p>}
@@ -354,6 +360,9 @@ export default function GoogleCampaignComposer({ selection, readiness = {}, onCl
     const audienceOptions = lookupState.audiences.filter((item) => !String(item.type).includes("USER_LIST"));
     const userListOptions = [...lookupState.user_lists, ...lookupState.audiences.filter((item) => String(item.type).includes("USER_LIST"))];
     const editorLocked = busy || !!proposal;
+    const existingBudgetMode = proposal?.campaign_id ? googleProposalBudgetMode(proposal) : selection.proposal?.campaign_id ? googleProposalBudgetMode(selection.proposal) : selection.budgetMode;
+    const unknownBudgetMode = selection.mode === "edit" && action === "set_budget" && !["DAILY", "TOTAL"].includes(existingBudgetMode);
+    const unknownProposalBudget = !!proposal?.campaign_id && proposal.financial_bound != null && googleProposalBudgetMode(proposal) === null;
     const strategies = capability?.bidding_strategies || ["MAXIMIZE_CONVERSIONS", "MAXIMIZE_CONVERSION_VALUE", "TARGET_CPA", "TARGET_ROAS", "MAXIMIZE_CLICKS", "MANUAL_CPC"];
     const managementStrategies = currentCapability?.bidding_strategies || strategies;
 
@@ -490,6 +499,7 @@ export default function GoogleCampaignComposer({ selection, readiness = {}, onCl
     }
     function prepare(event) {
         event.preventDefault();
+        if (unknownBudgetMode) { setError("نوع ميزانية الحملة غير معروف؛ حدّث القراءة الأصلية قبل تعديل الميزانية."); return; }
         if (isCampaignEditor && (!canCreate || !draftRecord || dirty)) { setError("احفظ النسخة الحالية من المسودة قبل تجهيز المعاينة."); return; }
         const payload = { action, account_id: accountId, reason: reason.trim(), idempotency_key: nonce.current };
         if (isCampaignEditor) { payload.draft_id = draftRecord.draft_id || draftRecord.id; payload.draft_revision = draftRecord.revision; }
@@ -509,7 +519,7 @@ export default function GoogleCampaignComposer({ selection, readiness = {}, onCl
         request((signal) => createGoogleProposal(payload, { signal }), (response) => { setProposalSummary(isCampaignEditor ? cleanDraft(draft) : payload.changes); receiveProposal(response); setExecutionStarted(false); });
     }
     function execute() {
-        if (!canApprove || !googleProposalCanApprove(proposal, executionStarted) || approvedDigest !== proposal.confirmation_digest || inflight.current) return;
+        if (unknownProposalBudget || !canApprove || !googleProposalCanApprove(proposal, executionStarted) || approvedDigest !== proposal.confirmation_digest || inflight.current) return;
         setExecutionStarted(true); setApprovedDigest(null);
         request((signal) => executeGoogleProposal(proposal.proposal_id, proposal.confirmation_digest, { signal }), receiveProposal);
     }
@@ -632,7 +642,7 @@ export default function GoogleCampaignComposer({ selection, readiness = {}, onCl
         {!isCampaignEditor && !entityAction && !proposal && <div className="grid gap-4 sm:grid-cols-2">
             <Field label="العملية"><select aria-label="عملية إدارة جوجل" className={INPUT} disabled={editorLocked} value={action} onChange={(event) => { invalidate(); setAction(event.target.value); }}>{(selection.adId ? ["update_ad", "pause_ad", "enable_ad", "remove_ad"] : ["rename", "pause", "enable", "set_budget", "set_bidding", "set_targeting", "set_conversion_goals", "duplicate", "remove"]).map((item) => <option key={item} value={item} disabled={currentCapability?.actions && !currentCapability.actions.includes(item) || Array.isArray(permissions.allowed_actions) && !permissions.allowed_actions.includes(item)}>{ACTION_LABELS[item]}</option>)}</select></Field>
             {["rename", "duplicate"].includes(action) && <Field label={action === "duplicate" ? "اسم الحملة المنسوخة" : "اسم الحملة"}><input aria-label="اسم إدارة جوجل" className={INPUT} disabled={editorLocked} value={changes.name} onChange={(event) => changeManagement({ name: event.target.value })} /></Field>}
-            {action === "set_budget" && <Field label={`${selection.budgetMode === "TOTAL" ? "الميزانية الإجمالية الجديدة" : "متوسط الميزانية اليومية الجديد"} · ${selection.currency || "عملة الحساب"}`}><input aria-label="ميزانية إدارة جوجل" type="number" min="0.01" step="0.01" className={INPUT} disabled={editorLocked} value={changes.budget_native} onChange={(event) => changeManagement({ budget_native: event.target.value })} /></Field>}
+            {action === "set_budget" && <Field label={`${existingBudgetMode === "TOTAL" ? "الميزانية الإجمالية الجديدة" : existingBudgetMode === "DAILY" ? "متوسط الميزانية اليومية الجديد" : "نوع الميزانية غير معروف"} · ${selection.currency || "عملة الحساب"}`}><input aria-label="ميزانية إدارة جوجل" type="number" min="0.01" step="0.01" className={INPUT} disabled={editorLocked || unknownBudgetMode} value={changes.budget_native} onChange={(event) => changeManagement({ budget_native: event.target.value })} /></Field>}
             {action === "set_bidding" && <><Field label="المزايدة الجديدة"><select aria-label="مزايدة إدارة جوجل" className={INPUT} disabled={editorLocked} value={changes.bidding.strategy} onChange={(event) => changeManagement({ bidding: { strategy: event.target.value } })}>{managementStrategies.map((strategy) => <option key={strategy} value={strategy}>{GOOGLE_BIDDING_LABELS[strategy] || "استراتيجية متخصصة"}</option>)}</select></Field>{[["TARGET_CPA", "target_cpa_native", "تكلفة التحويل المستهدفة"], ["TARGET_ROAS", "target_roas", "العائد المستهدف"], ["MANUAL_CPC", "max_cpc_native", "حد تكلفة النقرة"]].filter(([strategy]) => strategy === changes.bidding.strategy).map(([, field, label]) => <Field key={field} label={label}><input aria-label={label} type="number" min="0.01" step="0.01" className={INPUT} disabled={editorLocked} value={changes.bidding[field] || ""} onChange={(event) => changeManagement({ bidding: { ...changes.bidding, [field]: event.target.value } })} /></Field>)}</>}
             {action === "remove" && <p className="rounded-xl bg-rose-50 p-3 text-sm text-rose-900 sm:col-span-2">حذف الحملة إجراء دائم لدى جوجل. للإيقاف المؤقت اختر «إيقاف».</p>}
             {action === "duplicate" && <p className="text-sm text-slate-600 sm:col-span-2">تُنسخ بنية الحملة وموادها إلى حملة موقوفة بعد مراجعة المتطلبات.</p>}
@@ -684,8 +694,9 @@ export default function GoogleCampaignComposer({ selection, readiness = {}, onCl
                 <button type="button" className={BUTTON} disabled={busy || !html5File} onClick={prepareHtml5}>معاينة إضافة إعلان HTML5</button>
             </div>
         </details>}
-        {!proposal && <form onSubmit={prepare} className="space-y-4 rounded-2xl bg-slate-50 p-4"><Field label="سبب الإنشاء أو التغيير"><textarea aria-label="سبب عملية جوجل" className={INPUT} rows={2} required minLength={5} maxLength={500} disabled={busy} value={reason} onChange={(event) => { invalidate(); setReason(event.target.value); }} /></Field><div className="flex flex-wrap gap-3">{isCampaignEditor && <button type="button" className={BUTTON} disabled={busy || !draft.name.trim() || permissions.can_draft === false} onClick={save}>{busy ? "جارٍ الحفظ…" : draftRecord ? "حفظ تعديلات المسودة" : "حفظ المسودة"}</button>}<button type="submit" className={PRIMARY} disabled={busy || isCampaignEditor && (!canCreate || dirty || !draftRecord) || !isCampaignEditor && (permissions.can_manage === false || currentCapability?.manage === false)}>{busy ? "جارٍ تجهيز المعاينة…" : "معاينة العملية في جوجل"}</button>{isCampaignEditor && <span className="self-center text-xs text-slate-500">{dirty ? "احفظ التعديلات لفتح المعاينة." : "هذه النسخة محفوظة وجاهزة للمراجعة."}</span>}</div></form>}
-        {proposal && <GoogleProposalReview proposal={proposal} summary={proposalSummary} assets={assets} productNames={productNames} googleProducts={googleProducts} productMerchantId={merchantId} materialPreview={["upload_image", "upload_asset"].includes(proposal.action) ? imagePreview : null} approved={approvedDigest === proposal.confirmation_digest} onApprovalChange={(value) => setApprovedDigest(value ? proposal.confirmation_digest : null)} onExecute={execute} onRefresh={refreshProposal} onReconcile={reconcile} onEdit={invalidate} busy={busy} canExecute={canApprove} executionStarted={executionStarted} />}
+        {(unknownBudgetMode || unknownProposalBudget) && <p role="alert" className="rounded-xl bg-amber-50 p-3 text-sm text-amber-900">نوع ميزانية الحملة غير معروف؛ حدّث القراءة الأصلية قبل تعديل الميزانية أو تنفيذ معاينة تعتمد عليها.</p>}
+        {!proposal && <form onSubmit={prepare} className="space-y-4 rounded-2xl bg-slate-50 p-4"><Field label="سبب الإنشاء أو التغيير"><textarea aria-label="سبب عملية جوجل" className={INPUT} rows={2} required minLength={5} maxLength={500} disabled={busy} value={reason} onChange={(event) => { invalidate(); setReason(event.target.value); }} /></Field><div className="flex flex-wrap gap-3">{isCampaignEditor && <button type="button" className={BUTTON} disabled={busy || !draft.name.trim() || permissions.can_draft === false} onClick={save}>{busy ? "جارٍ الحفظ…" : draftRecord ? "حفظ تعديلات المسودة" : "حفظ المسودة"}</button>}<button type="submit" className={PRIMARY} disabled={busy || unknownBudgetMode || isCampaignEditor && (!canCreate || dirty || !draftRecord) || !isCampaignEditor && (permissions.can_manage === false || currentCapability?.manage === false)}>{busy ? "جارٍ تجهيز المعاينة…" : "معاينة العملية في جوجل"}</button>{isCampaignEditor && <span className="self-center text-xs text-slate-500">{dirty ? "احفظ التعديلات لفتح المعاينة." : "هذه النسخة محفوظة وجاهزة للمراجعة."}</span>}</div></form>}
+        {proposal && <GoogleProposalReview proposal={proposal} summary={proposalSummary} assets={assets} productNames={productNames} googleProducts={googleProducts} productMerchantId={merchantId} materialPreview={["upload_image", "upload_asset"].includes(proposal.action) ? imagePreview : null} approved={approvedDigest === proposal.confirmation_digest} onApprovalChange={(value) => setApprovedDigest(value ? proposal.confirmation_digest : null)} onExecute={execute} onRefresh={refreshProposal} onReconcile={reconcile} onEdit={invalidate} busy={busy} canExecute={canApprove && !unknownProposalBudget} executionStarted={executionStarted} />}
         {proposal && entityVerified(proposal) && (proposal.asset || proposal.after?.asset || proposal.after?.resource_name && !proposal.created_campaign_id) && <button type="button" className={PRIMARY} onClick={invalidate}>العودة للمسودة واختيار المادة</button>}
         {!canApprove && <p className="text-sm text-amber-900">يمكنك تجهيز المسودة حسب صلاحياتك. اعتماد الإنفاق والتنفيذ يحتاج صلاحية الاعتماد على الحساب.</p>}
     </section>;
