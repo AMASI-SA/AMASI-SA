@@ -63,6 +63,7 @@ const CustomerIntelligenceCenter = lazy(() => import("./pages/CustomerIntelligen
 const OrderTrackingNotes = lazy(() => import("./pages/OrderTrackingNotes"));
 const AdsManager = lazy(() => import("./pages/AdsManager"));
 const MarketingReports = lazy(() => import("./pages/MarketingReports"));
+const CompetitorObservatory = lazy(() => import("./pages/CompetitorObservatory"));
 const FulfillmentV2 = lazy(() => import("./pages/FulfillmentV2"));
 const InventoryReceivingWorkspace = lazy(() => import("./pages/InventoryReceivingWorkspace"));
 const MezanSuppliersV2 = lazy(() => import("./pages/MezanSuppliersV2"));
@@ -183,6 +184,7 @@ export function AppRoutes() {
             <Route path="/reports/ads" element={<ProtectedRoute><Layout><AdsReport /></Layout></ProtectedRoute>} />
             <Route path="/reports/advertising-expenses" element={<ProtectedRoute><Layout><AdvertisingExpensesReport /></Layout></ProtectedRoute>} />
             <Route path="/ads-manager/reports" element={<ProtectedRoute><Layout><MarketingReports /></Layout></ProtectedRoute>} />
+            <Route path="/competitor-observatory" element={<ProtectedRoute><Layout><CompetitorObservatory /></Layout></ProtectedRoute>} />
             <Route path="/snapchat-accounts" element={<ProtectedRoute><Layout><SnapchatV2Page /></Layout></ProtectedRoute>} />
             <Route path="/ads-v2/settings" element={<ProtectedRoute><Layout><AdsV2Settings /></Layout></ProtectedRoute>} />
             <Route path="/ads-v2/report" element={<ProtectedRoute><Layout><AdsV2Report /></Layout></ProtectedRoute>} />
