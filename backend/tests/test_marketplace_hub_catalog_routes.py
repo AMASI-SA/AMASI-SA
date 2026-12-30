@@ -48,6 +48,14 @@ async def test_catalog_http_comparison_cases_keep_account_business_and_stock_rec
         assert {channel["channel"] for channel in case["channels"]} == set(CHANNELS)
         assert case["source"]["read_count"] == 1 and case["source"]["allocation_effect"] is False
         assert case["source_unchanged"] is case["replay"]["same_identities"] is case["replay"]["no_duplicate_drafts"] is True
+        source = case["source"]
+        assert source["distribution_policy_proved"] is source["observations_complete"] is True
+        shared = next(row for row in source["resources"] if row["component_sku"] == "SYN-SHARED")
+        assert shared["existing_offer_units"] == (9 if case["id"] in ("update", "unchanged") else 0)
+        if case["id"] == "unchanged":
+            assert shared["additional_offer_units"] == 0 and shared["total_offer_units"] == 9
+        for channel in case["channels"]:
+            assert all("quantity_exposure" in draft for draft in channel["drafts"])
     assert "private-seller-do-not-publish" not in json.dumps(value)
     assert "private-ref-do-not-publish" not in json.dumps(value)
     assert await snapshot(db) == before

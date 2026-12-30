@@ -27,6 +27,13 @@ const REASONS = {
   catalog_processing_and_offer_approval_unproven: "نتائج معالجة المحتوى واعتماد العرض السعودي غير مثبتة.",
   catalog_operational_stock_authority_unapproved: "صلاحية إدارة المتاح التشغيلي ومصدر المخزون المعتمد لم تُعتمد.",
   catalog_live_publication_approval_required: "الإرسال والنشر يتطلبان اعتمادًا منفصلًا.",
+  catalog_request_identity_conflict: "طلبات الكمية لهوية العرض نفسها متعارضة.", catalog_requested_quantity_unproven: "الكمية المطلوبة غير مثبتة.",
+  catalog_existing_quantity_unproven: "كمية القائمة المعروضة حاليًا غير مثبتة.", catalog_existing_listing_conflict: "أدلة القائمة الحالية متعارضة.",
+  catalog_existing_binding_conflict: "ربط القائمة الحالية بالمنتج أو مكوناته متعارض.", catalog_exposure_components_unproven: "مكونات التعرض الكمي للعرض غير مثبتة.",
+  catalog_request_ineligible: "طلب الكمية غير مؤهل ضمن المعاينة.", catalog_distribution_policy_unproven: "سياسة توزيع كميات العروض غير مثبتة؛ لا تُفترض حصص.",
+  catalog_distribution_target_conflict: "هدف كمية العرض في سياسة التوزيع متعارض.", catalog_distribution_target_unproven: "سقف العرض في سياسة التوزيع غير مثبت.",
+  catalog_distribution_target_exceeded: "الكمية المطلوبة تتجاوز السقف المحدد في السياسة.", catalog_net_available_unproven: "المتاح المادي الصافي غير مثبت.",
+  catalog_existing_exposure_unproven: "إجمالي التعرض المعروض القائم غير مثبت.", catalog_exposure_capacity_exceeded: "الزيادة المطلوبة تتجاوز المتاح بعد التعرض القائم.",
   seller_category_json_schema: "مخطط فئة المنتج الخاص بالحساب السعودي غير مثبت.", listing_restrictions: "قيود إدراج المنتج للحساب غير مثبتة.",
   brand_gtin_assignment_or_exemption: "تخصيص GTIN أو إعفاء العلامة والفئة للحساب غير مثبت.", media_content_and_global_image_effect: "مراجعة محتوى الصور وأثر تغييرها على الكتالوج العام غير مثبتين.",
   sa_project_content_and_offer_qualification: "تأهيل المشروع للمحتوى والعرض السعودي غير مثبت.", seller_category_attributes: "خصائص الفئة المطلوبة للحساب غير مثبتة.",
@@ -129,6 +136,7 @@ function diffText(field, value, absent = false) {
   return typeof value === "string" || (typeof value === "number" && Number.isFinite(value)) ? String(value) : "غير معروف";
 }
 function Source({ value, replay }) {
+  const hasExposure = value.resources.some((resource) => ["existing_offer_units", "additional_offer_units", "total_offer_units"].some((key) => Object.hasOwn(resource, key)));
   return <div className="marketplace-catalog-source" data-testid="catalog-shared-source">
     <h4>مصدر صافٍ مشترك واحد للحالة</h4><p>جيل المصدر: <bdi>{text(value.generation)}</bdi> · قراءة المصدر مرة واحدة لنتيجة المعاينة.</p>
     <p className="marketplace-catalog-muted">المتاح صافٍ أصلًا بعد الحجوزات ومخزون الأمان؛ لا يُخصم الأمان ثانية. لا تُجمع أرصدة سلة وERP ولا يُضاف مخزون المنصة.</p>
@@ -139,13 +147,22 @@ function Source({ value, replay }) {
     </div>)}</div>
     {value.products.length === 0 && <p>علاقة مكونات المنتج والطقم غير معروضة.</p>}
     <div className="marketplace-catalog-scroll" tabIndex={0} role="region" aria-label="المتاح الصافي المشترك">
-      <table><thead><tr><th scope="col">المكوّن</th><th scope="col">المتاح الصافي بعد الأمان</th><th scope="col">المقترح داخل الحالة</th><th scope="col">المتبقي المعروض</th></tr></thead>
+      <table><thead><tr><th scope="col">المكوّن</th><th scope="col">المتاح المادي الصافي بعد الأمان</th>
+        {hasExposure && <th scope="col">المعروض القائم</th>}<th scope="col">{hasExposure ? "الزيادة المقبولة في المعاينة" : "اقتراح المصدر؛ لا يثبت زيادة"}</th>
+        {hasExposure && <th scope="col">إجمالي التعرض المعروض</th>}<th scope="col">{hasExposure ? "المتبقي بعد القائم والزيادة" : "المتبقي المعروض"}</th></tr></thead>
         <tbody>{value.resources.map((resource, index) => <tr key={`${resource.component_sku}-${index}`} data-testid={`catalog-resource-${resource.component_sku}`}>
-          <th scope="row"><bdi>{text(resource.component_sku)}</bdi></th><td data-field="net-available">{units(resource.net_available_after_safety)}</td><td data-field="proposed">{units(resource.proposed_offer_units)}</td><td data-field="remaining">{units(resource.remaining_units)}</td>
+          <th scope="row"><bdi>{text(resource.component_sku)}</bdi></th><td data-field="net-available">{units(resource.net_available_after_safety)}</td>
+          {hasExposure && <td data-field="existing-offers">{units(resource.existing_offer_units)}</td>}
+          <td data-field="proposed">{hasExposure ? <span data-field="additional-offers">{units(resource.additional_offer_units)}</span> : units(resource.proposed_offer_units)}</td>
+          {hasExposure && <td data-field="total-offers">{units(resource.total_offer_units)}</td>}
+          <td data-field="remaining">{Number.isSafeInteger(resource.remaining_units)
+            ? <><bdi dir="ltr">{String(resource.remaining_units)}</bdi>{resource.remaining_units < 0 && " · عجز معلوم"}</> : "غير معروف"}</td>
         </tr>)}</tbody>
       </table>
     </div>
     {value.resources.length === 0 && <p>لا موارد معروضة؛ لا يُستنتج رصيد صفري.</p>}
+    <p className="marketplace-catalog-muted">المتاح المادي لا يُجمع مع الكميات المعروضة؛ المعروض تعرّض كمي وليس رصيدًا جديدًا.</p>
+    {!hasExposure && <p className="marketplace-catalog-muted">التعرض القائم والزيادة المسموحة غير معروفين في هذه النتيجة؛ اقتراح المصدر وحده لا يثبت زيادة قابلة للنشر.</p>}
     <p className="marketplace-catalog-muted">اقتراحات داخل الحالة؛ ليست حجوزات. كميات عروض القنوات لا تمثل أرصدة مستقلة ولا تُجمع في الواجهة.</p>
     <p className="marketplace-catalog-replay">اختبار التكرار الاصطناعي: هويات المسودات ثابتة دون قوائم مكررة، ومصدر العينة لم يتغير.</p>
     {(replay.applied_drafts_before !== undefined || replay.applied_drafts_after !== undefined) && <p className="marketplace-catalog-muted">عدد المسودات في العينة قبل التكرار: {units(replay.applied_drafts_before)} · بعده: {units(replay.applied_drafts_after)}</p>}
@@ -161,6 +178,19 @@ function Contract({ value }) {
     {value.sources.length === 0 && <p>لا مرجع رسمي معروض لهذه المسودة.</p>}
     <Reasons values={value.unproven_fields} />
   </details>;
+}
+function QuantityExposure({ value }) {
+  if (!object(value)) return null;
+  return <div className="marketplace-catalog-exposure"><h5>التعرض الكمي قبل ورود الطلبات</h5>
+    <p className="marketplace-catalog-muted">الحد النظري لكل خيار ليس كمية إضافية لكل قائمة. السقف المعروض داخل المحاكاة لا يمنح صلاحية نشر.</p>
+    <dl className="marketplace-catalog-fields">
+      <Field title="الحد النظري لهذا الخيار" name="theoretical-limit">{units(value.theoretical_limit)}</Field>
+      <Field title="الكمية المعروضة القائمة" name="existing-quantity">{units(value.existing_quantity)}</Field>
+      <Field title="الكمية المطلوبة للمقارنة" name="requested-quantity">{units(value.requested_quantity)}</Field>
+      <Field title="السقف المسموح في المعاينة" name="allowed-ceiling">{units(value.allowed_ceiling)}</Field>
+    </dl>
+    {array(value.blockers).length > 0 && <div className="marketplace-catalog-draft-blockers"><strong>زيادة كمية العرض معلّقة</strong><Reasons values={value.blockers} /></div>}
+  </div>;
 }
 function Draft({ value }) {
   const desired = value.desired;
@@ -187,6 +217,7 @@ function Draft({ value }) {
       <Field title="دليل المعرّف أو الإعفاء الاصطناعي" name="identifier-evidence"><bdi>{text(identifier.evidence_id)}</bdi></Field>
       <Field title="حالة القائمة الحالية في العينة" name="existing">{observed === "absent" ? "ثبت عدم وجودها في العينة" : observed === "present" ? "موجودة في العينة" : "غير معروف"}</Field>
     </dl>
+    <QuantityExposure value={value.quantity_exposure} />
     <details className="marketplace-catalog-content"><summary>الوصف وبيانات الصور وخصائص الفئة</summary>
       <p data-field="description">{text(desired.description)}</p>
       <p className="marketplace-catalog-muted">عناوين صور اصطناعية للعرض كنص فقط؛ لم تُحمَّل الصور أو تُراجع جودتها.</p>

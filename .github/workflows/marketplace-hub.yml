@@ -129,6 +129,25 @@ jobs:
               ) for channel in channels
           }
           assert required_catalog_cases <= catalog_cases, 'Catalog source-once, native identity and independent-channel cases must execute'
+          exposure_cases = {row.get('name') for row in cases if row.get('classname', '').endswith('test_marketplace_hub_catalog_exposure')}
+          required_exposure_cases = {
+              'test_existing_unchanged_offer_uses_the_last_net_unit_before_single_and_bundle_comparisons',
+              'test_repeated_scratch_preview_does_not_add_exposure_or_another_listing_identity',
+              'test_unknown_published_quantity_blocks_shared_increases_but_keeps_content_diffs_and_independent_drafts',
+              'test_explicit_none_policy_holds_increases_without_erasing_price_images_or_existing_independent_offers',
+              'test_missing_shared_targets_does_not_block_an_explicit_policy_for_an_independent_component',
+              'test_replay_cannot_use_an_unconfirmed_quantity_reduction_to_enable_another_shared_listing',
+              'test_old_exposure_remains_when_its_channel_fails_after_the_first_product',
+              'test_overexposure_is_a_visible_negative_difference_not_zero_or_released_capacity',
+          } | {f'test_unproved_manifest_or_policy_generation_cannot_become_an_authority_for_additional_exposure[{change}]'
+               for change in ('incomplete_manifest', 'wrong_observation_generation', 'wrong_policy_generation')}
+          assert required_exposure_cases <= exposure_cases, 'Existing-offer exposure, independent components and explicit policy acceptance must execute'
+          exposure_unit_cases = {row.get('name') for row in cases if row.get('classname', '').endswith('test_marketplace_hub_catalog_exposure_unit')}
+          assert {
+              'test_reduction_does_not_free_capacity_for_a_new_offer_before_confirmation',
+              'test_unchanged_native_quantity_cannot_switch_bom_to_an_unaccounted_component',
+              'test_existing_overexposure_is_reported_without_crediting_a_requested_reduction',
+          } <= exposure_unit_cases, 'Unconfirmed reductions, changed components and existing overexposure must stay visible'
           handover = {row.get('name') for row in cases if row.get('classname', '').endswith('test_marketplace_hub_noon_handover')}
           assert {
               'test_default_change_cannot_rewrite_an_existing_method_snapshot',

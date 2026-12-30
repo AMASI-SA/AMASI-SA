@@ -4,6 +4,11 @@ Branch: `codex/marketplace-hub-2677`. Base: `b3a5442b1bd5c7b1804ec22ac197799713f
 Production changed: **no**. No merge, deployment, synchronization or business write
 is authorized. Private limited seller-console/read verification has a separate
 owner approval; it does not activate the committed network or channel switches.
+Latest fresh fetch observed production origin at
+`d80b525496f3aa34f2ac17969e793df43538080e` (#2688). This isolated branch keeps
+its reviewed b3a base; it has not been rebased, merged or prepared as a shared
+release candidate. Coordination #2673 retains Qoyod #2692 as the next release
+priority. We hold no release lease and do not access `/app` or another worker.
 
 ## Current PM follow-up — catalog preview and local Noon source recovery
 
@@ -16,6 +21,30 @@ the three Saudi channels, with one shared net-after-safety source and no send.
 Receipt and scopes: PR comment8236908452. This is not production acceptance.
 
 ### Integrated catalog and Noon acceptance source checkpoint
+
+PM [8237171812](https://github.com/AMASI-SA/AMASI-SA/pull/2680#issuecomment-8237171812)
+closed the local Noon transfer blocker at55f30 and added existing-offer exposure
+acceptance to this same catalog batch. WIP checkpoint
+`0dc63cf53fbd977af16f6f46356b28ac10b81a8e` preserved the integrated catalog
+before this acceptance. The current follow-up counts unchanged existing offers
+before positive deltas, distinguishes physical/theoretical capacity from total
+simultaneous exposure, and requires explicit synthetic distribution targets for
+increases. Unknown affected exposure or absent policy holds increases while
+retaining content diffs and independent components. No loop-order quota or
+unacknowledged reduction supplies capacity. Public planner default policy is
+None; only the fixed demonstration explicitly constructs synthetic targets.
+The independent black-box acceptance file first passed8 cases; the coordinator's
+focused batch/HTTP/page-access run passed60. Subsequent independent review
+reproduced a same-quantity BOM binding change and a replay reduction incorrectly
+freeing capacity. Both had RED regressions before correction. The new helper
+holds changed bindings and the coordinator enforces every decision blocker;
+replay retains max(old observed exposure, accepted scratch proposal) without
+provider-confirmation inference. Fresh integrated focused verification passed
+**208/208** across catalog/35 exposure-unit/9 black-box/Noon/HTTP/page access.
+The UI owner passed123 tests across6 suites, including25 Catalog tests. A final
+display check retains signed remaining quantity for already-overexposed stock.
+Full verification remains pending
+until the next remotely recoverable source checkpoint. No production change.
 
 Resume parent is the independent recovered-bundle commit
 `55f30fcf9cb783bd15facebca8877bcc6f3abb56`, already pushed and reported in

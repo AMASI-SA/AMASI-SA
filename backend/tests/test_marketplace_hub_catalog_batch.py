@@ -8,7 +8,7 @@ import pytest
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parents[1])]
 from marketplace_hub.catalog import plan_listing
 from marketplace_hub.catalog_batch import build_catalog_demo, preview_catalog_case
-from marketplace_hub.catalog_fixtures import catalog_inputs, shared_catalog_source
+from marketplace_hub.catalog_fixtures import catalog_inputs, catalog_distribution_policy, shared_catalog_source
 from marketplace_hub.contract import CHANNELS, ContractError
 
 
@@ -18,6 +18,13 @@ def resource(case, sku="SYN-SHARED"):
 
 def drafts(case):
     return [draft for channel in case["channels"] for draft in channel["drafts"]]
+
+
+def demo_case(case_id, products, contexts, source, **kwargs):
+    # The fixed demo declares its six targets explicitly. The public planner
+    # defaults to no policy, which cannot authorize a positive increase.
+    return preview_catalog_case(case_id, products, contexts, source,
+        distribution_policy=catalog_distribution_policy(products, contexts, source), **kwargs)
 
 
 def test_all_catalog_cases_and_replays_read_the_same_already_net_source_once():
@@ -41,7 +48,7 @@ def test_all_catalog_cases_and_replays_read_the_same_already_net_source_once():
 @pytest.mark.parametrize("mode", ["create", "update", "unchanged"])
 def test_each_channel_has_two_exact_drafts_with_meaningful_diffs_and_a_stable_replay(mode):
     products, contexts = catalog_inputs()
-    case = preview_catalog_case(mode, products, contexts, shared_catalog_source())
+    case = demo_case(mode, products, contexts, shared_catalog_source())
     assert [row["status"] for row in case["channels"]] == ["ok"] * 3
     assert len(drafts(case)) == 6 and {row["action"] for row in drafts(case)} == {mode}
     assert case["replay"]["applied_drafts_before"] == case["replay"]["applied_drafts_after"] == 6
@@ -58,15 +65,20 @@ def test_each_channel_has_two_exact_drafts_with_meaningful_diffs_and_a_stable_re
             assert plan["diff"] == []
         else:
             assert plan["existing"] is None and plan["diff"]
+    if mode in ("update", "unchanged"):
+        assert resource(case)["existing_offer_units"] == resource(case)["total_offer_units"] == 9
+        assert resource(case)["additional_offer_units"] == resource(case)["remaining_units"] == 0
 
 
 def test_standalone_and_bundle_share_nine_net_component_units_without_subtracting_safety_twice():
     products, contexts = catalog_inputs()
     source = shared_catalog_source()
-    case = preview_catalog_case("create", products, contexts, source)
+    case = demo_case("create", products, contexts, source)
     # Three standalone units plus three kits of two = nine, from one net source.
-    assert resource(case) == {"component_sku": "SYN-SHARED", "net_available_after_safety": 9,
-                             "proposed_offer_units": 9, "remaining_units": 0}
+    assert {name: resource(case)[name] for name in ("net_available_after_safety", "existing_offer_units",
+        "additional_offer_units", "total_offer_units", "remaining_units")} == {
+        "net_available_after_safety": 9, "existing_offer_units": 0,
+        "additional_offer_units": 9, "total_offer_units": 9, "remaining_units": 0}
     assert resource(case, "SYN-BOX")["proposed_offer_units"] == 3
     assert resource(case, "SYN-BOX")["remaining_units"] == 0
     assert source == shared_catalog_source()
@@ -76,17 +88,20 @@ def test_last_shared_unit_cannot_be_promised_to_both_single_and_bundle_or_other_
     products, contexts = catalog_inputs()
     source = shared_catalog_source()
     source["net_available_after_safety"]["SYN-SHARED"] = 1
-    case = preview_catalog_case("create", products, contexts, source)
-    assert sum(row["action"] == "create" for row in drafts(case)) == 1
-    assert resource(case)["proposed_offer_units"] == 1 and resource(case)["remaining_units"] == 0
-    assert all(row["action"] == "held" for row in drafts(case)[1:])
+    case = demo_case("create", products, contexts, source)
+    # All three standalone targets compete for one unit. A loop-order winner
+    # would invent a commercial quota. Hold every affected increase instead.
+    assert all(row["action"] == "held" for row in drafts(case))
+    assert resource(case)["additional_offer_units"] == 0 and resource(case)["remaining_units"] == 1
+    assert all("catalog_exposure_capacity_exceeded" in row["quantity_exposure"]["blockers"]
+               for row in drafts(case) if row["identity"]["product_id"] == "SYN-SINGLE")
 
 
 def test_unknown_shared_quantity_stays_unknown_and_acquires_no_proposed_offer_units():
     products, contexts = catalog_inputs()
     source = shared_catalog_source()
     source["net_available_after_safety"]["SYN-SHARED"] = None
-    case = preview_catalog_case("create", products, contexts, source)
+    case = demo_case("create", products, contexts, source)
     assert all(row["action"] == "held" for row in drafts(case))
     assert resource(case)["net_available_after_safety"] is resource(case)["remaining_units"] is None
     assert resource(case)["proposed_offer_units"] == 0
@@ -95,7 +110,7 @@ def test_unknown_shared_quantity_stays_unknown_and_acquires_no_proposed_offer_un
 @pytest.mark.parametrize("channel", CHANNELS)
 def test_failure_after_first_product_rolls_back_only_that_channel_and_preserves_the_other_two(channel):
     products, contexts = catalog_inputs()
-    case = preview_catalog_case("channel_failure", products, contexts, shared_catalog_source(), failure_channel=channel)
+    case = demo_case("channel_failure", products, contexts, shared_catalog_source(), failure_channel=channel)
     failed = next(row for row in case["channels"] if row["channel"] == channel)
     assert failed == {"channel": channel, "status": "error", "error_code": "catalog_channel_preview_unavailable",
                       "blockers": ["catalog_channel_preview_unavailable"], "drafts": []}
@@ -107,7 +122,7 @@ def test_failure_after_first_product_rolls_back_only_that_channel_and_preserves_
 
 def test_missing_identifier_holds_each_draft_without_spending_or_guessing_an_exemption():
     products, contexts = catalog_inputs()
-    case = preview_catalog_case("held", products, contexts, shared_catalog_source())
+    case = demo_case("held", products, contexts, shared_catalog_source())
     assert all(row["action"] == "held" and row["intended_action"] == "create" for row in drafts(case))
     assert all("catalog_identifier_unproven" in row["blockers"] for row in drafts(case))
     assert resource(case)["proposed_offer_units"] == 0 and resource(case)["remaining_units"] == 9
@@ -122,7 +137,7 @@ def test_a_source_cannot_add_erp_salla_platform_or_unproved_safety_quantities(ch
     products, contexts = catalog_inputs()
     source = {**shared_catalog_source(), **change}
     with pytest.raises(ContractError, match="catalog_shared_source_unproven"):
-        preview_catalog_case("create", products, contexts, source)
+        demo_case("create", products, contexts, source)
 
 
 def test_a_planner_with_foreign_identity_or_nonzero_operation_is_confined_to_its_channel():
@@ -132,7 +147,7 @@ def test_a_planner_with_foreign_identity_or_nonzero_operation_is_confined_to_its
         if channel == "noon_ksa":
             plan["sendable"] = True
         return plan
-    case = preview_catalog_case("create", products, contexts, shared_catalog_source(), planner=invalid)
+    case = demo_case("create", products, contexts, shared_catalog_source(), planner=invalid)
     assert next(row for row in case["channels"] if row["channel"] == "noon_ksa")["status"] == "error"
     assert resource(case)["proposed_offer_units"] == 6
 
@@ -141,7 +156,7 @@ def test_a_planner_with_foreign_identity_or_nonzero_operation_is_confined_to_its
 def test_native_sku_collision_does_not_create_two_listings_for_different_internal_products(channel):
     products, contexts = catalog_inputs()
     contexts[(channel, "SYN-BUNDLE")]["mapping"]["sku"] = contexts[(channel, "SYN-SINGLE")]["mapping"]["sku"]
-    case = preview_catalog_case("create", products, contexts, shared_catalog_source())
+    case = demo_case("create", products, contexts, shared_catalog_source())
     collided = next(row for row in case["channels"] if row["channel"] == channel)
     assert collided["status"] == "error" and collided["drafts"] == []
     assert collided["error_code"] == "catalog_native_listing_collision"
@@ -157,7 +172,7 @@ def test_ordinary_planner_failure_after_one_product_does_not_hide_independent_ch
         if current_channel == channel and product["kind"] == "bundle":
             raise RuntimeError("synthetic-private-diagnostic-must-not-be-returned")
         return plan_listing(current_channel, product, *args)
-    case = preview_catalog_case("create", products, contexts, shared_catalog_source(), planner=failing)
+    case = demo_case("create", products, contexts, shared_catalog_source(), planner=failing)
     failed = next(row for row in case["channels"] if row["channel"] == channel)
     assert failed["status"] == "error" and failed["drafts"] == []
     assert failed["error_code"] == "catalog_channel_preview_unavailable"

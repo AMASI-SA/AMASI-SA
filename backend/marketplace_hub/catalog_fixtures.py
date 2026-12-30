@@ -2,6 +2,7 @@
 from copy import deepcopy
 
 from .catalog_contracts import VERSIONS
+from .catalog import listing_identity
 from .contract import CHANNELS
 
 
@@ -9,6 +10,15 @@ def shared_catalog_source():
     return {"synthetic": True, "source": "synthetic_shared_net_atp", "generation": "SYN-CATALOG-ATP-V1",
         "already_net": True, "safety_stock_applied": True, "platform_inventory": False,
         "net_available_after_safety": {"SYN-SHARED": 9, "SYN-BOX": 3}}
+
+
+def catalog_distribution_policy(products, contexts, source):
+    """Explicit laboratory targets, never a commercial policy inferred by default."""
+    return {"synthetic": True, "approved": True, "source": "synthetic_listing_distribution_policy",
+        "generation": source["generation"], "targets": [
+            {"identity": listing_identity(channel, product, contexts[(channel, product["product_id"])]),
+             "quantity": product["preview_offer_quantity"]}
+            for channel in CHANNELS for product in products]}
 
 
 def catalog_inputs():

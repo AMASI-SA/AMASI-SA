@@ -186,6 +186,78 @@ test("failure of one channel preserves independent drafts and hides raw channel 
   expect(host.textContent).not.toContain("SYNTHETIC-PRIVATE-CHANNEL-DETAIL"); expect(api.get).toHaveBeenCalledTimes(1);
 });
 
+test("existing offers consume the shared net source in unchanged while create alone proposes additional exposure", async () => {
+  const data = result();
+  for (const id of ["create", "unchanged"]) {
+    const item = data.cases.find((candidate) => candidate.id === id), unchanged = id === "unchanged";
+    item.source.products[1].components[0].units_per_product = 2;
+    item.source.resources = [
+      { component_sku: "SYNTHETIC-SHARED", net_available_after_safety: 9, proposed_offer_units: unchanged ? 0 : 9, existing_offer_units: unchanged ? 9 : 0, additional_offer_units: unchanged ? 0 : 9, total_offer_units: 9, remaining_units: 0 },
+      { component_sku: "SYNTHETIC-EXTRA", net_available_after_safety: 3, proposed_offer_units: unchanged ? 0 : 3, existing_offer_units: unchanged ? 3 : 0, additional_offer_units: unchanged ? 0 : 3, total_offer_units: 3, remaining_units: 0 },
+    ];
+    for (const channel of item.channels) for (const draft of channel.drafts) draft.quantity_exposure = {
+      theoretical_limit: draft.identity.product_id === "synthetic-bundle" ? 3 : 9, existing_quantity: unchanged ? 1 : 0, requested_quantity: 1, allowed_ceiling: 1, blockers: [],
+    };
+  }
+  api.get.mockResolvedValue({ data }); await show(); await load();
+  const shared = () => host.querySelector('[data-testid="catalog-resource-SYNTHETIC-SHARED"]');
+  expect(shared().querySelector('[data-field="existing-offers"]').textContent).toBe("0");
+  expect(shared().querySelector('[data-field="additional-offers"]').textContent).toBe("9");
+  expect(shared().querySelector('[data-field="total-offers"]').textContent).toBe("9");
+  await act(async () => host.querySelector('[data-testid="catalog-case-unchanged"]').click());
+  expect(shared().querySelector('[data-field="net-available"]').textContent).toBe("9");
+  expect(shared().querySelector('[data-field="existing-offers"]').textContent).toBe("9");
+  expect(shared().querySelector('[data-field="additional-offers"]').textContent).toBe("0");
+  expect(shared().querySelector('[data-field="total-offers"]').textContent).toBe("9");
+  expect(shared().querySelector('[data-field="remaining"]').textContent).toBe("0");
+  const draft = host.querySelector('[data-testid="catalog-channel-amazon_sa"] [data-testid="catalog-draft-synthetic-single"]');
+  expect(draft.querySelector('[data-field="theoretical-limit"]').textContent).toBe("9");
+  expect(draft.querySelector('[data-field="existing-quantity"]').textContent).toBe("1");
+  expect(draft.querySelector('[data-field="allowed-ceiling"]').textContent).toBe("1");
+  expect(draft.textContent).toContain("الحد النظري لكل خيار ليس كمية إضافية لكل قائمة");
+  expect(api.get).toHaveBeenCalledTimes(1); expect(api.post).not.toHaveBeenCalled();
+});
+
+test("unknown exposure holds the affected increase while price and image differences and independent drafts remain visible", async () => {
+  const data = result(), item = data.cases.find((candidate) => candidate.id === "update");
+  item.source.resources[0] = { component_sku: "SYNTHETIC-SHARED", net_available_after_safety: 1, proposed_offer_units: 0, existing_offer_units: null, additional_offer_units: 0, total_offer_units: null, remaining_units: null };
+  const affected = item.channels[0].drafts[0];
+  affected.action = "held"; affected.intended_action = "update"; affected.desired.quantity = null;
+  affected.quantity_exposure = { theoretical_limit: 1, existing_quantity: null, requested_quantity: 2, allowed_ceiling: null, blockers: ["catalog_distribution_policy_unproven"] };
+  affected.diff.push({ field: "images", before: ["https://synthetic.invalid/catalog/old.jpg"], after: ["https://synthetic.invalid/catalog/new.jpg"] });
+  api.get.mockResolvedValue({ data }); await show(); await load(); await act(async () => host.querySelector('[data-testid="catalog-case-update"]').click());
+  const shared = host.querySelector('[data-testid="catalog-resource-SYNTHETIC-SHARED"]');
+  for (const field of ["existing-offers", "total-offers", "remaining"]) expect(shared.querySelector(`[data-field="${field}"]`).textContent).toBe("غير معروف");
+  const draft = host.querySelector('[data-testid="catalog-channel-amazon_sa"] [data-testid="catalog-draft-synthetic-single"]');
+  expect(draft.querySelector('[data-field="existing-quantity"]').textContent).toBe("غير معروف");
+  expect(draft.querySelector('[data-field="allowed-ceiling"]').textContent).toBe("غير معروف");
+  expect(draft.querySelector('[data-field="requested-quantity"]').textContent).toBe("2");
+  expect(draft.textContent).toContain("زيادة كمية العرض معلّقة");
+  expect(draft.textContent).toContain("سياسة توزيع كميات العروض غير مثبتة؛ لا تُفترض حصص");
+  expect(draft.querySelector(".marketplace-catalog-diffs").textContent).toContain("20.00 SAR");
+  expect(draft.querySelector(".marketplace-catalog-diffs").textContent).toContain("24.00 SAR");
+  expect(draft.querySelector(".marketplace-catalog-diffs").textContent).toContain("https://synthetic.invalid/catalog/new.jpg");
+  expect(host.querySelector('[data-testid="catalog-channel-noon_ksa"] [data-field="action"]').textContent).toContain("تحديث مقترح");
+  expect(host.querySelector('[data-testid="catalog-channel-trendyol_ksa"] [data-field="action"]').textContent).toContain("تحديث مقترح");
+  expect(host.querySelector("img, [src], [srcset]")).toBeNull(); expect(api.get).toHaveBeenCalledTimes(1); expect(api.post).not.toHaveBeenCalled();
+});
+
+test("known existing exposure deficit remains signed while missing or invalid remaining amounts stay unknown", async () => {
+  const data = result(), shared = data.cases[0].source.resources[0];
+  Object.assign(shared, { net_available_after_safety: 1, existing_offer_units: 2, additional_offer_units: 0, proposed_offer_units: 0, total_offer_units: 2, remaining_units: -1 });
+  api.get.mockResolvedValue({ data }); await show(); await load();
+  const row = () => host.querySelector('[data-testid="catalog-resource-SYNTHETIC-SHARED"]');
+  expect(row().querySelector('[data-field="existing-offers"]').textContent).toBe("2");
+  expect(row().querySelector('[data-field="total-offers"]').textContent).toBe("2");
+  expect(row().querySelector('[data-field="additional-offers"]').textContent).toBe("0");
+  expect(row().querySelector('[data-field="remaining"]').textContent).toBe("-1 · عجز معلوم");
+  for (const value of [null, "-1", 1.5, Number.MAX_SAFE_INTEGER + 1]) {
+    shared.remaining_units = value; await load();
+    expect(row().querySelector('[data-field="remaining"]').textContent).toBe("غير معروف");
+  }
+  expect(api.post).not.toHaveBeenCalled();
+});
+
 test("Noon separates method visibility, saved default, selling eligibility and synthetic FBPI proof", async () => {
   api.get.mockResolvedValue({ data: { ...result(), noon_handover: noonDemo() } }); await show(); await load();
   const details = host.querySelector('[data-testid="catalog-noon-handover"]');
