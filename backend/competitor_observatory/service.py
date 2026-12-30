@@ -399,6 +399,15 @@ class ObservatoryService:
             await self.db[SOURCES].update_one({"user_id": user_id, "id": source["id"], "lock.token": token}, {"$unset": {"lock": ""}})
 
     def _quality_problem(self, result, source):
+        if result.get("url") is not None:
+            from .safety import canonicalize_url
+            try:
+                actual_url = canonicalize_url(result["url"])
+                expected_url = canonicalize_url(source["url"])
+            except (TypeError, ValueError):
+                return "invalid_source_destination"
+            if actual_url != expected_url:
+                return "source_scope_changed"
         if result.get("complete") is not True:
             return "incomplete_collection"
         if result.get("sort_verified") is not True:

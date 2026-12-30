@@ -88,6 +88,28 @@ async def test_historical_report_keeps_observed_store_name_after_source_edit(db)
 
 
 @pytest.mark.asyncio
+async def test_redirected_list_cannot_replace_the_original_scope_baseline(db):
+    service, _, source = await setup(db, [complete(), complete(url="https://shop.test/category/two?sort=bestSell")])
+    await capture(service, source, day=28, key="original-scope")
+    first = await service.report("owner-one", source_id=source["id"])
+    changed = await capture(service, source, day=29, key="redirected-scope")
+    assert changed["status"] == "quarantined"
+    assert changed["error_code"] == "source_scope_changed"
+    after = await service.report("owner-one", source_id=source["id"])
+    assert after["comparison"]["current_at"] == first["comparison"]["current_at"]
+    assert all(row["delta_rank"] is None for row in after["products"])
+    alerts = (await service.list_alerts("owner-one"))["alerts"]
+    assert {row["type"] for row in alerts if row["run_id"] == changed["id"]} == {"collection_failure"}
+
+
+def test_destination_gate_removes_tracking_but_preserves_scope_parameters(db):
+    service = ObservatoryService(db, config={})
+    source = {"url": "https://shop.test/category/one?sort=bestSell"}
+    assert service._quality_problem(complete(url=source["url"] + "&utm_source=synthetic"), source) is None
+    assert service._quality_problem(complete(url="https://shop.test/category/one?sort=bestSell&filter=new"), source) == "source_scope_changed"
+
+
+@pytest.mark.asyncio
 async def test_source_tracking_dedup_preserves_sort_and_owner_isolation(db):
     service, _, source = await setup(db)
     same = await service.save_source("owner-one", {"url": source["url"] + "&utm_source=fixture"})
