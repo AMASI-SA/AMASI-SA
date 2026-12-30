@@ -1,5 +1,22 @@
 # Prepaid retry — source work in progress
 
+## Approved dependency upgrade in progress; not a release candidate
+
+Required Security Gate on source9f39062 reported six moderate findings for
+glob14.0.6 through two ExcelJS/archiver production paths (three distinct
+advisories). The preceding legitimate compatibility check and full Frontend
+baseline518 suites/6051 tests passed. User explicitly approved glob15.0.5 and
+fresh verification. Official advisory GHSA-ph72-6qx5-m2gq lists15.0.5 patched;
+registry Node20||>=22 matches the governed/observed hosts. Existing minimatch
+11.0.25 remains pinned. No repository dependency cooldown was found.
+
+WIP updates the resolution and existing exact-version compatibility expectation.
+Lock generation and all post-upgrade checks remain pending. A disposable copy
+in managed temporary security storage will install dependencies; existing
+linked user node_modules stays untouched. No audit exception or policy change.
+The security assessment/baseline are retained through Codex Security storage.
+This WIP must not be frozen, merged, deployed or used for financial writes.
+
 Base: productiond80b525496f3aa34f2ac17969e793df43538080e, freshly fetched.
 Branch: codex/qoyod-prepaid-on-d80-20261231. Root owns source writes.
 
