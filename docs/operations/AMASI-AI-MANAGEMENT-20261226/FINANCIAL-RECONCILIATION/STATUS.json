@@ -1,5 +1,5 @@
 {
-  "state": "GOOGLE0CC_ORIGINAL_CI_PASS_FEE7E_SOURCE_AND_WORKFLOW_REVIEWED_READY_FOR_FIRST_CI",
+  "state": "FEE7E_FIRST_FAILURE_PRESERVED_DD9E_CI_ONLY_CORRECTION_REVIEWED_FINANCIAL967_MODEL_READY_PENDING_FEE",
   "checkpoint_record": "CHECKPOINT-43.json",
   "historical_financial_source": "e738f0fed439050f85750f76e559ddfb2b699ee1",
   "historical_source_base": "b9bfa7fe59b3aef714523aa34c76eb2811aac19a",
@@ -35,10 +35,10 @@
     "source": "f166a1adb13d8ae2c99cf3ce4be5342a8fe95266",
     "no_release_authority": true
   },
-  "next_safe_action": "Normally push the independent reviewed fee7e branch for its first literal-head diagnostic CI, retain originals and resolve any failure without a rerun. Build the next financial A/B from current Main after fee results, preserving current stock and frontend dependency changes plus the reviewed financial13. Git/CI preparation does not wait for Code; fresh inactive guard and actual rehearsal are required before Host actions. Other user-owned chat messages remain limited to necessary technical dependencies or real release collisions.",
+  "next_safe_action": "Normally fast-forward fee diagnostic7e to reviewed CI-onlydd9e and collect its first original run. All24 fee cases require current execution; do not rerun7e or transfer its7partial passes. After successful fee validation and fresh Main reconciliation, create a fresh financial source branch directly from current Main, apply the exact financial13+fee5+correctedworkflow records, verify model and run new SourceCI. Do not merge oldB ancestry: existing full-history intent guard rejects it. Keep Host/lease/publish/business actions gated.",
   "production_changed": false,
   "pinned_J6_static_input_acceptance": "FINANCIAL-RECONCILIATION/J6-INPUT-ACCEPTANCE-01.json",
-  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-58.json",
+  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-59.json",
   "current_financial_Source": {
     "source_A": "12a27ff828a1a18f807b3543d8f7135409ae1182",
     "source_tree": "677f6afc4d9292456e4abcb1b2da17b6bdc57233",
@@ -781,26 +781,52 @@
     "current_live_cause": "Still unproved from recordedstatus; no actualcost/liability/remainingbudget completeness claim."
   },
   "current_Main_reconciliation": {
-    "Main": "dd4b5aca084ed99187708b92b8839b83a5753ad3",
-    "incoming_paths": [
-      "backend/stock_order_files.py",
-      "backend/tests/test_stock_order_files.py",
-      "frontend/package.json",
-      "frontend/scripts/verify-operational-dependency-compat.cjs",
-      "frontend/yarn.lock",
-      "release/release-intent-v5.json"
-    ],
+    "base": "967ef4556c1cfc1b4679737323a41551076267a4",
+    "previous": "dd4b5aca084ed99187708b92b8839b83a5753ad3",
+    "new_change": "Normalmerge#2667 Qoyod prelookup recovery; its runtime2/test2/doc1/intent preserved. Combined stock/frontend/Qoyod incoming11 exact.",
     "financial13_overlap": [],
-    "fee5_B_current_exact": {
-      "backend/dashboard_operational_statement_fees.py": true,
-      "backend/operational_order_charge_export.py": true,
-      "backend/tests/test_dashboard_operational_statement_fees.py": true,
-      "backend/tests/test_dashboard_statement_payment_fees.py": true,
-      "backend/tests/test_operational_order_charge_export.py": true
-    },
+    "fee5_B_current_exact": true,
     "AGENTS_unchanged": true,
-    "Root_action": "Fetched Git objects/read-only tree comparison only; no Main/Host change or newfinancialSource yet.",
-    "preserve": "New stock module/test, frontendpackage/compat-script/yarnlock and releaseintent must remain exact until a newly reviewed source/intent pair supersedes the prior identity.",
-    "same_PR_without_rebase": "A future source merge may use oldB plus newMain ancestry while applying reviewed bodies; verify whole source model and freeze a new intent-onlyB. No retag/squash/rebase of prior A/B."
+    "scope_model_only": "7730records/19delta=17modify+2add,7711otherMainrecords exact; currentfrontend/release subtrees andintent untouched.",
+    "corrected_model_root": "7221401297ad1158a534330625bcd52836a2397f",
+    "corrected_model_backend": "0d01e00fc18de114cd02cdeec74864443b4c5bc7",
+    "source_object_created": false,
+    "model_acceptance": "Pending actualfee results and freshMain; noCI/native/release transfer."
+  },
+  "fee_first_failure": {
+    "head": "7e99a0fc77a32353364ae7342a2702ab3677beb7",
+    "run": 52764995937,
+    "job": 163315055666,
+    "attempt": 1,
+    "main_parents": 1479,
+    "passed": 1475,
+    "failed": 4,
+    "errors_skips": 0,
+    "cause": "Four original scope-profile cases require foldedrun:>- and original six-token pytestprefix; literalrun:| format raisedIndexError. Guard/test bodies unchanged; overallrun remainsfailure.",
+    "new24_actual": "7passed inmain: export/parity1, shape4, originalCPUcheckpoint1, nativepermanentfee denial1. Remaining17focused NOT_RUN.",
+    "existing_consumers": "Currentexport78/MCPevidence94 passed withinfailedmain; provideractual-source focusedNOT_RUN.",
+    "later_steps": "Fee/navigation/inventory/focused skipped aftermain failure; original alwaysupload and stop succeeded.",
+    "no_failure_normalization_or_old_result_transfer": true
+  },
+  "fee_CI_only_successor": {
+    "head": "dd9e89b6e2329fc60d9285d17770757a03b854d4",
+    "sole_parent": "7e99a0fc77a32353364ae7342a2702ab3677beb7",
+    "tree": "50ab4a5a7777b451799d39e857d6812e16c387da",
+    "backend": "8eef587e7e5338f4b2be39abb69e27679a609ad0",
+    "branch": "codex/amasi-native-charge-issue-index-ci-20261230",
+    "whole_records": 7729,
+    "changed_paths": 1,
+    "other_parent_records_exact": 7728,
+    "runtime_test_scope_guard_changes": 0,
+    "pushed": false,
+    "CI_started": false
+  },
+  "lineage_correction": {
+    "old_B": "039ded9c74c3256708c93bb2397aef7e2cea0659",
+    "not_current_Main_ancestor": true,
+    "existing_guard": "Producer/adapter resolves productionJ then rejects any full-historyJ..A intent-changing commit. AddingoldB as a parent importsoldBintent even iftreeintent equalsMain.",
+    "evidence": "Exact967..B039 full-historyintent witness isB039; adapter631-692/workflow254,414 unchanged.",
+    "safe_plan": "New ordinary branch with sourceA directly fromfreshMain967, nooldB ancestry; retain oldDraft2664 andall oldA/Bobjects. Newcandidate/intent-onlyB andtests required.",
+    "supersedes_earlier_plan": "The tentative normal-merge/samePR plan inearlier checkpoints is invalid for this unchangedfull-history guard. No such merge/source was created; no guard was weakened. This is not a generic sole-parent rule."
   }
 }

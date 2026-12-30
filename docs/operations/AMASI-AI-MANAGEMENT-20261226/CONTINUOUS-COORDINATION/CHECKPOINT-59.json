@@ -1,0 +1,104 @@
+{
+  "state": "FEE7E_FIRST_FAILURE_PRESERVED_DD9E_CI_ONLY_CORRECTION_REVIEWED_FINANCIAL967_MODEL_READY_PENDING_FEE",
+  "recorded_utc": "2026-12-30T14:40:26.408259+00:00",
+  "parent_Root_checkpoint": "2b6350d260a7b4446231084e031e593619625781",
+  "fresh_production_origin": "967ef4556c1cfc1b4679737323a41551076267a4",
+  "fee_first_failure": {
+    "head": "7e99a0fc77a32353364ae7342a2702ab3677beb7",
+    "run": 52764995937,
+    "job": 163315055666,
+    "attempt": 1,
+    "main_parents": 1479,
+    "passed": 1475,
+    "failed": 4,
+    "errors_skips": 0,
+    "cause": "Four original scope-profile cases require foldedrun:>- and original six-token pytestprefix; literalrun:| format raisedIndexError. Guard/test bodies unchanged; overallrun remainsfailure.",
+    "new24_actual": "7passed inmain: export/parity1, shape4, originalCPUcheckpoint1, nativepermanentfee denial1. Remaining17focused NOT_RUN.",
+    "existing_consumers": "Currentexport78/MCPevidence94 passed withinfailedmain; provideractual-source focusedNOT_RUN.",
+    "later_steps": "Fee/navigation/inventory/focused skipped aftermain failure; original alwaysupload and stop succeeded.",
+    "no_failure_normalization_or_old_result_transfer": true
+  },
+  "fee_CI_only_successor": {
+    "head": "dd9e89b6e2329fc60d9285d17770757a03b854d4",
+    "sole_parent": "7e99a0fc77a32353364ae7342a2702ab3677beb7",
+    "tree": "50ab4a5a7777b451799d39e857d6812e16c387da",
+    "backend": "8eef587e7e5338f4b2be39abb69e27679a609ad0",
+    "branch": "codex/amasi-native-charge-issue-index-ci-20261230",
+    "whole_records": 7729,
+    "changed_paths": 1,
+    "other_parent_records_exact": 7728,
+    "runtime_test_scope_guard_changes": 0,
+    "pushed": false,
+    "CI_started": false
+  },
+  "recipe_review": {
+    "scope": "Only main scalar/shell layout; all runtime/tests/scopeguard and every byte outsidemain exact.",
+    "argv": "Original34 pytestmodules/order and tee suffix match afterfolding; original six-tokenprefix preserved. No literal-backslash escaped spaces.",
+    "strict_shell": "bash --noprofile --norc -euo pipefail {0}; pytest pipeline failure propagates even iftee succeeds.",
+    "peer": "Qualified static/object dataPASS cd18, no Source/bash/tests executed.",
+    "new_dd9e_outcome": "NOT_RUN/NOT_PUSHED at checkpoint",
+    "old7e_failure_immutable": true
+  },
+  "current_Main_reconciliation": {
+    "base": "967ef4556c1cfc1b4679737323a41551076267a4",
+    "previous": "dd4b5aca084ed99187708b92b8839b83a5753ad3",
+    "new_change": "Normalmerge#2667 Qoyod prelookup recovery; its runtime2/test2/doc1/intent preserved. Combined stock/frontend/Qoyod incoming11 exact.",
+    "financial13_overlap": [],
+    "fee5_B_current_exact": true,
+    "AGENTS_unchanged": true,
+    "scope_model_only": "7730records/19delta=17modify+2add,7711otherMainrecords exact; currentfrontend/release subtrees andintent untouched.",
+    "corrected_model_root": "7221401297ad1158a534330625bcd52836a2397f",
+    "corrected_model_backend": "0d01e00fc18de114cd02cdeec74864443b4c5bc7",
+    "source_object_created": false,
+    "model_acceptance": "Pending actualfee results and freshMain; noCI/native/release transfer."
+  },
+  "lineage_correction": {
+    "old_B": "039ded9c74c3256708c93bb2397aef7e2cea0659",
+    "not_current_Main_ancestor": true,
+    "existing_guard": "Producer/adapter resolves productionJ then rejects any full-historyJ..A intent-changing commit. AddingoldB as a parent importsoldBintent even iftreeintent equalsMain.",
+    "evidence": "Exact967..B039 full-historyintent witness isB039; adapter631-692/workflow254,414 unchanged.",
+    "safe_plan": "New ordinary branch with sourceA directly fromfreshMain967, nooldB ancestry; retain oldDraft2664 andall oldA/Bobjects. Newcandidate/intent-onlyB andtests required.",
+    "supersedes_earlier_plan": "The tentative normal-merge/samePR plan inearlier checkpoints is invalid for this unchangedfull-history guard. No such merge/source was created; no guard was weakened. This is not a generic sole-parent rule."
+  },
+  "existing_verified_work": "Native11f originalexecution andGoogle0cc backend1905/frontend787/buildsuccess remain accepted only at their literal heads as checkpoints57/58. No newrelease/publication follows.",
+  "communication": "No routine messages orpolling ofother user-ownedchats. Internalcoding agents continue authorized work; contactotherchats onlyfor necessarytechnicaldependency oractualreleasecollision.",
+  "release_gates": {
+    "old_financial_Draft2664_stale": true,
+    "new_financial_source_pending_fee_and_Main": true,
+    "actual_Code_rehearsal": "NOT_RUN/editorfailed atlastfreshattempt",
+    "fresh_original_guard_status": false,
+    "financial_window_or_lease": false,
+    "publication_authority": false
+  },
+  "reports": {
+    "fee7e_original_failure": {
+      "D_relative_path": "FEE7E_FIRST_ORIGINAL_CI_20261230/r11_port_after_guard/final/REPORT-01.json",
+      "sha256": "d1496b50292f2abd09be2195a0fca750b961ddd67c86509ed6d562ec13bbcaf5",
+      "raw_corpus": "PRIVATE_D_ONLY"
+    },
+    "fee_recipe_peer": {
+      "D_relative_path": "FEE7E_CI_SCALAR_CHILD_INDEPENDENT_REVIEW_20261230/metadata_capture_ff/REPORT-01.json",
+      "sha256": "cd18e8398aed7bebd9151c0b914b9e8af9146927caa0068804e30f70a93d8dbb",
+      "raw_corpus": "PRIVATE_D_ONLY"
+    },
+    "financial_model967": {
+      "D_relative_path": "FINANCE_967_NEXT_SOURCE_MODEL_20261230/shared_memory/REPORT-01.json",
+      "sha256": "3a65a2a86411c4aa796b793178cf851c8776f69db467d9666eb20fa5213db937",
+      "raw_corpus": "PRIVATE_D_ONLY"
+    },
+    "financial_model_corrected_CI": {
+      "D_relative_path": "FINANCE_967_NEXT_SOURCE_MODEL_20261230/shared_memory/SUCCESSOR-02/REPORT-02.json",
+      "sha256": "26a93fb857c3e585de16bf4c3c80158d2156f3c3d5a1fc87aa56e4e4113d394d",
+      "raw_corpus": "PRIVATE_D_ONLY"
+    }
+  },
+  "previous58": {
+    "HEAD": "2b6350d260a7b4446231084e031e593619625781",
+    "record_sha256": "f2c25dfcfcfd4f1dd28405571cbd0b365d97558e938ed5dfd097db5e05f0d00e",
+    "ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8223171229",
+    "exact_remote_record_and_ledger_readback": true
+  },
+  "production_changed_by_Root": false,
+  "Root_Main_Host_lease_publish_business_write": false,
+  "next_safe_action": "Normally fast-forward fee diagnostic7e to reviewed CI-onlydd9e and collect its first original run. All24 fee cases require current execution; do not rerun7e or transfer its7partial passes. After successful fee validation and fresh Main reconciliation, create a fresh financial source branch directly from current Main, apply the exact financial13+fee5+correctedworkflow records, verify model and run new SourceCI. Do not merge oldB ancestry: existing full-history intent guard rejects it. Keep Host/lease/publish/business actions gated."
+}
