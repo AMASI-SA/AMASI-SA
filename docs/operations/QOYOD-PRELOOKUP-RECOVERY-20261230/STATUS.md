@@ -1,5 +1,37 @@
 # Qoyod prelookup recovery — operational handoff
 
+## CURRENT prepaid retry candidate2687;2678 stays LIVE; no additional sends
+
+Full ORIGINAL2678 verify JSON44121B/gzip is exported and hash-checked outside
+Emergent: PRODUCTION-2678-ORIGINAL-VERIFY-20261231.json, SHA256
+8d4cca56846c04d4ed2caa45bcd7534eb64154f54386390c8baa6a176c75af73.
+Do not repeat its completed publish/verify or infer a new approval from it.
+
+Generic retry lacks prepaid_only; do not use it to bypass hidden amount rows.
+Isolated fix is Draft https://github.com/AMASI-SA/AMASI-SA/pull/2687 . SourceA
+77c5cc142b63fedd4bddaa6360163cdbfccb5b63; baseJ7c0c0e46357ba5c0394bc149258341460cd7f689;
+intent-onlyB842602f322e68ef5851d7dde26bdaecce1bcf996 on
+codex/qoyod-prepaid-retry-20261231. Native A/B and GitHub freeze bytes match,
+SHA25692c716b420d0ebe1bc8d5dc112603bf8db26053aad9b1967626f2f899f0b9edf,
+RG rg5-b9bbff0a86803dedab1ce5b27da89dd60d99c504cdb7b9df67cc8d35adb9e0bb.
+New source uses exact settled facts/accounting/SAR proof, a per-order amount
+retry, per-POST hold plus lease/owner checks, and actor-matched paid receipts.
+Unknown/legacy retry evidence stays held. Local136 tests+91subtests,177 original
+sender regressions and53Frontend tests passed; final independent review clear.
+
+ExactB CI runs pending, readiness52851888985. Native clean-clone reviewedB
+adapter running at/tmp/qoyod-prepaid-2687-B8426-z1zyytd9, Terminal6 owned here.
+Native status before rehearsal was inactive; /app source stays7c and tracked
+clean. No Rootlease, materialization, new publication or financial job admitted.
+Three ordinary prepaid UI rows now have ready read-only payment results; this
+is not a send or paid receipt. Header607 is still the saved full reconciliation,
+including COD/holds, not607 paid orders. Confirmed NEW task pairs remain10.
+
+Next: read existing native B completion, finish all exactB CI/host20+24 checks,
+then request separate exact2687 publication approval required by AGENTS. Only
+after approved publish/completion/originalverify3/inactive send and reconcile
+remaining paid orders. Private source clocks/holds/receipts stay preserved.
+
 ## CURRENT #2678 PUBLISHED and ORIGINAL verify3 PASSED; financial window requested
 
 Native completion Deployment finished Dec30,11:58PM Riyadh / snapshotb74f87c.
