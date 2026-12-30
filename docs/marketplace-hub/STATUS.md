@@ -3,6 +3,64 @@
 Branch: `codex/marketplace-hub-2677`. Base: `b3a5442b1bd5c7b1804ec22ac197799713f613d9`.
 Production changed: **no**. No merge, deployment, provider connection or business write is authorized.
 
+## Current PM correction — review 8232236532
+
+New [PM priority 8232510920](https://github.com/AMASI-SA/AMASI-SA/pull/2680#issuecomment-8232510920)
+was received while preparing this checkpoint: continue the correction and develop
+operable official read connectors in parallel, with separate connection states,
+private configuration, bounded non-PII previews and independent per-channel stop.
+Live connections, operational writes, merge and deployment remain unauthorized.
+The current checkpoint contains the correction and fake-transport read evidence;
+real transport/auth wiring and the early readiness table are the next isolated
+development batch, not a capability already delivered by these fixtures.
+
+Acceptance is **pending**, following the [PM review](https://github.com/AMASI-SA/AMASI-SA/pull/2680#issuecomment-8232236532).
+Resume base is the verified remote checkpoint `72605e1ae021c5526fd91bc45ff13468a5d7e958`.
+The prior [Marketplace CI](https://github.com/AMASI-SA/AMASI-SA/actions/runs/52820599636)
+passed, but did not cover the reported ordering defects; it is not acceptance of this correction.
+
+Root reproduced all nine PM channel cases plus three incomparable-line cases:
+12 focused tests failed for the expected reasons, then 24 contract/ordering tests passed.
+The combined new review/legacy/overflow and existing contract/staging/HTTP suite
+now passes **111 tests**, no skips. New official read and UI suites are integrated
+next; real-Mongo expansion and exact-source CI are still pending this checkpoint.
+
+Independent review found two further edge cases: partial cancellation combined
+with backwards status could bypass the stale/equal-time check in reverse order,
+and canonical cancelled status could hide nonzero return evidence. Seven focused
+regressions failed before correction and passed afterward. The final focused
+contract/ordering/review run passed 45 cases. Official read fixtures passed 126
+cases under the coordinator, and the updated Arabic UI passed 33 cases. The
+independent real-Mongo reviewer added 30 passing cases (10/channel) without
+changing the original nine; fresh integrated execution is the next checkpoint.
+
+- `line-evidence-v2` compares each line's cumulative shipped/cancelled/returned
+  quantities. Equal-time strict progress may advance; IDs/arrival order never break ties.
+- Explicit lifecycle edges reject `confirmed -> pending`. Incomparable evidence,
+  unexplained newer quantity regression or unresolved equal-time metadata/state
+  changes retain a durable candidate and mark the order for review.
+- Unreviewed conflicts and legacy receipts awaiting exact replay are excluded
+  from confirmed component previews. Both the stored snapshot and candidate,
+  event dispositions and incomplete history remain visible in the Arabic page.
+- A write-granted reviewer can reject a candidate with a required note and exact
+  displayed revision, retaining the stored snapshot. This operation cannot edit
+  quantities or accept an unsupported backwards lifecycle edge. CAS decisions
+  and idempotent replays persist; old digest-only ignored events can be reprocessed
+  under the new policy when their exact canonical payload is replayed.
+- Account, mapping and order overflow have independent flags. Tests create 201
+  actual mappings with one order, and 201 accounts with no orders.
+- Official read fixtures use injected fake transports only. Public UK Amazon and
+  non-SA Trendyol order examples remain non-Saudi; derived Saudi examples are
+  explicitly synthetic. Noon samples instantiated from a published schema are
+  identified as schema-derived, not literal seller responses. Missing native
+  order counters/options/sequence never become invented canonical evidence.
+
+The original nine real-Mongo cases remain unchanged. CI now requires all nine
+exact identities plus the expanded per-channel review matrix, and zero skips.
+See `OFFICIAL-READ-AMAZON.md` and `OFFICIAL-READ-NOON-TRENDYOL.md` for provenance
+and the capability gaps. No `/app` or production action, provider connection,
+inventory/reservation/accounting/Salla/advertising writer, merge or deployment.
+
 ## Acceptance and boundaries
 
 First checkpoint establishes `mezan.marketplace.staging.v1`: full order snapshots,

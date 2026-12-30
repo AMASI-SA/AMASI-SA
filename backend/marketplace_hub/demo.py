@@ -5,7 +5,7 @@ from datetime import datetime, timedelta
 from .adapters import ADAPTERS
 from .contract import ContractError, validate_event
 
-SCENARIOS = ("baseline", "cancelled", "stale_after_cancel", "split_shipment", "partial_return",
+SCENARIOS = ("baseline", "cancelled", "stale_after_cancel", "split_shipment", "partial_return", "state_conflict",
              "unmatched_variant", "shared_component", "unknown_status")
 
 
@@ -32,6 +32,11 @@ def scenario_events(channel, seller_id, scenario):
         events.append(cancelled)
         if scenario == "stale_after_cancel":
             events.append({**deepcopy(base), "event_id": "synthetic-stale-delivery"})
+    elif scenario == "state_conflict":
+        candidate = deepcopy(base)
+        candidate.update(event_id="synthetic-unproved-state-regression", status="pending",
+                         occurred_at=(when + timedelta(seconds=1)).isoformat())
+        events.append(candidate)
     elif scenario in {"split_shipment", "partial_return"}:
         shipped = deepcopy(base)
         shipped.update(event_id="synthetic-part-shipped", status="partially_shipped", occurred_at=(when + timedelta(minutes=1)).isoformat())

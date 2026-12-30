@@ -88,3 +88,11 @@ def test_return_of_shipped_portion_after_cancelled_remainder_preserves_cancellat
     assert after["lines"][0]["returned_quantity"] == 1
     assert after["lines"][0]["cancelled_quantity"] == 1
     assert reduce_event(after, {**created, "event_id": "synthetic-reopen", "occurred_at": "2026-12-30T12:03:00+03:00"})[1] == "terminal"
+
+
+def test_cancellation_snapshot_cannot_hide_completed_return_evidence():
+    candidate = sample(event="synthetic-cancelled-and-returned")
+    candidate["status"] = "cancelled"
+    candidate["lines"][0].update(shipped_quantity=1, cancelled_quantity=1, returned_quantity=1)
+    with pytest.raises(ContractError, match="status_quantity_unproven"):
+        validate_event(candidate)

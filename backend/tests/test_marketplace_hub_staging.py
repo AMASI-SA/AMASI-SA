@@ -115,7 +115,8 @@ async def test_shared_bundle_component_is_single_aggregated_demand_without_reser
     result = await run_demo(store, "synthetic-owner", channel, "synthetic-a", "shared_component")
     assert result["component_preview"] == {"requirements": [{"component_sku": "SYNTHETIC-SHARED", "required_units": 5}],
                                            "unknown_lines": 0, "excluded_platform_lines": 0,
-                                           "unproven_fulfillment_lines": 0, "synthetic": True, "stock_effect": False}
+                                           "unproven_fulfillment_lines": 0, "excluded_conflicted_orders": 0,
+                                           "synthetic": True, "stock_effect": False}
     assert len(result["orders"][0]["lines"]) == 2
     assert set(await database.list_collection_names()) == set(STAGING_COLLECTIONS)
 

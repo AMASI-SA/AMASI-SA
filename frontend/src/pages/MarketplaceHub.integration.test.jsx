@@ -140,3 +140,33 @@ test("missing management capability cannot enable writes when the API omits its 
   await act(async () => form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })));
   expect(api.post).not.toHaveBeenCalled();
 });
+
+test.each(["read", "write"])("the real employee route keeps persisted conflict resolution restricted to an explicit %s management capability", async (mode) => {
+  auth({ id: "synthetic-employee", role: "user", created_by: "synthetic-owner", web_page_access: { pages: [grant(mode)] } });
+  const pendingConflict = {
+    channel: "amazon_sa", seller_id: "synthetic-seller-a", external_order_id: "synthetic-order-conflict",
+    status: "confirmed", currency: "SAR", fulfillment: "merchant", occurred_at: "2026-12-30T10:00:00+00:00", revision: 7,
+    review_status: "conflicted", review_required: true, lines: [],
+    conflicts: [{ event_id: "synthetic-conflict-event", reason: "state_regression", status: "open", candidate: {
+      status: "pending", occurred_at: "2026-12-30T10:00:01+00:00", lines: [],
+    } }],
+  };
+  api.get.mockResolvedValue({ data: overview({ can_manage: mode === "write", orders: [pendingConflict] }) });
+  await showRoute();
+  const note = host.querySelector('[data-testid="review-note"]');
+  const button = host.querySelector('[data-testid="review-resolve"]');
+  expect(button.disabled).toBe(true);
+  await act(async () => {
+    Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value").set.call(note, "قرار اصطناعي بإبقاء الحالة المثبتة");
+    note.dispatchEvent(new Event("input", { bubbles: true }));
+  });
+  expect(button.disabled).toBe(mode === "read");
+  await act(async () => host.querySelector('[data-testid="review-form"]').dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })));
+  if (mode === "read") expect(api.post).not.toHaveBeenCalled();
+  else {
+    expect(api.post.mock.calls[0][0]).toBe("/marketplace-hub/reviews/resolve");
+    expect(api.post.mock.calls[0][1]).toMatchObject({ event_id: "synthetic-conflict-event", expected_revision: 7, decision: "retain_confirmed" });
+    // The mocked server still returns an open conflict: the page must retain it.
+    expect(host.querySelector('[data-testid="order-review-required"]')).not.toBeNull();
+  }
+});

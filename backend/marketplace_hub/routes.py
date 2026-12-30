@@ -7,7 +7,7 @@ from fastapi import APIRouter, Depends, HTTPException, Response
 from pydantic import BaseModel, ConfigDict, Field
 from pymongo.errors import PyMongoError
 
-from .contract import ContractError
+from .contract import ContractError, ReviewConflict
 from .demo import SCENARIOS, run_demo
 from .store import StagingStore
 
@@ -45,6 +45,16 @@ class MappingBody(StrictBody):
     mezan_product_id: str = Field(min_length=1, max_length=200)
     mezan_variant_id: str | None = Field(default=None, min_length=1, max_length=200)
     components: list[ComponentBody] = Field(default_factory=list, max_length=30)
+
+
+class ReviewBody(StrictBody):
+    channel: Channel
+    seller_id: str = Field(min_length=1, max_length=80)
+    external_order_id: str = Field(min_length=1, max_length=200)
+    event_id: str = Field(min_length=1, max_length=200)
+    expected_revision: int = Field(ge=1)
+    decision: Literal["retain_confirmed"]
+    note: str = Field(min_length=1, max_length=500)
 
 
 async def actor_scope(db, user, *, write=False):
@@ -88,6 +98,8 @@ def make_marketplace_hub_router(db, current_user):
                 await store.initialize()
                 initialized = True
             return await operation()
+        except ReviewConflict as exc:
+            raise HTTPException(409, detail={"code": str(exc)}) from None
         except ContractError as exc:
             raise HTTPException(400, detail={"code": str(exc)}) from None
         except PyMongoError:
@@ -115,5 +127,9 @@ def make_marketplace_hub_router(db, current_user):
     async def demo(body: DemoBody, actor=Depends(writer)):
         result = await execute(lambda: run_demo(store, actor[0], body.channel, body.seller_id, body.scenario))
         return {**result, "can_manage": actor[1]}
+
+    @router.post("/reviews/resolve")
+    async def resolve(body: ReviewBody, actor=Depends(writer), user=Depends(current_user)):
+        return await execute(lambda: store.resolve_review(actor[0], body.model_dump(), actor_id=str(user["id"])))
 
     return router

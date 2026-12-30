@@ -34,3 +34,7 @@ The platform applies project-level main and burst windows; endpoint quotas must 
 Scenarios: `baseline`, `split_shipment`, `partial_return`, `cancelled`, `unknown_status`, `unmatched_variant`. Shipping and return counters in these cases are simulated input to the isolated staging service. They are not provider state updates.
 
 Tests in `backend/tests/test_marketplace_hub_noon_trendyol.py` exercise the offline contract. Passing them proves validation and transformation, not successful authentication, full pagination, webhook delivery, shipping-label availability, settlement reconciliation or live KSA compatibility. Before phase two, obtain explicit authorization, pin the seller's native payload/schema and scopes, then add a limited read-only sandbox/account contract test.
+
+## Published-schema read qualification
+
+The separate `reads/noon.py` now exercises FBPI v1 GET/list request shapes and native response DTOs with an explicitly injected `httpx.MockTransport` only. Fixtures are **public-schema-derived**, with synthetic values; no literal published Saudi order example or seller response is claimed. Merchant, warehouse, marketplace, country, currency, native item IDs and opaque token types are checked. FBN is explicitly unsupported. Quantities, options, event sequence and cumulative lifecycle evidence remain gaps, so native DTOs cannot become canonical staging events. Terminal pagination semantics remain unproved. See [the read evidence matrix](OFFICIAL-READ-NOON-TRENDYOL.md).

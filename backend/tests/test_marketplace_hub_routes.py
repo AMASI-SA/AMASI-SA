@@ -301,3 +301,45 @@ async def test_full_http_scenarios_leave_salla_stock_orders_and_accounting_untou
     after = {name: await db[name].find({}).to_list(length=10) for name in protected}
     assert after == before
     assert set(await db.list_collection_names()) == {*protected, *STAGING_COLLECTIONS, "users"}
+
+
+@pytest.mark.parametrize("channel", CHANNELS)
+async def test_review_is_visible_and_only_write_grant_can_record_a_persisted_decision(workspace, channel):
+    app, db, client = workspace
+    assert (await register(client, channel)).status_code == 200
+    result = await demo(client, channel, "state_conflict")
+    assert result.status_code == 200
+    order = result.json()["orders"][0]
+    assert order["review_required"] and order["status"] == "confirmed"
+    assert result.json()["component_preview"]["excluded_conflicted_orders"] == 1
+    payload = {"channel": channel, "seller_id": order["seller_id"], "external_order_id": order["external_order_id"],
+               "event_id": order["conflicts"][0]["event_id"], "expected_revision": order["revision"],
+               "decision": "retain_confirmed", "note": "مراجعة اصطناعية موثقة لرفض التراجع غير المثبت"}
+    app.state.actor = employee("read")
+    assert (await client.get(f"{BASE}/overview")).json()["orders"][0]["review_required"] is True
+    assert (await client.post(f"{BASE}/reviews/resolve", json=payload)).status_code == 403
+    app.state.actor = employee("write")
+    stale = await client.post(f"{BASE}/reviews/resolve", json={**payload, "expected_revision": order["revision"] + 1})
+    assert stale.status_code == 409
+    accepted = await client.post(f"{BASE}/reviews/resolve", json=payload)
+    assert accepted.status_code == 200 and accepted.json()["outcome"] == "resolved"
+    reviewed = accepted.json()["order"]
+    assert reviewed["review_required"] is False and reviewed["status"] == "confirmed"
+    assert reviewed["conflicts"][0]["resolution"]["reviewed_by"] == "synthetic-employee"
+    assert (await client.post(f"{BASE}/reviews/resolve", json=payload)).json()["outcome"] == "resolution_duplicate"
+    replay = await demo(client, channel, "state_conflict")
+    assert replay.json()["orders"][0]["review_required"] is False
+    assert set(await db.list_collection_names()) <= {*STAGING_COLLECTIONS, "users"}
+
+
+@pytest.mark.parametrize("change", [{"decision": "accept_candidate"}, {"note": " "}, {"expected_revision": True}])
+async def test_review_rejects_unproved_candidate_acceptance_missing_reason_and_fake_revision(workspace, change):
+    _, _, client = workspace
+    assert (await register(client)).status_code == 200
+    order = (await demo(client, scenario="state_conflict")).json()["orders"][0]
+    payload = {"channel": "amazon_sa", "seller_id": order["seller_id"], "external_order_id": order["external_order_id"],
+               "event_id": order["conflicts"][0]["event_id"], "expected_revision": order["revision"],
+               "decision": "retain_confirmed", "note": "مراجعة اصطناعية موثقة"}
+    response = await client.post(f"{BASE}/reviews/resolve", json={**payload, **change})
+    assert response.status_code == 422
+    assert (await client.get(f"{BASE}/overview")).json()["orders"][0]["review_required"] is True

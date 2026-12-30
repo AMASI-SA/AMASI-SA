@@ -215,7 +215,7 @@ def enforce_web_catalog_access(user: dict[str, Any], path: str, method: str, que
     if normalized.startswith("/api/marketplace-hub"):
         if method == "GET" and normalized in {"/api/marketplace-hub/overview", "/api/marketplace-hub/orders"}:
             return require_page_mode(modes, "marketplace.hub")
-        if method == "POST" and normalized in {"/api/marketplace-hub/accounts", "/api/marketplace-hub/mappings", "/api/marketplace-hub/demo"}:
+        if method == "POST" and normalized in {"/api/marketplace-hub/accounts", "/api/marketplace-hub/mappings", "/api/marketplace-hub/demo", "/api/marketplace-hub/reviews/resolve"}:
             return require_page_mode(modes, "marketplace.hub", write=True)
         raise HTTPException(403, detail={"code": "web_page_operation_not_available"})
     if method == "GET" and re.fullmatch(

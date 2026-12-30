@@ -22,6 +22,25 @@ class ContractError(ValueError):
     """A fixed, public error code; never contains an upstream payload."""
 
 
+class ReviewConflict(ContractError):
+    """An explicit review's optimistic revision no longer matches."""
+
+
+POLICY_VERSION = "line-evidence-v2"
+# Full-snapshot lifecycle edges. An arrival timestamp never permits a backwards
+# edge. Equal timestamps additionally require strict cumulative line progress.
+TRANSITIONS = {
+    "unknown": STATUSES,
+    "pending": STATUSES - {"unknown"},
+    "confirmed": STATUSES - {"unknown", "pending"},
+    "partially_shipped": frozenset({"partially_shipped", "shipped", "cancelled", "partially_returned", "returned"}),
+    "shipped": frozenset({"shipped", "partially_returned", "returned"}),
+    "cancelled": frozenset({"cancelled", "partially_returned", "returned"}),
+    "partially_returned": frozenset({"partially_returned", "returned"}),
+    "returned": frozenset({"returned"}),
+}
+
+
 def text(value, *, optional=False, limit=200):
     if optional and value is None:
         return None
@@ -120,7 +139,7 @@ def validate_event(value):
         "confirmed": shipped == 0 and returned == 0 and cancelled < quantity,
         "partially_shipped": 0 < shipped < quantity - cancelled and returned == 0,
         "shipped": shipped > 0 and shipped + cancelled == quantity and returned == 0,
-        "cancelled": cancelled > 0 and shipped + cancelled == quantity,
+        "cancelled": cancelled > 0 and shipped + cancelled == quantity and returned == 0,
         "partially_returned": returned > 0 and (returned < shipped or shipped + cancelled < quantity),
         "returned": returned == shipped and shipped > 0 and shipped + cancelled == quantity,
         "unknown": True,
@@ -131,10 +150,13 @@ def validate_event(value):
 
 
 def reduce_event(previous, raw_event):
-    """Return (snapshot, outcome). The repository applies this with a CAS.
+    """Return (proved snapshot, disposition) independently of arrival order.
 
-    Events describe complete order snapshots, not increments. An ignored event
-    cannot reopen a cancellation or decrease any cumulative line evidence.
+    Same-time strictly dominating line quantities prove forward progress. Mixed
+    directions or contradictory clocks/statuses have no winner: ``conflict_*``
+    instructs the repository to retain the candidate for durable review and to
+    exclude the order from confirmed component calculations. There is no source
+    sequence in v1; event IDs are never used as chronological tie breakers.
     """
     event = validate_event(raw_event)
     if previous is None:
@@ -146,32 +168,63 @@ def reduce_event(previous, raw_event):
         if all(previous[key] == event[key] for key in event):
             return deepcopy(previous), "duplicate"
         raise ContractError("event_identity_conflict")
-    if event["occurred_at"] < previous["occurred_at"]:
-        return deepcopy(previous), "stale"
-    if previous["status"] == "returned":
-        return deepcopy(previous), "terminal"
-    if previous["status"] == "cancelled" and event["status"] not in {"partially_returned", "returned"}:
-        return deepcopy(previous), "terminal"
     old_lines = {line["external_line_id"]: line for line in previous["lines"]}
     if set(old_lines) != {line["external_line_id"] for line in event["lines"]}:
         raise ContractError("incomplete_snapshot")
+    increases = decreases = False
+    terminal_revision = False
     for line in event["lines"]:
         old = old_lines[line["external_line_id"]]
         if any(old[key] != line[key] for key in ("seller_sku", "variant_id", "listing_id", "quantity", "options")):
             raise ContractError("line_identity_conflict")
-        if any(line[key] < old[key] for key in COUNTERS[1:]):
-            return deepcopy(previous), "regressive"
+        increases = increases or any(line[key] > old[key] for key in COUNTERS[1:])
+        decreases = decreases or any(line[key] < old[key] for key in COUNTERS[1:])
         if previous["status"] == "cancelled" and any(
             line[key] != old[key] for key in ("shipped_quantity", "cancelled_quantity")
         ):
-            return deepcopy(previous), "terminal"
-    if event["occurred_at"] == previous["occurred_at"]:
-        if event["status"] != "cancelled":
-            return deepcopy(previous), "conflicting_timestamp"
-    if previous["status"] == "shipped" and event["status"] not in {"shipped", "partially_returned", "returned"}:
-        return deepcopy(previous), "regressive"
-    if previous["status"] == "partially_returned" and event["status"] not in {"partially_returned", "returned"}:
-        return deepcopy(previous), "regressive"
-    if previous["status"] != "unknown" and event["status"] == "unknown":
-        return deepcopy(previous), "unknown_status"
+            terminal_revision = True
+
+    def retain(outcome):
+        return deepcopy(previous), outcome
+
+    older = event["occurred_at"] < previous["occurred_at"]
+    equal_time = event["occurred_at"] == previous["occurred_at"]
+    if increases and decreases:
+        return retain("conflict_line_progress")
+    if decreases:
+        # More cumulative quantity is insufficient if its own state would be
+        # a forbidden backwards edge from the lesser-quantity snapshot. This
+        # must run before stale/equal-time shortcuts, in either arrival order.
+        if previous["status"] not in TRANSITIONS[event["status"]]:
+            return retain("conflict_state_regression")
+        if older:
+            return retain("stale")
+        if previous["status"] in {"cancelled", "returned"}:
+            return retain("terminal")
+        if equal_time:
+            return retain("dominated_evidence")
+        return retain("conflict_quantity_regression")
+    if increases:
+        if terminal_revision or previous["status"] == "returned":
+            return retain("conflict_terminal_revision")
+        if older:
+            return retain("conflict_source_time_regression")
+        if event["status"] not in TRANSITIONS[previous["status"]]:
+            return retain("conflict_state_regression")
+        if event["status"] == "unknown":
+            return retain("conflict_unknown_status")
+        return {**event, "contract_version": CONTRACT_VERSION, "synthetic": True}, "updated"
+    # Identical counters do not establish ordering between contradictory states.
+    if previous["status"] in {"cancelled", "returned"} and event["status"] != previous["status"]:
+        return retain("terminal")
+    if event["status"] not in TRANSITIONS[previous["status"]]:
+        return retain("conflict_state_regression" if not older else "stale")
+    same_content = all(previous[key] == event[key] for key in event if key not in {"event_id", "occurred_at"})
+    if equal_time:
+        return retain("equivalent" if same_content else "conflict_equal_timestamp")
+    if older:
+        # An older forward state contradicts the recorded newer state too.
+        if previous["status"] not in TRANSITIONS[event["status"]]:
+            return retain("conflict_state_regression")
+        return retain("stale")
     return {**event, "contract_version": CONTRACT_VERSION, "synthetic": True}, "updated"

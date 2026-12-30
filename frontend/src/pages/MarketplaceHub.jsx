@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useId, useRef, useState } from "react";
 import api from "../lib/api";
 import "./MarketplaceHub.css";
 
@@ -12,7 +12,7 @@ const SCENARIOS = [
   ["baseline", "طلب وخيار"], ["cancelled", "إلغاء الطلب"],
   ["stale_after_cancel", "تحديث قديم بعد الإلغاء"], ["split_shipment", "شحن مجزأ"],
   ["partial_return", "مرتجع جزئي"], ["unmatched_variant", "خيار غير مطابق"],
-  ["shared_component", "طقم بمكوّن مشترك"],
+  ["shared_component", "طقم بمكوّن مشترك"], ["state_conflict", "تعارض حالة للمراجعة"],
 ];
 const ORDER_STATUS = {
   pending: "قيد الانتظار", confirmed: "مؤكد", partially_shipped: "شحن جزئي", shipped: "مشحون",
@@ -23,10 +23,39 @@ const OUTCOME_LABELS = {
   applied: "تحديث محفوظ", inserted: "طلب تجريبي محفوظ", updated: "تحديث محفوظ",
   duplicate: "حدث مكرر بلا تغيير", stale: "تحديث قديم متجاهل", ignored_stale: "تحديث قديم متجاهل",
   terminal: "حالة نهائية محفوظة", ignored_terminal: "حالة نهائية محفوظة",
+  conflict: "تحديث متعارض معزول للمراجعة", conflicted: "تحديث متعارض معزول للمراجعة",
+  conflicting_timestamp: "توقيت متعارض يتطلب المراجعة", regressive: "تراجع غير مثبت يتطلب المراجعة",
+  dominated: "تحديث لم يضف تقدمًا مثبتًا", subsumed: "تحديث يشمله الدليل المثبت",
+  equivalent: "تحديث مكافئ للحالة المثبتة", review_resolved: "قرار مراجعة محفوظ",
+  dominated_evidence: "تحديث يشمله دليل تقدم الكميات المحفوظ",
+  conflict_state_regression: "تراجع حالة معزول للمراجعة",
+  conflict_line_progress: "تقدم سطور متعارض معزول للمراجعة",
+  conflict_quantity_regression: "تراجع كميات معزول للمراجعة",
+  conflict_equal_timestamp: "تحديثان متعارضان بالتوقيت نفسه",
+  conflict_source_time_regression: "تعارض التوقيت مع تقدم الكميات",
+  conflict_terminal_revision: "تعديل متعارض لحالة نهائية",
+  conflict_unknown_status: "حالة غير معروفة معزولة للمراجعة",
+  resolved: "قرار مراجعة محفوظ", resolution_duplicate: "قرار مراجعة محفوظ سابقًا",
+  legacy_snapshot_evidence: "دليل الحالة المحفوظة في السجل السابق",
+};
+const CONFLICT_REASONS = {
+  conflict_equal_timestamp: "تحديثان بالتوقيت نفسه دون دليل كميات يحسم الانتقال.",
+  conflict_state_regression: "تراجع في حالة الطلب لا تثبته كميات السطر أو تسلسل مصدر معتمد.",
+  conflict_line_progress: "يزيد التحديث بعض كميات السطور وينقص أخرى؛ لا توجد حالة واحدة مثبتة.",
+  conflict_quantity_regression: "عدادات تراكمية أحدث تتراجع دون دليل تصحيح معتمد.",
+  conflict_source_time_regression: "تقدم الكميات يتعارض مع توقيت المصدر ويحتاج إلى مراجعة.",
+  conflict_terminal_revision: "التحديث يناقض أدلة الكميات في حالة نهائية محفوظة.",
+  conflict_unknown_status: "الحالة الواردة غير مثبتة ولا تستبدل الحالة المعروفة.",
+  conflicting_timestamp: "تحديثان بالتوقيت نفسه دون دليل يحسم الانتقال.",
+  state_regression: "تراجع في حالة الطلب دون دليل معتمد.",
+  regressive: "تراجع في الكميات أو الحالة يحتاج إلى المراجعة.",
+  unknown_status: "حالة واردة غير مثبتة لا تستبدل الحالة المعروفة.",
 };
 const count = (value) => Number.isInteger(value) && value >= 0 ? String(value) : "غير معروف";
 const channelLabel = (channel) => CHANNELS.find((item) => item.channel === channel)?.label || "قناة غير معروفة";
 const isAbort = (error) => error?.code === "ERR_CANCELED" || error?.name === "AbortError" || error?.name === "CanceledError";
+const requiresReview = (order) => order.review_required === true || order.review_status === "conflicted"
+  || (order.conflicts || []).some((conflict) => conflict.status === "open");
 function requestError(error, fallback) {
   // Provider diagnostics can contain access tokens. Display only local messages.
   if (error?.response?.status === 403) return "لا تملك صلاحية هذه التجربة. اطلب إتاحة قنوات البيع من المسؤول.";
@@ -37,14 +66,75 @@ function requestError(error, fallback) {
   return fallback;
 }
 
-function OrderCard({ order }) {
+function ConflictReview({ order, conflict, canManage, onResolve }) {
+  const [note, setNote] = useState("");
+  const noteId = useId();
+  const validRevision = Number.isInteger(order.revision) && order.revision > 0;
+  const canResolve = canManage && validRevision && Boolean(conflict.event_id) && Boolean(note.trim());
+  const candidate = conflict.candidate;
+  return <section className="marketplace-conflict" data-testid="conflict-candidate">
+    <h4>تحديث معزول غير معتمد</h4>
+    <p>{CONFLICT_REASONS[conflict.reason] || "لا يوجد دليل كاف لاعتماد هذا التحديث. راجع البيانات قبل تسجيل القرار."}</p>
+    <p className="marketplace-muted">معرّف الحدث: <bdi>{conflict.event_id}</bdi></p>
+    {candidate ? <>
+      <dl className="marketplace-identities">
+        <div><dt>الحالة الواردة</dt><dd>{ORDER_STATUS[candidate.status] || ORDER_STATUS.unknown}</dd></div>
+        <div><dt>توقيت التحديث الوارد</dt><dd><bdi>{candidate.occurred_at || "غير معروف"}</bdi></dd></div>
+      </dl>
+      {(candidate.lines || []).map((line, index) => <div className="marketplace-candidate-line" key={line.external_line_id || index}>
+        <strong>{line.title || "سطر التحديث الوارد"}</strong>
+        <p>السطر: <bdi>{line.external_line_id || "غير معروف"}</bdi> · SKU: <bdi>{line.seller_sku || "غير معروف"}</bdi> · الخيار: <bdi>{line.variant_id || "غير محدد"}</bdi> · القائمة: <bdi>{line.listing_id || "غير محدد"}</bdi></p>
+        {(line.options || []).length > 0 && <p className="marketplace-options">{line.options.map((option, optionIndex) => <span key={`${option.name}-${optionIndex}`}>{option.name}: {option.value}</span>)}</p>}
+        <div className="marketplace-line-totals"><span>الكمية: {count(line.quantity)}</span><span>المشحون: {count(line.shipped_quantity)}</span><span>الملغي: {count(line.cancelled_quantity)}</span><span>المرتجع: {count(line.returned_quantity)}</span><span>{line.unit_price == null ? "السعر غير معروف" : <>سعر الوحدة الوارد: <bdi>{line.unit_price} {order.currency}</bdi></>}</span></div>
+      </div>)}
+    </> : <p className="marketplace-muted">تفاصيل التحديث غير متاحة؛ حدّث العرض قبل المراجعة.</p>}
+    <form className="marketplace-review-form" data-testid="review-form" onSubmit={(event) => {
+      event.preventDefault();
+      if (!canResolve) return;
+      onResolve({ channel: order.channel, seller_id: order.seller_id, external_order_id: order.external_order_id,
+        event_id: conflict.event_id, expected_revision: order.revision, decision: "retain_confirmed", note: note.trim() });
+    }}>
+      <label htmlFor={noteId}>سبب اعتماد الحالة المثبتة ورفض التحديث المتعارض</label>
+      <textarea id={noteId} data-testid="review-note" value={note} required maxLength={500} rows={3} disabled={!canManage || !validRevision} onChange={(event) => setNote(event.target.value)} placeholder="سجّل سبب القرار التجريبي دون أسرار أو بيانات فعلية." />
+      <p className="marketplace-muted">يحفظ هذا القرار الحالة المثبتة فقط؛ لا يعتمد البيانات المتعارضة ولا يعيد فتح طلب ملغي.</p>
+      <button className="marketplace-button marketplace-button-review" data-testid="review-resolve" disabled={!canResolve}>اعتماد الحالة المثبتة ورفض التحديث المتعارض</button>
+    </form>
+  </section>;
+}
+
+function OrderCard({ order, canManage, onResolve }) {
+  const conflicted = requiresReview(order);
+  const openConflicts = (order.conflicts || []).filter((conflict) => conflict.status === "open");
+  const resolvedConflicts = (order.conflicts || []).filter((conflict) => conflict.status === "resolved");
+  const legacyPending = Number.isInteger(order.legacy_receipts_pending) && order.legacy_receipts_pending > 0;
   return <article className="marketplace-order" data-testid="staged-order">
     <div className="marketplace-order-heading">
       <div><h3><bdi>{order.external_order_id}</bdi></h3><p>{channelLabel(order.channel)} · <bdi>{order.seller_id}</bdi></p></div>
       <span className={`marketplace-pill ${order.status === "cancelled" ? "marketplace-pill-alert" : ""}`}>
-        {ORDER_STATUS[order.status] || ORDER_STATUS.unknown}
+        {conflicted && "الحالة المثبتة: "}{ORDER_STATUS[order.status] || ORDER_STATUS.unknown}
       </span>
     </div>
+    {conflicted && <div className="marketplace-quarantine" role="alert" data-testid="order-review-required">
+      <strong>تعارض يتطلب المراجعة · الطلب معزول</strong>
+      <p>هذا الطلب مستبعد من معاينة المكونات حتى حسم التعارض. تبقى الحالة المثبتة أدناه مرجعًا للعرض؛ التحديث الوارد غير معتمد.</p>
+    </div>}
+    {legacyPending && <div className="marketplace-quarantine" role="alert" data-testid="legacy-receipts-pending">
+      <strong>أحداث قديمة تنتظر إعادة المعالجة: {order.legacy_receipts_pending}</strong>
+      <p>يلزم إعادة معالجة هذه الأحداث من مصدرها الاصطناعي قبل حسم المراجعة. قرارات المراجعة معطّلة؛ إغلاق تعارض ظاهر لا يحسم أحداثًا مجهولة.</p>
+    </div>}
+    {openConflicts.map((conflict) => <ConflictReview key={conflict.event_id} order={order} conflict={conflict} canManage={canManage && !legacyPending} onResolve={onResolve} />)}
+    {resolvedConflicts.length > 0 && <details className="marketplace-resolved-conflicts" data-testid="resolved-conflicts">
+      <summary>تعارضات تمت مراجعتها: {resolvedConflicts.length}</summary>
+      <ul>{resolvedConflicts.map((conflict) => <li key={conflict.event_id}><bdi>{conflict.event_id}</bdi> · قرار مراجعة محفوظ</li>)}</ul>
+    </details>}
+    {Array.isArray(order.event_history) && order.event_history.length > 0 && <details className="marketplace-event-history" data-testid="event-history">
+      <summary>سجل الأحداث: {order.event_history.length}</summary>
+      <ol>{order.event_history.map((event, index) => <li key={`${event.event_id}-${index}`}>
+        <strong><bdi>{event.event_id}</bdi></strong>
+        <span>{ORDER_STATUS[event.status] || ORDER_STATUS.unknown} · <bdi>{event.occurred_at || "التوقيت غير معروف"}</bdi></span>
+        <span>النتيجة: {OUTCOME_LABELS[event.outcome] || "نتيجة غير مصنفة؛ راجع سجل التعارض"}</span>
+      </li>)}</ol>
+    </details>}
     <div className="marketplace-order-meta">
       <span>العملة: <bdi>{order.currency || "غير معروفة"}</bdi></span>
       <span>{order.fulfillment === "merchant" ? "التنفيذ لدى البائع" : order.fulfillment === "platform" ? "التنفيذ لدى المنصة" : "جهة التنفيذ غير مثبتة"}</span>
@@ -135,6 +225,8 @@ export default function MarketplaceHub() {
   const canRun = writable && !busy && selectedChannel !== "salla" && Boolean(activeSellerId);
   const orders = (overview?.orders || []).filter((order) => order.channel === selectedChannel);
   const mappings = (overview?.mappings || []).filter((mapping) => mapping.channel === selectedChannel && mapping.seller_id === activeSellerId);
+  const ordersTruncated = overview?.orders_truncated === true || overview?.truncated === true;
+  const hasConflicts = (overview?.orders || []).some((order) => requiresReview(order) || order.legacy_receipts_pending > 0);
 
   const mutate = async (path, body, successMessage) => {
     if (mutationActive.current || !writable || selectedChannel === "salla") return;
@@ -187,7 +279,7 @@ export default function MarketplaceHub() {
     </div>
     {overview?.can_manage === false && <p className="marketplace-readonly" role="status">صلاحيتك للعرض فقط. إضافة الحسابات والمطابقات وتشغيل المحاكاة تتطلب صلاحية الإدارة.</p>}
     {error && <div className="marketplace-error" role="alert">{error}{overview && <p>تظهر آخر بيانات محمّلة؛ لا تمثل هذه البيانات فحص اتصال حديثًا.</p>}</div>}
-    {notice && <div className="marketplace-success" role="status">{notice}
+    {notice && <div className={hasConflicts ? "marketplace-review-notice" : "marketplace-success"} role="status">{notice}
       {outcomes.length > 0 && <ul>{outcomes.map((item, index) => <li key={index}>{OUTCOME_LABELS[typeof item === "string" ? item : item.outcome || item.status] || "نتيجة تجربة محفوظة"}</li>)}</ul>}
     </div>}
     <section className="marketplace-channels" aria-label="حالة قنوات البيع">
@@ -210,9 +302,10 @@ export default function MarketplaceHub() {
     <div className="marketplace-workspace">
       <aside className="marketplace-settings">
         <section className="marketplace-panel"><h2>حسابات {channelLabel(selectedChannel)}</h2><p className="marketplace-muted">سجّل هوية تجريبية فقط. لا تدخل مفاتيح أو بيانات حساب فعلي.</p>
+          {overview?.accounts_truncated && <p className="marketplace-list-warning" role="status" data-testid="accounts-truncated">قائمة الحسابات محدودة بالجزء المحمّل. قد توجد حسابات أخرى غير ظاهرة؛ لا تعني القائمة اكتمال حسابات القناة.</p>}
           <label htmlFor="marketplace-active-account">الحساب التجريبي</label>
           <select id="marketplace-active-account" value={activeSellerId} onChange={(event) => setSellerId(event.target.value)} disabled={busy || loading}>
-            {!accounts.length && <option value="">لا يوجد حساب تجريبي لهذه القناة</option>}
+            {!accounts.length && <option value="">{overview?.accounts_truncated ? "لا يظهر حساب لهذه القناة في الجزء المحمّل" : "لا يوجد حساب تجريبي لهذه القناة"}</option>}
             {accounts.map((account) => <option key={account.seller_id} value={account.seller_id}>{account.display_name} ({account.seller_id})</option>)}
           </select>
           {activeSellerId && <p className="marketplace-muted">غير متصل · هوية اصطناعية محفوظة</p>}
@@ -224,6 +317,7 @@ export default function MarketplaceHub() {
           </form>
         </section>
         <section className="marketplace-panel"><h2>مطابقة المنتجات التجريبية</h2><p className="marketplace-muted">تخصّص المطابقة للقناة والبائع والخيار. مكوّن الطقم للعرض دون حجز مخزون.</p>
+          {overview?.mappings_truncated && <p className="marketplace-list-warning" role="status" data-testid="mappings-truncated">قائمة المطابقات محدودة بالجزء المحمّل. قد توجد مطابقات إضافية غير ظاهرة؛ لا يمثل المعروض إجمالي المطابقات.</p>}
           <form onSubmit={saveMapping} data-testid="mapping-form" className="marketplace-form">
             <label htmlFor="marketplace-map-sku">SKU البائع</label><input id="marketplace-map-sku" dir="ltr" maxLength={160} required {...mapInput("seller_sku")} />
             <label htmlFor="marketplace-map-variant">معرّف خيار القناة (اختياري)</label><input id="marketplace-map-variant" dir="ltr" maxLength={160} {...mapInput("variant_id")} />
@@ -244,17 +338,18 @@ export default function MarketplaceHub() {
         </section>
         {overview?.component_preview?.synthetic === true && overview?.component_preview?.stock_effect === false && <section className="marketplace-panel" data-testid="component-preview">
           <h2>احتياج المكونات التجريبي</h2>
-          <p className="marketplace-muted">{overview.truncated ? "تجميع للجزء المحمّل من الطلبات التجريبية عبر القنوات." : "تجميع للطلبات التجريبية المحمّلة عبر القنوات."} هذه الكميات لا تمثل رصيدًا متاحًا ولا تخصم أو تحجز مخزونًا.</p>
+          <p className="marketplace-muted">{ordersTruncated ? "تجميع للجزء المحمّل من الطلبات التجريبية عبر القنوات." : "تجميع للطلبات التجريبية المحمّلة عبر القنوات."} هذه الكميات لا تمثل رصيدًا متاحًا ولا تخصم أو تحجز مخزونًا.</p>
           <ul className="marketplace-component-requirements">{(overview.component_preview.requirements || []).map((part) => <li key={part.component_sku}><bdi>{part.component_sku}</bdi><span>وحدات مطلوبة: {count(part.required_units)}</span></li>)}</ul>
           <p className="marketplace-muted">سطور غير محسوبة: {count(overview.component_preview.unknown_lines)}</p>
           <p className="marketplace-muted"><span data-testid="excluded-platform-lines">سطور مستودعات المنصات المستبعدة: {count(overview.component_preview.excluded_platform_lines)}</span> · <span data-testid="unproven-fulfillment-lines">سطور جهة تنفيذ غير مثبتة: {count(overview.component_preview.unproven_fulfillment_lines)}</span></p>
+          <p className="marketplace-muted" data-testid="excluded-conflicted-orders">الطلبات المعزولة بسبب تعارض والمستبعدة من الاحتياج: {count(overview.component_preview.excluded_conflicted_orders)}</p>
         </section>}
         <section className="marketplace-staged" aria-label="الطلبات التجريبية">
           <div className="marketplace-section-heading"><h2>الطلبات التجريبية</h2><span className="marketplace-pill">{overview && !error ? orders.length : "غير معروف"}</span></div>
-          {overview?.truncated && <p className="marketplace-readonly" role="status" data-testid="overview-truncated">العرض محدود بأول 200 طلب تجريبي. الأعداد المعروضة ومعاينة المكونات تخص الجزء المحمّل؛ ليست إجمالي الحساب.</p>}
+          {ordersTruncated && <p className="marketplace-list-warning" role="status" data-testid="overview-truncated">قائمة الطلبات محدودة بأول 200 طلب تجريبي. الطلبات المعروضة ومعاينة المكونات تخص الجزء المحمّل؛ ليست إجمالي الحساب. اقتطاع الحسابات والمطابقات موضح في قائمتيهما بشكل مستقل.</p>}
           {loading && !overview && <p className="marketplace-empty" role="status">جارٍ تحميل بيانات التجربة…</p>}
-          {!loading && overview && !error && orders.length === 0 && <div className="marketplace-empty"><strong>لا توجد طلبات تجريبية لهذه القناة</strong><p>أضف حسابًا تجريبيًا ثم شغّل «طلب وخيار» لعرض الطلب وسطره ومطابقته.</p></div>}
-          {orders.map((order) => <OrderCard key={JSON.stringify([order.channel, order.seller_id, order.external_order_id])} order={order} />)}
+          {!loading && overview && !error && orders.length === 0 && <div className="marketplace-empty"><strong>{ordersTruncated ? "لا تظهر طلبات لهذه القناة في الجزء المحمّل" : "لا توجد طلبات تجريبية لهذه القناة"}</strong><p>{ordersTruncated ? "قد توجد طلبات أخرى خارج حد العرض؛ لا تعني هذه النتيجة خلو القناة." : "أضف حسابًا تجريبيًا ثم شغّل «طلب وخيار» لعرض الطلب وسطره ومطابقته."}</p></div>}
+          {orders.map((order) => <OrderCard key={JSON.stringify([order.channel, order.seller_id, order.external_order_id])} order={order} canManage={writable && !busy} onResolve={(body) => mutate("reviews/resolve", body, "سُجّل قرار المراجعة مع الإبقاء على الحالة المثبتة ورفض التحديث المتعارض.")} />)}
         </section>
       </div>
     </div>

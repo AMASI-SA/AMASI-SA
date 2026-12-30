@@ -58,8 +58,18 @@ jobs:
           python - <<'PY'
           from xml.etree import ElementTree as ET
           cases = ET.parse('marketplace-results.xml').getroot().findall('.//testcase')
-          assert len(cases) >= 200
-          assert sum('test_marketplace_hub_mongo' in row.get('classname', '') for row in cases) == 9
+          assert len(cases) >= 400
+          channels = ('amazon_sa', 'noon_ksa', 'trendyol_ksa')
+          original_names = (
+              'test_separate_processes_commit_one_order_receipt_and_line',
+              'test_real_cancellation_race_restart_and_provider_warehouse_isolation',
+              'test_real_shared_component_and_partial_return_have_zero_business_writes',
+          )
+          original = {row.get('name') for row in cases if row.get('classname', '').endswith('test_marketplace_hub_mongo')}
+          assert original == {f'{name}[{channel}]' for name in original_names for channel in channels}, 'Original nine Mongo cases must remain'
+          review = [row for row in cases if row.get('classname', '').endswith('test_marketplace_hub_mongo_review')]
+          assert len(review) >= 30, 'New lifecycle/restart/review Mongo matrix did not execute'
+          assert all(sum(channel in row.get('name', '') for row in review) >= 10 for channel in channels)
           assert not any(row.find(tag) is not None for row in cases for tag in ('skipped', 'failure', 'error'))
           PY
       - uses: actions/upload-artifact@v4

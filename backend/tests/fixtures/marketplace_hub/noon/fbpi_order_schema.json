@@ -1,0 +1,32 @@
+{
+  "provenance": {
+    "source_url": "https://noon-docs.noonpartners.dev/docs/api-reference/fbpi/fbpi-service-get-fbpi-order.md",
+    "reviewed_on": "2026-12-30",
+    "api_version": "FBPI v1",
+    "fixture_kind": "public-response-schema-derived",
+    "sanitization": "All values are constructed synthetic schema examples; this is not a published literal Saudi response or captured seller response.",
+    "country_evidence": "Public schema lists sa as an mp_country_code example; both country values and SAR below are synthetic."
+  },
+  "response": {
+    "fbpi_order_nr": "SYN-FBPI-1001",
+    "mp_code": "noon",
+    "mp_order_nr": "SYN-NOON-1001",
+    "mp_country_code": "sa",
+    "customer_country_code": "sa",
+    "merchant_code": "STR-SYNTHETIC",
+    "currency_code": "SAR",
+    "warehouse_code": "SYN-WAREHOUSE-SA",
+    "items": [
+      {
+        "mp_item_nr": "SYN-MP-ITEM-1",
+        "partner_sku": "SYN-PARTNER-BLUE",
+        "mp_status": "MP_ITEM_STATUS_CONFIRMED",
+        "integration_status": "INTEGRATION_ITEM_STATUS_ACKNOWLEDGED",
+        "delivered_invoice_price": 49.9,
+        "delivery_status": "DELIVERY_STATUS_UNSPECIFIED",
+        "delivered_at": null
+      }
+    ],
+    "order_created_at": "2026-12-30T12:00:00Z"
+  }
+}

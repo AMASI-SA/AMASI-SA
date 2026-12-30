@@ -33,7 +33,7 @@ const render = () => act(async () => root.render(<MarketplaceHub />));
 const click = (selector) => act(async () => host.querySelector(selector).click());
 const setValue = (selector, value) => act(async () => {
   const input = host.querySelector(selector);
-  const prototype = input.tagName === "SELECT" ? HTMLSelectElement.prototype : HTMLInputElement.prototype;
+  const prototype = input.tagName === "SELECT" ? HTMLSelectElement.prototype : input.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
   Object.getOwnPropertyDescriptor(prototype, "value").set.call(input, value);
   input.dispatchEvent(new Event(input.tagName === "SELECT" ? "change" : "input", { bubbles: true }));
 });
@@ -183,5 +183,137 @@ test("an unexpected live mode cannot enable synthetic mutations", async () => {
   expect(host.querySelector('[role="alert"]').textContent).toContain("تعذر تأكيد وضع المحاكاة المعزول");
   expect(host.querySelector('[data-testid="demo-baseline"]').disabled).toBe(true);
   await act(async () => host.querySelector('[data-testid="account-form"]').dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })));
+  expect(api.post).not.toHaveBeenCalled();
+});
+
+test("201 mappings with one order disclose the 200-row mapping subset independently of orders", async () => {
+  const mappings = Array.from({ length: 200 }, (_, index) => ({
+    channel: "amazon_sa", seller_id: account.seller_id, seller_sku: `SYNTHETIC-SKU-${index}`, mezan_product_id: `synthetic-product-${index}`,
+  }));
+  api.get.mockResolvedValue({ data: makeOverview({ accounts: [account], orders: [order], mappings,
+    mappings_truncated: true, accounts_truncated: false, orders_truncated: false, truncated: false,
+  }) });
+  await render();
+  expect(host.querySelector('[data-testid="mappings-truncated"]').textContent).toContain("قائمة المطابقات محدودة");
+  expect(host.querySelectorAll('.marketplace-saved-mappings li')).toHaveLength(200);
+  expect(host.querySelectorAll('[data-testid="staged-order"]')).toHaveLength(1);
+  expect(host.querySelector('[data-testid="overview-truncated"]')).toBeNull();
+  expect(host.querySelector('[data-testid="accounts-truncated"]')).toBeNull();
+});
+
+test("account overflow is distinct and cannot imply that a channel with no loaded account has none", async () => {
+  const accounts = Array.from({ length: 200 }, (_, index) => ({ ...account, channel: "noon_ksa", seller_id: `synthetic-seller-${index}` }));
+  api.get.mockResolvedValue({ data: makeOverview({ accounts, accounts_truncated: true, mappings_truncated: false, orders_truncated: false, truncated: false }) });
+  await render();
+  expect(host.querySelector('[data-testid="accounts-truncated"]').textContent).toContain("قائمة الحسابات محدودة");
+  expect(host.querySelector('#marketplace-active-account').textContent).toContain("الجزء المحمّل");
+  expect(host.querySelector('#marketplace-active-account').textContent).not.toContain("لا يوجد حساب");
+  expect(host.querySelector('[data-testid="mappings-truncated"]')).toBeNull();
+  expect(host.querySelector('[data-testid="overview-truncated"]')).toBeNull();
+});
+
+const conflictedOrder = () => ({ ...order, status: "confirmed", revision: 4, order_key: "synthetic-order-key",
+  review_status: "conflicted", review_required: true,
+  conflicts: [{ event_id: "synthetic-event-regression", reason: "state_regression", status: "open", candidate: {
+    status: "pending", occurred_at: "2026-12-30T10:00:01+00:00",
+    lines: [{ ...order.lines[0], shipped_quantity: 0, returned_quantity: 0, cancelled_quantity: 0 }],
+  } }],
+});
+
+test("quarantines an unresolved conflict visibly with proved and candidate data and component exclusion", async () => {
+  api.get.mockResolvedValue({ data: makeOverview({ accounts: [account], orders: [conflictedOrder()], component_preview: {
+    requirements: [], excluded_conflicted_orders: 1, unknown_lines: 0, excluded_platform_lines: 0, unproven_fulfillment_lines: 0, synthetic: true, stock_effect: false,
+  } }) });
+  await render();
+  const warning = host.querySelector('[data-testid="order-review-required"]');
+  expect(warning.textContent).toContain("يتطلب المراجعة");
+  expect(warning.textContent).toContain("مستبعد من معاينة المكونات");
+  const candidate = host.querySelector('[data-testid="conflict-candidate"]');
+  expect(candidate.textContent).toContain("قيد الانتظار");
+  expect(candidate.textContent).toContain("synthetic-event-regression");
+  expect(candidate.textContent).toContain("SYNTHETIC-SKU-A");
+  expect(candidate.textContent).toContain("اللون: أحمر");
+  expect(host.querySelector('[data-testid="excluded-conflicted-orders"]').textContent).toContain("1");
+  expect(host.querySelector('[data-testid="review-resolve"]').disabled).toBe(true);
+  expect(host.querySelector('[data-testid="conflict-accept"]')).toBeNull();
+});
+
+test("a required reviewer reason records only retaining the proved snapshot with the displayed CAS revision", async () => {
+  const conflicted = conflictedOrder();
+  const resolved = { ...conflicted, revision: 5, review_status: "clear", review_required: false,
+    conflicts: conflicted.conflicts.map((entry) => ({ ...entry, status: "resolved" })),
+  };
+  api.get.mockResolvedValueOnce({ data: makeOverview({ accounts: [account], orders: [conflicted] }) })
+    .mockResolvedValue({ data: makeOverview({ accounts: [account], orders: [resolved] }) });
+  await render();
+  await setValue('[data-testid="review-note"]', "رفض التراجع دون دليل مع إبقاء الحالة المثبتة");
+  await act(async () => { const button = host.querySelector('[data-testid="review-resolve"]'); button.click(); button.click(); });
+  expect(api.post).toHaveBeenCalledTimes(1);
+  expect(api.post.mock.calls[0][0]).toBe("/marketplace-hub/reviews/resolve");
+  expect(api.post.mock.calls[0][1]).toEqual({
+    channel: "amazon_sa", seller_id: account.seller_id, external_order_id: order.external_order_id,
+    event_id: "synthetic-event-regression", expected_revision: 4, decision: "retain_confirmed", note: "رفض التراجع دون دليل مع إبقاء الحالة المثبتة",
+  });
+  expect(host.querySelector('[data-testid="order-review-required"]')).toBeNull();
+  expect(host.querySelector('[data-testid="resolved-conflicts"]').textContent).toContain("تمت مراجعتها");
+  expect(host.querySelector('[data-testid="staged-order"]').textContent).toContain("مؤكد");
+  await act(async () => root.unmount());
+  root = createRoot(host);
+  await render();
+  expect(host.querySelector('[data-testid="order-review-required"]')).toBeNull();
+  expect(host.querySelector('[data-testid="resolved-conflicts"]').textContent).toContain("synthetic-event-regression");
+});
+
+test("read-only users can inspect a conflict but cannot resolve it or submit a forged review form", async () => {
+  api.get.mockResolvedValue({ data: makeOverview({ can_manage: false, accounts: [account], orders: [conflictedOrder()] }) });
+  await render();
+  expect(host.querySelector('[data-testid="conflict-candidate"]')).not.toBeNull();
+  expect(host.querySelector('[data-testid="review-resolve"]').disabled).toBe(true);
+  await setValue('[data-testid="review-note"]', "سبب مراجعة اصطناعي");
+  await act(async () => host.querySelector('[data-testid="review-form"]').dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })));
+  expect(api.post).not.toHaveBeenCalled();
+});
+
+test("a stale review CAS refusal keeps the conflict visible and never optimistically clears it", async () => {
+  api.get.mockResolvedValue({ data: makeOverview({ accounts: [account], orders: [conflictedOrder()] }) });
+  api.post.mockRejectedValue({ response: { status: 409, data: { detail: "secret-provider-token" } } });
+  await render();
+  await setValue('[data-testid="review-note"]', "إبقاء الحالة المثبتة إلى حين دليل جديد");
+  await click('[data-testid="review-resolve"]');
+  expect(host.querySelector('[data-testid="order-review-required"]')).not.toBeNull();
+  expect(host.querySelector('[role="alert"]').textContent).toContain("تعارض");
+  expect(host.textContent).not.toContain("secret-provider-token");
+  expect(host.querySelector('[data-testid="resolved-conflicts"]')).toBeNull();
+});
+
+test("a visible state-conflict scenario uses the same isolated demo endpoint", async () => {
+  api.get.mockResolvedValue({ data: makeOverview({ accounts: [account] }) });
+  await render();
+  await click('[data-testid="demo-state_conflict"]');
+  expect(api.post.mock.calls[0][0]).toBe("/marketplace-hub/demo");
+  expect(api.post.mock.calls[0][1]).toEqual({ channel: "amazon_sa", seller_id: account.seller_id, scenario: "state_conflict" });
+});
+
+test("persisted event history exposes ignored events rather than hiding their disposition", async () => {
+  api.get.mockResolvedValue({ data: makeOverview({ orders: [{ ...order, event_history: [
+    { event_id: "synthetic-older-event", status: "pending", occurred_at: "2026-12-30T09:00:00+00:00", outcome: "stale" },
+  ] }] }) });
+  await render();
+  const history = host.querySelector('[data-testid="event-history"]');
+  expect(history.textContent).toContain("سجل الأحداث");
+  expect(history.textContent).toContain("synthetic-older-event");
+  expect(history.textContent).toContain("تحديث قديم متجاهل");
+  expect(history.textContent).toContain("قيد الانتظار");
+});
+
+test("legacy event receipts awaiting replay disable review decisions even for a manager", async () => {
+  api.get.mockResolvedValue({ data: makeOverview({ accounts: [account], orders: [{ ...conflictedOrder(), legacy_receipts_pending: 2 }] }) });
+  await render();
+  const pending = host.querySelector('[data-testid="legacy-receipts-pending"]');
+  expect(pending.textContent).toContain("إعادة المعالجة");
+  expect(pending.textContent).toContain("2");
+  await setValue('[data-testid="review-note"]', "لا يمكن إخفاء سجل حدث غير معالج");
+  expect(host.querySelector('[data-testid="review-resolve"]').disabled).toBe(true);
+  await act(async () => host.querySelector('[data-testid="review-form"]').dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })));
   expect(api.post).not.toHaveBeenCalled();
 });
