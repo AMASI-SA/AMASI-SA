@@ -9,7 +9,7 @@
     "9daedc63ae8f112c5884a1b3140ab7c031259ce2",
     "37b02fd5abe635136506a219dcca1439600309de"
   ],
-  "state": "2659 merged; actual host adapter/frontend/package verification succeeded with matching intent/runtime and inactive guard; staging exact App source and preserved outputs next",
+  "state": "R4 merge5833 preserved and host rehearsal passed; App staging failed before fast-forward due disk full. Production advanced independently through2662, so R4 is historical and must not be prepared or published.",
   "scope": "Resolve option-level free-form customization services, confirmed-abort assignment rejection and authoritative empty original snapshots; preserve all2657 stock logic",
   "changed_files": [
     ".github/workflows/review-completion-resumable.yml",
@@ -71,13 +71,12 @@
   "production_assignment_verified": false,
   "task_complete": false,
   "next_safe_actions": [
-    "Fresh original/App status inactive before starting actual isolated adapter rehearsal of merge5833fe673de4bb2f9c1fffe4e81664650e424f7e; no lease during build; preserve original App outputs/unrelated files",
-    "Rehearse configured cd frontend && yarn build on host at exact merge, exact reviewed origin/intent/runtime; preserve full adapter/package output outside governed source",
-    "Fresh status/origin; clean App fast-forward to exact production merge preserving unrelated files; materialize only verified matching outputs with old outputs preserved",
-    "Own prepare actor preparation-2659-01a2c293-d947-7623-ba08-5d165d982a4c, fresh prepublish, one publish, newer explicit platform success and original verify3/inactive",
-    "Original native stored same-file request resume; verify actual receipt/quantity/Nabil, then explicit financial preparation window handoff up to90minutes"
+    "Do not prepare/prepublish/publish historical R4 5833. Preserve original335pass and host-rehearsal proofs.",
+    "Inspect current2662 readiness and original publisher status read-only; all six preparation fix blobs remain in its parent5833.",
+    "Resolve only owned temporary space, preserve unrelated App files and all pending native request data.",
+    "Accept original native309296347 same-token/Nabil only after current deployment has explicit newer platform success and original verify3/inactive. Then deliver finance window."
   ],
-  "updated_at": "2026-12-30T00:23:13.479Z",
+  "updated_at": "2026-12-30T00:43:00+00:00",
   "status_only": true,
   "deployment_forbidden": true,
   "source_branch": "codex/preparation-service-release-r4-20261230",
@@ -340,5 +339,48 @@
     "readback_verified": true,
     "syntax_verified": true,
     "executed": false
+  },
+  "host_staging_recovery": {
+    "initial_helper": "25c46f0029c2b4c3c933980c6068c13c31de015d",
+    "initial_result": "Errno28 during partial output copy before App fast-forward",
+    "resume_helper": "8395d7a96a2b282fd556738303e1247fbfcbb7f3",
+    "resume_blob": "fa9c5051f0e6358fde3f868195ef0c6df8d691a4",
+    "resume_result": "Original frontend verifier returned nonzero with empty log while disk full; stopped before fast-forward. Diagnostic stdout write also Errno28. No guard bypass.",
+    "owned_dependency_cleanup": {
+      "path": "/tmp/preparation-2659-r4-arqg5e2o/repo/frontend/node_modules",
+      "at": "2026-12-30T00:31:06.801884+00:00",
+      "free_after_bytes": 104919040,
+      "build_preserved": true
+    },
+    "latest_actual_App": {
+      "head": "8657995ec31d4a88ffa5ecc6c1547c5a2611be5d",
+      "tracked_clean": true,
+      "guard_active": false,
+      "free_bytes": 0
+    },
+    "preserved_outputs": "/app/.release-preserved/PREPARATION-2659-R4-5833fe67",
+    "staging_completed": false
+  },
+  "intervening_production2662": {
+    "url": "https://github.com/AMASI-SA/AMASI-SA/pull/2662",
+    "source_A": "9980e98112836d3e16416ae21b08d0e78581fbb7",
+    "source_base": "5833fe673de4bb2f9c1fffe4e81664650e424f7e",
+    "intent_B": "4186c5d54980e9b31cf3f8ef7551ee10176bedf9",
+    "merge": "3af65660a1fa9bc661d9b30ac461675c730c4de5",
+    "ordered_parents": [
+      "5833fe673de4bb2f9c1fffe4e81664650e424f7e",
+      "4186c5d54980e9b31cf3f8ef7551ee10176bedf9"
+    ],
+    "tree": "fe92c987049c8e35c70e171a097c5c8e681363ba",
+    "runtime": "rg5-ffc0172029acf1e5a061115b8398b37c33dc27f7b027c814e338cbcb829ce05a",
+    "merged_at": "2026-12-30T00:37:42Z",
+    "delta": [
+      "backend/stock_order_files.py",
+      "backend/tests/test_stock_order_files.py",
+      "release/release-intent-v5.json"
+    ],
+    "authored_or_merged_by_this_task": false,
+    "publisher_identity_unconfirmed": true,
+    "previous_pair_no_longer_current": true
   }
 }
