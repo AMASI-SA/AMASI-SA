@@ -398,6 +398,13 @@ async def test_prelookup_transfer_has_one_winner_and_fences_old_finalization(rea
 
 
 @pytest.mark.asyncio
+async def test_prelookup_transfer_fences_real_sender_paused_in_reference_get(real_db):
+    from tests.test_qoyod_reference_review import paused_sender_transfer
+    db, _ = real_db
+    await paused_sender_transfer(db)
+
+
+@pytest.mark.asyncio
 @pytest.mark.parametrize('changed_field', ['write_phase', 'invoice_id', 'phase_time', 'actor', 'started_at'])
 async def test_prelookup_transfer_loses_cas_if_old_worker_advances(real_db, changed_field):
     from types import SimpleNamespace
