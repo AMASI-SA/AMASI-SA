@@ -1,0 +1,108 @@
+{
+  "state": "FINANCIAL88_CURRENT_SOURCE_DRAFT2672_PUSHED_FIRST_INTEGRATED_CI_RUNNING",
+  "recorded_utc": "2026-12-30T15:58:15.845709+00:00",
+  "parent_Root_checkpoint": "e781fdcd419b18865f03db2826808dd5d949d420",
+  "fresh_production_origin": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
+  "financial_source": {
+    "Source_A": "88ea6d54a2b1596f84823145027c92ca2d1f6043",
+    "sole_parent": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
+    "tree": "8304c835b5cba604fa41f7ce7628ea4e0ed6c99f",
+    "backend": "80c8836a1275af0c39f72c068de13dfa5ce6020f",
+    "branch": "codex/amasi-finance-release-84c-20261230",
+    "whole_records": 7730,
+    "changed_paths": 19,
+    "added_paths": 2,
+    "modified_paths": 17,
+    "other_current_Main_records_exact": 7711,
+    "actual_complete_intent_history_empty": true,
+    "pushed": true,
+    "PR": 2672,
+    "PR_url": "https://github.com/AMASI-SA/AMASI-SA/pull/2672",
+    "Draft": true,
+    "merged": false,
+    "new_Source_CI": "RUNNING_NOT_ACCEPTED",
+    "candidate": "NOT_YET_COLLECTED",
+    "new_B": null,
+    "inherited_Main_intent_describes_A": false,
+    "old_Draft2664_preserved": true
+  },
+  "source_binding": "Root created the actual ordinary direct current-Main child, independently reviewed the full object/map and normally pushed it. Exactly19 reviewed financial13+fee5+workflow records; current stock/Qoyod/frontend/intent and7711 other records exact. RawA/tree rederived, no oldB039 intent ancestry.",
+  "first_CI_snapshot": {
+    "collector_reported_workflows": 25,
+    "event": "pull_request",
+    "literal_head": "88ea6d54a2b1596f84823145027c92ca2d1f6043",
+    "terminal_acceptance": false,
+    "Readiness": 52785413043,
+    "G47": 52785412033,
+    "AMI": 52785412975,
+    "Balance": 52785410977,
+    "Stock": 52785411531,
+    "limits": "Initial metadata only; provisional merge/tree equivalence and all current job/results remain to be audited. No prior Source12/fee/native/Google result transfer."
+  },
+  "live_read_only": {
+    "revision": 19100,
+    "financial_status": "ready/current_for_revision; four summaries readable, data_complete=false",
+    "native_charge_export": "blocked/native_charge_export_fee_work_capacity; recovery_attempts0",
+    "inventory": "24/24 saved generation rows; unit_cost and inventory_value null24; operational-only cost present24; one availability issue retained despite unknown_availability_count0",
+    "manifest": "Aggregate selected_content_verified=false/native_logical_state_verified=false; only individual small sections claim content verification. Saved report section absent; large counts remain unknown.",
+    "declared_API_source": "e3ef9ae5aafb9908ff2d17a02d979ad7574b7736",
+    "proof_limit": "Seven read requests, one revision refusal plus single bounded restart. API identity/read success are not deployment completion proof. No refresh/build/recalc/sync or write."
+  },
+  "Code": {
+    "fresh_Chrome_attempt": "Known Code root again visibly502/Host Error; fresh existing project page loaded. Root temporary tabs closed; no manual takeover pending.",
+    "actual_rehearsal": "NOT_RUN",
+    "fresh_original_guard_status": "NOT_RUN",
+    "source_or_lease_changed": false
+  },
+  "parallel_followup": "Private read/model preparation of native11f and Google0cc code/test port after financial88; no changes to2672, no Source or CI execution/activation/intent freeze from that preparation.",
+  "communication": "No routine messages/polling of other user-owned chats. Internal authorized agents only; contact others only for necessary technical dependency or actual release collision.",
+  "reports": {
+    "model84c": {
+      "D_relative_path": "FINANCE_84C_NEXT_SOURCE_MODEL_20261230/shared_memory/REPORT-01.json",
+      "sha256": "9416bb00c7bb07a0620c2bfc50bad97eca84e4f66c66e37fb7799b15a6f9dde4",
+      "raw": "PRIVATE_D_ONLY"
+    },
+    "model_peer": {
+      "D_relative_path": "FINANCE_84C_NEXT_SOURCE_MODEL_INDEPENDENT_REVIEW_20261230/metadata_capture_ff/REPORT-01.json",
+      "sha256": "b62807e335b8b16bc5196992ddbdd58748fb387bb6af3cd64901261b87a4f23d",
+      "raw": "PRIVATE_D_ONLY"
+    },
+    "actual_A_peer": {
+      "D_relative_path": "FINANCE_84C_NEXT_SOURCE_MODEL_INDEPENDENT_REVIEW_20261230/metadata_capture_ff/ACTUAL-A-01/ACTUAL-A-ADDENDUM-01.json",
+      "sha256": "471275529f3b5dc6e59649273b227b13722bc7067481d617957eae0afc1a6027",
+      "raw": "PRIVATE_D_ONLY"
+    },
+    "CI_route": {
+      "D_relative_path": "FINANCE_NEXT_CI_FREEZE_ROUTE_20261230/shared_memory/REPORT-01.json",
+      "sha256": "772f53cd830343bcb7542f8cc6ec47343f0a46a20e2d857c49049355f4e38732",
+      "raw": "PRIVATE_D_ONLY"
+    },
+    "live_read": {
+      "D_relative_path": "LIVE_FINANCE_INVENTORY_READONLY_20261230/r11_port_after_guard/REPORT-01.json",
+      "sha256": "2bd7ada5f833df695bd471c553c29c2d08a16f1376622193351175fb1da77945",
+      "raw": "PRIVATE_D_ONLY"
+    },
+    "live_manifest_qualification": {
+      "D_relative_path": "LIVE_FINANCE_INVENTORY_READONLY_20261230/r11_port_after_guard/MANIFEST-SCOPE-QUALIFICATION-01.json",
+      "sha256": "7182534e9688befdc8a4dfc6e285c0c8a707e160d1fc63a15604669721869b51",
+      "raw": "PRIVATE_D_ONLY"
+    }
+  },
+  "PR_attachment": "Codex attachment API reported identity-count limit100; PR exists and exact head/base/body were independently read back; no existing attachments removed.",
+  "release_gates": {
+    "Source_CI_accepted": false,
+    "candidate_or_B_accepted": false,
+    "actual_Code_rehearsal": false,
+    "Root_window_or_lease": false,
+    "separate_exact_version_publication_authority": false
+  },
+  "previous60": {
+    "HEAD": "e781fdcd419b18865f03db2826808dd5d949d420",
+    "record_sha256": "14b19273ad0d192f859565af8448351d088b77a50262843be95f28c5a36e4c1d",
+    "ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8225416988",
+    "exact_remote_record_and_ledger_readback": true
+  },
+  "production_changed_by_Root": false,
+  "Root_Main_Host_lease_publish_business_write": false,
+  "next_safe_action": "Collect first original exact88ea Source CI for Draft2672, all currently triggered workflows/jobs/artifacts and the new Readiness candidate. Preserve failures and derive current native/fee/G47/Balance identities without old totals or reruns. Independently audit the exact candidate and current source/base before any new intent-only B; retain old A/B objects and keep2672 unmerged. Then collect new B CI/Host packages, actual shared Code rehearsal and exact publication authority through the unchanged v5 gates. Continue native/Google followup port preparation privately without changing2672."
+}
