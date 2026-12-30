@@ -60,7 +60,11 @@ async def test_cancelled_then_stale_or_new_active_never_reopens(database, channe
     for event in events:
         await store.ingest("synthetic-owner", event)
     active = {**deepcopy(events[0]), "event_id": "synthetic-new-active", "occurred_at": "2027-01-01T00:00:00Z"}
-    assert (await store.ingest("synthetic-owner", active))["outcome"] == "terminal"
+    result = await store.ingest("synthetic-owner", active)
+    assert result["outcome"] == "conflict_terminal_evidence"
+    assert result["order"]["review_required"] is True
+    assert result["order"]["conflicts"][0]["candidate"]["event_id"] == active["event_id"]
+    assert result["order"]["conflicts"][0]["can_retain_confirmed"] is False
     row = (await store.list_orders("synthetic-owner"))["orders"][0]
     assert row["status"] == "cancelled" and row["lines"][0]["cancelled_quantity"] == 2
     before = deepcopy(row)

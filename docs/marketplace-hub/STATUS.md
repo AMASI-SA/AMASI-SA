@@ -7,6 +7,25 @@ owner approval; it does not activate the committed network or channel switches.
 
 ## Current source candidate — symmetric evidence and gated native reads
 
+Follow-up to exact pushed source `f5d0c11efc55aaa007b55c896600688433a2a5ed`:
+the first complete root run executed 725 cases (717 Marketplace plus eight
+original page-access cases), with 722 passed and only three obsolete staging
+assertions failing. Source CI reproduced those same three expectations. They
+now require `conflict_terminal_evidence`, full retained candidate, quarantine
+and a blocked retain decision; the corrected staging file passes all 24 cases.
+This changes test expectations to the PM's stricter policy, not runtime behavior.
+
+The compiled browser successfully saved a synthetic private reference and
+stopped that channel while official reads remained disabled; the synthetic
+review warning and component exclusion remained visible. Initial `.fill`
+automation did not establish an application defect: native date-key input
+followed by save succeeded before the follow-up code change. Separately,
+fractional date constraints and unchanged source microsecond precision were
+corrected and covered; the three page suites now pass 61 cases under the UI
+agent. Distinct Arabic guidance replaces duplicate generic approval gaps.
+The next full run, build/browser check and exact-head CI must pass before this
+candidate is handed back for acceptance.
+
 This checkpoint follows pushed native-read WIP
 `03491b34adf8267b5ada2c8d986289e5fe0862c5` and addresses PM 8232806154.
 `line-evidence-v3` symmetrically quarantines the reported cancelled/confirmed,
@@ -54,7 +73,7 @@ panel. Record the full source SHA and evidence links in #2677/#2680. The branch
 is a Draft source candidate, not a governed v5 A/B deployment candidate. #1006
 remains at GitHub's comment limit; this document and the task/PR are the ledger.
 
-## Current WIP — native read transport and terminal-evidence review
+## History — native read transport WIP
 
 Latest verified remote source before this WIP is
 `7d7d074c8dd6fed0c2ec4d5a23eff96ec6ea5777`. Its fresh integrated backend
@@ -100,7 +119,7 @@ No merge, release intent, lease, live connection, deployment or business write.
 #1006 remains unavailable at GitHub's comment limit; this document and the task
 and Draft PR are the continuation record.
 
-## Current PM correction — review 8232236532
+## History — first PM correction 8232236532
 
 New [PM priority 8232510920](https://github.com/AMASI-SA/AMASI-SA/pull/2680#issuecomment-8232510920)
 was received while preparing this checkpoint: continue the correction and develop

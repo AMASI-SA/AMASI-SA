@@ -246,6 +246,51 @@ test("saving a configured Riyadh window preserves its source seconds", async () 
   const form = host.querySelector('[data-testid="readonly-config-amazon_sa"]');
   expect(form.querySelector('[name="last_updated_after"]').value).toMatch(/^2026-12-01T10:00:30(?:\.0+)?$/);
   await act(async () => form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })));
-  expect(api.post.mock.calls[0][1].last_updated_after).toBe("2026-12-01T10:00:30+03:00");
-  expect(api.post.mock.calls[0][1].last_updated_before).toBe("2026-12-01T11:00:45+03:00");
+  expect(api.post.mock.calls[0][1].last_updated_after).toBe(configured.config.last_updated_after);
+  expect(api.post.mock.calls[0][1].last_updated_before).toBe(configured.config.last_updated_before);
+});
+
+test("configured millisecond bounds satisfy native input and form validity", async () => {
+  const configured = qualified();
+  configured.config.last_updated_after = "2026-12-01T07:00:30.125+00:00";
+  configured.config.last_updated_before = "2026-12-01T08:00:45.625+00:00";
+  nativeGet.mockResolvedValue({ data: nativeState({ connections: [configured] }) });
+  await show();
+  const form = host.querySelector('[data-testid="readonly-config-amazon_sa"]');
+  for (const name of ["last_updated_after", "last_updated_before"]) {
+    const input = form.querySelector(`[name="${name}"]`);
+    // JSDOM does not reliably reject fractional datetime-local steps; inspect
+    // the public native constraint as well as its validity result.
+    expect(input.step === "any" ? 0 : Number(input.step) * 1000).toBeLessThanOrEqual(1);
+    expect(input.validity.stepMismatch).toBe(false);
+    expect(input.checkValidity()).toBe(true);
+  }
+  expect(form.checkValidity()).toBe(true);
+  expect(api.post).not.toHaveBeenCalled();
+});
+
+test("an untouched server window keeps its exact microsecond bounds despite the browser's millisecond display", async () => {
+  const configured = qualified();
+  configured.config.last_updated_after = "2026-12-01T07:00:30.123456+00:00";
+  configured.config.last_updated_before = "2026-12-01T08:00:45.654321+00:00";
+  nativeGet.mockResolvedValue({ data: nativeState({ connections: [configured] }) });
+  await show();
+  const form = host.querySelector('[data-testid="readonly-config-amazon_sa"]');
+  // Native validity has its own check above. Dispatch here isolates request
+  // precision from browser-specific submission mechanics.
+  await act(async () => form.dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })));
+  expect(api.post).toHaveBeenCalledTimes(1);
+  expect(api.post.mock.calls[0][1].last_updated_after).toBe(configured.config.last_updated_after);
+  expect(api.post.mock.calls[0][1].last_updated_before).toBe(configured.config.last_updated_before);
+});
+
+test("actual authorization and live-network approval gap codes have distinct actionable Arabic guidance", async () => {
+  const data = nativeState();
+  data.connections[0].gaps = ["seller_registration_is_not_app_authorization", "live_network_approval_required"];
+  nativeGet.mockResolvedValue({ data });
+  await show();
+  const gaps = Array.from(host.querySelectorAll('[data-testid="readonly-channel-amazon_sa"] .marketplace-native-gaps li')).map((row) => row.textContent);
+  expect(gaps[0]).toContain("تسجيل البائع لا يثبت تفويض التطبيق");
+  expect(gaps[1]).toContain("اعتماد منفصل");
+  expect(gaps[0]).not.toBe(gaps[1]);
 });

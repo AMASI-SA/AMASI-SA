@@ -188,6 +188,8 @@ const READONLY_GAPS = {
   permission_missing: "لم تُثبت صلاحيات القراءة المطلوبة.",
   secret_not_configured: "الإعداد الخاص غير متاح للخادم بعد.",
   live_network_disabled: "بوابة الاتصال الحي مغلقة.",
+  seller_registration_is_not_app_authorization: "تسجيل البائع لا يثبت تفويض التطبيق. أكمل تفويض القراءة من لوحة البائع.",
+  live_network_approval_required: "القراءة عبر الاتصال الحي تتطلب اعتماد منفصل قبل تشغيلها.",
   contract_unverified: "عقد هذه القدرة لم يُثبت لهذا السوق.",
   api_access_not_approved: "يتطلب اعتماد وصول API من المنصة.",
 };
@@ -245,20 +247,33 @@ function OfficialConnectionCard({ definition, connection, canManage, globalEnabl
     last_updated_after: toRiyadhInput(config.last_updated_after), last_updated_before: toRiyadhInput(config.last_updated_before) });
   const [form, setForm] = useState(initialForm);
   const [formError, setFormError] = useState("");
-  useEffect(() => { setForm(initialForm()); setFormError(""); }, [connection.revision, config.seller_id, config.secret_ref, config.last_updated_after, config.last_updated_before]); // eslint-disable-line react-hooks/exhaustive-deps
+  const editedWindow = useRef({});
+  useEffect(() => { editedWindow.current = {}; setForm(initialForm()); setFormError(""); }, [connection.revision, config.seller_id, config.secret_ref, config.last_updated_after, config.last_updated_before]); // eslint-disable-line react-hooks/exhaustive-deps
   const prefix = `readonly-${definition.channel}`;
   const canPreview = qualifiedForPreview({ can_manage: canManage, live_network_enabled: globalEnabled }, connection) && !loading && !busyKind && !error;
   const canStop = canManage && !loading && !["connections", "stop"].includes(busyKind) && (connection.revision > 0 || connection.enabled === true);
-  const field = (name) => ({ name, value: form[name], onChange: (event) => setForm((previous) => ({ ...previous, [name]: event.target.value })) });
+  const field = (name) => ({ name, value: form[name], onChange: (event) => {
+    const value = event.target.value;
+    if (name === "last_updated_after" || name === "last_updated_before") editedWindow.current[name] = true;
+    setForm((previous) => ({ ...previous, [name]: value }));
+  } });
   const save = (event) => {
     event.preventDefault();
     if (!canManage || loading || busyKind) return;
     const seller = form.seller_id.trim();
     const ref = form.secret_ref.trim();
-    const after = fromRiyadhInput(form.last_updated_after);
-    const before = fromRiyadhInput(form.last_updated_before);
+    const bound = (name) => {
+      const original = config[name];
+      // Native datetime inputs display milliseconds. An untouched server
+      // bound may contain finer precision and must not be rounded on save.
+      if (!editedWindow.current[name] && typeof original === "string" && /(?:Z|[+-]\d{2}:\d{2})$/.test(original) && Number.isFinite(Date.parse(original))) return original;
+      return fromRiyadhInput(form[name]);
+    };
+    const after = bound("last_updated_after");
+    const before = bound("last_updated_before");
+    const windowChanged = editedWindow.current.last_updated_after || editedWindow.current.last_updated_before;
     if (!seller || !/^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/.test(ref) || !after
-      || (definition.channel !== "amazon_sa" && !before) || (before && Date.parse(before) <= Date.parse(after))) {
+      || (definition.channel !== "amazon_sa" && !before) || (before && windowChanged && Date.parse(before) <= Date.parse(after))) {
       setFormError("أكمل معرّف البائع ومرجع الإعداد المختصر ونافذة قراءة صحيحة. قيمة المفتاح لا تُدخل هنا.");
       return;
     }
@@ -283,8 +298,9 @@ function OfficialConnectionCard({ definition, connection, canManage, globalEnabl
           <label htmlFor={`${prefix}-warehouse`}>رمز مستودع البائع</label><input id={`${prefix}-warehouse`} dir="ltr" maxLength={80} autoComplete="off" {...field("warehouse_code")} />
           <label htmlFor={`${prefix}-merchant`}>رمز التاجر</label><input id={`${prefix}-merchant`} dir="ltr" maxLength={80} autoComplete="off" {...field("merchant_code")} />
         </>}
-        <label htmlFor={`${prefix}-after`}>بداية نافذة القراءة · بتوقيت الرياض</label><input id={`${prefix}-after`} type="datetime-local" step="1" dir="ltr" required {...field("last_updated_after")} />
-        <label htmlFor={`${prefix}-before`}>نهاية نافذة القراءة · بتوقيت الرياض{definition.channel === "amazon_sa" ? " (اختياري)" : ""}</label><input id={`${prefix}-before`} type="datetime-local" step="1" dir="ltr" required={definition.channel !== "amazon_sa"} {...field("last_updated_before")} />
+        <label htmlFor={`${prefix}-after`}>بداية نافذة القراءة · بتوقيت الرياض</label><input id={`${prefix}-after`} type="datetime-local" step="0.001" dir="ltr" required {...field("last_updated_after")} />
+        <label htmlFor={`${prefix}-before`}>نهاية نافذة القراءة · بتوقيت الرياض{definition.channel === "amazon_sa" ? " (اختياري)" : ""}</label><input id={`${prefix}-before`} type="datetime-local" step="0.001" dir="ltr" required={definition.channel !== "amazon_sa"} {...field("last_updated_before")} />
+        <p className="marketplace-muted">عند عدم تعديل التاريخ، تُحفظ حدوده الأصلية بدقتها.</p>
         <p className="marketplace-muted">يتحقق الخادم من حدود النافذة؛ نهاية نافذة أمازون يجب أن تسبق الوقت الحالي بدقيقتين على الأقل. لا تُفعَّل القراءة بحفظ المرجع.</p>
         {formError && <p className="marketplace-native-error" role="alert">{formError}</p>}
         <button className="marketplace-button marketplace-button-secondary" disabled={loading || Boolean(busyKind)}>حفظ المرجع مع إبقاء القراءة موقوفة</button>
