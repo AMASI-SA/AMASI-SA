@@ -38,6 +38,9 @@ creates a release lease or publishes. The Source-A flag is child-only; it is not
 an alternative for the later ordinary B adapter rehearsal. This helper has not
 yet been launched at this checkpoint. SourceA1773 stays immutable; syntax/review
 and original native execution must be recorded before claiming success.
+Independent review tightened the clone boundary: no shared/app descendants,
+symlink Git metadata or borrowed objects; exact GitHub origin and python-B are
+required. Timed-out steps terminate only their own newly created process group.
 
 ## FINAL SOURCE CHECKPOINT:22 successful checks; financial window stays closed
 

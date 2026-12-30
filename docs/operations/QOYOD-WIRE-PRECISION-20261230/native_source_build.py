@@ -8,6 +8,7 @@ import json
 import os
 from pathlib import Path
 import shlex
+import signal
 import subprocess
 import sys
 import tempfile
@@ -18,15 +19,33 @@ BRANCH = "hotfix/prod-snap-meta-final"
 SOURCE_BRANCH = "codex/qoyod-wire-precision-20261230"
 EXPECTED_INTENT = "5110463232582f88f4e87f54f893f509ca01a67295facc5d684c0b6ccde75033"
 EXPECTED_RELEASE = "rg5-968d1fb4529a1c39647d7b91c2a15cc30dd8f0883a884b8238c5989f2f90b483"
+REPOSITORY_URL = "https://github.com/AMASI-SA/AMASI-SA.git"
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--repo", required=True, type=Path)
     args = parser.parse_args()
+    if not sys.dont_write_bytecode:
+        raise RuntimeError("launch this helper with python -B")
     repo = args.repo.resolve()
-    if repo == Path("/app").resolve() or not (repo / ".git").is_dir():
+    shared = Path("/app").resolve()
+    git_dir = repo / ".git"
+    if (args.repo.is_symlink() or repo == shared or shared in repo.parents
+            or git_dir.is_symlink() or not git_dir.is_dir()):
         raise RuntimeError("requires a separate private Git clone")
+    top = Path(subprocess.check_output(
+        ["git", "-C", str(repo), "rev-parse", "--show-toplevel"], text=True).strip()).resolve()
+    common = Path(subprocess.check_output(
+        ["git", "-C", str(repo), "rev-parse", "--path-format=absolute", "--git-common-dir"],
+        text=True).strip()).resolve()
+    if (top != repo or common != git_dir
+            or (git_dir / "objects/info/alternates").exists()):
+        raise RuntimeError("clone must own its Git metadata and objects")
+    origin = subprocess.check_output(
+        ["git", "-C", str(repo), "remote", "get-url", "origin"], text=True).strip()
+    if origin != REPOSITORY_URL:
+        raise RuntimeError("private clone origin must be the approved GitHub repository")
     blocked = ("GITHUB_ACTIONS", "GITHUB_SHA", "GITHUB_WORKSPACE", "GITHUB_EVENT_NAME",
                "GITHUB_EVENT_PATH", "MEZAN_RELEASE_USE_REVIEWED_INTENT",
                "MEZAN_RELEASE_BOOTSTRAP_INTENT")
@@ -68,13 +87,26 @@ def main() -> None:
         checkpoint(phase)
         log.write(("COMMAND " + shlex.join(argv) + "\n").encode())
         log.flush()
-        result = subprocess.run(argv, cwd=repo, env=env or environment,
-                                stdout=subprocess.PIPE if capture else log,
-                                stderr=log, timeout=timeout, check=True)
+        process = subprocess.Popen(argv, cwd=repo, env=env or environment,
+                                   stdout=subprocess.PIPE if capture else log,
+                                   stderr=log, start_new_session=True)
+        try:
+            output, _ = process.communicate(timeout=timeout)
+        except subprocess.TimeoutExpired:
+            # Only the group created by this step; never a shared service.
+            os.killpg(process.pid, signal.SIGTERM)
+            try:
+                process.communicate(timeout=10)
+            except subprocess.TimeoutExpired:
+                os.killpg(process.pid, signal.SIGKILL)
+                process.communicate()
+            raise
+        if process.returncode:
+            raise subprocess.CalledProcessError(process.returncode, argv, output=output)
         if capture:
-            log.write(result.stdout)
+            log.write(output)
             log.flush()
-            return result.stdout
+            return output
         return b""
 
     try:
