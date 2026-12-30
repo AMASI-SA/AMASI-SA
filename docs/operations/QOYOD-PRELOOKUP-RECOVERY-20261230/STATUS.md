@@ -1,5 +1,55 @@
 # Qoyod prelookup recovery — operational handoff
 
+## CURRENT #2678: source22 green + native A PASSED; immutable B e5b3d99 pushed
+
+Exact SOURCE A fa6bf890def54a8153855aa21a448586f6805b90 completed all28 checks:
+22 success,6 conditional skips,0 failures/running. Only AFTER that terminal result
+and native/CI binding, created and pushed intent-only B
+e5b3d99acee496f8a2d0b7aa9402aefaaf8b2057 on codex/qoyod-wire-on-2676-20261230,
+Draft #2678. Direct parent is A; the ONLY A-to-B changed path is
+release/release-intent-v5.json; Git blob SHA2565cef558e0160abc015c291d55adfdaa486b9816f4c1705108534046b46645e3a.
+Fresh origin Production remains J b3a5442b1bd5c7b1804ec22ac197799713f613d9; source
+worktree clean. New exact-B CI is running, NOT yet claimed complete. No merge,
+shared tracked /app edit, lease, publication approval or publish.
+
+ORIGINAL native A helper actually completed18:42:21.058453UTC, success=true,
+native_candidate_validated=true AND ci_digest_binding_confirmed=true, exact
+fa6/b3/5cef/RGfa6b/frontend081c. Fresh ORIGINAL inactive guard preceded a NEW private
+clone. Audit /app/.release-preserved/QOYOD-WIRE-2678-AFA6-1l6gbbj6;
+native-source-build.log SHA2562fc0c910eb8bd6436cf81dd1ed76a9e98fe0f61b035218312220369c29711123.
+Loader /tmp/qoyod2678-source-a0kwaxm3/pid126621, private repo there/repo. Executed
+helper from remote Ops3f8db07dc16ae3da22ad812226987abc0219e1c0, Git-blob SHA256
+0e739d820b1fa2b65fd479311b7862f1526a005167ee7bae30c8c29f1abc8fa0.
+It never created B/lease/publish or changed tracked /app. Earlier None-digest
+prototype was never run; actual executed helper required the known CI bytes.
+
+New OPS native_intent_2678.py is a copy of the reviewed original B rehearsal,
+with ONLY exact new A/J/B/intent/RG/branch/prefix and truthful host-CI comment
+changed. Mandatory original Git/guard/env/private clone/no-Git ordinary adapter/
+reviewed frontend/package/identity/clean-state gates retained. Independent review
+found no blocker; syntax/diff passed. It is NOT RUN at this checkpoint. First
+fresh original guard must be inactive; never clear2676/other lease. A2676 Main
+merge is not itself an active deployment: current read still shows live2668 and
+no original2676 completion record was found in the latest ledger/PR comments.
+An isolated rehearsal after inactive status does not assert2676 deployed or
+authorize financial writes. Terminal B checks, actual native B and separate
+exact-version publication approval remain required before Main/shared deployment.
+
+All11 other Salla-refresh candidates were compared read-only: exact native IDs
+and references match, current merchant-plugin detail dates (as labelled by that
+DENORMALISED connector) compare older than saved native g47 clocks. No extra
+manual job was admitted. This is NOT proof of the native resync input's timezone
+or cause: literal date values also suggest a display-conversion ambiguity. Source
+review found no existing native GET exposing live raw updated_at, and the saved
+raw max-clock is still unavailable. Do NOT patch clocks or promote history based
+on this evidence. Private bounded observations saved as
+SALLA-ELEVEN-DISPLAY-CLOCKS-20261230.json outside GitHub. No Salla source edits.
+
+Next: remotely checkpoint and run the ORIGINAL new-B rehearsal in its own clone,
+collect exact-B terminal checks, preserve original proof bytes, and only then
+request exact candidate publication authorization. Keep current Main/source A/B
+immutable and unknown/stopped jobs held. Confirmed manual results10; active0.
+
 ## #2678 CI candidate preserved; original native source helper ready, NOT run
 
 Actual source producer run52812587250 uploaded artifact18267505691,
