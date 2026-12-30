@@ -1,73 +1,129 @@
 {
   "task_id": "2673",
-  "scope": "Competitor observatory phases 1 and 2",
+  "scope": "Competitor observatory phases 1 and 2: separately authorized v5 release and eight-source activation",
   "repository": "AMASI-SA/AMASI-SA",
-  "branch": "codex/competitor-observatory-2673",
-  "base_sha": "b3a5442b1bd5c7b1804ec22ac197799713f613d9",
-  "previous_checkpoint_sha": "f3d98cc7566c46e26eba048e1dea4ab929fc5a02",
-  "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2674",
-  "state": "required_implementation_and_private_acceptance_complete_supervising_review_pending",
-  "completed": [
-    "Arabic responsive workspace and isolated browser page grants",
-    "Safe public collectors and complete-snapshot qualification",
-    "Durable round claims, source leases and fenced snapshot publication",
-    "Per-list comparison series, history, filters, flags and internal alerts",
-    "Preview-only archive compatibility and idempotent import",
-    "Excel and font-embedded Arabic PDF exports",
-    "External browser preview subprocess and configuration failure isolation",
-    "Opt-in bounded DOM retention with exact API/DOM order and category/sort binding",
-    "Known-next page chains and received-page/DOM-count guards prevent premature terminal acceptance"
-  ],
-  "verification": [
-    "CI52814895380 atf3d98cc7566c46e26eba048e1dea4ab929fc5a02:225 backend tests with actual Mongo,zero skips;95 frontend tests/9 suites;complete frozen build passed",
-    "Latest local backend224 passed,1 skipped(local Mongo absent),-Werror;225 JUnit cases,no failures/errors",
-    "Collector/pagination81 passed;independent17 focused tests and6 delayed/missing API/DOM harness cases passed",
-    "All eight required private entries independently accepted:requested general,all-products,and six sections separately;complete page chains,counts,sort,scope,and three product/link/original-image samples",
-    "Pinned capture provenance preserved separately from later current-guard revalidation;exact saved sample fields and ranks matched",
-    "private_test_config_matches_requested_schedule=true;only8 approved sources,no enabled worker accounts",
-    "Merchant homepage preview passed with actual category/sort/scope and6 matching sample identities;final trailing-slash URL and all8 captured source URLs accepted by private runtime allowlist",
-    "Additional discovered general remains a separate unqualified candidate:received API prefix matches DOM,but next page and final DOM tail were incomplete at bounded deadline;not seeded and excluded from approved defaults",
-    "Synthetic1440/390/320px UI:no overflow/page errors,loaded image/comparison fields;Arabic PDF rendered and visually inspected;isolated preview bridge passed",
-    "Post-sync Outreach and Operational frontend/browser-mobile/canonical-worker checks passed;Operational backend not claimed complete",
-    "Privacy scan41 public feature files passed;no real merchant identities,URLs or captured observations committed;git diff --check passed"
-  ],
-  "remaining": [
-    "Supervising feature review and coordination of clean source-candidate lineage;current release readiness remains blocked",
-    "Optional additional general list needs independent future full qualification before approval",
-    "Approved private owner/environment binding and worker activation only after supervising coordination;no production deployment authorized"
-  ],
-  "private_evidence": "External only; no live source identity or captured data committed",
-  "ci": "Observatory passed225 real-Mongo backend cases,zero skips;95 frontend/9suites and full build at tested sourcef3d98cc;Release Readiness remains blocked independently",
-  "merge": "not authorized",
-  "deployment": "not authorized",
-  "release_guard": "No production release guard command,lease,prepare/prepublish/verify or publish performed;only read-only adapter classification diagnosis",
-  "production_changed": false,
-  "next_safe_action": "Read latest supervising comments in2673 and this status;preserve current branch;coordinate clean A lineage without editing guard/intent or rewriting this branch on own initiative;no merge/deployment/activation",
-  "continuity_ledger": "Issue1006 refuses comments at platform limit; task issue2673,STATUS and draft2674 hold continuation records",
-  "original_base_sha": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
-  "tested_source_sha": "f3d98cc7566c46e26eba048e1dea4ab929fc5a02",
-  "private_acceptance": {
-    "required_general": "passed",
-    "required_all_products": "passed",
-    "required_sections": {
-      "1": "passed",
-      "2": "passed",
-      "3": "passed",
-      "4": "passed",
-      "5": "passed",
-      "6": "passed"
-    },
-    "private_test_config_matches_requested_schedule": true,
-    "additional_discovered_general": "candidate_only,incomplete,not_seeded",
-    "homepage_default": "qualified required list with explicit category scope;preview/final URL validated",
-    "capture_data": "external only"
+  "branch": "codex/competitor-observatory-2673-release-v5",
+  "source_sha": "6b69ea5eaf2af9edce30b305a2a18424ebdaf1c7",
+  "source_base_sha": "7c0c0e46357ba5c0394bc149258341460cd7f689",
+  "status_branch": "codex/competitor-observatory-2673-ops",
+  "status_branch_base_sha": "6b69ea5eaf2af9edce30b305a2a18424ebdaf1c7",
+  "observed_at_utc": "2026-12-30T20:40:23.732452+00:00",
+  "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2683",
+  "draft": true,
+  "state": "A2_candidate_validated_in_isolated_Linux_full_CI_and_runtime_readiness_pending",
+  "development_acceptance": {
+    "reviewed_source_sha": "42cfebf7b83fbd47bb13cdd8ba64b9ebc3c72fc2",
+    "original_delivery_sha": "bc299d8440cfa8abf76c985117eae89cd262942d",
+    "preserved_drafts": [
+      2674,
+      2681
+    ],
+    "feature_paths": 41,
+    "approved_binary_diff_exact": true,
+    "binary_diff_sha256": "53cbe82381ad4d2b98b1f9a01dcf358ac4298e70727d6c7132521fdd8ab54520",
+    "newer_production_paths_preserved": 5,
+    "completed": [
+      "Arabic responsive workspace and isolated browser page grants",
+      "Safe public collectors and complete-snapshot qualification",
+      "Durable round claims, source leases and fenced snapshot publication",
+      "Per-list comparison series, history, filters, flags and internal alerts",
+      "Preview-only archive compatibility and idempotent import",
+      "Excel and font-embedded Arabic PDF exports",
+      "External browser preview subprocess and configuration failure isolation",
+      "Opt-in bounded DOM retention with exact API/DOM order and category/sort binding",
+      "Known-next page chains and received-page/DOM-count guards prevent premature terminal acceptance"
+    ]
   },
-  "release_readiness": {
-    "status": "blocked",
-    "run": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52814895266",
-    "diagnosis": "read-only;source changes prevent reviewed B;full-history intent range includes base-sync merge95f83fde190a31b21c543b0c73c5cb2975fda5f4 despite final intent bytes matching J",
-    "reviewed_base_J": "b3a5442b1bd5c7b1804ec22ac197799713f613d9",
-    "proposed_path": "Supervisor to coordinate preserved checkpoints and a clean source candidate A from J with source diff only;no rewrite or release action performed",
-    "guard_or_intent_modified_to_bypass": false
-  }
+  "source_transition": {
+    "sole_parent": "7c0c0e46357ba5c0394bc149258341460cd7f689",
+    "commits_after_base": 1,
+    "intent_changed": false,
+    "intent_history_empty": true,
+    "resolve_candidate_source_base": "passed",
+    "independent_review": "passed",
+    "source_worktree_clean": true
+  },
+  "fresh_verification": [
+    {
+      "scope": "Observatory local A2",
+      "result": "224 passed, 1 skipped because local Mongo unavailable"
+    },
+    {
+      "scope": "Qoyod wire precision and related synthetic payload suites local A2",
+      "result": "29 passed; disposable fixture key and invalid network base; no production settings"
+    },
+    {
+      "scope": "Observatory CI52831907970",
+      "result": "225 backend cases with actual Mongo, zero skips; 95 frontend tests in 9 suites; complete build passed"
+    },
+    {
+      "scope": "Readiness CI52831909141",
+      "result": "four A jobs passed; classified A2/J, governed double build matched and retained pass 2; B-only adapter jobs correctly skipped"
+    },
+    {
+      "scope": "Linux original load_candidate_release_intent",
+      "result": "passed exact A2/J against original artifact bytes and full Git-derived source manifests; no guard or manifest patch"
+    },
+    {
+      "scope": "Full A2 pull-request workflows",
+      "result": "38 of 39 successful; Operational Balance Web backend still in progress at last snapshot; zero failure observed"
+    }
+  ],
+  "candidate": {
+    "run_id": 52831909141,
+    "artifact_id": 18273633837,
+    "zip_bytes": 517280,
+    "zip_sha256": "d7ff63990df8d94afac0d86050e03b585df254a15cc9b5023406fd836903033d",
+    "json_bytes": 1812800,
+    "json_sha256": "2d0d61efc0879e0d5eba9f66b35a6c5c24bd340cbf874fc1481b35e8c022ab12",
+    "schema_version": 2,
+    "protocol_version": 5,
+    "backend_source_files": 1787,
+    "control_source_files": 375,
+    "frontend_source_files": 1514,
+    "tracked_B_created": false
+  },
+  "private_runtime_readiness": {
+    "external_configuration_valid": true,
+    "profiles": 2,
+    "approved_unique_sources": 8,
+    "schedule_match": true,
+    "all_approved_sources_allowed": true,
+    "additional_candidate_enabled": false,
+    "production_owner_binding_verified": false,
+    "production_database_binding_verified": false,
+    "production_web_bootstrap_verified": false,
+    "observatory_worker_started": false,
+    "live_collection_started": false,
+    "image_build": "bounded isolated preparation in progress; source-only context independently verified; no merchant config or DB in image"
+  },
+  "runtime_boundaries": {
+    "daily_collection": "explicit standalone serve process; once processes only one source per account",
+    "web_preview": "requires local configured child Python/Playwright/Chromium in actual web runtime under current accepted source",
+    "production_configuration": "current source requires external absolute JSON path; durable production provisioning not yet proven",
+    "first_snapshot": "actual first accepted capture is baseline only; no fabricated earlier history",
+    "existing_monitors": "no start/stop/configuration actions taken against existing monitors"
+  },
+  "coordination": {
+    "next_release_turn": "after owner of PR2678 completes and hands off actual v5 lease",
+    "shared_window_reference": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8233375057",
+    "active_other_lease": "owner-reported; no fresh shared status executed by this chat",
+    "source_extension_decision_requested": "https://github.com/AMASI-SA/AMASI-SA/issues/2673#issuecomment-8233698550",
+    "gui_access": "new local browser and native kernels fail asset initialization; no supported Emergent SSH/API path established"
+  },
+  "remaining": [
+    "Finish all exact-A2 workflows and inspect final rollup.",
+    "Prove repeatable actual Production config/browser provisioning or obtain review of a minimal activation source delta and create a fresh A/artifact.",
+    "Establish approved owner and explicit application database binding with observatory-scoped access.",
+    "For unchanged approved A2, copy exact validated artifact to tracked intent, commit intent-only B and require exact-B CI including both clean-clone host adapter rehearsals.",
+    "After PR2678 actual handoff, obtain fresh /app status inactive, perform authorized normal merge, governed rehearsal and own v5 prepare/prepublish/publication.",
+    "Require newer Deployment Succeeded plus original guard three-pass verification and matching source/runtime identity; close own lease.",
+    "Only afterward bind and seed the eight approved lists, supervise persistent serve, perform the first nonduplicated actual round, and verify cards/images/ranks/baseline/history/reports on the live page."
+  ],
+  "merge": "authorized by owner, gated; not performed",
+  "deployment": "authorized by owner, gated; not performed",
+  "release_guard": "isolated original adapter candidate validation only; no shared /app status, rehearsal, prepare, prepublish, verify or lease by this chat",
+  "production_changed": false,
+  "continuity_ledger": "Issue1006 is at platform comment limit; current task issue2673, Draft2683 and this separate unmerged Ops status branch hold continuation. Ops commits must not be merged into source A2 or after B.",
+  "next_safe_action": "Read latest2673/2563 coordination, finish current CI/build evidence, and resolve actual Production runtime provisioning before a release identity is frozen or any shared environment changes."
 }
