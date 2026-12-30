@@ -272,3 +272,99 @@ def test_writer_and_history_fail_closed():
         assert row['available'] == 0 and row['availability_issues']
         assert (await api.post(path('case')+'/restock', json=payload)).status_code == 409
     isolated(scenario)
+
+
+@pytest.mark.parametrize("pause_after_abort", [False, True], ids=["commits-once", "pause-refused"])
+def test_transient_native_commit_rebuilds_restock_scope_and_rechecks_pause(monkeypatch, pause_after_abort):
+    from motor.motor_asyncio import AsyncIOMotorClientSession
+    from pymongo.errors import OperationFailure
+    import customer_return_restock as module
+    from inventory_write_gate import ACTIVE
+
+    async def scenario(db, api):
+        payload = await seed(db, api)
+        before = await evidence(db)
+        owner_before = await db.mz2_atomic_owners.find_one({"_id": "test"})
+        assert owner_before["writes_paused"] is True
+        target_id = module.movement_id("test", "case", payload["original_issue_id"])
+        original_commit = AsyncIOMotorClientSession.commit_transaction
+        original_authorized = module.authorized
+        target_session = None
+        target_commits = 0
+        successful_target_commits = 0
+        writes = []
+
+        def observe_authorized(scoped, name, method, args):
+            allowed = original_authorized(scoped, name, method, args)
+            if allowed:
+                writes.append((scoped, name, method, args[0]["user_id"]))
+            return allowed
+
+        async def commit(session):
+            nonlocal target_session, target_commits, successful_target_commits
+            if target_session is not None and session is not target_session:
+                return await original_commit(session)
+            pending = await db.warehouse_location_events.find_one({"_id": target_id}, session=session)
+            if target_session is None and pending is None:
+                return await original_commit(session)
+            target_session = session
+            target_commits += 1
+            assert session.client is db.client and session.in_transaction
+            assert pending["event_type"] == module.EVENT and pending["quantity"] == 2
+            assert pending["financial_effect"] == "none"
+            assert module._authorized.get() is None
+            assert ACTIVE.get()[0] == "test" and ACTIVE.get()[2] is False
+            if target_commits == 1:
+                assert await evidence(db) == before
+                await session.abort_transaction()
+                assert not session.in_transaction
+                assert await evidence(db) == before
+                if pause_after_abort:
+                    # Separate committed fixture control change, not a business write.
+                    # A positive revision alone is not a revocation/CAS oracle.
+                    await db.mz2_atomic_owners.update_one({"_id": "test"},
+                        {"$set": {"physical_inventory_writes_paused": True}})
+                raise OperationFailure("synthetic aborted restock commit conflict", 112,
+                    {"errorLabels": ["TransientTransactionError"]})
+            result = await original_commit(session)
+            successful_target_commits += 1
+            return result
+
+        with monkeypatch.context() as patch:
+            patch.setattr(module, "authorized", observe_authorized)
+            patch.setattr(AsyncIOMotorClientSession, "commit_transaction", commit)
+            response = await api.post(path("case") + "/restock", json=payload)
+        # Native commit boundaries are not counts of outer admissions or driver callbacks.
+        assert module._authorized.get() is None and ACTIVE.get() is None
+        expected = [("warehouse_location_events", "insert_one", "test"),
+                    ("warehouse_locations", "update_one", "test"),
+                    ("return_cases", "update_one", "test")]
+        assert [row[1:] for row in writes[:3]] == expected
+        assert all(row[0] is writes[0][0] for row in writes[:3])
+        owner_after = await db.mz2_atomic_owners.find_one({"_id": "test"})
+        assert owner_after["writes_paused"] is True
+        assert owner_after["inventory_control_revision"] == owner_before["inventory_control_revision"]
+        if pause_after_abort:
+            assert response.status_code == 423 and response.json()["detail"] == "physical_inventory_writes_paused"
+            assert (target_commits, successful_target_commits, len(writes)) == (1, 0, 3)
+            assert owner_after["physical_inventory_writes_paused"] is True
+            assert await evidence(db) == before
+            return
+        assert response.status_code == 200, response.text
+        event = response.json()
+        assert (target_commits, successful_target_commits, len(writes)) == (2, 1, 6)
+        assert [row[1:] for row in writes[3:]] == expected
+        assert all(row[0] is writes[3][0] for row in writes[3:])
+        assert writes[0][0] is not writes[3][0]
+        assert event["id"] == target_id and event["quantity"] == 2 and event["financial_effect"] == "none"
+        after = await evidence(db)
+        for name in before.keys() - {"return_cases", "warehouse_location_events", "warehouse_locations"}:
+            assert after[name] == before[name]
+        assert len(after["warehouse_location_events"]) == len(before["warehouse_location_events"]) + 1
+        assert await db.warehouse_location_events.count_documents({"event_type": module.EVENT}) == 1
+        case, = after["return_cases"]
+        assert case["version"] == payload["expected_version"] + 1
+        assert len(case["events"]) == len(before["return_cases"][0]["events"]) + 1
+        assert case["events"][-1]["id"] == target_id
+        assert (await stock(db))["occupancy"]["total_quantity"] == before["warehouse_locations"][0]["occupancy"]["total_quantity"] + 2
+    isolated(scenario)
