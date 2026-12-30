@@ -1,5 +1,68 @@
 # Qoyod prelookup recovery — operational handoff
 
+## CURRENT: NEW immutable source fa6bf890 / Draft #2678 on canonical #2676
+
+Fresh origin Production advanced to b3a5442b1bd5c7b1804ec22ac197799713f613d9 via
+courier financial #2676 (source f9692b84bb58ff75313a6bef872c5b0fd34efc13,
+intent B e4b5411dbf5ec36a3d654e0cfef5071582074eed,
+RG rg5-537b6e7f25fb703f5a4c93caaa7187b727f0a41e0515fc1908284e9520c1e06e).
+BEFORE any old-candidate approval/merge/publish, original /app status was inactive,
+tracked state CLEAN and HEAD84ca1dd while fresh origin was b3a5442. No /app update,
+prepare/prepublish/verify or publication followed. Preserve the2676 owner/window.
+
+Old #2675 B d7f595cd46064027914a5b1c0397b37dc5cd27a1 completed24 success/6 skips,
+0 failures, including final Backend163451627538 at18:02:13UTC, but its intent now
+conflicts with2676. Closed that Draft as SUPERSEDED after creating its replacement;
+its source branch/frozen A/B and exact native proof remain preserved. Never
+deploy/rebase/rewrite it or reuse its identity/old approvals. It never merged,
+held a release lease or published. Prior native evidence below is HISTORICAL.
+
+NEW immutable SOURCE A fa6bf890def54a8153855aa21a448586f6805b90 is pushed on
+codex/qoyod-wire-on-2676-20261230; Draft https://github.com/AMASI-SA/AMASI-SA/pull/2678
+starts at exact J b3a5442. It transfers ONLY the three reviewed math SOURCE
+commits, with original references, NEVER old intent B. Git proves J..A has no
+intent edit and J/A intent Git bytes identical. All courier changes are preserved.
+Runtime/tests/focused-CI Git blobs exactly equal prior reviewed1773. Four changed
+paths: .github/workflows/qoyod-wire-precision.yml; rounding_lrm_exact.py; synthetic
+test_qoyod_lrm_wire_precision.py; refreshed math STATUS.md. No Salla source change.
+New worktree C:/Users/amasi/.codex/worktrees/qoyod-wire-on-2676-20261230/AMASI-SA
+is clean and attached. Fresh focused29 tests passed7.40s/exit0 with process-only
+key, invalid provider base and mocked sender. Initial Windows CRLF/Git-LF byte
+comparison assertion was corrected to authoritative Git blob comparison without
+changing the intent. An initial delete/add-same-path doc patch was rejected and
+made no edit; the subsequent ordinary update succeeded before freezing A.
+
+#2678 SOURCE CI initial snapshot:25 checks,4 success,4 scope skips,12 running,
+5 queued,0 failure. Source producer Frontend job163477873149/run52812587250 and
+rounding job163477881968/run52812589774 are queued; full Backend163477874458 is
+queued. These are NOT terminal evidence. Do not cancel jobs or push a new B
+while source checks run. New candidate digest/RG, new intent-only B and original
+native source/B validation are ALL OUTSTANDING. No new approval/lease/merge/publish.
+
+Salla work is a separate CLEAN source worktree at canonical2676 under branch
+codex/qoyod-salla-observation-on-2676-20261230 (attached path still named
+qoyod-salla-unchanged-observation-20261230). NO source edits/tests/PR yet. The
+considered narrow design keeps the original stale writer fence and all clocks
+unchanged: fresh original full details+CompleteOrderItems, strict JSON equality
+of accepted/fresh raw excluding ONLY top-level updated_at, exact owner/order/
+version/revision and accepted unchanged component contract under operational_owner.
+No history authority, lossy default=str, bool/number coercion, missing/null
+collapse or physical/lifecycle admission. If implemented, original dry-run must
+return unchanged_component_contract (not currency/rename recovery), full item
+proof validates_for the exact native ID, and original complete_status_snapshot
+must finish Plan-B under its SECOND owner/revision fence with handoff disabled.
+Return a truthful after projection for reference_review; ok alone would read an
+old inbox. This is DESIGN ONLY, not proof it opens any actual case. Same-clock
+provider history contains differing statuses, so it must NOT promote timestamps.
+
+Manual result remains10 confirmed new invoice/payment pairs,0 active task jobs;
+all unknown/stopped outcomes held. Latest fresh interruption preview0/257 eligible.
+The next safe work is monitor #2678 exact-source CI, record the current2676
+publisher's ORIGINAL completion proof, then build/freeze new2678 source in an
+independent clone only after original inactive status. Never touch foreign lease
+or shared tracked /app. Match native/CI candidate bytes before new B and obtain
+separate approval only after new exact candidate and required gates are ready.
+
 ## CURRENT: ORIGINAL native B rehearsal PASSED; one exact-B CI job remains
 
 Corrected native B rehearsal completed17:55:13.211745UTC, success=true. Actual
