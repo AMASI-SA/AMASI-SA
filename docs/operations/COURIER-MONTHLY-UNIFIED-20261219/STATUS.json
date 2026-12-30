@@ -8,7 +8,7 @@
   "integrated_supplier_commit": "0dc0c9491e",
   "native_repository": "AMASI-SA/amasi-mobile",
   "native_branch": "codex/courier-monthly-unified-20261219",
-  "state": "PR2676_MERGED_PRIVATE_BACKUP_DOWNLOAD_PARTS_IN_PROGRESS_NOT_PUBLISHED",
+  "state": "PR2676_MERGED_CI_GREEN_DURABLE_BACKUP_VERIFIED_READY_FOR_ACTUAL_APP_GATES",
   "continuation_chat": "01a2940d-3491-7543-a4bf-51a0ae70f814",
   "fresh_production_base": "2cd727749ec1e0f07e192942386af219e1664eca",
   "integrated_production_checkpoint": "5155ab07a10bc8f9d5ae54da773c85e4002b0f30",
@@ -32,7 +32,7 @@
   "latest_focused_evidence": "Correction happy+edge run33 passed46.80s before final standard import-claim parity; separate final cross-namespace reimport test1 passed5.19s. Earlier existing manual/strict review106 passed45.59s. Settlement public HTTP/mobile actor2 passed5.22s. Tracking HTTP41 passed plus10 subtests; native proof/global/compact12+19+19 contracts pass. Monthly/PDF43 passed75.49s before final opening-row refinement, PDF19 passed28.02s after refinement and all7 synthetic pages inspected. These runs overlap and are not additive. Full exact-checkpoint combined verification remains pending.",
   "native_state": "Signed APK97/runtimeea66 unchanged; normal initial MFA and96-to97 update were verified. A later owned cold boot again verified version97/UID10209/dataDir/original firstInstallTime. Last screenshot showed login and a SystemUI boot ANR; observed Wait was selected. No full native account/fontScale/keyboard/proof acceptance claim. Emulator cooperatively stopped again for temporary user-authorized resource coordination; resume only after resource handoff.",
   "release_state": "Final combined source is ready for checkpoint, not frozen. Prior source393c/deployment2cd completed official verify3 and closeditslease normally; monitor CUA window still reserved. Root owns next publication. No own/app change,actualrehearsal,lease,prepare/prepublish/publish orfinancial action.",
-  "next_safe_action": "Agent completes authorized private browser download and exact archive/manifest hash verification. Then remove only owned transfer shortcuts/copies, compare all5252 originals, fresh official inactive/origin/tracked cleanliness, FF exact reviewed production M, actual configured adapter with cache on/tmp; prepare/prepublish/one publication/full official verify3/statusinactive. Native source reviews/monthly/cross-app/PDF acceptance remain open. Never repeat31+2 saved authorities.",
+  "next_safe_action": "Durable archive/manifest exact SHA verified locally. Remove only owned transfer symlink/copies; compare all5252 originals and preserve/classify any generated deltas privately. Fresh official inactive/origin/branch/tracked cleanliness before FF exact reviewed M; actual configured adapter with cache on/tmp, ownprepare/prepublish/one publication/full officialverify3/statusinactive. Then native source reviews/monthly/cross-app/PDF acceptance. Never repeat31+2 saved authorities.",
   "latest_actual_contract_evidence": {
     "asgi_requests": 38,
     "result": "passed",
@@ -359,7 +359,7 @@
   },
   "prior_shared_release_hold": {},
   "blocker": "Exact f969 CI/intent and guarded publication pending. Native review cases plus complete monthly, cross-app balance and PDF acceptance remain open.",
-  "publication_blocker": "Archive download incomplete: 2/3 parts durably hash verified. No /app source update or publication.",
+  "publication_blocker": "Fresh original-file comparison, inactive/origin/cleanliness and actual configured Cloud adapter remain required; no publication yet.",
   "prior_balance_credit_review": {
     "finding": "An original native statement and latest owner clarification establish a documented older credit owed by the company, dating about a year before this operating period. Existing credit must not be reposted or replaced with cash.",
     "source_fix": "Only canonical documented unlinked bank-free SAR outgoing store-driver corrections enter prior-credit review context. Original amount/note/reference/recorded time are included in consent. Candidate fee still needs an explicit independent not-previously-booked review.",
@@ -476,10 +476,11 @@
     "guard_active": false,
     "archive_content_verified": true,
     "original_files_rechecked": true,
-    "staged_only": true,
-    "durable_download_verified": false,
+    "staged_only": false,
+    "durable_download_verified": true,
     "financial_db_snapshot": false,
-    "local_archive_sha256": null
+    "local_archive_sha256": "f0a65a9c803e6d078576b67dd79e310b4bba90aa2c517aad3aabaa14ffc35c81",
+    "staging_copy_retained": true
   },
   "private_download_shortcuts": {
     "directory": "/app/.release-preserved/courier-2676-private-download",
@@ -496,7 +497,7 @@
     "ui_state": "Code restored. Existing user editors and Terminal1 retained. No financial/source refresh/write."
   },
   "agent_download_attempt": {
-    "download_verified": false,
+    "download_verified": true,
     "normal_https_result": "No download event/object returned; navigation timeout. No archive/manifest found in limited local Downloads/private file search.",
     "next": "Use a supported normal file-link download without opening private content in the page; stop on authentication denial, no URL/token guessing.",
     "verified_manifest_sha256": "de56757a2f3e3bb55f23d9f6ea1e9921d9bf1edf2688a844166480ae57c8c68c",
@@ -510,6 +511,11 @@
         "part": 2,
         "bytes": 20971520,
         "sha256": "367d60575c64ecc318283ba4ab123db337169360dce3bbea2d46ce1f1cbba30e"
+      },
+      {
+        "part": 3,
+        "bytes": 18592777,
+        "sha256": "99812ef5634449abd62bfe95793633a3cd8ef54353d1a867a4bc726b7393048f"
       }
     ],
     "native_download_method": "Quick Open absolute transfer file; focus Explorer, Menu key, native Download. Browser event may expose no local path; exact local file size/hash is the completion evidence."
