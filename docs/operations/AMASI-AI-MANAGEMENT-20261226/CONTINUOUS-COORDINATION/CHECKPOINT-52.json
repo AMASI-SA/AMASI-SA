@@ -1,0 +1,191 @@
+{
+  "state": "CURRENT_FINANCE12_PR2664_FIRST_SOURCE_CI_RUNNING_META2AF_WORKFLOW_SUCCESS_ORIGINAL_AUDIT_PENDING",
+  "recorded_utc": "2026-12-30T01:05:31.700661+00:00",
+  "parent_Root_checkpoint": "d448f9c9c167b88a224d0298534fe23fcc3d8d4e",
+  "fresh_production_origin": "3af65660a1fa9bc661d9b30ac461675c730c4de5",
+  "financial": {
+    "Source_A": "12a27ff828a1a18f807b3543d8f7135409ae1182",
+    "tree": "677f6afc4d9292456e4abcb1b2da17b6bdc57233",
+    "backend": "ad0e53f5eff13a023565309a975c857a22837859",
+    "base": "3af65660a1fa9bc661d9b30ac461675c730c4de5",
+    "normal_push_ref_verified": true,
+    "Draft_PR": 2664,
+    "first_original_workflows_observed": 23,
+    "first_snapshot": {
+      "sha256": "5e0c313961007ebee960e782a1bf92c5691b9bc97bb18ac6f94affb11269fa7d",
+      "PR_sha256": "d3ea9560361c717bcf66c3c142af89a518e6d2daec89ed22a6e7b21064ff9f12"
+    },
+    "runs": [
+      {
+        "id": 52651096370,
+        "name": "Salla durable ingress and daily refresh",
+        "attempt": 1
+      },
+      {
+        "id": 52651096305,
+        "name": "MZ2 Employee Salary and Password",
+        "attempt": 1
+      },
+      {
+        "id": 52651096337,
+        "name": "CodeQL",
+        "attempt": 1
+      },
+      {
+        "id": 52651096341,
+        "name": "Mezan Release Readiness",
+        "attempt": 1
+      },
+      {
+        "id": 52651096436,
+        "name": "Snapchat MCP native management",
+        "attempt": 1
+      },
+      {
+        "id": 52651096354,
+        "name": "Qoyod Payment Freshness",
+        "attempt": 1
+      },
+      {
+        "id": 52651096126,
+        "name": "MZ2 Track G SSOT contracts",
+        "attempt": 1
+      },
+      {
+        "id": 52651096172,
+        "name": "Store Delivery V1",
+        "attempt": 1
+      },
+      {
+        "id": 52651096158,
+        "name": "MZ2 Track F native shipping",
+        "attempt": 1
+      },
+      {
+        "id": 52651096234,
+        "name": "Shipping Print Boundary",
+        "attempt": 1
+      },
+      {
+        "id": 52651096260,
+        "name": "Operational Stock Eligibility",
+        "attempt": 1
+      },
+      {
+        "id": 52651096195,
+        "name": "Warehouse Cabinet Archive",
+        "attempt": 1
+      },
+      {
+        "id": 52651096246,
+        "name": "G47 Focused Integration",
+        "attempt": 1
+      },
+      {
+        "id": 52651096199,
+        "name": "MZ2 A+B source integration",
+        "attempt": 1
+      },
+      {
+        "id": 52651096177,
+        "name": "Mezan MCP Gateway security tests",
+        "attempt": 1
+      },
+      {
+        "id": 52651096282,
+        "name": "Review Completion Resumable",
+        "attempt": 1
+      },
+      {
+        "id": 52651096161,
+        "name": "Operational Balance Web",
+        "attempt": 1
+      },
+      {
+        "id": 52651096142,
+        "name": "WhatsApp product commercial facts offline",
+        "attempt": 1
+      },
+      {
+        "id": 52651096143,
+        "name": "Security Gate",
+        "attempt": 1
+      },
+      {
+        "id": 52651096159,
+        "name": "MZ2 Accounting Module",
+        "attempt": 1
+      },
+      {
+        "id": 52651096163,
+        "name": "AMASI AI management contracts",
+        "attempt": 1
+      },
+      {
+        "id": 52651096267,
+        "name": "Snapchat Settings Management V2",
+        "attempt": 1
+      },
+      {
+        "id": 52651096166,
+        "name": "Snapchat Direct Active Publication",
+        "attempt": 1
+      }
+    ],
+    "Source_CI_started": true,
+    "Source_terminal_accepted": false,
+    "candidate": null,
+    "B": null,
+    "Host_rehearsal": false,
+    "publication_authority": false,
+    "collector": "r11_port_after_guard, own separate D original corpus"
+  },
+  "Meta": {
+    "source": "2af00ba23e73a17f9104752ea0df8d9d0356d438",
+    "parent": "babe473495e3acd9d35700af243571ed43d7ced2",
+    "tree": "e481497d62e99c49eda56d1333e4ae876a4cfdeb",
+    "backend": "4dac9d00e6175b0c3298cbca5131cc0f8c1a6c60",
+    "normal_push_ref_verified": true,
+    "first_push_workflow": {
+      "id": 52650979572,
+      "attempt": 1,
+      "conclusion": "success",
+      "name": "Ads Auto Sync 5 Minutes V2",
+      "first_API_sha256": "5b49d0e2091c285dd0f9d8294e7cf6f204348a9aea0d9fb1b557b6ddd460e41e"
+    },
+    "original_XML_logs_native30_and42_audit_pending": true,
+    "whole_count_not132": true,
+    "no_native_case_result_inferred_from_run_status": true,
+    "no_PR_or_release_identity_or_activation": true,
+    "collector": "shared_memory, workflow authorship disclosed; original-data custody only"
+  },
+  "historical55": {
+    "Source": "55aaf44af1e1654fc2c6d027bbc0b9b7c34aaedc",
+    "base": "5833fe673de4bb2f9c1fffe4e81664650e424f7e",
+    "PR": 2663,
+    "collector_reported_terminal_workflow_success": 23,
+    "Root_final_sealed_report_not_yet_read": true,
+    "old_Source_not_retagged_or_cancelled": true,
+    "no_execution_or_candidate_transfer_to12": true
+  },
+  "coordination": {
+    "authorized_chats": 4,
+    "current_publish": "Latest Nabil report:2662/paid-ready-2662 active; current Main includes Nabil fix. Await original literalSucceeded+verify3/inactive from exact owner/explicit human delegate; no Root lease action.",
+    "Nabil": "Asked for original owner handoff and native assignment acceptance after it, not foreign verification or extra publication.",
+    "Qoyod": "Sent authorized read-only coordination prompt for already saved2656 final proof/link and window handoff. Explicitly excluded restarting stopped bulk send, financial writes, Code/CUA, guard verify or operations.",
+    "fifth_destination": "Human permission pending for review-inventory chat; exact proposed message prepared, no send/indirect forwarding.",
+    "financial_window_started": false,
+    "business_writes": false
+  },
+  "Root51_continuity": {
+    "HEAD": "d448f9c9c167b88a224d0298534fe23fcc3d8d4e",
+    "record_sha256": "85c96fdb44f8044ac1300bd5c09fef8a7c5126048fd54d5c5d133456be53d762",
+    "record_blob": "6ee1eacd3a606c4ce2cf7cffa3a7b308348864b9",
+    "ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8205510023",
+    "exact_body_blob_ledger_readbacks": true,
+    "transient_push_connection_failure_same_commit_normal_recovery": true
+  },
+  "Root_Main_Host_lease_merge_publish_business_write": false,
+  "production_changed_by_Root": false,
+  "next_safe_action": "Collect original current Source12 CI, candidate and critical native/paid/stock evidence without reruns. Independently audit the new candidate against exact Source12 and current Main before any intent-onlyB; then new B CI and inactive Host rehearsal precede exact-version human publication approval. Collect first Meta2af Linux/Mongo originals and derive actual target identities and native30 without claiming success from workflow status alone. Continue current2662 owner verification/native assignment/Qoyod handoff coordination, preserve all old55 originals and do not touch shared Host/lease."
+}

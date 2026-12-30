@@ -1,5 +1,5 @@
 {
-  "state": "CURRENT_SOURCE12_AND_META2AF_LOCAL_REVIEWED_FIRST_CI_PENDING_2662_PUBLISHING",
+  "state": "CURRENT_FINANCE12_PR2664_FIRST_SOURCE_CI_RUNNING_META2AF_WORKFLOW_SUCCESS_ORIGINAL_AUDIT_PENDING",
   "checkpoint_record": "CHECKPOINT-43.json",
   "historical_financial_source": "e738f0fed439050f85750f76e559ddfb2b699ee1",
   "historical_source_base": "b9bfa7fe59b3aef714523aa34c76eb2811aac19a",
@@ -13,10 +13,10 @@
     "source": "f166a1adb13d8ae2c99cf3ce4be5342a8fe95266",
     "no_release_authority": true
   },
-  "next_safe_action": "Normally push financial Source12 on3af and create a distinct Draft for its first original CI; old55/#2663 remains historical. Normally create the separate Meta2af branch for first existing Linux/Mongo workflow only, without PR or provider/Host activation. Preserve all first originals. Continue four-chat current2662 publish/verify3/inactive/native assignment/Qoyod handoff coordination; requested fifth destination human authorization remains pending. No shared Host or lease action by Root. Candidate/B/BCI/rehearsal and separate exact-version publish approval remain required for financial Source12.",
+  "next_safe_action": "Collect original current Source12 CI, candidate and critical native/paid/stock evidence without reruns. Independently audit the new candidate against exact Source12 and current Main before any intent-onlyB; then new B CI and inactive Host rehearsal precede exact-version human publication approval. Collect first Meta2af Linux/Mongo originals and derive actual target identities and native30 without claiming success from workflow status alone. Continue current2662 owner verification/native assignment/Qoyod handoff coordination, preserve all old55 originals and do not touch shared Host/lease.",
   "production_changed": false,
   "pinned_J6_static_input_acceptance": "FINANCIAL-RECONCILIATION/J6-INPUT-ACCEPTANCE-01.json",
-  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-51.json",
+  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-52.json",
   "current_financial_Source": {
     "source_A": "12a27ff828a1a18f807b3543d8f7135409ae1182",
     "source_tree": "677f6afc4d9292456e4abcb1b2da17b6bdc57233",
@@ -291,8 +291,145 @@
     ],
     "actual_intent_full_history_empty": true
   },
-  "Source_CI_started": false,
+  "Source_CI_started": true,
   "Source_CI_terminal": false,
-  "PR": null,
-  "historical_source55_PR": 2663
+  "PR": 2664,
+  "historical_source55_PR": 2663,
+  "Source_CI": {
+    "Source_A": "12a27ff828a1a18f807b3543d8f7135409ae1182",
+    "tree": "677f6afc4d9292456e4abcb1b2da17b6bdc57233",
+    "backend": "ad0e53f5eff13a023565309a975c857a22837859",
+    "base": "3af65660a1fa9bc661d9b30ac461675c730c4de5",
+    "normal_push_ref_verified": true,
+    "Draft_PR": 2664,
+    "first_original_workflows_observed": 23,
+    "first_snapshot": {
+      "sha256": "5e0c313961007ebee960e782a1bf92c5691b9bc97bb18ac6f94affb11269fa7d",
+      "PR_sha256": "d3ea9560361c717bcf66c3c142af89a518e6d2daec89ed22a6e7b21064ff9f12"
+    },
+    "runs": [
+      {
+        "id": 52651096370,
+        "name": "Salla durable ingress and daily refresh",
+        "attempt": 1
+      },
+      {
+        "id": 52651096305,
+        "name": "MZ2 Employee Salary and Password",
+        "attempt": 1
+      },
+      {
+        "id": 52651096337,
+        "name": "CodeQL",
+        "attempt": 1
+      },
+      {
+        "id": 52651096341,
+        "name": "Mezan Release Readiness",
+        "attempt": 1
+      },
+      {
+        "id": 52651096436,
+        "name": "Snapchat MCP native management",
+        "attempt": 1
+      },
+      {
+        "id": 52651096354,
+        "name": "Qoyod Payment Freshness",
+        "attempt": 1
+      },
+      {
+        "id": 52651096126,
+        "name": "MZ2 Track G SSOT contracts",
+        "attempt": 1
+      },
+      {
+        "id": 52651096172,
+        "name": "Store Delivery V1",
+        "attempt": 1
+      },
+      {
+        "id": 52651096158,
+        "name": "MZ2 Track F native shipping",
+        "attempt": 1
+      },
+      {
+        "id": 52651096234,
+        "name": "Shipping Print Boundary",
+        "attempt": 1
+      },
+      {
+        "id": 52651096260,
+        "name": "Operational Stock Eligibility",
+        "attempt": 1
+      },
+      {
+        "id": 52651096195,
+        "name": "Warehouse Cabinet Archive",
+        "attempt": 1
+      },
+      {
+        "id": 52651096246,
+        "name": "G47 Focused Integration",
+        "attempt": 1
+      },
+      {
+        "id": 52651096199,
+        "name": "MZ2 A+B source integration",
+        "attempt": 1
+      },
+      {
+        "id": 52651096177,
+        "name": "Mezan MCP Gateway security tests",
+        "attempt": 1
+      },
+      {
+        "id": 52651096282,
+        "name": "Review Completion Resumable",
+        "attempt": 1
+      },
+      {
+        "id": 52651096161,
+        "name": "Operational Balance Web",
+        "attempt": 1
+      },
+      {
+        "id": 52651096142,
+        "name": "WhatsApp product commercial facts offline",
+        "attempt": 1
+      },
+      {
+        "id": 52651096143,
+        "name": "Security Gate",
+        "attempt": 1
+      },
+      {
+        "id": 52651096159,
+        "name": "MZ2 Accounting Module",
+        "attempt": 1
+      },
+      {
+        "id": 52651096163,
+        "name": "AMASI AI management contracts",
+        "attempt": 1
+      },
+      {
+        "id": 52651096267,
+        "name": "Snapchat Settings Management V2",
+        "attempt": 1
+      },
+      {
+        "id": 52651096166,
+        "name": "Snapchat Direct Active Publication",
+        "attempt": 1
+      }
+    ],
+    "Source_CI_started": true,
+    "Source_terminal_accepted": false,
+    "candidate": null,
+    "B": null,
+    "Host_rehearsal": false,
+    "publication_authority": false,
+    "collector": "r11_port_after_guard, own separate D original corpus"
+  }
 }
