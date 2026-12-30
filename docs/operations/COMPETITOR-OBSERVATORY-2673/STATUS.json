@@ -7,7 +7,7 @@
   "source_base_sha": "d80b525496f3aa34f2ac17969e793df43538080e",
   "status_branch": "codex/competitor-observatory-2673-ops",
   "status_branch_base_sha": "6b69ea5eaf2af9edce30b305a2a18424ebdaf1c7",
-  "observed_at_utc": "2026-12-30T23:30:00+00:00",
+  "observed_at_utc": "2026-12-30T23:34:14+00:00",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2690",
   "draft": true,
   "state": "historical_4d_CI_38_success_one_inherited_glob_security_failure; awaiting2692_final_base_and_platform_binding",
@@ -153,7 +153,7 @@
   "production_changed": false,
   "continuity_ledger": "Issue1006 is at platform comment limit; current task issue2673, Draft2683 and this separate unmerged Ops status branch hold continuation. Ops commits must not be merged into source A2 or after B.",
   "next_safe_action": "Resolve supported platform binding through authorized operator and monitor2692; diagnose historical security failure without retry. Do not freeze B on d80 or use an old artifact after final upstream changes.",
-  "previous_status_checkpoint_sha": "bc6e20425f52e0039a5c199dd7ec09f557f15996",
+  "previous_status_checkpoint_sha": "1e783fb20dbae82fc234a0883aedc261e8958761",
   "historical_frozen_B_sha": "0954a2e528eeb1d8e8fb09436219162bbad9ca7e",
   "intent_commit_B": null,
   "frozen_B_final_checks": {
@@ -331,7 +331,7 @@
     "same_store_and_owner": "not_verified",
     "platform_operator_action_required": true,
     "status_comment": "https://github.com/AMASI-SA/AMASI-SA/issues/2673#issuecomment-8237375404",
-    "private_checker_preparation": "Standalone33-synthetic-test helper only; never a substitute for trusted production provenance, approved references or authority. No live connection or privilege expansion",
+    "private_checker_preparation": "Standalone33-synthetic-test helper only. Updated operator documentation passed8 policy/Markdown/whitespace checks with unchanged code/test hashes. Existing scoped permission failure is not_ready, never a request for broader access; optional witness is subordinate evidence. No live check",
     "actual_production_storage_kind": "not_yet_verified",
     "managed_production_external_client_support": "Official platform policy rejects direct external clients; actual project storage kind still requires trusted operator confirmation",
     "native_managed_worker_support": "not_yet_verified; generic worker glossary is not deployment support evidence",
@@ -340,7 +340,10 @@
     "application_secrets_extracted_or_transferred": false,
     "privileges_or_network_access_expanded": false,
     "paid_resources_created": false,
-    "capability_status_comment": "https://github.com/AMASI-SA/AMASI-SA/issues/2673#issuecomment-8237795960"
+    "capability_status_comment": "https://github.com/AMASI-SA/AMASI-SA/issues/2673#issuecomment-8237795960",
+    "latest_supervisor_capability_direction": "https://github.com/AMASI-SA/AMASI-SA/issues/2673#issuecomment-8238077244",
+    "single_operator_check": "Existing Production project: verify approved scoped managed reference or separate platform-supervised process, including restart after redeploy, runtime/permission isolation and replica fencing. UI uncertainty remains unconfirmed. No parallel capability request or web-process integration",
+    "direct_platform_plugin_search": "No Emergent plugin found in the directory; no plugin installed or permission changed"
   },
   "base_transition": {
     "previous_source": "d7b66f8ffe5ffb2f6f1887025254408086233e3c",
@@ -369,6 +372,26 @@
     "materialized_runtime_identity": false,
     "promoted_to_B": false,
     "invalidated_for_new_base": true
+  },
+  "future_base_preflight": {
+    "kind": "private_index_transfer_preflight_only",
+    "pending_upstream_source_sha": "c3db67b1939a184a15f46f97b6ef35de9d3a137b",
+    "feature_paths": 50,
+    "upstream_paths": 14,
+    "overlap": [".github/workflows/operational-balance-web.yml"],
+    "historical_overlap_delta": "25 to35 only; excluded from transfer patch",
+    "retained_feature_blobs_exact": 49,
+    "all14_upstream_changed_blobs_exact": true,
+    "preserved_upstream_timeout_minutes": 40,
+    "preserved_glob_version": "15.0.5",
+    "patch_bytes": 604093,
+    "patch_sha256": "747c2ef4b1a353fdfa7c73a44fb9fcbf0e3324d7d109565b0dfc865095a8d6b7",
+    "root_hash_readback": "passed",
+    "private_index_apply_check": "passed; owned temporary index removed",
+    "shared_index_and_worktree_unchanged": true,
+    "commits_branches_builds_or_CI_created": false,
+    "final_source_candidate_B_or_merge_readiness": false,
+    "limitation": "Final landed production base and fresh exact candidate/B checks remain required. Pending2692 SecurityGate52861113477 success is evidence for2692 only"
   },
   "new_candidate_artifact": {
     "source_git_sha": "4d40c57172ebfe43fa430d2eef43d08e757f86ba",
