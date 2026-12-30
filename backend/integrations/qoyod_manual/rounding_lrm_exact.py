@@ -103,7 +103,21 @@ def _line_variants(send_module, item: dict, line_resolutions: dict,
 
         changed_fields = int(unit_shift_mills != 0) + int(
             discount_shift_mills != 0)
+        # Prefer candidates whose gross survives outgoing two-decimal money.
+        # Keep the legacy mill-cost order when normalization does not change
+        # that gross, and retain mill fallback if no stable variant exists.
+        wire_unit = unit_price.quantize(_TWO_PLACES, rounding=ROUND_HALF_UP)
+        wire_discount = discount.quantize(_TWO_PLACES, rounding=ROUND_HALF_UP)
+        wire_gross = gross
+        if wire_unit != unit_price or wire_discount != discount:
+            wire_gross = _d(send_module._line_gross(
+                unit_price=float(wire_unit),
+                quantity=float(qty),
+                discount=float(wire_discount),
+                tax_percent=tax_percent,
+            )).quantize(_TWO_PLACES, rounding=ROUND_HALF_UP)
         score = (
+            int(abs(wire_gross - gross) * 100),
             abs(unit_shift_mills) + abs(discount_shift_mills),
             changed_fields,
             abs(unit_shift_mills),
@@ -182,7 +196,7 @@ def _distribute(send_module, items: list[dict], line_resolutions: dict,
                 _TWO_PLACES, rounding=ROUND_HALF_UP) <= 0:
             payload, row, gross = send_module._compute_item_line(
                 item, line_resolutions, tax_factor, tax_percent)
-            per_line.append({0: (payload, row, gross, (0, 0, 0))})
+            per_line.append({0: (payload, row, gross, (0, 0, 0, 0))})
         else:
             variants = _line_variants(
                 send_module, item, line_resolutions,
@@ -191,12 +205,12 @@ def _distribute(send_module, items: list[dict], line_resolutions: dict,
                 return None
             per_line.append(variants)
 
-    states: dict[int, tuple[tuple[int, int, int], list[tuple]]] = {
-        0: ((0, 0, 0), [])
+    states: dict[int, tuple[tuple[int, int, int, int], list[tuple]]] = {
+        0: ((0, 0, 0, 0), [])
     }
     limit = int(_MAX_RESIDUAL * 100)
     for variants in per_line:
-        next_states: dict[int, tuple[tuple[int, int, int], list[tuple]]] = {}
+        next_states: dict[int, tuple[tuple[int, int, int, int], list[tuple]]] = {}
         for accumulated, (score, chosen) in states.items():
             for delta, variant in variants.items():
                 new_total = accumulated + delta
@@ -204,7 +218,7 @@ def _distribute(send_module, items: list[dict], line_resolutions: dict,
                     continue
                 variant_score = variant[3]
                 new_score = tuple(
-                    score[idx] + variant_score[idx] for idx in range(3))
+                    score[idx] + variant_score[idx] for idx in range(4))
                 current = next_states.get(new_total)
                 if current is None or new_score < current[0]:
                     next_states[new_total] = (

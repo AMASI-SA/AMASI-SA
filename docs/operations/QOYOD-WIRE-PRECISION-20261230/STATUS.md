@@ -1,4 +1,4 @@
-# Qoyod wire-precision rounding repair — source WIP
+# Qoyod wire-precision rounding repair — local verification complete, CI pending
 
 ## Change contract
 
@@ -24,20 +24,50 @@ credential, accounting-source policy, stock/shipping code or live data edits.
 Salla full-resync failures are a separate read-only investigation, not part of
 this monetary patch. Their cause must not be guessed or their fences bypassed.
 
-## Evidence and next step
+## Verification checkpoint
 
 Baseline reproduced on unchanged runtime source at J84ca1dd. Command from
 backend using the task venv: python -B -m pytest
 tests/test_qoyod_lrm_wire_precision.py -q. Exit1, exactly1 failed, at the original
 outgoing preflight with qoyod_preflight_total_mismatch. The builder's theoretical
 6.92 is not sendable after normalization. This is an intentionally RED source
-WIP, not an environment failure and not ready to merge or publish.
+WIP, not an environment failure.
+
+The correction ranks each existing candidate first by the absolute gross-cent
+drift after the existing outgoing two-decimal normalization. When that gross
+survives unchanged, the legacy mill-cost ordering is retained. Mill fallback is
+preserved when no stable candidate exists. The original document preflight
+still independently calculates and enforces the inclusive0.01 tolerance.
+
+Fresh local focused and neighboring run:29 passed, exit0. The suites are the new
+wire-precision regression, item-mill fallback, final outgoing payload/mocked
+sender, existing LRM, document rounding alignment and COD preflight. The new11
+checks cover positive/negative residuals, independent Decimal document arithmetic
+on JSON, source immutability, unchanged gift/shipping lines and the final0.01
+boundary. No provider requests or live writes occur in these tests. A narrow
+Python3.11 CI workflow runs the same suites with only test credentials and an
+invalid provider URL; its result is pending.
+
+Private offline numeric replay of all five currently held amount-error shapes
+also passes the original outgoing preflight:2 exact and3 at-0.01 within the
+existing contract. These are recorded-source diagnostic shapes, not proof of
+live provider state or permission to replay held jobs. No customer/order details
+or monetary records from that replay are committed to GitHub.
+
+Two extra historical order-fixture assertions were already failing on unchanged
+runtime source: they assume obsolete intermediate distribution totals. They are
+not edited or counted as green. One initial sender check also required the
+normal isolated test key/API-base setup; it passes after that setup. An initial
+collection command lacked backend/tests on the import path; the documented
+focused rerun includes that path. Preserve these distinctions rather than
+claiming the entire historical test directory passes.
 
 The new regression uses the real builder and preflight, then independent
 Decimal document arithmetic on emitted JSON. Run it on unchanged runtime source
 to prove the intended failure, make the smallest coherent correction, and run
 the focused and neighboring suites. Source/tests only: no provider or production
-writes. Keep WIP remotely recoverable; create a Draft PR after reviewable work.
+writes. Next: independent diff review, remotely preserve this checkpoint, open a
+Draft PR and inspect the exact-head CI. Do not merge or prepare a lease here.
 
 The already-approved #2667 release and original verify3 are complete. That
 separate operation produced9 confirmed new manual invoice/payment pairs with
