@@ -23,6 +23,53 @@ beforeEach(() => {
 });
 afterEach(() => { jest.clearAllTimers(); jest.useRealTimers(); });
 
+test.each([
+  ["send", "succeeded"], ["retry", "succeeded"], [undefined, "succeeded"],
+  ["send", "queued"], ["retry", "running"],
+])("prepaid submission refuses a %s/%s durable job without resubmitting", async (operation, status) => {
+  const order = `98108000${status === "queued" ? 8 : status === "running" ? 9
+    : operation === "send" ? 1 : operation === "retry" ? 2 : 3}`;
+  api.post.mockResolvedValue({ data: { job: { ...completed(order), operation, status } } });
+  const onProgress = jest.fn();
+  await expect(sendQoyodManualJob(order, { prepaidOnly: true, retry: true, onProgress, maxWaitMs: 0 }))
+    .rejects.toMatchObject({ response: { data: { detail: { code: "manual_job_scope_mismatch" } } } });
+  expect(onProgress).not.toHaveBeenCalled();
+  expect(api.post.mock.calls[0][0]).toBe(`${BASE}/send-prepaid/${order}`);
+  expect(window.sessionStorage.getItem(storageKey(order)))
+    .toBe(api.post.mock.calls[0][2].headers["Idempotency-Key"]);
+  await advance(30000);
+  expect(api.post).toHaveBeenCalledTimes(1);
+  expect(api.get).not.toHaveBeenCalled();
+});
+
+test.each(["send_prepaid", "review_reference"])("every polled %s job must retain its operation and exact order", async (operation) => {
+  const order = operation === "send_prepaid" ? "981080004" : "981080005";
+  const queued = { ...job(order), operation };
+  api.post.mockResolvedValue({ data: { job: queued } });
+  api.get.mockResolvedValue({ data: { job: { ...completed(order), operation: "retry" } } });
+  const onProgress = jest.fn();
+  const request = settle(sendQoyodManualJob(order, {
+    prepaidOnly: true, reviewReference: operation === "review_reference", onProgress,
+  }));
+  await flush();
+  await advance(5000);
+  expect((await request).error).toBeDefined();
+  expect(onProgress.mock.calls.map(([value]) => value.status)).toEqual(["queued"]);
+  expect(window.sessionStorage.getItem(storageKey(order)))
+    .toBe(api.post.mock.calls[0][2].headers["Idempotency-Key"]);
+  expect(api.post).toHaveBeenCalledTimes(1);
+});
+
+test("prepaid submission refuses a matching operation for a different order", async () => {
+  const order = "981080006";
+  api.post.mockResolvedValue({ data: { job: {
+    ...completed("981080007"), operation: "send_prepaid",
+  } } });
+  await expect(sendQoyodManualJob(order, { prepaidOnly: true })).rejects.toBeDefined();
+  expect(window.sessionStorage.getItem(storageKey(order))).toBeTruthy();
+  expect(api.post).toHaveBeenCalledTimes(1);
+});
+
 test("queued and running statuses poll one durable job before exposing success", async () => {
   const order = "981000001";
   api.post.mockResolvedValue({ data: { job: job(order) } });

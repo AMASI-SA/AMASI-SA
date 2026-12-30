@@ -33,6 +33,10 @@ async function cleanup(container, root) {
   globalThis.IS_REACT_ACT_ENVIRONMENT = false;
 }
 
+async function enablePrepaid(container) {
+  await act(async () => container.querySelector('input[type="checkbox"]').click());
+}
+
 beforeEach(() => {
   jest.clearAllMocks();
   api.get.mockReset();
@@ -63,6 +67,114 @@ test("an unsent unified order has a direct send action without a separate paymen
     expect(api.post.mock.calls[0][0]).toBe(`/integrations/qoyod/manual/send/${order}`);
     expect(container.querySelector(`[data-testid="qoyod-send-result-${order}"]`).textContent)
       .toContain("تم الإرسال");
+  } finally { await cleanup(container, root); }
+});
+
+test("prepaid amount refusals have an explicit single-order action and a saved outcome", async () => {
+  const order = "990080001";
+  api.get.mockResolvedValue({ data: { source_authority: "unified_orders",
+    counts: { "لم يُرسل": 1 }, salla_status_counts: {}, orders: [{
+      order_number: order, status: "لم يُرسل", payment_method: "mada", total_amount: 100,
+      failure_code: "qoyod_preflight_total_mismatch", retry_allowed: true,
+    }] } });
+  let acknowledge;
+  api.post.mockImplementation(() => new Promise((resolve) => { acknowledge = resolve; }));
+  const { container, root } = await renderRecoveryPage();
+  try {
+    await enablePrepaid(container);
+    const section = container.querySelector('[data-testid="qoyod-prepaid-amount-retries"]');
+    expect(section).not.toBeNull();
+    expect(section.textContent).toContain(order);
+    expect(container.textContent).not.toContain("✅ لا توجد طلبات");
+    expect(api.post).not.toHaveBeenCalled();
+    const retry = section.querySelector(`[data-testid="qoyod-prepaid-retry-${order}"]`);
+    await act(async () => { retry.click(); retry.click(); });
+    expect(api.post).toHaveBeenCalledTimes(1);
+    expect(api.post.mock.calls[0][0]).toBe(`/integrations/qoyod/manual/send-prepaid/${order}`);
+    api.get.mockResolvedValue({ data: { source_authority: "unified_orders",
+      counts: { "لم يُرسل": 0 }, salla_status_counts: {}, orders: [] } });
+    await act(async () => acknowledge({ data: { job: {
+      id: "prepaid-amount-result", order_number: order, operation: "send_prepaid", status: "succeeded",
+      result: { ok: true, invoice_id: "synthetic-prepaid-invoice", payment_id: "synthetic-prepaid-payment" },
+    } } }));
+    expect(container.querySelector(`[data-testid="qoyod-send-result-${order}"]`)?.textContent)
+      .toContain("synthetic-prepaid-invoice");
+    const savedAction = container.querySelector(`[data-testid="qoyod-prepaid-retry-${order}"]`);
+    expect(savedAction.disabled).toBe(true);
+    await act(async () => savedAction.click());
+    expect(api.post).toHaveBeenCalledTimes(1);
+  } finally { await cleanup(container, root); }
+});
+
+test("a needs-review prepaid result stays held after the explicit amount retry", async () => {
+  const order = "990080030";
+  api.get.mockResolvedValue({ data: { counts: {}, salla_status_counts: {}, orders: [{
+    order_number: order, status: "لم يُرسل", payment_method: "mada", retry_allowed: true,
+    failure_code: "qoyod_preflight_total_mismatch",
+  }] } });
+  api.post.mockResolvedValue({ data: { job: {
+    id: "held-prepaid-result", order_number: order, operation: "send_prepaid", status: "needs_review",
+    error: { code: "manual_job_outcome_unknown", message: "نتيجة محفوظة تحتاج مراجعة" },
+  } } });
+  const { container, root } = await renderRecoveryPage();
+  try {
+    await enablePrepaid(container);
+    const retry = container.querySelector(`[data-testid="qoyod-prepaid-retry-${order}"]`);
+    await act(async () => retry.click());
+    expect(container.querySelector(`[data-testid="qoyod-send-result-${order}"]`).textContent)
+      .toContain("manual_job_outcome_unknown");
+    expect(retry.disabled).toBe(true);
+    await act(async () => retry.click());
+    expect(api.post).toHaveBeenCalledTimes(1);
+    expect(window.sessionStorage.getItem(`qoyod-manual-job:${order}`))
+      .toBe(api.post.mock.calls[0][2].headers["Idempotency-Key"]);
+  } finally { await cleanup(container, root); }
+});
+
+test("prepaid amount retries stay outside bulk and exclude other held or ineligible orders", async () => {
+  const amountRefusal = {
+    status: "لم يُرسل", payment_method: "mada", retry_allowed: true,
+    failure_code: "qoyod_preflight_total_mismatch",
+  };
+  const eligible = [
+    { ...amountRefusal, order_number: "990080010" },
+    { ...amountRefusal, order_number: "990080011", status: "فشل", payment_method: "bank_transfer" },
+  ];
+  const excluded = [
+    { ...amountRefusal, order_number: "990080012", payment_method: "cod" },
+    { ...amountRefusal, order_number: "990080013", payment_method: "unknown" },
+    { ...amountRefusal, order_number: "990080014", failure_code: "qoyod_http_error" },
+    { ...amountRefusal, order_number: "990080015", failure_code: "reference_review_required" },
+    { ...amountRefusal, order_number: "990080016", status: "أُرسل" },
+    { ...amountRefusal, order_number: "990080017", status: "مكرر" },
+    { ...amountRefusal, order_number: "990080018", retry_allowed: false },
+    { ...amountRefusal, order_number: "990080019", provider_failure: { endpoint: "POST /invoices" } },
+  ];
+  const ordinary = { order_number: "990080020", status: "لم يُرسل", payment_method: "mada" };
+  api.get.mockResolvedValue({ data: { counts: {}, salla_status_counts: {},
+    orders: [...eligible, ...excluded, ordinary] } });
+  api.post.mockResolvedValue({ data: { job: {
+    id: "ordinary-prepaid-result", order_number: ordinary.order_number, operation: "send_prepaid",
+    status: "succeeded", result: { ok: true, invoice_id: "ordinary-synthetic-invoice" },
+  } } });
+  const { container, root } = await renderRecoveryPage();
+  try {
+    await enablePrepaid(container);
+    for (const { order_number: order } of eligible) {
+      expect(container.querySelector(`[data-testid="qoyod-prepaid-retry-${order}"]`)).not.toBeNull();
+      expect(container.querySelector(`[data-testid="qoyod-manual-send-${order}"]`)).toBeNull();
+    }
+    for (const { order_number: order } of excluded) {
+      expect(container.querySelector(`[data-testid="qoyod-prepaid-retry-${order}"]`)).toBeNull();
+      expect(container.querySelector(`[data-testid="qoyod-manual-send-${order}"]`)).toBeNull();
+      expect(container.querySelector(`[data-testid="qoyod-failed-retry-${order}"]`)).toBeNull();
+    }
+    await act(async () => container.querySelector('[data-testid="qoyod-recovery-toggle"]').click());
+    expect(container.querySelector('[data-testid="qoyod-recovery-selection-count"]').textContent)
+      .toContain("سيتم إرسال 1 طلب");
+    await act(async () => container.querySelector('[data-testid="qoyod-recovery-send"]').click());
+    expect(api.post).toHaveBeenCalledTimes(1);
+    expect(api.post.mock.calls[0][0]).toBe(`/integrations/qoyod/manual/send-prepaid/${ordinary.order_number}`);
   } finally { await cleanup(container, root); }
 });
 

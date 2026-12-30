@@ -47,13 +47,18 @@ function failure(detail) {
   return error;
 }
 
-function checkedJob(job, expectedId) {
+function checkedJob(job, expectedId, scope) {
   if (!job || typeof job.id !== "string" || !job.id
       || (expectedId && job.id !== expectedId)
       || !["queued", "running", "succeeded", "refused", "needs_review"].includes(job.status)
       || (job.status === "succeeded" && (!job.result || typeof job.result !== "object"))) {
     throw failure({ code: "manual_job_status_unavailable",
       message: "تعذّر التحقق من نتيجة المهمة. تابع نفس الطلب قبل أي إعادة إرسال." });
+  }
+  if (scope && (job.operation !== scope.operation
+      || String(job.order_number) !== String(scope.order))) {
+    throw failure({ code: "manual_job_scope_mismatch",
+      message: "المهمة المحفوظة تخص إجراءً أو طلبًا مختلفًا. راجع نتيجتها قبل أي إعادة إرسال." });
   }
   return job;
 }
@@ -68,6 +73,8 @@ export async function sendQoyodManualJob(order, {
 } = {}) {
   if (signal?.aborted) throw abortError();
   if (reviewReference && (!prepaidOnly || retry)) throw new Error("يلزم مسار مراجعة الدفع المسبق");
+  const scope = reviewReference ? { operation: "review_reference", order }
+    : prepaidOnly ? { operation: "send_prepaid", order } : undefined;
   let data;
   try {
     ({ data } = await api.post(
@@ -93,7 +100,7 @@ export async function sendQoyodManualJob(order, {
     clearKey(order);
     return data;
   }
-  let job = checkedJob(data?.job);
+  let job = checkedJob(data?.job, undefined, scope);
   const deadline = Date.now() + maxWaitMs;
   while (true) {
     if (signal?.aborted) throw abortError();
@@ -111,7 +118,7 @@ export async function sendQoyodManualJob(order, {
     try {
       const next = await api.get(`${BASE}/jobs/${encodeURIComponent(job.id)}`,
         { signal, timeout: 10000 });
-      job = checkedJob(next.data?.job, job.id);
+      job = checkedJob(next.data?.job, job.id, scope);
     } catch (error) {
       if (signal?.aborted) throw abortError();
       throw failure({ code: "manual_job_status_unavailable",
