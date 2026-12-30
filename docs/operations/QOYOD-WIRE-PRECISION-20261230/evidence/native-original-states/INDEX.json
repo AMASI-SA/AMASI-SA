@@ -1,0 +1,22 @@
+{
+  "format": "qoyod-native-proof-files-v1",
+  "archive_sha256": "39dbf1b8b030d37fc1b7561d5e42c99337434252b88b85d915f7f399a7b10fb0",
+  "files": [
+    {
+      "name": "source-a/state.json",
+      "sha256": "8dd1203be8cdb91fad4f5a54cf7c69215c05cacf8fb512122b75a172ae4f2de1"
+    },
+    {
+      "name": "source-a/original-status-before.json",
+      "sha256": "595219792dd54a38a8ace80a6a7fc33b928ea74f0dd1bdfac6a2b708dbe0dd1e"
+    },
+    {
+      "name": "intent-b/state.json",
+      "sha256": "22321192262c3e8c9610cac0c28ca3cdd96311f15373d5e200de2403b7dd9f0d"
+    },
+    {
+      "name": "intent-b/original-status-before.json",
+      "sha256": "595219792dd54a38a8ace80a6a7fc33b928ea74f0dd1bdfac6a2b708dbe0dd1e"
+    }
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "audit": "/app/.release-preserved/QOYOD-WIRE-2675-A1773-1gmox29v",
+  "finished_at": "2026-12-30T17:35:40.408460+00:00",
+  "frontend_artifact_tree_sha256": "c16f685b2b534d20c5ca8b657eabc79669860527ce75db06e0f3b7c1a6092f03",
+  "intent_sha256": "5110463232582f88f4e87f54f893f509ca01a67295facc5d684c0b6ccde75033",
+  "lease_created": false,
+  "log_sha256": "73fa3ebf60042c2397cfbd5cc874a63cb0c029936d80eabbc971bac1a5d55b99",
+  "phase": "complete",
+  "publish_performed": false,
+  "release_id": "rg5-968d1fb4529a1c39647d7b91c2a15cc30dd8f0883a884b8238c5989f2f90b483",
+  "repo": "/tmp/qoyod2675-source-2d68vxys/repo",
+  "source_base_git_sha": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
+  "source_git_sha": "1773c09ad309a419bccd38971ca4d4908485f438",
+  "source_only": true,
+  "started_at": "2026-12-30T17:34:18.227304+00:00",
+  "success": true
+}

@@ -1,5 +1,50 @@
 # Qoyod prelookup recovery — operational handoff
 
+## CURRENT: ORIGINAL native B rehearsal PASSED; one exact-B CI job remains
+
+Corrected native B rehearsal completed17:55:13.211745UTC, success=true. Actual
+outer Host Node24.19.0/Yarn1.22.22 used the ORIGINAL ordinary yarn build adapter,
+which used governed Node22.23.2/Yarn1.22.22 and passed original reviewed frontend
+and package-boundary verification, generated identity equality, sentinel removal,
+restored clean private Git state and generated-outputs-untracked checks.
+Audit /app/.release-preserved/QOYOD-WIRE-2675-Bd7f5-l226cjv7;
+native-intent-rehearsal.log SHA2562a7ae720695894c39e0465f9a007b6db196a109d5ca334949d099a070d5cad84.
+The first historical-host assertion stop remains documented below; it is not
+counted as a successful run. Source A1773 / B d7f595c and intent bytes unchanged.
+
+EXACT original A/B state.json and original-status-before.json files were exported
+as bytes and verified by SHA256, not reconstructed from summaries. They are now
+preserved under docs/operations/QOYOD-WIRE-PRECISION-20261230/evidence/native-original-states/
+with INDEX.json. Private transport archive SHA256
+39dbf1b8b030d37fc1b7561d5e42c99337434252b88b85d915f7f399a7b10fb0,
+four files,1655 compressed bytes. Full original logs remain at their native audit
+paths with recorded digests; full equivalent exact-B original CI adapter logs and
+artifacts are also remotely available. No financial/customer data is included.
+
+Latest exact-B CI:30 checks,23 success,6 conditional skips,1 in progress
+(Operational Balance Backend163451627538/run52804930872),0 failures. Both original
+host20/24 adapter/package/runtime-route jobs passed. Preserve source and wait for
+the last normal result. No source merge, new publication approval, lease or
+publish; no shared tracked /app edit. The PR body now describes immutable A/B
+and actual native evidence. Ask approval only after terminal exact-B checks.
+
+One fresh original read-only interruption preview on the new generation found
+ZERO eligible of257. No replay/unlock/financial admission followed. Confirmed new
+manual completions remain10,0 active task jobs; unknown/stopped outcomes held.
+
+Salla diagnosis now uses an EXISTING owner-authenticated GET /api/orders with
+anchored exact search and a bounded metadata projection. Source review confirmed
+read-only auth/policy/query and no resync. One saved g47 clock exactly matches a
+fresh provider history clock while the provider detail updated_at is older; this
+explains a version mismatch candidate, not proof to overwrite clocks or replay.
+Raw/history types and complete commercial/physical invariants still require a
+separate carefully tested repair. Do not promote history timestamps into raw or
+weaken stale/component/stock fences. The component fingerprint alone omits money.
+Production .env candidate was separately tested read-only against the newly
+succeeded live job: absent/standalone/non-Atlas, so it is explicitly NOT live
+Production evidence. No diagnostic DB write or usable production credential was
+obtained. The official connection display is masked and clipboard was empty.
+
 ## Native B first attempt stopped before build; actual Host Node24 recorded
 
 First isolated B helper launched through own Terminal2 at17:49:48UTC, pid73887,
