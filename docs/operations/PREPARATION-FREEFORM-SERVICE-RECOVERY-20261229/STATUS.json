@@ -54,7 +54,15 @@
     "state": "Owner completed original matching verification3/inactive; Root accepted original files/hashes without repeating. Fresh actual App status inactive. Prior UI wording remains Deployment finished.",
     "foreign_lease": "Coordination data only; never use or clear another owner's lease"
   },
-  "native_state": "Existing isolated AVD cold-started without wipe/reinstall/data clear. Normal Android user unlock completed, original installed package101/1.0.86 launched, authenticated session restored. Reviewed stage shows persisted same-file resume and previous-file verification controls at the same bounds as before. No pending-request replay, replacement key, new file or assignment verification. Keep until own verified production release; verify original payload/receipt then.",
+  "native_state": {
+    "pending_original_attempt_retained": true,
+    "authenticated": true,
+    "screen": "Reviewed stage2, same-file resume and previous-file check visible",
+    "original_order": "309296347",
+    "assignment_target": "نبيل",
+    "resubmitted": false,
+    "xml": "D:/codex-evidence/mezan-preparation-309296347-20261229/r4/native-reviewed2662-20261230.xml"
+  },
   "authorization": "Original user explicitly authorized fix, merge and publish; authorization persists. No additional publication permission required after gates and handoff.",
   "release_order": [
     "Qoyod stopped per current user; no separate running-Qoyod window hold",
@@ -76,7 +84,7 @@
     "Resolve only owned temporary space, preserve unrelated App files and all pending native request data.",
     "Accept original native309296347 same-token/Nabil only after current deployment has explicit newer platform success and original verify3/inactive. Then deliver finance window."
   ],
-  "updated_at": "2026-12-30 00:53:50 UTC",
+  "updated_at": "2026-12-30 00:58:11 UTC",
   "status_only": true,
   "deployment_forbidden": true,
   "source_branch": "codex/preparation-service-release-r4-20261230",
@@ -358,7 +366,22 @@
     },
     "preserved_outputs": "/app/.release-preserved/PREPARATION-2659-R4-5833fe67",
     "staging_completed": false,
-    "retirement_attempt": "Safety assertion stopped before any cleanup because foreign lease active. Owned clone and all outputs remain preserved."
+    "retirement_attempt": "Safety assertion stopped before any cleanup because foreign lease active. Owned clone and all outputs remain preserved.",
+    "owned_clone_retirement": {
+      "completed": true,
+      "removed_path": "/tmp/preparation-2659-r4-arqg5e2o/repo",
+      "preserved_output_path": "/tmp/preparation-2659-r4-retained-5833fe67",
+      "original_receipt": "/tmp/preparation-2659-r4-retained-5833fe67/retirement-receipt.json",
+      "recorded_at": "2026-12-30T00:56:32.483069+00:00",
+      "filesystem_measured": "/tmp",
+      "free_before": 269646893056,
+      "free_after": 269961457664,
+      "App_writes": false,
+      "lease_changed": false,
+      "proof_sha256": "9a54243a0a7694aad1e95b5b87e8155e26be3feb2f7efda8de934f87058249c3",
+      "identity_sha256": "67c7310c154584b381696b7c0e73854efc5f3a19a3450ae0bf6342a92f81a709",
+      "note": "Temporary clone cleanup does not prove free space on separate /app filesystem."
+    }
   },
   "intervening_production2662": {
     "url": "https://github.com/AMASI-SA/AMASI-SA/pull/2662",
