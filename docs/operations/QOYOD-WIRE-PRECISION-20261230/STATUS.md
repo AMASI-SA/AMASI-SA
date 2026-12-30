@@ -1,4 +1,58 @@
-# Qoyod wire-precision rounding repair — local verification complete, CI pending
+# Qoyod wire precision — source refreshed on canonical #2676
+
+## Current source contract
+
+Task branch: codex/qoyod-wire-on-2676-20261230. Canonical base J is
+b3a5442b1bd5c7b1804ec22ac197799713f613d9 (#2676), whose source is
+f9692b84bb58ff75313a6bef872c5b0fd34efc13 and intent-only B is
+e4b5411dbf5ec36a3d654e0cfef5071582074eed. ALL courier financial changes and
+that exact prior intent are preserved. This is source work, not a deployment.
+
+The earlier immutable candidate remains recoverable in Draft #2675:
+A1773c09ad309a419bccd38971ca4d4908485f438 / B d7f595cd46064027914a5b1c0397b37dc5cd27a1,
+based on84ca1dd. It passed24 exact-B checks with6 conditional skips and ORIGINAL
+native A/B builds, but fresh Production advanced through #2676 before approval.
+Its intent now conflicts. Do not deploy it, rewrite frozen ancestry, or reuse
+that identity/approval. Original proof bytes remain in the separate Ops branch.
+
+This NEW branch starts at exact J b3a5442 and transfers ONLY the three reviewed
+math SOURCE commits, retaining their original references. No old intent commit
+is transferred. Git proves J..HEAD has no intent-file edit and J/HEAD intent
+bytes are identical. Runtime, synthetic tests and focused CI Git blobs match
+the prior reviewed source exactly. The financial update did not change the
+Qoyod manual domain. Refresh this document before freezing the new source.
+
+The arithmetic contract below is unchanged: existing final inclusive0.01 gate,
+15% VAT, original source amounts/quantities/line count/gifts and separate
+shipping/COD remain authoritative. No Salla/component/stock or unrelated policy
+change is included. Per-line ranking is a heuristic; document preflight remains
+the final authority. Arithmetic success does not rearm held/unknown jobs.
+
+Prior verification is historical. Freshly on THIS base, the same focused and
+neighboring suites passed29 cases in7.40s, exit0, using a disposable process-only
+key and invalid provider base; no live provider requests or business writes.
+The committed head after this record is the new immutable source A; its exact
+SHA belongs in the PR/Ops handoff rather than a self-referential source file.
+Preserve it remotely and open a NEW Draft PR. Rebuild and freeze a NEW candidate
+intent, then complete intent-only B and exact-head/native gates. Do not change
+or rebase this source after freezing it. Old24 checks are not new-base evidence.
+
+Windows checkout CRLF differs from Git LF; an initial post-transfer file-byte
+assertion stopped on that representation difference. Authoritative Git blob and
+full-history checks pass; no intent content or permissions were altered. Full
+original candidate validation still belongs in Linux.
+
+No publication approval, Main merge, shared tracked /app edit, lease or publish
+exists for this refreshed source. Honor the current #2676 publisher and original
+completion proof/inactive guard. Do not clear or reuse its lease. A new exact
+candidate requires separate publication authorization and original gates.
+
+Confirmed manual results remain10 from the separate authorized operational task;
+private financial/customer identifiers remain outside GitHub. Unknown/stopped
+outcomes stay held. Salla diagnosis is isolated and has changed no source clocks,
+stock, lifecycle or these math files.
+
+## Archived prior-base source record — superseded for publication
 
 ## Change contract
 
