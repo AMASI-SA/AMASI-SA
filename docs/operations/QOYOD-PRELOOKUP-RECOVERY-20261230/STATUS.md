@@ -1,6 +1,42 @@
 # Qoyod prelookup recovery — operational handoff
 
-## CURRENT exactB34294; sourceA required4/4 passed; nativeB next
+## CURRENT nativeB PASS/exported; B required4/4 and Host20/24 PASS
+
+Exact B=34294eed805530bfb05244820fb753560d5edc6b, A=c3db67b1939a184a15f46f97b6ef35de9d3a137b,
+J=d80b525496f3aa34f2ac17969e793df43538080e; RG0022186892a7d15d0baca2435a7dd618a4e36b09bfa07380d27d02ae6e460ed6.
+Native original unmodified adapter PASSED exit0 at23:41:03.064226UTC, after
+starting23:39:59.371492UTC. Audit /app/.release-preserved/QOYOD-2692-B34294-6h1mu_sx,
+PID45969 completed; isolated clone /tmp/qoyod-2692-B-clean-4i47to7z/repo. No parent
+timeout. Full intent/RG/source and tracked-clean assertions passed. Original
+before/after guard inactive; shared HEAD remained d80. Only owned audit files
+were added under .release-preserved; no tracked shared source or live writes.
+
+All six original files were ZIP-downloaded using the Code Server file Download
+UI and copied outside Emergent to private candidate-2692-Ac3db/native-B-original.
+Archive NATIVE-B34294-ORIGINAL.zip71028B SHA256
+049131adbd8b1f567400b0a1797f7d67cb67869894bddab8f36b555140901ee7;
+original adapter log222644B SHA256
+d3384fc38a896c6eccdf191254161e07162a78d58bef7767e0de25d5895e3273;
+original state SHA256720b2eb1f428906be03ca431ffa85632f5769cd60b2bdd510f2077efca3da3bd.
+Root verified ZIP members, all exported hashes, helper hash, original state and
+both original status JSON bodies. Original native package-boundary proof equals
+both actual CI Host20/24 proofs: Frontend1902 files, Backend1774, exact identity,
+JSON build-meta and isolated runtime/Backend health checks. No platform snapshot
+or persistent-worker capability is inferred from these candidate rehearsals.
+
+Exact-B required4/4 and both actual clean-clone adapter Host20/24 jobs succeeded
+in readiness52863203914. SecurityGate52863203911/job163649696529 again passed
+518 suites/6051 cases and audit404 dependencies/all severities0/ExceptionsNONE;
+original log SHA2566ef4f507969c21cf26a76f6ac5e5566f58e062edc5a8be2ca037f07dc5362c0e.
+OperationalBalance Backend, isolated-Mongo Stock/G47 and CodeQL were still
+running at the latest observation; do not mark them green or waive their cases.
+Supplemental Windows limits remain documented below. Independent original-
+runtime evidence review is in progress. No current2692 publication approval,
+Main merge, lease, deployment, financial send or new manual receipt exists.
+Next: finish original remaining jobs/evidence review, recheck Main/status, then
+request separate approval of this exactB before any prepare/publish.
+
+## PRIOR exactB34294 checkpoint before original native rehearsal
 
 Frozen intent-only B=34294eed805530bfb05244820fb753560d5edc6b, direct parent
 A=c3db67b1939a184a15f46f97b6ef35de9d3a137b, baseJ=d80b525496f3aa34f2ac17969e793df43538080e.
