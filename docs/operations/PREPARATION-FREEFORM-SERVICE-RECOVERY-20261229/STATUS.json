@@ -9,7 +9,7 @@
     "9daedc63ae8f112c5884a1b3140ab7c031259ce2",
     "37b02fd5abe635136506a219dcca1439600309de"
   ],
-  "state": "Independent2662 publication in progress carries preparation2659; foreign lease paid-ready-2662 protected. Historical R4 not published. Await original success/verify3/inactive before same-token native acceptance.",
+  "state": "2662 current buildb264b44 now has newer green Deployment finished03:57 UI; awaiting original verify3/inactive. Same native request retained; no duplicate publication or business resubmission.",
   "scope": "Resolve option-level free-form customization services, confirmed-abort assignment rejection and authoritative empty original snapshots; preserve all2657 stock logic",
   "changed_files": [
     ".github/workflows/review-completion-resumable.yml",
@@ -84,7 +84,7 @@
     "Resolve only owned temporary space, preserve unrelated App files and all pending native request data.",
     "Accept original native309296347 same-token/Nabil only after current deployment has explicit newer platform success and original verify3/inactive. Then deliver finance window."
   ],
-  "updated_at": "2026-12-30 00:58:11 UTC",
+  "updated_at": "2026-12-30 01:02:38 UTC",
   "status_only": true,
   "deployment_forbidden": true,
   "source_branch": "codex/preparation-service-release-r4-20261230",
@@ -261,12 +261,15 @@
     "foreign_lease_protection_unchanged": true
   },
   "current_platform_observation": {
-    "observed": "Deployment Started",
-    "time_displayed": "Dec30 03:44AM",
-    "publishing": true,
-    "previous_publish": 100,
+    "observed_verbatim": "Deployment finished",
+    "visible_colour": "green",
+    "time_displayed": "Dec30 03:57AM",
+    "current_build": "b264b44",
     "previous_build": "71dfca1",
-    "success": false
+    "displayed_publish_label": 100,
+    "previous_displayed_publish_label_before": 100,
+    "note": "UI counter reused100; build changed. No literal Deployment Succeeded text claimed.",
+    "original_verification_pending": true
   },
   "verification_takeover": {
     "state": "Moot: existing owner completed original verification and automatic closure before any Root transfer or repeat verification. User approval was not received and is not assumed.",
