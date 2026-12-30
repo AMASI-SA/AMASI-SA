@@ -1,11 +1,12 @@
 """Historical fee review must preserve independently recorded account cash."""
 from copy import deepcopy
+from decimal import Decimal
 
 import pytest
 
 from operational_balance_engine import reconcile
 from operational_balance_sources import collect_sources
-from operational_balance_store import STATES, read
+from operational_balance_store import STATES, initial, read
 from operational_historical_shipping_service import preview as historical_preview
 from operational_historical_shipping_fee import review as historical_review
 from operational_driver_adoption_service import _proposal
@@ -168,5 +169,113 @@ def test_public_historical_fee_preview_distinguishes_account_cash_from_a_paid_de
         assert proposal['candidate']['amount'] == '10.00'
         assert proposal['payouts'][0]['settlement_scope'] == 'account'
         assert proposal['payouts'][0]['allocations'] == []
+        assert await read(db, 'owner') == before
+    run(scenario)
+
+
+def balance_credit(driver='synthetic-driver', **patch):
+    return {'id': 'synthetic-prior-balance', 'party_type': 'store_driver', 'party_id': driver,
+        'kind': 'correction', 'currency': 'SAR', 'direction': 'outgoing', 'amount': '35.00',
+        'allocations': [], 'actual_fee_amount': '0.00', 'bank_id': None, 'bank_kind': None,
+        'note': 'Owner documented an older credit balance before this reporting period',
+        'reference': 'SYNTH-PRIOR-BALANCE', 'occurred_at': OBSERVED, **patch}
+
+
+def test_original_assignment_preview_reviews_a_documented_balance_credit_without_calling_it_a_payout(monkeypatch):
+    import operational_driver_adoption_service as service
+    from test_operational_balance_driver_original_assignment_adoption import assigned_fixture
+    from test_operational_balance_sources import HardBoundaryDB
+    monkeypatch.setattr(service, 'now', lambda: OBSERVED)
+
+    async def scenario(db):
+        state, data, _, driver, _ = assigned_fixture()
+        state = {**initial('owner'), **state}
+        state['movements'] = [balance_credit(driver['id']), payment(party_id=driver['id'],
+            bank_id='bank', amount='15.00', occurred_at=OBSERVED)]
+        state = reconcile(state, await collect_sources(HardBoundaryDB(data), 'owner',
+            state['started_at'], OBSERVED, operational_state=state), OBSERVED)
+        for name, rows in data.items():
+            if rows:
+                await db[name].insert_many(deepcopy(rows))
+        await db[STATES].insert_one(state)
+        before = await read(db, 'owner')
+        async with client_for(db) as client:
+            response = await client.post(BASE + '/preview', json={**body(), 'adoption_kind': 'existing_assignment'})
+            assert response.status_code == 200, response.text
+            proposal = response.json()
+            assert proposal['can_confirm'], proposal['issues']
+            assert proposal['fee_total'] == '20.00'
+            assert [(r['id'], r['amount'], r['direction'], r['kind']) for r in proposal['openings']] == [
+                ('synthetic-prior-balance', '35.00', 'for_party', 'correction')]
+            assert proposal['openings'][0]['note'] == state['movements'][0]['note']
+            assert [r['id'] for r in proposal['payouts']] == ['synthetic-account-payment']
+            assert await read(db, 'owner') == before
+            saved = await client.post(BASE + '/confirm', json={**body(), 'adoption_kind': 'existing_assignment',
+                'expected_preview_hash': proposal['preview_hash'], 'request_id': 'gross-fee-after-prior-balance',
+                'evidence_ref': 'owner matched old balance and independent cash; this fee was not included',
+                'confirm_delivery_fee_and_previous_payments': True})
+            assert saved.status_code == 200, saved.text
+        approved = await read(db, 'owner')
+        result = reconcile(approved, await collect_sources(db, 'owner', approved['started_at'],
+            LATER, operational_state=approved), LATER)
+        assert result['engine']['obligations']['shipping:100:base_shipping']['confirmed'] == '20.00'
+        assert result['movements'] == before['movements']
+        assert result['openings'] == before['openings']
+        assert await db.general_ledger.count_documents({}) == 0
+        from operational_balance_service import report
+        party = next(row for row in report(result)['parties']
+            if row['party_type'] == 'store_driver' and row['party_id'] == driver['id'])
+        # Existing balance credit35 - actual account payment15 + new gross fee20.
+        assert Decimal(party['outstanding_payable']) - Decimal(party['outstanding_receivable']) == 40
+    run(scenario)
+
+
+@pytest.mark.parametrize('patch', [
+    {'kind': 'payment'}, {'kind': 'adjustment'}, {'note': ''}, {'note': '   '},
+    {'bank_id': 'bank'}, {'bank_kind': 'bank'}, {'bank_amount': '35.00'},
+    {'bank_currency': 'SAR'}, {'bank_fee_amount': '1.00'},
+    {'order_id': '100'}, {'order_number': '10'}, {'assignment_id': 'assignment'},
+    {'shipment_id': 'shipment'}, {'waybill': 'waybill'}, {'obligation_id': 'shipping:100'},
+    {'ledger_txn_group_id': 'posted'}, {'accounting_operation_id': 'posted'},
+    {'reverse_of': 'previous'}, {'settlement_scope': 'account'},
+    {'amount': True}, {'amount': '0.00'}, {'amount': '-1.00'}, {'amount': '1.001'},
+    {'actual_fee_amount': '1.00'},
+    {'allocations': [{'obligation_id': 'unmatched', 'amount': '35.00'}]},
+])
+def test_cash_claims_or_undocumented_corrections_cannot_be_mislabeled_as_prior_balance(patch):
+    state, _, source, driver = fixture()
+    state['movements'] = [balance_credit(driver['id'], **patch)]
+    original = deepcopy(state)
+    proposal, _ = _proposal(state, [source], [driver], [], [], [], body(), 'owner', 'owner', OBSERVED)
+    assert not proposal['can_confirm']
+    assert proposal['openings'] == []
+    assert proposal['issues'][0]['code'] == 'driver_adoption_prior_payout_review_required'
+    assert state == original
+
+
+@pytest.mark.parametrize('patch', [{'amount': '36.00'}, {'note': 'a different owner balance basis'},
+    {'reference': 'different-source-reference'}, {'occurred_at': LATER}])
+def test_prior_balance_review_fingerprint_covers_the_full_original_owner_context(patch):
+    state, _, source, driver = fixture()
+    credit = balance_credit(driver['id'])
+    state['movements'] = [credit]
+    before, _ = _proposal(state, [source], [driver], [], [], [], body(), 'owner', 'owner', OBSERVED)
+    assert before['can_confirm']
+    credit.update(patch)
+    after, _ = _proposal(state, [source], [driver], [], [], [], body(), 'owner', 'owner', OBSERVED)
+    assert after['preview_hash'] != before['preview_hash']
+
+
+def test_historical_preview_keeps_a_documented_balance_credit_in_owner_review():
+    from test_operational_balance_delivery_cutover import NOW
+    async def scenario(db):
+        state = await prepare(db, 'store_driver')
+        state['movements'] = [balance_credit('driver', occurred_at=NOW)]
+        await db[STATES].replace_one({'_id': state['_id']}, state)
+        before = await read(db, 'owner')
+        proposal = await historical_preview(db, 'owner', 'owner', '10', clock=NOW)
+        assert proposal['can_approve'], proposal['issues']
+        assert proposal['openings'][-1]['kind'] == 'correction'
+        assert proposal['payouts'] == []
         assert await read(db, 'owner') == before
     run(scenario)

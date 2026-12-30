@@ -37,6 +37,18 @@ beforeEach(() => {
 });
 afterEach(async () => { await act(async () => root.unmount()); host.remove(); jest.resetAllMocks(); delete document.visibilityState; });
 
+test('an older noncash balance credit is disclosed with its note before fee consent', async () => {
+    api.previewDriverAdoption.mockResolvedValue({...proposal(), openings: [{id: 'old-balance', kind: 'correction',
+        amount: '35.00', currency: 'SAR', direction: 'for_party', note: 'رصيد قديم مستقل عن أجرة هذه التوصيلة',
+        reference: 'SYNTH-OLDER-BALANCE'}]});
+    await render(); await select(); await click('معاينة التوصيلات');
+    expect(host.textContent).toContain('تسوية رصيد موثقة');
+    expect(host.textContent).toContain('رصيد قديم مستقل عن أجرة هذه التوصيلة');
+    expect(host.textContent).toContain('SYNTH-OLDER-BALANCE');
+    expect(button('حفظ اعتماد').disabled).toBe(true);
+    expect(api.confirmDriverAdoption).not.toHaveBeenCalled();
+});
+
 test('explicit owner review saves only the displayed driver fee and retains the request identity after an unknown result', async () => {
     await render(); expect(api.entities).not.toHaveBeenCalled(); expect(api.previewDriverAdoption).not.toHaveBeenCalled();
     await select(); await click('معاينة التوصيلات');

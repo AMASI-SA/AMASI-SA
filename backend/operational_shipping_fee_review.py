@@ -114,6 +114,32 @@ def payout_review_context(movement):
     return result
 
 
+def prior_balance_credit_context(movement):
+    """Review a native noncash credit as prior balance, never as a fee payout.
+
+    The canonical correction writer requires a note and forbids banks and
+    allocations. It changes the party balance in the opposite direction to a
+    payment. This does not decide whether a candidate fee was already included:
+    the owner must still review and confirm the unchanged full context.
+    """
+    try:
+        if (movement.get('party_type') != 'store_driver' or movement.get('kind') != 'correction'
+                or movement.get('direction') != 'outgoing' or movement.get('currency') != 'SAR'
+                or movement.get('allocations') != [] or movement.get('settlement_scope') is not None
+                or not isinstance(movement.get('id'), str) or not movement['id'].strip()
+                or not isinstance(movement.get('note'), str) or not movement['note'].strip()
+                or amount(movement.get('amount')) <= 0 or amount(movement.get('actual_fee_amount', 0)) != 0
+                or any(movement.get(key) for key in ('bank_id', 'bank_kind', 'bank_amount',
+                    'bank_currency', 'bank_fee_amount', 'order_id', 'order_number', 'shipment_id',
+                    'waybill', 'assignment_id', 'obligation_id', 'ledger_txn_group_id',
+                    'accounting_operation_id', 'reverse_of'))):
+            return None
+    except (ValueError, TypeError, ArithmeticError):
+        return None
+    return {**{key: deepcopy(movement.get(key)) for key in ('id', 'name', 'amount', 'currency',
+        'kind', 'note', 'reference', 'occurred_at')}, 'direction': 'for_party'}
+
+
 class DriverEarnings:
     def __init__(self, data, owner, state, start, as_of, *, admitted_settlements=()):
         self.owner, self.start, self.as_of = owner, start, as_of

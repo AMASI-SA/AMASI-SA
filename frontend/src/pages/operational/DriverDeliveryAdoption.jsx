@@ -153,7 +153,10 @@ export default function DriverDeliveryAdoption({ sessionScope }) {
                     <ul>{result.cash_items.map(item => <li key={item.order_id}>تحصيل الطلب {item.order_number} · {item.amount} ريال · {item.state === 'available' ? 'للاعتماد' : 'اعتماد محفوظ سابقًا'}</li>)}</ul>
                 </div>}
                 <ul>{result.items.map(item => <li key={item.order_id}>الطلب {item.order_number} · {item.amount} ريال · {item.state === 'available' ? 'مؤهل للاعتماد' : 'اعتماد محفوظ سابقًا'}</li>)}</ul>
-                <p>افتتاحات الموصل:</p><ul>{result.openings?.map(row => <li key={row.id}>{row.amount} {row.currency} · {row.direction === 'for_party' ? 'له' : 'عليه'}</li>)}</ul>
+                <p>الافتتاحات وتسويات الرصيد السابقة:</p><ul>{result.openings?.map(row => <li key={row.id}>
+                    {row.kind === 'correction' && 'تسوية رصيد موثقة · '}{row.amount} {row.currency} · {row.direction === 'for_party' ? 'له' : 'عليه'}
+                    {row.kind === 'correction' && <p>{row.note}{row.reference && ` · ${row.reference}`}</p>}
+                </li>)}</ul>
                 <p>السدادات السابقة:</p><ul>{result.payouts?.map(row => <li key={row.id}>{row.amount} {row.currency}</li>)}</ul>
                 {result.issues.map((issue, index) => <p role="alert" key={index}>الطلب {issue.order_number}: {issue.message}</p>)}
                 {result.can_confirm && <>

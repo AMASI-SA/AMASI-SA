@@ -11,7 +11,7 @@ from decimal import Decimal
 from operational_balance_store import digest
 from operational_delivery_evidence import _instant
 from operational_financial_activity_runtime import checked_rows, preparation_checkpoint
-from operational_shipping_fee_review import payout_review_context
+from operational_shipping_fee_review import payout_review_context, prior_balance_credit_context
 
 MARKER = 'completed_shipping_admission'
 APPROVALS = 'completed_shipping_fee_approvals'
@@ -131,6 +131,10 @@ class CompletionReviewIndex:
             if row.get('direction') != 'outgoing':
                 continue
             party = tuple(row.get(k) for k in ('party_type', 'party_id', 'currency'))
+            credit = prior_balance_credit_context(row)
+            if credit is not None:
+                self.openings[party].append(credit)
+                continue
             self.payouts[party].append(payout_review_context(row))
             if row.get('party_type') == 'courier':
                 for field in ('order_id', 'order_number'):
