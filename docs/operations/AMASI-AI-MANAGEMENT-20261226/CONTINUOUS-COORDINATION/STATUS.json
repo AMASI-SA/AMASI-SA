@@ -1,6 +1,6 @@
 {
-  "state": "FINANCIAL_B201F_DRAFT2672_PUSHED_FIRST_B_CI_RUNNING_NEXT27_INERT_WIP_PRESERVED",
-  "checkpoint_record": "CHECKPOINT-62.json",
+  "state": "FINANCIAL_A306_DRAFT2682_PUSHED_STREAM_BOUNDARIES_ADOPTED_NEXT_HUNKS_PREPARING",
+  "checkpoint_record": "CHECKPOINT-63.json",
   "financial_Source": "12a27ff828a1a18f807b3543d8f7135409ae1182",
   "Draft_PR": 2660,
   "Source_CI": "30_ORIGINAL_WORKFLOW_SUCCESS_QUALIFIED",
@@ -9,8 +9,8 @@
   "intent_B": null,
   "publication_authority": false,
   "production_changed": false,
-  "next_safe_action": "Collect first literal B201f current CI and reviewed=true Host20/24 raw generated/package evidence; keep actual conditional skips and merge equivalence distinct. Independently rederive complete build/package manifests and candidate equality. Keep Draft2672 unmerged, no shared Host/lease/publication until fresh original inactive status, actual Code rehearsal and exact-version owner authority. Code502 and localNTFS refusal stay explicit. Review the inert next27 CI successor, reconcile it to final current financialMain before any Source materialization/newCI; never apply oldB ancestry or reuse old release identity.",
-  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-62.json",
+  "next_safe_action": "Collect first exact A306 current-source workflows/checks/logs/XML and candidate; retain conditional skips, first failures and literal vs merge-equivalent checkout. New Gateway capture must expose actual current case identities, not native21. Independently review candidate source bodies/critical hashes/canonical identity and original loader provenance before a new intent-onlyB. Keep Draft2682 unmerged and old2672 unchanged. Review the parallel sources/marketing hunk proposals plus AMI/scope contracts against final current Main, preserve financial20/current stock/Qoyod and inert next27 originals. Actual Code rehearsal needs fresh original inactive guard; publication needs exact-version owner approval and original deployment proof. If Main advances, reconcile before freeze/release; never retag or import oldB ancestry.",
+  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-63.json",
   "followups_run": 52634608959,
   "financial_source_CI_started": true,
   "financial_Draft_PR": 2664,
@@ -23,5 +23,5 @@
   "financial_B_CI_terminal": true,
   "financial_B_CI_success": true,
   "financial_window_started": false,
-  "communication_policy": "Owner instruction preserved: no routine messages or polling of other user-owned chats. Internal agents work in parallel; contact others only for necessary dependency or real release collision."
+  "communication_policy": "No routine messages or polling of other user-owned chats. This work uses GitHub and internal agents. Necessary dependency coordination remains within existing authorization."
 }

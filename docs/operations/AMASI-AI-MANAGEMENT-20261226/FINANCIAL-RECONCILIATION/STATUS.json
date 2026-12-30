@@ -1,5 +1,5 @@
 {
-  "state": "FINANCIAL_B201F_DRAFT2672_PUSHED_FIRST_B_CI_RUNNING_NEXT27_INERT_WIP_PRESERVED",
+  "state": "FINANCIAL_A306_DRAFT2682_PUSHED_STREAM_BOUNDARIES_ADOPTED_NEXT_HUNKS_PREPARING",
   "checkpoint_record": "CHECKPOINT-43.json",
   "historical_financial_source": "e738f0fed439050f85750f76e559ddfb2b699ee1",
   "historical_source_base": "b9bfa7fe59b3aef714523aa34c76eb2811aac19a",
@@ -35,10 +35,10 @@
     "source": "f166a1adb13d8ae2c99cf3ce4be5342a8fe95266",
     "no_release_authority": true
   },
-  "next_safe_action": "Collect first literal B201f current CI and reviewed=true Host20/24 raw generated/package evidence; keep actual conditional skips and merge equivalence distinct. Independently rederive complete build/package manifests and candidate equality. Keep Draft2672 unmerged, no shared Host/lease/publication until fresh original inactive status, actual Code rehearsal and exact-version owner authority. Code502 and localNTFS refusal stay explicit. Review the inert next27 CI successor, reconcile it to final current financialMain before any Source materialization/newCI; never apply oldB ancestry or reuse old release identity.",
+  "next_safe_action": "Collect first exact A306 current-source workflows/checks/logs/XML and candidate; retain conditional skips, first failures and literal vs merge-equivalent checkout. New Gateway capture must expose actual current case identities, not native21. Independently review candidate source bodies/critical hashes/canonical identity and original loader provenance before a new intent-onlyB. Keep Draft2682 unmerged and old2672 unchanged. Review the parallel sources/marketing hunk proposals plus AMI/scope contracts against final current Main, preserve financial20/current stock/Qoyod and inert next27 originals. Actual Code rehearsal needs fresh original inactive guard; publication needs exact-version owner approval and original deployment proof. If Main advances, reconcile before freeze/release; never retag or import oldB ancestry.",
   "production_changed": false,
   "pinned_J6_static_input_acceptance": "FINANCIAL-RECONCILIATION/J6-INPUT-ACCEPTANCE-01.json",
-  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-62.json",
+  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-63.json",
   "current_financial_Source": {
     "source_A": "12a27ff828a1a18f807b3543d8f7135409ae1182",
     "source_tree": "677f6afc4d9292456e4abcb1b2da17b6bdc57233",
@@ -925,29 +925,30 @@
     "source_or_lease_changed": false
   },
   "current_financial_release": {
-    "Source_A": "88ea6d54a2b1596f84823145027c92ca2d1f6043",
-    "base_Main": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
-    "B": "201f5d30fae71c151e70c572bfac6281aaa24d49",
-    "B_tree": "9067995ecb0c93c3b6643d1fd706921f49db630a",
-    "B_backend": "80c8836a1275af0c39f72c068de13dfa5ce6020f",
-    "sole_parent": "88ea6d54a2b1596f84823145027c92ca2d1f6043",
-    "financial_source_branch": "codex/amasi-finance-release-84c-20261230",
-    "intent_record": [
+    "Source_A": "a306381caf39d9734948a8c4c49343c5e25c5ebb",
+    "base_Main": "b3a5442b1bd5c7b1804ec22ac197799713f613d9",
+    "tree": "84586263115241cc49bbafbd1286193742504f17",
+    "backend": "0b6509b1588349252beef911ab740756294976a4",
+    "branch": "codex/amasi-finance-release-b3a-20261230",
+    "pushed": true,
+    "Draft_PR": 2682,
+    "PR_url": "https://github.com/AMASI-SA/AMASI-SA/pull/2682",
+    "draft": true,
+    "merged": false,
+    "changed_Source_paths": 20,
+    "whole_records": 7742,
+    "other_current_Main_records_exact": 7722,
+    "current_inherited_intent_record": [
       "100644",
       "blob",
-      "fdd1b5e6da83b2c98f636d7db58b2b91e29bb3d1"
+      "905f3f4f6b2c947cfeeb15c5e997dbebdb967439"
     ],
-    "intent_bytes": 1798854,
-    "intent_sha256": "26f1df1aa007f72f848317b5d519d0ec12f0fc453440379e980e2e3c1c706d3f",
-    "release_id": "rg5-d379c5dcf259024f056e87a33531fe3c5fef69ef68377c0c77bb6645a26ed6ac",
-    "whole_B_records": 7730,
-    "other_A_records_exact": 7729,
-    "pushed": true,
-    "Draft_PR": 2672,
-    "PR_url": "https://github.com/AMASI-SA/AMASI-SA/pull/2672",
-    "Draft": true,
-    "merged": false,
-    "current_B_CI": "RUNNING_NOT_ACCEPTED",
+    "inherited_intent_describes_A306": false,
+    "new_B": null,
+    "new_candidate": null,
+    "new_release_identity": null,
+    "first_current_Source_CI": "PR_CREATED_COLLECTION_PENDING_NOT_ACCEPTED",
+    "current_base_matches_checkpoint_Main": true,
     "actual_shared_Code_rehearsal": false,
     "publication_authority": false
   },
@@ -967,15 +968,59 @@
     "Scope": "Source/Candidate acceptance for intent-onlyB, not current B/release/production."
   },
   "first_B_CI": {
-    "collector_reported_PR_workflows": 26,
-    "TikTok_Creator_Release_Candidate": "ORIGINAL_SKIPPED",
-    "push_runs": 0,
-    "Readiness": 52801718619,
-    "G47": 52801719173,
-    "AMI": 52801718813,
-    "Balance": 52801718826,
-    "terminal_acceptance": false,
-    "provisional_merge": "f8e0e1951fb04d81cd13ed818ccc0a84e07490fa",
-    "merge_equivalence": "PENDING current collector data, not assumed"
-  }
+    "state": "HISTORICAL_B201F_TERMINAL_NOT_CURRENT_SOURCE_ACCEPTANCE",
+    "Source_A": "88ea6d54a2b1596f84823145027c92ca2d1f6043",
+    "B": "201f5d30fae71c151e70c572bfac6281aaa24d49",
+    "base_Main": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
+    "Draft_PR": 2672,
+    "first_B_workflows": {
+      "success": 25,
+      "original_skipped": 1
+    },
+    "first_B_jobs": {
+      "success": 51,
+      "conditional_skipped": 6
+    },
+    "first_B_checks": {
+      "success": 52,
+      "conditional_skipped": 6
+    },
+    "original_checkout_logs": {
+      "literal_B": 33,
+      "tree_equal_merge": 18
+    },
+    "XML_files": 25,
+    "all_retained_XML_FES": "0; original header/subtest/named-node scopes kept distinct",
+    "Host20_24": "Both current B original clean-clone/Gitless/package/route steps passed; four ZIPs and both generated TAR/body maps retained; source maps/package digests independently rederived; Root opened raw generated originals.",
+    "Host_limits": "Actual Emergent snapshot order/runtime/native/production unproved; no full isolated-package body archive or independently serialized raw HTTP for every probe. Local NTFS0666 refusal stays separate from original Linux loader success.",
+    "release_context": "Main advanced via2676; old CI merge tree belongs to84ca, not b3a or A306. OldA/B refs/intent remain immutable; no merge/release approval transferred."
+  },
+  "historical_B201f_terminal": {
+    "Source_A": "88ea6d54a2b1596f84823145027c92ca2d1f6043",
+    "B": "201f5d30fae71c151e70c572bfac6281aaa24d49",
+    "base_Main": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
+    "Draft_PR": 2672,
+    "first_B_workflows": {
+      "success": 25,
+      "original_skipped": 1
+    },
+    "first_B_jobs": {
+      "success": 51,
+      "conditional_skipped": 6
+    },
+    "first_B_checks": {
+      "success": 52,
+      "conditional_skipped": 6
+    },
+    "original_checkout_logs": {
+      "literal_B": 33,
+      "tree_equal_merge": 18
+    },
+    "XML_files": 25,
+    "all_retained_XML_FES": "0; original header/subtest/named-node scopes kept distinct",
+    "Host20_24": "Both current B original clean-clone/Gitless/package/route steps passed; four ZIPs and both generated TAR/body maps retained; source maps/package digests independently rederived; Root opened raw generated originals.",
+    "Host_limits": "Actual Emergent snapshot order/runtime/native/production unproved; no full isolated-package body archive or independently serialized raw HTTP for every probe. Local NTFS0666 refusal stays separate from original Linux loader success.",
+    "release_context": "Main advanced via2676; old CI merge tree belongs to84ca, not b3a or A306. OldA/B refs/intent remain immutable; no merge/release approval transferred."
+  },
+  "current_financial_PR": 2682
 }

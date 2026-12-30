@@ -1,0 +1,148 @@
+{
+  "state": "FINANCIAL_A306_DRAFT2682_PUSHED_STREAM_BOUNDARIES_ADOPTED_NEXT_HUNKS_PREPARING",
+  "recorded_utc": "2026-12-30T19:51:08.589946+00:00",
+  "parent_Root_checkpoint": "529a246bf0f885ec66d243d3321800a9ecb70eae",
+  "fresh_production_origin": "b3a5442b1bd5c7b1804ec22ac197799713f613d9",
+  "owner_role": "Root owns integration, compatibility, release preparation and separately approved publishing; two upstream teams retain domain development.",
+  "financial_release": {
+    "Source_A": "a306381caf39d9734948a8c4c49343c5e25c5ebb",
+    "base_Main": "b3a5442b1bd5c7b1804ec22ac197799713f613d9",
+    "tree": "84586263115241cc49bbafbd1286193742504f17",
+    "backend": "0b6509b1588349252beef911ab740756294976a4",
+    "branch": "codex/amasi-finance-release-b3a-20261230",
+    "pushed": true,
+    "Draft_PR": 2682,
+    "PR_url": "https://github.com/AMASI-SA/AMASI-SA/pull/2682",
+    "draft": true,
+    "merged": false,
+    "changed_Source_paths": 20,
+    "whole_records": 7742,
+    "other_current_Main_records_exact": 7722,
+    "current_inherited_intent_record": [
+      "100644",
+      "blob",
+      "905f3f4f6b2c947cfeeb15c5e997dbebdb967439"
+    ],
+    "inherited_intent_describes_A306": false,
+    "new_B": null,
+    "new_candidate": null,
+    "new_release_identity": null,
+    "first_current_Source_CI": "PR_CREATED_COLLECTION_PENDING_NOT_ACCEPTED",
+    "current_base_matches_checkpoint_Main": true,
+    "actual_shared_Code_rehearsal": false,
+    "publication_authority": false
+  },
+  "historical_B201f_qualified_terminal_evidence": {
+    "Source_A": "88ea6d54a2b1596f84823145027c92ca2d1f6043",
+    "B": "201f5d30fae71c151e70c572bfac6281aaa24d49",
+    "base_Main": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
+    "Draft_PR": 2672,
+    "first_B_workflows": {
+      "success": 25,
+      "original_skipped": 1
+    },
+    "first_B_jobs": {
+      "success": 51,
+      "conditional_skipped": 6
+    },
+    "first_B_checks": {
+      "success": 52,
+      "conditional_skipped": 6
+    },
+    "original_checkout_logs": {
+      "literal_B": 33,
+      "tree_equal_merge": 18
+    },
+    "XML_files": 25,
+    "all_retained_XML_FES": "0; original header/subtest/named-node scopes kept distinct",
+    "Host20_24": "Both current B original clean-clone/Gitless/package/route steps passed; four ZIPs and both generated TAR/body maps retained; source maps/package digests independently rederived; Root opened raw generated originals.",
+    "Host_limits": "Actual Emergent snapshot order/runtime/native/production unproved; no full isolated-package body archive or independently serialized raw HTTP for every probe. Local NTFS0666 refusal stays separate from original Linux loader success.",
+    "release_context": "Main advanced via2676; old CI merge tree belongs to84ca, not b3a or A306. OldA/B refs/intent remain immutable; no merge/release approval transferred."
+  },
+  "current_Main_delta": "29 current2676 paths retained; only Balance overlaps financial19, current selectors plus45-minute backend union preserved. Frontend/release/scripts/current intent exact. Model/raw actual object independently reviewed before ordinary source push.",
+  "stream_boundaries": {
+    "contract": "STREAM-INTEGRATION-BOUNDARIES/CONTRACT.ar.md",
+    "ownership": "STREAM-INTEGRATION-BOUNDARIES/FILE-OWNERSHIP.json",
+    "profit_head": "5c2ec7fd7918ed730e5cb944c79fbedfce56f9ee",
+    "campaign_head": "c288da91fe167846db4ed5813863cb401840fc72",
+    "campaign_Draft_PR": 2679,
+    "actual_merge_base": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
+    "both_Main_only_commits": 13,
+    "profit_paths": 5,
+    "campaign_paths": 15,
+    "Root_final_shared_paths": 9,
+    "shared_writes_serial": true,
+    "teams_may_propose_hunks": true
+  },
+  "next_parallel_preparation": "Author proposals for combined sources lifecycle+crossbatch identity and marketing campaign precision+R2 cursor are being prepared/reviewed privately. No Source/test/CI result or activation. Inert next27 envelopes remain remotely recoverable at Root62; nonauthor CI successor review qualified static pass, not actual execution.",
+  "Code_and_guard": "Last fresh Chrome project tab remainedLoading and was closed; earlier fresh Code502. No terminal/original current guard status/shared rehearsal. No pending manual takeover. Root did not change /app, lease, publish, merge or perform business/provider writes.",
+  "production_limits": "Last read-only financial export blocked on fee work capacity; authoritative inventory costs/values null24. The cause is not inferred solely from source_issue_count. Production sub-two-second goal and full15000 hardcap remain unproved.",
+  "communication": "No routine messages or polling of other user-owned chats. This work uses GitHub and internal agents. Necessary dependency coordination remains within existing authorization.",
+  "attachment_limit": "create_attachment for newDraft2682 returned identity count exceeds100; no existing attachment removed. Normal PR link and source branch remain usable.",
+  "reports": {
+    "B201f_terminal_historical": {
+      "D_relative_path": "FINANCE_B201F_FIRST_ORIGINAL_CI_20261230/r11_port_after_guard/final/REPORT-01.json",
+      "sha256": "3eb58c4b7284028ae241350b021615fdc8fc8b451960db2e7c581e86cce93286",
+      "raw": "PRIVATE_D_ONLY"
+    },
+    "B201f_Main_advance_qualification": {
+      "D_relative_path": "FINANCE_B201F_FIRST_ORIGINAL_CI_20261230/r11_port_after_guard/postseal/MAIN-ADVANCE-QUALIFICATION-01.json",
+      "sha256": "d3ec5f56886faa0ebfd2e2357f52c6e5f69a4dea6232beb0da596314ae163bad",
+      "raw": "PRIVATE_D_ONLY"
+    },
+    "B201f_Host_independent": {
+      "D_relative_path": "FINANCE_B201F_HOST_PACKAGE_INDEPENDENT_REVIEW_20261230/metadata_capture_ff/REPORT-01.json",
+      "sha256": "18619416a46c93598c16b37abcbeca6ee93bfb514277c2b661f13a5ed4f2d902",
+      "raw": "PRIVATE_D_ONLY"
+    },
+    "B201f_Root_generated_originals": {
+      "D_relative_path": "CONTINUOUS_RELEASE_COORDINATION_20261229/root/B201F-DIRECT-GENERATED-READBACK-87.json",
+      "sha256": "47658b6694d4973a5ab6e72653a63b42e00eae54e65bbcd4af85957980736d0e",
+      "raw": "PRIVATE_D_ONLY"
+    },
+    "Main_b3a_compatibility": {
+      "D_relative_path": "MAIN_B3A_FINANCE_COMPATIBILITY_20261230/metadata_capture_ff/REPORT-01.json",
+      "sha256": "16581656ac67b84dc85c08b30683062a37034ab15c764cd2c4f6d4ff20c04d04",
+      "raw": "PRIVATE_D_ONLY"
+    },
+    "workflow_union_review": {
+      "D_relative_path": "FINANCE_B3A_WORKFLOW_UNION_REVIEW_20261230/metadata_capture_ff/REPORT-01.json",
+      "sha256": "c31ae35132fae5f75341146045f74b46af3e1381f556419578ee8475c48a2211",
+      "raw": "PRIVATE_D_ONLY"
+    },
+    "current_model_review": {
+      "D_relative_path": "FINANCE_B3A_NEXT_SOURCE_MODEL_INDEPENDENT_REVIEW_20261230/metadata_capture_ff/REPORT-01.json",
+      "sha256": "a450f1f00445b5af2503fe649cf3ebfdc0e35e1930794693e1e638d3caa19837",
+      "raw": "PRIVATE_D_ONLY"
+    },
+    "actual_A306_review": {
+      "D_relative_path": "FINANCE_B3A_NEXT_SOURCE_MODEL_INDEPENDENT_REVIEW_20261230/metadata_capture_ff/ACTUAL-A-01/ACTUAL-A-ADDENDUM-01.json",
+      "sha256": "89987fccc31cec57e644d10dd4cbf8fa35fe8b8376bb1c33089f06153592eec7",
+      "raw": "PRIVATE_D_ONLY"
+    },
+    "new_stream_discovery": {
+      "D_relative_path": "NEW_PROFIT_CAMPAIGN_STREAM_DISCOVERY_20261230/shared_memory/REPORT-01.json",
+      "sha256": "2182982c823c8e00081709647dd28f4aaaf0588a2bdf65bd32a218234266b48e",
+      "raw": "PRIVATE_D_ONLY"
+    },
+    "boundary_author_draft": {
+      "D_relative_path": "STREAM_INTEGRATION_BOUNDARIES_DRAFT_20261230/shared_memory/REPORT-01.json",
+      "sha256": "4cc338a9e7e700387e6cfcdfa68dbcabe8ad108a2dcda81828d5e50311a2c418",
+      "raw": "PRIVATE_D_ONLY"
+    },
+    "next27_CI_independent": {
+      "D_relative_path": "NEXT_NATIVE_GOOGLE_CI_INDEPENDENT_REVIEW_20261230/metadata_capture_ff/REPORT-01.json",
+      "sha256": "974f45158f57b370e069ce47cc1657fc5b421d8875f76bb95628e4b9a30734cb",
+      "raw": "PRIVATE_D_ONLY"
+    }
+  },
+  "previous62": {
+    "HEAD": "529a246bf0f885ec66d243d3321800a9ecb70eae",
+    "record_sha256": "6c9afdab497ede601de0d27ac7a7f5c9ba5c35cb25f0df1e6e1d655f1d5b4a73",
+    "ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8229533481",
+    "exact_remote_record_and_ledger_readback": true
+  },
+  "production_changed_by_Root": false,
+  "Root_Main_Host_lease_publish_business_write": false,
+  "next_safe_action": "Collect first exact A306 current-source workflows/checks/logs/XML and candidate; retain conditional skips, first failures and literal vs merge-equivalent checkout. New Gateway capture must expose actual current case identities, not native21. Independently review candidate source bodies/critical hashes/canonical identity and original loader provenance before a new intent-onlyB. Keep Draft2682 unmerged and old2672 unchanged. Review the parallel sources/marketing hunk proposals plus AMI/scope contracts against final current Main, preserve financial20/current stock/Qoyod and inert next27 originals. Actual Code rehearsal needs fresh original inactive guard; publication needs exact-version owner approval and original deployment proof. If Main advances, reconcile before freeze/release; never retag or import oldB ancestry."
+}

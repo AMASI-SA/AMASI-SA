@@ -1,0 +1,1194 @@
+{
+  "schema": "stream_integration_boundaries_v1",
+  "state": "ROOT_ADOPTED_SERIAL_SHARED_FILE_INTEGRATION_BOUNDARIES_NOT_RELEASE_ACCEPTANCE",
+  "coordination": {
+    "integration_compatibility_release_owner": "Root",
+    "shared_files_final_writer": "Root",
+    "shared_writes_serial": true,
+    "streams_may_propose_hunks": true,
+    "proposal_requires_base_sha_mode_oid_patch": true,
+    "domain_primary_editor_is_not_release_authority": true,
+    "new_feature_authority_granted": false,
+    "policy_or_business_write_authority_granted": false
+  },
+  "fixed_snapshots": {
+    "main_reference": "b3a5442b1bd5c7b1804ec22ac197799713f613d9",
+    "merge_base": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
+    "metadata_projection_retained_at_utc": "2026-12-30T19:10:57.065Z",
+    "profit": {
+      "ref": "codex/amasi-profit-accuracy-20261230",
+      "sha": "5c2ec7fd7918ed730e5cb944c79fbedfce56f9ee",
+      "last_commit_utc": "2026-12-30T18:42:58Z",
+      "ahead_vs_main": 1,
+      "behind_vs_main": 13,
+      "main_is_ancestor": false,
+      "PR": "none returned by fixed exact-head query",
+      "issue": 2563
+    },
+    "campaign": {
+      "ref": "codex/amasi-ads-intelligence-20261230",
+      "sha": "c288da91fe167846db4ed5813863cb401840fc72",
+      "last_commit_utc": "2026-12-30T18:58:03Z",
+      "ahead_vs_main": 4,
+      "behind_vs_main": 13,
+      "main_is_ancestor": false,
+      "PR": 2679,
+      "PR_state": "open/draft/unmerged",
+      "PR_base_metadata": "b3a5442b1bd5c7b1804ec22ac197799713f613d9",
+      "issue": 2563
+    },
+    "no_polling_or_implicit_retarget": true
+  },
+  "counts": {
+    "profit_primary_paths": 4,
+    "campaign_primary_paths": 6,
+    "root_shared_distinct_paths": 9,
+    "root_shared_published_versions": 10,
+    "total_published_versions": 20,
+    "distinct_stream_paths": 19
+  },
+  "published_file_versions": [
+    {
+      "path": "backend/mezan_mcp/ads_decision_profit.py",
+      "stream": "profit",
+      "head_sha": "5c2ec7fd7918ed730e5cb944c79fbedfce56f9ee",
+      "mode": "100644",
+      "blob_oid": "3d5364b274ed71e6d759fe21a58d87681c5b3802",
+      "bytes": 37753,
+      "sha256": "a230422cd7c105e8aa38eeb56cf40f933c2b1cd096e9cc821f6d0861c14b11b0",
+      "primary_editor": "profitability stream",
+      "reason": "Dedicated profitability implementation/test/task documentation; shared financial output contracts still require Root integration review.",
+      "final_shared_file_writer": null
+    },
+    {
+      "path": "backend/mezan_mcp/ads_decision_sources.py",
+      "stream": "profit",
+      "head_sha": "5c2ec7fd7918ed730e5cb944c79fbedfce56f9ee",
+      "mode": "100644",
+      "blob_oid": "e34fafcfbb9b622f1bf95bd75e459196a8aac3b3",
+      "bytes": 21295,
+      "sha256": "606234af9791434c2ac703513794b08a0b860a303942352ec2e5ae54f2b8a0a1",
+      "primary_editor": "Root integration",
+      "reason": "Both streams edit load_facts.prepare: profitability lifecycle/eligibility versus request-wide canonical order identity. Root integrates both hunks; preserve tenant/snapshot/row-byte-time controls and current_profitability_estimate=False.",
+      "final_shared_file_writer": "Root"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_profit_accuracy.py",
+      "stream": "profit",
+      "head_sha": "5c2ec7fd7918ed730e5cb944c79fbedfce56f9ee",
+      "mode": "100644",
+      "blob_oid": "317271d44a670ce455870f682e971a2aa7594040",
+      "bytes": 22008,
+      "sha256": "2850113df05b8b6fee722b43f8e722c48a8235191621284cc566836435e0e4b9",
+      "primary_editor": "profitability stream",
+      "reason": "Dedicated profitability implementation/test/task documentation; shared financial output contracts still require Root integration review.",
+      "final_shared_file_writer": null
+    },
+    {
+      "path": "docs/operations/AMASI-PROFIT-ACCURACY-20261230/README.md",
+      "stream": "profit",
+      "head_sha": "5c2ec7fd7918ed730e5cb944c79fbedfce56f9ee",
+      "mode": "100644",
+      "blob_oid": "89a12c6b7611530a01af27eabb1da553b730c27f",
+      "bytes": 7229,
+      "sha256": "425c8210af382bab06d2d793adea78dc012e0dcfa5ae0c721b9468bedbc151f3",
+      "primary_editor": "profitability stream",
+      "reason": "Dedicated profitability implementation/test/task documentation; shared financial output contracts still require Root integration review.",
+      "final_shared_file_writer": null
+    },
+    {
+      "path": "docs/operations/AMASI-PROFIT-ACCURACY-20261230/STATUS.json",
+      "stream": "profit",
+      "head_sha": "5c2ec7fd7918ed730e5cb944c79fbedfce56f9ee",
+      "mode": "100644",
+      "blob_oid": "fab7534101b14f020436c41525cfbbbd60d09c3d",
+      "bytes": 6109,
+      "sha256": "6d708cb80ac403850fc116d4f2b3402fab2c20a6f1681b9ffc9aaadedfe8fff8",
+      "primary_editor": "profitability stream",
+      "reason": "Dedicated profitability implementation/test/task documentation; shared financial output contracts still require Root integration review.",
+      "final_shared_file_writer": null
+    },
+    {
+      "path": ".github/workflows/amasi-ai-management.yml",
+      "stream": "campaign",
+      "head_sha": "c288da91fe167846db4ed5813863cb401840fc72",
+      "mode": "100644",
+      "blob_oid": "bc903ea0390e5877cf4434ce85a08be526652b2c",
+      "bytes": 8473,
+      "sha256": "3df6de2780e69297195d4d13b16c671afe4a4b1c893dd0335e56cec5b25c8b36",
+      "primary_editor": "Root integration",
+      "reason": "Campaign selectors overlap financial20 and next27. Root assembles CI while preserving financial folded main/34 original module order/custom pipefail/fee focused and next27 preflight/native20001/325/Golden17/Meta evidence gates.",
+      "final_shared_file_writer": "Root"
+    },
+    {
+      "path": ".github/workflows/snapchat-settings-management-v2.yml",
+      "stream": "campaign",
+      "head_sha": "c288da91fe167846db4ed5813863cb401840fc72",
+      "mode": "100644",
+      "blob_oid": "9db76f66fca3b2f3b7fe51694ae9e7a3c1758baa",
+      "bytes": 25472,
+      "sha256": "e41ae6d3178dea75f9f80bd08b6c03540b05d9d50959c45d8da4cda6a84ce6e5",
+      "primary_editor": "Root integration",
+      "reason": "Shared CI integration surface. Campaign proposes existing outcome selectors; Root owns recipe reconciliation and inherited gates.",
+      "final_shared_file_writer": "Root"
+    },
+    {
+      "path": "backend/integrations_control_center/snapchat_decision_outcomes.py",
+      "stream": "campaign",
+      "head_sha": "c288da91fe167846db4ed5813863cb401840fc72",
+      "mode": "100644",
+      "blob_oid": "44640c926fc1f91ad48ff3ffe3b6f4db03f093c0",
+      "bytes": 45130,
+      "sha256": "cccb02e5c67e9c5874a0b6e08a7992b3686c4ab63576ddd829fb16e7309fc5cb",
+      "primary_editor": "campaign intelligence stream",
+      "reason": "Dedicated Snapchat outcome/scope implementation, matching domain tests or data-only task evidence/documentation.",
+      "final_shared_file_writer": null
+    },
+    {
+      "path": "backend/mezan_mcp/ads_decision_marketing.py",
+      "stream": "campaign",
+      "head_sha": "c288da91fe167846db4ed5813863cb401840fc72",
+      "mode": "100644",
+      "blob_oid": "c8b7946fba8023c22ba7fd026030b520776afa8c",
+      "bytes": 50420,
+      "sha256": "469bf1c7762b315d6f2bb0cd54d909c7f313df0c902908a6f5e00523fbb82e42",
+      "primary_editor": "Root integration",
+      "reason": "Campaign precise spend/forecast and TikTok identity logic shares this file with frozen next27 R2 Snapchat transactional catalogue_rows capacity path; neither whole-file body may replace the other.",
+      "final_shared_file_writer": "Root"
+    },
+    {
+      "path": "backend/mezan_mcp/ads_decision_sources.py",
+      "stream": "campaign",
+      "head_sha": "c288da91fe167846db4ed5813863cb401840fc72",
+      "mode": "100644",
+      "blob_oid": "2b408756e775f8ac1346af5bb9b61e351aba0679",
+      "bytes": 20270,
+      "sha256": "84ab22eae02b489a13c90740f0dda060a5bbb5cd6fa50b782bf9adb7d1f09ad8",
+      "primary_editor": "Root integration",
+      "reason": "Both streams edit load_facts.prepare: profitability lifecycle/eligibility versus request-wide canonical order identity. Root integrates both hunks; preserve tenant/snapshot/row-byte-time controls and current_profitability_estimate=False.",
+      "final_shared_file_writer": "Root"
+    },
+    {
+      "path": "backend/mezan_mcp/snapchat_reporting.py",
+      "stream": "campaign",
+      "head_sha": "c288da91fe167846db4ed5813863cb401840fc72",
+      "mode": "100644",
+      "blob_oid": "56cff530bace97afa375d10a1dc72c6dba52000c",
+      "bytes": 6312,
+      "sha256": "3a3d27bff107a0c1f3781b7118ea3a0d18024c086f9a04574360919fd010f829",
+      "primary_editor": "campaign intelligence stream",
+      "reason": "Dedicated Snapchat outcome/scope implementation, matching domain tests or data-only task evidence/documentation.",
+      "final_shared_file_writer": null
+    },
+    {
+      "path": "backend/tests/test_amasi_ai_scope_profile.py",
+      "stream": "campaign",
+      "head_sha": "c288da91fe167846db4ed5813863cb401840fc72",
+      "mode": "100644",
+      "blob_oid": "ed34f34fd15f4794db41d04c5851eef4bcfccc86",
+      "bytes": 29266,
+      "sha256": "3c03b42f286f41b7a5f6d4476d6832e9c9b4e7e44540cbb91ebe556358455c17",
+      "primary_editor": "Root integration",
+      "reason": "Authorization and negative scope regressions are Root-controlled integration tests.",
+      "final_shared_file_writer": "Root"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ads_identity_integrity.py",
+      "stream": "campaign",
+      "head_sha": "c288da91fe167846db4ed5813863cb401840fc72",
+      "mode": "100644",
+      "blob_oid": "08e18a1a268a4d0e9d52276a5b82832171393203",
+      "bytes": 8833,
+      "sha256": "0800351dc4746818f17f2003d945d04fb1ece3bc062c82065dae69fb2aee7923",
+      "primary_editor": "Root integration",
+      "reason": "Shared attribution/parent identity acceptance test.",
+      "final_shared_file_writer": "Root"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ads_order_identity_batches.py",
+      "stream": "campaign",
+      "head_sha": "c288da91fe167846db4ed5813863cb401840fc72",
+      "mode": "100644",
+      "blob_oid": "47940768ef284e44ff126d8d1ccbe4250e2d1787",
+      "bytes": 5839,
+      "sha256": "632b62a78a1c298b5b33273ab835f9e348eae14ef1b5a9fa0d9f934851343030",
+      "primary_editor": "Root integration",
+      "reason": "Cross-batch canonical order identity contract spans campaign and financial facts.",
+      "final_shared_file_writer": "Root"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ads_shared_precision.py",
+      "stream": "campaign",
+      "head_sha": "c288da91fe167846db4ed5813863cb401840fc72",
+      "mode": "100644",
+      "blob_oid": "60adea76571cca042d755139dfe876c9cbb1c259",
+      "bytes": 6524,
+      "sha256": "409df955668c0bbc9bcc9db532794e85541bb44ac3bccd382507bd24b48cd4b3",
+      "primary_editor": "Root integration",
+      "reason": "Cross-provider/shared monetary aggregation acceptance test.",
+      "final_shared_file_writer": "Root"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_snapchat_reporting_scope.py",
+      "stream": "campaign",
+      "head_sha": "c288da91fe167846db4ed5813863cb401840fc72",
+      "mode": "100644",
+      "blob_oid": "40ff685e68471fd2b1a6cf065678e890a6ccc901",
+      "bytes": 8629,
+      "sha256": "6f0d25371829338ad6c25d04ba59157f9afe5db67d0d68b7b73ad7ee7231f419",
+      "primary_editor": "campaign intelligence stream",
+      "reason": "Dedicated Snapchat outcome/scope implementation, matching domain tests or data-only task evidence/documentation.",
+      "final_shared_file_writer": null
+    },
+    {
+      "path": "backend/tests/test_snapchat_decision_outcomes_v1.py",
+      "stream": "campaign",
+      "head_sha": "c288da91fe167846db4ed5813863cb401840fc72",
+      "mode": "100644",
+      "blob_oid": "82a45bfdce87f698880f79bedf90dc155e6db245",
+      "bytes": 33931,
+      "sha256": "31411d03e16f339785f90cb66b3b6be0bff511b097c723847a42cc9658c0aaab",
+      "primary_editor": "campaign intelligence stream",
+      "reason": "Dedicated Snapchat outcome/scope implementation, matching domain tests or data-only task evidence/documentation.",
+      "final_shared_file_writer": null
+    },
+    {
+      "path": "docs/operations/AMASI-ADS-INTELLIGENCE-20261230/NATIVE-VERIFICATION.zip",
+      "stream": "campaign",
+      "head_sha": "c288da91fe167846db4ed5813863cb401840fc72",
+      "mode": "100644",
+      "blob_oid": "b324a4ec692a2278230af3877b1714a4784c989d",
+      "bytes": 93761,
+      "sha256": "f433193bb276e3b5b4bb6034b886bfa4c132fc98b6411a5fdf9b1f7406031f0a",
+      "primary_editor": "campaign intelligence stream",
+      "reason": "Dedicated Snapchat outcome/scope implementation, matching domain tests or data-only task evidence/documentation.",
+      "final_shared_file_writer": null
+    },
+    {
+      "path": "docs/operations/AMASI-ADS-INTELLIGENCE-20261230/STATUS.md",
+      "stream": "campaign",
+      "head_sha": "c288da91fe167846db4ed5813863cb401840fc72",
+      "mode": "100644",
+      "blob_oid": "4a1e0629aade29288c9c870b630f3c803970cbe9",
+      "bytes": 15712,
+      "sha256": "46aeb3bcba8ad75922ddfb95f4cdddca570508f10575ccc277c399fccdfc1197",
+      "primary_editor": "campaign intelligence stream",
+      "reason": "Dedicated Snapchat outcome/scope implementation, matching domain tests or data-only task evidence/documentation.",
+      "final_shared_file_writer": null
+    },
+    {
+      "path": "scripts/amasi_ai_scope_profile.py",
+      "stream": "campaign",
+      "head_sha": "c288da91fe167846db4ed5813863cb401840fc72",
+      "mode": "100644",
+      "blob_oid": "bd3dd66d0d3bc4b88eea2e922f9b8e88c06ff999",
+      "bytes": 18598,
+      "sha256": "2973f1cbe178cb92617e9401a4cbefb6b4725bd356e2456673dfd99eea0e938c",
+      "primary_editor": "Root integration",
+      "reason": "Authorization/scope-profile integration control. Published branch proposes an exact event/ref/path profile; this audit does not approve that grant.",
+      "final_shared_file_writer": "Root"
+    }
+  ],
+  "root_shared_paths": [
+    ".github/workflows/amasi-ai-management.yml",
+    ".github/workflows/snapchat-settings-management-v2.yml",
+    "backend/mezan_mcp/ads_decision_marketing.py",
+    "backend/mezan_mcp/ads_decision_sources.py",
+    "backend/tests/test_amasi_ai_scope_profile.py",
+    "backend/tests/test_mezan_mcp_ads_identity_integrity.py",
+    "backend/tests/test_mezan_mcp_ads_order_identity_batches.py",
+    "backend/tests/test_mezan_mcp_ads_shared_precision.py",
+    "scripts/amasi_ai_scope_profile.py"
+  ],
+  "current_financial20": {
+    "definition": "19 financial paths + Gateway capture; intent is not in overlay",
+    "model_tree": "84586263115241cc49bbafbd1286193742504f17",
+    "model_backend": "0b6509b1588349252beef911ab740756294976a4",
+    "model_sole_parent": "b3a5442b1bd5c7b1804ec22ac197799713f613d9",
+    "actual_Source_SHA": "a306381caf39d9734948a8c4c49343c5e25c5ebb",
+    "state": "SOURCE_A306_PUSHED_DRAFT2682_FIRST_CI_NOT_ACCEPTED",
+    "rows": [
+      {
+        "path": ".github/workflows/amasi-ai-management.yml",
+        "mode": "100644",
+        "blob_oid": "85afbdf86450a80222442a55bf11d71642588c73",
+        "bytes": 9243,
+        "sha256": "c22bba5e9f5b67289f4bc6f92387aa8fa0a6791108829f310e16cb38b7e3cffc",
+        "main_record": [
+          "100644",
+          "blob",
+          "c22c32e6ca4c22b64e0612c077e557e35ad10171"
+        ],
+        "primary_editor": "Root",
+        "state": "PROTECTED_CURRENT_SOURCE_A306_INPUT_NOT_FRESH_EXECUTION_ACCEPTANCE"
+      },
+      {
+        "path": ".github/workflows/g47-focused-integration.yml",
+        "mode": "100644",
+        "blob_oid": "dcde0929bb5c55d08f348264cdaa4218e4f3f594",
+        "bytes": 24202,
+        "sha256": "32b00910b3daabac428949482b70033fc03cfb950ca667b20f2b047433497345",
+        "main_record": [
+          "100644",
+          "blob",
+          "59a63a978ec9f4444706e28363bda46179d04029"
+        ],
+        "primary_editor": "Root",
+        "state": "PROTECTED_CURRENT_SOURCE_A306_INPUT_NOT_FRESH_EXECUTION_ACCEPTANCE"
+      },
+      {
+        "path": ".github/workflows/operational-balance-web.yml",
+        "mode": "100644",
+        "blob_oid": "0908c94e35a9e7b65fe79d2550f148f501c0527f",
+        "bytes": 47375,
+        "sha256": "9fbe60db209ede2cdb44fdd1fb67e6df810ddb7650cac968fd6336328caf5d54",
+        "main_record": [
+          "100644",
+          "blob",
+          "c293b69ae0efef3e4700c15020aafc6733521374"
+        ],
+        "primary_editor": "Root",
+        "state": "PROTECTED_CURRENT_SOURCE_A306_INPUT_NOT_FRESH_EXECUTION_ACCEPTANCE"
+      },
+      {
+        "path": "backend/accounting_atomic.py",
+        "mode": "100644",
+        "blob_oid": "7baff8a48138fe8567e001179388ec48403241a4",
+        "bytes": 7362,
+        "sha256": "899459a6553e2bc26547b8de8c1009197f37f8bb50f15714b03f7c47d741c389",
+        "main_record": [
+          "100644",
+          "blob",
+          "54e4b7476d265071677fc90729decbcbd65c6a24"
+        ],
+        "primary_editor": "Root",
+        "state": "PROTECTED_CURRENT_SOURCE_A306_INPUT_NOT_FRESH_EXECUTION_ACCEPTANCE"
+      },
+      {
+        "path": "backend/dashboard_operational_statement_fees.py",
+        "mode": "100644",
+        "blob_oid": "cd8d6ca7fbb72d48118046c283f29b9f582a0559",
+        "bytes": 29609,
+        "sha256": "168c3c9cc19bb56eb2443ab069299c8d5eca810464acfd4788285f7b533ce6cf",
+        "main_record": [
+          "100644",
+          "blob",
+          "5b8d4677f53ff53aa9102ee4532f4b84502c11cb"
+        ],
+        "primary_editor": "Root",
+        "state": "PROTECTED_CURRENT_SOURCE_A306_INPUT_NOT_FRESH_EXECUTION_ACCEPTANCE"
+      },
+      {
+        "path": "backend/mezan_mcp/ai_ads_authority.py",
+        "mode": "100644",
+        "blob_oid": "c4bd713ba223c14d0a8ce8a49ae04529c879e698",
+        "bytes": 44473,
+        "sha256": "461d43ff7de60faee138d698dc9a9a03ca129ef1b4832377ffb4cae2d9e3f929",
+        "main_record": [
+          "100644",
+          "blob",
+          "5a6d0fc635613602f9392c325c90026af4ef241b"
+        ],
+        "primary_editor": "Root",
+        "state": "PROTECTED_CURRENT_SOURCE_A306_INPUT_NOT_FRESH_EXECUTION_ACCEPTANCE"
+      },
+      {
+        "path": "backend/mezan_mcp/inventory_evidence_read.py",
+        "mode": "100644",
+        "blob_oid": "03efe03cda2725f8483192e706df166471de3d6a",
+        "bytes": 23793,
+        "sha256": "07ecfe09a96929623e8233ec61762cdac65e8f0c9dc1fee8669b14673220e93b",
+        "main_record": null,
+        "primary_editor": "Root",
+        "state": "PROTECTED_CURRENT_SOURCE_A306_INPUT_NOT_FRESH_EXECUTION_ACCEPTANCE"
+      },
+      {
+        "path": "backend/mezan_mcp/inventory_read.py",
+        "mode": "100644",
+        "blob_oid": "696198ac890644bc71ee40d702391ac4f948e06d",
+        "bytes": 25900,
+        "sha256": "b95d89a06e979282ef44f79af5c4e7bcce4e6010c0b528e6e20b8d7c035ef99a",
+        "main_record": [
+          "100644",
+          "blob",
+          "dc4e9f14a1947e6be52b99475b72c2afe95cf6db"
+        ],
+        "primary_editor": "Root",
+        "state": "PROTECTED_CURRENT_SOURCE_A306_INPUT_NOT_FRESH_EXECUTION_ACCEPTANCE"
+      },
+      {
+        "path": "backend/mongo_transaction_retry.py",
+        "mode": "100644",
+        "blob_oid": "94cba8cc08bf36f1ef279a8c8ccdaad51c2ce043",
+        "bytes": 1255,
+        "sha256": "9b43ffb300a72094a351e3ca8fca8b81243efce3a2a4586672d17bd72ba3a50a",
+        "main_record": null,
+        "primary_editor": "Root",
+        "state": "PROTECTED_CURRENT_SOURCE_A306_INPUT_NOT_FRESH_EXECUTION_ACCEPTANCE"
+      },
+      {
+        "path": "backend/operational_atomic.py",
+        "mode": "100644",
+        "blob_oid": "7fe2bb51dcf9976491e8a15b7caf984d6f01db58",
+        "bytes": 62933,
+        "sha256": "aa31113e510b36982e8f46ed9019e300f62306f6d0876e318088396a366c86ea",
+        "main_record": [
+          "100644",
+          "blob",
+          "16fee2443373643d5338463d65258ec9f1b51bf0"
+        ],
+        "primary_editor": "Root",
+        "state": "PROTECTED_CURRENT_SOURCE_A306_INPUT_NOT_FRESH_EXECUTION_ACCEPTANCE"
+      },
+      {
+        "path": "backend/operational_order_charge_export.py",
+        "mode": "100644",
+        "blob_oid": "d5049cb73f39f6e55f491dcf9a6a816301d943e4",
+        "bytes": 23650,
+        "sha256": "1257a889da893bb0528b756fe931e65f0378e2576284b0a2df72be7e83a68c0e",
+        "main_record": [
+          "100644",
+          "blob",
+          "a7f8906b9441f2de180f9ec4fc1999f767438290"
+        ],
+        "primary_editor": "Root",
+        "state": "PROTECTED_CURRENT_SOURCE_A306_INPUT_NOT_FRESH_EXECUTION_ACCEPTANCE"
+      },
+      {
+        "path": "backend/tests/test_customer_return_restock.py",
+        "mode": "100644",
+        "blob_oid": "6a9305f1fd205dc4d088e41708910a168f25cc4a",
+        "bytes": 20060,
+        "sha256": "c427627cb77f549c3c3c32328dd5928116cb3bc5d88bff6a776f4f1057b5cc2d",
+        "main_record": [
+          "100644",
+          "blob",
+          "f88fcfd6cbdf61c3484eb94e687743b39acb6adc"
+        ],
+        "primary_editor": "Root",
+        "state": "PROTECTED_CURRENT_SOURCE_A306_INPUT_NOT_FRESH_EXECUTION_ACCEPTANCE"
+      },
+      {
+        "path": "backend/tests/test_dashboard_operational_statement_fees.py",
+        "mode": "100644",
+        "blob_oid": "46a35cf2cd7eb6b51af863b6926c1d97ccb2f0b6",
+        "bytes": 38744,
+        "sha256": "de52e667c7d9f6d5fdd1a6360493ba8504973b3ad988f990c914301065c73a63",
+        "main_record": [
+          "100644",
+          "blob",
+          "1d316966265198fbcc7324ee6a02bc4d4ffa9e36"
+        ],
+        "primary_editor": "Root",
+        "state": "PROTECTED_CURRENT_SOURCE_A306_INPUT_NOT_FRESH_EXECUTION_ACCEPTANCE"
+      },
+      {
+        "path": "backend/tests/test_dashboard_statement_payment_fees.py",
+        "mode": "100644",
+        "blob_oid": "ca7993a835282dad8336f04d652ff7a4e52b6a3a",
+        "bytes": 25838,
+        "sha256": "ffbe64c9bd2bcbb342fcca9271d08d315a0aa9ccefd9b7d9687d0c1d7fbda06d",
+        "main_record": [
+          "100644",
+          "blob",
+          "26417c93ac3a73b9b323c4cf2e44fc84cf59d945"
+        ],
+        "primary_editor": "Root",
+        "state": "PROTECTED_CURRENT_SOURCE_A306_INPUT_NOT_FRESH_EXECUTION_ACCEPTANCE"
+      },
+      {
+        "path": "backend/tests/test_g47_operational_boundary.py",
+        "mode": "100644",
+        "blob_oid": "1a9c202edd58fb81819c72e31504bbd1f8e8d691",
+        "bytes": 36489,
+        "sha256": "98cea113e7ac61b76c890962150c4707f151240b47f1344c8127574ec8f876d5",
+        "main_record": [
+          "100644",
+          "blob",
+          "16dd67e82ed8f4b752c6c7c392007ea9224e5df6"
+        ],
+        "primary_editor": "Root",
+        "state": "PROTECTED_CURRENT_SOURCE_A306_INPUT_NOT_FRESH_EXECUTION_ACCEPTANCE"
+      },
+      {
+        "path": "backend/tests/test_mezan_mcp_ai_ads_authority.py",
+        "mode": "100644",
+        "blob_oid": "a896a5dd2d632bed9c9d6fd89188f207ca91b0fb",
+        "bytes": 45491,
+        "sha256": "22a894aa756a878e4b1aa17e83d72fb46676940b2d65e1778b4da15d5f8a14e6",
+        "main_record": [
+          "100644",
+          "blob",
+          "54a75f1e7efaea8aeefd41ddb4ede1428496657d"
+        ],
+        "primary_editor": "Root",
+        "state": "PROTECTED_CURRENT_SOURCE_A306_INPUT_NOT_FRESH_EXECUTION_ACCEPTANCE"
+      },
+      {
+        "path": "backend/tests/test_mezan_mcp_inventory_snapshot.py",
+        "mode": "100644",
+        "blob_oid": "fb17b0049046e049d94b90b01bb66aa678bf5b61",
+        "bytes": 37045,
+        "sha256": "664c50cd44b14de86a4ffb9110b10cf2577097d27fe483b91cebf5e4fe811e95",
+        "main_record": [
+          "100644",
+          "blob",
+          "384b70ef4691086971565770ff27b7186553257e"
+        ],
+        "primary_editor": "Root",
+        "state": "PROTECTED_CURRENT_SOURCE_A306_INPUT_NOT_FRESH_EXECUTION_ACCEPTANCE"
+      },
+      {
+        "path": "backend/tests/test_operational_order_charge_export.py",
+        "mode": "100644",
+        "blob_oid": "e58d45ebc88fc15c51ad6fdff7eef1c2073f706b",
+        "bytes": 53873,
+        "sha256": "2d87e077bb84bf9946808904aae2100ee378cda99ba65269c14a27cc66ca430a",
+        "main_record": [
+          "100644",
+          "blob",
+          "9c9aa2efd1e4d763b67cfed52cb3e156c6572cef"
+        ],
+        "primary_editor": "Root",
+        "state": "PROTECTED_CURRENT_SOURCE_A306_INPUT_NOT_FRESH_EXECUTION_ACCEPTANCE"
+      },
+      {
+        "path": "backend/tests/test_paid_bundle_files.py",
+        "mode": "100644",
+        "blob_oid": "daaabe190a45792adb9b4a0b77dd7819bb1e090d",
+        "bytes": 45319,
+        "sha256": "b33e79d93086a70d50af1305557546bf1b4eb05bc20f1d43398b7772222b8b3c",
+        "main_record": [
+          "100644",
+          "blob",
+          "5084a0fbecea0413f8d14f3f0135a2ef5f99dc8b"
+        ],
+        "primary_editor": "Root",
+        "state": "PROTECTED_CURRENT_SOURCE_A306_INPUT_NOT_FRESH_EXECUTION_ACCEPTANCE"
+      },
+      {
+        "path": ".github/workflows/mezan-mcp-gateway-tests.yml",
+        "mode": "100644",
+        "blob_oid": "58bcccc9b82721e1a554427956faab150858ac81",
+        "bytes": 6999,
+        "sha256": "e05794d478a809f62a28da157a2d64d9c6872cace6d931f30787cb090e6ffcec",
+        "main_record": [
+          "100644",
+          "blob",
+          "1e15ac25c515111cfa9ab9bb241ecabe75540585"
+        ],
+        "primary_editor": "Root",
+        "state": "PROTECTED_CURRENT_SOURCE_A306_INPUT_NOT_FRESH_EXECUTION_ACCEPTANCE"
+      }
+    ],
+    "shared19_body_change_vs_historical": [
+      {
+        "path": ".github/workflows/operational-balance-web.yml",
+        "historical_blob_oid": "3622dd882f99624058881e17c3347890e8be9afe",
+        "current_model_blob_oid": "0908c94e35a9e7b65fe79d2550f148f501c0527f"
+      }
+    ],
+    "limits": "Exact reviewed model binds actual Source A306 and Draft2682. Fresh execution, candidate/intent-only B and release approval remain pending; old A/B outcomes remain historical."
+  },
+  "historical_frozen_financial20": {
+    "definition": "19 financial paths + old intent",
+    "PR": 2672,
+    "head_sha": "201f5d30fae71c151e70c572bfac6281aaa24d49",
+    "rows": [
+      {
+        "path": ".github/workflows/amasi-ai-management.yml",
+        "mode": "100644",
+        "blob_oid": "85afbdf86450a80222442a55bf11d71642588c73",
+        "state": "HISTORICAL_FROZEN_PR2672_NOT_CURRENT_MODEL"
+      },
+      {
+        "path": ".github/workflows/g47-focused-integration.yml",
+        "mode": "100644",
+        "blob_oid": "dcde0929bb5c55d08f348264cdaa4218e4f3f594",
+        "state": "HISTORICAL_FROZEN_PR2672_NOT_CURRENT_MODEL"
+      },
+      {
+        "path": ".github/workflows/operational-balance-web.yml",
+        "mode": "100644",
+        "blob_oid": "3622dd882f99624058881e17c3347890e8be9afe",
+        "state": "HISTORICAL_FROZEN_PR2672_NOT_CURRENT_MODEL"
+      },
+      {
+        "path": "backend/accounting_atomic.py",
+        "mode": "100644",
+        "blob_oid": "7baff8a48138fe8567e001179388ec48403241a4",
+        "state": "HISTORICAL_FROZEN_PR2672_NOT_CURRENT_MODEL"
+      },
+      {
+        "path": "backend/dashboard_operational_statement_fees.py",
+        "mode": "100644",
+        "blob_oid": "cd8d6ca7fbb72d48118046c283f29b9f582a0559",
+        "state": "HISTORICAL_FROZEN_PR2672_NOT_CURRENT_MODEL"
+      },
+      {
+        "path": "backend/mezan_mcp/ai_ads_authority.py",
+        "mode": "100644",
+        "blob_oid": "c4bd713ba223c14d0a8ce8a49ae04529c879e698",
+        "state": "HISTORICAL_FROZEN_PR2672_NOT_CURRENT_MODEL"
+      },
+      {
+        "path": "backend/mezan_mcp/inventory_evidence_read.py",
+        "mode": "100644",
+        "blob_oid": "03efe03cda2725f8483192e706df166471de3d6a",
+        "state": "HISTORICAL_FROZEN_PR2672_NOT_CURRENT_MODEL"
+      },
+      {
+        "path": "backend/mezan_mcp/inventory_read.py",
+        "mode": "100644",
+        "blob_oid": "696198ac890644bc71ee40d702391ac4f948e06d",
+        "state": "HISTORICAL_FROZEN_PR2672_NOT_CURRENT_MODEL"
+      },
+      {
+        "path": "backend/mongo_transaction_retry.py",
+        "mode": "100644",
+        "blob_oid": "94cba8cc08bf36f1ef279a8c8ccdaad51c2ce043",
+        "state": "HISTORICAL_FROZEN_PR2672_NOT_CURRENT_MODEL"
+      },
+      {
+        "path": "backend/operational_atomic.py",
+        "mode": "100644",
+        "blob_oid": "7fe2bb51dcf9976491e8a15b7caf984d6f01db58",
+        "state": "HISTORICAL_FROZEN_PR2672_NOT_CURRENT_MODEL"
+      },
+      {
+        "path": "backend/operational_order_charge_export.py",
+        "mode": "100644",
+        "blob_oid": "d5049cb73f39f6e55f491dcf9a6a816301d943e4",
+        "state": "HISTORICAL_FROZEN_PR2672_NOT_CURRENT_MODEL"
+      },
+      {
+        "path": "backend/tests/test_customer_return_restock.py",
+        "mode": "100644",
+        "blob_oid": "6a9305f1fd205dc4d088e41708910a168f25cc4a",
+        "state": "HISTORICAL_FROZEN_PR2672_NOT_CURRENT_MODEL"
+      },
+      {
+        "path": "backend/tests/test_dashboard_operational_statement_fees.py",
+        "mode": "100644",
+        "blob_oid": "46a35cf2cd7eb6b51af863b6926c1d97ccb2f0b6",
+        "state": "HISTORICAL_FROZEN_PR2672_NOT_CURRENT_MODEL"
+      },
+      {
+        "path": "backend/tests/test_dashboard_statement_payment_fees.py",
+        "mode": "100644",
+        "blob_oid": "ca7993a835282dad8336f04d652ff7a4e52b6a3a",
+        "state": "HISTORICAL_FROZEN_PR2672_NOT_CURRENT_MODEL"
+      },
+      {
+        "path": "backend/tests/test_g47_operational_boundary.py",
+        "mode": "100644",
+        "blob_oid": "1a9c202edd58fb81819c72e31504bbd1f8e8d691",
+        "state": "HISTORICAL_FROZEN_PR2672_NOT_CURRENT_MODEL"
+      },
+      {
+        "path": "backend/tests/test_mezan_mcp_ai_ads_authority.py",
+        "mode": "100644",
+        "blob_oid": "a896a5dd2d632bed9c9d6fd89188f207ca91b0fb",
+        "state": "HISTORICAL_FROZEN_PR2672_NOT_CURRENT_MODEL"
+      },
+      {
+        "path": "backend/tests/test_mezan_mcp_inventory_snapshot.py",
+        "mode": "100644",
+        "blob_oid": "fb17b0049046e049d94b90b01bb66aa678bf5b61",
+        "state": "HISTORICAL_FROZEN_PR2672_NOT_CURRENT_MODEL"
+      },
+      {
+        "path": "backend/tests/test_operational_order_charge_export.py",
+        "mode": "100644",
+        "blob_oid": "e58d45ebc88fc15c51ad6fdff7eef1c2073f706b",
+        "state": "HISTORICAL_FROZEN_PR2672_NOT_CURRENT_MODEL"
+      },
+      {
+        "path": "backend/tests/test_paid_bundle_files.py",
+        "mode": "100644",
+        "blob_oid": "daaabe190a45792adb9b4a0b77dd7819bb1e090d",
+        "state": "HISTORICAL_FROZEN_PR2672_NOT_CURRENT_MODEL"
+      },
+      {
+        "path": "release/release-intent-v5.json",
+        "mode": "100644",
+        "blob_oid": "fdd1b5e6da83b2c98f636d7db58b2b91e29bb3d1",
+        "state": "HISTORICAL_FROZEN_PR2672_NOT_CURRENT_MODEL"
+      }
+    ],
+    "not_current_model": true
+  },
+  "financial_set_difference": {
+    "current_only": [
+      ".github/workflows/mezan-mcp-gateway-tests.yml"
+    ],
+    "historical_only": [
+      "release/release-intent-v5.json"
+    ],
+    "shared_path_count": 19,
+    "current_Main_intent_preserved": [
+      "100644",
+      "blob",
+      "905f3f4f6b2c947cfeeb15c5e997dbebdb967439"
+    ],
+    "old_intent_port_forbidden": true
+  },
+  "queued_next27": {
+    "state": "IMMUTABLE_PENDING_RECONCILIATION_WITH_FINAL_FINANCIAL_MAIN",
+    "rows": [
+      {
+        "path": "backend/mezan_mcp/ads_decision_marketing.py",
+        "mode": "100644",
+        "blob_oid": "00b193b4942880dcedb6d0dd049368f83e4f3247",
+        "bytes": 49015,
+        "sha256": "668a91eb817093f18c0c019b58ad846f1a93459d4ee85b711e06b320ff49f437",
+        "state": "PROTECTED_QUEUED_INPUT_PENDING_FINAL_BASE_RECONCILIATION"
+      },
+      {
+        "path": "backend/tests/test_mezan_mcp_ads_decision_marketing.py",
+        "mode": "100644",
+        "blob_oid": "2473ca686624c5610fb9d4cc752802423cde3172",
+        "bytes": 61128,
+        "sha256": "d28a3cddb9a054d67320990d4ac1febfb9bad17cebba892c7ae151cea27ba59a",
+        "state": "PROTECTED_QUEUED_INPUT_PENDING_FINAL_BASE_RECONCILIATION"
+      },
+      {
+        "path": "backend/mezan_ai_team_runtime.py",
+        "mode": "100644",
+        "blob_oid": "7382143b90bbc0535fff0e0f29c0d1d58c1d23e4",
+        "bytes": 32017,
+        "sha256": "cc4ab72fed2f666ca08de76f6eeaea157c52fa3bcbb995089260880ba5e5d515",
+        "state": "PROTECTED_QUEUED_INPUT_PENDING_FINAL_BASE_RECONCILIATION"
+      },
+      {
+        "path": "backend/tests/test_mezan_mcp_ai_team.py",
+        "mode": "100644",
+        "blob_oid": "1afe32cb8e37a23cc8c66247ef4e16eae354ec11",
+        "bytes": 42102,
+        "sha256": "6d531e5ce5d99db74dec25e6fa104cdad64af6de290a4de13f44093df7cfbe80",
+        "state": "PROTECTED_QUEUED_INPUT_PENDING_FINAL_BASE_RECONCILIATION"
+      },
+      {
+        "path": "backend/mezan_mcp/products_write.py",
+        "mode": "100644",
+        "blob_oid": "62e0822994c3cf34f802379bd30fe7475002ca9c",
+        "bytes": 41834,
+        "sha256": "6fc853dc167727a94d8ae0acf0a0dd32138ed362f29270424fbb4db3af39062f",
+        "state": "PROTECTED_QUEUED_INPUT_PENDING_FINAL_BASE_RECONCILIATION"
+      },
+      {
+        "path": "backend/tests/test_mezan_mcp_products_write.py",
+        "mode": "100644",
+        "blob_oid": "fcda3787ac8557b53e985c087863844b2d8d05d3",
+        "bytes": 43889,
+        "sha256": "544c79aa25639efccfc39fe4eb3de22a0740758568c89c94cbe642f392108a20",
+        "state": "PROTECTED_QUEUED_INPUT_PENDING_FINAL_BASE_RECONCILIATION"
+      },
+      {
+        "path": "backend/integrations_control_center/ads_auto_sync_scheduler.py",
+        "mode": "100644",
+        "blob_oid": "334bd7264c416b49c816c543a4ff5f4af96a1301",
+        "bytes": 120958,
+        "sha256": "9056d948549f0e6317fe1f744291f3339fb66ba1c9d9ab3fd806d69e9a5a42f7",
+        "state": "PROTECTED_QUEUED_INPUT_PENDING_FINAL_BASE_RECONCILIATION"
+      },
+      {
+        "path": "backend/tests/test_meta_dashboard_hourly_canonical_sync.py",
+        "mode": "100644",
+        "blob_oid": "bed215061460a240f975dad7b7265f5190d6e531",
+        "bytes": 13916,
+        "sha256": "3234ccc8d0b510582704718fbcc19883fdfda3c569381d05afeecf50cb14eaa1",
+        "state": "PROTECTED_QUEUED_INPUT_PENDING_FINAL_BASE_RECONCILIATION"
+      },
+      {
+        "path": "backend/tests/test_mezan_budget_catalogue_capacity.py",
+        "mode": "100644",
+        "blob_oid": "3c4458ec52a7a1138c3ced37519b456cad0043c0",
+        "bytes": 22233,
+        "sha256": "baab8f95137e9a51236d2905e7d9408b3c613d4255e0beb715b4cd72f1ce631b",
+        "state": "PROTECTED_QUEUED_INPUT_PENDING_FINAL_BASE_RECONCILIATION"
+      },
+      {
+        "path": "backend/integrations_control_center/google_ads_workspace.py",
+        "mode": "100644",
+        "blob_oid": "4c2669431686d00e282a250c9eb78b44daf42f0f",
+        "bytes": 22727,
+        "sha256": "a69640b9e43dc3a22731d713a5174557af8f592943521e320bc02fe82410e996",
+        "state": "PROTECTED_QUEUED_INPUT_PENDING_FINAL_BASE_RECONCILIATION"
+      },
+      {
+        "path": "backend/integrations_control_center/google_ads_management.py",
+        "mode": "100644",
+        "blob_oid": "0cf3557aad0612ba43024b773534cf7acc0bfc11",
+        "bytes": 47884,
+        "sha256": "22e03e6e19278b044dbd335b657ca2a34d253d255e7a754068ba694c8bd72c18",
+        "state": "PROTECTED_QUEUED_INPUT_PENDING_FINAL_BASE_RECONCILIATION"
+      },
+      {
+        "path": "backend/integrations_control_center/google_ads_campaign_builder.py",
+        "mode": "100644",
+        "blob_oid": "994923cc293d89220803c7aeeae7232a4c0e8abd",
+        "bytes": 93330,
+        "sha256": "0c45d27e22e56eb76a895f03560bf51ca8b167f4e45440d376fa2941df031bd2",
+        "state": "PROTECTED_QUEUED_INPUT_PENDING_FINAL_BASE_RECONCILIATION"
+      },
+      {
+        "path": "backend/integrations_control_center/google_ads_ai.py",
+        "mode": "100644",
+        "blob_oid": "e34140e56c2c97806d734e8cdb642eb8153f0b58",
+        "bytes": 59607,
+        "sha256": "f83a6b514315220c072f637cda434b62c2194d0c1eb70a3d21c814b7a4526cb4",
+        "state": "PROTECTED_QUEUED_INPUT_PENDING_FINAL_BASE_RECONCILIATION"
+      },
+      {
+        "path": "frontend/src/components/marketing/GoogleAdsWorkspace.jsx",
+        "mode": "100644",
+        "blob_oid": "e5ee4855347c8812fb97b983d99c1e341e57121f",
+        "bytes": 55824,
+        "sha256": "4e56082681adf63a275c98e9efb980fa48b17227e90c0997b23c3325bcdbcb70",
+        "state": "PROTECTED_QUEUED_INPUT_PENDING_FINAL_BASE_RECONCILIATION"
+      },
+      {
+        "path": "frontend/src/components/marketing/GoogleCampaignComposer.jsx",
+        "mode": "100644",
+        "blob_oid": "c3de5e4bfcc70c597ffbea24e299a561e23f37c5",
+        "bytes": 118569,
+        "sha256": "a4b92823c144fbde9a4172330d072857e373b9a837e1208e8f8ce57a23c8a243",
+        "state": "PROTECTED_QUEUED_INPUT_PENDING_FINAL_BASE_RECONCILIATION"
+      },
+      {
+        "path": "backend/tests/test_google_ads_workspace.py",
+        "mode": "100644",
+        "blob_oid": "a1e7a9a25c7e175bdb16b7a29907cd227fd6c910",
+        "bytes": 34676,
+        "sha256": "4bcdc565b855c2046844cb4893f80d98b73cfb3ea31194c1f66a15463fd00d62",
+        "state": "PROTECTED_QUEUED_INPUT_PENDING_FINAL_BASE_RECONCILIATION"
+      },
+      {
+        "path": "backend/tests/test_google_ads_campaign_builder.py",
+        "mode": "100644",
+        "blob_oid": "4cd8e1dff3a9c1aff01b656b0da152131f218ed5",
+        "bytes": 59379,
+        "sha256": "15065d713cdc498438b51b20964e49dcd9ae8594aba07a3fef661a1db874a97f",
+        "state": "PROTECTED_QUEUED_INPUT_PENDING_FINAL_BASE_RECONCILIATION"
+      },
+      {
+        "path": "backend/tests/test_google_ads_management.py",
+        "mode": "100644",
+        "blob_oid": "6728a50929388fea2370e52ed8fbcb364c6589df",
+        "bytes": 44917,
+        "sha256": "1accfadd680386c4e004be631c567a07c628bfe73265ac1c5e18aaef0c9e950f",
+        "state": "PROTECTED_QUEUED_INPUT_PENDING_FINAL_BASE_RECONCILIATION"
+      },
+      {
+        "path": "backend/tests/test_google_ads_ai.py",
+        "mode": "100644",
+        "blob_oid": "97c1c80f9408350ca6c29421ac6c8b0798e60b6c",
+        "bytes": 43383,
+        "sha256": "6c1233f1d0f10711f70fca97f4e47606f2c5d722b8f7b486fff1c69455bc9489",
+        "state": "PROTECTED_QUEUED_INPUT_PENDING_FINAL_BASE_RECONCILIATION"
+      },
+      {
+        "path": "frontend/src/components/marketing/GoogleAdsWorkspace.test.jsx",
+        "mode": "100644",
+        "blob_oid": "ac09973fcb996093822fd456cd3ff2a9a2dd0c00",
+        "bytes": 24299,
+        "sha256": "bf9b521647dd28281d03276beed71e09a3232511b75c335d8a326154a366d973",
+        "state": "PROTECTED_QUEUED_INPUT_PENDING_FINAL_BASE_RECONCILIATION"
+      },
+      {
+        "path": "frontend/src/components/marketing/GoogleCampaignComposer.test.jsx",
+        "mode": "100644",
+        "blob_oid": "466e1305e4cfacda317c7a515bf72ab7ede7fc66",
+        "bytes": 58102,
+        "sha256": "974d094539c200dc5ad6ffb46af8de74045d02076f8da3110490129a4c494d90",
+        "state": "PROTECTED_QUEUED_INPUT_PENDING_FINAL_BASE_RECONCILIATION"
+      },
+      {
+        "path": "backend/integrations_control_center/google_ads_routes.py",
+        "mode": "100644",
+        "blob_oid": "404d7f541d2a6d68669e3442a5a0e31e8eb765ef",
+        "bytes": 31867,
+        "sha256": "0222e99e51bcf78157d5debf899627d6dc6158abe20ad542ca87ed6b18375a5f",
+        "state": "PROTECTED_QUEUED_INPUT_PENDING_FINAL_BASE_RECONCILIATION"
+      },
+      {
+        "path": "backend/tests/test_mezan_mcp_products_price_matrix.py",
+        "mode": "100644",
+        "blob_oid": "2b934d5730d6263f7e2ae86b2a7528624aa224ca",
+        "bytes": 3283,
+        "sha256": "2ef8dad152bc8c1a46042b5d3dcfd268b7803da3e949f358c5f5eb7758261389",
+        "state": "PROTECTED_QUEUED_INPUT_PENDING_FINAL_BASE_RECONCILIATION"
+      },
+      {
+        "path": "backend/tests/r246_meta_expected_identities.json",
+        "mode": "100644",
+        "blob_oid": "4044e534ad06b8faaa0da52629dcbeeafb31f42b",
+        "bytes": 41213,
+        "sha256": "e8450058d9dad437a8bdec6b44812a59d99f1000519f89ff869e8dd1b2c648e6",
+        "state": "PROTECTED_QUEUED_INPUT_PENDING_FINAL_BASE_RECONCILIATION"
+      },
+      {
+        "path": ".github/workflows/google-ads-full-management.yml",
+        "mode": "100644",
+        "blob_oid": "7a5cc41ab115a23884b9ec414c626077d3f36f0a",
+        "bytes": 13672,
+        "sha256": "ae4b9caa3adbbd71f07ef1d5ce8fd260a1053301c35f8be0a9bbe5584a28c82c",
+        "state": "PROTECTED_QUEUED_INPUT_PENDING_FINAL_BASE_RECONCILIATION"
+      },
+      {
+        "path": ".github/workflows/amasi-ai-management.yml",
+        "mode": "100644",
+        "blob_oid": "b5c38e8ff62f6f582930699c7dfad8feeb348d74",
+        "bytes": 16646,
+        "sha256": "1aef6bd2badd5b97755946adc12cf86ee112052cc94c8ca0c1c117bb7efd20d9",
+        "state": "PROTECTED_QUEUED_INPUT_PENDING_FINAL_BASE_RECONCILIATION"
+      },
+      {
+        "path": ".github/workflows/ads-auto-sync-5min-v2.yml",
+        "mode": "100644",
+        "blob_oid": "b22794f8b0419ac1d1c4dddf35032735b3cb31a6",
+        "bytes": 5915,
+        "sha256": "5784b75dc1d7e1c327d9f448ddd0660d12af8f71d3ec44c50658403eeaaf42df",
+        "state": "PROTECTED_QUEUED_INPUT_PENDING_FINAL_BASE_RECONCILIATION"
+      }
+    ]
+  },
+  "release_dependency_controls": {
+    "rows": [
+      {
+        "path": "AGENTS.md",
+        "main_record": {
+          "mode": "100644",
+          "type": "blob",
+          "oid": "0e0bbff4d9625f9323affae84b620a0cf12eb209"
+        },
+        "primary_editor": "Root",
+        "state": "PROTECTED_CURRENT_MAIN_CONTROL"
+      },
+      {
+        "path": "scripts/production_release_guard.py",
+        "main_record": {
+          "mode": "100644",
+          "type": "blob",
+          "oid": "bc03ccfae879dcfcad3fa80a7dc5e63c5aa98252"
+        },
+        "primary_editor": "Root",
+        "state": "PROTECTED_CURRENT_MAIN_CONTROL"
+      },
+      {
+        "path": "scripts/emergent_deployment_adapter.py",
+        "main_record": {
+          "mode": "100644",
+          "type": "blob",
+          "oid": "ffc6d15a6aae6db7024a1fde26f02de76889480e"
+        },
+        "primary_editor": "Root",
+        "state": "PROTECTED_CURRENT_MAIN_CONTROL"
+      },
+      {
+        "path": "backend/release_protocol_v5.py",
+        "main_record": {
+          "mode": "100644",
+          "type": "blob",
+          "oid": "513321a4199e03bcb0965aab7baeabf0ee2410e2"
+        },
+        "primary_editor": "Root",
+        "state": "PROTECTED_CURRENT_MAIN_CONTROL"
+      },
+      {
+        "path": "backend/release_identity.py",
+        "main_record": {
+          "mode": "100644",
+          "type": "blob",
+          "oid": "ee4d95f2808f114435dfccef38b77276875cbb0b"
+        },
+        "primary_editor": "Root",
+        "state": "PROTECTED_CURRENT_MAIN_CONTROL"
+      },
+      {
+        "path": "backend/frontend_build_identity.py",
+        "main_record": {
+          "mode": "100644",
+          "type": "blob",
+          "oid": "e7be1fa9a21e9312544f38b0e5f5b309cbdc165d"
+        },
+        "primary_editor": "Root",
+        "state": "PROTECTED_CURRENT_MAIN_CONTROL"
+      },
+      {
+        "path": "scripts/verify_frontend_build.py",
+        "main_record": {
+          "mode": "100644",
+          "type": "blob",
+          "oid": "8d9a5c31963aba825dc4a1d8edebf0db92c00601"
+        },
+        "primary_editor": "Root",
+        "state": "PROTECTED_CURRENT_MAIN_CONTROL"
+      },
+      {
+        "path": "scripts/frontend_release_toolchain.py",
+        "main_record": {
+          "mode": "100644",
+          "type": "blob",
+          "oid": "24ec1b60656aafe4bf1514df06592d8c108335e2"
+        },
+        "primary_editor": "Root",
+        "state": "PROTECTED_CURRENT_MAIN_CONTROL"
+      },
+      {
+        "path": "frontend/scripts/build-entry.cjs",
+        "main_record": {
+          "mode": "100644",
+          "type": "blob",
+          "oid": "327ea41b20dc49c6ce3597969b77774deed6c0d3"
+        },
+        "primary_editor": "Root",
+        "state": "PROTECTED_CURRENT_MAIN_CONTROL"
+      },
+      {
+        "path": "frontend/scripts/build-release-frontend.cjs",
+        "main_record": {
+          "mode": "100644",
+          "type": "blob",
+          "oid": "63704e2148fc2fe745376bae6dc3e6eab8c4c339"
+        },
+        "primary_editor": "Root",
+        "state": "PROTECTED_CURRENT_MAIN_CONTROL"
+      },
+      {
+        "path": "frontend/package.json",
+        "main_record": {
+          "mode": "100644",
+          "type": "blob",
+          "oid": "73aa1b6501d5672f4dca206d43ee3f97b63b537a"
+        },
+        "primary_editor": "Root",
+        "state": "PROTECTED_CURRENT_MAIN_CONTROL"
+      },
+      {
+        "path": "frontend/yarn.lock",
+        "main_record": {
+          "mode": "100644",
+          "type": "blob",
+          "oid": "55f713dc2c63477bb88d0982aeed1cf3a2ca1bd8"
+        },
+        "primary_editor": "Root",
+        "state": "PROTECTED_CURRENT_MAIN_CONTROL"
+      },
+      {
+        "path": "backend/requirements.txt",
+        "main_record": {
+          "mode": "100644",
+          "type": "blob",
+          "oid": "2e1df2892701c280362cf92ed6e60ba8f021b939"
+        },
+        "primary_editor": "Root",
+        "state": "PROTECTED_CURRENT_MAIN_CONTROL"
+      },
+      {
+        "path": "release/release-intent-v5.json",
+        "main_record": {
+          "mode": "100644",
+          "type": "blob",
+          "oid": "905f3f4f6b2c947cfeeb15c5e997dbebdb967439"
+        },
+        "primary_editor": "Root",
+        "state": "PROTECTED_CURRENT_MAIN_CONTROL"
+      }
+    ],
+    "original_guard_and_AGENTS_required": true,
+    "another_owner_lease_clear_or_abort_forbidden": true
+  },
+  "shared_contracts": [
+    {
+      "path": "backend/mezan_mcp/ads_decision_sources.py",
+      "reason": "Both streams edit load_facts.prepare: profitability lifecycle/eligibility versus request-wide canonical order identity. Root integrates both hunks; preserve tenant/snapshot/row-byte-time controls and current_profitability_estimate=False.",
+      "current_financial20": false,
+      "queued_next27": false
+    },
+    {
+      "path": "backend/mezan_mcp/ads_decision_marketing.py",
+      "reason": "Campaign precise spend/forecast and TikTok identity logic shares this file with frozen next27 R2 Snapchat transactional catalogue_rows capacity path; neither whole-file body may replace the other.",
+      "current_financial20": false,
+      "queued_next27": true
+    },
+    {
+      "path": ".github/workflows/amasi-ai-management.yml",
+      "reason": "Campaign selectors overlap financial20 and next27. Root assembles CI while preserving financial folded main/34 original module order/custom pipefail/fee focused and next27 preflight/native20001/325/Golden17/Meta evidence gates.",
+      "current_financial20": true,
+      "queued_next27": true
+    },
+    {
+      "path": ".github/workflows/snapchat-settings-management-v2.yml",
+      "reason": "Shared CI integration surface. Campaign proposes existing outcome selectors; Root owns recipe reconciliation and inherited gates.",
+      "current_financial20": false,
+      "queued_next27": false
+    },
+    {
+      "path": "scripts/amasi_ai_scope_profile.py",
+      "reason": "Authorization/scope-profile integration control. Published branch proposes an exact event/ref/path profile; this audit does not approve that grant.",
+      "current_financial20": false,
+      "queued_next27": false
+    },
+    {
+      "path": "backend/tests/test_amasi_ai_scope_profile.py",
+      "reason": "Authorization and negative scope regressions are Root-controlled integration tests.",
+      "current_financial20": false,
+      "queued_next27": false
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ads_identity_integrity.py",
+      "reason": "Shared attribution/parent identity acceptance test.",
+      "current_financial20": false,
+      "queued_next27": false
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ads_order_identity_batches.py",
+      "reason": "Cross-batch canonical order identity contract spans campaign and financial facts.",
+      "current_financial20": false,
+      "queued_next27": false
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ads_shared_precision.py",
+      "reason": "Cross-provider/shared monetary aggregation acceptance test.",
+      "current_financial20": false,
+      "queued_next27": false
+    }
+  ],
+  "acceptance_criteria": {
+    "profitability": [
+      "تحقق أفواج cancelled/refunded/pending والمراجعة دون تحويل سياسة محفوظة إلى دليل تحصيل أو تكلفة.",
+      "تحقق تفاصيل actual historical cost والكميات والمجاميع دون double counting؛ نقص التفاصيل أو المصروفات يبقي profit/completeness unknown؛ لا ترقية catalogue/BOM/declared opening إلى actual.",
+      "حفظ current_profitability_estimate=False وانتقاء regression الربحية والأفواج الحالية المتأثرة على المصدر المركب، مع أصل JUnit وهوية كل حالة مطلوبة."
+    ],
+    "campaign_intelligence": [
+      "حفظ دقة native/FX حتى التجميع والتنبيه والتوقع، والتقريب للعرض فقط؛ فصل provider/account ورفض parent/identity غير المثبت.",
+      "رفض order identity المكرر عبر batches قبل تضخيم الأرقام؛ فصل true-zero عن missing/unknown.",
+      "حفظ نطاق series الفعلي وliteral cost_complete=True؛ تبقى النتيجة غير المثبتة inconclusive/null ولا تمنح write authority.",
+      "انتقاء اختبارات identity/batches/precision/scope/outcomes على المصدر المركب مع حفظ الأصل؛ لا نقل نتائج c288 أو STATUS."
+    ],
+    "combined_current_source": [
+      "تثبيت actual head/tree/base وكل mode/OID، وربط literal checkout أو merge parents/tree بصدق؛ تقدم Main يستلزم reconciliation جديدًا.",
+      "حفظ AMI folded run>- وأول6tokens/ترتيب34module وcustom -euo/pipefail/tee والـfee focused، وG47/Gateway/Balance selectors/env/resources/cleanup؛ لا تضييق selectors.",
+      "مصالحة hunks sources/marketing/AMI تسلسليًا مع بقاء row-byte-time/session/tenant و500fallback وactual-costFalse والـGolden/oracles.",
+      "تحقق XML من native20001 بالاسم/classname مرة واحدة في نفسmain، وselected325/Golden17/Meta42 وهويات native المطلوبة؛ لا invocation إضافي ولا تحويل skip إلىPASS.",
+      "حفظ stdout/stderr/OSexit/XML وversions/cleanup/artifact SHA/CRC لكل cohort؛ فصل log-only عنXML وعدم ادعاء global unique count أو جمع أفواج متداخلة.",
+      "مراجعة first exact-source CI وأصول الحالات المطلوبة و0FES وعدمskip لها وفق عقدها، مع إبقاء conditional SKIP الأخرى موصوفة؛ لا author STATUS/ZIP/greenjob كبديل.",
+      "لا تغيير guards أوwriter enums أوowner/admission/lease أوCPU/rows/bytes/pages/time أوfailure oracles."
+    ]
+  },
+  "protected_policy": {
+    "SAR15000": "السياسة القائمة محفوظة؛ لا hard-cap شامل مثبت من دقة spend أو catalogue وحده.",
+    "unknown_fail_closed": "missing/partial/stale/currency/time/actual-cost/liability غير المثبتة تبقىunknown وتغلق المسار المعني؛ لا تصنيع صفر أو complete.",
+    "authority": "لا تمنح الوثيقة financial/ad/provider write أوpolicy grant أوworker/delegation activation أوquota/cadence change.",
+    "release": "يحفظ release_protocol_v5 ومصدر الهوية والحارس الأصلي وAGENTS وprepare/prepublish/verify؛ لا تغييرlease أوclear/abort لمالك آخر."
+  },
+  "public_evidence_boundary": {
+    "author_STATUS_claims_are_not_acceptance": true,
+    "native_zip_not_copied_or_accepted_here": true,
+    "raw_tokens_customer_data_private_download_refs_excluded": true,
+    "issue1006_body_not_read": true
+  },
+  "adopted_by": "Root under owner integration instruction 2026-12-30"
+}

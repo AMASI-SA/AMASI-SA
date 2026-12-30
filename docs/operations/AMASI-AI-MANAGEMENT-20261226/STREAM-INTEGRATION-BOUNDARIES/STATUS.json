@@ -1,0 +1,51 @@
+{
+  "schema": "stream_integration_boundaries_status_v1",
+  "state": "ROOT_ADOPTED_FILE_BOUNDARIES_NEW_FINANCIAL_SOURCE_PUSHED_NEXT_HUNKS_PREPARING",
+  "prepared_at_utc": "2026-12-30T19:29:20.332803+00:00",
+  "fixed_profit_sha": "5c2ec7fd7918ed730e5cb944c79fbedfce56f9ee",
+  "fixed_campaign_sha": "c288da91fe167846db4ed5813863cb401840fc72",
+  "Main_reference": "b3a5442b1bd5c7b1804ec22ac197799713f613d9",
+  "current_financial_model_tree": "84586263115241cc49bbafbd1286193742504f17",
+  "current_financial_Source_SHA": "a306381caf39d9734948a8c4c49343c5e25c5ebb",
+  "current_financial20_definition": "19 financial paths + Gateway capture",
+  "historical_financial20_definition": "19 financial paths + old intent; not current model",
+  "scope": "تنسيق حدود ملفات وتكامل فقط؛ لا تطوير ميزات أوتنفيذ أو قبول مصدر/إصدار",
+  "ordered_next_steps": [
+    "Collect first literal A306 CI and candidate originals; no historical result transfer.",
+    "Prepare sources/marketing/AMI/scope reconciliation in parallel; Root reviews exact hunks and final current base.",
+    "After fresh Source/candidate/intent-onlyB/Host/actualCode gates, obtain exact-version publication authority."
+  ],
+  "execution": {
+    "Source": false,
+    "SDK": false,
+    "tests": false,
+    "compile": false,
+    "CI": false,
+    "Code": false,
+    "Git_writes": false,
+    "network_polling": false,
+    "activation": false,
+    "publication": false
+  },
+  "acceptance": {
+    "metadata_fixed_path_bindings": true,
+    "stream_semantics": false,
+    "combined_source": false,
+    "native_provider": false,
+    "hardcap15000": false,
+    "financial_release": false
+  },
+  "authorship_disclosure": "كاتب المسودة ساهم سابقًا فيR3/R4/clock/PaidBundle/Google/fee؛ هذا تنسيق بيانات وليس اعتمادًا مستقلًا لدلالاتها.",
+  "snapshot_policy": "لاretarget تلقائيًا؛ أيhead جديد يتطلب سجلًا ومراجعةصريحة.",
+  "evidence_policy": "لاZIPbody أوauthorSTATUS كقبول؛ لاcustomer/token/private refs.",
+  "adopted_utc": "2026-12-30T19:51:08.588500+00:00",
+  "current_financial_PR": 2682,
+  "current_financial_CI": "FIRST_CURRENT_CI_NOT_ACCEPTED",
+  "execution_scope": "execution fields describe the author D-only document-preparation stage; Root adoption and source Git writes are recorded separately below.",
+  "Root_adoption": {
+    "document_Git_commit_and_push": true,
+    "Source_A306_ordinary_push": true,
+    "Source_tests_or_CI_acceptance": false,
+    "Code_lease_merge_publish_business_write": false
+  }
+}
