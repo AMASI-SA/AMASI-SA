@@ -8,7 +8,7 @@
   "integrated_supplier_commit": "0dc0c9491e",
   "native_repository": "AMASI-SA/amasi-mobile",
   "native_branch": "codex/courier-monthly-unified-20261219",
-  "state": "SOURCE_F969_INTEGRATED_GREEN_EXACT_CI_INTENT_AND_PRODUCTION_ACCEPTANCE_PENDING",
+  "state": "FROZEN_A_F969_B_E4B541_EXACT_B_CI_AND_CLOUD_SPACE_PENDING",
   "continuation_chat": "01a2940d-3491-7543-a4bf-51a0ae70f814",
   "fresh_production_base": "2cd727749ec1e0f07e192942386af219e1664eca",
   "integrated_production_checkpoint": "5155ab07a10bc8f9d5ae54da773c85e4002b0f30",
@@ -32,7 +32,7 @@
   "latest_focused_evidence": "Correction happy+edge run33 passed46.80s before final standard import-claim parity; separate final cross-namespace reimport test1 passed5.19s. Earlier existing manual/strict review106 passed45.59s. Settlement public HTTP/mobile actor2 passed5.22s. Tracking HTTP41 passed plus10 subtests; native proof/global/compact12+19+19 contracts pass. Monthly/PDF43 passed75.49s before final opening-row refinement, PDF19 passed28.02s after refinement and all7 synthetic pages inspected. These runs overlap and are not additive. Full exact-checkpoint combined verification remains pending.",
   "native_state": "Signed APK97/runtimeea66 unchanged; normal initial MFA and96-to97 update were verified. A later owned cold boot again verified version97/UID10209/dataDir/original firstInstallTime. Last screenshot showed login and a SystemUI boot ANR; observed Wait was selected. No full native account/fontScale/keyboard/proof acceptance claim. Emulator cooperatively stopped again for temporary user-authorized resource coordination; resume only after resource handoff.",
   "release_state": "Final combined source is ready for checkpoint, not frozen. Prior source393c/deployment2cd completed official verify3 and closeditslease normally; monitor CUA window still reserved. Root owns next publication. No own/app change,actualrehearsal,lease,prepare/prepublish/publish orfinancial action.",
-  "next_safe_action": "Keep A f969 immutable. Verify exact-source producer52804104867 artifact and source manifests; freeze only intent B; inspect exact-B checks/rehearsals. Continue original statements read-only. Before shared app: fresh inactive official status, source/branch/origin/tracked-clean proof, private original-file preservation, actual adapter, prepare/prepublish, single publication and full official verification3/statusinactive. Only then bounded current native source review; never repeat31fee+2cash previously saved authorities.",
+  "next_safe_action": "Retain immutable A/B. Inspect exact-B CI/rehearsals; diagnose Cloud disk read-only before attempting preservation again, do not overwrite partial evidence. Fresh inactive/origin/cleanliness and a successful private original-file preservation remain mandatory before app FF/actual adapter, prepare/prepublish and publication. Statement ambiguities remain held. No repeat of31+2 already saved authorities.",
   "latest_actual_contract_evidence": {
     "asgi_requests": 38,
     "result": "passed",
@@ -310,11 +310,11 @@
     "owner_page_catalog": "49passed16.92s/2existingwarnings",
     "source_only_history_checked": true,
     "source_base": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
-    "intent_b": null,
+    "intent_b": "e4b5411dbf5ec36a3d654e0cfef5071582074eed",
     "ci_runs": {
-      "OperationalBalance": 52804104729,
-      "MezanReleaseReadinessProducer": 52804104867,
-      "Stock": 52804104816
+      "OperationalBalance": 52806692967,
+      "MezanReleaseReadiness": 52806693251,
+      "Stock": 52806692972
     },
     "prior_pr2671": "closed unmerged; immutable A1756/B141d branch and all CI evidence preserved",
     "ci_superseded": "Old1338/6fca checks are not counted for this head; most were already completed/superseded when cancel was requested. Only old6fca CodeQL52798249336 cancellation was accepted. No Production verifier or foreign run was interrupted.",
@@ -331,10 +331,11 @@
         "sha256": "aacbf07a95df850632785b741afaf1d8a69a09ea55ad565d80ce1554d5f903cf"
       }
     },
-    "superseded_source": "5dd1ea5ed7b2979c3caf537168f055ea944e582e; private candidate retained, no B ever created from it"
+    "superseded_source": "5dd1ea5ed7b2979c3caf537168f055ea944e582e; private candidate retained, no B ever created from it",
+    "source_ci_concurrency": "Exact-A producer52804104867 SUCCESS; Operational/Stock A runs superseded/cancelled by new intent push, not counted green. Exact-B checks now required."
   },
   "latest_official_release_status": {
-    "observed_at": "2026-12-30T17:05:20.822325+00:00",
+    "observed_at": "2026-12-30T17:52:27.642674+00:00",
     "active": false,
     "official_exit_code": 0,
     "head": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
@@ -375,6 +376,29 @@
     "target": "/app/.release-preserved/courier-source-2676-original-files-20261230-01",
     "scope": "File preservation only, not financial DB backup. Fetch/show blob only after fresh inactive status; never deploy this OPS branch.",
     "verification": "Exact prior reviewed helper bytes except new exclusive target; compile and NUL-path parser checked.",
-    "executed_on_production": false
+    "executed_on_production": true,
+    "result": "FAILED_ENOSPC; no accepted baseline or archive proof. Own partial tar retained, not overwritten. Original tracked files remain clean.",
+    "own_partial_archive_bytes": 49930240
+  },
+  "prior_frozen_release": null,
+  "frozen_release": {
+    "source_git_sha": "f9692b84bb58ff75313a6bef872c5b0fd34efc13",
+    "intent_git_sha": "e4b5411dbf5ec36a3d654e0cfef5071582074eed",
+    "source_base_git_sha": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
+    "release_id": "rg5-537b6e7f25fb703f5a4c93caaa7187b727f0a41e0515fc1908284e9520c1e06e",
+    "intent_sha256": "74d6bcb8221629d26a9b9f25bca7f8012245bbabf819b45ab21fcfca92b4bb5a",
+    "intent_only_b_proved": true,
+    "frontend_git_records_independently_verified": 1509,
+    "backend_and_control_git_manifests_exact": true,
+    "production_merged": false,
+    "actual_app_rehearsal_started": false,
+    "lease_created": false,
+    "publication_started": false
+  },
+  "cloud_space_blocker": {
+    "observed": "Native own Terminal2: failed file archive with OSError28 No space left on device. Subsequent read reports free208338944 bytes on10464022528-byte filesystem. Own failed partial tar49930240 bytes only; no deletion or cleanup performed.",
+    "production_publication_started": false,
+    "financial_write": false,
+    "next": "Read-only filesystem usage diagnosis; never delete unrelated originals/archives or fabricate preservation success."
   }
 }

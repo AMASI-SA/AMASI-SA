@@ -3,7 +3,7 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/courier-source-evidence-20261230",
   "base_sha": "967ef4556c1cfc1b4679737323a41551076267a4",
-  "state": "SOURCE_F969_INTEGRATED_GREEN_EXACT_CI_INTENT_AND_PRODUCTION_ACCEPTANCE_PENDING",
+  "state": "FROZEN_A_F969_B_E4B541_EXACT_B_CI_AND_CLOUD_SPACE_PENDING",
   "authorization": "Continue the courier-account repair under the existing unified courier contract; user instructed to continue fixing the pictured monthly account error.",
   "contract": "docs/operations/COURIER-MONTH-SOURCE-20261230/CONTRACT.md",
   "prior_authoritative_checkpoint": {
@@ -137,7 +137,7 @@
   "new_publication_started": false,
   "other_chats_or_agents_contacted": false,
   "blocker": "Exact f969 CI/intent and guarded publication pending. Native review cases plus complete monthly, cross-app balance and PDF acceptance remain open.",
-  "next_safe_action": "Keep A f969 immutable. Verify exact-source producer52804104867 artifact and source manifests; freeze only intent B; inspect exact-B checks/rehearsals. Continue original statements read-only. Before shared app: fresh inactive official status, source/branch/origin/tracked-clean proof, private original-file preservation, actual adapter, prepare/prepublish, single publication and full official verification3/statusinactive. Only then bounded current native source review; never repeat31fee+2cash previously saved authorities.",
+  "next_safe_action": "Retain immutable A/B. Inspect exact-B CI/rehearsals; diagnose Cloud disk read-only before attempting preservation again, do not overwrite partial evidence. Fresh inactive/origin/cleanliness and a successful private original-file preservation remain mandatory before app FF/actual adapter, prepare/prepublish and publication. Statement ambiguities remain held. No repeat of31+2 already saved authorities.",
   "fresh_production_remote_observed": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
   "fresh_production_scope_diff": "Production advanced through stock-only PR2668 and its release intent. No overlap with the courier runtime patch. Current candidate is unfrozen and must be integrated above fresh Production without importing an intent change into its source-only history.",
   "integration_base_sha": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
@@ -187,17 +187,14 @@
   },
   "publication_blocker": "Latest official historical17:05 status inactive; fresh official status/origin/preservation/actual adapter still required. No governed B or own lease yet.",
   "frozen_release": {
-    "base_j": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
-    "source_a": "1756dff38f342ddff6aa2d6a0f9ca17a5168101f",
-    "intent_b": "141df8db9bf84cbffd2aa40bcc50c47634bab59d",
-    "branch": "codex/courier-preview-release-20261230",
-    "release_id": "rg5-a06b7be9f8873b5e1cdd1ee7ed6e7a9228d9ed841622ea5573726a5f5f3a788d",
-    "candidate_artifact_sha256": "85f4a0643dbe5862f6d0965bd4561cafa38fc3018213e26825f6974fd5194c9c",
-    "exact_artifact_bytes_committed": true,
-    "git_source_intent_contract_verified": true,
-    "backend_and_release_control_git_manifests_match": true,
-    "local_full_validation_limit": "NTFS reports frontend.env mode0666 and the unmodified whole-workspace validator refused it. No permission or guard bypass. Successful Linux producer performed full candidate validation; reviewed-B Linux clean-clone rehearsal remains required.",
-    "source_frozen_no_more_source_or_doc_edits_on_release_branch": true,
+    "source_git_sha": "f9692b84bb58ff75313a6bef872c5b0fd34efc13",
+    "intent_git_sha": "e4b5411dbf5ec36a3d654e0cfef5071582074eed",
+    "source_base_git_sha": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
+    "release_id": "rg5-537b6e7f25fb703f5a4c93caaa7187b727f0a41e0515fc1908284e9520c1e06e",
+    "intent_sha256": "74d6bcb8221629d26a9b9f25bca7f8012245bbabf819b45ab21fcfca92b4bb5a",
+    "intent_only_b_proved": true,
+    "frontend_git_records_independently_verified": 1509,
+    "backend_and_control_git_manifests_exact": true,
     "production_merged": false,
     "actual_app_rehearsal_started": false,
     "lease_created": false,
@@ -211,7 +208,9 @@
     "target": "/app/.release-preserved/courier-source-2676-original-files-20261230-01",
     "scope": "File preservation only, not financial DB backup. Fetch/show blob only after fresh inactive status; never deploy this OPS branch.",
     "verification": "Exact prior reviewed helper bytes except new exclusive target; compile and NUL-path parser checked.",
-    "executed_on_production": false
+    "executed_on_production": true,
+    "result": "FAILED_ENOSPC; no accepted baseline or archive proof. Own partial tar retained, not overwritten. Original tracked files remain clean.",
+    "own_partial_archive_bytes": 49930240
   },
   "account_cash_review_source_fix": {
     "source_branch": "codex/courier-account-source-20261230",
@@ -259,11 +258,11 @@
     "owner_page_catalog": "49passed16.92s/2existingwarnings",
     "source_only_history_checked": true,
     "source_base": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
-    "intent_b": null,
+    "intent_b": "e4b5411dbf5ec36a3d654e0cfef5071582074eed",
     "ci_runs": {
-      "OperationalBalance": 52804104729,
-      "MezanReleaseReadinessProducer": 52804104867,
-      "Stock": 52804104816
+      "OperationalBalance": 52806692967,
+      "MezanReleaseReadiness": 52806693251,
+      "Stock": 52806692972
     },
     "prior_pr2671": "closed unmerged; immutable A1756/B141d branch and all CI evidence preserved",
     "ci_superseded": "Old1338/6fca checks are not counted for this head; most were already completed/superseded when cancel was requested. Only old6fca CodeQL52798249336 cancellation was accepted. No Production verifier or foreign run was interrupted.",
@@ -280,10 +279,11 @@
         "sha256": "aacbf07a95df850632785b741afaf1d8a69a09ea55ad565d80ce1554d5f903cf"
       }
     },
-    "superseded_source": "5dd1ea5ed7b2979c3caf537168f055ea944e582e; private candidate retained, no B ever created from it"
+    "superseded_source": "5dd1ea5ed7b2979c3caf537168f055ea944e582e; private candidate retained, no B ever created from it",
+    "source_ci_concurrency": "Exact-A producer52804104867 SUCCESS; Operational/Stock A runs superseded/cancelled by new intent push, not counted green. Exact-B checks now required."
   },
   "latest_official_release_status": {
-    "observed_at": "2026-12-30T17:05:20.822325+00:00",
+    "observed_at": "2026-12-30T17:52:27.642674+00:00",
     "active": false,
     "official_exit_code": 0,
     "head": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
@@ -326,5 +326,28 @@
     "boundary_green": "57 passed13.15s; zero skips/failures/errors",
     "native_preservation_case": "Synthetic public save/reconcile preserves prior credit35 and real cash15, adds gross fee20, final credit40; original movements/openings unchanged.",
     "live_effect": "none; actual complete native row must still satisfy strict predicate after verified deployment"
+  },
+  "prior_frozen_release": {
+    "base_j": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
+    "source_a": "1756dff38f342ddff6aa2d6a0f9ca17a5168101f",
+    "intent_b": "141df8db9bf84cbffd2aa40bcc50c47634bab59d",
+    "branch": "codex/courier-preview-release-20261230",
+    "release_id": "rg5-a06b7be9f8873b5e1cdd1ee7ed6e7a9228d9ed841622ea5573726a5f5f3a788d",
+    "candidate_artifact_sha256": "85f4a0643dbe5862f6d0965bd4561cafa38fc3018213e26825f6974fd5194c9c",
+    "exact_artifact_bytes_committed": true,
+    "git_source_intent_contract_verified": true,
+    "backend_and_release_control_git_manifests_match": true,
+    "local_full_validation_limit": "NTFS reports frontend.env mode0666 and the unmodified whole-workspace validator refused it. No permission or guard bypass. Successful Linux producer performed full candidate validation; reviewed-B Linux clean-clone rehearsal remains required.",
+    "source_frozen_no_more_source_or_doc_edits_on_release_branch": true,
+    "production_merged": false,
+    "actual_app_rehearsal_started": false,
+    "lease_created": false,
+    "publication_started": false
+  },
+  "cloud_space_blocker": {
+    "observed": "Native own Terminal2: failed file archive with OSError28 No space left on device. Subsequent read reports free208338944 bytes on10464022528-byte filesystem. Own failed partial tar49930240 bytes only; no deletion or cleanup performed.",
+    "production_publication_started": false,
+    "financial_write": false,
+    "next": "Read-only filesystem usage diagnosis; never delete unrelated originals/archives or fabricate preservation success."
   }
 }
