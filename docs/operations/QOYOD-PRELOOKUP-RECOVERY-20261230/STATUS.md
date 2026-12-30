@@ -1,5 +1,31 @@
 # Qoyod prelookup recovery — operational handoff
 
+## Publication verified; owner requests one manual canary now
+
+ORIGINAL #2667 verify finished exit0: verified=true, checks3, protocol5, exact
+Ae3ef9ae5aafb9908ff2d17a02d979ad7574b7736 / M967ef4556c1cfc1b4679737323a41551076267a4
+/ RGbad39b0b0666d5ac1c2df2aad168b11888981f7d8acce866649cb47718169dbd.
+Original stdout `/app/.release-preserved/QOYOD-PRELOOKUP-2667/verify-20261230T142050Z.stdout`
+is44121 bytes, SHA25638355473cba61ce2b296ccb3fc58240796b5e692879b1f9af0c70325cba1e967.
+Frontend tree c16f685b2b534d20c5ca8b657eabc79669860527ce75db06e0f3b7c1a6092f03;
+788 checked requests per original observation. Native boot observations
+14:15:57.622751Z and14:15:54.209233Z are aware/new and passed the original guard.
+Fresh original status inactive at14:39:32.115039UTC. Own lease released by the
+original verify; do not repeat successful verification or recreate a lease.
+Native newer finish17:16Riyadh/platform5f7868c and same-version healthy logs were
+already observed; the owner's scoped label approval applies.
+
+The owner's new instruction is to try manual sending. Prepare ONE genuinely
+new fully-paid candidate now using the still-valid Dec29 retained review
+selection grace; this is not current absence proof. Existing native worker
+must check live Salla full payment/accounting plus live Qoyod reference before
+any write. No manual job existed for this canary; current cycle is idle/complete,
+next_due14:53:03.756UTC. No new job admitted at this exact checkpoint. Once
+admitted, do not refresh comparison or change source while pending/running.
+After its terminal result, refresh comparison before the next cohort if useful.
+Unknown historical jobs remain held. Task-private ledger is on D:; no customer
+data or individual order financial records are placed in public GitHub evidence.
+
 ## Read-only interruption preview while own verify runs
 
 Live #2667 preview was invoked ONCE, read-only, on the retained Dec29 successful
