@@ -1,0 +1,166 @@
+{
+  "state": "FINANCIAL_C25_DRAFT2686_PUSHED_LOCAL_FIX_VERIFIED_FIRST_CI_RUNNING_NEXT_CI_SCOPE_WIP_PRESERVED",
+  "recorded_utc": "2026-12-30T22:27:46.812162+00:00",
+  "parent_Root_checkpoint": "d0e0f6450129dfaa340a5b98b164580ff77db6a1",
+  "fresh_production_origin": "7c0c0e46357ba5c0394bc149258341460cd7f689",
+  "financial_release": {
+    "Source_A": "c25ca27cfa9a97dd666dd80c2a590f187afe0b99",
+    "base_Main": "7c0c0e46357ba5c0394bc149258341460cd7f689",
+    "tree": "4eba1a867ff8fb664550d4dfbe360f0964ffbe81",
+    "backend": "e246b8e82a334f888e486c9422914def2f19aee2",
+    "branch": "codex/amasi-finance-release-7c-20261231",
+    "pushed": true,
+    "Draft_PR": 2686,
+    "PR_url": "https://github.com/AMASI-SA/AMASI-SA/pull/2686",
+    "draft": true,
+    "merged": false,
+    "changed_Source_paths": 21,
+    "whole_records": 7745,
+    "other_current_Main_records_exact": 7724,
+    "current_inherited_intent_record": [
+      "100644",
+      "blob",
+      "8afc622d796f5f057c2fef034bdb181bcdd789fb"
+    ],
+    "inherited_intent_describes_new_A": false,
+    "new_B": null,
+    "new_release_identity": null,
+    "first_current_Source_CI": "RUNNING_NOT_ACCEPTED",
+    "current_base_matches_checkpoint_Main": true,
+    "actual_shared_Code_rehearsal": false,
+    "publication_authority": false
+  },
+  "first_C25_metadata_snapshot": {
+    "workflow_count": 25,
+    "workflow_counts": {
+      "success": 23,
+      "in_progress": 2
+    },
+    "attempts": [
+      1
+    ],
+    "scope": "Metadata snapshot only; all logs/XML/candidate and terminal Source acceptance still pending"
+  },
+  "local_fixture_validation": {
+    "RED": "One exact original named-source assertion failure under explicit80ms competing admission; not an original-CI timing replay",
+    "GREEN": "Full diagnostics plus seven existing no-wire companion node selections:33unique parent identities/0FES; exact target once",
+    "preserved": "All five assertions/50ms/runtime and all other definitions unchanged;4017private backend file sets and recorded source-loaded hashes independently checked",
+    "early_failures": "EX01 original outside-root pytest Temp write refusal; source-free same-guard scopedTemp probe5/Source0. EX02 helper import-path setup failure. EX03 adds exact isolated CI-equivalent backend+tests PYTHONPATH only. All first streams/metadata retained.",
+    "boundary": "Windows3.13.15/pytest9.0.3/PyMongo4.20.3 synthetic, not Linux3.12/full Source/nativeMongo/Host/Production. Python audit/profile guard evidence is bounded, not a syscall-wide sandbox or cross-thread provenance proof.",
+    "recovery_code_envelope": "docs/operations/AMASI-AI-MANAGEMENT-20261226/FINANCIAL-RECONCILIATION/DEADLINE-LOCAL-HARNESS-01.code.json"
+  },
+  "model_and_actual_Source_binding": "Full7745 map,21delta/2added/19modified/7724other records exact; current Qoyod5 and intent8af/frontend/scripts/release/AGENTS exact. Raw actual commit/one-parent/full-history intent-empty/no old financial ancestors independently verified before ordinary push. Root local construction ran concurrently with independent model closure; actual-object review preceded push.",
+  "new_candidate_snapshot": {
+    "artifact": 18282335593,
+    "JSON_bytes": 1801398,
+    "JSON_sha256": "1e0fdd10e3406a0c5370a7ae61ddf52629aa5cbb8382f53b555a2a423f941b3f",
+    "ZIP_sha256": "ebcea4180743f1c89a0d4adfd753ae47df441c903e2b70fce3854277ae5e0e01",
+    "reported_RG": "rg5-15929dbac151fbb7de77cdec498bb186a4dec1ccc2e26353089f87c163fa06a9",
+    "manifest_rows": {
+      "backend": 1774,
+      "frontend": 1509,
+      "controls": 373
+    },
+    "independent_review": "RUNNING_NOT_ACCEPTED",
+    "B_frozen": false,
+    "raw_generated_Host_or_package_body_proof": false
+  },
+  "next_parallel_preparation": {
+    "CI_review": "QUALIFIED_STATIC_UNION_PASS_NOT_RUN",
+    "scope_review": "QUALIFIED_STATIC_IMPLEMENTATION_PASS_NOT_RUN",
+    "future_head_ref": "codex/amasi-profit-campaign-integration-20261231",
+    "future_event": "pull_request",
+    "future_base_ref": "hotfix/prod-snap-meta-final",
+    "same_repo": "AMASI-SA/AMASI-SA",
+    "exact_declared_paths": 40,
+    "financial21_intersection_only": ".github/workflows/amasi-ai-management.yml",
+    "financial21_other20_not_granted": true,
+    "C01_remaining": "Root actual Source/base/complete changed-path binding and tests; prove financial21 already exists in that base, then install all three reviewed scope/routing bodies together.",
+    "C02_remaining": "Strict ee6f marketing body pin matches prepared merged body; final actual whole Source/body binding and current new tests still required. Golden325/17 bytes and oracles remain exact.",
+    "new_CI_invocations": 1,
+    "new_declared_scope_test_functions": 8,
+    "activation_or_live_authority": false,
+    "inert_remote_recovery": [
+      {
+        "repo_path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/NEXT-STREAM-INTEGRATION/CI-COMPATIBILITY-01.patch.json",
+        "decoded_patch_bytes": 38135,
+        "decoded_patch_sha256": "0f1562464adaec59099753efe7ecb06612eb7d3181ff8b152ed8a812988ff9db"
+      },
+      {
+        "repo_path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/NEXT-STREAM-INTEGRATION/SCOPE-AND-ROUTING-01.patch.json",
+        "decoded_patch_bytes": 21673,
+        "decoded_patch_sha256": "b198d5a90c7a081f748f66cf63d1dbe862d5cba4312cd3ccce8a5af82178d9ba"
+      }
+    ]
+  },
+  "coordination": {
+    "necessary_authorized_Qoyod_message_count": 1,
+    "purpose": "Actual Main2678/release-window dependency; no routine other-chat messages",
+    "owner_report": "Qoyod public assistant status reported publish/three-pass verification/inactive guard; this is coordination context, not Root original live proof or permission to reuse another lease.",
+    "other_incoming_monitor_requests": "Handled through published GitHub status only; no direct new-destination reply or action on its behalf.",
+    "Root_lease_rehearsal_merge_publish_worker_business_write": false
+  },
+  "Code_and_guard": "Last Root fresh Code editor rendered and ownTerminal3 responded, then compact status capture failed and environment became stale. Temporary browser tab closed. No trusted current inactive original status, actual rehearsal or manual takeover pending.",
+  "historical_financial": "A306/#2682 first StockFAIL and candidate only remain preserved atbaseb3a; A88/B201f/#2672 historical successful CI/Host remains atbase84ca only. No old outcomes transferred.",
+  "reports": {
+    "fixture_actual_static_review": {
+      "D_relative_path": "FINANCE_A306_STOCK_TIMEOUT_REVIEW_20261230/metadata_capture_ff/ACTUAL-PROPOSAL-01/ACTUAL-PROPOSAL-ADDENDUM-01.json",
+      "sha256": "d0ad5756120a574685427c4776ee65a98ea72069404cc83e18547ea5048c635d",
+      "raw": "PRIVATE_D_ONLY"
+    },
+    "local_execution_independent": {
+      "D_relative_path": "FINANCE_7C_DEADLINE_EXECUTION_INDEPENDENT_REVIEW_20261231/metadata_capture_ff/REPORT-01.json",
+      "sha256": "f6463e3ffecedce2b1cb9d15870a80f5a534bc53b5834b899adc83b1d962a3f9",
+      "raw": "PRIVATE_D_ONLY"
+    },
+    "local_refusal_custody": {
+      "D_relative_path": "FINANCE_7C_DEADLINE_EXECUTION_INDEPENDENT_REVIEW_20261231/metadata_capture_ff/EARLY-REFUSAL-CUSTODY-ADDENDUM-01.json",
+      "sha256": "26149cc346ade8de1afa02e5f1cc9b3509420d573ac07e232e4be07ab39056ea",
+      "raw": "PRIVATE_D_ONLY"
+    },
+    "new_model": {
+      "D_relative_path": "FINANCE_7C_NEXT_SOURCE_MODEL_20261231/shared_memory/REPORT-01.json",
+      "sha256": "3f0cee83fbb86ef4717a5233c2e91fab3684a03a0da22e8f795dd6c1476b9740",
+      "raw": "PRIVATE_D_ONLY"
+    },
+    "new_model_independent": {
+      "D_relative_path": "FINANCE_7C_NEXT_SOURCE_MODEL_INDEPENDENT_REVIEW_20261231/metadata_capture_ff/REPORT-01.json",
+      "sha256": "3eca5d08faef1329506f49957f752d4c96b535e831b08e6630b587547fe01cb9",
+      "raw": "PRIVATE_D_ONLY"
+    },
+    "actual_C25_independent": {
+      "D_relative_path": "FINANCE_7C_NEXT_SOURCE_MODEL_INDEPENDENT_REVIEW_20261231/metadata_capture_ff/ACTUAL-A-01/ACTUAL-A-OBJECT-ADDENDUM-01.json",
+      "sha256": "ac0be980bd61fb0952ec71efcb9f6103e44dff94c222272c07b60bc50b09fe1b",
+      "raw": "PRIVATE_D_ONLY"
+    },
+    "next_CI_author": {
+      "D_relative_path": "NEXT_PROFIT_CAMPAIGN_CI_COMPATIBILITY_20261230/shared_memory/REPORT-01.json",
+      "sha256": "dade30356738bd008b6cb6b6419b3da0a94dcc8435a1a89a5aa4fcc6b1aae969",
+      "raw": "PRIVATE_D_ONLY"
+    },
+    "next_CI_independent": {
+      "D_relative_path": "NEXT_PROFIT_CAMPAIGN_CI_INDEPENDENT_REVIEW_20261230/r11_port_after_guard/REPORT-01.json",
+      "sha256": "c939cec089a28b58ceb547512c929304d6a34f7d1e20227ffd2817ecfe99b9db",
+      "raw": "PRIVATE_D_ONLY"
+    },
+    "next_scope_author": {
+      "D_relative_path": "NEXT_PROFIT_CAMPAIGN_SCOPE_PROPOSAL_20261231/shared_memory/REPORT-01.json",
+      "sha256": "bcd707eb5342c2c95c2e8eac05723e8502aac0fbe81b4ebf91fbaac66dbcfc1f",
+      "raw": "PRIVATE_D_ONLY"
+    },
+    "next_scope_independent": {
+      "D_relative_path": "NEXT_PROFIT_CAMPAIGN_SCOPE_INDEPENDENT_REVIEW_20261231/r11_port_after_guard/REPORT-01.json",
+      "sha256": "d72fc98f95899e60dc3a7a247ff50a4c57dd27c18c42dd30b27254d0ea8c7530",
+      "raw": "PRIVATE_D_ONLY"
+    }
+  },
+  "previous64": {
+    "HEAD": "d0e0f6450129dfaa340a5b98b164580ff77db6a1",
+    "record_sha256": "8027a50aecd433e4a1f0953f9b69959a32e9e6fc4ca3c840e4f94774f13c7f6a",
+    "ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8234287279",
+    "exact_remote_record_three_patch_envelopes_decoded_hashes_and_ledger_readback": true
+  },
+  "production_changed_by_Root": false,
+  "Root_Main_Host_lease_publish_business_write": false,
+  "next_safe_action": "Finish first literal C25 current CI and read actual Stock/Balance timed-source cases and all original required gates; preserve first failures/skips and current checkout roles. Independently verify the new candidateJSON1e0f/RG/3656actual source bodies/critical6 and original Linux loader provenance. Only after current Source acceptance and fresh Main gate may Root create a new intent-onlyB and obtain its fresh Host/package evidence; never retag A306. Keep all old refs immutable. Review/bind next40 Source and narrow scope code against final financialMain before feature CI; no whole-old-tree apply or scope union. Actual Code rehearsal needs a fresh original inactive guard; exact-version publication approval and original deployed proof remain separate."
+}

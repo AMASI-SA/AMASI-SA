@@ -1,5 +1,5 @@
 {
-  "state": "A306_FIRST_CI_FAILED_MAIN7C_RECONCILIATION_AND_DEADLINE_FIXTURE_PREPARATION_NEXT_HUNKS_PRESERVED",
+  "state": "FINANCIAL_C25_DRAFT2686_PUSHED_LOCAL_FIX_VERIFIED_FIRST_CI_RUNNING_NEXT_CI_SCOPE_WIP_PRESERVED",
   "checkpoint_record": "CHECKPOINT-43.json",
   "historical_financial_source": "e738f0fed439050f85750f76e559ddfb2b699ee1",
   "historical_source_base": "b9bfa7fe59b3aef714523aa34c76eb2811aac19a",
@@ -35,10 +35,10 @@
     "source": "f166a1adb13d8ae2c99cf3ce4be5342a8fe95266",
     "no_release_authority": true
   },
-  "next_safe_action": "Independently review the exact singleton fixture and preserve every assertion/50ms/cleanup/context check. Root prepares isolated exact Main7c+financial20 data copies and a guarded offline controlled-admission RED then focused GREEN with existing concurrency/deadline/drain contracts; no live DB/provider or production action. Preserve first A306 failure and Source/intent/candidate identities. Compose and review a new actual Source only after the repair evidence and fresh Main gate; new Source CI/candidate/B are required. Review remaining next-stream AMI/Golden marketing hash binding/scope-profile contract before materializing any integrated candidate. Actual shared /app/rehearsal still requires freshly observed inactive original guard; exact-version publication approval is separate.",
+  "next_safe_action": "Finish first literal C25 current CI and read actual Stock/Balance timed-source cases and all original required gates; preserve first failures/skips and current checkout roles. Independently verify the new candidateJSON1e0f/RG/3656actual source bodies/critical6 and original Linux loader provenance. Only after current Source acceptance and fresh Main gate may Root create a new intent-onlyB and obtain its fresh Host/package evidence; never retag A306. Keep all old refs immutable. Review/bind next40 Source and narrow scope code against final financialMain before feature CI; no whole-old-tree apply or scope union. Actual Code rehearsal needs a fresh original inactive guard; exact-version publication approval and original deployed proof remain separate.",
   "production_changed": false,
   "pinned_J6_static_input_acceptance": "FINANCIAL-RECONCILIATION/J6-INPUT-ACCEPTANCE-01.json",
-  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-64.json",
+  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-65.json",
   "current_financial_Source": {
     "source_A": "12a27ff828a1a18f807b3543d8f7135409ae1182",
     "source_tree": "677f6afc4d9292456e4abcb1b2da17b6bdc57233",
@@ -925,33 +925,31 @@
     "source_or_lease_changed": false
   },
   "current_financial_release": {
-    "Source_A": "a306381caf39d9734948a8c4c49343c5e25c5ebb",
-    "base_Main": "b3a5442b1bd5c7b1804ec22ac197799713f613d9",
-    "tree": "84586263115241cc49bbafbd1286193742504f17",
-    "backend": "0b6509b1588349252beef911ab740756294976a4",
-    "branch": "codex/amasi-finance-release-b3a-20261230",
+    "Source_A": "c25ca27cfa9a97dd666dd80c2a590f187afe0b99",
+    "base_Main": "7c0c0e46357ba5c0394bc149258341460cd7f689",
+    "tree": "4eba1a867ff8fb664550d4dfbe360f0964ffbe81",
+    "backend": "e246b8e82a334f888e486c9422914def2f19aee2",
+    "branch": "codex/amasi-finance-release-7c-20261231",
     "pushed": true,
-    "Draft_PR": 2682,
-    "PR_url": "https://github.com/AMASI-SA/AMASI-SA/pull/2682",
+    "Draft_PR": 2686,
+    "PR_url": "https://github.com/AMASI-SA/AMASI-SA/pull/2686",
     "draft": true,
     "merged": false,
-    "changed_Source_paths": 20,
-    "whole_records": 7742,
-    "other_current_Main_records_exact": 7722,
+    "changed_Source_paths": 21,
+    "whole_records": 7745,
+    "other_current_Main_records_exact": 7724,
     "current_inherited_intent_record": [
       "100644",
       "blob",
-      "905f3f4f6b2c947cfeeb15c5e997dbebdb967439"
+      "8afc622d796f5f057c2fef034bdb181bcdd789fb"
     ],
-    "inherited_intent_describes_A306": false,
+    "inherited_intent_describes_new_A": false,
     "new_B": null,
-    "new_candidate": "ORIGINAL_A306_DATA_REVIEWED_NOT_USABLE_FOR_CURRENT_MAIN_OR_B",
     "new_release_identity": null,
-    "first_current_Source_CI": "FAILED_STOCK_ONE_ASSERTION_NO_RELEASE_ACCEPTANCE",
-    "current_base_matches_checkpoint_Main": false,
+    "first_current_Source_CI": "RUNNING_NOT_ACCEPTED",
+    "current_base_matches_checkpoint_Main": true,
     "actual_shared_Code_rehearsal": false,
-    "publication_authority": false,
-    "observed_latest_Main": "7c0c0e46357ba5c0394bc149258341460cd7f689"
+    "publication_authority": false
   },
   "Source88_acceptance": {
     "workflow_success": 25,
@@ -1023,7 +1021,7 @@
     "Host_limits": "Actual Emergent snapshot order/runtime/native/production unproved; no full isolated-package body archive or independently serialized raw HTTP for every probe. Local NTFS0666 refusal stays separate from original Linux loader success.",
     "release_context": "Main advanced via2676; old CI merge tree belongs to84ca, not b3a or A306. OldA/B refs/intent remain immutable; no merge/release approval transferred."
   },
-  "current_financial_PR": 2682,
+  "current_financial_PR": 2686,
   "A306_first_CI": {
     "workflows": {
       "success": 24,
@@ -1073,5 +1071,24 @@
     "local_controlled_RED_GREEN": "NOT_RUN",
     "independent_static_review": "IN_PROGRESS",
     "production_runtime_modified": false
+  },
+  "current_C25_CI": {
+    "workflow_count": 25,
+    "workflow_counts": {
+      "success": 23,
+      "in_progress": 2
+    },
+    "attempts": [
+      1
+    ],
+    "scope": "Metadata snapshot only; all logs/XML/candidate and terminal Source acceptance still pending"
+  },
+  "local_fixture_validation": {
+    "RED": "One exact original named-source assertion failure under explicit80ms competing admission; not an original-CI timing replay",
+    "GREEN": "Full diagnostics plus seven existing no-wire companion node selections:33unique parent identities/0FES; exact target once",
+    "preserved": "All five assertions/50ms/runtime and all other definitions unchanged;4017private backend file sets and recorded source-loaded hashes independently checked",
+    "early_failures": "EX01 original outside-root pytest Temp write refusal; source-free same-guard scopedTemp probe5/Source0. EX02 helper import-path setup failure. EX03 adds exact isolated CI-equivalent backend+tests PYTHONPATH only. All first streams/metadata retained.",
+    "boundary": "Windows3.13.15/pytest9.0.3/PyMongo4.20.3 synthetic, not Linux3.12/full Source/nativeMongo/Host/Production. Python audit/profile guard evidence is bounded, not a syscall-wide sandbox or cross-thread provenance proof.",
+    "recovery_code_envelope": "docs/operations/AMASI-AI-MANAGEMENT-20261226/FINANCIAL-RECONCILIATION/DEADLINE-LOCAL-HARNESS-01.code.json"
   }
 }

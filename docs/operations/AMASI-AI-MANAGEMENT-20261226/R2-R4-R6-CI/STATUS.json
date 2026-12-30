@@ -1,5 +1,5 @@
 {
-  "state": "A306_FIRST_CI_FAILED_MAIN7C_RECONCILIATION_AND_DEADLINE_FIXTURE_PREPARATION_NEXT_HUNKS_PRESERVED",
+  "state": "FINANCIAL_C25_DRAFT2686_PUSHED_LOCAL_FIX_VERIFIED_FIRST_CI_RUNNING_NEXT_CI_SCOPE_WIP_PRESERVED",
   "source": {
     "source_A": "134f9b798d861d8b1b46245e901e91e5333c777d",
     "source_tree": "b319e9a447143b2856cda45ed8d908c1659a73ae",
@@ -37,8 +37,8 @@
     },
     "Root_read": "Complete original and peer terminal reports,03/04 reports/independent review, all three drivers/workflow, complete six functional patch including missing middle, actual04delta/source dependency pins and reuse contract."
   },
-  "next_safe_action": "Independently review the exact singleton fixture and preserve every assertion/50ms/cleanup/context check. Root prepares isolated exact Main7c+financial20 data copies and a guarded offline controlled-admission RED then focused GREEN with existing concurrency/deadline/drain contracts; no live DB/provider or production action. Preserve first A306 failure and Source/intent/candidate identities. Compose and review a new actual Source only after the repair evidence and fresh Main gate; new Source CI/candidate/B are required. Review remaining next-stream AMI/Golden marketing hash binding/scope-profile contract before materializing any integrated candidate. Actual shared /app/rehearsal still requires freshly observed inactive original guard; exact-version publication approval is separate.",
-  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-64.json",
+  "next_safe_action": "Finish first literal C25 current CI and read actual Stock/Balance timed-source cases and all original required gates; preserve first failures/skips and current checkout roles. Independently verify the new candidateJSON1e0f/RG/3656actual source bodies/critical6 and original Linux loader provenance. Only after current Source acceptance and fresh Main gate may Root create a new intent-onlyB and obtain its fresh Host/package evidence; never retag A306. Keep all old refs immutable. Review/bind next40 Source and narrow scope code against final financialMain before feature CI; no whole-old-tree apply or scope union. Actual Code rehearsal needs a fresh original inactive guard; exact-version publication approval and original deployed proof remain separate.",
+  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-65.json",
   "publication_authority": false,
   "phase1_scope": "Not included in55aaf44 financial phase1. Preserve original134 success unchanged for next release.",
   "next_literal_source_CI_preparation": "Three-path existing-workflow extension prepared/static-reviewed NOT_RUN; public patch preserved in checkpoint53; no change to financial Source12/B.",
@@ -254,7 +254,34 @@
     "shared_writes_serial": true,
     "teams_may_propose_hunks": true
   },
-  "next_parallel_preparation": "Author proposals for combined sources lifecycle+crossbatch identity and marketing campaign precision+R2 cursor are being prepared/reviewed privately. No Source/test/CI result or activation. Inert next27 envelopes remain remotely recoverable at Root62; nonauthor CI successor review qualified static pass, not actual execution.",
+  "next_parallel_preparation": {
+    "CI_review": "QUALIFIED_STATIC_UNION_PASS_NOT_RUN",
+    "scope_review": "QUALIFIED_STATIC_IMPLEMENTATION_PASS_NOT_RUN",
+    "future_head_ref": "codex/amasi-profit-campaign-integration-20261231",
+    "future_event": "pull_request",
+    "future_base_ref": "hotfix/prod-snap-meta-final",
+    "same_repo": "AMASI-SA/AMASI-SA",
+    "exact_declared_paths": 40,
+    "financial21_intersection_only": ".github/workflows/amasi-ai-management.yml",
+    "financial21_other20_not_granted": true,
+    "C01_remaining": "Root actual Source/base/complete changed-path binding and tests; prove financial21 already exists in that base, then install all three reviewed scope/routing bodies together.",
+    "C02_remaining": "Strict ee6f marketing body pin matches prepared merged body; final actual whole Source/body binding and current new tests still required. Golden325/17 bytes and oracles remain exact.",
+    "new_CI_invocations": 1,
+    "new_declared_scope_test_functions": 8,
+    "activation_or_live_authority": false,
+    "inert_remote_recovery": [
+      {
+        "repo_path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/NEXT-STREAM-INTEGRATION/CI-COMPATIBILITY-01.patch.json",
+        "decoded_patch_bytes": 38135,
+        "decoded_patch_sha256": "0f1562464adaec59099753efe7ecb06612eb7d3181ff8b152ed8a812988ff9db"
+      },
+      {
+        "repo_path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/NEXT-STREAM-INTEGRATION/SCOPE-AND-ROUTING-01.patch.json",
+        "decoded_patch_bytes": 21673,
+        "decoded_patch_sha256": "b198d5a90c7a081f748f66cf63d1dbe862d5cba4312cd3ccce8a5af82178d9ba"
+      }
+    ]
+  },
   "next_CI_review": "QUALIFIED_STATIC_PASS_NOT_RUN",
   "next_stream_hunks": {
     "Root_read_complete_deltas": true,

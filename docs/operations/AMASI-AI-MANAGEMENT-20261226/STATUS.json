@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "A306_FIRST_CI_FAILED_MAIN7C_RECONCILIATION_AND_DEADLINE_FIXTURE_PREPARATION_NEXT_HUNKS_PRESERVED",
+  "status": "FINANCIAL_C25_DRAFT2686_PUSHED_LOCAL_FIX_VERIFIED_FIRST_CI_RUNNING_NEXT_CI_SCOPE_WIP_PRESERVED",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
@@ -100,7 +100,7 @@
       ]
     },
     "release": {
-      "state": "A306_FIRST_CI_FAILED_MAIN7C_RECONCILIATION_AND_DEADLINE_FIXTURE_PREPARATION_NEXT_HUNKS_PRESERVED",
+      "state": "FINANCIAL_C25_DRAFT2686_PUSHED_LOCAL_FIX_VERIFIED_FIRST_CI_RUNNING_NEXT_CI_SCOPE_WIP_PRESERVED",
       "open": [
         "Financial2660 original first CI running; priority G47 success reported, full original acceptance pending. Shared production window awaits official2657 inactive then2659/Qoyod handoff; no new financial publication authorization.",
         "Future separate R2/R4/R6 recipe02 held for explicit R6 optimize refusal; all six functional candidates remain frozen. Source/SDK/native NOT_RUN for that future subject.",
@@ -143,7 +143,7 @@
     "Current2662 publishing under paid-ready-2662; wait original explicitSucceeded/verify3/inactive and Nabil native assignment/Qoyod handoff before Root Host window.",
     "23 inventory values remain financially_pending and actual budget/financial completeness unproved. Preserve R246 and independent Meta fixes; no estimate-to-cost promotion or ad/worker activation."
   ],
-  "next_safe_action": "Independently review the exact singleton fixture and preserve every assertion/50ms/cleanup/context check. Root prepares isolated exact Main7c+financial20 data copies and a guarded offline controlled-admission RED then focused GREEN with existing concurrency/deadline/drain contracts; no live DB/provider or production action. Preserve first A306 failure and Source/intent/candidate identities. Compose and review a new actual Source only after the repair evidence and fresh Main gate; new Source CI/candidate/B are required. Review remaining next-stream AMI/Golden marketing hash binding/scope-profile contract before materializing any integrated candidate. Actual shared /app/rehearsal still requires freshly observed inactive original guard; exact-version publication approval is separate.",
+  "next_safe_action": "Finish first literal C25 current CI and read actual Stock/Balance timed-source cases and all original required gates; preserve first failures/skips and current checkout roles. Independently verify the new candidateJSON1e0f/RG/3656actual source bodies/critical6 and original Linux loader provenance. Only after current Source acceptance and fresh Main gate may Root create a new intent-onlyB and obtain its fresh Host/package evidence; never retag A306. Keep all old refs immutable. Review/bind next40 Source and narrow scope code against final financialMain before feature CI; no whole-old-tree apply or scope union. Actual Code rehearsal needs a fresh original inactive guard; exact-version publication approval and original deployed proof remain separate.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2607",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "98d7bfc2f300619d0a0b743f4ac3f769f0694ae5",
@@ -306,7 +306,7 @@
     "v5_release_readiness": "BLOCKED WIP lineage contains inherited intent merge; final source A requires a clean reviewed lineage from current production with task delta excluding inherited intent",
     "dashboard_runtime_gate": "FAILURE historical JSON metadata mismatch; baseline under independent verification; no golden update or gate waiver"
   },
-  "current_checkpoint": "A306_FIRST_CI_FAILED_MAIN7C_RECONCILIATION_AND_DEADLINE_FIXTURE_PREPARATION_NEXT_HUNKS_PRESERVED",
+  "current_checkpoint": "FINANCIAL_C25_DRAFT2686_PUSHED_LOCAL_FIX_VERIFIED_FIRST_CI_RUNNING_NEXT_CI_SCOPE_WIP_PRESERVED",
   "production_git_update_observed": {
     "head": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
     "preserve_changes": [
@@ -9812,7 +9812,7 @@
     "independent_actual_peer_sha256": "e5f1f668b234df63dc1a51c0ac58fe6938c0cde99ab20f34fe35e09be3040ff7",
     "actual_acceptance": "CURRENT-B3B593-RELEASE/MAIN-STAGING/COLD-RELOCATION-INPUTS/RELOCATION-ACTUAL-ACCEPTANCE-01.json"
   },
-  "state": "A306_FIRST_CI_FAILED_MAIN7C_RECONCILIATION_AND_DEADLINE_FIXTURE_PREPARATION_NEXT_HUNKS_PRESERVED",
+  "state": "FINANCIAL_C25_DRAFT2686_PUSHED_LOCAL_FIX_VERIFIED_FIRST_CI_RUNNING_NEXT_CI_SCOPE_WIP_PRESERVED",
   "current_production_baseline": {
     "observed_Git_head": "3af65660a1fa9bc661d9b30ac461675c730c4de5",
     "financial_source_base": "8657995ec31d4a88ffa5ecc6c1547c5a2611be5d",
@@ -9841,7 +9841,7 @@
     "inherited_Main_intent_describes_A": false,
     "old_Draft2664_preserved": true
   },
-  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-64.json",
+  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-65.json",
   "pinned_J6_static_input_acceptance": "FINANCIAL-RECONCILIATION/J6-INPUT-ACCEPTANCE-01.json",
   "historical_current_checkpoint_before_f166_success": "QUALIFIED_CURRENT_B_NATIVE_REHEARSAL_ACCEPTED_OWNER_PUBLICATION_APPROVAL_PENDING",
   "current_followups_source": {
@@ -10266,7 +10266,7 @@
     "first7e_failure_preserved": 52764995937,
     "no_rerun_or_global_unique_total": true
   },
-  "current_financial_PR": 2682,
+  "current_financial_PR": 2686,
   "current_live_financial_limits": {
     "revision": 19100,
     "financial_status": "ready/current_for_revision; four summaries readable, data_complete=false",
@@ -10277,33 +10277,31 @@
     "proof_limit": "Seven read requests, one revision refusal plus single bounded restart. API identity/read success are not deployment completion proof. No refresh/build/recalc/sync or write."
   },
   "current_financial_release": {
-    "Source_A": "a306381caf39d9734948a8c4c49343c5e25c5ebb",
-    "base_Main": "b3a5442b1bd5c7b1804ec22ac197799713f613d9",
-    "tree": "84586263115241cc49bbafbd1286193742504f17",
-    "backend": "0b6509b1588349252beef911ab740756294976a4",
-    "branch": "codex/amasi-finance-release-b3a-20261230",
+    "Source_A": "c25ca27cfa9a97dd666dd80c2a590f187afe0b99",
+    "base_Main": "7c0c0e46357ba5c0394bc149258341460cd7f689",
+    "tree": "4eba1a867ff8fb664550d4dfbe360f0964ffbe81",
+    "backend": "e246b8e82a334f888e486c9422914def2f19aee2",
+    "branch": "codex/amasi-finance-release-7c-20261231",
     "pushed": true,
-    "Draft_PR": 2682,
-    "PR_url": "https://github.com/AMASI-SA/AMASI-SA/pull/2682",
+    "Draft_PR": 2686,
+    "PR_url": "https://github.com/AMASI-SA/AMASI-SA/pull/2686",
     "draft": true,
     "merged": false,
-    "changed_Source_paths": 20,
-    "whole_records": 7742,
-    "other_current_Main_records_exact": 7722,
+    "changed_Source_paths": 21,
+    "whole_records": 7745,
+    "other_current_Main_records_exact": 7724,
     "current_inherited_intent_record": [
       "100644",
       "blob",
-      "905f3f4f6b2c947cfeeb15c5e997dbebdb967439"
+      "8afc622d796f5f057c2fef034bdb181bcdd789fb"
     ],
-    "inherited_intent_describes_A306": false,
+    "inherited_intent_describes_new_A": false,
     "new_B": null,
-    "new_candidate": "ORIGINAL_A306_DATA_REVIEWED_NOT_USABLE_FOR_CURRENT_MAIN_OR_B",
     "new_release_identity": null,
-    "first_current_Source_CI": "FAILED_STOCK_ONE_ASSERTION_NO_RELEASE_ACCEPTANCE",
-    "current_base_matches_checkpoint_Main": false,
+    "first_current_Source_CI": "RUNNING_NOT_ACCEPTED",
+    "current_base_matches_checkpoint_Main": true,
     "actual_shared_Code_rehearsal": false,
-    "publication_authority": false,
-    "observed_latest_Main": "7c0c0e46357ba5c0394bc149258341460cd7f689"
+    "publication_authority": false
   },
   "next_native_Google_WIP": {
     "comparison_A": "88ea6d54a2b1596f84823145027c92ca2d1f6043",
@@ -10369,5 +10367,33 @@
       "failure": 2
     },
     "global_unique_test_total": "NOT_CLAIMED"
+  },
+  "next_parallel_preparation": {
+    "CI_review": "QUALIFIED_STATIC_UNION_PASS_NOT_RUN",
+    "scope_review": "QUALIFIED_STATIC_IMPLEMENTATION_PASS_NOT_RUN",
+    "future_head_ref": "codex/amasi-profit-campaign-integration-20261231",
+    "future_event": "pull_request",
+    "future_base_ref": "hotfix/prod-snap-meta-final",
+    "same_repo": "AMASI-SA/AMASI-SA",
+    "exact_declared_paths": 40,
+    "financial21_intersection_only": ".github/workflows/amasi-ai-management.yml",
+    "financial21_other20_not_granted": true,
+    "C01_remaining": "Root actual Source/base/complete changed-path binding and tests; prove financial21 already exists in that base, then install all three reviewed scope/routing bodies together.",
+    "C02_remaining": "Strict ee6f marketing body pin matches prepared merged body; final actual whole Source/body binding and current new tests still required. Golden325/17 bytes and oracles remain exact.",
+    "new_CI_invocations": 1,
+    "new_declared_scope_test_functions": 8,
+    "activation_or_live_authority": false,
+    "inert_remote_recovery": [
+      {
+        "repo_path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/NEXT-STREAM-INTEGRATION/CI-COMPATIBILITY-01.patch.json",
+        "decoded_patch_bytes": 38135,
+        "decoded_patch_sha256": "0f1562464adaec59099753efe7ecb06612eb7d3181ff8b152ed8a812988ff9db"
+      },
+      {
+        "repo_path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/NEXT-STREAM-INTEGRATION/SCOPE-AND-ROUTING-01.patch.json",
+        "decoded_patch_bytes": 21673,
+        "decoded_patch_sha256": "b198d5a90c7a081f748f66cf63d1dbe862d5cba4312cd3ccce8a5af82178d9ba"
+      }
+    ]
   }
 }

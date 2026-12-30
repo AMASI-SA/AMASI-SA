@@ -1,12 +1,12 @@
 {
   "schema": "stream_integration_boundaries_status_v1",
-  "state": "A306_FIRST_CI_FAILED_MAIN7C_RECONCILIATION_AND_DEADLINE_FIXTURE_PREPARATION_NEXT_HUNKS_PRESERVED",
+  "state": "FINANCIAL_C25_DRAFT2686_PUSHED_LOCAL_FIX_VERIFIED_FIRST_CI_RUNNING_NEXT_CI_SCOPE_WIP_PRESERVED",
   "prepared_at_utc": "2026-12-30T19:29:20.332803+00:00",
   "fixed_profit_sha": "5c2ec7fd7918ed730e5cb944c79fbedfce56f9ee",
   "fixed_campaign_sha": "c288da91fe167846db4ed5813863cb401840fc72",
   "Main_reference": "b3a5442b1bd5c7b1804ec22ac197799713f613d9",
   "current_financial_model_tree": "84586263115241cc49bbafbd1286193742504f17",
-  "current_financial_Source_SHA": "a306381caf39d9734948a8c4c49343c5e25c5ebb",
+  "current_financial_Source_SHA": "c25ca27cfa9a97dd666dd80c2a590f187afe0b99",
   "current_financial20_definition": "19 financial paths + Gateway capture",
   "historical_financial20_definition": "19 financial paths + old intent; not current model",
   "scope": "تنسيق حدود ملفات وتكامل فقط؛ لا تطوير ميزات أوتنفيذ أو قبول مصدر/إصدار",
@@ -39,8 +39,8 @@
   "snapshot_policy": "لاretarget تلقائيًا؛ أيhead جديد يتطلب سجلًا ومراجعةصريحة.",
   "evidence_policy": "لاZIPbody أوauthorSTATUS كقبول؛ لاcustomer/token/private refs.",
   "adopted_utc": "2026-12-30T19:51:08.588500+00:00",
-  "current_financial_PR": 2682,
-  "current_financial_CI": "A306_FAILED_STOCK_ONE_ASSERTION_NOT_CURRENT_MAIN_ACCEPTANCE",
+  "current_financial_PR": 2686,
+  "current_financial_CI": "FIRST_C25_CI_RUNNING_NOT_ACCEPTED",
   "execution_scope": "execution fields describe the author D-only document-preparation stage; Root adoption and source Git writes are recorded separately below.",
   "Root_adoption": {
     "document_Git_commit_and_push": true,
@@ -77,5 +77,33 @@
       }
     ]
   },
-  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-64.json"
+  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-65.json",
+  "next_parallel_preparation": {
+    "CI_review": "QUALIFIED_STATIC_UNION_PASS_NOT_RUN",
+    "scope_review": "QUALIFIED_STATIC_IMPLEMENTATION_PASS_NOT_RUN",
+    "future_head_ref": "codex/amasi-profit-campaign-integration-20261231",
+    "future_event": "pull_request",
+    "future_base_ref": "hotfix/prod-snap-meta-final",
+    "same_repo": "AMASI-SA/AMASI-SA",
+    "exact_declared_paths": 40,
+    "financial21_intersection_only": ".github/workflows/amasi-ai-management.yml",
+    "financial21_other20_not_granted": true,
+    "C01_remaining": "Root actual Source/base/complete changed-path binding and tests; prove financial21 already exists in that base, then install all three reviewed scope/routing bodies together.",
+    "C02_remaining": "Strict ee6f marketing body pin matches prepared merged body; final actual whole Source/body binding and current new tests still required. Golden325/17 bytes and oracles remain exact.",
+    "new_CI_invocations": 1,
+    "new_declared_scope_test_functions": 8,
+    "activation_or_live_authority": false,
+    "inert_remote_recovery": [
+      {
+        "repo_path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/NEXT-STREAM-INTEGRATION/CI-COMPATIBILITY-01.patch.json",
+        "decoded_patch_bytes": 38135,
+        "decoded_patch_sha256": "0f1562464adaec59099753efe7ecb06612eb7d3181ff8b152ed8a812988ff9db"
+      },
+      {
+        "repo_path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/NEXT-STREAM-INTEGRATION/SCOPE-AND-ROUTING-01.patch.json",
+        "decoded_patch_bytes": 21673,
+        "decoded_patch_sha256": "b198d5a90c7a081f748f66cf63d1dbe862d5cba4312cd3ccce8a5af82178d9ba"
+      }
+    ]
+  }
 }
