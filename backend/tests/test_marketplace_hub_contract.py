@@ -4,7 +4,8 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
-from marketplace_hub.contract import identity, reduce_event
+import pytest
+from marketplace_hub.contract import ContractError, identity, reduce_event, validate_event
 
 
 def sample(seller="synthetic-seller-a", channel="amazon_sa", event="demo-created"):
@@ -45,3 +46,28 @@ def test_replayed_or_later_active_event_cannot_reopen_cancelled_line():
         assert after["lines"][0]["cancelled_quantity"] == 2
     # Reduction is pure: source quantities are unchanged and there is no stock writer.
     assert created == before
+
+
+@pytest.mark.parametrize("status", ["returned", "shipped", "partially_shipped", "partially_returned"])
+def test_status_cannot_invent_missing_quantity_evidence(status):
+    event = sample()
+    event["status"] = status
+    with pytest.raises(ContractError, match="status_quantity_unproven"):
+        validate_event(event)
+
+
+def test_line_option_evidence_cannot_change_to_another_variant():
+    old, _ = reduce_event(None, sample())
+    event = sample(event="synthetic-option-change")
+    event["occurred_at"] = "2026-12-30T12:02:00+03:00"
+    event["lines"][0]["options"][0]["value"] = "أزرق"
+    with pytest.raises(ContractError, match="line_identity_conflict"):
+        reduce_event(old, event)
+
+
+@pytest.mark.parametrize("amount", ["1e999999999", "NaN", "-0.01", "0.001"])
+def test_unrepresentable_money_is_rejected_without_formatting(amount):
+    event = sample()
+    event["lines"][0]["unit_price"] = amount
+    with pytest.raises(ContractError, match="invalid_money"):
+        validate_event(event)

@@ -94,7 +94,7 @@ def validate_event(value):
                 decimal = Decimal(amount)
             except InvalidOperation as exc:
                 raise ContractError("invalid_money") from exc
-            if not decimal.is_finite() or decimal < 0 or decimal.as_tuple().exponent < -2:
+            if not decimal.is_finite() or decimal < 0 or decimal > Decimal("1000000000") or decimal.as_tuple().exponent < -2:
                 raise ContractError("invalid_money")
             amount = format(decimal, ".2f")
         line["unit_price"] = amount
@@ -111,6 +111,22 @@ def validate_event(value):
         for line in result["lines"]
     ):
         raise ContractError("cancellation_quantity_unproven")
+    quantity = sum(line["quantity"] for line in result["lines"])
+    shipped = sum(line["shipped_quantity"] for line in result["lines"])
+    cancelled = sum(line["cancelled_quantity"] for line in result["lines"])
+    returned = sum(line["returned_quantity"] for line in result["lines"])
+    proven = {
+        "pending": shipped == 0 and returned == 0 and cancelled < quantity,
+        "confirmed": shipped == 0 and returned == 0 and cancelled < quantity,
+        "partially_shipped": 0 < shipped < quantity - cancelled and returned == 0,
+        "shipped": shipped > 0 and shipped + cancelled == quantity and returned == 0,
+        "cancelled": cancelled > 0 and shipped + cancelled == quantity,
+        "partially_returned": returned > 0 and (returned < shipped or shipped + cancelled < quantity),
+        "returned": returned == shipped and shipped > 0 and shipped + cancelled == quantity,
+        "unknown": True,
+    }
+    if not proven[result["status"]]:
+        raise ContractError("status_quantity_unproven")
     return result
 
 
@@ -139,7 +155,7 @@ def reduce_event(previous, raw_event):
         raise ContractError("incomplete_snapshot")
     for line in event["lines"]:
         old = old_lines[line["external_line_id"]]
-        if any(old[key] != line[key] for key in ("seller_sku", "variant_id", "listing_id", "quantity")):
+        if any(old[key] != line[key] for key in ("seller_sku", "variant_id", "listing_id", "quantity", "options")):
             raise ContractError("line_identity_conflict")
         if any(line[key] < old[key] for key in COUNTERS[1:]):
             return deepcopy(previous), "regressive"
@@ -150,4 +166,6 @@ def reduce_event(previous, raw_event):
         return deepcopy(previous), "regressive"
     if previous["status"] == "partially_returned" and event["status"] not in {"partially_returned", "returned"}:
         return deepcopy(previous), "regressive"
+    if previous["status"] != "unknown" and event["status"] == "unknown":
+        return deepcopy(previous), "unknown_status"
     return {**event, "contract_version": CONTRACT_VERSION, "synthetic": True}, "updated"

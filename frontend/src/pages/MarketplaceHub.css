@@ -1,0 +1,79 @@
+.marketplace-hub { --marketplace-ink: #16332e; --marketplace-border: #dce5e1; color: #243a34; margin: 0 auto; max-width: 1540px; padding: 28px 24px 60px; }
+.marketplace-hub * { box-sizing: border-box; }
+.marketplace-hub h1, .marketplace-hub h2, .marketplace-hub h3, .marketplace-hub p { margin: 0; }
+.marketplace-hub h1 { font-size: 30px; font-weight: 750; color: var(--marketplace-ink); margin: 4px 0 8px; }
+.marketplace-hub h2 { font-size: 17px; font-weight: 700; }
+.marketplace-hub h3 { font-size: 15px; font-weight: 700; }
+.marketplace-hub p { line-height: 1.8; }
+.marketplace-header { display: flex; justify-content: space-between; gap: 20px; align-items: center; margin-bottom: 24px; }
+.marketplace-eyebrow { color: #607b6b; font-size: 12px; font-weight: 700; }
+.marketplace-header > div > p:last-child, .marketplace-muted { color: #61736a; font-size: 12px; }
+.marketplace-sandbox-notice { background: #fff9e8; border: 1px solid #eedcaa; border-radius: 12px; padding: 14px 18px; margin-bottom: 22px; color: #6e5315; }
+.marketplace-sandbox-notice strong { font-size: 14px; }
+.marketplace-sandbox-notice p { font-size: 12px; margin-top: 4px; }
+.marketplace-readonly { color: #6a6244; font-size: 12px; margin-bottom: 16px !important; }
+.marketplace-error, .marketplace-success { border: 1px solid; border-radius: 10px; font-size: 13px; padding: 14px; margin-bottom: 18px; }
+.marketplace-error { color: #922f32; border-color: #edb6b8; background: #fff4f4; }
+.marketplace-success { color: #245d46; border-color: #b6d7c7; background: #f1faf5; }
+.marketplace-channels { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 28px; }
+.marketplace-channel { padding: 18px 16px 14px; background: white; border: 1px solid var(--marketplace-border); border-radius: 14px; min-width: 0; }
+.marketplace-channel-selected { border-color: #478471; box-shadow: 0 0 0 1px #478471; }
+.marketplace-channel-heading { display: flex; align-items: center; gap: 10px; }
+.marketplace-channel-heading h2 { direction: ltr; text-align: right; }
+.marketplace-channel-heading p { font-size: 11px; color: #68786f; }
+.marketplace-logo { display: grid; place-items: center; width: 36px; height: 36px; border-radius: 9px; font-size: 24px; font-weight: 750; font-family: Arial, sans-serif; flex: 0 0 auto; }
+.marketplace-logo-amazon_sa { background: #fff0d6; color: #664214; }
+.marketplace-logo-noon_ksa { background: #fff28c; color: #2e311a; }
+.marketplace-logo-trendyol_ksa { background: #ffebdf; color: #c75420; }
+.marketplace-logo-salla { background: #dcf3ef; color: #18706a; }
+.marketplace-connection { margin: 16px 0 14px !important; font-size: 12px; line-height: 1.8; }
+.marketplace-connection > span:first-child { display: inline-block; height: 7px; width: 7px; border-radius: 50%; background: #a5afa9; margin-left: 5px; }
+.marketplace-connection .marketplace-muted { font-size: 10px; }
+.marketplace-channel-counts { margin: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; padding-top: 12px; border-top: 1px solid #edf1ee; }
+.marketplace-channel-counts dt { font-size: 10px; color: #6b7a72; }
+.marketplace-channel-counts dd { margin: 7px 0 0; font-size: 14px; font-weight: 700; }
+.marketplace-channel-select { border: 0; border-radius: 6px; width: 100%; background: #f0f6f2; color: #345c4b; font-size: 12px; font-weight: 650; padding: 8px; margin-top: 14px; }
+.marketplace-workspace { display: grid; grid-template-columns: minmax(250px, 330px) minmax(0, 1fr); gap: 22px; align-items: start; }
+.marketplace-settings, .marketplace-orders { min-width: 0; display: grid; gap: 18px; }
+.marketplace-panel { border: 1px solid var(--marketplace-border); border-radius: 12px; padding: 20px; background: #fff; min-width: 0; }
+.marketplace-panel > h2 { margin-bottom: 8px; }
+.marketplace-hub label { display: block; font-size: 12px; font-weight: 600; margin: 10px 0 5px; }
+.marketplace-hub input, .marketplace-hub select { width: 100%; border: 1px solid #ccd8d0; border-radius: 7px; background: #fff; padding: 9px 10px; min-height: 39px; font-size: 12px; font-family: inherit; }
+.marketplace-hub select { text-overflow: ellipsis; }
+.marketplace-form { margin-top: 18px; }
+.marketplace-form h3 { margin-bottom: 6px; }
+.marketplace-button { background: #215c46; color: #fff; border: 1px solid #215c46; border-radius: 7px; padding: 9px 14px; min-height: 39px; font-size: 12px; font-weight: 650; transition: background-color .15s; cursor: pointer; }
+.marketplace-form .marketplace-button { width: 100%; margin-top: 15px; }
+.marketplace-button-secondary { background: white; color: #294d3f; border-color: #c7d6cd; }
+.marketplace-button:hover:not(:disabled), .marketplace-channel-select:hover:not(:disabled) { background: #e6f1e9; color: #173e2b; }
+.marketplace-hub button:disabled { opacity: .52; cursor: default; }
+.marketplace-hub :focus-visible { outline: 3px solid #c4973d; outline-offset: 3px; }
+.marketplace-scenarios { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.marketplace-section-heading { display: flex; gap: 10px; align-items: center; margin: 3px 0 15px; }
+.marketplace-pill { display: inline-block; border-radius: 20px; background: #f0f4f1; color: #4f675b; font-size: 11px; line-height: 1.6; padding: 3px 10px; white-space: nowrap; }
+.marketplace-pill-alert, .marketplace-map-ambiguous { background: #fff0e6; color: #925021; }
+.marketplace-map-unmatched { color: #896219; background: #fff5d7; }
+.marketplace-map-matched { color: #1b6b43; background: #e9f5ed; }
+.marketplace-empty { padding: 40px 20px; text-align: center; border: 1px dashed #cbd9d0; border-radius: 12px; background: #fbfdfb; color: #61776a; font-size: 13px; }
+.marketplace-empty p { font-size: 12px; margin-top: 8px; }
+.marketplace-order { border: 1px solid var(--marketplace-border); border-radius: 12px; overflow: hidden; background: #fff; margin-bottom: 16px; }
+.marketplace-order-heading { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; padding: 17px 18px 10px; }
+.marketplace-order-heading h3 { overflow-wrap: anywhere; }
+.marketplace-order-heading p { font-size: 11px; color: #718076; margin-top: 4px; overflow-wrap: anywhere; }
+.marketplace-order-meta { display: flex; flex-wrap: wrap; gap: 5px 16px; font-size: 10px; color: #758278; padding: 0 18px 13px; border-bottom: 1px solid #edf1ee; }
+.marketplace-line { padding: 16px 18px; border-bottom: 1px solid #edf1ee; }
+.marketplace-line:last-child { border-bottom: 0; }
+.marketplace-line-title { display: flex; justify-content: space-between; gap: 12px; align-items: center; font-size: 13px; }
+.marketplace-identities { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 18px; margin: 13px 0; }
+.marketplace-identities dt { font-size: 10px; color: #738277; }
+.marketplace-identities dd { font-size: 12px; margin: 3px 0 0; overflow-wrap: anywhere; }
+.marketplace-options { display: flex; gap: 7px; flex-wrap: wrap; margin: 10px 0 !important; }
+.marketplace-options span { font-size: 11px; color: #516958; background: #f4f7f3; border: 1px solid #e2e9df; border-radius: 5px; padding: 2px 8px; }
+.marketplace-line-totals { display: flex; flex-wrap: wrap; gap: 6px 15px; padding-top: 9px; font-size: 11px; color: #617368; }
+.marketplace-line > .marketplace-muted { margin-top: 9px; }
+.marketplace-saved-mappings { font-size: 11px; padding-right: 17px; margin: 18px 0 0; color: #496756; overflow-wrap: anywhere; }
+.marketplace-component-requirements { padding: 0; list-style: none; margin: 12px 0; display: grid; gap: 8px; font-size: 12px; }
+.marketplace-component-requirements li { padding: 9px 11px; border-radius: 6px; background: #f4f7f3; display: flex; gap: 12px; justify-content: space-between; flex-wrap: wrap; overflow-wrap: anywhere; }
+@media (max-width: 1100px) { .marketplace-channels { grid-template-columns: repeat(2, minmax(0, 1fr)); } .marketplace-workspace { grid-template-columns: minmax(230px, 280px) minmax(0, 1fr); gap: 14px; } }
+@media (max-width: 760px) { .marketplace-hub { padding: 20px 12px 40px; } .marketplace-header { align-items: flex-start; } .marketplace-hub h1 { font-size: 25px; } .marketplace-header > .marketplace-button { padding: 8px; white-space: nowrap; } .marketplace-workspace { display: flex; flex-direction: column; } .marketplace-orders { order: 0; width: 100%; } .marketplace-settings { order: 1; width: 100%; } .marketplace-channels { gap: 10px; } .marketplace-channel { padding: 14px 11px; } .marketplace-channel-heading { gap: 6px; } .marketplace-channel-heading h2 { font-size: 15px; } .marketplace-channel-counts { grid-template-columns: 1fr; gap: 6px; } .marketplace-channel-counts > div { display: flex; align-items: center; justify-content: space-between; gap: 5px; } .marketplace-channel-counts dd { margin: 0; font-size: 12px; } .marketplace-channel-heading p { font-size: 10px; } }
+@media (max-width: 390px) { .marketplace-channels { grid-template-columns: 1fr; } .marketplace-identities { grid-template-columns: 1fr; } .marketplace-header { flex-wrap: wrap; } }

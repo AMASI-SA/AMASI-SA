@@ -1,0 +1,187 @@
+import React, { act } from "react";
+import { createRoot } from "react-dom/client";
+
+jest.mock("../lib/api", () => ({ get: jest.fn(), post: jest.fn() }));
+import api from "../lib/api";
+import MarketplaceHub from "./MarketplaceHub";
+
+const channels = [
+  ["amazon_sa", "Amazon.sa"], ["noon_ksa", "Noon KSA"],
+  ["trendyol_ksa", "Trendyol KSA"], ["salla", "سلة"],
+];
+const account = { channel: "amazon_sa", seller_id: "synthetic-seller-a", display_name: "بائع اصطناعي", connection_status: "disconnected" };
+const makeOverview = (extras = {}) => ({
+  mode: "synthetic_staging", live_enabled: false,
+  channels: channels.map(([channel, label]) => ({ channel, label, connection_status: "disconnected", products_count: null, orders_count: null, staged_orders_count: 0, accounts: [] })),
+  accounts: [], orders: [], mappings: [], ...extras,
+});
+const order = {
+  channel: "amazon_sa", seller_id: "synthetic-seller-a", external_order_id: "synthetic-order-a",
+  occurred_at: "2026-12-30T10:00:00+00:00", status: "partially_shipped", currency: "SAR", fulfillment: "merchant",
+  lines: [{ external_line_id: "synthetic-line-a", seller_sku: "SYNTHETIC-SKU-A", variant_id: "synthetic-red", title: "منتج اختبار", quantity: 3, shipped_quantity: 1, cancelled_quantity: 0, returned_quantity: 0, unit_price: null, options: [{ name: "اللون", value: "أحمر" }], mapping_status: "unmatched" }],
+};
+let host, root;
+beforeEach(() => {
+  globalThis.IS_REACT_ACT_ENVIRONMENT = true;
+  jest.clearAllMocks();
+  api.get.mockResolvedValue({ data: makeOverview() });
+  api.post.mockResolvedValue({ data: {} });
+  host = document.createElement("div"); document.body.appendChild(host); root = createRoot(host);
+});
+afterEach(async () => { await act(async () => root.unmount()); host.remove(); globalThis.IS_REACT_ACT_ENVIRONMENT = false; });
+const render = () => act(async () => root.render(<MarketplaceHub />));
+const click = (selector) => act(async () => host.querySelector(selector).click());
+const setValue = (selector, value) => act(async () => {
+  const input = host.querySelector(selector);
+  const prototype = input.tagName === "SELECT" ? HTMLSelectElement.prototype : HTMLInputElement.prototype;
+  Object.getOwnPropertyDescriptor(prototype, "value").set.call(input, value);
+  input.dispatchEvent(new Event(input.tagName === "SELECT" ? "change" : "input", { bubbles: true }));
+});
+
+test("shows all four independent channels, RTL and unknown live counts without claiming a connection", async () => {
+  await render();
+  expect(host.querySelector("main").dir).toBe("rtl");
+  for (const [channel, label] of channels) {
+    const card = host.querySelector(`[data-testid="channel-${channel}"]`);
+    expect(card.textContent).toContain(label);
+    expect(card.textContent).toContain("غير متصل");
+    expect(card.querySelector('[data-testid="live-products"]').textContent).toBe("غير معروف");
+    expect(card.querySelector('[data-testid="live-orders"]').textContent).toBe("غير معروف");
+    expect(card.querySelector('[data-testid="staged-orders"]').textContent).toBe("0");
+  }
+  expect(host.textContent).toContain("المحاكاة لا تعني نجاح الاتصال");
+  expect(host.querySelector('input[type="password"]')).toBeNull();
+  expect(api.get.mock.calls[0][0]).toBe("/marketplace-hub/overview");
+});
+
+test("keeps a genuine zero distinct from unknown and ignores unproved connection-success flags", async () => {
+  const data = makeOverview();
+  data.channels[0] = { ...data.channels[0], products_count: 0, connection_status: "connected" };
+  api.get.mockResolvedValue({ data });
+  await render();
+  const card = host.querySelector('[data-testid="channel-amazon_sa"]');
+  expect(card.querySelector('[data-testid="live-products"]').textContent).toBe("0");
+  expect(card.textContent).not.toContain("متصل بنجاح");
+  expect(host.textContent).toContain("الربط الحي معطّل");
+});
+
+test("renders staged order identity, quantities, option and unmatched variant separately from real orders", async () => {
+  api.get.mockResolvedValue({ data: makeOverview({ accounts: [account], orders: [order] }) });
+  await render();
+  const card = host.querySelector('[data-testid="staged-order"]');
+  expect(card.textContent).toContain("synthetic-order-a");
+  expect(card.textContent).toContain("synthetic-seller-a");
+  expect(card.textContent).toContain("SYNTHETIC-SKU-A");
+  expect(card.textContent).toContain("synthetic-red");
+  expect(card.textContent).toContain("اللون: أحمر");
+  expect(card.textContent).toContain("غير مطابق");
+  expect(card.textContent).toContain("شحن جزئي");
+  expect(card.textContent).toContain("السعر غير معروف");
+  expect(host.textContent).toContain("لا تُنشئ طلبًا تشغيليًا أو حجزًا أو قيدًا محاسبيًا");
+});
+
+test("registers only a disconnected synthetic account and refreshes the authoritative overview", async () => {
+  await render();
+  await setValue('#marketplace-seller-id', "synthetic-seller-b");
+  await setValue('#marketplace-display-name', "بائع تجريبي ب");
+  await act(async () => host.querySelector('[data-testid="account-form"]').dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })));
+  expect(api.post).toHaveBeenCalledWith("/marketplace-hub/accounts", {
+    channel: "amazon_sa", seller_id: "synthetic-seller-b", display_name: "بائع تجريبي ب",
+  }, expect.objectContaining({ signal: expect.any(AbortSignal), timeout: 15000 }));
+  expect(api.get).toHaveBeenCalledTimes(2);
+  expect(host.textContent).toContain("حساب تجريبي غير متصل");
+});
+
+test("requires a registered account and prevents same-tick duplicate scenario requests", async () => {
+  api.get.mockResolvedValue({ data: makeOverview({ accounts: [account] }) });
+  await render();
+  let complete;
+  api.post.mockImplementation(() => new Promise((resolve) => { complete = resolve; }));
+  await act(async () => {
+    const button = host.querySelector('[data-testid="demo-baseline"]'); button.click(); button.click();
+  });
+  expect(api.post).toHaveBeenCalledTimes(1);
+  expect(api.post.mock.calls[0][0]).toBe("/marketplace-hub/demo");
+  expect(api.post.mock.calls[0][1]).toEqual({ channel: "amazon_sa", seller_id: account.seller_id, scenario: "baseline" });
+  await act(async () => complete({ data: { outcomes: [{ outcome: "duplicate" }] } }));
+  expect(host.textContent).toContain("اكتملت المحاكاة");
+});
+
+test("shows safe actionable errors while provider payloads and credential strings never render", async () => {
+  api.get.mockRejectedValue({ response: { status: 502, data: { detail: "token=secret-provider-token Bearer secret-key" } } });
+  await render();
+  expect(host.querySelector('[role="alert"]').textContent).toContain("تعذر تحميل قنوات البيع");
+  expect(host.textContent).not.toContain("secret-provider-token");
+  expect(host.textContent).not.toContain("secret-key");
+  expect(host.textContent).not.toContain("لا توجد طلبات تجريبية");
+  expect(host.querySelector('[data-testid="demo-baseline"]').disabled).toBe(true);
+});
+
+test("maps an explicit variant and a shared component within the synthetic account only", async () => {
+  api.get.mockResolvedValue({ data: makeOverview({ accounts: [account] }) });
+  await render();
+  await setValue('#marketplace-map-sku', "SYNTHETIC-KIT");
+  await setValue('#marketplace-map-variant', "synthetic-large");
+  await setValue('#marketplace-map-product', "synthetic-product-kit");
+  await setValue('#marketplace-map-component', "SYNTHETIC-COMPONENT");
+  await setValue('#marketplace-map-component-units', "2");
+  await act(async () => host.querySelector('[data-testid="mapping-form"]').dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })));
+  expect(api.post.mock.calls[0][0]).toBe("/marketplace-hub/mappings");
+  expect(api.post.mock.calls[0][1]).toEqual({
+    channel: "amazon_sa", seller_id: account.seller_id, seller_sku: "SYNTHETIC-KIT", variant_id: "synthetic-large", listing_id: null,
+    mezan_product_id: "synthetic-product-kit", mezan_variant_id: null, components: [{ component_sku: "SYNTHETIC-COMPONENT", units: 2 }],
+  });
+});
+
+test("changing channel filters seller accounts and staged orders without making Salla requests", async () => {
+  api.get.mockResolvedValue({ data: makeOverview({ accounts: [account], orders: [order] }) });
+  await render();
+  await click('[data-testid="select-noon_ksa"]');
+  expect(host.querySelector('[data-testid="demo-baseline"]').disabled).toBe(true);
+  expect(host.querySelector('[data-testid="staged-order"]')).toBeNull();
+  expect(host.textContent).toContain("لا يوجد حساب تجريبي لهذه القناة");
+  expect(api.post).not.toHaveBeenCalled();
+  expect(api.get).toHaveBeenCalledTimes(1);
+});
+
+test("read-only grants disable every mutation even when a synthetic account exists", async () => {
+  api.get.mockResolvedValue({ data: makeOverview({ can_manage: false, accounts: [account], orders: [order] }) });
+  await render();
+  expect(host.textContent).toContain("صلاحيتك للعرض فقط");
+  expect(host.querySelector('[data-testid="demo-baseline"]').disabled).toBe(true);
+  expect(host.querySelector('[data-testid="account-form"] button').disabled).toBe(true);
+  expect(host.querySelector('[data-testid="mapping-form"] button').disabled).toBe(true);
+  await act(async () => host.querySelector('[data-testid="account-form"]').dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })));
+  expect(api.post).not.toHaveBeenCalled();
+});
+
+test("shows shared-component requirements as a synthetic preview without claiming available stock", async () => {
+  api.get.mockResolvedValue({ data: makeOverview({ accounts: [account], orders: [order], component_preview: {
+    requirements: [{ component_sku: "SYNTHETIC-COMPONENT", required_units: 7 }], unknown_lines: 1, synthetic: true, stock_effect: false,
+  } }) });
+  await render();
+  const preview = host.querySelector('[data-testid="component-preview"]');
+  expect(preview).not.toBeNull();
+  expect(preview.textContent).toContain("SYNTHETIC-COMPONENT");
+  expect(preview.textContent).toContain("7");
+  expect(preview.textContent).toContain("غير محسوبة: 1");
+  expect(preview.textContent).toContain("لا تمثل رصيدًا متاحًا");
+});
+
+test("the same external order number in two seller accounts stays visible as two scoped orders", async () => {
+  api.get.mockResolvedValue({ data: makeOverview({ accounts: [account], orders: [order, { ...order, seller_id: "synthetic-seller-b" }] }) });
+  await render();
+  const cards = Array.from(host.querySelectorAll('[data-testid="staged-order"]'));
+  expect(cards).toHaveLength(2);
+  expect(cards[0].textContent).toContain("synthetic-seller-a");
+  expect(cards[1].textContent).toContain("synthetic-seller-b");
+});
+
+test("an unexpected live mode cannot enable synthetic mutations", async () => {
+  api.get.mockResolvedValue({ data: makeOverview({ live_enabled: true, accounts: [account] }) });
+  await render();
+  expect(host.querySelector('[role="alert"]').textContent).toContain("تعذر تأكيد وضع المحاكاة المعزول");
+  expect(host.querySelector('[data-testid="demo-baseline"]').disabled).toBe(true);
+  await act(async () => host.querySelector('[data-testid="account-form"]').dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })));
+  expect(api.post).not.toHaveBeenCalled();
+});

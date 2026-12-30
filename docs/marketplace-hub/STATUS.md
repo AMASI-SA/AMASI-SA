@@ -30,6 +30,10 @@ Arabic page/tests. One Draft PR receives successive checkpoints.
 ## Verification and next action
 
 First checkpoint: run `python -m pytest --noconftest backend/tests/test_marketplace_hub_contract.py -q`.
+Checkpoint 1: `6fe923534340a011a26fa8e98d3f47b520020fdb`, pushed; 2 passed, exit 0.
+Draft PR: [#2680](https://github.com/AMASI-SA/AMASI-SA/pull/2680).
+Issue #1006 rejected the continuation comment with GitHub 403 (2,500-comment limit).
+The same full checkpoint is recorded in [#2677](https://github.com/AMASI-SA/AMASI-SA/issues/2677#issuecomment-8231274463).
 The exact SHA, result and PR URL are recorded in #2677 and the #1006 continuation ledger.
 Next: persist isolated snapshots with atomic compare-and-swap, register authenticated
 staging APIs and Arabic page, integrate provider fixtures, and execute the common
@@ -37,3 +41,23 @@ acceptance matrix separately for all three channels.
 
 Seller authorization, current Saudi account permissions and real-account read
 compatibility remain unverified. Synthetic fixtures never establish connection health.
+
+## Checkpoint 2 — integrated staging in progress
+
+All three adapters and their sources are present. Amazon uses the current official
+Orders 2026-01-01 response shape inside an explicitly synthetic wrapper. Noon and
+Trendyol use honest offline schemas; native Saudi account responses remain unverified.
+Provider fixtures and core-generated shipment/return scenarios are identified separately.
+See the three provider documents for current versions, permissions and contradictions.
+
+Staging persists accounts, exact variant/listing mappings, snapshots and accepted/ignored
+event fingerprints in three new Mongo collections only. One CAS commits an order with its
+event receipt, across workers; retries cannot duplicate lines or reopen cancellations.
+The Arabic page and API expose live-disabled status and unknown live totals explicitly.
+Only the root modified server registration, page grants, App and navigation.
+
+Fresh integrated adapter/core run: 143 passed before independent review. Eight regression
+cases failed for the expected reasons (status without quantity evidence, option identity,
+padded account identity, ignored-event fingerprint, platform warehouse separation).
+After fixes the expanded core/storage suite passed 35 cases, exit 0. Full matrix,
+permission routes, actual Mongo races, frontend frozen install/build and final review next.
