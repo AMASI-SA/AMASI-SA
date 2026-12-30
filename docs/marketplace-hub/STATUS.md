@@ -7,7 +7,71 @@ owner approval; it does not activate the committed network or channel switches.
 
 ## Current PM follow-up — impact proof before further integration
 
-### Integrated native-fake-read to shared-piece lab source
+### Verified integrated source checkpoint
+
+Exact runtime/test/workflow source:
+`0cebce7ca3a1407d27e905fda0cc951c7b84a282`. The following handoff commit
+changes only this status document; it does not change that verified source.
+The PM-required independent impact fix precedes the integration at
+`06fa322f1290bdbaa608ddf868e7c0aafca9665d`.
+
+- Coordinator full backend run: **858 passed / 0 failures/errors/skips** in
+  102.46 seconds: **850 Marketplace** cases plus eight existing page-access
+  regressions. **93 actual Mongo cases** retain the original nine identities,
+  review30, terminal36 and native-read9, then add shared-pool5 and lab-recovery4.
+  The three shared-unit races launch separate Python workers and rotate the
+  channel selling the kit. Foreign run tokens, cancellation/retry interruption,
+  restart and post-commit receipt replay preserve the one net-available source.
+- Command: explicit tracked `backend/tests/test_marketplace_hub*.py` paths plus
+  `backend/tests/test_web_page_access.py`, scoped Python with
+  `--noconftest -p pytest_asyncio.plugin -q --tb=short
+  -o asyncio_default_fixture_loop_scope=function`. Owned MongoDB 8.0.12,
+  `MARKETPLACE_HUB_REQUIRE_REAL_MONGO=1`, dotenv disabled and no operational URI.
+  JUnit: `.venv/marketplace-followup-final.xml`; parsed cases confirm
+  858 total, 850 Marketplace, 93 actual Mongo, zero bad outcomes.
+- Coordinator frontend: **130 passed /11 suites /0 skips**, explicit
+  Marketplace/navigation/owner/operational-route patterns. Complete Vite source
+  build exited 0; existing global CSS/import/chunk warnings only. Compile and
+  diff checks passed. No dependency lock or release file was changed.
+- [Exact-source CI](https://github.com/AMASI-SA/AMASI-SA/actions/runs/52846257813)
+  completed **success** at the full source SHA above. Both job logs were read:
+  **850 backend passed /0 skips** in 36.90 seconds, with the mandatory exact-case
+  Mongo gates, and **108 frontend passed /7 suites**, followed by a complete
+  7,893-module build on Linux/Node22.23.2. CI and local counts have different
+  explicit regression scopes; they are not added together.
+- [JUnit artifact](https://github.com/AMASI-SA/AMASI-SA/actions/runs/52846257813/artifacts/18279789740):
+  ID `18279789740`, digest
+  `sha256:8f614c839dfc50b137768f3c43af13630fbcdc5decd4a3aee0f53d4cea6fa622`.
+- Fresh actual browser review used the final compiled App. The single shared
+  resource showed source/proposed/remaining `1/1/0` initially and on duplicate,
+  `1/0/1` after partial cancellation, then `1/1/0` after another channel retried.
+  The accessory remained proposed. Native-only missing fields remained held;
+  the two kit colors and standalone variant matched only after labelled
+  synthetic enrichment. Post-cancellation settlement stayed unknown. Reload
+  required an explicit saved-result read; repeated Run reused the result.
+  All five operational effect counters stayed zero and the three official
+  readiness panels stayed unproved. The local server was stopped afterward.
+  Browser fixture authentication and MongoMock are synthetic, not account or
+  production authorization evidence.
+
+PR #2680 remains Draft and unmerged; this new batch awaits PM review. Latest
+task/PR comments were checked after verification, with no newer directive.
+Known operational work still includes publishing, stock/reservation authority,
+employee fulfillment, labels/returns, settlement/ERP/Qoyod and advertising;
+this lab does not claim completion of those paths or live Saudi API grants.
+Account-specific observations, blockers and next responsible actors remain
+private. The safe next action is PM review of the impact-first source and
+isolated lab; any account-read follow-up uses only the existing separate owner
+approval and private configuration while write/sync gates stay off.
+
+Fresh production ref remains `7c0c0e46357ba5c0394bc149258341460cd7f689`.
+No production merge, `/app`, release intent, lease, rehearsal, deployment,
+operational write, permission/key change or live connector activation occurred.
+Issue #1006 remains unavailable at its comment limit; task #2677, Draft PR
+#2680 and this document are the durable continuation record. **Production
+changed: no.**
+
+### Earlier integrated native-fake-read to shared-piece lab checkpoint
 
 Resume parent is pushed WIP `433334045d686cf27a3a9ff4e692d551d360312f`;
 the required impact-only commit remains independently reviewable at 06fa322f.
