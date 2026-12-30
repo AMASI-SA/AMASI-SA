@@ -8,7 +8,7 @@
   "integrated_supplier_commit": "0dc0c9491e",
   "native_repository": "AMASI-SA/amasi-mobile",
   "native_branch": "codex/courier-monthly-unified-20261219",
-  "state": "ACCOUNT_CASH_REVIEW_RED3_GREEN111_NEW_SOURCE_WIP_OTHER_LEASE_HOLD_ACCEPTANCE_OPEN",
+  "state": "NEW_OWNER_SOURCE_REVIEW_GREEN122_BACKEND_137_UI_ADVERSE_CHECKS_AND_CI_PENDING_RELEASE_NOT_STARTED",
   "continuation_chat": "01a2940d-3491-7543-a4bf-51a0ae70f814",
   "fresh_production_base": "2cd727749ec1e0f07e192942386af219e1664eca",
   "integrated_production_checkpoint": "5155ab07a10bc8f9d5ae54da773c85e4002b0f30",
@@ -32,7 +32,7 @@
   "latest_focused_evidence": "Correction happy+edge run33 passed46.80s before final standard import-claim parity; separate final cross-namespace reimport test1 passed5.19s. Earlier existing manual/strict review106 passed45.59s. Settlement public HTTP/mobile actor2 passed5.22s. Tracking HTTP41 passed plus10 subtests; native proof/global/compact12+19+19 contracts pass. Monthly/PDF43 passed75.49s before final opening-row refinement, PDF19 passed28.02s after refinement and all7 synthetic pages inspected. These runs overlap and are not additive. Full exact-checkpoint combined verification remains pending.",
   "native_state": "Signed APK97/runtimeea66 unchanged; normal initial MFA and96-to97 update were verified. A later owned cold boot again verified version97/UID10209/dataDir/original firstInstallTime. Last screenshot showed login and a SystemUI boot ANR; observed Wait was selected. No full native account/fontScale/keyboard/proof acceptance claim. Emulator cooperatively stopped again for temporary user-authorized resource coordination; resume only after resource handoff.",
   "release_state": "Final combined source is ready for checkpoint, not frozen. Prior source393c/deployment2cd completed official verify3 and closeditslease normally; monitor CUA window still reserved. Root owns next publication. No own/app change,actualrehearsal,lease,prepare/prepublish/publish orfinancial action.",
-  "next_safe_action": "Continue the new isolated source branch; implement and test only the owner-confirmed no-attempt/no-fee/no-cash source correction, preserving all original histories and financial/native claims. Monitor the official other-owner lease without clearing it or cross-chat contact. No shared app/financial write, merge or new release while active. Do not repeat saved authorities.",
+  "next_safe_action": "Finish adverse/source/monthly/PDF and owner-page checks, inspect exact-source CI, update source evidence then freeze a new A/B via the governed producer. Fresh status/origin and original-file preservation precede any shared app change or adapter. Use only the owner-confirmed no-attempt correction after verified publication and fresh current preview; never repeat previously saved authorities or assume unresolved fees paid/unpaid.",
   "latest_actual_contract_evidence": {
     "asgi_requests": 38,
     "result": "passed",
@@ -274,5 +274,30 @@
     "behavior": "Historical fee and completion/adoption review retain cash in owner context/hash while applying the existing strict canonical independent-driver-account-payment distinction. No payment or allocation is fabricated; legacy allocated contexts preserve their original hash shape.",
     "expanded_test_setup": "Initial expanded tests had duplicate amount kwargs and malformed-allocation rejection assertions; corrected test setup/assertions only. Production malformed allocation guards retained.",
     "unfinished": "Bounded negative-delivery correction is not implemented or saved. Native cross-app/monthly/PDF acceptance is open. Prior frozen release pair remains unchanged and unmerged."
+  },
+  "current_source_wip": {
+    "branch": "codex/courier-account-source-20261230",
+    "checkpoint": "6fca289aebeed37870a467be32b44380815e28ce",
+    "draft_pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2676",
+    "changed_behavior": "Strict independent-account payment review plus explicit owner-only correction for one unassigned cancelled false delivery status witness. Original source/previous registry preserved; original native or financial evidence blocks correction; no zero guessed from a cancellation.",
+    "feature_red": "Public endpoint404 feature gap before implementation.",
+    "first_feature_contracts": "30passed54.62s; real Mongo.",
+    "integrated_backend": "122passed80.93s on6fca, zero skips/errors/failures; source allowlist, monthly scope, preview/archive integrity and lifecycle included.",
+    "ui": "137passed/4suites14.621s, zero skips/failures; actual owner workflow, report integration, scope and retry identity.",
+    "ui_json_sha256": "9ec56a1fa63b0f6d0f41e1f598daa5531114b10906076b39c3d676f05fb53a4d",
+    "local_host_node": "24.19.0; tests only, no claim of a governed release build on NTFS",
+    "pending_uncommitted": "Further original-evidence-after-save, orphan marker, closed archive and lifetime bounded-read tests plus stronger validation are under fresh integrated check; do not treat current WIP as frozen A.",
+    "production_source_correction_saved": false,
+    "production_merged": false,
+    "publication_started": false
+  },
+  "latest_official_release_status": {
+    "observed_at": "2026-12-30T17:05:20.822325+00:00",
+    "active": false,
+    "official_exit_code": 0,
+    "head": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
+    "branch": "hotfix/prod-snap-meta-final",
+    "tracked_clean": true,
+    "owner_lease_was_not_cleared_by_this_task": true
   }
 }
