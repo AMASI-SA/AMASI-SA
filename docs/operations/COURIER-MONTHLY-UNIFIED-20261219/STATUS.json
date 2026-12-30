@@ -248,18 +248,19 @@
     "status_document": "docs/operations/COURIER-MONTH-SOURCE-20261230/STATUS.json",
     "branch": "codex/courier-source-evidence-20261230",
     "base_sha": "967ef4556c1cfc1b4679737323a41551076267a4",
-    "state": "WIP_REVIEWED_PREVIEW_SOURCE_AND_INTENT_FROZEN_CI_PENDING_NATIVE_ACCOUNT_ACCEPTANCE_OPEN",
+    "state": "WIP_REVIEWED_PREVIEW_PAIR_PREPARED_EXACT_CI_PENDING_OTHER_RELEASE_LEASE_ACTIVE",
     "prior_authoritative_metadata": "baeeeffe27810a8928354423c5a88f8c3290e4cb",
     "production_changed": true,
     "financial_writes": true,
     "other_chat_coordination": false,
-    "next_safe_action": "Finish reviewed-B exact CI and Linux clean-clone rehearsals. Recover the own Chrome Portal/Code UI, then inspect fresh official lease status and actual current identity before any /app update or publication. Preserve frozenA/B and all original files; do not repeat source save or modify a different lease. Full monthly, source-correction, cross-app balance and PDF acceptance remain open.",
+    "next_safe_action": "Monitor the final B backend CI and official lease status by read-only operations. Do not merge Production, update /app, preserve files there, prepare, publish or post financial data while the other lease remains active. After actual inactive and full B CI acceptance, verify fresh origin/exact branch/head/tracked cleanliness, stage the reviewed helper blob, preserve originals and execute the required actual adapter/release gates. No repeat authority save; all native monthly/balance/PDF acceptance remains open.",
     "source_candidate_branch": "codex/courier-preview-release-20261230",
     "source_candidate_sha": "1756dff38f342ddff6aa2d6a0f9ca17a5168101f",
     "production_source_code_changed": false,
     "canonical_saved_authorities_visible": true,
     "monthly_and_cross_app_financial_acceptance": "OPEN",
     "reviewed_intent_b": "141df8db9bf84cbffd2aa40bcc50c47634bab59d",
-    "current_draft_pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2671"
+    "current_draft_pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2671",
+    "shared_release_hold_actor": "stock-review-2668"
   }
 }

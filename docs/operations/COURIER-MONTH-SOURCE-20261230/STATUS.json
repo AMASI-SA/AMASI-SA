@@ -3,7 +3,7 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/courier-source-evidence-20261230",
   "base_sha": "967ef4556c1cfc1b4679737323a41551076267a4",
-  "state": "WIP_REVIEWED_PREVIEW_SOURCE_AND_INTENT_FROZEN_CI_PENDING_NATIVE_ACCOUNT_ACCEPTANCE_OPEN",
+  "state": "WIP_REVIEWED_PREVIEW_PAIR_PREPARED_EXACT_CI_PENDING_OTHER_RELEASE_LEASE_ACTIVE",
   "authorization": "Continue the courier-account repair under the existing unified courier contract; user instructed to continue fixing the pictured monthly account error.",
   "contract": "docs/operations/COURIER-MONTH-SOURCE-20261230/CONTRACT.md",
   "prior_authoritative_checkpoint": {
@@ -124,13 +124,13 @@
   "new_publication_started": false,
   "other_chats_or_agents_contacted": false,
   "blocker": "Source gaps remain. Current native original-assignment preview refuses the selected source; no guessed fee/cash/driver or relaxed completeness gate. The generic preview archive fix is not published and still needs fresh-base review/CI/release evidence.",
-  "next_safe_action": "Finish reviewed-B exact CI and Linux clean-clone rehearsals. Recover the own Chrome Portal/Code UI, then inspect fresh official lease status and actual current identity before any /app update or publication. Preserve frozenA/B and all original files; do not repeat source save or modify a different lease. Full monthly, source-correction, cross-app balance and PDF acceptance remain open.",
+  "next_safe_action": "Monitor the final B backend CI and official lease status by read-only operations. Do not merge Production, update /app, preserve files there, prepare, publish or post financial data while the other lease remains active. After actual inactive and full B CI acceptance, verify fresh origin/exact branch/head/tracked cleanliness, stage the reviewed helper blob, preserve originals and execute the required actual adapter/release gates. No repeat authority save; all native monthly/balance/PDF acceptance remains open.",
   "fresh_production_remote_observed": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
   "fresh_production_scope_diff": "Production advanced through stock-only PR2668 and its release intent. No overlap with the courier runtime patch. Current candidate is unfrozen and must be integrated above fresh Production without importing an intent change into its source-only history.",
   "integration_base_sha": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
   "integration_checkpoint": "5c452c822d358b238eee93fd12eb8136a5274110",
   "draft_pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2671",
-  "ci_state": "Source1756 governed producer52782435780 SUCCESS including full candidate validation on Linux. Current reviewedB141d CI running: release52783646674 and operational52783646605; clean-clone host20/24, broad backend and stock results pending. Preserved sourceA broad run remains running, not cancelled or accepted prematurely.",
+  "ci_state": "Reviewed-B release52783646674 SUCCESS, including both actual Linux clean-clone adapter rehearsals on host20.20.2 and24.19.0. B stock52783646657 SUCCESS. All other applicable PR2671 checks green or explicit scope skips; operational backend52783646605/job163378865979 remains running. Superseded sourceA operational run52782435203 was cancelled after B push and is NOT counted as passed; this task did not cancel it.",
   "initial_source_base_sha": "3af65660a1fa9bc661d9b30ac461675c730c4de5",
   "preserved_wip_branch": "codex/courier-month-source-20261230",
   "preserved_wip_checkpoint": "50d2e87cd3b0b4196ac2492e25548c6e83eace82",
@@ -172,7 +172,7 @@
     "fresh_guard_status_active_before_save": false,
     "current_read_matches_source_and_release": true
   },
-  "publication_blocker": "Emergent UI currently displays You ran out of credits. No credit purchase, new release lease or publication attempted by this task.",
+  "publication_blocker": "The exact other-owner release lease above is active. Portal also currently displays out-of-credits; no purchase was made and no claim that the message alone determines publish eligibility.",
   "frozen_release": {
     "base_j": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
     "source_a": "1756dff38f342ddff6aa2d6a0f9ca17a5168101f",
@@ -190,5 +190,27 @@
     "lease_created": false,
     "publication_started": false
   },
-  "browser_blocker": "Own new Chrome Emergent chat tab remains empty/interactive after one reload; Code tab previously502. Existing loaded Portal tab belongs to another browser session and was not taken over. No publication click or lease action. Chrome DOM only; user original Mongo query restoration was started but Apply remains unverified due CDP deadlines."
+  "browser_blocker": "Recovered own Chrome Portal766763568 and Code766763580. Own newly-created Terminal2 only; Terminal1 untouched. Editor initially showed bootstrap failure, then loaded normally without protection changes. Official status read succeeded. Original user Mongo filter restored to its initial exact anchored order query; no document mutation.",
+  "shared_release_hold": {
+    "observed_at": "2026-12-30T15:59:55.233215+00:00",
+    "official_status_exit_code": 0,
+    "active": true,
+    "actor": "stock-review-2668",
+    "source_git_sha": "7baec633505234cc2f636da4ea0f3de7fdec97f0",
+    "deployment_git_sha": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
+    "release_id": "rg5-f54a8f07ea9cf43332e71d3ac45ff52d8c04aab2314715d1693ae0e0d9d35e5e",
+    "prepared_at": "2026-12-30T15:03:11.757268+00:00",
+    "owner_lease_changed_by_this_task": false,
+    "other_chat_contacted": false,
+    "app_financial_or_source_write_during_this_hold": false
+  },
+  "preservation_helper": {
+    "path": "ops/release_support/preserve_courier_2671_files.py",
+    "sha256": "497ed85761dcdab3a2e4c8f276e2e67c9fb3d3e2a4da8932dbb75541bc04634f",
+    "scope": "Support artifact only; fetch/show this blob after a fresh inactive guard. Never checkout/merge/deploy this operations branch.",
+    "expected_app_head": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
+    "target": "/app/.release-preserved/courier-preview-2671-original-files-20261230-01",
+    "verification": "Compiles; AST identical to the previously reviewed file-preservation helper except its docstring, exact expectedHEAD and new exclusive target. NUL-separated path parsing and JSON newline independently checked.",
+    "executed_on_production": false
+  }
 }
