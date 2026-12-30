@@ -1,0 +1,245 @@
+{
+  "state": "B039_PR2664_FIRST_ORIGINAL_BCI_RUNNING_REVIEWED_HOST_ARTIFACTS_COLLECTED",
+  "recorded_utc": "2026-12-30T02:00:02.973372+00:00",
+  "parent_Root_checkpoint": "d369c0cdc955b4a40b4f2209655decc3b184b02a",
+  "fresh_production_origin": "3af65660a1fa9bc661d9b30ac461675c730c4de5",
+  "financial": {
+    "Source_A": "12a27ff828a1a18f807b3543d8f7135409ae1182",
+    "B": "039ded9c74c3256708c93bb2397aef7e2cea0659",
+    "B_tree": "4e57a8308d1ac36c2abe62d86a49ef136a4e4234",
+    "backend": "ad0e53f5eff13a023565309a975c857a22837859",
+    "base_Main": "3af65660a1fa9bc661d9b30ac461675c730c4de5",
+    "Draft_PR": 2664,
+    "normal_same_PR_fast_forward_ref_verified": true,
+    "B_pushed": true,
+    "B_CI_started": true,
+    "B_CI_terminal": false,
+    "runtime_Source_still_A": true,
+    "RG": "rg5-144988f05ae5be9f5465d05a300909ebad15d75d5b8fcdd51753632c1028a78a",
+    "intent_sha256": "a2925ade6c0d6d3079f9daf580fc03925be66bfaff7444b36354e3a7ca1da5d5",
+    "first_PR_original_sha256": "95d978788e718774056565daffec6adc357a7beff626885e73b4f135e9fe582e",
+    "first_runs_original_sha256": "97a91a48b9907356002f68ceee900b39b5c70b3f5e2b366eff2777893b48e72d",
+    "first_snapshot_workflows": 24,
+    "first_snapshot_states": {
+      "skipped": 1,
+      "queued": 4,
+      "in_progress": 13,
+      "success": 6
+    },
+    "runs": [
+      {
+        "id": 52657535037,
+        "name": "TikTok Creator Release Candidate",
+        "status": "completed",
+        "conclusion": "skipped",
+        "attempt": 1
+      },
+      {
+        "id": 52657534276,
+        "name": "Mezan Release Readiness",
+        "status": "queued",
+        "conclusion": null,
+        "attempt": 1
+      },
+      {
+        "id": 52657534979,
+        "name": "MZ2 Track G SSOT contracts",
+        "status": "in_progress",
+        "conclusion": null,
+        "attempt": 1
+      },
+      {
+        "id": 52657535026,
+        "name": "Review Completion Resumable",
+        "status": "queued",
+        "conclusion": null,
+        "attempt": 1
+      },
+      {
+        "id": 52657534912,
+        "name": "Snapchat Settings Management V2",
+        "status": "queued",
+        "conclusion": null,
+        "attempt": 1
+      },
+      {
+        "id": 52657534307,
+        "name": "AMASI AI management contracts",
+        "status": "in_progress",
+        "conclusion": null,
+        "attempt": 1
+      },
+      {
+        "id": 52657534967,
+        "name": "Mezan MCP Gateway security tests",
+        "status": "queued",
+        "conclusion": null,
+        "attempt": 1
+      },
+      {
+        "id": 52657534359,
+        "name": "MZ2 Accounting Module",
+        "status": "in_progress",
+        "conclusion": null,
+        "attempt": 1
+      },
+      {
+        "id": 52657534281,
+        "name": "Operational Stock Eligibility",
+        "status": "in_progress",
+        "conclusion": null,
+        "attempt": 1
+      },
+      {
+        "id": 52657534491,
+        "name": "Warehouse Cabinet Archive",
+        "status": "completed",
+        "conclusion": "success",
+        "attempt": 1
+      },
+      {
+        "id": 52657534477,
+        "name": "WhatsApp product commercial facts offline",
+        "status": "completed",
+        "conclusion": "success",
+        "attempt": 1
+      },
+      {
+        "id": 52657534959,
+        "name": "MZ2 Track F native shipping",
+        "status": "in_progress",
+        "conclusion": null,
+        "attempt": 1
+      },
+      {
+        "id": 52657534935,
+        "name": "G47 Focused Integration",
+        "status": "in_progress",
+        "conclusion": null,
+        "attempt": 1
+      },
+      {
+        "id": 52657534501,
+        "name": "Shipping Print Boundary",
+        "status": "in_progress",
+        "conclusion": null,
+        "attempt": 1
+      },
+      {
+        "id": 52657534537,
+        "name": "MZ2 A+B source integration",
+        "status": "in_progress",
+        "conclusion": null,
+        "attempt": 1
+      },
+      {
+        "id": 52657534538,
+        "name": "Store Delivery V1",
+        "status": "in_progress",
+        "conclusion": null,
+        "attempt": 1
+      },
+      {
+        "id": 52657534969,
+        "name": "MZ2 Employee Salary and Password",
+        "status": "in_progress",
+        "conclusion": null,
+        "attempt": 1
+      },
+      {
+        "id": 52657535006,
+        "name": "Snapchat Direct Active Publication",
+        "status": "completed",
+        "conclusion": "success",
+        "attempt": 1
+      },
+      {
+        "id": 52657534977,
+        "name": "Qoyod Payment Freshness",
+        "status": "completed",
+        "conclusion": "success",
+        "attempt": 1
+      },
+      {
+        "id": 52657534558,
+        "name": "Security Gate",
+        "status": "in_progress",
+        "conclusion": null,
+        "attempt": 1
+      },
+      {
+        "id": 52657534670,
+        "name": "Operational Balance Web",
+        "status": "in_progress",
+        "conclusion": null,
+        "attempt": 1
+      },
+      {
+        "id": 52657534287,
+        "name": "CodeQL",
+        "status": "in_progress",
+        "conclusion": null,
+        "attempt": 1
+      },
+      {
+        "id": 52657535034,
+        "name": "Snapchat MCP native management",
+        "status": "completed",
+        "conclusion": "success",
+        "attempt": 1
+      },
+      {
+        "id": 52657534521,
+        "name": "Salla durable ingress and daily refresh",
+        "status": "completed",
+        "conclusion": "success",
+        "attempt": 1
+      }
+    ],
+    "first_Creator_workflow_conditional_skip": true,
+    "provisional_PR_merge": "7850e31a1383ccf34bd6d23be945494b58296864"
+  },
+  "B_reviewed_Host_new_evidence": {
+    "collector_reported_Readiness_run": 52657534276,
+    "collector_reported_jobs_success": 6,
+    "manual_job_skipped": true,
+    "Host20_job": 162957977243,
+    "Host24_job": 162957977295,
+    "original_artifacts": {
+      "evidence20": 18202256568,
+      "generated20": 18201033874,
+      "evidence24": 18203110170,
+      "generated24": 18202467640
+    },
+    "R11_originals_collected_once": true,
+    "Metadata_independent_generated_body_package_audit_started": true,
+    "Root_full_original_artifact_review_pending": true,
+    "actual_Emergent_Code_execution_by_Root": false,
+    "HTTP_scope_if_recorded": "Loopback frontend/MIME/Host-header only; not production or backend SDK/startup."
+  },
+  "Source12_and_Meta": "Source12 all23 first workflows and exact candidate/B-object reviews passed at53. Meta first Linux209+42Python/0FES and8Jest suites285tests were independently reread byRoot. Neither is relabelled as B CI or live-provider/cap/valuation acceptance.",
+  "coordination": {
+    "authorized_chats": 4,
+    "fifth_destination_permission_pending": true,
+    "financial_window_started": false,
+    "Nabil": "Requested original2662 verify3/status-after evidence and short isolated temporary B-preparation coordination if already inactive while UI consent waits; not foreign verification or publication. No response assumed.",
+    "Qoyod": "Read-only final2656 proof pointer received, no sender operation resumed.",
+    "ERP": "Latest final reply needs manual hidden Mongo URI paste in its existing terminal; do not use or alter that shell/clipboard or capture the URI. It remains read-only evidence export, no migration/posting.",
+    "Root_CUA_or_shared_Host_action": false
+  },
+  "next_phase": {
+    "R246_Meta_CI_patch": "Static3path candidate saved at53 and independently reviewedfbab3e21, NOT_RUN/no promotion to financialB.",
+    "Google": "Precise saved-report versus catalogue/unknown-mode contract gap documented; coherent bounded unknown-mode successor in ownD only. No false catalogue/zero/liability/hardcap evidence or frozenR2 change."
+  },
+  "Root53_continuity": {
+    "HEAD": "d369c0cdc955b4a40b4f2209655decc3b184b02a",
+    "record_sha256": "48b1d872ceb5108536d0bdb697c2771bc440d8ca85a343d7b1a5b8b44a2a24b4",
+    "record_blob": "7682cef34323e239e71169feb7a91fdf19346b5c",
+    "ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8206485970",
+    "exact_file_blob_and_ledger_readback": true
+  },
+  "Root_Main_Host_lease_merge_publish_business_write": false,
+  "publication_authority": false,
+  "production_changed_by_Root": false,
+  "next_safe_action": "Complete first original B039 CI collection and independent reviewed-B generated/package artifact audit; no Source23 transfer. Use actual HeadB and exact original intent/RG, not a newly frozen candidate. Confirm current required contexts and retain Creator/manual skips. Existing reviewed-B clean-clone workflow/Host20/24 evidence is under audit; no actual Emergent Code/Host execution byRoot. Continue current2662 original verification/inactive/UI-gate/native-assignment handoff and protected ERP manual input. Prepare exact-version publication approval only when all authorized preparatory gates are concrete and reviewed; no merge/publish before that approval."
+}
