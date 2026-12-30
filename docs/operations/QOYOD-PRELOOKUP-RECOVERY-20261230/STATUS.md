@@ -1,5 +1,32 @@
 # Qoyod prelookup recovery — operational handoff
 
+## CURRENT #2678 publish triggered ONCE; completion NOT yet proved; lease retained
+
+Original prepublish exited0 with ready_to_publish=true and exact M7c/Afa6/RGfa6b.
+Ran before opening Republish, then again IMMEDIATELY before final native Publish
+changes confirmation (which explicitly said Free republishes). Both ORIGINAL
+stdout files preserved in audit, SHA256
+82c962f0bab9bb36072b807a690552718b4950039eef80ad266477d86571b2af.
+Native final Publish changes was clicked ONCE after the final gate passed.
+Observed Publishing... and View publish details; no second publish attempt.
+Native observation recorded20:08:27.974945UTC; this is NOT exact trigger time.
+Audit state phase publishing/publish_completed=false, owned lease retained.
+
+Previous version remains100th/77472a7 in Overview so far, and direct cache-busted
+public health still prior2668 source7ba/RGf54/all verification flags true. Enabled
+Republish/old View Logs are not success. No newer platform Deployment finished
+or success log has been observed, and original verify has NOT been run early.
+No financial writes. View Logs did not expose a newer log. Reloaded ONLY owned
+Emergent project648 after proving composer empty, to refresh persisted status;
+Code Server651 was NOT reloaded. Project currently loading its content; console
+had no captured errors. Do not re-publish or clear the lease based on this UI.
+
+Next: follow THIS existing attempt until an explicit new completion/failure.
+If completed, preserve newer platform identity/accepted label and success log,
+then ORIGINAL verify3/status. If failed, inspect original failure and only this
+owner may abort exact M7c/RGfa6b. No other/app changes or competing publish while
+this lease/window is unresolved. Code Terminal2 remains working; no SSH exists.
+
 ## CURRENT #2678 ORIGINAL PREPARE PASSED; owned lease ACTIVE
 
 Original prepare actually exited0 at20:04:48.608713UTC, actor
