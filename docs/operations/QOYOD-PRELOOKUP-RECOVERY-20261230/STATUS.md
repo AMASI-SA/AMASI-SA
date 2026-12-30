@@ -1,5 +1,42 @@
 # Qoyod prelookup recovery — operational handoff
 
+## CURRENT #2678: original native B PASSED; exact-B CI still pending
+
+Actually executed the reviewed B helper from remote Ops
+a0965b1895ff1d260a881b73e860be6915a71a54, blob SHA256
+bdfd811e07f6497fc80ef8139a7a657d2abd4fb43fabf3f61874a8f7a378cafa.
+Loader /tmp/qoyod2678-b-loader-lbnq8c7t, PID141829. Native audit
+/app/.release-preserved/QOYOD-WIRE-2678-Be5b3-94e0o885; independent repo
+/tmp/qoyod2678-intent-6ung09l_/repo. Started19:06:47.626725UTC,
+finished19:08:41.348933UTC: success=true/phase=complete, exact immutable
+B e5b3d99acee496f8a2d0b7aa9402aefaaf8b2057, A fa6bf890def54a8153855aa21a448586f6805b90,
+J b3a5442b1bd5c7b1804ec22ac197799713f613d9, intent5cef558e and RGfa6b3279.
+Actual host Node24.19.0; original ordinary adapter with private Git removed,
+original governed Node22.23.2 build and original frontend/package checks passed.
+No shared tracked /app edits, lease, merge or publish. Native log SHA256
+d610d8a0d04f285c4d8ddda3043c838b0e777bd939ffed9ab2240d7c243f204f.
+
+Exported EXACT original A/B state and pre-status bytes (four files), after
+checking each success and both full original log hashes. Gzip transport1639B,
+SHA256 a54cca0f22c2e934bec926b19e1fb1fcc5d07c9134b3aa7bffd4636d7242ebe4.
+Decoded member hashes verified before writing. See
+../QOYOD-WIRE-PRECISION-20261230/evidence/native-2678-original-states/INDEX.json.
+Full original native logs remain in the named audit paths; only their hashes
+and original state bytes were exported, not a reconstructed summary.
+
+Last exact-B checks:29 total,20 success,5 conditional skips,2 running and2 queued;
+zero failures. Both host clean-clone rehearsals, Operational Backend and Stock
+Mongo still pending. Do not waive/cancel them or claim readiness. Fresh canonical
+Git fetch remains b3a5442 and task e5b3d99, clean. Live public health at19:07:53UTC
+still accepted2668 source7ba/RGf54, all verification flags true. No2676 original
+deployment completion was found in newest #2563 handoffs. Native status page
+reports a new automatic cycle at19:08UTC and next21:08UTC; exact counts/receipt
+still to read, so no new task sends counted. Ten manual completions remain proven.
+
+Next: finish exact-B CI, record terminal results, inspect original guard/current
+release window and current automatic jobs, then request separate exact-version
+publication approval for2678. Prior2668 label approval does not cover2678.
+
 ## CURRENT #2678: source22 green + native A PASSED; immutable B e5b3d99 pushed
 
 Exact SOURCE A fa6bf890def54a8153855aa21a448586f6805b90 completed all28 checks:

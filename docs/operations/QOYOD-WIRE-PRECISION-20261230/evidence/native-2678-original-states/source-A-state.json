@@ -1,0 +1,20 @@
+{
+  "audit": "/app/.release-preserved/QOYOD-WIRE-2678-AFA6-1l6gbbj6",
+  "ci_digest_binding_confirmed": true,
+  "finished_at": "2026-12-30T18:42:21.058453+00:00",
+  "frontend_artifact_tree_sha256": "081cb0e31daa58cdbbcb600b8bc8668e00d9fe4476038c1e74b230b86ea690b8",
+  "intent_B_creation_allowed_by_this_helper": false,
+  "intent_sha256": "5cef558e0160abc015c291d55adfdaa486b9816f4c1705108534046b46645e3a",
+  "lease_created": false,
+  "log_sha256": "2fc0c910eb8bd6436cf81dd1ed76a9e98fe0f61b035218312220369c29711123",
+  "native_candidate_validated": true,
+  "phase": "complete",
+  "publish_performed": false,
+  "release_id": "rg5-fa6b3279d30764e615e0444dbbc800e2f752aec058cdb877cbec505d8e8f2f04",
+  "repo": "/tmp/qoyod2678-source-a0kwaxm3/repo",
+  "source_base_git_sha": "b3a5442b1bd5c7b1804ec22ac197799713f613d9",
+  "source_git_sha": "fa6bf890def54a8153855aa21a448586f6805b90",
+  "source_only": true,
+  "started_at": "2026-12-30T18:41:32.781810+00:00",
+  "success": true
+}
