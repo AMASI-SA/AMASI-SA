@@ -4,9 +4,9 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/competitor-observatory-2673",
   "base_sha": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
-  "previous_checkpoint_sha": "e2c74824d35d103c9c27b567008c0f127baa8009",
+  "previous_checkpoint_sha": "db3f40c9215a2a92f49f1b43e69e7831f8568316",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2674",
-  "state": "integration_verified_private_acceptance_and_ci_pending",
+  "state": "implementation_verified_second_private_source_acceptance_pending",
   "completed": [
     "Arabic responsive workspace and isolated browser page grants",
     "Safe public collectors and complete-snapshot qualification",
@@ -17,24 +17,26 @@
     "External browser preview subprocess and configuration failure isolation"
   ],
   "verification": [
-    "Integrated backend: 176 passed, 1 skipped; -Werror; skipped test requires explicit local Mongo supplied by CI",
-    "Fresh frontend: 2 suites,34 tests passed",
-    "Navigation compatibility:5 existing suites,39 tests passed",
-    "Synthetic Playwright desktop/mobile1440,390,320: zero overflow and page errors; loaded images and working preview/history",
-    "Arabic PDF rendered and inspected; font glyph coverage regression test",
-    "Separate preview process JSON protocol and scrubbed credentials tested",
-    "Collector later40 focused tests passed; final integrated rerun/CI pending"
+    "Latest local integrated backend:181 passed,1 skipped(local Mongo only); -Werror",
+    "CI86710d9f541b8eaf36b5cdef3a634a2acff6193e:179 backend tests including actual Mongo,zero skipped; frontend34 tests and complete clean frozen build passed",
+    "Latest local frontend34 tests/2suites passed; navigation compatibility39 tests/5existing suites passed",
+    "Synthetic Playwright1440/390/320px:zero overflow,zero page errors,loaded image cards,functional preview/history",
+    "Arabic PDF rendered and independently visually inspected; font coverage, per-list context,currency and deltas tested",
+    "Actual external preview bridge passed privately from a web Python without Playwright; minimal child environment tested",
+    "Private first source fully exhausted and three independent rank sample gates passed; parent verified artifact uniqueness,rank continuity and sample booleans",
+    "Synthetic5000-product comparison before/after indexing:identical results; observed1.373s to0.047s in local check",
+    "Latest collector42 focused tests passed"
   ],
   "remaining": [
-    "Fresh CI complete application build and real-Mongo test with zero skips",
-    "Complete private source first/middle/last proof; preview alone is insufficient",
-    "Supervising review; no merge or production activation"
+    "Complete private second-source global and per-category sample proofs with no same-host overlap",
+    "Inspect fresh CI on the latest checkpoint",
+    "Supervising review; no merge,deployment or production activation"
   ],
   "private_evidence": "External only; no live source identity or captured data committed",
-  "ci": "pending",
+  "ci": "passed at86710d9f541b8eaf36b5cdef3a634a2acff6193e; latest checkpoint checks pending",
   "merge": "not authorized",
   "deployment": "not authorized",
   "release_guard": "not run; no production action",
   "production_changed": false,
-  "next_safe_action": "Push complete review checkpoint, inspect GitHub CI and supervisor comments, complete private source proofs"
+  "next_safe_action": "Continue isolated private source acceptance,inspect latest CI and supervisor comments,then update final handoff"
 }
