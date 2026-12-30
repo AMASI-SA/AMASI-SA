@@ -1,5 +1,39 @@
 # Qoyod prelookup recovery — operational handoff
 
+## Operation window CLOSED: NINE successes, ONE stopped Salla follow-up
+
+The prepared normal Salla case was submitted ONCE at15:42:59UTC and finished
+15:43:02UTC with salla_status_refresh_failed/needs_review. Its independent native
+send-lock read remained never_attempted; no invoice/payment result was returned.
+Preserve that held job without replay. The other11 Salla candidates were not
+admitted. There are ZERO active financial jobs from this task:9 verified new
+invoice/payment pairs plus1 stopped pre-lock refresh attempt. The prepared state
+in the older entry below is historical and superseded by this result.
+
+Original #2667 native publication/three-probe verification and inactive are
+complete and must not be repeated. New GitHub Production84ca1ddebde82cb04aa2b4f11d9303d18f052953
+(#2668) is not assumed to have been published. Its release owner/window must be
+respected; no new /app operation, rehearsal, lease or publish was performed here.
+The native Code HTTP endpoint is currently unavailable; no foreign terminal was
+claimed and no guard or login requirement was bypassed.
+
+Independent source work is now preserved in Draft#2675 on branch
+codex/qoyod-wire-precision-20261230, exact head
+b45a5939f2a68af43a92b564d9f6ba2dd877b924, based on84ca. It corrects candidate
+ranking so a cheaper mill adjustment does not discard a wire-stable alternative.
+29 focused/neighbor tests pass locally; exact-head Linux CI is running. The
+private offline numeric shapes for all five amount-error cases also pass the
+unchanged monetary preflight within its existing0.01 contract. This is source
+evidence, not five additional live sends. No new release intent or approval.
+Continuation: docs/operations/QOYOD-WIRE-PRECISION-20261230/STATUS.md in that branch.
+
+Salla investigation remains read-only. Current direct provider updated_at has
+an explicit Asia/Riyadh wrapper and parses correctly; do not invent a timezone
+repair. The original refresh failure's underlying component/staleness reason
+is not yet available. Preserve component/version/payment/reference fences and
+the stopped job until the original evidence is obtained. Private identifiers
+and receipts remain in the D: execution ledger, outside GitHub.
+
 ## NINE manual completions verified; one normal Salla-follow-up send prepared
 
 The full8-order reference cohort is succeeded, with every invoice/payment pair
