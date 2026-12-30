@@ -1,5 +1,5 @@
 {
-  "state": "FINANCIAL88_CURRENT_SOURCE_DRAFT2672_PUSHED_FIRST_INTEGRATED_CI_RUNNING",
+  "state": "FINANCIAL_B201F_DRAFT2672_PUSHED_FIRST_B_CI_RUNNING_NEXT27_INERT_WIP_PRESERVED",
   "checkpoint_record": "CHECKPOINT-43.json",
   "historical_financial_source": "e738f0fed439050f85750f76e559ddfb2b699ee1",
   "historical_source_base": "b9bfa7fe59b3aef714523aa34c76eb2811aac19a",
@@ -35,10 +35,10 @@
     "source": "f166a1adb13d8ae2c99cf3ce4be5342a8fe95266",
     "no_release_authority": true
   },
-  "next_safe_action": "Collect first original exact88ea Source CI for Draft2672, all currently triggered workflows/jobs/artifacts and the new Readiness candidate. Preserve failures and derive current native/fee/G47/Balance identities without old totals or reruns. Independently audit the exact candidate and current source/base before any new intent-only B; retain old A/B objects and keep2672 unmerged. Then collect new B CI/Host packages, actual shared Code rehearsal and exact publication authority through the unchanged v5 gates. Continue native/Google followup port preparation privately without changing2672.",
+  "next_safe_action": "Collect first literal B201f current CI and reviewed=true Host20/24 raw generated/package evidence; keep actual conditional skips and merge equivalence distinct. Independently rederive complete build/package manifests and candidate equality. Keep Draft2672 unmerged, no shared Host/lease/publication until fresh original inactive status, actual Code rehearsal and exact-version owner authority. Code502 and localNTFS refusal stay explicit. Review the inert next27 CI successor, reconcile it to final current financialMain before any Source materialization/newCI; never apply oldB ancestry or reuse old release identity.",
   "production_changed": false,
   "pinned_J6_static_input_acceptance": "FINANCIAL-RECONCILIATION/J6-INPUT-ACCEPTANCE-01.json",
-  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-61.json",
+  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-62.json",
   "current_financial_Source": {
     "source_A": "12a27ff828a1a18f807b3543d8f7135409ae1182",
     "source_tree": "677f6afc4d9292456e4abcb1b2da17b6bdc57233",
@@ -923,5 +923,59 @@
     "actual_rehearsal": "NOT_RUN",
     "fresh_original_guard_status": "NOT_RUN",
     "source_or_lease_changed": false
+  },
+  "current_financial_release": {
+    "Source_A": "88ea6d54a2b1596f84823145027c92ca2d1f6043",
+    "base_Main": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
+    "B": "201f5d30fae71c151e70c572bfac6281aaa24d49",
+    "B_tree": "9067995ecb0c93c3b6643d1fd706921f49db630a",
+    "B_backend": "80c8836a1275af0c39f72c068de13dfa5ce6020f",
+    "sole_parent": "88ea6d54a2b1596f84823145027c92ca2d1f6043",
+    "financial_source_branch": "codex/amasi-finance-release-84c-20261230",
+    "intent_record": [
+      "100644",
+      "blob",
+      "fdd1b5e6da83b2c98f636d7db58b2b91e29bb3d1"
+    ],
+    "intent_bytes": 1798854,
+    "intent_sha256": "26f1df1aa007f72f848317b5d519d0ec12f0fc453440379e980e2e3c1c706d3f",
+    "release_id": "rg5-d379c5dcf259024f056e87a33531fe3c5fef69ef68377c0c77bb6645a26ed6ac",
+    "whole_B_records": 7730,
+    "other_A_records_exact": 7729,
+    "pushed": true,
+    "Draft_PR": 2672,
+    "PR_url": "https://github.com/AMASI-SA/AMASI-SA/pull/2672",
+    "Draft": true,
+    "merged": false,
+    "current_B_CI": "RUNNING_NOT_ACCEPTED",
+    "actual_shared_Code_rehearsal": false,
+    "publication_authority": false
+  },
+  "Source88_acceptance": {
+    "workflow_success": 25,
+    "jobs_success": 49,
+    "jobs_conditional_skipped": 6,
+    "checks_success": 50,
+    "checks_conditional_skipped": 6,
+    "original_checkout_logs": {
+      "literal_A": 31,
+      "tree_equal_merge": 18
+    },
+    "Root_direct_data": "Opened5originalZIP/10XML,checked24once,G47current31/16/29/parallel/restock and Balance. Original header/subtest counts remain separate. All25 current original XML0FES; no global unique total.",
+    "candidate_independent_review": "3650actual current source bodies and6critical hashes;canonicalRG/provenance/source manifests verified. Original Linux loader then same-path upload/clean passed.",
+    "limits": "Gatewayinventory aggregate-only command does not establish per-case/native21 proof. Generated/public/package bodies are absent from Source candidate and require new B/Host evidence. One localNTFS loader invocation refused .env0666 and remains NOT_SATISFIED; no chmod/patch/bypass/rerun.",
+    "Scope": "Source/Candidate acceptance for intent-onlyB, not current B/release/production."
+  },
+  "first_B_CI": {
+    "collector_reported_PR_workflows": 26,
+    "TikTok_Creator_Release_Candidate": "ORIGINAL_SKIPPED",
+    "push_runs": 0,
+    "Readiness": 52801718619,
+    "G47": 52801719173,
+    "AMI": 52801718813,
+    "Balance": 52801718826,
+    "terminal_acceptance": false,
+    "provisional_merge": "f8e0e1951fb04d81cd13ed818ccc0a84e07490fa",
+    "merge_equivalence": "PENDING current collector data, not assumed"
   }
 }

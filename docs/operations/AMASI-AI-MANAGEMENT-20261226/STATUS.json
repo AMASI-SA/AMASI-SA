@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "FINANCIAL88_CURRENT_SOURCE_DRAFT2672_PUSHED_FIRST_INTEGRATED_CI_RUNNING",
+  "status": "FINANCIAL_B201F_DRAFT2672_PUSHED_FIRST_B_CI_RUNNING_NEXT27_INERT_WIP_PRESERVED",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
@@ -100,7 +100,7 @@
       ]
     },
     "release": {
-      "state": "FINANCIAL88_CURRENT_SOURCE_DRAFT2672_PUSHED_FIRST_INTEGRATED_CI_RUNNING",
+      "state": "FINANCIAL_B201F_DRAFT2672_PUSHED_FIRST_B_CI_RUNNING_NEXT27_INERT_WIP_PRESERVED",
       "open": [
         "Financial2660 original first CI running; priority G47 success reported, full original acceptance pending. Shared production window awaits official2657 inactive then2659/Qoyod handoff; no new financial publication authorization.",
         "Future separate R2/R4/R6 recipe02 held for explicit R6 optimize refusal; all six functional candidates remain frozen. Source/SDK/native NOT_RUN for that future subject.",
@@ -143,7 +143,7 @@
     "Current2662 publishing under paid-ready-2662; wait original explicitSucceeded/verify3/inactive and Nabil native assignment/Qoyod handoff before Root Host window.",
     "23 inventory values remain financially_pending and actual budget/financial completeness unproved. Preserve R246 and independent Meta fixes; no estimate-to-cost promotion or ad/worker activation."
   ],
-  "next_safe_action": "Collect first original exact88ea Source CI for Draft2672, all currently triggered workflows/jobs/artifacts and the new Readiness candidate. Preserve failures and derive current native/fee/G47/Balance identities without old totals or reruns. Independently audit the exact candidate and current source/base before any new intent-only B; retain old A/B objects and keep2672 unmerged. Then collect new B CI/Host packages, actual shared Code rehearsal and exact publication authority through the unchanged v5 gates. Continue native/Google followup port preparation privately without changing2672.",
+  "next_safe_action": "Collect first literal B201f current CI and reviewed=true Host20/24 raw generated/package evidence; keep actual conditional skips and merge equivalence distinct. Independently rederive complete build/package manifests and candidate equality. Keep Draft2672 unmerged, no shared Host/lease/publication until fresh original inactive status, actual Code rehearsal and exact-version owner authority. Code502 and localNTFS refusal stay explicit. Review the inert next27 CI successor, reconcile it to final current financialMain before any Source materialization/newCI; never apply oldB ancestry or reuse old release identity.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2607",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "98d7bfc2f300619d0a0b743f4ac3f769f0694ae5",
@@ -306,7 +306,7 @@
     "v5_release_readiness": "BLOCKED WIP lineage contains inherited intent merge; final source A requires a clean reviewed lineage from current production with task delta excluding inherited intent",
     "dashboard_runtime_gate": "FAILURE historical JSON metadata mismatch; baseline under independent verification; no golden update or gate waiver"
   },
-  "current_checkpoint": "FINANCIAL88_CURRENT_SOURCE_DRAFT2672_PUSHED_FIRST_INTEGRATED_CI_RUNNING",
+  "current_checkpoint": "FINANCIAL_B201F_DRAFT2672_PUSHED_FIRST_B_CI_RUNNING_NEXT27_INERT_WIP_PRESERVED",
   "production_git_update_observed": {
     "head": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
     "preserve_changes": [
@@ -9812,7 +9812,7 @@
     "independent_actual_peer_sha256": "e5f1f668b234df63dc1a51c0ac58fe6938c0cde99ab20f34fe35e09be3040ff7",
     "actual_acceptance": "CURRENT-B3B593-RELEASE/MAIN-STAGING/COLD-RELOCATION-INPUTS/RELOCATION-ACTUAL-ACCEPTANCE-01.json"
   },
-  "state": "FINANCIAL88_CURRENT_SOURCE_DRAFT2672_PUSHED_FIRST_INTEGRATED_CI_RUNNING",
+  "state": "FINANCIAL_B201F_DRAFT2672_PUSHED_FIRST_B_CI_RUNNING_NEXT27_INERT_WIP_PRESERVED",
   "current_production_baseline": {
     "observed_Git_head": "3af65660a1fa9bc661d9b30ac461675c730c4de5",
     "financial_source_base": "8657995ec31d4a88ffa5ecc6c1547c5a2611be5d",
@@ -9841,7 +9841,7 @@
     "inherited_Main_intent_describes_A": false,
     "old_Draft2664_preserved": true
   },
-  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-61.json",
+  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-62.json",
   "pinned_J6_static_input_acceptance": "FINANCIAL-RECONCILIATION/J6-INPUT-ACCEPTANCE-01.json",
   "historical_current_checkpoint_before_f166_success": "QUALIFIED_CURRENT_B_NATIVE_REHEARSAL_ACCEPTED_OWNER_PUBLICATION_APPROVAL_PENDING",
   "current_followups_source": {
@@ -10275,5 +10275,54 @@
     "manifest": "Aggregate selected_content_verified=false/native_logical_state_verified=false; only individual small sections claim content verification. Saved report section absent; large counts remain unknown.",
     "declared_API_source": "e3ef9ae5aafb9908ff2d17a02d979ad7574b7736",
     "proof_limit": "Seven read requests, one revision refusal plus single bounded restart. API identity/read success are not deployment completion proof. No refresh/build/recalc/sync or write."
+  },
+  "current_financial_release": {
+    "Source_A": "88ea6d54a2b1596f84823145027c92ca2d1f6043",
+    "base_Main": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
+    "B": "201f5d30fae71c151e70c572bfac6281aaa24d49",
+    "B_tree": "9067995ecb0c93c3b6643d1fd706921f49db630a",
+    "B_backend": "80c8836a1275af0c39f72c068de13dfa5ce6020f",
+    "sole_parent": "88ea6d54a2b1596f84823145027c92ca2d1f6043",
+    "financial_source_branch": "codex/amasi-finance-release-84c-20261230",
+    "intent_record": [
+      "100644",
+      "blob",
+      "fdd1b5e6da83b2c98f636d7db58b2b91e29bb3d1"
+    ],
+    "intent_bytes": 1798854,
+    "intent_sha256": "26f1df1aa007f72f848317b5d519d0ec12f0fc453440379e980e2e3c1c706d3f",
+    "release_id": "rg5-d379c5dcf259024f056e87a33531fe3c5fef69ef68377c0c77bb6645a26ed6ac",
+    "whole_B_records": 7730,
+    "other_A_records_exact": 7729,
+    "pushed": true,
+    "Draft_PR": 2672,
+    "PR_url": "https://github.com/AMASI-SA/AMASI-SA/pull/2672",
+    "Draft": true,
+    "merged": false,
+    "current_B_CI": "RUNNING_NOT_ACCEPTED",
+    "actual_shared_Code_rehearsal": false,
+    "publication_authority": false
+  },
+  "next_native_Google_WIP": {
+    "comparison_A": "88ea6d54a2b1596f84823145027c92ca2d1f6043",
+    "files_prepared": 27,
+    "features22": "Native8+capacity1 andGoogle13 have cleanB039-to88 baselines and no overlap with financial19/incoming11.",
+    "support_and_CI": "Golden matrix/reference2 +Googleworkflow1 +unifiedAMI/Meta2. Main/fee/resources preserved;native20001onceXML acceptance and Meta evidence retention prepared.",
+    "remote_recovery_envelopes": [
+      {
+        "repo_path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/NEXT-NATIVE-GOOGLE-PORT/CLEAN-PARTS-25-ONLY-01.patch.json",
+        "decoded_patch_bytes": 200670,
+        "decoded_patch_sha256": "2884262c2952f43a201acd6d4458e79b85a3fde11d7eb569b6da08489a0f3880"
+      },
+      {
+        "repo_path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/NEXT-NATIVE-GOOGLE-PORT/CI-UNIFICATION-01.patch.json",
+        "decoded_patch_bytes": 10089,
+        "decoded_patch_sha256": "68d8fc9e5161d08b83c608bd7d86fa33d3fc34e248d87b000048e128be89f751"
+      }
+    ],
+    "independent_CI_review": "RUNNING_NOT_ACCEPTED",
+    "source_test_CI_execution": "NOT_RUN for this combined candidate",
+    "final_base": "Not chosen;financialMain/newB/current parallel changes require explicit reconciliation.",
+    "activation_or_publication": false
   }
 }
