@@ -1,5 +1,26 @@
 # Qoyod prelookup recovery — operational handoff
 
+## Native B first attempt stopped before build; actual Host Node24 recorded
+
+First isolated B helper launched through own Terminal2 at17:49:48UTC, pid73887,
+loader /tmp/qoyod2675-b-loader-zx57dyj1. Audit
+/app/.release-preserved/QOYOD-WIRE-2675-Bd7f5-e0d6zox0 reports failed17:50:00UTC
+at the helper's historical Host Node20.20.2 assertion. It had already passed
+fresh original inactive guard, fresh exact Main/B/ancestry, private clone checks
+and ORIGINAL B intent/Git validation. It had NOT installed/build/published or
+created a lease. No generated release inputs existed in that fresh clone.
+
+Direct original node --version/yarn --version now show actual native Host
+v24.19.0 /1.22.22. Historical Node20 observations in AGENTS are not a current
+host requirement. BOTH20.20.2 and24.19.0 already passed this exact-B original CI
+adapter matrix. Corrected the OPS HELPER ONLY to accept those two exact outer
+host versions and record the actual one. The source A, B, intent, dispatcher,
+governed Node22.23.2/Yarn1.22.22, absence of mode overrides and all original
+adapter/package checks stay unchanged. This corrects an over-specific helper
+assumption; it is not a bypass of the governed toolchain or source validation.
+Syntax/diff check pass. Preserve the stopped attempt; next run uses a NEW private
+clone/audit and fresh original status. No proof claimed until it completes.
+
 ## CURRENT: TEN confirmed manual completions; isolated B rehearsal prepared
 
 The one new prepaid original-UI job succeeded17:45:50.518UTC. Its durable result

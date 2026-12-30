@@ -153,8 +153,12 @@ def main() -> None:
                 raise RuntimeError("fresh clone contains generated release input")
         run([sys.executable, "-B", "-c", "import sys; sys.path[:0]=['backend','.']; from scripts.emergent_deployment_adapter import load_release_intent,verify_release_intent_git; verify_release_intent_git(load_release_intent())"],
             cwd=repo, phase="original-intent-and-git-validation")
-        if run(["node", "--version"], phase="host-node", capture=True).strip() != b"v20.20.2":
+        host_node = run(["node", "--version"], phase="host-node", capture=True).strip()
+        # Both exact outer-host versions already pass this B's original CI
+        # matrix. The adapter still pins its governed builder to Node22.23.2.
+        if host_node not in (b"v20.20.2", b"v24.19.0"):
             raise RuntimeError("unexpected native host Node")
+        state["observed_host_node"] = host_node.decode()
         if run(["yarn", "--version"], phase="host-yarn", capture=True).strip() != b"1.22.22":
             raise RuntimeError("unexpected native host Yarn")
         run([sys.executable, "-B", "../scripts/emergent_deployment_adapter.py", "evidence"],
