@@ -1,10 +1,26 @@
 """Synthetic cases only. No provider or production database calls."""
 import unittest
+from copy import deepcopy
 from datetime import datetime, timedelta, timezone
 from types import SimpleNamespace
 from unittest.mock import AsyncMock, patch
 
 from integrations.qoyod_manual import reference_review as review
+
+
+def prelookup_case():
+    now = datetime.now(timezone.utc)
+    lock = dict(user_id="main", order_number="123", lock_id="old-lock", status="in_progress",
+                actor="auto-plan-b:qoyod-auto-example", started_at=now - timedelta(seconds=10),
+                reference_phase=dict(lock_id="old-lock", stage="lookup", at=now - timedelta(seconds=5)))
+    hold = dict(_id="main:123", user_id="main", order_number="123", status="open",
+                code="automatic_run_interrupted", run_id="qoyod-auto-example", attempt_count=1,
+                last_seen_at=now, detail={"provider_outcome_unconfirmed": True})
+    audit = dict(actor="auto-plan-b", status="interrupted", run_id=hold["run_id"],
+                 started_at=now - timedelta(seconds=20), finished_at=now,
+                 order_numbers=["123"], results=[dict(order_number="123", outcome="manual_review",
+                     code="automatic_run_interrupted", detail={"provider_outcome_unconfirmed": True})])
+    return hold, lock, audit
 
 
 class TestReferenceReview(unittest.IsolatedAsyncioTestCase):
@@ -66,8 +82,9 @@ class TestReferenceReview(unittest.IsolatedAsyncioTestCase):
             await review.check_hold(db, review.evidence(self.hold, self.lock, "123"))
 
     async def run_recovery(self, *, payment_id=19, saved_payment="19", previous=None,
-                           method="mada", refresh=True, matched=1, current=None, snapshot=None):
-        proof = review.evidence(self.hold, self.lock, "123")
+                           method="mada", refresh=True, matched=1, current=None, snapshot=None,
+                           proof=None):
+        proof = proof or review.evidence(self.hold, self.lock, "123")
         self.sender = AsyncMock(return_value=dict(ok=True, order_number="123",
                                                  invoice_id=18, payment_id=payment_id))
         self.update = AsyncMock(return_value=SimpleNamespace(matched_count=matched))
@@ -121,6 +138,17 @@ class TestReferenceReview(unittest.IsolatedAsyncioTestCase):
         self.update.assert_awaited_once()
         self.assertEqual(self.update.await_args.args[0]["status"], "open")
         self.assertEqual(self.update.await_args.args[1]["$set"]["status"], "resolved")
+
+    async def test_prelookup_recovery_uses_only_exact_transfer_option(self):
+        hold, lock, _ = prelookup_case()
+        proof = review.interruption_evidence(hold, lock, "123")
+        await self.run_recovery(proof=proof)
+        kwargs = self.sender.await_args.kwargs
+        self.assertEqual(kwargs["expected_prelookup_lock"], proof["prelookup_lock"])
+        self.assertNotIn("expected_failed_lock", kwargs)
+        self.assertNotIn("require_new_lock", kwargs)
+        self.assertTrue(kwargs["prepaid_only"])
+        self.assertEqual(kwargs["reviewed_salla_snapshot"], {**self.snapshot, "metadata": {}})
 
     async def test_changed_or_unpaid_never_sent(self):
         for options in (dict(previous={"lock_id": "new"}), dict(refresh=False),
@@ -378,6 +406,122 @@ class InterruptedTest(unittest.IsolatedAsyncioTestCase):
                                 user_id="main", order_number="123", actor="x", require_new_lock=True)
         coll.update_one.assert_not_awaited()
         coll.insert_one.assert_not_awaited()
+
+
+class PrelookupRecoveryTest(unittest.IsolatedAsyncioTestCase):
+    def test_missing_or_changed_fence_never_authorizes_takeover(self):
+        hold, lock, audit = prelookup_case()
+        changes = [dict(status="failed"), dict(actor="manual-ui"), dict(lock_id="other"),
+                   dict(user_id="other"), dict(order_number="124"), dict(last_error={"code": "unknown"}),
+                   dict(reference_phase=None), dict(started_at=None),
+                   dict(started_at=hold["last_seen_at"] + timedelta(seconds=1))]
+        for key in review.PRELOOKUP_ID_FIELDS:
+            changes.append({key: "42"})
+        for phase in [dict(lock_id="other", stage="lookup", at=lock["reference_phase"]["at"]),
+                      dict(lock_id="old-lock", stage="write_possible", at=lock["reference_phase"]["at"]),
+                      dict(lock_id="old-lock", stage="lookup", at="2026-12-30"),
+                      dict(lock_id="old-lock", stage="lookup", at=hold["last_seen_at"] + timedelta(seconds=1))]:
+            changes.append(dict(reference_phase=phase))
+        for change in changes:
+            with self.subTest(change=change), self.assertRaises(review.ReviewRequired):
+                review.interruption_evidence(hold, {**lock, **change}, "123")
+        self.assertEqual(review.interruption_blocker(hold, lock, "123", audit, True), "prior_job")
+
+    def test_matching_closed_run_and_time_order_are_required(self):
+        hold, lock, audit = prelookup_case()
+        proof = review.interruption_evidence(hold, lock, "123")
+        self.assertTrue(review.confirmed_run(audit, proof, "123"))
+        result = audit["results"][0]
+        for change in [dict(status="running"), dict(active_order_number="123"), dict(started_at=None),
+                       dict(started_at=hold["last_seen_at"]),
+                       dict(finished_at=lock["started_at"]), dict(results=[result, result]),
+                       dict(results=[dict(result, payment_id="1")]), dict(run_id="other")]:
+            with self.subTest(change=change):
+                self.assertFalse(review.confirmed_run({**audit, **change}, proof, "123"))
+        # Mongo's naive UTC representation is comparable without rewriting CAS values.
+        lock["started_at"] = lock["started_at"].replace(tzinfo=None)
+        lock["reference_phase"]["at"] = lock["reference_phase"]["at"].replace(tzinfo=None)
+        proof = review.interruption_evidence(hold, lock, "123")
+        self.assertTrue(review.confirmed_run(audit, proof, "123"))
+        self.assertIsNone(proof["prelookup_lock"]["started_at"].tzinfo)
+
+    async def test_recent_lookup_transfer_fences_old_worker_and_finalizer(self):
+        import mongomock_motor
+        from integrations.qoyod_manual.send import _acquire_lock, _finalize_lock, ManualSendRefused
+        db = mongomock_motor.AsyncMongoMockClient(tz_aware=True).prelookup
+        hold, lock, _ = prelookup_case()
+        await db.qoyod_manual_send_locks.insert_one(deepcopy(lock))
+        saved = await db.qoyod_manual_send_locks.find_one({"order_number": "123"})
+        previous = review.prelookup_lock_snapshot(saved, "main", "123")
+        new_id = await _acquire_lock(db, user_id="main", order_number="123", actor="reviewer",
+                                     expected_prelookup_lock=previous)
+        self.assertNotEqual(new_id, lock["lock_id"])
+        await _finalize_lock(db, user_id="main", order_number="123", lock_id=lock["lock_id"],
+                             status="failed", error={"code": "late_old_worker"})
+        with self.assertRaises(review.ReviewRequired):
+            await review.mark_reference_phase(db, "main", "123", lock["actor"], lock["lock_id"],
+                                               before_lookup=False)
+        with self.assertRaises(ManualSendRefused):
+            await _acquire_lock(db, user_id="main", order_number="123", actor="second-reviewer",
+                                expected_prelookup_lock=previous)
+        current = await db.qoyod_manual_send_locks.find_one({"order_number": "123"})
+        self.assertEqual((current["lock_id"], current["actor"], current["status"]),
+                         (new_id, "reviewer", "in_progress"))
+        self.assertNotIn("reference_phase", current)
+        self.assertIsNone(current["last_error"])
+
+    async def test_stale_review_refuses_without_generic_lock_fallback(self):
+        from integrations.qoyod_manual.send import _acquire_lock, ManualSendRefused
+        _, lock, _ = prelookup_case()
+        previous = review.prelookup_lock_snapshot(lock, "main", "123")
+        for changed in [dict(actor="other"), dict(started_at=lock["started_at"] - timedelta(hours=1)),
+                        dict(reference_phase={**lock["reference_phase"], "stage": "write_possible"}),
+                        dict(manual_qoyod_invoice_id="12")]:
+            coll = AsyncMock()
+            coll.find_one.return_value = {**lock, **changed}
+            with self.subTest(changed=changed), self.assertRaises(ManualSendRefused):
+                await _acquire_lock(SimpleNamespace(qoyod_manual_send_locks=coll), user_id="main",
+                                    order_number="123", actor="reviewer", expected_prelookup_lock=previous)
+            coll.update_one.assert_not_awaited()
+            coll.insert_one.assert_not_awaited()
+        coll = AsyncMock()
+        coll.find_one.return_value = lock
+        coll.update_one.return_value = SimpleNamespace(matched_count=0)
+        with self.assertRaises(ManualSendRefused):
+            await _acquire_lock(SimpleNamespace(qoyod_manual_send_locks=coll), user_id="main",
+                                order_number="123", actor="reviewer", expected_prelookup_lock=previous)
+        self.assertEqual(coll.update_one.await_count, 1)
+        coll.insert_one.assert_not_awaited()
+
+    async def test_leaf_rejects_missing_review_authority_before_reading_db(self):
+        from integrations.qoyod_manual.send import manual_send_one, ManualSendRefused
+        options = dict(prepaid_only=True, recovery_expected_total="100", reviewed_salla_snapshot={},
+                       expected_prelookup_lock={"lock_id": "old"})
+        for change in [dict(prepaid_only=False), dict(recovery_expected_total=None),
+                       dict(reviewed_salla_snapshot=None), dict(expected_failed_lock="old"),
+                       dict(require_new_lock=True)]:
+            with self.subTest(change=change), self.assertRaises(ManualSendRefused):
+                await manual_send_one(SimpleNamespace(), user_id="main", order_number="123",
+                                      **{**options, **change})
+
+    async def test_leaf_never_enters_existing_invoice_payment_branch(self):
+        import mongomock_motor
+        from integrations.qoyod_manual import send
+        db = mongomock_motor.AsyncMongoMockClient().prelookup
+        for field in review.PRELOOKUP_ID_FIELDS:
+            await db.integration_inbox.delete_many({})
+            await db.integration_inbox.insert_one(dict(id="row", user_id="main", salla_order_number="123",
+                received_at=datetime.now(timezone.utc), **{field: "42"},
+                canonical_payload=dict(order_number="123", payment_method="credit_card",
+                    order_date="2026-07-05", created_at="2026-07-05", order_status="completed")))
+            acquire, payment = AsyncMock(), AsyncMock()
+            with self.subTest(field=field), patch.object(send, "_acquire_lock", acquire), patch.object(
+                    send, "_retry_payment_only", payment), self.assertRaises(send.ManualSendRefused) as refused:
+                await send.manual_send_one(db, user_id="main", order_number="123", prepaid_only=True,
+                    recovery_expected_total="100", reviewed_salla_snapshot={}, expected_prelookup_lock={"lock_id": "old"})
+            self.assertEqual(refused.exception.code, "recovery_live_facts_changed")
+            acquire.assert_not_awaited()
+            payment.assert_not_awaited()
 
 
 class AdmissionTest(unittest.IsolatedAsyncioTestCase):
