@@ -10,14 +10,16 @@ import argparse
 import asyncio
 import json
 import os
+import re
 import signal
+import sys
 
 from .private_config import load_private_config
 
 
 def _arguments():
     parser = argparse.ArgumentParser(description="Isolated public catalogue observation worker")
-    parser.add_argument("command", choices=["check-config", "seed", "once", "serve"])
+    parser.add_argument("command", choices=["check-config", "configure", "seed", "once", "serve", "preview-serve"])
     parser.add_argument("--user-id", help="Explicit account from the private configuration user_ids allowlist")
     parser.add_argument("--manual-only", action="store_true", help="Process queued jobs without scheduling")
     parser.add_argument("--interval", type=int, default=30, choices=range(10, 301), metavar="10..300")
@@ -35,6 +37,42 @@ def _accounts(config, selected):
     return list(dict.fromkeys(accounts))
 
 
+async def _serve_previews(db, accounts, config):
+    from .preview_queue import PreviewQueue
+
+    queue = PreviewQueue(db)
+    stop = asyncio.Event()
+    loop = asyncio.get_running_loop()
+    installed = []
+    interpreter_key = "COMPETITOR_OBSERVATORY_WORKER_PYTHON"
+    added_interpreter = False
+    try:
+        for sig in (signal.SIGINT, signal.SIGTERM):
+            try:
+                loop.add_signal_handler(sig, stop.set)
+                installed.append(sig)
+            except NotImplementedError:
+                pass
+        if interpreter_key not in os.environ:
+            os.environ[interpreter_key] = sys.executable
+            added_interpreter = True
+        await queue.initialize()
+        while not stop.is_set():
+            # run_pending owns its children and awaits their cleanup. A stop
+            # signal drains this batch before the database client is closed.
+            await queue.run_pending(accounts, config, limit=2)
+            try:
+                await asyncio.wait_for(stop.wait(), timeout=1)
+            except asyncio.TimeoutError:
+                continue
+        return 0
+    finally:
+        if added_interpreter and os.environ.get(interpreter_key) == sys.executable:
+            os.environ.pop(interpreter_key, None)
+        for sig in installed:
+            loop.remove_signal_handler(sig)
+
+
 async def run(args):
     config = load_private_config()
     accounts = _accounts(config, args.user_id)
@@ -43,6 +81,8 @@ async def run(args):
                           "accounts": len(accounts), "scheduled_slots": len(config.get("schedule_times") or []),
                           "timezone": config.get("timezone", "Asia/Riyadh"), "worker_started": False}))
         return 0
+    if args.command == "configure" and not args.user_id:
+        raise ValueError("configure_requires_one_explicit_account")
     if not accounts or not config.get("profiles"):
         raise ValueError("worker_private_configuration_required")
     # No dotenv loading and no implicit fallback to operational credentials.
@@ -51,13 +91,29 @@ async def run(args):
     if not mongo_url or not database:
         raise ValueError("worker_explicit_database_configuration_required")
     from motor.motor_asyncio import AsyncIOMotorClient
-    from .service import ObservatoryService
-    from . import collector
 
     client = AsyncIOMotorClient(mongo_url, serverSelectionTimeoutMS=5000, connectTimeoutMS=5000,
                                socketTimeoutMS=20000, maxPoolSize=4, retryWrites=True)
-    service = ObservatoryService(client[database], collector=collector, config=config)
     try:
+        db = client[database]
+        if args.command == "configure":
+            from .config_store import publish_runtime_configuration
+
+            published = await publish_runtime_configuration(db, accounts[0], config)
+            if (not isinstance(published, dict) or type(published.get("version")) is not int
+                    or published["version"] != 1
+                    or not isinstance(published.get("configuration_sha256"), str)
+                    or not re.fullmatch(r"[a-f0-9]{64}", published["configuration_sha256"])):
+                raise ValueError("worker_runtime_configuration_invalid")
+            print(json.dumps({"configuration_saved": True, "version": published["version"],
+                              "configuration_sha256": published["configuration_sha256"], "worker_started": False}))
+            return 0
+        if args.command == "preview-serve":
+            return await _serve_previews(db, accounts, config)
+        from .service import ObservatoryService
+        from . import collector
+
+        service = ObservatoryService(db, collector=collector, config=config)
         await service.initialize()
         if args.command == "seed":
             if not args.user_id:

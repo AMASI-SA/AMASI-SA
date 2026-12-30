@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import asyncio
+from collections import OrderedDict
 from datetime import datetime
 from typing import Literal
 
@@ -72,7 +73,9 @@ def _private(response: Response):
 def make_observatory_router(db, current_user, *, service=None, config=None):
     from .service import ObservatoryService, ObservatoryError
 
+    injected_service = service is not None or config is not None
     service = service or ObservatoryService(db, config=config)
+    scoped_services = OrderedDict()
     router = APIRouter(prefix="/competitor-observatory", tags=["competitor-observatory"], dependencies=[Depends(_private)])
 
     async def read_scope(user=Depends(current_user)):
@@ -80,6 +83,36 @@ def make_observatory_router(db, current_user, *, service=None, config=None):
 
     async def write_scope(user=Depends(current_user)):
         return await observation_scope(db, user, write=True)
+
+    async def configured_service(owner):
+        if injected_service:
+            return service
+        try:
+            from .config_store import load_runtime_configuration
+
+            configured = await load_runtime_configuration(db, owner)
+            if configured is None:
+                return service
+            key = (owner, configured["_runtime_config_sha256"])
+            selected = scoped_services.get(key)
+            if selected is None:
+                selected = ObservatoryService(db, config=configured)
+                scoped_services[key] = selected
+                while len(scoped_services) > 64:
+                    scoped_services.popitem(last=False)
+            else:
+                scoped_services.move_to_end(key)
+            return selected
+        except Exception as exc:
+            # Private settings must fail within this namespace. Never include
+            # stored selectors, source URLs, connection details or identifiers.
+            raise HTTPException(503, detail={"code": "observatory_configuration_unavailable"}) from exc
+
+    async def read_context(owner=Depends(read_scope)):
+        return owner, await configured_service(owner)
+
+    async def write_context(owner=Depends(write_scope)):
+        return owner, await configured_service(owner)
 
     async def invoke(method, *args, **kwargs):
         try:
@@ -104,24 +137,28 @@ def make_observatory_router(db, current_user, *, service=None, config=None):
                 "filter": filter, "store": store, "limit": limit, "offset": offset}
 
     @router.get("/sources")
-    async def sources(owner=Depends(read_scope)):
-        return await invoke(service.list_sources, owner)
+    async def sources(context=Depends(read_context)):
+        owner, selected = context
+        return await invoke(selected.list_sources, owner)
 
     @router.post("/sources/preview")
-    async def preview(payload: PreviewPayload, owner=Depends(write_scope)):
-        return await invoke(service.preview, owner, payload.url)
+    async def preview(payload: PreviewPayload, context=Depends(write_context)):
+        owner, selected = context
+        return await invoke(selected.preview, owner, payload.url)
 
     @router.post("/sources", status_code=201)
-    async def create_source(payload: SourcePayload, owner=Depends(write_scope)):
-        return await invoke(service.save_source, owner, payload.model_dump(exclude_none=True))
+    async def create_source(payload: SourcePayload, context=Depends(write_context)):
+        owner, selected = context
+        return await invoke(selected.save_source, owner, payload.model_dump(exclude_none=True))
 
     @router.post("/sources/batch", status_code=201)
-    async def create_batch(payload: BatchPayload, owner=Depends(write_scope)):
+    async def create_batch(payload: BatchPayload, context=Depends(write_context)):
+        owner, selected = context
         saved = []
         errors = []
         for position, row in enumerate(payload.sources):
             try:
-                saved.append(await service.save_source(owner, row.model_dump(exclude_none=True)))
+                saved.append(await selected.save_source(owner, row.model_dump(exclude_none=True)))
             except ObservatoryError as exc:
                 errors.append({"index": position, "code": exc.code})
             except PreviewWorkerError as exc:
@@ -131,16 +168,19 @@ def make_observatory_router(db, current_user, *, service=None, config=None):
         return {"sources": saved, "errors": errors}
 
     @router.patch("/sources/{source_id}")
-    async def update_source(source_id: str, payload: SourcePatch, owner=Depends(write_scope)):
-        return await invoke(service.save_source, owner, payload.model_dump(exclude_none=True), source_id=source_id)
+    async def update_source(source_id: str, payload: SourcePatch, context=Depends(write_context)):
+        owner, selected = context
+        return await invoke(selected.save_source, owner, payload.model_dump(exclude_none=True), source_id=source_id)
 
     @router.post("/sources/{source_id}/runs", status_code=202)
-    async def queue_run(source_id: str, idempotency_key: str | None = Header(default=None, max_length=160), owner=Depends(write_scope)):
-        return await invoke(service.queue_run, owner, source_id, idempotency_key=idempotency_key)
+    async def queue_run(source_id: str, idempotency_key: str | None = Header(default=None, max_length=160), context=Depends(write_context)):
+        owner, selected = context
+        return await invoke(selected.queue_run, owner, source_id, idempotency_key=idempotency_key)
 
     @router.get("/runs")
-    async def runs(source_id: str | None = Query(default=None, max_length=120), owner=Depends(read_scope)):
-        return await invoke(service.list_runs, owner, source_id=source_id)
+    async def runs(source_id: str | None = Query(default=None, max_length=120), context=Depends(read_context)):
+        owner, selected = context
+        return await invoke(selected.list_runs, owner, source_id=source_id)
 
     @router.get("/report")
     async def report(
@@ -149,34 +189,41 @@ def make_observatory_router(db, current_user, *, service=None, config=None):
         baseline_at: datetime | None = None, current_at: datetime | None = None,
         filter: str = Query(default="all", max_length=40), store: str | None = Query(default=None, max_length=300),
         limit: int = Query(default=100, ge=1, le=500), offset: int = Query(default=0, ge=0, le=100000),
-        owner=Depends(read_scope),
+        context=Depends(read_context),
     ):
+        owner, selected = context
         options = report_options(source_id, comparison, baseline_at, current_at, filter, store, limit, offset)
-        return await invoke(service.report, owner, **options)
+        return await invoke(selected.report, owner, **options)
 
     @router.get("/products/{source_id}/{product_id}/history")
-    async def history(source_id: str, product_id: str, owner=Depends(read_scope)):
-        return await invoke(service.product_history, owner, source_id, product_id)
+    async def history(source_id: str, product_id: str, context=Depends(read_context)):
+        owner, selected = context
+        return await invoke(selected.product_history, owner, source_id, product_id)
 
     @router.patch("/products/{source_id}/{product_id}/flags")
-    async def flags(source_id: str, product_id: str, payload: FlagsPayload, owner=Depends(write_scope)):
-        return await invoke(service.set_flags, owner, source_id, product_id, payload.model_dump(exclude_none=True))
+    async def flags(source_id: str, product_id: str, payload: FlagsPayload, context=Depends(write_context)):
+        owner, selected = context
+        return await invoke(selected.set_flags, owner, source_id, product_id, payload.model_dump(exclude_none=True))
 
     @router.get("/alerts")
-    async def alerts(owner=Depends(read_scope)):
-        return await invoke(service.list_alerts, owner)
+    async def alerts(context=Depends(read_context)):
+        owner, selected = context
+        return await invoke(selected.list_alerts, owner)
 
     @router.post("/alerts/{alert_id}/ack")
-    async def acknowledge(alert_id: str, owner=Depends(write_scope)):
-        return await invoke(service.acknowledge_alert, owner, alert_id)
+    async def acknowledge(alert_id: str, context=Depends(write_context)):
+        owner, selected = context
+        return await invoke(selected.acknowledge_alert, owner, alert_id)
 
     @router.post("/archive/preview")
-    async def archive_preview(payload: ArchivePayload, owner=Depends(write_scope)):
-        return await invoke(service.preview_archive, owner, payload.archive)
+    async def archive_preview(payload: ArchivePayload, context=Depends(write_context)):
+        owner, selected = context
+        return await invoke(selected.preview_archive, owner, payload.archive)
 
     @router.post("/archive/import")
-    async def archive_import(payload: ImportPayload, owner=Depends(write_scope)):
-        return await invoke(service.import_archive, owner, {"preview_token": payload.preview_token}, confirmed_preview_id=payload.preview_token)
+    async def archive_import(payload: ImportPayload, context=Depends(write_context)):
+        owner, selected = context
+        return await invoke(selected.import_archive, owner, {"preview_token": payload.preview_token}, confirmed_preview_id=payload.preview_token)
 
     @router.get("/export.{file_format}")
     async def export(
@@ -185,10 +232,11 @@ def make_observatory_router(db, current_user, *, service=None, config=None):
         comparison: Literal["previous", "yesterday_slot", "custom"] = "previous",
         baseline_at: datetime | None = None, current_at: datetime | None = None,
         filter: str = Query(default="all", max_length=40), store: str | None = Query(default=None, max_length=300),
-        owner=Depends(read_scope),
+        context=Depends(read_context),
     ):
+        owner, selected = context
         options = report_options(source_id, comparison, baseline_at, current_at, filter, store, MAX_EXPORT_ROWS, 0)
-        result = await invoke(service.report, owner, **options)
+        result = await invoke(selected.report, owner, **options)
         try:
             data = await asyncio.to_thread(make_xlsx if file_format == "xlsx" else make_pdf, result)
         except ValueError as exc:

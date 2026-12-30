@@ -1,7 +1,10 @@
 # Competitor observatory — phases 1 and 2
 
-Tracking: #2673. Development branch: `codex/competitor-observatory-2673`.
-Base: `84ca1ddebde82cb04aa2b4f11d9303d18f052953`.
+Tracking: #2673. Runtime integration proposal:
+`codex/competitor-observatory-2673-runtime-proposal`, based on reviewed source
+`6b69ea5eaf2af9edce30b305a2a18424ebdaf1c7`. Frozen release checkpoints and
+current adoption/release decisions are recorded in the task issue and separate
+Ops status branch.
 
 ## Change contract
 
@@ -22,6 +25,8 @@ Real store identities, URLs, selectors, schedules, downloaded observations,
 screenshots, and private acceptance evidence belong in an external configuration
 directory. Public fixtures and CI use synthetic catalogues only. Configuration
 is selected with `COMPETITOR_OBSERVATORY_CONFIG`; no real sources ship in code.
+An explicitly launched operator command can publish its validated runtime
+subset into private account-scoped observatory settings for the web service.
 
 ## Delivery sequence
 
@@ -144,8 +149,61 @@ children run per web process, with a hard timeout and process-tree cleanup.
 Missing worker configuration returns an observatory-only 503. Invalid private
 configuration also fails only the observatory namespace; application startup
 and other pages remain available.
-These runtime commands require the supervisor's later environment coordination;
-they are not run against production during this development task.
+Operator commands run only after the selected release has passed the repository
+release gates and the approved account/database binding has been established.
+
+### Separate-host configuration and preview queue
+
+The runtime integration proposal supports a web package whose filesystem and
+browser dependencies are separate from the collection host. The operator uses
+the external private file and explicit observatory database variables on that
+host, then explicitly publishes configuration for one approved owner:
+
+```bash
+python -m competitor_observatory.worker configure --user-id <approved-owner-id>
+python -m competitor_observatory.worker preview-serve
+```
+
+`configure` writes only that owner's validated selector and schedule settings in
+`competitor_observatory_settings`. It verifies the external account allowlist.
+Account allowlists, database credentials and diagnostic filesystem paths are
+excluded from the published configuration. The web router loads settings after
+the existing owner/staff permission check and uses an immutable service instance
+for the owner and configuration digest. A bounded cache cannot substitute one
+owner's configuration for another's. Missing settings retain the existing
+file-configured mode; invalid stored settings return an observatory-only 503.
+The settings document is never returned as a public API response.
+
+In queue mode, a web preview submits a URL to
+`competitor_observatory_preview_slots`. Two fixed slots per owner bound pending
+requests across web replicas. Two fixed leases in
+`competitor_observatory_preview_workers` bound current preview-worker claims.
+Each request, claim and result carries the owner, request nonce, configuration
+digest and fenced lease identity. Slot/permit reuse, worker recovery or a
+changed configuration cannot attach an earlier result to a new request.
+Response size and request lifetime remain bounded. Expired or cancelled
+requests release only their own claims.
+
+`preview-serve` is a separate explicit process. It consumes preview slots for
+the configured approved accounts and invokes the existing bounded browser-child
+bridge. Its child environment excludes Mongo, application JWT and advertising
+credentials. The command supplies its own Python interpreter only when that
+worker role is launched. The web process starts no browser or background
+consumer in this mode, and no new public network endpoint is needed.
+
+The preview consumer and daily `serve` process have independent supervision.
+Neither `configure` nor `preview-serve` seeds sources, enqueues daily rounds or
+starts the daily collector. After configuration and runtime checks, explicitly
+seed the approved lists and supervise the daily worker with the private slots.
+No additional cron process is required. A launch before the first slot on a
+Riyadh date requires an explicit idempotent initial round; missed previous dates
+remain gaps. Restart policies and resource limits belong to the separate worker
+deployment and must preserve all existing monitor services.
+
+The two file/local-child and stored-settings/queue modes preserve the existing
+HTTP preview, source, report, history and permission contracts. Adopting this
+proposal requires review and a fresh source A, reviewed artifact and intent-only
+B; a previously frozen source/intent identity cannot be reused for its code.
 
 The scheduled slot is a Riyadh timestamp and remains distinct from the actual
 capture time. The durable round identity includes account, list definition and

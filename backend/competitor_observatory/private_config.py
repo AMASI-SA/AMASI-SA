@@ -3,6 +3,7 @@ from __future__ import annotations
 
 import json
 import os
+from copy import deepcopy
 from pathlib import Path
 from typing import Any
 
@@ -25,7 +26,15 @@ def load_private_config(path: str | Path | None = None) -> dict[str, Any]:
         raise ValueError("observatory_config_must_be_outside_repository")
     if configured.stat().st_size > 256_000:
         raise ValueError("observatory_config_too_large")
-    data = json.loads(configured.read_text(encoding="utf-8-sig"))
+    return validate_private_config(json.loads(configured.read_text(encoding="utf-8-sig")))
+
+
+def validate_private_config(data: Any) -> dict[str, Any]:
+    """Validate an already-loaded configuration without I/O or starting workers.
+
+    File loading still enforces its external absolute-path boundary before this
+    shared validator. Database-backed settings use the same validation rules.
+    """
     if not isinstance(data, dict) or data.get("version") != 1:
         raise ValueError("observatory_config_version_unsupported")
     if not isinstance(data.get("profiles"), list) or len(data["profiles"]) > 30:
@@ -33,10 +42,12 @@ def load_private_config(path: str | Path | None = None) -> dict[str, Any]:
     if data.get("timezone", "Asia/Riyadh") != "Asia/Riyadh":
         raise ValueError("observatory_timezone_invalid")
     times = data.get("schedule_times", [])
-    if not isinstance(times, list) or len(times) > 2 or len(times) != len(set(times)):
+    if not isinstance(times, list) or len(times) > 2:
         raise ValueError("observatory_schedule_invalid")
     import re
     if any(not isinstance(t, str) or not re.fullmatch(r"(?:[01]\d|2[0-3]):[0-5]\d", t) for t in times):
+        raise ValueError("observatory_schedule_invalid")
+    if len(times) != len(set(times)):
         raise ValueError("observatory_schedule_invalid")
     profile_ids: set[str] = set()
     for profile in data["profiles"]:
@@ -53,9 +64,12 @@ def load_private_config(path: str | Path | None = None) -> dict[str, Any]:
         if any(not isinstance(pattern, str) or len(pattern) > 500 for pattern in profile["list_paths"]):
             raise ValueError("observatory_profile_paths_invalid")
         for pattern in profile["list_paths"]:
-            re.compile(pattern)
+            try:
+                re.compile(pattern)
+            except re.error:
+                raise ValueError("observatory_profile_paths_invalid") from None
         retained = profile.get("max_retained_cards", 0)
         if (not isinstance(retained, int) or isinstance(retained, bool)
                 or retained != 0 and not 30 <= retained <= 500):
             raise ValueError("observatory_retention_limit_invalid")
-    return {**data, "timezone": "Asia/Riyadh", "schedule_times": times}
+    return deepcopy({**data, "timezone": "Asia/Riyadh", "schedule_times": times})

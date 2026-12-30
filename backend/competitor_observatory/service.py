@@ -84,6 +84,7 @@ class ObservatoryService:
             self.configuration_error = "observatory_configuration_unavailable"
             self.config = {"version": 1, "profiles": [], "timezone": "Asia/Riyadh", "schedule_times": []}
         self.initialized = False
+        self._preview_queue = None
 
     def _require_configuration(self):
         if self.configuration_error:
@@ -128,6 +129,11 @@ class ObservatoryService:
             raise ObservatoryError("invalid_source_url")
         if self.collector is not None and hasattr(self.collector, "preview_source"):
             previewer = self.collector.preview_source
+        elif self.collector is None and self.config.get("preview_transport") == "mongo_queue":
+            if self._preview_queue is None:
+                from .preview_queue import PreviewQueue
+                self._preview_queue = PreviewQueue(self.db)
+            return await self._preview_queue.preview(user_id, url, self.config)
         else:
             from .preview import preview_in_worker
             previewer = preview_in_worker
