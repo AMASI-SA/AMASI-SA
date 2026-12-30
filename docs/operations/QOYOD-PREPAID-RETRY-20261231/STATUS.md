@@ -62,11 +62,18 @@ CAS, with synthetic provider I/O. HTTP-boundary cases prove zero POST after a
 hold changes during lookup and no second POST after a concurrent hold change.
 Affected suites:136 passed plus91 subtests in15.34s, exit0. Missing/partial/
 different receipts remain needs_review and cannot rearm; exact paid success
-and refusal-only explicit retry are covered. Broader sender regression checks
-and final independent review remain pending. No release lease, merge,
-publication or financial write was performed by this checkpoint.
+and refusal-only explicit retry are covered. Broader sender/client/currency/
+status/customer suites passed177 tests in13.27s, exit0, with the repository's
+synthetic key/API-origin fixtures and sibling-test PYTHONPATH. Initial missing
+local test environment failures were preserved; no assertion was weakened.
+Final independent review of22b4fedb reported no remaining blockers. The new
+settlement suite is explicitly included in existing payment-freshness CI for
+ongoing coverage. No release lease, merge, publication or financial write.
 
-Next: complete final review and affected sender/client regression suites, then
-freeze the reviewed source and intent candidate. This is not ready to publish.
+The initial22b build is retained as preparatory evidence. CI registration and
+this status update require a new source A before the final intent-only B;
+no earlier A/B/RG will authorize its publication. Next: build/freeze this source
+on current7c, complete exact B CI and native rehearsal. Not ready to publish.
+The prior2678 live release remains verified and unchanged.
 Any later publication requires its own exact reviewed A/B artifact and approval;
 the owner's completed2678 authorization is not treated as a new-source approval.

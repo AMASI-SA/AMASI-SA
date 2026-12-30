@@ -41,6 +41,7 @@ jobs:
         run: |
           set +e
           python -m pytest \
+            tests/test_qoyod_settled_prepaid.py \
             tests/test_qoyod_auto_send_authoritative_payment.py \
             tests/test_qoyod_auto_send_latest_payment.py \
             tests/test_qoyod_auto_send_per_order_isolation.py \
