@@ -3,7 +3,7 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/courier-source-evidence-20261230",
   "base_sha": "967ef4556c1cfc1b4679737323a41551076267a4",
-  "state": "PR2676_MERGED_EXACT_CI_GREEN_COMPRESSED_PRESERVATION_RUNNING_NOT_PUBLISHED",
+  "state": "PR2676_MERGED_CI_GREEN_FULL_BACKUP_VERIFIED_MANUAL_CHROME_DOWNLOAD_PENDING_NOT_PUBLISHED",
   "authorization": "Continue the courier-account repair under the existing unified courier contract; user instructed to continue fixing the pictured monthly account error.",
   "contract": "docs/operations/COURIER-MONTH-SOURCE-20261230/CONTRACT.md",
   "prior_authoritative_checkpoint": {
@@ -137,7 +137,7 @@
   "new_publication_started": false,
   "other_chats_or_agents_contacted": false,
   "blocker": "Exact f969 CI/intent and guarded publication pending. Native review cases plus complete monthly, cross-app balance and PDF acceptance remain open.",
-  "next_safe_action": "Read the same running gzip helper result. Require complete original reread and archive-content proof; do not overwrite targets or count a partial packet. Before /app FF: fresh official inactive, fresh fetch Production and exact M3, tracked clean, original preservation comparison. Then actual configured adapter with its large cache on /tmp, without altering source/env values. Only after exact success prepare/prepublish/single publication/full official verify3/statusinactive. Native monthly, cross-app balance and PDF acceptance and statement ambiguities remain open; never repeat31+2 saved authorities.",
+  "next_safe_action": "Wait for explicit user return; no CUA calls or completion while takeover pending. Then inspect current Chrome state and file download results, hash-match archive/manifest privately and retain them durably. Remove only own two download shortcut symlinks, compare all5252 originals (classify only known generated metadata/bytecode without deleting originals), fresh inactive/origin/cleanliness, FF exact M3, actual configured adapter with cache on/tmp. Only after success prepare/prepublish/one publish/full official verify3/statusinactive. Native source corrections and monthly/cross-app/PDF acceptance follow final proof; never repeat31+2 prior saved authorities.",
   "fresh_production_remote_observed": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
   "fresh_production_scope_diff": "Production advanced through stock-only PR2668 and its release intent. No overlap with the courier runtime patch. Current candidate is unfrozen and must be integrated above fresh Production without importing an intent change into its source-only history.",
   "integration_base_sha": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
@@ -185,7 +185,7 @@
     "fresh_guard_status_active_before_save": false,
     "current_read_matches_source_and_release": true
   },
-  "publication_blocker": "Successful compressed preservation receipt, fresh origin/status and actual configured adapter still needed; no shared app source update, own lease or publish yet. PR2676 merge is not deployed runtime proof.",
+  "publication_blocker": "Manual browser return plus durable archive/manifest download and exact hash checks. No shared /app source FF, configured adapter, prepare/lease or publish has happened. GitHub Production M3 is merged, live runtime not updated by this task.",
   "frozen_release": {
     "source_git_sha": "f9692b84bb58ff75313a6bef872c5b0fd34efc13",
     "intent_git_sha": "e4b5411dbf5ec36a3d654e0cfef5071582074eed",
@@ -381,16 +381,24 @@
       "observed_at": "2026-12-30T18:22:15.734037+00:00",
       "app_free_after_move": 55386112,
       "complete_baseline": false
+    },
+    "second_partial_archive_move": {
+      "to": "/tmp/courier-2676-partial-preserved-20261230-01/baseline.partial-02.tar.gz",
+      "bytes": 38214202,
+      "sha256": "1e746f2b8f24e420fce8ba1b7bfd75387911e8b0c2c3675fa9ad930c846472a6",
+      "copy_verified_before_move": true,
+      "app_free_after_move": 54951936,
+      "complete_baseline": false
     }
   },
   "compressed_preservation_helper": {
-    "operations_commit": "3065f1871747bdb2d84fa5da588ddced6fee85d9",
+    "operations_commit": "938feec0f2bf3430c0942f029fd823e3a9fdd7dd",
     "path": "ops/release_support/preserve_courier_2676_gzip.py",
-    "sha256": "95d8cc9727d8951d3f558e6a1185de0ed79789066571e62d7270ca7ce459647e",
+    "sha256": "da04e45b837427c3211ebe0c44824051209c9b6cb832eeb70975b56a0257f006",
     "exclusive_target": "/app/.release-preserved/courier-source-2676-original-files-20261230-02",
     "scope": "Private compressed file backup, validates all tar members/content/modes/symlinks and rereads originals; reserves64MiB. No source/DB/lease/publish write.",
     "local_verification": "Synthetic roundtrip/exclusive target and reserve-before-write checks passed.16MiB compressed-output reserve on separate small app volume.",
-    "cloud_state": "Exact blob fetched and hash verified. Launched in own idle Terminal2; success receipt not yet read. Never count this as a completed baseline."
+    "cloud_state": "SUCCESS staging only.5252 originals including2env, archive content/modes/links and originals reread verified. Local durable download pending; do not change /app yet."
   },
   "exact_b_rehearsals": {
     "workflow": 52806693251,
@@ -405,5 +413,34 @@
     "backend_job": 163457841462,
     "backend_log_review": "9830passed/173subtests/13warnings1081.66s; durable115passed/5warnings56.21s;16passed/18subtests0.41s. Suites not additive. All four workflow jobs successful.",
     "all_pr_checks_reviewed": "success or expected out-of-scope/manual-publish skips; zero failed/pending; no outstanding reviews or threads"
+  },
+  "verified_file_preservation": {
+    "directory": "/tmp/courier-2676-original-files-20261230-03",
+    "files": 5252,
+    "env_count": 2,
+    "baseline_sha256": "de56757a2f3e3bb55f23d9f6ea1e9921d9bf1edf2688a844166480ae57c8c68c",
+    "archive_sha256": "f0a65a9c803e6d078576b67dd79e310b4bba90aa2c517aad3aabaa14ffc35c81",
+    "archive_bytes": 60535817,
+    "head": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
+    "guard_active": false,
+    "archive_content_verified": true,
+    "original_files_rechecked": true,
+    "staged_only": true,
+    "durable_download_verified": false,
+    "financial_db_snapshot": false
+  },
+  "private_download_shortcuts": {
+    "directory": "/app/.release-preserved/courier-2676-private-download",
+    "mode": "0700",
+    "contents": "Only two task-created symlinks to the staged archive and manifest. Original target files remain private.",
+    "before_publication": "After durable download/hash verification, remove only these two task-created symlinks and empty task-created shortcut directory; never remove the target originals."
+  },
+  "manual_browser_handoff": {
+    "pending": true,
+    "target": "Own existing Chrome Code tab766763580; Terminal2 idle, no launcher/adapter/verifier running.",
+    "reason": "Repeated CDP operation deadlines and Input.dispatch failures while trying the native private download workflow. New temporary Code tab bootstrap failed and was closed. No protection changed.",
+    "last_action": "requestUserTakeover(other) returned; no CUA calls afterwards until user explicitly returns control.",
+    "required_user_step": "In Code Explorer download only baseline.tar.gz and baseline.json from .release-preserved/courier-2676-private-download, then return control. If Code is unresponsive restore/reload the existing Code page first.",
+    "ui_state": "Owned baseline.tar.gz binary preview opened; no OpenAnyway/ConfigureLimit. Existing user editors/Terminal1 preserved. Explorer revealed own private alias. No download action observed or event receipt obtained. Control-P command dispatch uncertain; inspect current UI on return before further input."
   }
 }

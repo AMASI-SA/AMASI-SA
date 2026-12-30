@@ -8,7 +8,7 @@
   "integrated_supplier_commit": "0dc0c9491e",
   "native_repository": "AMASI-SA/amasi-mobile",
   "native_branch": "codex/courier-monthly-unified-20261219",
-  "state": "PR2676_MERGED_EXACT_CI_GREEN_COMPRESSED_PRESERVATION_RUNNING_NOT_PUBLISHED",
+  "state": "PR2676_MERGED_CI_GREEN_FULL_BACKUP_VERIFIED_MANUAL_CHROME_DOWNLOAD_PENDING_NOT_PUBLISHED",
   "continuation_chat": "01a2940d-3491-7543-a4bf-51a0ae70f814",
   "fresh_production_base": "2cd727749ec1e0f07e192942386af219e1664eca",
   "integrated_production_checkpoint": "5155ab07a10bc8f9d5ae54da773c85e4002b0f30",
@@ -32,7 +32,7 @@
   "latest_focused_evidence": "Correction happy+edge run33 passed46.80s before final standard import-claim parity; separate final cross-namespace reimport test1 passed5.19s. Earlier existing manual/strict review106 passed45.59s. Settlement public HTTP/mobile actor2 passed5.22s. Tracking HTTP41 passed plus10 subtests; native proof/global/compact12+19+19 contracts pass. Monthly/PDF43 passed75.49s before final opening-row refinement, PDF19 passed28.02s after refinement and all7 synthetic pages inspected. These runs overlap and are not additive. Full exact-checkpoint combined verification remains pending.",
   "native_state": "Signed APK97/runtimeea66 unchanged; normal initial MFA and96-to97 update were verified. A later owned cold boot again verified version97/UID10209/dataDir/original firstInstallTime. Last screenshot showed login and a SystemUI boot ANR; observed Wait was selected. No full native account/fontScale/keyboard/proof acceptance claim. Emulator cooperatively stopped again for temporary user-authorized resource coordination; resume only after resource handoff.",
   "release_state": "Final combined source is ready for checkpoint, not frozen. Prior source393c/deployment2cd completed official verify3 and closeditslease normally; monitor CUA window still reserved. Root owns next publication. No own/app change,actualrehearsal,lease,prepare/prepublish/publish orfinancial action.",
-  "next_safe_action": "Read the same running gzip helper result. Require complete original reread and archive-content proof; do not overwrite targets or count a partial packet. Before /app FF: fresh official inactive, fresh fetch Production and exact M3, tracked clean, original preservation comparison. Then actual configured adapter with its large cache on /tmp, without altering source/env values. Only after exact success prepare/prepublish/single publication/full official verify3/statusinactive. Native monthly, cross-app balance and PDF acceptance and statement ambiguities remain open; never repeat31+2 saved authorities.",
+  "next_safe_action": "Wait for explicit user return; no CUA calls or completion while takeover pending. Then inspect current Chrome state and file download results, hash-match archive/manifest privately and retain them durably. Remove only own two download shortcut symlinks, compare all5252 originals (classify only known generated metadata/bytecode without deleting originals), fresh inactive/origin/cleanliness, FF exact M3, actual configured adapter with cache on/tmp. Only after success prepare/prepublish/one publish/full official verify3/statusinactive. Native source corrections and monthly/cross-app/PDF acceptance follow final proof; never repeat31+2 prior saved authorities.",
   "latest_actual_contract_evidence": {
     "asgi_requests": 38,
     "result": "passed",
@@ -359,7 +359,7 @@
   },
   "prior_shared_release_hold": {},
   "blocker": "Exact f969 CI/intent and guarded publication pending. Native review cases plus complete monthly, cross-app balance and PDF acceptance remain open.",
-  "publication_blocker": "Successful compressed preservation receipt, fresh origin/status and actual configured adapter still needed; no shared app source update, own lease or publish yet. PR2676 merge is not deployed runtime proof.",
+  "publication_blocker": "Manual browser return plus durable archive/manifest download and exact hash checks. No shared /app source FF, configured adapter, prepare/lease or publish has happened. GitHub Production M3 is merged, live runtime not updated by this task.",
   "prior_balance_credit_review": {
     "finding": "An original native statement and latest owner clarification establish a documented older credit owed by the company, dating about a year before this operating period. Existing credit must not be reposted or replaced with cash.",
     "source_fix": "Only canonical documented unlinked bank-free SAR outgoing store-driver corrections enter prior-credit review context. Original amount/note/reference/recorded time are included in consent. Candidate fee still needs an explicit independent not-previously-booked review.",
@@ -432,16 +432,24 @@
       "observed_at": "2026-12-30T18:22:15.734037+00:00",
       "app_free_after_move": 55386112,
       "complete_baseline": false
+    },
+    "second_partial_archive_move": {
+      "to": "/tmp/courier-2676-partial-preserved-20261230-01/baseline.partial-02.tar.gz",
+      "bytes": 38214202,
+      "sha256": "1e746f2b8f24e420fce8ba1b7bfd75387911e8b0c2c3675fa9ad930c846472a6",
+      "copy_verified_before_move": true,
+      "app_free_after_move": 54951936,
+      "complete_baseline": false
     }
   },
   "compressed_preservation_helper": {
-    "operations_commit": "3065f1871747bdb2d84fa5da588ddced6fee85d9",
+    "operations_commit": "938feec0f2bf3430c0942f029fd823e3a9fdd7dd",
     "path": "ops/release_support/preserve_courier_2676_gzip.py",
-    "sha256": "95d8cc9727d8951d3f558e6a1185de0ed79789066571e62d7270ca7ce459647e",
+    "sha256": "da04e45b837427c3211ebe0c44824051209c9b6cb832eeb70975b56a0257f006",
     "exclusive_target": "/app/.release-preserved/courier-source-2676-original-files-20261230-02",
     "scope": "Private compressed file backup, validates all tar members/content/modes/symlinks and rereads originals; reserves64MiB. No source/DB/lease/publish write.",
     "local_verification": "Synthetic roundtrip/exclusive target and reserve-before-write checks passed.16MiB compressed-output reserve on separate small app volume.",
-    "cloud_state": "Exact blob fetched and hash verified. Launched in own idle Terminal2; success receipt not yet read. Never count this as a completed baseline."
+    "cloud_state": "SUCCESS staging only.5252 originals including2env, archive content/modes/links and originals reread verified. Local durable download pending; do not change /app yet."
   },
   "exact_b_rehearsals": {
     "workflow": 52806693251,
@@ -456,5 +464,34 @@
     "backend_job": 163457841462,
     "backend_log_review": "9830passed/173subtests/13warnings1081.66s; durable115passed/5warnings56.21s;16passed/18subtests0.41s. Suites not additive. All four workflow jobs successful.",
     "all_pr_checks_reviewed": "success or expected out-of-scope/manual-publish skips; zero failed/pending; no outstanding reviews or threads"
+  },
+  "verified_file_preservation": {
+    "directory": "/tmp/courier-2676-original-files-20261230-03",
+    "files": 5252,
+    "env_count": 2,
+    "baseline_sha256": "de56757a2f3e3bb55f23d9f6ea1e9921d9bf1edf2688a844166480ae57c8c68c",
+    "archive_sha256": "f0a65a9c803e6d078576b67dd79e310b4bba90aa2c517aad3aabaa14ffc35c81",
+    "archive_bytes": 60535817,
+    "head": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
+    "guard_active": false,
+    "archive_content_verified": true,
+    "original_files_rechecked": true,
+    "staged_only": true,
+    "durable_download_verified": false,
+    "financial_db_snapshot": false
+  },
+  "private_download_shortcuts": {
+    "directory": "/app/.release-preserved/courier-2676-private-download",
+    "mode": "0700",
+    "contents": "Only two task-created symlinks to the staged archive and manifest. Original target files remain private.",
+    "before_publication": "After durable download/hash verification, remove only these two task-created symlinks and empty task-created shortcut directory; never remove the target originals."
+  },
+  "manual_browser_handoff": {
+    "pending": true,
+    "target": "Own existing Chrome Code tab766763580; Terminal2 idle, no launcher/adapter/verifier running.",
+    "reason": "Repeated CDP operation deadlines and Input.dispatch failures while trying the native private download workflow. New temporary Code tab bootstrap failed and was closed. No protection changed.",
+    "last_action": "requestUserTakeover(other) returned; no CUA calls afterwards until user explicitly returns control.",
+    "required_user_step": "In Code Explorer download only baseline.tar.gz and baseline.json from .release-preserved/courier-2676-private-download, then return control. If Code is unresponsive restore/reload the existing Code page first.",
+    "ui_state": "Owned baseline.tar.gz binary preview opened; no OpenAnyway/ConfigureLimit. Existing user editors/Terminal1 preserved. Explorer revealed own private alias. No download action observed or event receipt obtained. Control-P command dispatch uncertain; inspect current UI on return before further input."
   }
 }
