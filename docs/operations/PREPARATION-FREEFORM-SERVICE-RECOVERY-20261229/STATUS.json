@@ -9,7 +9,7 @@
     "9daedc63ae8f112c5884a1b3140ab7c031259ce2",
     "37b02fd5abe635136506a219dcca1439600309de"
   ],
-  "state": "Current2662 original verification succeeded3/checks788 and matching exact A/M/RG; fresh guard inactive. User approval pending for UI wording mismatch; native same-request acceptance not executed.",
+  "state": "User explicitly accepted current Deployment finished + original3/3. Fresh live identity matches2662 and original guard inactive. Original native resume was rejected as changed selections; app relaunch now requires same-account login before current order/file readback and completion.",
   "scope": "Resolve option-level free-form customization services, confirmed-abort assignment rejection and authoritative empty original snapshots; preserve all2657 stock logic",
   "changed_files": [
     ".github/workflows/review-completion-resumable.yml",
@@ -55,13 +55,21 @@
     "foreign_lease": "Coordination data only; never use or clear another owner's lease"
   },
   "native_state": {
-    "pending_original_attempt_retained": true,
-    "authenticated": true,
-    "screen": "Reviewed stage2, same-file resume and previous-file check visible",
-    "original_order": "309296347",
-    "assignment_target": "نبيل",
-    "resubmitted": false,
-    "xml": "D:/codex-evidence/mezan-preparation-309296347-20261229/r4/native-reviewed2662-20261230.xml"
+    "authenticated": false,
+    "current_screen": "login",
+    "manual_same_account_login_requested": true,
+    "order": "309296347",
+    "assignee": "نبيل",
+    "original_same_request_resumed_once_at": "2026-12-30T11:26:14.911347+00:00",
+    "result_verbatim": "تغيرت القطع المختارة؛ حدّث القائمة وأعد الاختيار.",
+    "success_receipt_received": false,
+    "pending_controls_removed_by_app_after_rejection": true,
+    "original_selection_requires_current_order_readback": true,
+    "app_relaunched_without_data_clear": true,
+    "reason_for_relaunch": "Search and navigation stopped responding after rejection",
+    "user_login_credentials_not_requested_in_chat": true,
+    "latest_xml": "D:/codex-evidence/mezan-preparation-309296347-20261229/r4/native-relaunch-loaded.xml",
+    "submission_receipt": "D:/codex-evidence/mezan-preparation-309296347-20261229/r4/native-same-request-submission.json"
   },
   "authorization": "Original user explicitly authorized fix, merge and publish; authorization persists. No additional publication permission required after gates and handoff.",
   "release_order": [
@@ -79,12 +87,12 @@
   "production_assignment_verified": false,
   "task_complete": false,
   "next_safe_actions": [
-    "Await the explicit user answer to the pending UI-wording question. Do not infer approval from elapsed time or broad prior publish authorization.",
-    "If approved, fresh ADB XML on emulator5554, then same-file resume of durable original309296347 request only; Nabil, quantity1, supplier deferred, automatic deadline. If already committed, inspect existing receipt; no replacement key or duplicate file.",
-    "Verify final actual file/order/unit/employee receipt, preserve original evidence locally and in scoped task checkpoint, then hand off the preparation window to the financial coordinator. Financial publication approval remains separate.",
-    "Do not republish historical5833 or repeat paid2662 original verify. Current release original verified3 and guard inactive already preserved byte-for-byte."
+    "Await user's same-account login confirmation; do not operate Android while they log in.",
+    "Read current309296347 status and any existing preparation file before selecting current pieces. Original same-file retry returned changed selections; no success receipt and no fresh file attempt yet.",
+    "Follow canonical native recovery on current order: Nabil/quantity1/supplier deferred/automatic deadline. Never manually manufacture a key or bypass duplicate and source-version guards.",
+    "Verify actual file/order/piece/employee receipt; preserve evidence and then hand off preparation window to finance. No repeated deploy or verify is needed for unchanged2662."
   ],
-  "updated_at": "2026-12-30 01:27:51 UTC",
+  "updated_at": "2026-12-30T11:31:14Z",
   "status_only": true,
   "deployment_forbidden": true,
   "source_branch": "codex/preparation-service-release-r4-20261230",
@@ -177,9 +185,9 @@
   "exact_B_CI_acceptance": true,
   "current_original_guard_status": {
     "active": false,
-    "source": "fresh original /app guard status after original publisher verify",
-    "recorded_at": "2026-12-30T01:15:13.333721+00:00",
-    "sha256": "595219792dd54a38a8ace80a6a7fc33b928ea74f0dd1bdfac6a2b708dbe0dd1e"
+    "source": "fresh original /app guard status read only",
+    "read_at": "2026-12-30T11:25:35.460365+00:00",
+    "actor": null
   },
   "R3_R4_functional_equivalence": {
     "old_PR": 2658,
@@ -275,13 +283,10 @@
     "browser_id": "3",
     "profile": "متجر",
     "Code_tab": "766763252",
-    "project_tab": "766763256",
-    "own_terminal4": "bash; read-only status finished",
-    "own_terminal5": "bash; no pending command",
+    "own_terminal2": "bash; fresh original guard status read finished",
     "foreign_terminal1": "do not touch",
-    "current_project_panel": "Overview; green Deployment finished Dec30 03:57/buildb264b44 replacing71dfca1",
-    "evidence_export_tab": "766763290 closed after successful downloads",
-    "Code_current_file": "/tmp/preparation-2659-r4-retained-5833fe67/paid2662-verify.original.json, opened read-only and not edited"
+    "no_queued_command": true,
+    "Code_window_reloaded": true
   },
   "production_branch_changed": true,
   "live_runtime_changed_by_this_task": false,
@@ -474,13 +479,27 @@
     }
   },
   "ui_wording_approval": {
-    "required_for_strict_literal_gate": true,
-    "pending": true,
-    "requested": "Accept newer green Deployment finished03:57/buildb264b44 plus verified3/currentinactive as equivalent to required explicit Deployment Succeeded wording",
-    "authority": "User-authored production protocol and actual AGENTS.md157-158",
-    "no_approval_assumed": true
+    "pending": false,
+    "approved": true,
+    "authority": "direct user message in this chat",
+    "message": "نعم اعتمد نتيجة Deployment finished مع التحقق 3/3، وكمل إسناد الطلب 309296347 لنبيل.",
+    "scope": "Current2662 result plus original309296347/Nabil task; not a blanket change to future release protocol",
+    "recorded_at": "2026-12-30T11:31:14Z"
   },
   "fix_present_in_current_published_runtime": true,
   "independent_publisher": "paid-ready-2662",
-  "financial_window_not_started": true
+  "financial_window_not_started": true,
+  "fresh_live_identity": {
+    "read_at": "2026-12-30T11:24:26.063723+00:00",
+    "ok": true,
+    "source_A": "9980e98112836d3e16416ae21b08d0e78581fbb7",
+    "runtime": "rg5-ffc0172029acf1e5a061115b8398b37c33dc27f7b027c814e338cbcb829ce05a",
+    "protocol": 5,
+    "verified_identity_available": true,
+    "backend_runtime_source_verified": true,
+    "release_control_source_bound": true,
+    "critical_file_hashes_match": true,
+    "frontend_build_verified": true,
+    "raw_local": "D:/codex-evidence/mezan-preparation-309296347-20261229/r4/live-health-after-user-approval.json"
+  }
 }
