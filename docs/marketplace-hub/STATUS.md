@@ -5,7 +5,51 @@ Production changed: **no**. No merge, deployment, synchronization or business wr
 is authorized. Private limited seller-console/read verification has a separate
 owner approval; it does not activate the committed network or channel switches.
 
-## Current PM follow-up — overlapping pages and fulfillment previews
+## Current PM follow-up — catalog preview and local Noon source recovery
+
+PM [8236853840](https://github.com/AMASI-SA/AMASI-SA/pull/2680#issuecomment-8236853840)
+accepted the prior isolated batch at
+`a47565ac0baa5364377db98be4cfd829ccc58c55` and closed its page-overlap,
+claim-hold, JUnit-identity and fulfillment/reconciliation observations. The
+next requested slice is a synthetic single-product/bundle catalog preview for
+the three Saudi channels, with one shared net-after-safety source and no send.
+Receipt and scopes: PR comment8236908452. This is not production acceptance.
+
+The first required action, resolving
+[8236305628](https://github.com/AMASI-SA/AMASI-SA/pull/2680#issuecomment-8236305628),
+found the reported local package and its20 tests. Its three library files and
+test file were copied byte-for-byte after approval, with before/after hashes;
+the original checkout was not changed. The account/registration report was
+excluded. [LOCAL-NOON-BUNDLE](LOCAL-NOON-BUNDLE.md) contains the relative paths,
+four source hashes, comparison with accepted a475 contracts and all20 exact
+test identities. `scripts/testing/marketplace_hub/local-noon-bundle.json` pins
+the machine-readable manifest. Four scoped LF attributes preserve those bytes
+across Windows/Linux checkouts.
+
+The distinct addition is a bounded signed-decimal Noon statement CSV parser.
+Its support core remains isolated and unregistered: older boolean readiness,
+SKU-only matching and inventory/order previews do not replace the stronger
+official-read, variant, lifecycle or stock authorities. File/physical-line
+identity is not economic deduplication across exports; `can_post` remains false.
+No route, database, account configuration or operational client was attached.
+
+Fresh root execution of the copied original test file: **20 passed /44 subtests
+passed /0 failures/errors/skips** in2.29seconds with the task virtualenv, dotenv
+and automatic plugins disabled. The independent agent also ran all20 directly
+against the original source under an audit hook denying network/processes,
+with zero attempts and identical source manifests. CI now explicitly includes
+the original test path, protects all20 identities, checks the four file hashes
+and preserves the earlier106 actual Mongo cases and their identity gates.
+
+This checkpoint intentionally contains source recovery/CI/provenance only,
+before the catalog implementation. Catalog public-contract research and the UI
+prototype proceed in separate uncommitted scopes. Next: build the source-once
+catalog comparison cases and the additional Noon handover/trip-cost acceptance,
+then run the full combined matrix and exact-head CI. No account identifiers or
+reports are published. All live, grant/key, operational, financial, advertising,
+release and deployment gates stay off. **Production changed:no.**
+
+## Accepted earlier follow-up — overlapping pages and fulfillment previews
 
 PM [8236244927](https://github.com/AMASI-SA/AMASI-SA/pull/2680#issuecomment-8236244927)
 accepted the prior shared-piece/cancellation/restart lab at

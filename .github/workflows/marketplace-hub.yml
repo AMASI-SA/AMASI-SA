@@ -5,7 +5,10 @@ on:
     branches: [hotfix/prod-snap-meta-final]
     paths:
       - 'backend/marketplace_hub/**'
+      - 'backend/integrations/marketplaces/**'
       - 'backend/tests/test_marketplace_hub*'
+      - 'backend/tests/test_marketplace_channels_v1.py'
+      - '.gitattributes'
       - 'backend/web_page_access.py'
       - 'frontend/src/pages/MarketplaceHub*'
       - 'frontend/src/pages/MarketplaceProposalLab*'
@@ -55,12 +58,22 @@ jobs:
           -o asyncio_default_fixture_loop_scope=function
           -q --tb=short --junitxml=marketplace-results.xml
           backend/tests/test_marketplace_hub*.py
+          backend/tests/test_marketplace_channels_v1.py
       - name: Require real tests and zero skips
         run: |
           python - <<'PY'
           from xml.etree import ElementTree as ET
+          import hashlib
+          import json
+          from pathlib import Path
           cases = ET.parse('marketplace-results.xml').getroot().findall('.//testcase')
           assert len(cases) >= 800
+          bundle = json.loads(Path('scripts/testing/marketplace_hub/local-noon-bundle.json').read_text(encoding='utf-8'))
+          retained = {row.get('classname', '').rsplit('.', 1)[-1] + '.' + row.get('name', '') for row in cases if 'test_marketplace_channels_v1.' in row.get('classname', '')}
+          assert retained == set(bundle['test_identities']), 'All twenty original local Noon bundle identities must execute'
+          for path, expected in bundle['source_files'].items():
+              content = Path(path).read_bytes()
+              assert len(content) == expected['bytes'] and hashlib.sha256(content).hexdigest() == expected['sha256'], 'Recovered local source bytes changed: ' + path
           channels = ('amazon_sa', 'noon_ksa', 'trendyol_ksa')
           original_names = (
               'test_separate_processes_commit_one_order_receipt_and_line',
