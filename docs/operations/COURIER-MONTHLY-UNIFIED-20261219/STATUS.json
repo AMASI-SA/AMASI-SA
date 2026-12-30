@@ -246,13 +246,18 @@
   "current_resume_20261230": {
     "task_id": "COURIER-MONTH-SOURCE-20261230",
     "status_document": "docs/operations/COURIER-MONTH-SOURCE-20261230/STATUS.json",
-    "branch": "codex/courier-fee-preview-clean-20261230",
-    "base_sha": "967ef4556c1cfc1b4679737323a41551076267a4",
-    "state": "WIP: narrow read-only preview fix passes integrated74 real-Mongo cases. Clean candidate history accepted by the unchanged release adapter; old WIP branch preserved. Fresh31-order/cash preview succeeds unsaved; monthly source completeness and financial acceptance remain OPEN.",
+    "branch": "codex/courier-preview-release-20261230",
+    "base_sha": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
+    "state": "WIP_PREVIEW_FIX_INTEGRATED_ABOVE_FRESH_PRODUCTION_NATIVE_FINANCIAL_ACCEPTANCE_OPEN",
     "prior_authoritative_metadata": "baeeeffe27810a8928354423c5a88f8c3290e4cb",
-    "production_changed": false,
-    "financial_writes": false,
+    "production_changed": true,
+    "financial_writes": true,
     "other_chat_coordination": false,
-    "next_safe_action": "Replacement exact-head CI/review from clean Production history, then original-source review; no historical financial save, source refresh or publication yet."
+    "next_safe_action": "Checkpoint/push this unfrozen source, run current-base focused integration and exact-head CI, produce governed A/B build and reviewed intent. Do not edit /app or create a lease while publication is unavailable. Native source correction, complete monthly/cross-app balance and PDF acceptance remain open; never repeat saved authorities or guess a source.",
+    "source_candidate_branch": "codex/courier-preview-release-20261230",
+    "source_candidate_sha": "fecb2afe1c4a0b94689d2d1559322a0e8ed88424",
+    "production_source_code_changed": false,
+    "canonical_saved_authorities_visible": true,
+    "monthly_and_cross_app_financial_acceptance": "OPEN"
   }
 }
