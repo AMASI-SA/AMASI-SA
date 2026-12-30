@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "SOURCE55_CI_HISTORICAL_MAIN_ADVANCED_2662_RECONCILIATION_PENDING",
+  "status": "CURRENT_SOURCE12_AND_META2AF_LOCAL_REVIEWED_FIRST_CI_PENDING_2662_PUBLISHING",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
@@ -100,7 +100,7 @@
       ]
     },
     "release": {
-      "state": "SOURCE55_CI_HISTORICAL_MAIN_ADVANCED_2662_RECONCILIATION_PENDING",
+      "state": "CURRENT_SOURCE12_AND_META2AF_LOCAL_REVIEWED_FIRST_CI_PENDING_2662_PUBLISHING",
       "open": [
         "Financial2660 original first CI running; priority G47 success reported, full original acceptance pending. Shared production window awaits official2657 inactive then2659/Qoyod handoff; no new financial publication authorization.",
         "Future separate R2/R4/R6 recipe02 held for explicit R6 optimize refusal; all six functional candidates remain frozen. Source/SDK/native NOT_RUN for that future subject.",
@@ -139,11 +139,11 @@
     "notes": "Google campaign totals and account daily series have distinct scopes; no diagnostic write performed. Need campaign-specific conversion actions/event diagnostics and exact Salla order attribution."
   },
   "blockers": [
-    "Main advanced to3af/#2662 during original Source55/#2663 CI. Preserve that historical original CI; agree stable Main window and compose a new current Source before candidate/B/B-CI/Host/approval.",
-    "Nabil publishing5833 was alerted to new Main3af before Root Host work; exact current owner/window reconciliation is pending. Qoyod original handoff and native assignment acceptance remain pending; no Root lease/Host action.",
-    "23 inventory valuation rows remain financially_pending; budget completeness and whole finance-profit acceptance remain unproved. Preserve original qualified reads and R246 followups; no estimated cost promotion or worker/ad activation."
+    "Current Source12 onMain3af requires first original Source CI, governed candidate, intent-onlyB,BCI,Host rehearsal and separate version-specific publication approval.",
+    "Current2662 publishing under paid-ready-2662; wait original explicitSucceeded/verify3/inactive and Nabil native assignment/Qoyod handoff before Root Host window.",
+    "23 inventory values remain financially_pending and actual budget/financial completeness unproved. Preserve R246 and independent Meta fixes; no estimate-to-cost promotion or ad/worker activation."
   ],
-  "next_safe_action": "Preserve first original Source55 CI on5833 without rerun/cancel or acceptance transfer. Main advanced through stock2662 to3af during the run; reconcile ownership and stable Main/Host window with authorized chats, then compose a new Source retaining the stock delta and current intent and collect its own CI/candidate/B/B-CI. Root has alerted Nabil/ERP/shipping and touches no shared Host/lease. Keep Meta native CI preparation and R246 independent; separate version-specific owner publication approval remains required.",
+  "next_safe_action": "Normally push financial Source12 on3af and create a distinct Draft for its first original CI; old55/#2663 remains historical. Normally create the separate Meta2af branch for first existing Linux/Mongo workflow only, without PR or provider/Host activation. Preserve all first originals. Continue four-chat current2662 publish/verify3/inactive/native assignment/Qoyod handoff coordination; requested fifth destination human authorization remains pending. No shared Host or lease action by Root. Candidate/B/BCI/rehearsal and separate exact-version publish approval remain required for financial Source12.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2607",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "98d7bfc2f300619d0a0b743f4ac3f769f0694ae5",
@@ -306,7 +306,7 @@
     "v5_release_readiness": "BLOCKED WIP lineage contains inherited intent merge; final source A requires a clean reviewed lineage from current production with task delta excluding inherited intent",
     "dashboard_runtime_gate": "FAILURE historical JSON metadata mismatch; baseline under independent verification; no golden update or gate waiver"
   },
-  "current_checkpoint": "SOURCE55_CI_HISTORICAL_MAIN_ADVANCED_2662_RECONCILIATION_PENDING",
+  "current_checkpoint": "CURRENT_SOURCE12_AND_META2AF_LOCAL_REVIEWED_FIRST_CI_PENDING_2662_PUBLISHING",
   "production_git_update_observed": {
     "head": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
     "preserve_changes": [
@@ -2384,9 +2384,9 @@
     }
   },
   "current_blockers": [
-    "Main advanced to3af/#2662 during original Source55/#2663 CI. Preserve that historical original CI; agree stable Main window and compose a new current Source before candidate/B/B-CI/Host/approval.",
-    "Nabil publishing5833 was alerted to new Main3af before Root Host work; exact current owner/window reconciliation is pending. Qoyod original handoff and native assignment acceptance remain pending; no Root lease/Host action.",
-    "23 inventory valuation rows remain financially_pending; budget completeness and whole finance-profit acceptance remain unproved. Preserve original qualified reads and R246 followups; no estimated cost promotion or worker/ad activation."
+    "Current Source12 onMain3af requires first original Source CI, governed candidate, intent-onlyB,BCI,Host rehearsal and separate version-specific publication approval.",
+    "Current2662 publishing under paid-ready-2662; wait original explicitSucceeded/verify3/inactive and Nabil native assignment/Qoyod handoff before Root Host window.",
+    "23 inventory values remain financially_pending and actual budget/financial completeness unproved. Preserve R246 and independent Meta fixes; no estimate-to-cost promotion or ad/worker activation."
   ],
   "R6_current_independent_work": {
     "document": "R6-FINANCE-PROVENANCE-COMPONENT.json",
@@ -9812,7 +9812,7 @@
     "independent_actual_peer_sha256": "e5f1f668b234df63dc1a51c0ac58fe6938c0cde99ab20f34fe35e09be3040ff7",
     "actual_acceptance": "CURRENT-B3B593-RELEASE/MAIN-STAGING/COLD-RELOCATION-INPUTS/RELOCATION-ACTUAL-ACCEPTANCE-01.json"
   },
-  "state": "SOURCE55_CI_HISTORICAL_MAIN_ADVANCED_2662_RECONCILIATION_PENDING",
+  "state": "CURRENT_SOURCE12_AND_META2AF_LOCAL_REVIEWED_FIRST_CI_PENDING_2662_PUBLISHING",
   "current_production_baseline": {
     "observed_Git_head": "3af65660a1fa9bc661d9b30ac461675c730c4de5",
     "financial_source_base": "8657995ec31d4a88ffa5ecc6c1547c5a2611be5d",
@@ -9830,7 +9830,7 @@
     "publication_authority": false,
     "CI_state": "30_ORIGINAL_WORKFLOW_SUCCESS_QUALIFIED"
   },
-  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-50.json",
+  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-51.json",
   "pinned_J6_static_input_acceptance": "FINANCIAL-RECONCILIATION/J6-INPUT-ACCEPTANCE-01.json",
   "historical_current_checkpoint_before_f166_success": "QUALIFIED_CURRENT_B_NATIVE_REHEARSAL_ACCEPTED_OWNER_PUBLICATION_APPROVAL_PENDING",
   "current_followups_source": {
@@ -9944,18 +9944,278 @@
     "private_originals": "Private original connector responses, cursor and identifiers remain on D only."
   },
   "current_financial_phase1": {
-    "source_A": "55aaf44af1e1654fc2c6d027bbc0b9b7c34aaedc",
-    "tree": "4387da0d4e3b2b99b0cd8f502a24b4e7a7dcfce1",
-    "backend": "e079037fee3292c3dc1d58d4617c3e242e442f17",
-    "sole_parent": "5833fe673de4bb2f9c1fffe4e81664650e424f7e",
-    "branch": "codex/amasi-finance-release-5833-20261230",
-    "Draft_PR": 2663,
-    "normal_push_ref_readback": true,
+    "source_A": "12a27ff828a1a18f807b3543d8f7135409ae1182",
+    "source_tree": "677f6afc4d9292456e4abcb1b2da17b6bdc57233",
+    "source_backend_tree": "ad0e53f5eff13a023565309a975c857a22837859",
+    "sole_parent": "3af65660a1fa9bc661d9b30ac461675c730c4de5",
+    "base_tree": "fe92c987049c8e35c70e171a097c5c8e681363ba",
+    "base_ordered_parents": [
+      "5833fe673de4bb2f9c1fffe4e81664650e424f7e",
+      "4186c5d54980e9b31cf3f8ef7551ee10176bedf9"
+    ],
+    "branch": "codex/amasi-finance-release-3af-20261230",
+    "whole_tree_records": 7729,
     "changed_paths": 13,
-    "added": 2,
-    "modified": 11,
-    "other_Main_records_exact": 7716,
-    "all_Nabil_records_current_status_and_intent_preserved": true
+    "added_paths": 2,
+    "modified_paths": 11,
+    "other_current_records_exact": 7716,
+    "source_inputs": [
+      {
+        "path": ".github/workflows/g47-focused-integration.yml",
+        "base_record": [
+          "100644",
+          "blob",
+          "59a63a978ec9f4444706e28363bda46179d04029"
+        ],
+        "record": [
+          "100644",
+          "blob",
+          "dcde0929bb5c55d08f348264cdaa4218e4f3f594"
+        ],
+        "bytes": 24202,
+        "sha256": "32b00910b3daabac428949482b70033fc03cfb950ca667b20f2b047433497345",
+        "frozen_diagnostic_source": "f166a1adb13d8ae2c99cf3ce4be5342a8fe95266"
+      },
+      {
+        "path": ".github/workflows/operational-balance-web.yml",
+        "base_record": [
+          "100644",
+          "blob",
+          "31aae927970b4e8374ec2e6de076ca60ec4a7212"
+        ],
+        "record": [
+          "100644",
+          "blob",
+          "3622dd882f99624058881e17c3347890e8be9afe"
+        ],
+        "bytes": 47229,
+        "sha256": "df90222c5c6fa057c80c7e955e1148bcae81b0d915b1ecb03e0b8611cb8bfb40",
+        "frozen_diagnostic_source": "f166a1adb13d8ae2c99cf3ce4be5342a8fe95266"
+      },
+      {
+        "path": "backend/accounting_atomic.py",
+        "base_record": [
+          "100644",
+          "blob",
+          "54e4b7476d265071677fc90729decbcbd65c6a24"
+        ],
+        "record": [
+          "100644",
+          "blob",
+          "7baff8a48138fe8567e001179388ec48403241a4"
+        ],
+        "bytes": 7362,
+        "sha256": "899459a6553e2bc26547b8de8c1009197f37f8bb50f15714b03f7c47d741c389",
+        "frozen_diagnostic_source": "f166a1adb13d8ae2c99cf3ce4be5342a8fe95266"
+      },
+      {
+        "path": "backend/mezan_mcp/ai_ads_authority.py",
+        "base_record": [
+          "100644",
+          "blob",
+          "5a6d0fc635613602f9392c325c90026af4ef241b"
+        ],
+        "record": [
+          "100644",
+          "blob",
+          "c4bd713ba223c14d0a8ce8a49ae04529c879e698"
+        ],
+        "bytes": 44473,
+        "sha256": "461d43ff7de60faee138d698dc9a9a03ca129ef1b4832377ffb4cae2d9e3f929",
+        "frozen_diagnostic_source": "f166a1adb13d8ae2c99cf3ce4be5342a8fe95266"
+      },
+      {
+        "path": "backend/mezan_mcp/inventory_evidence_read.py",
+        "base_record": null,
+        "record": [
+          "100644",
+          "blob",
+          "03efe03cda2725f8483192e706df166471de3d6a"
+        ],
+        "bytes": 23793,
+        "sha256": "07ecfe09a96929623e8233ec61762cdac65e8f0c9dc1fee8669b14673220e93b",
+        "frozen_diagnostic_source": "f166a1adb13d8ae2c99cf3ce4be5342a8fe95266"
+      },
+      {
+        "path": "backend/mezan_mcp/inventory_read.py",
+        "base_record": [
+          "100644",
+          "blob",
+          "dc4e9f14a1947e6be52b99475b72c2afe95cf6db"
+        ],
+        "record": [
+          "100644",
+          "blob",
+          "696198ac890644bc71ee40d702391ac4f948e06d"
+        ],
+        "bytes": 25900,
+        "sha256": "b95d89a06e979282ef44f79af5c4e7bcce4e6010c0b528e6e20b8d7c035ef99a",
+        "frozen_diagnostic_source": "f166a1adb13d8ae2c99cf3ce4be5342a8fe95266"
+      },
+      {
+        "path": "backend/mongo_transaction_retry.py",
+        "base_record": null,
+        "record": [
+          "100644",
+          "blob",
+          "94cba8cc08bf36f1ef279a8c8ccdaad51c2ce043"
+        ],
+        "bytes": 1255,
+        "sha256": "9b43ffb300a72094a351e3ca8fca8b81243efce3a2a4586672d17bd72ba3a50a",
+        "frozen_diagnostic_source": "f166a1adb13d8ae2c99cf3ce4be5342a8fe95266"
+      },
+      {
+        "path": "backend/operational_atomic.py",
+        "base_record": [
+          "100644",
+          "blob",
+          "16fee2443373643d5338463d65258ec9f1b51bf0"
+        ],
+        "record": [
+          "100644",
+          "blob",
+          "7fe2bb51dcf9976491e8a15b7caf984d6f01db58"
+        ],
+        "bytes": 62933,
+        "sha256": "aa31113e510b36982e8f46ed9019e300f62306f6d0876e318088396a366c86ea",
+        "frozen_diagnostic_source": "f166a1adb13d8ae2c99cf3ce4be5342a8fe95266"
+      },
+      {
+        "path": "backend/tests/test_customer_return_restock.py",
+        "base_record": [
+          "100644",
+          "blob",
+          "f88fcfd6cbdf61c3484eb94e687743b39acb6adc"
+        ],
+        "record": [
+          "100644",
+          "blob",
+          "6a9305f1fd205dc4d088e41708910a168f25cc4a"
+        ],
+        "bytes": 20060,
+        "sha256": "c427627cb77f549c3c3c32328dd5928116cb3bc5d88bff6a776f4f1057b5cc2d",
+        "frozen_diagnostic_source": "f166a1adb13d8ae2c99cf3ce4be5342a8fe95266"
+      },
+      {
+        "path": "backend/tests/test_g47_operational_boundary.py",
+        "base_record": [
+          "100644",
+          "blob",
+          "16dd67e82ed8f4b752c6c7c392007ea9224e5df6"
+        ],
+        "record": [
+          "100644",
+          "blob",
+          "1a9c202edd58fb81819c72e31504bbd1f8e8d691"
+        ],
+        "bytes": 36489,
+        "sha256": "98cea113e7ac61b76c890962150c4707f151240b47f1344c8127574ec8f876d5",
+        "frozen_diagnostic_source": "f166a1adb13d8ae2c99cf3ce4be5342a8fe95266"
+      },
+      {
+        "path": "backend/tests/test_mezan_mcp_ai_ads_authority.py",
+        "base_record": [
+          "100644",
+          "blob",
+          "54a75f1e7efaea8aeefd41ddb4ede1428496657d"
+        ],
+        "record": [
+          "100644",
+          "blob",
+          "a896a5dd2d632bed9c9d6fd89188f207ca91b0fb"
+        ],
+        "bytes": 45491,
+        "sha256": "22a894aa756a878e4b1aa17e83d72fb46676940b2d65e1778b4da15d5f8a14e6",
+        "frozen_diagnostic_source": "f166a1adb13d8ae2c99cf3ce4be5342a8fe95266"
+      },
+      {
+        "path": "backend/tests/test_mezan_mcp_inventory_snapshot.py",
+        "base_record": [
+          "100644",
+          "blob",
+          "384b70ef4691086971565770ff27b7186553257e"
+        ],
+        "record": [
+          "100644",
+          "blob",
+          "fb17b0049046e049d94b90b01bb66aa678bf5b61"
+        ],
+        "bytes": 37045,
+        "sha256": "664c50cd44b14de86a4ffb9110b10cf2577097d27fe483b91cebf5e4fe811e95",
+        "frozen_diagnostic_source": "f166a1adb13d8ae2c99cf3ce4be5342a8fe95266"
+      },
+      {
+        "path": "backend/tests/test_paid_bundle_files.py",
+        "base_record": [
+          "100644",
+          "blob",
+          "5084a0fbecea0413f8d14f3f0135a2ef5f99dc8b"
+        ],
+        "record": [
+          "100644",
+          "blob",
+          "daaabe190a45792adb9b4a0b77dd7819bb1e090d"
+        ],
+        "bytes": 45319,
+        "sha256": "b33e79d93086a70d50af1305557546bf1b4eb05bc20f1d43398b7772222b8b3c",
+        "frozen_diagnostic_source": "f166a1adb13d8ae2c99cf3ce4be5342a8fe95266"
+      }
+    ],
+    "Nabil_seven_records_preserved": {
+      ".github/workflows/review-completion-resumable.yml": [
+        "100644",
+        "blob",
+        "3d197ff2c197e04092edb128dfa2f4356233b8aa"
+      ],
+      "backend/preparation_assignment_v2.py": [
+        "100644",
+        "blob",
+        "c1ab1d5c33e6afeae8050087a21644b0af6fc705"
+      ],
+      "backend/preparation_piece_line_services.py": [
+        "100644",
+        "blob",
+        "db5f62faa814c5e7af11df38c5b3a3458fb3034d"
+      ],
+      "backend/preparation_piece_operations.py": [
+        "100644",
+        "blob",
+        "343e139c7a9b777d40243f816f05f09b0508c75b"
+      ],
+      "backend/tests/test_preparation_assignment_v2.py": [
+        "100644",
+        "blob",
+        "adad2bfaa50ffa89d5d8391ff4d59651307b66cf"
+      ],
+      "backend/tests/test_preparation_freeform_service_bindings.py": [
+        "100644",
+        "blob",
+        "9eb399f21dbcc616493c17b3d023769f8edb1796"
+      ],
+      "docs/operations/PREPARATION-FREEFORM-SERVICE-RECOVERY-20261229/STATUS.json": [
+        "100644",
+        "blob",
+        "7911cc98d6f6ff396785d7bb2c554f092e2c36e4"
+      ]
+    },
+    "current_stock_records_preserved": {
+      "backend/stock_order_files.py": [
+        "100644",
+        "blob",
+        "5fb1f34c75e90c49912b309f17b47ca5cac799d2"
+      ],
+      "backend/tests/test_stock_order_files.py": [
+        "100644",
+        "blob",
+        "6ce17bf3a5cf3f6ffae6ba5dbdf31bea3a0c873a"
+      ]
+    },
+    "current_intent": [
+      "100644",
+      "blob",
+      "30cf621b5f31a1377cb4c415a2faccf01e0bcfcc"
+    ],
+    "actual_intent_full_history_empty": true
   },
   "latest_Meta_status_original_unit_result": {
     "report_sha256": "746da7cf1c87c71f4778052216c1d065f6af055cd5409080881ac45108a9487c",
@@ -9979,5 +10239,20 @@
     },
     "scope": "Original controller refuses because strict zero-skip condition not met; refusal/FAILURE retained. No full GREEN or Linux/native acceptance. All30 skip identities/fixture guards documented; per-phase source/profile/stream binding qualified, no original immediate post-test whole-tree receipt or top-controller OS exit in packet.",
     "next": "Reuse existing ads-auto-sync-5min-v2 workflow with exact owned branch push and separate root-cwd Meta selector; prepare/review minimal CI-only successor before any new native execution. Existing tests and zero-skip rule unchanged."
+  },
+  "current_Meta_Linux_CI_source": {
+    "source": "2af00ba23e73a17f9104752ea0df8d9d0356d438",
+    "tree": "e481497d62e99c49eda56d1333e4ae876a4cfdeb",
+    "backend": "4dac9d00e6175b0c3298cbca5131cc0f8c1a6c60",
+    "sole_parent": "babe473495e3acd9d35700af243571ed43d7ced2",
+    "branch": "codex/amasi-meta-hourly-status-20261230",
+    "whole_records": 7747,
+    "changed_paths": [
+      ".github/workflows/ads-auto-sync-5min-v2.yml"
+    ],
+    "other_parent_records_exact": 7746,
+    "Root_nonauthor_review": "Read complete workflow/report01, exact patch, fresh-process import report02/line erratum and relevant actual Meta/old scheduler fixture imports. Existing11 selectors/cwd/deps/Mongo/provider guard/frontend preserved. New exact-branch push only, separate root-cwd Meta42 invocation, pipefail and original XML/output artifact. No new native/SDK/startup result is implied.",
+    "environment_expected": "Ubuntu24.04/Python3.12/Mongo8.0.12, original unpinned focused deps; observe actual first run versions. Target42Meta and existing90scheduler subset only; whole workflow count not132.",
+    "historical03": "One genuine old-body assertion failure,42Meta+60legacyP/30nativeSKIP; original strict controller refusal unchanged and not normalized. No local rerun."
   }
 }
