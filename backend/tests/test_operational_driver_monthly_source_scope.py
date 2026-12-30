@@ -40,3 +40,40 @@ def test_public_monthly_source_scope_preserves_original_account_and_writes_nothi
         assert await db.general_ledger.count_documents({}) == 0
 
     run(scenario)
+
+
+@pytest.mark.parametrize("gap", ["tariff_period", "destination", "destination_country"])
+def test_verified_external_courier_pricing_gap_does_not_block_an_unrelated_driver_month(gap):
+    from operational_balance_service import report
+    from operational_driver_monthly_routes import _require_complete
+    from operational_financial_position import build_financial_position
+    from .test_operational_courier_dispatch import OBSERVED, calculate, scenario
+    from .test_operational_balance_financial_position import table
+
+    state, sources = scenario()
+    state["openings"]["driver-opening"] = {
+        "id": "driver-opening", "party_type": "store_driver", "party_id": "driver",
+        "name": "Synthetic driver", "currency": "SAR", "amount": "50.00", "direction": "for_party",
+    }
+    if gap == "tariff_period":
+        state["courier_tariffs"][0]["effective_from"] = OBSERVED
+        expected_issue = "shipping_dispatch_tariff_period_unproven"
+    else:
+        raw = sources["unified_orders"][0]["raw_by_source"]["salla_direct"]
+        raw["shipping"]["address"] = {} if gap == "destination" else {"city": "Riyadh"}
+        expected_issue = "shipping_destination_missing" if gap == "destination" else "shipping_destination_country_missing"
+    before = deepcopy((state, sources))
+
+    calculated, collected = calculate(state, sources)
+    assert any(issue["code"] == expected_issue for issue in collected["issues"])
+    position = build_financial_position(calculated)
+    driver = next(row for row in table(position, "drivers")["rows"] if row["id"] == "store_driver:driver:SAR")
+
+    assert driver["complete"] is True, "A proved external courier's pricing issue is not an unknown driver delivery"
+    assert table(position, "drivers")["unassigned_order_details"] == []
+    assert table(position, "couriers")["complete"] is False
+    _require_complete(calculated, report(calculated), {"id": "driver", "name": "Synthetic driver"})
+    assert (state, sources) == before
+    assert calculated["openings"] == state["openings"]
+    assert calculated["movements"] == state["movements"]
+    assert not collected["dispatch_shipping_events"]
