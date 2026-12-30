@@ -14,7 +14,61 @@ closes the remaining evidence in
 [8235602282](https://github.com/AMASI-SA/AMASI-SA/pull/2680#issuecomment-8235602282).
 Receipt and exclusive agent scopes are recorded in PR comment 8236315574.
 
-This is a WIP source checkpoint before full integrated verification:
+### Verified integrated source
+
+Exact runtime/test/workflow source:
+`6791ef20a24089dbbbe5d08e899b2999fdcda025`. The following handoff commit
+changes only this status document. Source, tests, dependencies and workflow
+remain identical to the source just verified by the coordinator.
+
+- Full backend: **1016 passed /0 failures/errors/skips** in149.52seconds:
+  **1008 Marketplace** and eight original page-access regressions. Parsed JUnit
+  `.venv/marketplace-followup-pages.xml` confirms **106 actual Mongo cases**:
+  original9 + review30 + terminal36 + native-read9 + proposals5 + recovery4
+  + overlapping-page/restart13. All previous cases remain present.
+- Exact command: tracked `backend/tests/test_marketplace_hub*.py` paths and
+  `backend/tests/test_web_page_access.py`, scoped Python with `--noconftest
+  -p pytest_asyncio.plugin -q --tb=short
+  -o asyncio_default_fixture_loop_scope=function`, dotenv and automatic plugins
+  disabled. The owned loopback MongoDB8.0.12 binary and require-real-Mongo flag
+  were supplied; no operational URI or provider network was used.
+- The exact workflow JUnit gate accepted that full matrix. Replacing each of
+  the two protected proposal names and13 new overlap Mongo identities with an
+  unrelated passing name, while retaining every case count, failed the correct
+  identity assertion in all15 variants. These negative checks are not additional
+  application test cases and do not inflate the1016 result.
+- Full frontend: **149 passed /12 suites /0 skips** in34.542seconds using the
+  Marketplace/navigation/owner/operational-route patterns. Complete Vite source
+  build exit0 with existing global CSS/import/chunk warnings only. Compile and
+  diff checks passed. No lockfile, release or deployment entry point changed.
+- The final compiled App was reloaded in an actual browser. Manual GET showed
+  all seven fixed scenarios. Drop-off, Pickup and platform were distinct; COD
+  due200 remained separate from unproved collection/net; partial refund100 gave
+  synthetic net83 with no restock evidence; repeated cross-system observations
+  kept invoice200/deductions17/net183 once; conflicting writer kept net unknown.
+  Reload reset the view until explicit manual load. Saved lab read preserved
+  units2/gross15.00 per channel and official readiness stayed unproved. Layout
+  was inspected too. Owned review server on8898 was stopped after the check.
+  Browser authentication/storage are synthetic, not production/account proof.
+- Source [CI backend](https://github.com/AMASI-SA/AMASI-SA/actions/runs/52852991478/job/163615078678)
+  succeeded: its log confirms **1008 passed /0skips** in39.58seconds and both
+  new exact-identity gates. This is a backend result, not a claim that all
+  source-run jobs completed. Final delivery-head CI and artifact identity are
+  recorded in the task/PR handoff after this documentation-only commit.
+
+New code is ready for PM review within the isolated phase; prior acceptance at
+c27a remains limited to its earlier batch. [INTEGRATION-STATUS](INTEGRATION-STATUS.md)
+lists every requested path and unified-release blocker; no full operational
+system or real seller grant is claimed. Latest relevant comments were read
+before this handoff. Fresh production ref remains
+`7c0c0e46357ba5c0394bc149258341460cd7f689`; no production merge or change.
+No `/app`, release intent, lease, rehearsal, deployment, account grant/key
+change or live/stock/shipping/financial/ad write occurred. The safe next action
+is PM review and the exact-head CI handoff, then only the remaining directed
+isolated work. #1006 is at its comment limit, so #2677, Draft #2680 and this
+document remain the durable continuation record. **Production changed: no.**
+
+### Earlier WIP source checkpoint before full integrated verification
 
 - Journey groups overlapping native snapshots by channel/seller/order/package,
   normalizes identical snapshots, and quarantines conflicting identity versions.
