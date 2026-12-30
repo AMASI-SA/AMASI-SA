@@ -1,5 +1,28 @@
 # Qoyod prelookup recovery — operational handoff
 
+## CURRENT #2678 owner-authorized and MERGED; production publication pending
+
+Owner explicitly approved: publish exact2678 and accept its Deployment finished
+label only with original success logs and three consecutive live verifications.
+PR2678 marked ready then merged with method=merge and exact expected head
+e5b3d99acee496f8a2d0b7aa9402aefaaf8b2057. Actual canonical merge M:
+7c0c0e46357ba5c0394bc149258341460cd7f689. Frozen A/B ancestry retained.
+No source changes after freeze; exact-B CI24success/6conditional skips.
+Both original native rehearsals already passed. This merge is NOT deployment.
+
+Last ORIGINAL /app read immediately before approval: active=false, branch
+Production, HEAD84ca1dd/originb3a5442, tracked changes0/untracked17. All preserved.
+Live health still2668 source7ba/RGf54 with all verification flags true. No task
+financial writes after10 proven manual pairs. No new lease or publish yet.
+
+Next authorized action: fresh original status, verify canonical M and identical
+B/M trees, safe fast-forward shared Production checkout while preserving every
+unrelated/untracked file, then original ordinary frontend adapter/materialization
+and exact reviewed verification. No lease during build. Only after that succeeds,
+prepare actor qoyod-wire-2678-root; original prepublish immediately before the
+native Republish action; preserve actual platform/log identity and original
+verify3/status before ANY financial write. Never clear another owner's lease.
+
 ## CURRENT #2678 READY FOR SEPARATE PUBLICATION APPROVAL:24 success/6 skips
 
 Exact B e5b3d99acee496f8a2d0b7aa9402aefaaf8b2057 completed all30 checks:
