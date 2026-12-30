@@ -1,5 +1,19 @@
 # Qoyod prelookup recovery — operational handoff
 
+## Read-only interruption preview while own verify runs
+
+Live #2667 preview was invoked ONCE, read-only, on the retained Dec29 successful
+generation before any refresh or new financial admission. Exactly 7 of 264
+interruption candidates passed. Remaining reasons: open_lock180,
+lock_evidence51, missing_start_evidence26. Do not promise that all187 formerly
+open locks were recoverable. A sampled blocked automatic lock lacked
+reference_phase entirely; absence of that durable marker is not pre-write proof.
+No provider request/write or new job was admitted by this preview.
+
+These seven remain candidates, not successful sends, and require a fresh
+post-refresh preview plus the normal live payment/accounting/reference gates.
+The original #2667 verification process is still running; no second verify.
+
 ## New native finish observed; original live verification running
 
 Native Emergent now reports a NEW Deployment finished at Dec 30, 17:16 Riyadh,
