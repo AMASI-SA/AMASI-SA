@@ -8,7 +8,7 @@
   "integrated_supplier_commit": "0dc0c9491e",
   "native_repository": "AMASI-SA/amasi-mobile",
   "native_branch": "codex/courier-monthly-unified-20261219",
-  "state": "PR2676_MERGED_DURABLE_FULL_AND_SUPPLEMENT_BACKUPS_VERIFIED_READY_FOR_APP_FF",
+  "state": "COURIER2676_PRESERVED_IN_REVIEWED_CANONICAL2678_READY_FOR_SHARED_APP_FF",
   "continuation_chat": "01a2940d-3491-7543-a4bf-51a0ae70f814",
   "fresh_production_base": "2cd727749ec1e0f07e192942386af219e1664eca",
   "integrated_production_checkpoint": "5155ab07a10bc8f9d5ae54da773c85e4002b0f30",
@@ -32,7 +32,7 @@
   "latest_focused_evidence": "Correction happy+edge run33 passed46.80s before final standard import-claim parity; separate final cross-namespace reimport test1 passed5.19s. Earlier existing manual/strict review106 passed45.59s. Settlement public HTTP/mobile actor2 passed5.22s. Tracking HTTP41 passed plus10 subtests; native proof/global/compact12+19+19 contracts pass. Monthly/PDF43 passed75.49s before final opening-row refinement, PDF19 passed28.02s after refinement and all7 synthetic pages inspected. These runs overlap and are not additive. Full exact-checkpoint combined verification remains pending.",
   "native_state": "Signed APK97/runtimeea66 unchanged; normal initial MFA and96-to97 update were verified. A later owned cold boot again verified version97/UID10209/dataDir/original firstInstallTime. Last screenshot showed login and a SystemUI boot ANR; observed Wait was selected. No full native account/fontScale/keyboard/proof acceptance claim. Emulator cooperatively stopped again for temporary user-authorized resource coordination; resume only after resource handoff.",
   "release_state": "Final combined source is ready for checkpoint, not frozen. Prior source393c/deployment2cd completed official verify3 and closeditslease normally; monitor CUA window still reserved. Root owns next publication. No own/app change,actualrehearsal,lease,prepare/prepublish/publish orfinancial action.",
-  "next_safe_action": "Durable archive/manifest exact SHA verified locally. Remove only owned transfer symlink/copies; compare all5252 originals and preserve/classify any generated deltas privately. Fresh official inactive/origin/branch/tracked cleanliness before FF exact reviewed M; actual configured adapter with cache on/tmp, ownprepare/prepublish/one publication/full officialverify3/statusinactive. Then native source reviews/monthly/cross-app/PDF acceptance. Never repeat31+2 saved authorities.",
+  "next_safe_action": "Fresh officialinactive, branch/tracked cleanliness,5251nonmetadata originals/env exact and generated-descriptor same-name-set; fresh fetch exact canonical7c0c. Transfer folder already removed, release folder exists empty: do not rerun old cleanup. FF only7c0c after all original gates. Actual configured adapter with/tmp cache, then ownprepare/prepublish/one publish/full officialverify3/statusinactive. Old2676 A/B preserved, never deploy superseded intent. No other-chat coordination or financial writes before final proof.",
   "latest_actual_contract_evidence": {
     "asgi_requests": 38,
     "result": "passed",
@@ -359,7 +359,7 @@
   },
   "prior_shared_release_hold": {},
   "blocker": "Exact f969 CI/intent and guarded publication pending. Native review cases plus complete monthly, cross-app balance and PDF acceptance remain open.",
-  "publication_blocker": "Fresh original-file comparison, inactive/origin/cleanliness and actual configured Cloud adapter remain required; no publication yet.",
+  "publication_blocker": "Current origin advanced to reviewed2678 during the download. Old2676 FF stopped before merge. Current2678 source/intent/CI independently reviewed; actual shared /app FF and configured adapter remain required.",
   "prior_balance_credit_review": {
     "finding": "An original native statement and latest owner clarification establish a documented older credit owed by the company, dating about a year before this operating period. Existing credit must not be reposted or replaced with cash.",
     "source_fix": "Only canonical documented unlinked bank-free SAR outgoing store-driver corrections enter prior-credit review context. Original amount/note/reference/recorded time are included in consent. Candidate fee still needs an explicit independent not-previously-booked review.",
@@ -382,21 +382,19 @@
   },
   "prior_frozen_release": null,
   "frozen_release": {
-    "source_git_sha": "f9692b84bb58ff75313a6bef872c5b0fd34efc13",
-    "intent_git_sha": "e4b5411dbf5ec36a3d654e0cfef5071582074eed",
-    "source_base_git_sha": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
-    "release_id": "rg5-537b6e7f25fb703f5a4c93caaa7187b727f0a41e0515fc1908284e9520c1e06e",
-    "intent_sha256": "74d6bcb8221629d26a9b9f25bca7f8012245bbabf819b45ab21fcfca92b4bb5a",
+    "source_git_sha": "fa6bf890def54a8153855aa21a448586f6805b90",
+    "intent_git_sha": "e5b3d99acee496f8a2d0b7aa9402aefaaf8b2057",
+    "source_base_git_sha": "b3a5442b1bd5c7b1804ec22ac197799713f613d9",
+    "merge_git_sha": "7c0c0e46357ba5c0394bc149258341460cd7f689",
+    "release_id": "rg5-fa6b3279d30764e615e0444dbbc800e2f752aec058cdb877cbec505d8e8f2f04",
+    "intent_sha256": "5cef558e0160abc015c291d55adfdaa486b9816f4c1705108534046b46645e3a",
     "intent_only_b_proved": true,
-    "frontend_git_records_independently_verified": 1509,
-    "backend_and_control_git_manifests_exact": true,
+    "merge_tree_equals_reviewed_B": true,
+    "A_ancestor_and_only_intent_after_A_verified": true,
     "production_merged": true,
     "actual_app_rehearsal_started": false,
     "lease_created": false,
-    "publication_started": false,
-    "merge_git_sha": "b3a5442b1bd5c7b1804ec22ac197799713f613d9",
-    "merge_tree_equals_reviewed_B": true,
-    "A_ancestor_and_only_intent_after_A_verified": true
+    "publication_started": false
   },
   "cloud_space_blocker": {
     "observed": "Native own Terminal2: failed file archive with OSError28 No space left on device. Subsequent read reports free208338944 bytes on10464022528-byte filesystem. Own failed partial tar49930240 bytes only; no deletion or cleanup performed.",
@@ -485,8 +483,9 @@
   "private_download_shortcuts": {
     "directory": "/app/.release-preserved/courier-2676-private-download",
     "mode": "0700",
-    "contents": "Only owned regular courier-2676-current-supplement.tar.gz copy remains; original archive/manifest and three chunks retained privately in/tmp and verified durable Windows backup.",
-    "before_publication": "After durable hash verification remove only task-created transfer symlinks/copies and empty owned folder; preserve target originals."
+    "contents": "Owned transfer symlink/copies and empty folder removed only after all archive/manifest/supplement downloads were durably verified. All staged originals/chunks and Windows private copies retained.",
+    "before_publication": "After durable hash verification remove only task-created transfer symlinks/copies and empty owned folder; preserve target originals.",
+    "removed": true
   },
   "manual_browser_handoff": {
     "pending": false,
@@ -532,5 +531,64 @@
     "descriptor_current_entries": 32422,
     "supplement_durably_verified": true,
     "classification": "Only generated name-list descriptor changed: same name set/mode,105additional duplicate lines. Current exact bytes privately supplemented and durably hash verified;5251other originals including2env exact. No financial DB snapshot."
+  },
+  "prior_frozen_release_2676": {
+    "source_git_sha": "f9692b84bb58ff75313a6bef872c5b0fd34efc13",
+    "intent_git_sha": "e4b5411dbf5ec36a3d654e0cfef5071582074eed",
+    "source_base_git_sha": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
+    "release_id": "rg5-537b6e7f25fb703f5a4c93caaa7187b727f0a41e0515fc1908284e9520c1e06e",
+    "intent_sha256": "74d6bcb8221629d26a9b9f25bca7f8012245bbabf819b45ab21fcfca92b4bb5a",
+    "intent_only_b_proved": true,
+    "frontend_git_records_independently_verified": 1509,
+    "backend_and_control_git_manifests_exact": true,
+    "production_merged": true,
+    "actual_app_rehearsal_started": false,
+    "lease_created": false,
+    "publication_started": false,
+    "merge_git_sha": "b3a5442b1bd5c7b1804ec22ac197799713f613d9",
+    "merge_tree_equals_reviewed_B": true,
+    "A_ancestor_and_only_intent_after_A_verified": true
+  },
+  "canonical_2678_integration_review": {
+    "deployment_git_sha": "7c0c0e46357ba5c0394bc149258341460cd7f689",
+    "source_git_sha": "fa6bf890def54a8153855aa21a448586f6805b90",
+    "source_base_git_sha": "b3a5442b1bd5c7b1804ec22ac197799713f613d9",
+    "release_id": "rg5-fa6b3279d30764e615e0444dbbc800e2f752aec058cdb877cbec505d8e8f2f04",
+    "backend_manifest_files": 1772,
+    "control_manifest_files": 373,
+    "intent_only_merge_tree_equal_B": true,
+    "courier_runtime_source_unchanged": true,
+    "frontend_git_tree_bound": true,
+    "new_changed_paths": [
+      ".github/workflows/qoyod-wire-precision.yml",
+      "backend/integrations/qoyod_manual/rounding_lrm_exact.py",
+      "backend/tests/test_qoyod_lrm_wire_precision.py",
+      "docs/operations/QOYOD-WIRE-PRECISION-20261230/STATUS.md",
+      "release/release-intent-v5.json"
+    ]
+  },
+  "canonical_2678_ci": {
+    "exact_head": "e5b3d99acee496f8a2d0b7aa9402aefaaf8b2057",
+    "operational_run": 52817724694,
+    "operational_attempt": 2,
+    "backend_job": 163512624471,
+    "backend_actual_log": "9830passed/173subtests/13warnings1048.20s;115passed/5warnings59.04s;16passed/18subtests0.38s. Overlapping suites not additive. Earlier cancelled attempt not counted as green.",
+    "release_run": 52817724711,
+    "host24_job": 163498117045,
+    "host20_job": 163498117108,
+    "both_actual_logs_reviewed_source_RG_built_true": true,
+    "wire_run": 52817724591,
+    "wire_job": 163495327732,
+    "wire_actual_log": "29passed2.03s; no live provider requests",
+    "workflow_heads_freshly_API_verified": true
+  },
+  "canonical_production_git_sha": "7c0c0e46357ba5c0394bc149258341460cd7f689",
+  "cloud_workspace_before_resume": {
+    "head": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
+    "guard_active": false,
+    "tracked_clean": true,
+    "release_directory": "/app/.release-preserved/courier-2676-release-20261230",
+    "release_directory_state": "created empty before old source mismatch; no FF/adapter/lease/publication",
+    "origin_tracking_and_lsremote": "7c0c0e46357ba5c0394bc149258341460cd7f689"
   }
 }
