@@ -351,6 +351,9 @@ async def save(db, user, invoice_id, payload):
 
 def validate_insert(name, doc):
     from operational_inventory_purchase_returns import EVENTS, RETURN, event_valid
+    if name == EVENTS and doc.get('event_type') == 'opening_supplier_exit_v1':
+        from operational_opening_supplier_exit import ENABLED, valid
+        return ENABLED and valid(doc)
     if name == EVENTS and doc.get('event_type') == RETURN:
         return event_valid(doc)
     if name != RECEIPTS:
