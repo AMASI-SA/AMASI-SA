@@ -33,11 +33,11 @@ def _safe_cell(value):
         return None
     if isinstance(value, (int, float, bool)):
         return value
-    text = str(value)
+    text = "".join(c for c in str(value)[:32000] if c in "\t\n\r" or ord(c) >= 32)
     # Scraped text may contain spreadsheet formula prefixes, even after spaces.
     if text.lstrip().startswith(("=", "+", "-", "@", "\t", "\r", "\n")):
         text = "'" + text
-    return "".join(c for c in text[:32000] if c in "\t\n\r" or ord(c) >= 32)
+    return text
 
 
 def _public_link(value):

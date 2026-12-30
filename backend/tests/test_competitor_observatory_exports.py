@@ -38,7 +38,7 @@ def test_export_rows_keep_independent_source_context_and_currency():
     assert pdf.startswith(b"%PDF-")  # Per-row context is also checked in rendered review evidence.
 
 
-@pytest.mark.parametrize("title", ["=HYPERLINK(\"https://catalog.example\")", "+1+1", "-1+1", "@SUM(1,2)", "   =1+1"])
+@pytest.mark.parametrize("title", ["=HYPERLINK(\"https://catalog.example\")", "+1+1", "-1+1", "@SUM(1,2)", "   =1+1", "\x00=1+1"])
 def test_scraped_titles_cannot_become_excel_formulas(title):
     data = report()
     data["products"][0]["title"] = title
