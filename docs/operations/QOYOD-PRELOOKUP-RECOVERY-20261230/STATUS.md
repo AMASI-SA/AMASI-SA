@@ -1,5 +1,67 @@
 # Qoyod prelookup recovery — operational handoff
 
+## Release candidate ready for separate publication approval, 2026-12-30
+
+Frozen #2667 remains Jdd4b5aca / Ae3ef9ae5 / Bfb42e675 and RGbad39b0b as
+fully recorded below. Fresh local fetch still reports origin Production exactly
+dd4b5aca084ed99187708b92b8839b83a5753ad3. No merge, own lease or publication.
+All eleven first B workflows succeeded; Creator's intentional conditional
+workflow was skipped. Original direct per-run API reads confirmed exact B and
+attempt1, avoiding stale aggregate status. Source A's two auto-cancelled
+workflows are not counted as passed; B ran them afresh successfully.
+
+The original ACTUAL Emergent isolated rehearsal started13:47:30.063795Z and
+finished13:48:40.684056Z, exit0. It first ran original status from /app and
+required inactive, then made a clean separate clone in
+`/tmp/qoyod2667-native-7agfqpcc/repo`, fetched exact B and checked out the
+production branch at B. It ran original `yarn build` from frontend with the
+reviewed public backend origin and bytecode disabled. No inherited/fake GitHub
+CI markers, guard edits, /app tracked-source changes or lease were used.
+Generated Backend identity matched Ae3ef/RGbad39 exactly.
+
+Original evidence copied byte-for-byte after another original inactive gate to
+`/app/.release-preserved/QOYOD-PRELOOKUP-2667/`:
+
+- native-rehearsal.log:222391 bytes,
+  SHA256 `c337736711d81732db6ec2a50cd83e4520bddeb5ed2b6297dccedfed31539bde`.
+- native-rehearsal.json:447 bytes,
+  SHA256 `06b762bdc7b468906edfd0ad493ff700faffd8ffc2fb8f1c7f821071d488ba2a`.
+- native-initial-status.json:22 bytes,
+  SHA256 `595219792dd54a38a8ace80a6a7fc33b928ea74f0dd1bdfac6a2b708dbe0dd1e`.
+- stock2665-original-verify.json:44121 bytes,
+  SHA256 `c05ff70e087c8263c1bd07898ae2b620ca5ea4d82f692bb202b28c5c2b5bf55e`.
+
+The STOCK original result was read, not rerun: verified=true/checks3/protocol5,
+Source438adcae1758307b7145f7aa5ca50ee5a64ca9cc, Mdd4b5aca and RGe42376ad.
+Fresh original status was inactive, cycle idle/complete. New native UI/log
+success at16:21Riyadh/platform3030252 and the owner's label exception complete
+that release's proof. This is not #2667 publication proof.
+
+Independent full-byte review of BOTH generated B Host packages passed original
+metadata/proof readers and matched all396 file bodies/modes. Full frontend
+tree c16f685b2b534d20c5ca8b657eabc79669860527ce75db06e0f3b7c1a6092f03
+matches intent, including both headers. build-meta SHA256
+b41eb5c1797bc7034f74fbfe043ea6c16feb056e221d69fbe23d9c6865d1b705;
+reproducibility proof95af28437abd6c7be88a02ea2c354a248c7f57281826dd10d3bf26bb04a17226;
+Backend identity838183b7e0dcab9126bd2a3f05beb682e2e1970ab3f387e0b13bd0891d9e3ea6.
+CI output-body limits are resolved; actual publication/HTTP verification is not.
+
+After the stock gate passed, the selected single404 confirmation was invoked
+once. It returned an EXISTING manual_job_interrupted/needs_review job created
+and finished Dec22; no new job or provider send is claimed. Read-only progress
+remains307 historical jobs,272succeeded/35needs_review. All30 displayed404
+candidates already have prior review jobs. The three ordinary displayed rows
+also have prior needs_review jobs with salla_status_refresh_failed. No repeat,
+bulk send or job/lock reset was attempted. GET job/status evidence is private;
+customer/order/account data is intentionally absent from this public record.
+
+#2667 intentionally handles automatic lookup-fenced locks only; it does not
+authorize these ambiguous manual-job actors or missing phases. Next: obtain
+separate exact-version publication approval and scoped UI-label acceptance,
+then serialized merge/publish/original verify and a canary from the new eligible
+interruption preview. Preserve all uncertain jobs. Investigate remaining manual
+histories through existing read-only diagnostics; no arbitrary rearming.
+
 ## Latest checkpoint: evidence branch only, 2026-12-30 13:31 UTC
 
 Later observations: original stock verify was identified read-only as PID29897,
