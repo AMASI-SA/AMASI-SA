@@ -91,7 +91,7 @@ async def test_web_preview_and_save_use_the_external_queue_without_starting_a_br
     await publish_runtime_configuration(db, "owner-a", settings("owner-a"))
     calls = []
 
-    async def queued(self, owner, url, config):
+    async def queued(self, owner, url, config, *, request_key=None):
         calls.append((owner, url, config["preview_transport"], config["profiles"][0]["host"]))
         return {"supported": True, "url": url, "profile_id": "synthetic", "store_name": "Synthetic catalogue",
                 "scope": "Synthetic list", "sort": "best_selling", "sort_verified": True,
@@ -135,6 +135,7 @@ async def test_unauthorized_requests_do_not_load_private_runtime_settings(monkey
 @pytest.mark.asyncio
 async def test_runtime_configuration_failure_is_private_and_owner_local(monkeypatch):
     db, client = await application(monkeypatch)
+    await publish_runtime_configuration(db, "owner-b", settings("owner-b"))
     from competitor_observatory.config_store import load_runtime_configuration
 
     async def failing(database, owner):
@@ -149,4 +150,90 @@ async def test_runtime_configuration_failure_is_private_and_owner_local(monkeypa
     assert bad.status_code == 503
     assert bad.json() == {"detail": {"code": "observatory_configuration_unavailable"}}
     assert "do-not-echo" not in bad.text
-    assert unaffected.status_code == 200 and unaffected.json()["schedule"]["times"] == []
+    assert unaffected.status_code == 200 and unaffected.json()["schedule"]["times"] == ["01:15"]
+
+
+@pytest.mark.asyncio
+async def test_missing_configuration_returns_an_explicit_private_unavailable_response(monkeypatch):
+    db, client = await application(monkeypatch)
+    async with client:
+        response = await client.get("/api/competitor-observatory/sources", headers={"actor": "a"})
+    assert response.status_code == 503
+    assert response.json() == {"detail": {"code": "observatory_configuration_unavailable"}}
+    assert response.headers["cache-control"] == "private, no-store"
+    assert await db.competitor_observatory_runs.count_documents({}) == 0
+
+
+@pytest.mark.asyncio
+async def test_default_web_router_never_loads_the_workers_private_file(monkeypatch):
+    calls = []
+
+    def forbidden():
+        calls.append(True)
+        raise AssertionError("web must use only minimal published policy")
+
+    monkeypatch.setattr("competitor_observatory.private_config.load_private_config", forbidden)
+    db, client = await application(monkeypatch)
+    await publish_runtime_configuration(db, "owner-a", settings("owner-a"))
+    async with client:
+        allowed = await client.get("/api/competitor-observatory/sources", headers={"actor": "a"})
+        refused = await client.get("/api/competitor-observatory/sources", headers={"actor": "b"})
+    assert allowed.status_code == 200 and allowed.json()["schedule"]["times"] == ["01:15"]
+    assert refused.status_code == 503
+    assert refused.json() == {"detail": {"code": "observatory_configuration_unavailable"}}
+    assert calls == []
+
+
+@pytest.mark.asyncio
+async def test_request_keys_reach_preview_create_update_and_distinct_batch_items(monkeypatch):
+    db, client = await application(monkeypatch)
+    await publish_runtime_configuration(db, "owner-a", settings("owner-a"))
+    calls = []
+
+    async def queued(self, owner, url, config, *, request_key=None):
+        calls.append((owner, url, request_key))
+        return {"supported": True, "url": url, "profile_id": "synthetic", "store_name": "Synthetic catalogue",
+                "scope": "Synthetic list", "sort": "best_selling", "sort_verified": True,
+                "sample": [], "suggested_sources": []}
+
+    monkeypatch.setattr(PreviewQueue, "preview", queued)
+    async with client:
+        client.headers["actor"] = "manager"
+        response = await client.post("/api/competitor-observatory/sources/preview",
+                                     headers={"Idempotency-Key": "preview-one"}, json={"url": "https://catalog.example/list"})
+        saved = await client.post("/api/competitor-observatory/sources", headers={"Idempotency-Key": "save-one"},
+                                  json={"url": "https://catalog.example/list"})
+        updated = await client.patch("/api/competitor-observatory/sources/" + saved.json()["id"],
+                                     headers={"Idempotency-Key": "update-one"}, json={"scope": "Same list"})
+        for _ in range(2):
+            batch = await client.post("/api/competitor-observatory/sources/batch",
+                                      headers={"Idempotency-Key": "batch-one"},
+                                      json={"sources": [{"url": "https://catalog.example/list?a"},
+                                                        {"url": "https://catalog.example/list?b"}]})
+            assert batch.status_code == 201 and not batch.json()["errors"]
+        invalid = await client.post("/api/competitor-observatory/sources/preview",
+                                    headers={"Idempotency-Key": "x" * 161}, json={"url": "https://catalog.example/list"})
+    assert response.status_code == updated.status_code == 200 and saved.status_code == 201
+    assert [call[2] for call in calls[:3]] == ["preview-one", "save-one", "update-one"]
+    assert calls[3:5] == calls[5:7]
+    assert calls[3][2] != calls[4][2] and all(len(call[2]) == 64 for call in calls[3:])
+    assert {call[0] for call in calls} == {"owner-a"}
+    assert invalid.status_code == 422 and len(calls) == 7
+
+
+@pytest.mark.asyncio
+async def test_worker_conflict_status_preserves_only_the_safe_error_code(monkeypatch):
+    from competitor_observatory.preview import PreviewWorkerError
+
+    db, client = await application(monkeypatch)
+    await publish_runtime_configuration(db, "owner-a", settings("owner-a"))
+
+    async def conflict(*args, **kwargs):
+        raise PreviewWorkerError("preview_request_key_conflict", status_code=409)
+
+    monkeypatch.setattr(PreviewQueue, "preview", conflict)
+    async with client:
+        response = await client.post("/api/competitor-observatory/sources/preview", headers={"actor": "manager"},
+                                     json={"url": "https://catalog.example/list"})
+    assert response.status_code == 409
+    assert response.json() == {"detail": {"code": "preview_request_key_conflict"}}

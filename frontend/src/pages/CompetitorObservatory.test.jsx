@@ -76,7 +76,8 @@ test("source preview precedes save and sends only trusted source input", async (
     expect(container.textContent).toContain("تم إثبات تطبيق الأكثر مبيعًا");
     expect(api.post).toHaveBeenCalledWith("/competitor-observatory/sources/preview", { url: source.url }, expect.objectContaining({ signal: expect.anything() }));
     await click("حفظ القائمة");
-    expect(api.post).toHaveBeenCalledWith("/competitor-observatory/sources", { url: source.url, profile_id: "generic" });
+    expect(api.post).toHaveBeenCalledWith("/competitor-observatory/sources", { url: source.url, profile_id: "generic" },
+        { headers: { "Idempotency-Key": expect.any(String) } });
 });
 
 test("unsupported or unverified sorting prevents saving", async () => {
@@ -119,7 +120,8 @@ test("history requests the product within its list and exposes chart plus a read
 test("source pause and manual observation are distinct actions with idempotency key", async () => {
     await render(); await click("المتاجر والقوائم"); await click("رصد الآن");
     expect(api.post).toHaveBeenCalledWith("/competitor-observatory/sources/list-a/runs", {}, { headers: { "Idempotency-Key": expect.any(String) } });
-    await click("إيقاف"); expect(api.patch).toHaveBeenCalledWith("/competitor-observatory/sources/list-a", { enabled: false });
+    await click("إيقاف"); expect(api.patch).toHaveBeenCalledWith("/competitor-observatory/sources/list-a", { enabled: false },
+        { headers: { "Idempotency-Key": expect.any(String) } });
 });
 
 test("archive import stays disabled until preview and explicit acknowledgement", async () => {
@@ -204,7 +206,8 @@ test("partial batch save keeps failed selections and retries only unsaved lists"
     expect(options[0].disabled).toBe(true); expect(options[0].checked).toBe(false); expect(options[1].checked).toBe(true);
     api.post.mockResolvedValue({ data: { sources: [{ id: "two", url: suggested[1].url }], errors: [] } });
     await click("إعادة محاولة القوائم المتبقية");
-    expect(api.post).toHaveBeenLastCalledWith("/competitor-observatory/sources/batch", { sources: [{ url: suggested[1].url, profile_id: "generic" }] });
+    expect(api.post).toHaveBeenLastCalledWith("/competitor-observatory/sources/batch", { sources: [{ url: suggested[1].url, profile_id: "generic" }] },
+        { headers: { "Idempotency-Key": expect.any(String) } });
     expect(container.querySelector('[data-testid="source-preview"]')).toBeNull();
 });
 

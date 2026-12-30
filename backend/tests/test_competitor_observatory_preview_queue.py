@@ -1,18 +1,19 @@
 """Mailbox behavior through synthetic requests and the real Mongo API seam."""
 import asyncio
 from copy import deepcopy
-from datetime import timedelta
+from datetime import datetime, timedelta, timezone
 import json
 
 import pytest
+import mongomock
 from mongomock_motor import AsyncMongoMockClient
 
 from competitor_observatory import preview, preview_queue as module
 from competitor_observatory.config_store import (
-    SETTINGS, configuration_fingerprint, load_runtime_configuration, publish_runtime_configuration,
+    SETTINGS, _runtime_configuration, load_runtime_configuration, publish_runtime_configuration,
 )
 from competitor_observatory.preview import PreviewWorkerError
-from competitor_observatory.preview_queue import PreviewQueue, SLOTS, WORKERS
+from competitor_observatory.preview_queue import PreviewQueue, REPLAYS, SLOTS, WORKERS
 from competitor_observatory.service import ObservatoryService
 
 URL = "https://catalog.example/products?sort=bestSell"
@@ -37,6 +38,7 @@ def db():
 
 @pytest.fixture(autouse=True)
 def fast_poll(monkeypatch):
+    monkeypatch.setattr(mongomock, "utcnow", lambda: datetime.now(timezone.utc).replace(tzinfo=None))
     monkeypatch.setattr(module, "POLL_SECONDS", .002)
     monkeypatch.setattr(module, "MAX_POLL_SECONDS", .01)
     monkeypatch.setattr(module, "WORKER_POLL_SECONDS", .005)
@@ -210,8 +212,11 @@ async def test_rehashed_forged_runtime_policy_is_rejected_by_private_worker_allo
     config, _ = await published(db)
     forged = {k: v for k, v in deepcopy(config).items() if k != "user_ids"}
     forged["profiles"][0].update({"host": "secondary.example", "allowed_hosts": ["secondary.example"]})
+    forged_runtime = _runtime_configuration(forged)
     await db[SETTINGS].update_one({"user_id": "owner-a"}, {"$set": {
-        "config": forged, "configuration_sha256": configuration_fingerprint(forged)}})
+        "config": forged, "configuration_sha256": forged_runtime["_runtime_config_sha256"],
+        "web_policy_sha256": forged_runtime["_web_policy_sha256"],
+        "worker_config_sha256": forged_runtime["_worker_config_sha256"]}})
     runtime = await load_runtime_configuration(db, "owner-a")
     request = asyncio.create_task(PreviewQueue(db).preview("owner-a", "https://secondary.example/products", runtime))
     await queued(db)
@@ -253,7 +258,9 @@ async def test_policy_change_while_child_runs_does_not_publish_old_policy_respon
 
 @pytest.mark.asyncio
 async def test_timeout_fences_request_and_cleans_up_running_child(db, monkeypatch):
-    monkeypatch.setattr(module, "REQUEST_TIMEOUT_SECONDS", .05)
+    monkeypatch.setattr(module, "REQUEST_TIMEOUT_SECONDS", 210)
+    clock = [datetime.now(timezone.utc)]
+    monkeypatch.setattr(module, "_now", lambda: clock[0])
     config, runtime = await published(db)
     entered, cleaned = asyncio.Event(), asyncio.Event()
 
@@ -269,6 +276,9 @@ async def test_timeout_fences_request_and_cleans_up_running_child(db, monkeypatc
     await queued(db)
     worker = asyncio.create_task(PreviewQueue(db).run_pending(["owner-a"], config))
     await asyncio.wait_for(entered.wait(), 1)
+    slot = await db[SLOTS].find_one({"user_id": "owner-a", "state": "running"})
+    assert (module._utc(slot["deadline"]) - module._utc(slot["created_at"])).total_seconds() == 210
+    clock[0] = module._utc(slot["deadline"]) + timedelta(seconds=1)
     with pytest.raises(PreviewWorkerError, match="^preview_worker_timeout$"):
         await request
     await worker
@@ -643,3 +653,307 @@ async def test_service_uses_queue_only_for_explicit_transport_and_no_injected_co
         "supported": True, "injected": True}
     assert await ObservatoryService(db, collector=object(), config=runtime).preview("owner-a", URL) == RESPONSE
     assert calls == ["local", "local", "local"]
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("failure", [False, True])
+async def test_keyed_concurrent_and_completed_replay_have_one_exact_outcome_and_one_child(db, monkeypatch, failure):
+    config, runtime = await published(db)
+    calls = 0
+
+    async def child(*args):
+        nonlocal calls
+        calls += 1
+        if failure:
+            raise PreviewWorkerError("preview_worker_not_configured")
+        return deepcopy(RESPONSE)
+
+    monkeypatch.setattr(preview, "preview_in_worker", child)
+    tasks = [asyncio.create_task(PreviewQueue(db).preview("owner-a", URL, runtime, request_key="same-intent")) for _ in range(12)]
+    await queued(db)
+    await PreviewQueue(db).run_pending(["owner-a"], config)
+    results = await asyncio.gather(*tasks, return_exceptions=True)
+    if failure:
+        assert all(isinstance(r, PreviewWorkerError) and r.code == "preview_worker_not_configured" for r in results)
+        with pytest.raises(PreviewWorkerError, match="^preview_worker_not_configured$"):
+            await PreviewQueue(db).preview("owner-a", URL, runtime, request_key="same-intent")
+    else:
+        assert results == [RESPONSE] * 12
+        assert await PreviewQueue(db).preview("owner-a", URL, runtime, request_key="same-intent") == RESPONSE
+    assert calls == 1
+    assert await PreviewQueue(db).run_pending(["owner-a"], config) == {"processed": 0, "previews": []}
+    assert await db[REPLAYS].count_documents({"user_id": "owner-a"}) == 1
+    assert await db[SLOTS].count_documents({"user_id": "owner-a", "state": "idle"}) == 2
+
+
+@pytest.mark.asyncio
+async def test_keyed_http_cancellation_detaches_waiter_and_retry_keeps_original_deadline(db, monkeypatch):
+    config, runtime = await published(db)
+    entered, finish = asyncio.Event(), asyncio.Event()
+    calls = 0
+
+    async def child(*args):
+        nonlocal calls
+        calls += 1
+        entered.set()
+        await finish.wait()
+        return deepcopy(RESPONSE)
+
+    monkeypatch.setattr(preview, "preview_in_worker", child)
+    task = asyncio.create_task(PreviewQueue(db).preview("owner-a", URL, runtime, request_key="transport-retry"))
+    await queued(db)
+    original = await db[REPLAYS].find_one({"user_id": "owner-a"})
+    worker = asyncio.create_task(PreviewQueue(db).run_pending(["owner-a"], config))
+    await asyncio.wait_for(entered.wait(), 1)
+    task.cancel()
+    with pytest.raises(asyncio.CancelledError):
+        await task
+    retry = asyncio.create_task(PreviewQueue(db).preview("owner-a", URL, runtime, request_key="transport-retry"))
+    await asyncio.sleep(0)
+    current = await db[REPLAYS].find_one({"user_id": "owner-a"})
+    assert current["deadline"] == original["deadline"] and current["request_nonce"] == original["request_nonce"]
+    finish.set()
+    await worker
+    assert await retry == RESPONSE
+    assert calls == 1
+
+
+@pytest.mark.asyncio
+async def test_same_key_with_changed_payload_conflicts_and_changed_revision_fails_closed(db, monkeypatch):
+    config, runtime = await published(db)
+
+    async def child(*args):
+        return deepcopy(RESPONSE)
+
+    monkeypatch.setattr(preview, "preview_in_worker", child)
+    task = asyncio.create_task(PreviewQueue(db).preview("owner-a", URL, runtime, request_key="fixed-key"))
+    await queued(db)
+    with pytest.raises(PreviewWorkerError) as conflict:
+        await PreviewQueue(db).preview("owner-a", URL + "&filter=changed", runtime, request_key="fixed-key")
+    assert conflict.value.code == "preview_request_key_conflict" and conflict.value.status_code == 409
+    await PreviewQueue(db).run_pending(["owner-a"], config)
+    assert await task == RESPONSE
+    changed = deepcopy(config)
+    changed["profiles"][0]["selectors"] = {"card": ".new-private-selector"}
+    await publish_runtime_configuration(db, "owner-a", changed)
+    new_runtime = await load_runtime_configuration(db, "owner-a")
+    with pytest.raises(PreviewWorkerError, match="^preview_configuration_changed$"):
+        await PreviewQueue(db).preview("owner-a", URL, new_runtime, request_key="fixed-key")
+
+
+@pytest.mark.asyncio
+async def test_replay_capacity_is_fixed_and_completed_records_expire_without_worker(db, monkeypatch):
+    _, runtime = await published(db)
+    queue = PreviewQueue(db)
+    unsupported = "https://catalog.example/unsupported"
+    for index in range(module.REPLAY_CAPACITY):
+        assert await queue.preview("owner-a", unsupported, runtime, request_key="key-" + str(index)) == module._unsupported()
+    assert await db[REPLAYS].count_documents({"user_id": "owner-a"}) == module.REPLAY_CAPACITY
+    with pytest.raises(PreviewWorkerError, match="^preview_worker_busy$"):
+        await queue.preview("owner-a", unsupported, runtime, request_key="overflow")
+    assert await queue.preview("owner-a", unsupported, runtime, request_key="key-0") == module._unsupported()
+    assert await db[SLOTS].count_documents({"state": "queued"}) == 0
+    assert await db[WORKERS].count_documents({}) == 0
+    index = await db[REPLAYS].index_information()
+    assert any(v.get("expireAfterSeconds") == 0 and v.get("key") == [("expires_at", 1)] for v in index.values())
+    latest = max(module._utc(r["expires_at"]) for r in await db[REPLAYS].find({"user_id": "owner-a"}).to_list(16))
+    future = latest + timedelta(seconds=1)
+    monkeypatch.setattr(mongomock, "utcnow", lambda: future.replace(tzinfo=None))
+    monkeypatch.setattr(module, "_now", lambda: future)
+    assert await db[REPLAYS].count_documents({"user_id": "owner-a"}) == 0
+    assert await queue.preview("owner-a", unsupported, runtime, request_key="overflow") == module._unsupported()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("key", ["", "has space", "x" * 161, "line\nbreak"])
+async def test_invalid_request_keys_fail_before_queue_creation(db, key):
+    _, runtime = await published(db)
+    with pytest.raises(PreviewWorkerError) as error:
+        await PreviewQueue(db).preview("owner-a", URL, runtime, request_key=key)
+    assert error.value.code == "invalid_preview_request_key" and error.value.status_code == 422
+    assert await db[REPLAYS].count_documents({}) == 0
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("failure", [False, True])
+async def test_keyed_primary_ack_loss_recovers_without_any_original_http_consumer(db, monkeypatch, failure):
+    config, runtime = await published(db)
+    calls, lost_ack = 0, False
+
+    class Permits:
+        def __getattr__(self, name):
+            return getattr(db[WORKERS], name)
+
+        async def update_one(self, query, mutation, **kwargs):
+            nonlocal lost_ack
+            result = await db[WORKERS].update_one(query, mutation, **kwargs)
+            if not lost_ack and mutation.get("$set", {}).get("state") in {"ready", "failed"} and result.matched_count:
+                lost_ack = True
+                raise OSError("synthetic committed result with lost acknowledgement")
+            return result
+
+    class WorkerDatabase:
+        def __getitem__(self, name):
+            return Permits() if name == WORKERS else db[name]
+
+    async def child(*args):
+        nonlocal calls
+        calls += 1
+        if failure:
+            raise PreviewWorkerError("preview_worker_not_configured")
+        return deepcopy(RESPONSE)
+
+    monkeypatch.setattr(preview, "preview_in_worker", child)
+    original = asyncio.create_task(PreviewQueue(db).preview("owner-a", URL, runtime, request_key="durable-key"))
+    await queued(db)
+    original.cancel()
+    with pytest.raises(asyncio.CancelledError):
+        await original
+    await PreviewQueue(WorkerDatabase()).run_pending(["owner-a"], config)
+    assert lost_ack
+    if failure:
+        with pytest.raises(PreviewWorkerError, match="^preview_worker_not_configured$"):
+            await PreviewQueue(db).preview("owner-a", URL, runtime, request_key="durable-key")
+    else:
+        assert await PreviewQueue(db).preview("owner-a", URL, runtime, request_key="durable-key") == RESPONSE
+    assert calls == 1
+    assert await PreviewQueue(db).run_pending(["owner-a"], config) == {"processed": 0, "previews": []}
+
+
+@pytest.mark.asyncio
+async def test_expired_replay_gets_a_fresh_nonce_and_never_receives_old_worker_publication(db, monkeypatch):
+    config, runtime = await published(db)
+    clock = [datetime.now(timezone.utc)]
+    monkeypatch.setattr(module, "_now", lambda: clock[0])
+    monkeypatch.setattr(mongomock, "utcnow", lambda: clock[0].replace(tzinfo=None))
+    calls, old_claim = 0, []
+
+    async def child(*args):
+        nonlocal calls
+        calls += 1
+        if calls == 1:
+            old_claim.extend([await db[SLOTS].find_one({"user_id": "owner-a", "state": "running"}),
+                              await db[WORKERS].find_one({"user_id": "owner-a", "state": "running"})])
+        return {**RESPONSE, "scope": "observation-" + str(calls)}
+
+    monkeypatch.setattr(preview, "preview_in_worker", child)
+    first = asyncio.create_task(PreviewQueue(db).preview("owner-a", URL, runtime, request_key="reusable-key"))
+    await queued(db)
+    await PreviewQueue(db).run_pending(["owner-a"], config)
+    assert (await first)["scope"] == "observation-1"
+    replay = await db[REPLAYS].find_one({"user_id": "owner-a"})
+    clock[0] = module._utc(replay["expires_at"]) + timedelta(seconds=1)
+    assert await db[REPLAYS].count_documents({"user_id": "owner-a"}) == 0
+    fresh = asyncio.create_task(PreviewQueue(db).preview("owner-a", URL, runtime, request_key="reusable-key"))
+    await queued(db)
+    new_replay = await db[REPLAYS].find_one({"user_id": "owner-a"})
+    assert new_replay["request_nonce"] != replay["request_nonce"]
+    assert not await PreviewQueue(db)._publish(*old_claim, result={**RESPONSE, "scope": "stale"})
+    await PreviewQueue(db).run_pending(["owner-a"], config)
+    assert (await fresh)["scope"] == "observation-2" and calls == 2
+
+
+@pytest.mark.asyncio
+async def test_keyed_deadline_is_not_extended_by_http_cancellation_or_later_retry(db, monkeypatch):
+    _, runtime = await published(db)
+    clock = [datetime.now(timezone.utc)]
+    monkeypatch.setattr(module, "REQUEST_TIMEOUT_SECONDS", 210)
+    monkeypatch.setattr(module, "_now", lambda: clock[0])
+    monkeypatch.setattr(mongomock, "utcnow", lambda: clock[0].replace(tzinfo=None))
+    first = asyncio.create_task(PreviewQueue(db).preview("owner-a", URL, runtime, request_key="never-extend"))
+    await queued(db)
+    original = await db[REPLAYS].find_one({"user_id": "owner-a"})
+    first.cancel()
+    with pytest.raises(asyncio.CancelledError):
+        await first
+    clock[0] = module._utc(original["deadline"]) + timedelta(seconds=1)
+    for seconds in (1, 20):
+        clock[0] = module._utc(original["deadline"]) + timedelta(seconds=seconds)
+        with pytest.raises(PreviewWorkerError, match="^preview_worker_timeout$"):
+            await PreviewQueue(db).preview("owner-a", URL, runtime, request_key="never-extend")
+        current = await db[REPLAYS].find_one({"user_id": "owner-a"})
+        assert current["deadline"] == original["deadline"]
+        assert module._utc(current["expires_at"]) == module._utc(original["deadline"]) + timedelta(seconds=60)
+    assert await db[WORKERS].count_documents({}) == 0
+
+
+@pytest.mark.asyncio
+async def test_same_request_key_is_isolated_per_owner_and_tracking_is_only_canonicalization(db, monkeypatch):
+    config = private_config("owner-a", "owner-b")
+    _, a = await published(db, config, "owner-a")
+    _, b = await published(db, config, "owner-b")
+    calls = []
+
+    async def child(url, policy):
+        calls.append(url)
+        return {**RESPONSE, "url": url}
+
+    monkeypatch.setattr(preview, "preview_in_worker", child)
+    first = asyncio.create_task(PreviewQueue(db).preview("owner-a", URL + "&utm_source=a", a, request_key="private-key"))
+    second = asyncio.create_task(PreviewQueue(db).preview("owner-b", URL + "&ref=b", b, request_key="private-key"))
+    await queued(db, 2)
+    await PreviewQueue(db).run_pending(["owner-a", "owner-b"], config)
+    assert (await first)["url"] == URL
+    assert (await second)["url"] == URL + "&ref=b"
+    assert await PreviewQueue(db).preview("owner-a", URL + "&utm_source=retry", a, request_key="private-key") == {**RESPONSE, "url": URL}
+    assert len(calls) == 2 and await db[REPLAYS].count_documents({}) == 2
+    assert "private-key" not in json.dumps(await db[REPLAYS].find({}).to_list(16), default=str)
+
+
+@pytest.mark.asyncio
+async def test_worker_recomputes_private_execution_revision_even_if_metadata_claims_the_old_one(db, monkeypatch):
+    config = private_config()
+    config["profiles"][0]["selectors"] = {"card": ".approved-private-selector"}
+    _, runtime = await published(db, config)
+    wrong = deepcopy(config)
+    wrong["profiles"][0]["selectors"]["card"] = ".unpublished-private-change"
+    wrong.update({k: v for k, v in runtime.items() if k.startswith("_")})
+
+    async def forbidden(*args):
+        raise AssertionError("unpublished execution settings reached browser")
+
+    monkeypatch.setattr(preview, "preview_in_worker", forbidden)
+    request = asyncio.create_task(PreviewQueue(db).preview("owner-a", URL, runtime, request_key="execution-binding"))
+    await queued(db)
+    summary = await PreviewQueue(db).run_pending(["owner-a"], wrong)
+    assert summary["previews"][0]["error_code"] == "preview_configuration_changed"
+    with pytest.raises(PreviewWorkerError, match="^preview_configuration_changed$"):
+        await request
+
+
+@pytest.mark.asyncio
+async def test_keyed_job_payload_cannot_differ_from_its_authoritative_replay_request(db, monkeypatch):
+    config, runtime = await published(db)
+
+    async def forbidden(*args):
+        raise AssertionError("altered logical request reached browser")
+
+    monkeypatch.setattr(preview, "preview_in_worker", forbidden)
+    request = asyncio.create_task(PreviewQueue(db).preview("owner-a", URL, runtime, request_key="bound-payload"))
+    await queued(db)
+    await db[SLOTS].update_one({"user_id": "owner-a", "state": "queued"}, {"$set": {"url": URL + "&ref=tampered"}})
+    await PreviewQueue(db).run_pending(["owner-a"], config)
+    with pytest.raises(PreviewWorkerError, match="^preview_configuration_changed$"):
+        await request
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("key", [None, "redacted-result"])
+async def test_queue_public_response_retains_observations_without_private_execution_settings(db, monkeypatch, key):
+    config, runtime = await published(db)
+    observed = {"sort_verified": True, "raw_card_count": 17, "max_live_dom_cards": 12}
+    private = {"dom_retention_limit": 40, "selectors": {"card": ".private-selector"},
+               "browser_channel": "chrome", "max_requests": 100, "_private_probe_dir": "/private/evidence"}
+
+    async def child(*args):
+        return {**RESPONSE, "evidence": {**observed, **private}}
+
+    monkeypatch.setattr(preview, "preview_in_worker", child)
+    request = asyncio.create_task(PreviewQueue(db).preview("owner-a", URL, runtime, request_key=key))
+    await queued(db)
+    await PreviewQueue(db).run_pending(["owner-a"], config)
+    expected = {**RESPONSE, "evidence": observed}
+    assert await request == expected
+    if key is not None:
+        assert await PreviewQueue(db).preview("owner-a", URL, runtime, request_key=key) == expected
+    assert ".private-selector" not in json.dumps(await db[REPLAYS].find({}).to_list(16), default=str)

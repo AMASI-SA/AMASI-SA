@@ -4,6 +4,22 @@ const BASE = "/competitor-observatory";
 const MAX_EXPORT_ERROR_BYTES = 16_384;
 const segment = (value) => encodeURIComponent(String(value));
 const data = (request) => request.then((response) => response.data);
+let previewSequence = 0;
+
+function previewOptions(key, signal) {
+    // Generate once per action so a transport retry keeps the same identity.
+    if (!key) {
+        if (typeof globalThis.crypto?.randomUUID === "function") key = globalThis.crypto.randomUUID();
+        else if (typeof globalThis.crypto?.getRandomValues === "function") {
+            const bytes = new Uint8Array(16);
+            globalThis.crypto.getRandomValues(bytes);
+            key = Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+        } else {
+            key = `preview-${Date.now().toString(36)}-${++previewSequence}-${Math.random().toString(36).slice(2)}`;
+        }
+    }
+    return { headers: { "Idempotency-Key": key }, ...(signal ? { signal } : {}) };
+}
 
 export function observatoryAccess(user) {
     const permissions = Array.isArray(user?.permissions) ? user.permissions : [];
@@ -30,10 +46,10 @@ export function reportParams(values = {}) {
 }
 
 export const getSources = (signal) => data(api.get(`${BASE}/sources`, { signal }));
-export const previewSource = (url, signal) => data(api.post(`${BASE}/sources/preview`, { url }, { signal }));
-export const saveSource = (source) => data(api.post(`${BASE}/sources`, source));
-export const saveSourceBatch = (sources) => data(api.post(`${BASE}/sources/batch`, { sources }));
-export const updateSource = (id, patch) => data(api.patch(`${BASE}/sources/${segment(id)}`, patch));
+export const previewSource = (url, signal, key) => data(api.post(`${BASE}/sources/preview`, { url }, previewOptions(key, signal)));
+export const saveSource = (source, key) => data(api.post(`${BASE}/sources`, source, previewOptions(key)));
+export const saveSourceBatch = (sources, key) => data(api.post(`${BASE}/sources/batch`, { sources }, previewOptions(key)));
+export const updateSource = (id, patch, key) => data(api.patch(`${BASE}/sources/${segment(id)}`, patch, previewOptions(key)));
 export const queueSourceRun = (id, key) => data(api.post(`${BASE}/sources/${segment(id)}/runs`, {}, {
     headers: { "Idempotency-Key": key },
 }));

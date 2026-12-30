@@ -33,6 +33,38 @@ test("manual run keeps the caller's idempotency key and encodes source identifie
     expect(api.post).toHaveBeenCalledWith("/competitor-observatory/sources/source%2Fone/runs", {}, { headers: { "Idempotency-Key": "round-one" } });
 });
 
+test("preview actions have independent request identities and preserve cancellation", async () => {
+    const signal = new AbortController().signal;
+    await service.previewSource("https://catalog.example/list", signal);
+    await service.previewSource("https://catalog.example/list", signal);
+    const [first, second] = api.post.mock.calls;
+    expect(first.slice(0, 2)).toEqual(["/competitor-observatory/sources/preview", { url: "https://catalog.example/list" }]);
+    expect(first[2].signal).toBe(signal);
+    expect(first[2].headers["Idempotency-Key"]).toEqual(expect.any(String));
+    expect(first[2].headers["Idempotency-Key"].length).toBeGreaterThanOrEqual(16);
+    expect(second[2].headers["Idempotency-Key"]).not.toBe(first[2].headers["Idempotency-Key"]);
+});
+
+test("a caller can retry a logical preview with its original request identity", async () => {
+    await service.previewSource("https://catalog.example/list", undefined, "same-preview");
+    await service.previewSource("https://catalog.example/list", undefined, "same-preview");
+    expect(api.post.mock.calls[0]).toEqual(api.post.mock.calls[1]);
+    expect(api.post.mock.calls[0][2]).toEqual({ headers: { "Idempotency-Key": "same-preview" } });
+});
+
+test("source mutations carry scoped preview identities without adding private payload fields", async () => {
+    const source = { url: "https://catalog.example/list" };
+    await service.saveSource(source, "create-one");
+    await service.saveSourceBatch([source], "batch-one");
+    await service.updateSource("source/one", { scope: "Synthetic list" }, "update-one");
+    expect(api.post).toHaveBeenNthCalledWith(1, "/competitor-observatory/sources", source,
+        { headers: { "Idempotency-Key": "create-one" } });
+    expect(api.post).toHaveBeenNthCalledWith(2, "/competitor-observatory/sources/batch", { sources: [source] },
+        { headers: { "Idempotency-Key": "batch-one" } });
+    expect(api.patch).toHaveBeenCalledWith("/competitor-observatory/sources/source%2Fone", { scope: "Synthetic list" },
+        { headers: { "Idempotency-Key": "update-one" } });
+});
+
 test("product flags and history preserve list identity independently of the product", async () => {
     await service.setProductFlags("list-a", "same-product", { favorite: true });
     await service.getProductHistory("list-b", "same-product", undefined);

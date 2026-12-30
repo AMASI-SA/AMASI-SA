@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import asyncio
+import hashlib
 from collections import OrderedDict
 from datetime import datetime
 from typing import Literal
@@ -70,11 +71,19 @@ def _private(response: Response):
     response.headers["Vary"] = "Cookie, Authorization"
 
 
+def _error(status, code):
+    return HTTPException(status, detail={"code": code}, headers={
+        "Cache-Control": "private, no-store", "Vary": "Cookie, Authorization",
+    })
+
+
 def make_observatory_router(db, current_user, *, service=None, config=None):
     from .service import ObservatoryService, ObservatoryError
 
     injected_service = service is not None or config is not None
-    service = service or ObservatoryService(db, config=config)
+    service = service or ObservatoryService(db, config=config if config is not None else {
+        "version": 1, "profiles": [], "timezone": "Asia/Riyadh", "schedule_times": [],
+    })
     scoped_services = OrderedDict()
     router = APIRouter(prefix="/competitor-observatory", tags=["competitor-observatory"], dependencies=[Depends(_private)])
 
@@ -92,7 +101,7 @@ def make_observatory_router(db, current_user, *, service=None, config=None):
 
             configured = await load_runtime_configuration(db, owner)
             if configured is None:
-                return service
+                raise ValueError("observatory_configuration_unavailable")
             key = (owner, configured["_runtime_config_sha256"])
             selected = scoped_services.get(key)
             if selected is None:
@@ -106,7 +115,7 @@ def make_observatory_router(db, current_user, *, service=None, config=None):
         except Exception as exc:
             # Private settings must fail within this namespace. Never include
             # stored selectors, source URLs, connection details or identifiers.
-            raise HTTPException(503, detail={"code": "observatory_configuration_unavailable"}) from exc
+            raise _error(503, "observatory_configuration_unavailable") from exc
 
     async def read_context(owner=Depends(read_scope)):
         return owner, await configured_service(owner)
@@ -118,19 +127,19 @@ def make_observatory_router(db, current_user, *, service=None, config=None):
         try:
             return await method(*args, **kwargs)
         except ObservatoryError as exc:
-            raise HTTPException(exc.status_code, detail={"code": exc.code}) from exc
+            raise _error(exc.status_code, exc.code) from exc
         except PreviewWorkerError as exc:
-            raise HTTPException(503, detail={"code": exc.code}) from exc
+            raise _error(exc.status_code, exc.code) from exc
         except ValueError as exc:
             # Error messages from adapters can contain private source data.
-            raise HTTPException(422, detail={"code": "observatory_invalid_request"}) from exc
+            raise _error(422, "observatory_invalid_request") from exc
 
     def report_options(source_id, comparison, baseline_at, current_at, filter, store, limit, offset):
         for value in (baseline_at, current_at):
             if value is not None and value.tzinfo is None:
-                raise HTTPException(422, detail={"code": "timezone_required"})
+                raise _error(422, "timezone_required")
         if comparison == "custom" and baseline_at is None:
-            raise HTTPException(422, detail={"code": "comparison_time_required"})
+            raise _error(422, "comparison_time_required")
         return {"source_id": source_id, "comparison": comparison,
                 "baseline_at": baseline_at.isoformat() if baseline_at else None,
                 "current_at": current_at.isoformat() if current_at else None,
@@ -142,23 +151,32 @@ def make_observatory_router(db, current_user, *, service=None, config=None):
         return await invoke(selected.list_sources, owner)
 
     @router.post("/sources/preview")
-    async def preview(payload: PreviewPayload, context=Depends(write_context)):
+    async def preview(payload: PreviewPayload, idempotency_key: str | None = Header(default=None, max_length=160),
+                      context=Depends(write_context)):
         owner, selected = context
-        return await invoke(selected.preview, owner, payload.url)
+        options = {"request_key": idempotency_key} if idempotency_key is not None else {}
+        return await invoke(selected.preview, owner, payload.url, **options)
 
     @router.post("/sources", status_code=201)
-    async def create_source(payload: SourcePayload, context=Depends(write_context)):
+    async def create_source(payload: SourcePayload, idempotency_key: str | None = Header(default=None, max_length=160),
+                            context=Depends(write_context)):
         owner, selected = context
-        return await invoke(selected.save_source, owner, payload.model_dump(exclude_none=True))
+        options = {"preview_request_key": idempotency_key} if idempotency_key is not None else {}
+        return await invoke(selected.save_source, owner, payload.model_dump(exclude_none=True), **options)
 
     @router.post("/sources/batch", status_code=201)
-    async def create_batch(payload: BatchPayload, context=Depends(write_context)):
+    async def create_batch(payload: BatchPayload, idempotency_key: str | None = Header(default=None, max_length=160),
+                           context=Depends(write_context)):
         owner, selected = context
         saved = []
         errors = []
         for position, row in enumerate(payload.sources):
             try:
-                saved.append(await selected.save_source(owner, row.model_dump(exclude_none=True)))
+                options = {}
+                if idempotency_key is not None:
+                    key = hashlib.sha256(f"batch:{position}:{idempotency_key}".encode()).hexdigest()
+                    options["preview_request_key"] = key
+                saved.append(await selected.save_source(owner, row.model_dump(exclude_none=True), **options))
             except ObservatoryError as exc:
                 errors.append({"index": position, "code": exc.code})
             except PreviewWorkerError as exc:
@@ -168,9 +186,12 @@ def make_observatory_router(db, current_user, *, service=None, config=None):
         return {"sources": saved, "errors": errors}
 
     @router.patch("/sources/{source_id}")
-    async def update_source(source_id: str, payload: SourcePatch, context=Depends(write_context)):
+    async def update_source(source_id: str, payload: SourcePatch,
+                            idempotency_key: str | None = Header(default=None, max_length=160),
+                            context=Depends(write_context)):
         owner, selected = context
-        return await invoke(selected.save_source, owner, payload.model_dump(exclude_none=True), source_id=source_id)
+        options = {"preview_request_key": idempotency_key} if idempotency_key is not None else {}
+        return await invoke(selected.save_source, owner, payload.model_dump(exclude_none=True), source_id=source_id, **options)
 
     @router.post("/sources/{source_id}/runs", status_code=202)
     async def queue_run(source_id: str, idempotency_key: str | None = Header(default=None, max_length=160), context=Depends(write_context)):
@@ -240,7 +261,7 @@ def make_observatory_router(db, current_user, *, service=None, config=None):
         try:
             data = await asyncio.to_thread(make_xlsx if file_format == "xlsx" else make_pdf, result)
         except ValueError as exc:
-            raise HTTPException(422, detail={"code": "export_limit_exceeded"}) from exc
+            raise _error(422, "export_limit_exceeded") from exc
         media = "application/pdf" if file_format == "pdf" else "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
         return Response(data, media_type=media, headers={
             "Content-Disposition": f'attachment; filename="observatory.{file_format}"',

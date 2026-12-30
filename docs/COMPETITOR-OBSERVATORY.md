@@ -1,6 +1,6 @@
 # Competitor observatory — phases 1 and 2
 
-Tracking: #2673. Runtime integration proposal:
+Tracking: #2673. Approved runtime path under technical review:
 `codex/competitor-observatory-2673-runtime-proposal`, based on reviewed source
 `6b69ea5eaf2af9edce30b305a2a18424ebdaf1c7`. Frozen release checkpoints and
 current adoption/release decisions are recorded in the task issue and separate
@@ -55,7 +55,8 @@ by the owner. This change does not alter production or the existing monitor.
 
 `COMPETITOR_OBSERVATORY_CONFIG` points to an absolute JSON path **outside the
 checkout**. There is no `.env` loading, implicit merchant seed, or fallback to
-operational settings. Missing configuration leaves sources and scheduling off.
+operational settings. Missing configuration leaves worker scheduling off; an
+unconfigured web account receives an explicit observatory-only 503.
 The private schema is version 1:
 
 ```json
@@ -164,14 +165,20 @@ python -m competitor_observatory.worker configure --user-id <approved-owner-id>
 python -m competitor_observatory.worker preview-serve
 ```
 
-`configure` writes only that owner's validated selector and schedule settings in
-`competitor_observatory_settings`. It verifies the external account allowlist.
-Account allowlists, database credentials and diagnostic filesystem paths are
-excluded from the published configuration. The web router loads settings after
+`configure` writes only that owner's validated destination and schedule policy
+in `competitor_observatory_settings`. It verifies the external account allowlist.
+Selectors, browser/execution limits, account allowlists, connection credentials
+and diagnostic/interpreter paths remain private to the worker. The document
+binds the minimal web-policy digest to an opaque full worker-configuration
+revision. Changing an execution-only setting changes that combined revision
+without exposing the setting. A worker derives authority from its private
+configuration, rather than trusting a revision supplied by a web request.
+The web router loads settings after
 the existing owner/staff permission check and uses an immutable service instance
 for the owner and configuration digest. A bounded cache cannot substitute one
-owner's configuration for another's. Missing settings retain the existing
-file-configured mode; invalid stored settings return an observatory-only 503.
+owner's configuration for another's. The default HTTP router never reads the
+worker's private file. Missing, invalid or incompatible published settings
+return an observatory-only 503.
 The settings document is never returned as a public API response.
 
 In queue mode, a web preview submits a URL to
@@ -182,7 +189,20 @@ Each request, claim and result carries the owner, request nonce, configuration
 digest and fenced lease identity. Slot/permit reuse, worker recovery or a
 changed configuration cannot attach an earlier result to a new request.
 Response size and request lifetime remain bounded. Expired or cancelled
-requests release only their own claims.
+requests release only their own claims. The logical deadline is at most 210
+seconds from initial creation and retries cannot extend it.
+
+Preview/create/update requests accept `Idempotency-Key`; batch requests derive
+distinct stable keys for each item. The client generates one key per action,
+preserving it for transport retries. Concurrent or completed repeats of the same
+owner/key/URL/configuration reuse the same result or safe error. Reusing a key
+for a different URL returns 409, and a changed configuration fails closed. A
+replay cache of at most 16 entries per owner retains completed outcomes for 60 seconds
+without occupying the two active slots. A keyed request can finish after its
+HTTP waiter disconnects, within its original deadline; keyless cancellation
+releases only its own request. TTL indexes remove expired temporary results
+even while web and worker processes are stopped; Mongo's TTL deletion is
+eventual. Neither this cache nor preview mailboxes are observation snapshots.
 
 `preview-serve` is a separate explicit process. It consumes preview slots for
 the configured approved accounts and invokes the existing bounded browser-child
@@ -200,9 +220,11 @@ Riyadh date requires an explicit idempotent initial round; missed previous dates
 remain gaps. Restart policies and resource limits belong to the separate worker
 deployment and must preserve all existing monitor services.
 
-The two file/local-child and stored-settings/queue modes preserve the existing
-HTTP preview, source, report, history and permission contracts. Adopting this
-proposal requires review and a fresh source A, reviewed artifact and intent-only
+Direct service, injected test and operator callers retain the local-child
+compatibility seam. The default HTTP router requires stored queue settings so
+the UI receives bounded idempotent previews or an explicit failure. Existing
+report, history and permission contracts are preserved. The approved runtime path still
+requires technical review and a fresh source A, reviewed artifact and intent-only
 B; a previously frozen source/intent identity cannot be reused for its code.
 
 The scheduled slot is a Riyadh timestamp and remains distinct from the actual
@@ -244,9 +266,12 @@ The Mongo concurrency test additionally requires
 service. It refuses other destinations and creates/drops only its uniquely named
 test database. The dedicated GitHub workflow supplies that service and requires
 zero skipped tests. Frontend tests exercise the real page and HTTP client;
-synthetic mobile/desktop captures and PDF rendering are retained outside the
+an actual-Mongo integration fixture exercises the HTTP router with a separate
+worker process and a synthetic browser boundary, including owner isolation,
+worker restart, unavailable-worker expiry and stale-configuration fencing.
+Synthetic mobile/desktop captures and PDF rendering are retained outside the
 public tree. Fresh results and any environment limitations are recorded in
-`docs/operations/COMPETITOR-OBSERVATORY-2673/STATUS.json`, #2673 and draft #2674.
+`docs/operations/COMPETITOR-OBSERVATORY-2673/STATUS.json`, #2673 and draft #2684.
 
 Private source acceptance uses `scripts/competitor_observatory_probe.py` with
 the external config/output directory. A successful preview does **not** prove

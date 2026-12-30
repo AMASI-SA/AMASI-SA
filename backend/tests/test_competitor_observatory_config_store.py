@@ -44,18 +44,20 @@ async def test_publish_load_and_fingerprint_have_one_canonical_private_subset(db
     config_before = deepcopy(config)
     result = await publish_runtime_configuration(db, "owner-a", config)
     loaded = await load_runtime_configuration(db, "owner-a")
-    assert result == {"version": 1, "configuration_sha256": configuration_fingerprint(config)}
+    assert result == {"version": 1, "configuration_sha256": loaded["_runtime_config_sha256"]}
     assert loaded["_runtime_config_sha256"] == result["configuration_sha256"]
     assert loaded["preview_transport"] == "mongo_queue"
-    assert loaded["profiles"][0]["selectors"] == {k: v for k, v in profile["selectors"].items() if k != "token"}
+    execution_fields = {"selectors", "browser_channel", "max_retained_cards", "max_seconds", "max_batches",
+                        "max_products", "max_requests", "batch_timeout_seconds", "load_images"}
+    assert not execution_fields & loaded["profiles"][0].keys()
     assert loaded["profiles"][0]["sources"] == profile["sources"]
-    assert configuration_fingerprint(loaded) == configuration_fingerprint(config)
+    assert loaded["_worker_config_sha256"] == configuration_fingerprint(config)
     assert config == config_before
     raw = json.dumps(await db[SETTINGS].find_one({"user_id": "owner-a"}), default=str)
     assert all(value not in raw for value in ("synthetic-credential", "synthetic-password", "synthetic-token", "/private/", "user_ids"))
     assert await load_runtime_configuration(db, "owner-b") is None
-    loaded["profiles"][0]["selectors"]["card"] = "changed in memory"
-    assert (await load_runtime_configuration(db, "owner-a"))["profiles"][0]["selectors"]["card"] == ".product"
+    loaded["profiles"][0]["list_paths"].append("/changed-in-memory")
+    assert "/changed-in-memory" not in (await load_runtime_configuration(db, "owner-a"))["profiles"][0]["list_paths"]
 
 
 @pytest.mark.asyncio
@@ -87,11 +89,11 @@ async def test_corrupt_or_noncanonical_documents_fail_closed(db, mutation):
 async def test_two_owners_keep_independent_configuration_and_republication(db):
     first = private_config("owner-a", "owner-b")
     second = deepcopy(first)
-    second["profiles"][0]["selectors"]["card"] = ".second-owner"
+    second["profiles"][0]["store_name"] = "Second synthetic owner"
     await publish_runtime_configuration(db, "owner-a", first)
     await publish_runtime_configuration(db, "owner-b", second)
-    assert (await load_runtime_configuration(db, "owner-a"))["profiles"][0]["selectors"]["card"] == ".product"
-    assert (await load_runtime_configuration(db, "owner-b"))["profiles"][0]["selectors"]["card"] == ".second-owner"
+    assert (await load_runtime_configuration(db, "owner-a"))["profiles"][0]["store_name"] == "Synthetic store"
+    assert (await load_runtime_configuration(db, "owner-b"))["profiles"][0]["store_name"] == "Second synthetic owner"
     first["schedule_times"] = []
     await publish_runtime_configuration(db, "owner-a", first)
     assert (await load_runtime_configuration(db, "owner-a"))["schedule_times"] == []
@@ -125,6 +127,21 @@ def test_fingerprint_is_deterministic_bounded_and_covers_all_runtime_public_fiel
     assert configuration_fingerprint(changed) != expected
     with pytest.raises(ValueError, match="^observatory_runtime_configuration_invalid$"):
         configuration_fingerprint({**config, "profiles": [{**config["profiles"][0], "store_name": "x" * 256_001}]})
+
+
+@pytest.mark.asyncio
+async def test_execution_change_updates_authoritative_revision_without_exposing_execution_fields(db):
+    config = private_config()
+    await publish_runtime_configuration(db, "owner-a", config)
+    before = await load_runtime_configuration(db, "owner-a")
+    config["profiles"][0]["selectors"]["card"] = ".new-private-selector"
+    await publish_runtime_configuration(db, "owner-a", config)
+    after = await load_runtime_configuration(db, "owner-a")
+    assert before["profiles"] == after["profiles"]
+    assert before["_web_policy_sha256"] == after["_web_policy_sha256"]
+    assert before["_worker_config_sha256"] != after["_worker_config_sha256"]
+    assert before["_runtime_config_sha256"] != after["_runtime_config_sha256"]
+    assert ".new-private-selector" not in json.dumps(await db[SETTINGS].find_one({"user_id": "owner-a"}))
 
 
 def test_imports_have_no_database_or_browser_side_effects():

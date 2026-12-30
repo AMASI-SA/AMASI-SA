@@ -22,9 +22,10 @@ _PREVIEW_SLOTS = asyncio.Semaphore(2)
 
 
 class PreviewWorkerError(RuntimeError):
-    def __init__(self, code):
+    def __init__(self, code, status_code=503):
         super().__init__(code)
         self.code = code
+        self.status_code = status_code
 
 
 def _preview_profile(url, config):

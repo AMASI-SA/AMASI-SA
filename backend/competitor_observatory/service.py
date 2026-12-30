@@ -122,7 +122,7 @@ class ObservatoryService:
                 "configuration_error": self.configuration_error,
                 "schedule": {**settings, "next_run_at": next_slot(self.config, _now())}}
 
-    async def preview(self, user_id, url):
+    async def preview(self, user_id, url, *, request_key=None):
         self._require_configuration()
         _tenant(user_id)
         if not isinstance(url, str) or len(url) > 2048:
@@ -133,13 +133,15 @@ class ObservatoryService:
             if self._preview_queue is None:
                 from .preview_queue import PreviewQueue
                 self._preview_queue = PreviewQueue(self.db)
-            return await self._preview_queue.preview(user_id, url, self.config)
+            if request_key is None:
+                return await self._preview_queue.preview(user_id, url, self.config)
+            return await self._preview_queue.preview(user_id, url, self.config, request_key=request_key)
         else:
             from .preview import preview_in_worker
             previewer = preview_in_worker
         return await previewer(url, self.config)
 
-    async def save_source(self, user_id, payload, source_id=None):
+    async def save_source(self, user_id, payload, source_id=None, *, preview_request_key=None):
         await self.initialize()
         _tenant(user_id)
         if not isinstance(payload, dict):
@@ -154,7 +156,8 @@ class ObservatoryService:
             await self.db[SOURCES].update_one({"_id": old["_id"], "user_id": user_id},
                 {"$set": {"active": active, "updated_at": _stamp()}, "$inc": {"revision": 1}})
             return _clean(await self._source(user_id, source_id))
-        preview = await self.preview(user_id, requested_url)
+        preview = (await self.preview(user_id, requested_url) if preview_request_key is None else
+                   await self.preview(user_id, requested_url, request_key=preview_request_key))
         if preview.get("supported") is not True:
             raise ObservatoryError("unsupported_source", 422)
         if preview.get("sort_verified") is not True or preview.get("sort") != "best_selling":
