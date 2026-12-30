@@ -9,7 +9,7 @@
     "9daedc63ae8f112c5884a1b3140ab7c031259ce2",
     "37b02fd5abe635136506a219dcca1439600309de"
   ],
-  "state": "2659 merged on production branch with exact reviewed B tree; stock owner original verify3/inactive accepted and fresh App guard inactive/tracked clean; preparing actual adapter rehearsal before own lease",
+  "state": "2659 merged; actual host adapter/frontend/package verification succeeded with matching intent/runtime and inactive guard; staging exact App source and preserved outputs next",
   "scope": "Resolve option-level free-form customization services, confirmed-abort assignment rejection and authoritative empty original snapshots; preserve all2657 stock logic",
   "changed_files": [
     ".github/workflows/review-completion-resumable.yml",
@@ -66,7 +66,7 @@
   "intent_B": "85903976294d319d227a9eafc2c80515113f3744",
   "candidate_runtime_release_id": "rg5-22e92b01dc5f8d8e30638faef9cfd9e6e5869251a2a5677f86e9630df5c9eae8",
   "production_changed_by_this_task": true,
-  "own_shared_app_mutations": false,
+  "own_shared_app_mutations": true,
   "own_release_lease_or_deployment_started": false,
   "production_assignment_verified": false,
   "task_complete": false,
@@ -77,7 +77,7 @@
     "Own prepare actor preparation-2659-01a2c293-d947-7623-ba08-5d165d982a4c, fresh prepublish, one publish, newer explicit platform success and original verify3/inactive",
     "Original native stored same-file request resume; verify actual receipt/quantity/Nabil, then explicit financial preparation window handoff up to90minutes"
   ],
-  "updated_at": "2026-12-30T00:15:47.952Z",
+  "updated_at": "2026-12-30T00:23:13.479Z",
   "status_only": true,
   "deployment_forbidden": true,
   "source_branch": "codex/preparation-service-release-r4-20261230",
@@ -318,7 +318,27 @@
     "helper_readback_verified": true,
     "helper_syntax_verified": true,
     "evidence_directory": "/app/.release-preserved/PREPARATION-2659-R4-5833fe67",
-    "execution_started": false,
-    "no_lease_during_rehearsal": true
+    "execution_started": true,
+    "no_lease_during_rehearsal": true,
+    "pid": 16213,
+    "success": true,
+    "adapter_exit": 0,
+    "completed_at": "2026-12-30T00:19:38.631046+00:00",
+    "rehearsal_repo": "/tmp/preparation-2659-r4-arqg5e2o/repo",
+    "guard_after_active": false,
+    "actual_helper_sha256": "b068b0348284dbc640bd0f9eae13ee9bf9f27242a294b16baef12dfba261d637",
+    "adapter_log_sha256": "b912c6cb928b477eb293a5c9ee2901c1fb6ced437775aa7b70e39af149b6ec13",
+    "source_A": "e18c95340e02b2960cb4c3b8a00376388c57b311",
+    "deployment_M": "5833fe673de4bb2f9c1fffe4e81664650e424f7e",
+    "runtime": "rg5-22e92b01dc5f8d8e30638faef9cfd9e6e5869251a2a5677f86e9630df5c9eae8"
+  },
+  "shared_app_tracked_source_advanced": false,
+  "host_staging_helper": {
+    "commit": "25c46f0029c2b4c3c933980c6068c13c31de015d",
+    "blob": "c14da4503d48ae2d2902819cbe3e6e5138335232",
+    "path": "docs/operations/PREPARATION-FREEFORM-SERVICE-RECOVERY-20261229/host-stage-r4.py",
+    "readback_verified": true,
+    "syntax_verified": true,
+    "executed": false
   }
 }
