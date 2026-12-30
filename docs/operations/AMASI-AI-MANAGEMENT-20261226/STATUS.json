@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "NATIVE11F_FIRST_ORIGINAL_EXECUTION_PASS_GOOGLE_SELECTOR_CHILD_REVIEWED_FEE_INDEX_PENDING_PEER_AND_CI",
+  "status": "GOOGLE0CC_ORIGINAL_CI_PASS_FEE7E_SOURCE_AND_WORKFLOW_REVIEWED_READY_FOR_FIRST_CI",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
@@ -100,7 +100,7 @@
       ]
     },
     "release": {
-      "state": "NATIVE11F_FIRST_ORIGINAL_EXECUTION_PASS_GOOGLE_SELECTOR_CHILD_REVIEWED_FEE_INDEX_PENDING_PEER_AND_CI",
+      "state": "GOOGLE0CC_ORIGINAL_CI_PASS_FEE7E_SOURCE_AND_WORKFLOW_REVIEWED_READY_FOR_FIRST_CI",
       "open": [
         "Financial2660 original first CI running; priority G47 success reported, full original acceptance pending. Shared production window awaits official2657 inactive then2659/Qoyod handoff; no new financial publication authorization.",
         "Future separate R2/R4/R6 recipe02 held for explicit R6 optimize refusal; all six functional candidates remain frozen. Source/SDK/native NOT_RUN for that future subject.",
@@ -143,7 +143,7 @@
     "Current2662 publishing under paid-ready-2662; wait original explicitSucceeded/verify3/inactive and Nabil native assignment/Qoyod handoff before Root Host window.",
     "23 inventory values remain financially_pending and actual budget/financial completeness unproved. Preserve R246 and independent Meta fixes; no estimate-to-cost promotion or ad/worker activation."
   ],
-  "next_safe_action": "Normally fast-forward Google diagnostic d582 to Root-reviewed selector-only0cc and collect its first original CI without rerunningd582. Review the two-runtime/three-test fee-index candidate and minimal existing-workflow recipe before any first diagnostic CI. Keep financial B039 frozen; prepare a fresh A/B only after concrete shared release/Host availability and final current Main reconciliation. Contact other user-owned chats only for a necessary technical dependency or actual release collision.",
+  "next_safe_action": "Normally push the independent reviewed fee7e branch for its first literal-head diagnostic CI, retain originals and resolve any failure without a rerun. Build the next financial A/B from current Main after fee results, preserving current stock and frontend dependency changes plus the reviewed financial13. Git/CI preparation does not wait for Code; fresh inactive guard and actual rehearsal are required before Host actions. Other user-owned chat messages remain limited to necessary technical dependencies or real release collisions.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2607",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "98d7bfc2f300619d0a0b743f4ac3f769f0694ae5",
@@ -306,7 +306,7 @@
     "v5_release_readiness": "BLOCKED WIP lineage contains inherited intent merge; final source A requires a clean reviewed lineage from current production with task delta excluding inherited intent",
     "dashboard_runtime_gate": "FAILURE historical JSON metadata mismatch; baseline under independent verification; no golden update or gate waiver"
   },
-  "current_checkpoint": "NATIVE11F_FIRST_ORIGINAL_EXECUTION_PASS_GOOGLE_SELECTOR_CHILD_REVIEWED_FEE_INDEX_PENDING_PEER_AND_CI",
+  "current_checkpoint": "GOOGLE0CC_ORIGINAL_CI_PASS_FEE7E_SOURCE_AND_WORKFLOW_REVIEWED_READY_FOR_FIRST_CI",
   "production_git_update_observed": {
     "head": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
     "preserve_changes": [
@@ -9812,7 +9812,7 @@
     "independent_actual_peer_sha256": "e5f1f668b234df63dc1a51c0ac58fe6938c0cde99ab20f34fe35e09be3040ff7",
     "actual_acceptance": "CURRENT-B3B593-RELEASE/MAIN-STAGING/COLD-RELOCATION-INPUTS/RELOCATION-ACTUAL-ACCEPTANCE-01.json"
   },
-  "state": "NATIVE11F_FIRST_ORIGINAL_EXECUTION_PASS_GOOGLE_SELECTOR_CHILD_REVIEWED_FEE_INDEX_PENDING_PEER_AND_CI",
+  "state": "GOOGLE0CC_ORIGINAL_CI_PASS_FEE7E_SOURCE_AND_WORKFLOW_REVIEWED_READY_FOR_FIRST_CI",
   "current_production_baseline": {
     "observed_Git_head": "3af65660a1fa9bc661d9b30ac461675c730c4de5",
     "financial_source_base": "8657995ec31d4a88ffa5ecc6c1547c5a2611be5d",
@@ -9830,7 +9830,7 @@
     "publication_authority": false,
     "CI_state": "30_ORIGINAL_WORKFLOW_SUCCESS_QUALIFIED"
   },
-  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-57.json",
+  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-58.json",
   "pinned_J6_static_input_acceptance": "FINANCIAL-RECONCILIATION/J6-INPUT-ACCEPTANCE-01.json",
   "historical_current_checkpoint_before_f166_success": "QUALIFIED_CURRENT_B_NATIVE_REHEARSAL_ACCEPTED_OWNER_PUBLICATION_APPROVAL_PENDING",
   "current_followups_source": {
@@ -10153,5 +10153,67 @@
     "instruction": "الان اشتغل عملك وباقي المحادثات توقف عن التواصل معها اذا لم يكن هناك حاجه",
     "applied": "Focus on implementation/testing. Stop routine coordination messages and foreign-chat polling. Five existing destinations only when necessary for a concrete technical dependency or real deployment conflict. Internal coding agents continue authorized work.",
     "new_other_user_chat_message_after_instruction": false
+  },
+  "current_Google_execution": {
+    "head": "0cc12c76d71ed4053c8fe87197666b58a99da3fa",
+    "run": 52761046665,
+    "attempt": 1,
+    "event": "push",
+    "jobs_success": 2,
+    "backend_parents_pass": 1905,
+    "backend_FES": [
+      0,
+      0,
+      0
+    ],
+    "new_backend_contract_cases": 50,
+    "frontend_suites_pass": 35,
+    "frontend_assertions_pass": 787,
+    "frontend_failed_pending_todo_runtimeerrors": 0,
+    "four_unknown_budget_editor_cases": "All complete tests passed, including editor/prepare disabled and noPOST after corrected realbutton click.",
+    "build": "Original frontendstep8 success, governedNode22.23.2/Yarn1.22.22 to Vite8.2.6/7888modules; original config/CSS/chunk warnings retained.",
+    "Root_independent_data_acceptance": "Read complete report and reopened both originalZIP/CRC/backendXML/JestJSON, checked1905/787/35 and4exactunknowncases. No d582 result transfer.",
+    "limits": "TaskCI only, standalone syntheticMongo/fakeprovider; generated build/package bytes, actualHost/Emergent/production proof are not supplied.",
+    "old_d582_failure_retained": 52752726903
+  },
+  "current_fee_CI_source": {
+    "head": "7e99a0fc77a32353364ae7342a2702ab3677beb7",
+    "sole_parent": "039ded9c74c3256708c93bb2397aef7e2cea0659",
+    "tree": "61ec288318f571a9316406ae9edb9b69b42d8f15",
+    "backend": "8eef587e7e5338f4b2be39abb69e27679a609ad0",
+    "branch": "codex/amasi-native-charge-issue-index-ci-20261230",
+    "whole_records": 7729,
+    "changed_paths": 6,
+    "other_B_records_exact": 7723,
+    "runtime_files": 2,
+    "test_modules": 3,
+    "workflow_files": 1,
+    "inherited_intent_unchanged": true,
+    "inherited_intent_describes_diagnostic_changes": false,
+    "pushed": false,
+    "CI_started": false
+  },
+  "current_Main_reconciliation": {
+    "Main": "dd4b5aca084ed99187708b92b8839b83a5753ad3",
+    "incoming_paths": [
+      "backend/stock_order_files.py",
+      "backend/tests/test_stock_order_files.py",
+      "frontend/package.json",
+      "frontend/scripts/verify-operational-dependency-compat.cjs",
+      "frontend/yarn.lock",
+      "release/release-intent-v5.json"
+    ],
+    "financial13_overlap": [],
+    "fee5_B_current_exact": {
+      "backend/dashboard_operational_statement_fees.py": true,
+      "backend/operational_order_charge_export.py": true,
+      "backend/tests/test_dashboard_operational_statement_fees.py": true,
+      "backend/tests/test_dashboard_statement_payment_fees.py": true,
+      "backend/tests/test_operational_order_charge_export.py": true
+    },
+    "AGENTS_unchanged": true,
+    "Root_action": "Fetched Git objects/read-only tree comparison only; no Main/Host change or newfinancialSource yet.",
+    "preserve": "New stock module/test, frontendpackage/compat-script/yarnlock and releaseintent must remain exact until a newly reviewed source/intent pair supersedes the prior identity.",
+    "same_PR_without_rebase": "A future source merge may use oldB plus newMain ancestry while applying reviewed bodies; verify whole source model and freeze a new intent-onlyB. No retag/squash/rebase of prior A/B."
   }
 }

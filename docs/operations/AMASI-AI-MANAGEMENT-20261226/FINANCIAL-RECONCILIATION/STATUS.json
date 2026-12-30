@@ -1,5 +1,5 @@
 {
-  "state": "NATIVE11F_FIRST_ORIGINAL_EXECUTION_PASS_GOOGLE_SELECTOR_CHILD_REVIEWED_FEE_INDEX_PENDING_PEER_AND_CI",
+  "state": "GOOGLE0CC_ORIGINAL_CI_PASS_FEE7E_SOURCE_AND_WORKFLOW_REVIEWED_READY_FOR_FIRST_CI",
   "checkpoint_record": "CHECKPOINT-43.json",
   "historical_financial_source": "e738f0fed439050f85750f76e559ddfb2b699ee1",
   "historical_source_base": "b9bfa7fe59b3aef714523aa34c76eb2811aac19a",
@@ -35,10 +35,10 @@
     "source": "f166a1adb13d8ae2c99cf3ce4be5342a8fe95266",
     "no_release_authority": true
   },
-  "next_safe_action": "Normally fast-forward Google diagnostic d582 to Root-reviewed selector-only0cc and collect its first original CI without rerunningd582. Review the two-runtime/three-test fee-index candidate and minimal existing-workflow recipe before any first diagnostic CI. Keep financial B039 frozen; prepare a fresh A/B only after concrete shared release/Host availability and final current Main reconciliation. Contact other user-owned chats only for a necessary technical dependency or actual release collision.",
+  "next_safe_action": "Normally push the independent reviewed fee7e branch for its first literal-head diagnostic CI, retain originals and resolve any failure without a rerun. Build the next financial A/B from current Main after fee results, preserving current stock and frontend dependency changes plus the reviewed financial13. Git/CI preparation does not wait for Code; fresh inactive guard and actual rehearsal are required before Host actions. Other user-owned chat messages remain limited to necessary technical dependencies or real release collisions.",
   "production_changed": false,
   "pinned_J6_static_input_acceptance": "FINANCIAL-RECONCILIATION/J6-INPUT-ACCEPTANCE-01.json",
-  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-57.json",
+  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-58.json",
   "current_financial_Source": {
     "source_A": "12a27ff828a1a18f807b3543d8f7135409ae1182",
     "source_tree": "677f6afc4d9292456e4abcb1b2da17b6bdc57233",
@@ -750,5 +750,57 @@
     "current_live_subbranch": "Still unproved; no promise this fixes every capacity family or proves cost/liability.",
     "financial_B_changed": false
   },
-  "financial_base_still_current": false
+  "financial_base_still_current": false,
+  "fee_first_CI_source": {
+    "head": "7e99a0fc77a32353364ae7342a2702ab3677beb7",
+    "sole_parent": "039ded9c74c3256708c93bb2397aef7e2cea0659",
+    "tree": "61ec288318f571a9316406ae9edb9b69b42d8f15",
+    "backend": "8eef587e7e5338f4b2be39abb69e27679a609ad0",
+    "branch": "codex/amasi-native-charge-issue-index-ci-20261230",
+    "whole_records": 7729,
+    "changed_paths": 6,
+    "other_B_records_exact": 7723,
+    "runtime_files": 2,
+    "test_modules": 3,
+    "workflow_files": 1,
+    "inherited_intent_unchanged": true,
+    "inherited_intent_describes_diagnostic_changes": false,
+    "pushed": false,
+    "CI_started": false
+  },
+  "fee_review": {
+    "runtime_peer": "Qualified static PASS for current exporter opt-in, not unsupported directcaller equivalence. Scan+actualQ+fallback charged at same1m, sameCPU1.5s/events/pages/binding/recovery; no new query/provider/write.",
+    "important_qualifications": "Constructor can precede source/owner rejection on direct new opt-in calls; actual exporter already binds capture/source and requires validengine/list. Unsupported directshape reason order not universally identical. Localset not a hardheap/time or whole-reducer linearity guarantee.",
+    "actual_object_and_CI_peer": "Full7729tree,6mods/7723others, exactfivecode+workflow9301; inheritedintent and history unchanged. ExistingPR/dispatch,34mainselectors, nativeRS/deps/cleanup preserved; missingfee2+providerconsumer once, pipefail/alwaysartifact.",
+    "Root_CI_review": "Read full workflow and reports, no targetrun; no R2preflight overlay.",
+    "prospective_cases": 24,
+    "executed": "NOT_RUN",
+    "pushed": false,
+    "PR_or_release": false,
+    "inherited_intent_is_deployable_for_fee_changes": false,
+    "current_live_cause": "Still unproved from recordedstatus; no actualcost/liability/remainingbudget completeness claim."
+  },
+  "current_Main_reconciliation": {
+    "Main": "dd4b5aca084ed99187708b92b8839b83a5753ad3",
+    "incoming_paths": [
+      "backend/stock_order_files.py",
+      "backend/tests/test_stock_order_files.py",
+      "frontend/package.json",
+      "frontend/scripts/verify-operational-dependency-compat.cjs",
+      "frontend/yarn.lock",
+      "release/release-intent-v5.json"
+    ],
+    "financial13_overlap": [],
+    "fee5_B_current_exact": {
+      "backend/dashboard_operational_statement_fees.py": true,
+      "backend/operational_order_charge_export.py": true,
+      "backend/tests/test_dashboard_operational_statement_fees.py": true,
+      "backend/tests/test_dashboard_statement_payment_fees.py": true,
+      "backend/tests/test_operational_order_charge_export.py": true
+    },
+    "AGENTS_unchanged": true,
+    "Root_action": "Fetched Git objects/read-only tree comparison only; no Main/Host change or newfinancialSource yet.",
+    "preserve": "New stock module/test, frontendpackage/compat-script/yarnlock and releaseintent must remain exact until a newly reviewed source/intent pair supersedes the prior identity.",
+    "same_PR_without_rebase": "A future source merge may use oldB plus newMain ancestry while applying reviewed bodies; verify whole source model and freeze a new intent-onlyB. No retag/squash/rebase of prior A/B."
+  }
 }

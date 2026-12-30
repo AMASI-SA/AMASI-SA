@@ -1,0 +1,127 @@
+{
+  "state": "GOOGLE0CC_ORIGINAL_CI_PASS_FEE7E_SOURCE_AND_WORKFLOW_REVIEWED_READY_FOR_FIRST_CI",
+  "recorded_utc": "2026-12-30T13:55:45.392153+00:00",
+  "parent_Root_checkpoint": "6145a6328ff3fea5421193660f3ee0fc80824a16",
+  "fresh_production_origin": "dd4b5aca084ed99187708b92b8839b83a5753ad3",
+  "Google_current_execution": {
+    "head": "0cc12c76d71ed4053c8fe87197666b58a99da3fa",
+    "run": 52761046665,
+    "attempt": 1,
+    "event": "push",
+    "jobs_success": 2,
+    "backend_parents_pass": 1905,
+    "backend_FES": [
+      0,
+      0,
+      0
+    ],
+    "new_backend_contract_cases": 50,
+    "frontend_suites_pass": 35,
+    "frontend_assertions_pass": 787,
+    "frontend_failed_pending_todo_runtimeerrors": 0,
+    "four_unknown_budget_editor_cases": "All complete tests passed, including editor/prepare disabled and noPOST after corrected realbutton click.",
+    "build": "Original frontendstep8 success, governedNode22.23.2/Yarn1.22.22 to Vite8.2.6/7888modules; original config/CSS/chunk warnings retained.",
+    "Root_independent_data_acceptance": "Read complete report and reopened both originalZIP/CRC/backendXML/JestJSON, checked1905/787/35 and4exactunknowncases. No d582 result transfer.",
+    "limits": "TaskCI only, standalone syntheticMongo/fakeprovider; generated build/package bytes, actualHost/Emergent/production proof are not supplied.",
+    "old_d582_failure_retained": 52752726903
+  },
+  "fee_first_CI_source": {
+    "head": "7e99a0fc77a32353364ae7342a2702ab3677beb7",
+    "sole_parent": "039ded9c74c3256708c93bb2397aef7e2cea0659",
+    "tree": "61ec288318f571a9316406ae9edb9b69b42d8f15",
+    "backend": "8eef587e7e5338f4b2be39abb69e27679a609ad0",
+    "branch": "codex/amasi-native-charge-issue-index-ci-20261230",
+    "whole_records": 7729,
+    "changed_paths": 6,
+    "other_B_records_exact": 7723,
+    "runtime_files": 2,
+    "test_modules": 3,
+    "workflow_files": 1,
+    "inherited_intent_unchanged": true,
+    "inherited_intent_describes_diagnostic_changes": false,
+    "pushed": false,
+    "CI_started": false
+  },
+  "fee_review": {
+    "runtime_peer": "Qualified static PASS for current exporter opt-in, not unsupported directcaller equivalence. Scan+actualQ+fallback charged at same1m, sameCPU1.5s/events/pages/binding/recovery; no new query/provider/write.",
+    "important_qualifications": "Constructor can precede source/owner rejection on direct new opt-in calls; actual exporter already binds capture/source and requires validengine/list. Unsupported directshape reason order not universally identical. Localset not a hardheap/time or whole-reducer linearity guarantee.",
+    "actual_object_and_CI_peer": "Full7729tree,6mods/7723others, exactfivecode+workflow9301; inheritedintent and history unchanged. ExistingPR/dispatch,34mainselectors, nativeRS/deps/cleanup preserved; missingfee2+providerconsumer once, pipefail/alwaysartifact.",
+    "Root_CI_review": "Read full workflow and reports, no targetrun; no R2preflight overlay.",
+    "prospective_cases": 24,
+    "executed": "NOT_RUN",
+    "pushed": false,
+    "PR_or_release": false,
+    "inherited_intent_is_deployable_for_fee_changes": false,
+    "current_live_cause": "Still unproved from recordedstatus; no actualcost/liability/remainingbudget completeness claim."
+  },
+  "current_Main_reconciliation": {
+    "Main": "dd4b5aca084ed99187708b92b8839b83a5753ad3",
+    "incoming_paths": [
+      "backend/stock_order_files.py",
+      "backend/tests/test_stock_order_files.py",
+      "frontend/package.json",
+      "frontend/scripts/verify-operational-dependency-compat.cjs",
+      "frontend/yarn.lock",
+      "release/release-intent-v5.json"
+    ],
+    "financial13_overlap": [],
+    "fee5_B_current_exact": {
+      "backend/dashboard_operational_statement_fees.py": true,
+      "backend/operational_order_charge_export.py": true,
+      "backend/tests/test_dashboard_operational_statement_fees.py": true,
+      "backend/tests/test_dashboard_statement_payment_fees.py": true,
+      "backend/tests/test_operational_order_charge_export.py": true
+    },
+    "AGENTS_unchanged": true,
+    "Root_action": "Fetched Git objects/read-only tree comparison only; no Main/Host change or newfinancialSource yet.",
+    "preserve": "New stock module/test, frontendpackage/compat-script/yarnlock and releaseintent must remain exact until a newly reviewed source/intent pair supersedes the prior identity.",
+    "same_PR_without_rebase": "A future source merge may use oldB plus newMain ancestry while applying reviewed bodies; verify whole source model and freeze a new intent-onlyB. No retag/squash/rebase of prior A/B."
+  },
+  "financial_release": {
+    "PR": 2664,
+    "old_B": "039ded9c74c3256708c93bb2397aef7e2cea0659",
+    "Draft_unmerged": true,
+    "old_pair_not_current_Main": true,
+    "next_source_pending_fee_validation": true,
+    "actual_Code_rehearsal": "NOT_RUN; last fresh editor failed as checkpoint56",
+    "fresh_original_guard_status": false,
+    "financial_window_or_lease": false,
+    "separate_publication_authority": false
+  },
+  "communication": "Owner instruction fromcheckpoint57 remains active: implementation/testing first; no routine messages/polling of other user-owned chats. No such message was sent in this milestone.",
+  "reports": {
+    "Google0cc_original": {
+      "D_relative_path": "GOOGLE_0CC_FIRST_ORIGINAL_CI_20261230/r11_port_after_guard/final/REPORT-01.json",
+      "sha256": "32f64a8fa8e3eee1c3a7309ce8520743c7e9b5b8b3233c7cf99643a30fc2d4a5",
+      "raw": "PRIVATE_D_ONLY"
+    },
+    "fee_runtime_independent": {
+      "D_relative_path": "NATIVE_CHARGE_ISSUE_INDEX_INDEPENDENT_REVIEW_20261230/metadata_capture_ff/REPORT-01.json",
+      "sha256": "a96a9e7ec47f73ca1a901d397a58942b8d44f990cc68ee4228eca992f8ae77a6",
+      "raw": "PRIVATE_D_ONLY"
+    },
+    "fee_actual_source_and_CI": {
+      "D_relative_path": "NATIVE_CHARGE_ISSUE_INDEX_INDEPENDENT_REVIEW_20261230/metadata_capture_ff/ACTUAL-OBJECT-01/REPORT-01.json",
+      "sha256": "507325543884b4d4b1cb7e3d8fd3d78e72702fc35705b26ff345f0b2d7e91791",
+      "raw": "PRIVATE_D_ONLY"
+    },
+    "fee_CI_preparation": {
+      "D_relative_path": "NATIVE_CHARGE_ISSUE_INDEX_CI_PREPARATION_20261230/shared_memory/REPORT-01.json",
+      "sha256": "26de5ea851da2bdb096442f3ee724a49eb4809992a077558729e3dcb4a20a9ef",
+      "raw": "PRIVATE_D_ONLY"
+    }
+  },
+  "direct_original_readback": {
+    "file": "CONTINUOUS_RELEASE_COORDINATION_20261229/root/GOOGLE-0CC-DIRECT-ORIGINAL-READBACK-70.json",
+    "sha256": "f801c616ff9bffd0e3989aac595f3d5e10bc0c4e8bcf51f418eb3780186dc1c6"
+  },
+  "previous57": {
+    "HEAD": "6145a6328ff3fea5421193660f3ee0fc80824a16",
+    "record_sha256": "a6e55f301c807be54f0694ed1646b59806d6d88cb5ee1d55d54b569e836fc6a5",
+    "ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8222563793",
+    "exact_remote_record_and_ledger_readback": true
+  },
+  "production_changed_by_Root": false,
+  "Root_Main_Host_lease_publish_business_write": false,
+  "next_safe_action": "Normally push the independent reviewed fee7e branch for its first literal-head diagnostic CI, retain originals and resolve any failure without a rerun. Build the next financial A/B from current Main after fee results, preserving current stock and frontend dependency changes plus the reviewed financial13. Git/CI preparation does not wait for Code; fresh inactive guard and actual rehearsal are required before Host actions. Other user-owned chat messages remain limited to necessary technical dependencies or real release collisions."
+}
