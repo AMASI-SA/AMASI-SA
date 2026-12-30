@@ -1,0 +1,153 @@
+"""Versioned, provider-independent full snapshots for isolated order staging.
+
+There is deliberately no import of orders, stock, Salla, ERP or accounting here.
+Quantities are cumulative evidence, never stock movements. Money may be unknown.
+"""
+from __future__ import annotations
+
+from copy import deepcopy
+from datetime import datetime, timezone
+from decimal import Decimal, InvalidOperation
+from hashlib import sha256
+import json
+
+CONTRACT_VERSION = "mezan.marketplace.staging.v1"
+CHANNELS = ("amazon_sa", "noon_ksa", "trendyol_ksa")
+STATUSES = frozenset({"pending", "confirmed", "partially_shipped", "shipped",
+                      "cancelled", "partially_returned", "returned", "unknown"})
+COUNTERS = ("quantity", "shipped_quantity", "cancelled_quantity", "returned_quantity")
+
+
+class ContractError(ValueError):
+    """A fixed, public error code; never contains an upstream payload."""
+
+
+def text(value, *, optional=False, limit=200):
+    if optional and value is None:
+        return None
+    if not isinstance(value, str) or not value.strip() or len(value) > limit:
+        raise ContractError("invalid_text")
+    if any(ord(char) < 32 for char in value):
+        raise ContractError("invalid_text")
+    return value.strip()
+
+
+def timestamp(value):
+    try:
+        parsed = datetime.fromisoformat(text(value).replace("Z", "+00:00"))
+    except (ValueError, TypeError) as exc:
+        raise ContractError("invalid_timestamp") from exc
+    if parsed.tzinfo is None or parsed.utcoffset() is None:
+        raise ContractError("timezone_required")
+    return parsed.astimezone(timezone.utc).isoformat()
+
+
+def identity(*parts):
+    """Length-safe composite identity; order IDs alone are never a key."""
+    return sha256(json.dumps(parts, ensure_ascii=False, separators=(",", ":")).encode()).hexdigest()
+
+
+def validate_event(value):
+    if not isinstance(value, dict):
+        raise ContractError("invalid_event")
+    result = {key: text(value.get(key)) for key in (
+        "channel", "seller_id", "external_order_id", "event_id")}
+    if result["channel"] not in CHANNELS:
+        raise ContractError("unsupported_channel")
+    result["occurred_at"] = timestamp(value.get("occurred_at"))
+    result["status"] = value.get("status", "unknown")
+    if result["status"] not in STATUSES:
+        raise ContractError("invalid_status")
+    # This contract is deliberately Saudi-only. Unknown currency is not SAR.
+    if value.get("currency") != "SAR":
+        raise ContractError("saudi_currency_unproven")
+    result["currency"] = "SAR"
+    result["fulfillment"] = value.get("fulfillment", "unknown")
+    if result["fulfillment"] not in {"merchant", "platform", "unknown"}:
+        raise ContractError("invalid_fulfillment")
+    lines = value.get("lines")
+    if not isinstance(lines, list) or not 1 <= len(lines) <= 100:
+        raise ContractError("invalid_lines")
+    result["lines"] = []
+    seen = set()
+    for source in lines:
+        if not isinstance(source, dict):
+            raise ContractError("invalid_line")
+        line = {key: text(source.get(key)) for key in ("external_line_id", "seller_sku", "title")}
+        if line["external_line_id"] in seen:
+            raise ContractError("duplicate_line")
+        seen.add(line["external_line_id"])
+        line.update({key: text(source.get(key), optional=True) for key in ("variant_id", "listing_id")})
+        for key in COUNTERS:
+            count = source.get(key)
+            if type(count) is not int or count < (1 if key == "quantity" else 0) or count > 100000:
+                raise ContractError("invalid_quantity")
+            line[key] = count
+        if (line["shipped_quantity"] + line["cancelled_quantity"] > line["quantity"]
+                or line["returned_quantity"] > line["shipped_quantity"]):
+            raise ContractError("inconsistent_quantities")
+        amount = source.get("unit_price")
+        if amount is not None:
+            if not isinstance(amount, str) or len(amount) > 30:
+                raise ContractError("invalid_money")
+            try:
+                decimal = Decimal(amount)
+            except InvalidOperation as exc:
+                raise ContractError("invalid_money") from exc
+            if not decimal.is_finite() or decimal < 0 or decimal.as_tuple().exponent < -2:
+                raise ContractError("invalid_money")
+            amount = format(decimal, ".2f")
+        line["unit_price"] = amount
+        options = source.get("options", [])
+        if not isinstance(options, list) or len(options) > 20:
+            raise ContractError("invalid_options")
+        if any(not isinstance(option, dict) for option in options):
+            raise ContractError("invalid_options")
+        line["options"] = [{key: text(option.get(key)) for key in ("name", "value")} for option in options]
+        result["lines"].append(line)
+    result["lines"].sort(key=lambda line: line["external_line_id"])
+    if result["status"] == "cancelled" and any(
+        line["quantity"] != line["cancelled_quantity"] + line["shipped_quantity"]
+        for line in result["lines"]
+    ):
+        raise ContractError("cancellation_quantity_unproven")
+    return result
+
+
+def reduce_event(previous, raw_event):
+    """Return (snapshot, outcome). The repository applies this with a CAS.
+
+    Events describe complete order snapshots, not increments. An ignored event
+    cannot reopen a cancellation or decrease any cumulative line evidence.
+    """
+    event = validate_event(raw_event)
+    if previous is None:
+        return {**event, "contract_version": CONTRACT_VERSION, "synthetic": True}, "inserted"
+    for key in ("channel", "seller_id", "external_order_id", "currency", "fulfillment"):
+        if previous[key] != event[key]:
+            raise ContractError("identity_conflict")
+    if previous["event_id"] == event["event_id"]:
+        if all(previous[key] == event[key] for key in event):
+            return deepcopy(previous), "duplicate"
+        raise ContractError("event_identity_conflict")
+    if event["occurred_at"] < previous["occurred_at"]:
+        return deepcopy(previous), "stale"
+    if previous["status"] in {"cancelled", "returned"}:
+        return deepcopy(previous), "terminal"
+    old_lines = {line["external_line_id"]: line for line in previous["lines"]}
+    if set(old_lines) != {line["external_line_id"] for line in event["lines"]}:
+        raise ContractError("incomplete_snapshot")
+    for line in event["lines"]:
+        old = old_lines[line["external_line_id"]]
+        if any(old[key] != line[key] for key in ("seller_sku", "variant_id", "listing_id", "quantity")):
+            raise ContractError("line_identity_conflict")
+        if any(line[key] < old[key] for key in COUNTERS[1:]):
+            return deepcopy(previous), "regressive"
+    if event["occurred_at"] == previous["occurred_at"]:
+        if event["status"] != "cancelled":
+            return deepcopy(previous), "conflicting_timestamp"
+    if previous["status"] == "shipped" and event["status"] not in {"shipped", "partially_returned", "returned"}:
+        return deepcopy(previous), "regressive"
+    if previous["status"] == "partially_returned" and event["status"] not in {"partially_returned", "returned"}:
+        return deepcopy(previous), "regressive"
+    return {**event, "contract_version": CONTRACT_VERSION, "synthetic": True}, "updated"
