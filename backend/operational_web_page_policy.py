@@ -52,7 +52,8 @@ OPERATIONAL_OWNER_REVIEW_PAGES = (
      "api_paths": ("/provider-history-reviews", "/provider-history-reviews/approve")},
 )
 _OWNER_REVIEW_API_PATHS = frozenset(path for page in OPERATIONAL_OWNER_REVIEW_PAGES for path in page["api_paths"])
-_OWNER_EVIDENCE_API_PATHS = frozenset({'/driver-delivery-adoptions/preview', '/driver-delivery-adoptions/confirm'})
+_OWNER_EVIDENCE_API_PATHS = frozenset({'/driver-delivery-adoptions/preview', '/driver-delivery-adoptions/confirm',
+    '/cancelled-delivery-reviews/preview', '/cancelled-delivery-reviews/confirm'})
 SCOPE_REPORTS = frozenset({"reports", "specialized", "access"})
 WORKSPACE = frozenset(p["id"] for p in OPERATIONAL_WEB_PAGES if p["id"] != "balances.statements" and p["id"].split(".")[1] not in SCOPE_REPORTS)
 
