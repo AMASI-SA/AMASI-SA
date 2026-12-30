@@ -1,5 +1,46 @@
 # Qoyod prelookup recovery — operational handoff
 
+## CURRENT: fresh scan complete; native Source A validated; intent B pushed
+
+The ONE fresh reconciliation completed17:32:51.529411UTC, with15,534 provider
+rows fetched, zero row errors and a complete snapshot. Its608 unsent entries
+include285 COD and323 known non-COD methods; they are not608 proved-paid orders.
+Non-COD failure categories:257 automatic interruptions,35 HTTP errors,11 unknown
+manual outcomes,11 Salla refresh failures,5 amount mismatches and4 plain rows.
+Three plain rows have prior held jobs. One new plain row had no manual job and
+a never-attempted lock; original native payment check returned ready. Its cached
+amount diagnostic had no items, so it was admitted ONCE through the original
+prepaid single-order UI, whose worker must refresh and validate before writing.
+It is currently running; no new invoice/payment result has been claimed.
+The previously stopped Salla job remains held. Cumulative confirmed results9.
+
+The isolated native Source-A build completed successfully17:35:40.408460UTC.
+Original guard was inactive, clone owned its metadata/objects, fresh Production
+was84ca1ddebde82cb04aa2b4f11d9303d18f052953, A1773c09ad309a419bccd38971ca4d4908485f438.
+Original pinned clean A/B build, verification, freeze and candidate loader all
+passed. Native intent SHA256 exactly matches the retained CI candidate:
+5110463232582f88f4e87f54f893f509ca01a67295facc5d684c0b6ccde75033;
+RG rg5-968d1fb4529a1c39647d7b91c2a15cc30dd8f0883a884b8238c5989f2f90b483;
+Frontend tree c16f685b2b534d20c5ca8b657eabc79669860527ce75db06e0f3b7c1a6092f03.
+Original native audit is /app/.release-preserved/QOYOD-WIRE-2675-A1773-1gmox29v;
+native-source-build.log SHA25673fa3ebf60042c2397cfbd5cc874a63cb0c029936d80eabbc971bac1a5d55b99.
+No lease, publish or shared tracked /app edit occurred. The reviewed helper was
+loaded from remote Ops f7b5bf2a2b8e3949d6b4aee6c75380dc18004a6b, SHA256
+62a8b295e43616122ceb2fc4c8fda2d5040a8bfbe7ca8dfed7e3d5109695663e.
+
+Created and pushed intent-only B d7f595cd46064027914a5b1c0397b37dc5cd27a1 to
+codex/qoyod-wire-precision-20261230 / Draft#2675. Its parent is exact A1773;
+the ONLY A-to-B changed path is release/release-intent-v5.json and its Git blob
+has the same5110463 SHA256. Source A is not rewritten. B CI and original native
+ordinary-adapter rehearsal are still outstanding. No new publication approval,
+Main merge, lease or publish. Accepted#2668 does not authorize#2675 publication.
+
+Financial window remains open for the one original manual job and read-only
+review. Preserve Main/tracked /app and foreign releases. Next: read that job's
+durable outcome without resubmission, run the original B adapter in an isolated
+clone after fresh inactive status, collect exact-B CI, and prepare reviewable
+publication evidence before requesting the separate exact-version approval.
+
 ## RESUMED: #2668 accepted; one fresh reconciliation running
 
 The owner explicitly accepted Deployment finished for exact#2668/platform77472a7,
