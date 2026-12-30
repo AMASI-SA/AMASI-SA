@@ -5,7 +5,63 @@ Production changed: **no**. No merge, deployment, synchronization or business wr
 is authorized. Private limited seller-console/read verification has a separate
 owner approval; it does not activate the committed network or channel switches.
 
-## Current PM follow-up — impact proof before further integration
+## Current PM follow-up — overlapping pages and fulfillment previews
+
+PM [8236244927](https://github.com/AMASI-SA/AMASI-SA/pull/2680#issuecomment-8236244927)
+accepted the prior shared-piece/cancellation/restart lab at
+`c27a9c4f330c71ee9539e0aaaaa8fab96825c33d` in isolation only. This batch also
+closes the remaining evidence in
+[8235602282](https://github.com/AMASI-SA/AMASI-SA/pull/2680#issuecomment-8235602282).
+Receipt and exclusive agent scopes are recorded in PR comment 8236315574.
+
+This is a WIP source checkpoint before full integrated verification:
+
+- Journey groups overlapping native snapshots by channel/seller/order/package,
+  normalizes identical snapshots, and quarantines conflicting identity versions.
+  A held request preserves old claims; unknown partial-cancellation evidence
+  cannot release capacity. Summary exposes listed units and gross together,
+  without representing either as stock or settlement. Aggregation is bounded at
+  200 records; native page/HTTP limits remain unchanged. The independent agent
+  reports 69 focused cases, including 13 actual Mongo restart cases, retaining
+  all original28. These are focused evidence, not the final combined result.
+- CI now protects both remaining proposal Mongo identities by exact name, in
+  addition to its three existing races. Root ran the exact gate on the accepted
+  JUnit, then replaced each protected identity while keeping the case count;
+  each substitution failed the intended assertion. The 13 new overlap/restart
+  Mongo identities are protected by name too.
+- New pure fulfillment/settlement modules and fixed synthetic fixtures separate
+  Drop-off, Pickup and platform execution, COD due from collected evidence,
+  and a refund from stock restocking. Explicit effect aliases and one writer
+  avoid counting an invoice/deduction in each of three systems. Root reproduced
+  a same-total/per-line-refund mismatch; its owning agent added RED/GREEN proof
+  comparing each refund amount with its line evidence. Focused contract tests:
+  **99 passed** reported by the owning agent. Independent read-only review ran
+  18 cross-channel and three return-proof checks with no remaining finding;
+  these probes are not added to the durable-test count.
+- Fixed `GET /api/marketplace-hub/fulfillment/preview` requires page read access,
+  rejects body/query controls, and never initializes or mutates storage. Root
+  fresh HTTP/page-grant run: **39 passed /0 skips**, including the existing lab
+  and eight original page-access regressions. First absence proof was an HTTP
+  404; the implemented endpoint passes and all account/business sentinels stay
+  unchanged. Root summary UI regressions: **11 passed /1 suite /0 skips**,
+  including two new RED/GREEN cases. The UI owner reports **98 passed /5
+  affected suites /0 skips**, including 17 new fulfillment cases and an actual
+  fixture-shape comparison. All three agent scopes are frozen. No full combined
+  or exact-head CI claim is made at this checkpoint.
+- [Integration status](INTEGRATION-STATUS.md) records all requested paths and
+  blockers for any future unified release. Remaining real grants, native
+  shipping/finance programs, operating authority, returns acceptance, bank
+  evidence and release approval are not replaced by synthetic examples.
+
+Next: freeze the three exclusive agent scopes, independently inspect the merged
+result, then run complete backend/actual Mongo, frontend and source build,
+followed by the final browser/CI handoff. Account observations remain private;
+grant verification is limited to existing permission panels. No grant/key
+creation, API activation, operational/financial/ad write, `/app`, release intent,
+lease, rehearsal, merge or deployment. Production ref is preserved;
+**Production changed: no.**
+
+## Accepted earlier follow-up — impact proof before further integration
 
 ### Verified integrated source checkpoint
 

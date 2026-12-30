@@ -24,12 +24,16 @@ const HOLD = {
   synthetic_event_metadata_missing: "هوية الحدث ومراجعته الاصطناعية غير مكتملتين.",
   status_semantics_unproven: "معنى حالة المصدر غير مثبت.", canonical_status_required: "حالة المصدر تحتاج إلى مطابقة صريحة.",
   currency_unproven: "عملة الطلب غير مثبتة.", fulfillment_unproven: "جهة التنفيذ غير مثبتة.",
+  native_identity_conflict: "تعارض بين لقطات الصفحات لنفس الطلب؛ تبقى المطالبة السابقة معلّقة.",
+  order_requires_review: "أدلة الطلب تحتاج إلى المراجعة قبل تغيير تخصيصه المقترح.",
 };
 const text = (value, fallback = "غير معروف") => typeof value === "string" && value ? value : fallback;
 const units = (value) => Number.isSafeInteger(value) && value >= 0 ? String(value) : "غير معروف";
 const array = (value) => Array.isArray(value) ? value : [];
 const zeroEffects = (value) => value && Object.keys(EFFECTS).every((key) => value[key] === 0);
 const object = (value) => value !== null && typeof value === "object" && !Array.isArray(value);
+const listedMoney = (value, currency) => currency === "SAR" && typeof value === "string" && /^\d{1,20}\.\d{2}$/.test(value)
+  ? `${value} SAR` : "غير معروف";
 const validJourney = (journey) => object(journey) && Object.hasOwn(CHANNELS, journey.channel)
   && Array.isArray(journey.orders) && journey.orders.every(object) && journey.operational_effect === false;
 function validResult(value) {
@@ -77,6 +81,12 @@ function PoolStep({ name, title, pool }) {
 function ChannelJourney({ journey, testPrefix = "proposal-journey" }) {
   return <article className="proposal-journey" data-testid={`${testPrefix}-${journey.channel}`}>
     <h4>{CHANNELS[journey.channel]}</h4>
+    {object(journey.summary) && <div data-testid={`${testPrefix}-${journey.channel}-summary`}>
+      <p>إجمالي الوحدات المدرجة: {units(journey.summary.units)} · إجمالي المبلغ المدرج: {listedMoney(journey.summary.listed_gross, journey.summary.currency)}</p>
+      <p>السجلات المكررة المستبعدة: {units(journey.summary.duplicate_records)} · الطلبات المعلّقة: {units(journey.summary.held_orders)}</p>
+      {journey.summary.unknown_orders > 0 && <p>الجزء المثبت فقط: {units(journey.summary.known_units_subtotal)} وحدة · {listedMoney(journey.summary.known_listed_gross_subtotal, journey.summary.currency)}</p>}
+      <p className="proposal-lab-muted">هذا ملخص الكمية والسعر المدرجين بعد إزالة التكرار؛ لا يمثل رصيدًا أو تسوية.</p>
+    </div>}
     {journey.orders.length === 0 && <p>لا توجد سطور رحلة معروضة لهذه القناة في النتيجة.</p>}
     {journey.orders.map((order, index) => {
       const impact = order.impact || order.impact_preview;

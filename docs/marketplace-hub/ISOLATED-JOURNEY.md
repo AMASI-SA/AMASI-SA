@@ -41,7 +41,7 @@ The result contains per-order lifecycle, matching, hold reasons, impact estimate
 
 ## Native evidence remains visible
 
-Each order in the preparation result returns both its whitelisted, unchanged `native_order` and the separately labelled `effective_order`. That result retains `native_source_version`, `native_read_complete`, `native_gaps` and `native_country_evidence`. A field-source map distinguishes `native`, `synthetic_enrichment` and `synthetic_canonical_status`. The HTTP runner may publish a smaller allowlisted view of this preparation result.
+Each order in the preparation result returns both its whitelisted, value-preserving normalized `native_order` and the separately labelled `effective_order`. That result retains `native_source_version`, `native_read_complete`, `native_gaps` and `native_country_evidence`. A field-source map distinguishes `native`, `synthetic_enrichment`, `synthetic_canonical_status` and the derived `journey_identity_conflict` review flag. The HTTP runner may publish a smaller allowlisted view of this preparation result.
 
 The sample shapes use Saudi country/currency and synthetic identifiers. Noon FBPI order quantity, aggregate status, lifecycle counters, options and unit price are not invented in the provider DTO. Delivered invoice price is not unit price. Trendyol's raw `Created` remains visible; the laboratory records an explicit, consistent `canonical_status="confirmed"` semantic transformation. Unknown fulfillment becomes merchant only in the separately labelled laboratory enrichment. Amazon's native known fulfilled quantities are preserved.
 
@@ -75,7 +75,32 @@ Enrichment is bound to the exact order/package and external line IDs:
 
 This fragment illustrates the first line; the helper supplies the accessory line and remaining laboratory values. Only missing fields may be filled. A conflicting known native value, changed SKU, unknown line ID, ambiguous enrichment or inconsistent canonical status creates a hold. Raw native status is never overwritten in `native_order`.
 
-The laboratory revision is an explicit synthetic sequence. It is not derived from `observed_at`, and Noon's creation timestamp is never treated as an update version. Without explicit synthetic event metadata, no allocator request is emitted. Incomplete lifecycle evidence also prevents a request, even if synthetic metadata exists.
+The laboratory revision is an explicit synthetic sequence. It is not derived from `observed_at`, and Noon's creation timestamp is never treated as an update version. Without explicit synthetic event metadata, no allocator request is emitted. Incomplete lifecycle evidence prevents a matched request. A conflicting native identity with explicit metadata emits an empty-demand `held` request even though its lifecycle requires review; this lets the existing proposal store quarantine an earlier claim without releasing it. A standalone invalid lifecycle keeps the existing behavior of producing no allocator request.
+
+## Overlapping pages and resumable totals
+
+The preparation seam accepts a bounded flattened collection of native page `records`. Its laboratory aggregation limit is **200 raw records**, independently of the unchanged provider/HTTP page limits. Two native pages of 50 can therefore be compared before counting their overlapping orders. A 201st raw record is rejected before aggregation. Enrichment is bounded to the same 200-record laboratory limit. This does not activate pagination or change any live read gate.
+
+The complete identity is channel + seller + external order ID + package ID. Matching order numbers in different seller accounts, channels or packages remain independent. Within that identity, line and option order are normalized and equivalent decimal prices such as `12`, `12.0` and `12.0000` compare equally. An identical repeated external line ID is one line; its quantity is never added to itself. Distinct native values are not rounded into equivalence. Known versus unknown options/counters/money remain different evidence, not complementary fragments to be silently merged.
+
+Identical snapshots become one order/request. Conflicting snapshots create `native_identity_conflict` for that order, retain normalized `native_versions` and `native_evidence`, and leave an independent valid order usable. Deterministic selection of the displayed conflict version makes the held request stable when page order changes. The existing event/revision identity is unchanged. The caller must supply explicit laboratory metadata for a newer held revision; replaying it then uses the proposal store's ordinary durable receipt.
+
+The additive public `summary` contract is:
+
+| Field | Meaning |
+| --- | --- |
+| `order_count`, `duplicate_records` | Unique prepared orders and discarded identical native snapshots |
+| `units` | Total **listed quantity**, or null when any order's quantity/lifecycle/identity is unproved |
+| `listed_gross`, `currency` | Listed quantity × proved unit price, displayed in SAR, or null if any contributing amount/currency is unproved |
+| `known_units_subtotal`, `known_listed_gross_subtotal` | Explicit partial sums from independently proved orders; null if there is no corresponding proved contribution |
+| `unknown_orders` | Orders whose listed units or gross are unproved; mapping-only holds remain separately counted as held |
+| `held_orders` | Orders blocked by identity, lifecycle, option/mapping, context or other hold evidence |
+
+Each order also exposes its own `totals`. An empty record collection leaves totals, subtotals, unknown count and held count null instead of asserting a known zero. Fifty missing prices still produce unknown gross/subtotal; an explicitly proved zero price can produce a known `0.00`. Source `gaps` are retained even when laboratory enrichment permits an inventory proposal.
+
+Listed units differ from open component demand: a partially shipped line of quantity two, one already shipped, and unit price 12 has listed units **2**, gross **24.00**, and open component demand **1**. Passing that snapshot twice still yields these same values. Partial cancellation does not invent a net payout/refund adjustment.
+
+The two-line unknown-option regression starts with one matched unit and a second matched line of two units. After cancellation of one unit on the second line, its options become unknown while the first line stays matched. The impact view can show that first line's partial requirement, but the complete order request must be `held` with no new demands. Actual Mongo tests prove that the previous one-plus-two-unit claim remains quarantined, including after restart/replay; no one-unit release leaks from the incomplete evidence. A separate proved order still receives its own claim.
 
 ## Exact matching and independent holds
 
@@ -120,3 +145,17 @@ $env:PYTHONPATH='backend'
 ```
 
 Fresh focused result: **28 passed**, exit 0. Cases cover all three actual provider classes over fake HTTP, native-only holds, explicit enrichment provenance, exact variants/options, channel/seller scoping, lifecycle and native-overwrite refusal, independent good orders, platform exclusion, concurrent last-unit allocation, replay and partial-cancellation idempotence, and preservation of quarantined capacity. Protected business collections retain their sentinel documents; no official connection collection or credential is persisted by the laboratory path. This test file uses an isolated in-memory database for proposal integration; the separate real-Mongo proposal/control-plane suites provide database-specific CAS evidence. Root must rerun HTTP/UI integration and exact-SHA CI before reporting the combined candidate complete.
+
+The PM follow-up in comments 8235602282 and 8236244927 adds `test_marketplace_hub_journey_pages.py` and `test_marketplace_hub_journey_pages_mongo.py` without replacing those original 28 cases. Before the runtime fix, the first new suite had **16 expected failures** at duplicate identity/missing summary. The initial real-Mongo suite had **7 failures /3 passes**: the existing partial-cancellation hold already preserved capacity and remains covered. The full-page bound and missing-price subtotal were separately demonstrated RED before their corrections.
+
+Fresh combined journey result: **69 passed /0 failures/errors/skips**: original28, new pure28, and **13 actual Mongo cases**. Mongo uses the existing owned ephemeral loopback fixture and independent Motor clients; no operational URI fallback, mock database or provider network is used by the new Mongo suite. Its synthetic page checkpoint collection exists only in disposable test databases. Nine protected business collections retain their sentinel documents, official connection state remains absent, and proposal effect counters remain zero.
+
+```powershell
+$env:PYTHONPATH='backend'
+$env:PYTHON_DOTENV_DISABLED='1'
+$env:MARKETPLACE_HUB_TEST_MONGOD='<owned task checkout>/.venv/mongo-bin/mongod.exe'
+$env:MARKETPLACE_HUB_REQUIRE_REAL_MONGO='1'
+.venv/Scripts/python.exe -m pytest backend/tests/test_marketplace_hub_journey.py backend/tests/test_marketplace_hub_journey_pages.py backend/tests/test_marketplace_hub_journey_pages_mongo.py -q --noconftest -o asyncio_default_fixture_loop_scope=function --junitxml=.venv/marketplace-journey-pages.xml
+```
+
+The 13 real-Mongo identities comprise six overlap/restart cases (confirmed and partially shipped × three channels), three conflict/independent-order cases, three partial-cancel/unknown-option cases, and one channel/seller/package isolation case. They supplement the existing original and expanded Mongo matrices. Combined HTTP/UI/workflow and exact-source CI evidence remain the coordinator's final integration gate.

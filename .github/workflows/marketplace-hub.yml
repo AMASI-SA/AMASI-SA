@@ -9,6 +9,7 @@ on:
       - 'backend/web_page_access.py'
       - 'frontend/src/pages/MarketplaceHub*'
       - 'frontend/src/pages/MarketplaceProposalLab*'
+      - 'frontend/src/pages/MarketplaceFulfillmentPreview*'
       - 'scripts/testing/marketplace_hub/**'
       - '.github/workflows/marketplace-hub.yml'
   workflow_dispatch:
@@ -83,6 +84,24 @@ jobs:
           assert len(proposals) >= 5, 'Shared last-piece real-Mongo matrix did not execute'
           races = {row.get('name') for row in proposals if row.get('name', '').startswith('test_real_three_channel_processes_allocate_last_blue_once_then_partial_cancel_and_retry[')}
           assert races == {f'test_real_three_channel_processes_allocate_last_blue_once_then_partial_cancel_and_retry[{channel}]' for channel in channels}
+          proposal_identities = {row.get('name') for row in proposals}
+          required_proposal_identities = {
+              'test_real_unmatched_unknown_and_platform_orders_cannot_block_independent_proved_resources',
+              'test_real_source_generation_is_immutable_across_independent_clients',
+          }
+          assert required_proposal_identities <= proposal_identities, 'Each protected proposal Mongo case must execute by exact name'
+          page_cases = {row.get('name') for row in cases if row.get('classname', '').endswith('test_marketplace_hub_journey_pages_mongo')}
+          required_page_cases = {
+              f'test_real_overlapping_page_restart_replay_keeps_two_units_and_twenty_four[{status}-{channel}]'
+              for status in ('confirmed', 'partially_shipped') for channel in channels
+          } | {
+              f'{name}[{channel}]'
+              for name in (
+                  'test_real_conflicted_overlap_preserves_prior_claim_and_independent_order_after_restart',
+                  'test_real_partial_cancel_with_one_unknown_option_quarantines_whole_prior_claim',
+              ) for channel in channels
+          } | {'test_real_same_order_number_keeps_channel_seller_and_package_claims_separate'}
+          assert required_page_cases <= page_cases, 'Each overlapping-page, claim-hold and restart Mongo identity must execute'
           journeys = [row for row in cases if row.get('classname', '').endswith('test_marketplace_hub_journey')]
           assert len(journeys) >= 28, 'Native fake-read to match/hold journeys did not execute'
           recovery = [row for row in cases if row.get('classname', '').endswith('test_marketplace_hub_lab_recovery_mongo')]
@@ -118,6 +137,7 @@ jobs:
           yarn test --watchAll=false --runInBand --runTestsByPath
           src/pages/MarketplaceHub.test.jsx src/pages/MarketplaceHub.integration.test.jsx src/pages/MarketplaceHub.connections.test.jsx
           src/pages/MarketplaceProposalLab.test.jsx
+          src/pages/MarketplaceFulfillmentPreview.test.jsx
           src/components/MezanV2NavigationShell.test.jsx
           src/components/OwnerOnlyRoute.test.jsx src/App.operationalRoutes.test.jsx
       - name: Compile the complete source without deployment

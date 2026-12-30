@@ -7,6 +7,7 @@ enrichment supplies it. The shared ProposalStore alone owns pool allocation.
 from __future__ import annotations
 
 from copy import deepcopy
+from decimal import Decimal, InvalidOperation
 
 from .contract import CHANNELS, ContractError, identity
 from .impact import lifecycle_issue, mapping_identity, matching_components, preview_impact
@@ -17,6 +18,7 @@ _TRENDYOL = {"Created": "confirmed", "Picking": "confirmed", "Invoiced": "confir
 _ORDER_FIELDS = ("external_order_id", "package_id", "status", "currency", "occurred_at", "fulfillment")
 _LINE_FIELDS = ("external_line_id", "seller_sku", "quantity", "shipped_quantity", "cancelled_quantity", "returned_quantity", "unit_price", "variant_id", "listing_id", "options")
 _FILL_LINE = frozenset({"quantity", "shipped_quantity", "cancelled_quantity", "returned_quantity", "unit_price", "variant_id", "listing_id", "options", "seller_sku"})
+_MAX_AGGREGATED_RECORDS = 200
 
 
 def _id(value):
@@ -43,10 +45,106 @@ def _copy_native(source):
     return order
 
 
+def _money(value):
+    if value is None or isinstance(value, bool) or len(str(value)) > 80:
+        return None
+    try:
+        amount = Decimal(str(value))
+        return amount if amount.is_finite() and 0 <= amount <= 1000000000 else None
+    except (InvalidOperation, ValueError, TypeError):
+        return None
+
+
+def _normalized_native(source):
+    """Compare complete snapshots, never add repeated line quantities.
+
+    Only value-preserving ordering/decimal representation changes are allowed.
+    Unknown and known evidence remain different snapshots. An identical repeated
+    line ID is one line; different facts for that ID quarantine the whole order.
+    """
+    order = _copy_native(source)
+    if not isinstance(order.get("lines"), list):
+        return order, False, 0
+    lines, seen, conflict, repeated = [], {}, False, 0
+    for line in order["lines"]:
+        if isinstance(line, dict):
+            options = line.get("options")
+            if (isinstance(options, list) and all(isinstance(row, dict) and _id(row.get("name")) and _id(row.get("value")) for row in options)):
+                line["options"] = sorted(({"name": row["name"], "value": row["value"]} for row in options), key=lambda row: (row["name"], row["value"]))
+            amount = _money(line.get("unit_price"))
+            if amount is not None and amount.as_tuple().exponent >= -20:
+                line["unit_price"] = format(amount, ".2f") if amount == amount.quantize(Decimal("0.01")) else format(amount, "f").rstrip("0").rstrip(".")
+            line_id = line.get("external_line_id")
+            if _id(line_id):
+                fingerprint = identity(line)
+                if line_id in seen:
+                    if fingerprint == seen[line_id]:
+                        repeated += 1
+                        continue
+                    conflict = True
+                seen[line_id] = fingerprint
+        lines.append(line)
+    order["lines"] = sorted(lines, key=lambda row: (row.get("external_line_id", "") if isinstance(row, dict) and _id(row.get("external_line_id")) else "", identity(row)))
+    return order, conflict, repeated
+
+
+def _native_groups(channel, seller, records):
+    groups, keyed, duplicates = [], {}, 0
+    for source in records:
+        order, line_conflict, repeated_lines = _normalized_native(source)
+        key = _order_key(channel, seller, order)
+        fingerprint = identity(order)
+        group = keyed.get(key) if key is not None else None
+        if group is None:
+            group = {"versions": {fingerprint: order}, "conflict": line_conflict,
+                     "input_records": 1, "duplicate_records": 0, "duplicate_lines": repeated_lines}
+            groups.append(group)
+            if key is not None:
+                keyed[key] = group
+        else:
+            group["input_records"] += 1
+            group["duplicate_lines"] += repeated_lines
+            if fingerprint in group["versions"]:
+                group["duplicate_records"] += 1
+                duplicates += 1
+            else:
+                group["versions"][fingerprint] = order
+                group["conflict"] = True
+            group["conflict"] = group["conflict"] or line_conflict
+    return groups, duplicates
+
+
+def _totals(order, *, trustworthy):
+    units, gross = None, None
+    if trustworthy:
+        units = sum(line["quantity"] for line in order["lines"])
+        prices = [_money(line.get("unit_price")) for line in order["lines"]]
+        if order.get("currency") == "SAR" and all(price is not None for price in prices):
+            gross = sum((price * line["quantity"] for price, line in zip(prices, order["lines"])), Decimal(0))
+    return {"units": units, "listed_gross": format(gross, ".2f") if gross is not None else None, "currency": "SAR"}
+
+
+def _summary(orders, duplicates):
+    if not orders:
+        return {"order_count": 0, "duplicate_records": duplicates, "units": None, "listed_gross": None, "currency": "SAR",
+                "known_units_subtotal": None, "known_listed_gross_subtotal": None, "unknown_orders": None, "held_orders": None}
+    totals = [row["totals"] for row in orders]
+    known_units = [row["units"] for row in totals if row["units"] is not None]
+    known_gross = [Decimal(row["listed_gross"]) for row in totals if row["listed_gross"] is not None]
+    units, gross = sum(known_units), sum(known_gross, Decimal(0))
+    return {"order_count": len(orders), "duplicate_records": duplicates,
+            "units": units if all(row["units"] is not None for row in totals) else None,
+            "listed_gross": format(gross, ".2f") if all(row["listed_gross"] is not None for row in totals) else None,
+            "currency": "SAR", "known_units_subtotal": units if known_units else None,
+            "known_listed_gross_subtotal": format(gross, ".2f") if known_gross else None,
+            "unknown_orders": sum(row["units"] is None or row["listed_gross"] is None for row in totals),
+            "held_orders": sum(row["match_status"] == "held" for row in orders)}
+
+
 def _patches(channel, seller, enrichment):
     if enrichment is None:
         return {}, [], []
-    if not isinstance(enrichment, dict) or enrichment.get("synthetic") is not True or not isinstance(enrichment.get("records"), list) or len(enrichment["records"]) > 50:
+    if not isinstance(enrichment, dict) or enrichment.get("synthetic") is not True or not isinstance(enrichment.get("records"), list) or len(enrichment["records"]) > _MAX_AGGREGATED_RECORDS:
         return {}, ["enrichment_not_synthetic"], []
     patches, ambiguous = {}, []
     for patch in enrichment["records"]:
@@ -171,14 +269,16 @@ def prepare_journey(channel, seller_id, native_preview, mappings, *, synthetic_e
     """Return visible per-order holds and stable requests for the shared lab pool.
 
     The function never calls ProposalStore itself. No allocator request is emitted
-    without explicit lab event metadata, valid identities and complete lifecycle.
+    without explicit lab event metadata and valid identities. Conflicting native
+    snapshots emit held requests even when their lifecycle needs review, so the
+    proposal store can quarantine prior claims without releasing any capacity.
     """
     if channel not in CHANNELS or not _id(seller_id):
         raise ContractError("journey_scope_invalid")
     if not isinstance(native_preview, dict) or native_preview.get("channel") != channel:
         raise ContractError("journey_native_scope_unproven")
     records = native_preview.get("records")
-    if not isinstance(records, list) or len(records) > 50:
+    if not isinstance(records, list) or len(records) > _MAX_AGGREGATED_RECORDS:
         raise ContractError("journey_native_records_invalid")
     if not isinstance(mappings, list) or len(mappings) > 200:
         raise ContractError("journey_mappings_invalid")
@@ -187,9 +287,11 @@ def prepare_journey(channel, seller_id, native_preview, mappings, *, synthetic_e
                      and approved_context.get("channel") == channel and approved_context.get("seller_id") == seller_id)
     impact_context = {**deepcopy(approved_context), "component_bindings": scoped} if context_valid else {}
     patches, common_errors, ambiguous = _patches(channel, seller_id, synthetic_enrichment)
-    orders, requests, seen = [], [], set()
-    for source in records:
-        order = _copy_native(source)
+    groups, duplicates = _native_groups(channel, seller_id, records)
+    orders, requests = [], []
+    for group in groups:
+        versions = [group["versions"][key] for key in sorted(group["versions"])]
+        order = deepcopy(versions[0])
         native_order = deepcopy(order)
         source_key = _order_key(channel, seller_id, order)
         patch = patches.get(source_key) if source_key not in ambiguous else None
@@ -197,9 +299,9 @@ def prepare_journey(channel, seller_id, native_preview, mappings, *, synthetic_e
         errors = list(common_errors)
         if source_key is None:
             errors.append("native_identity_unproven")
-        elif source_key in seen:
-            raise ContractError("journey_duplicate_native_identity")
-        seen.add(source_key)
+        if group["conflict"]:
+            errors.append("native_identity_conflict")
+            order["review_required"] = True
         if source_key in ambiguous:
             errors.append("enrichment_ambiguous")
         if metadata is None:
@@ -207,6 +309,8 @@ def prepare_journey(channel, seller_id, native_preview, mappings, *, synthetic_e
         native_status = order.get("status") if isinstance(order.get("status"), str) else None
         enrichment_errors, sources = _enrich(channel, order, patch)
         errors.extend(enrichment_errors)
+        if group["conflict"]:
+            sources["review_required"] = "journey_identity_conflict"
         issue = lifecycle_issue(order)
         if issue:
             errors.append(issue)
@@ -224,7 +328,7 @@ def prepare_journey(channel, seller_id, native_preview, mappings, *, synthetic_e
             else:
                 matched.append(binding)
         impact = preview_impact([order], impact_context)
-        status = "excluded_platform" if order.get("fulfillment") == "platform" else "held" if errors else "matched"
+        status = "held" if group["conflict"] else "excluded_platform" if order.get("fulfillment") == "platform" else "held" if errors else "matched"
         demands = deepcopy(impact["inventory"]["requirements"]) if status == "matched" else []
         if any(type(row["required_units"]) is not int or not 1 <= row["required_units"] <= 1000000000 for row in demands):
             errors.append("demands_limit")
@@ -236,9 +340,13 @@ def prepare_journey(channel, seller_id, native_preview, mappings, *, synthetic_e
                        "package_id": order.get("package_id"), "native_status": native_status,
                        "match_status": status, "hold_reasons": reasons, "lifecycle": {"known": issue is None, "issue": issue},
                        "matching": matched, "native_order": native_order, "effective_order": order, "impact": impact,
+                       "totals": _totals(order, trustworthy=source_key is not None and issue is None),
+                       "native_evidence": {"input_records": group["input_records"], "duplicate_records": group["duplicate_records"],
+                                           "duplicate_lines": group["duplicate_lines"], "conflicted": group["conflict"]},
+                       "native_versions": deepcopy(versions) if group["conflict"] else [],
                        "provenance": {"synthetic_enrichment": bool(patch), "field_sources": sources,
                                       "native_timestamp_is_update_sequence": False}})
-        if metadata is not None and source_key is not None and issue is None:
+        if metadata is not None and source_key is not None and (issue is None or group["conflict"]):
             requests.append({"synthetic": True, "channel": channel, "seller_id": seller_id,
                              "external_order_id": order["external_order_id"], "package_id": order.get("package_id"),
                              **metadata, "match_status": status, "hold_reasons": reasons, "demands": demands})
@@ -246,6 +354,6 @@ def prepare_journey(channel, seller_id, native_preview, mappings, *, synthetic_e
             "native_source_version": native_preview.get("source_version"), "native_read_complete": native_preview.get("complete"),
             "native_gaps": deepcopy(native_preview.get("gaps", [])),
             "native_country_evidence": native_preview.get("country_evidence"),
-            "orders": orders, "allocator_requests": requests, "operational_effect": False,
+            "orders": orders, "summary": _summary(orders, duplicates), "allocator_requests": requests, "operational_effect": False,
             "effects": {"inventory_write": False, "reservation_write": False, "shipping_write": False,
                         "salla_write": False, "erp_write": False, "qoyod_write": False, "journal_write": False}}

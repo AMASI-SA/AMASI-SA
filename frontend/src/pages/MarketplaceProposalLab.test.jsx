@@ -35,6 +35,35 @@ afterEach(async () => { await act(async () => root.unmount()); host.remove(); gl
 const show = (writable = true) => act(async () => root.render(<MarketplaceProposalLab writable={writable} />));
 const click = (selector) => act(async () => host.querySelector(selector).click());
 
+test("journey shows deduplicated listed units and money together without calling them an allocation or settlement", async () => {
+  const data = result();
+  data.journeys[0].summary = { order_count: 1, duplicate_records: 2, units: 2, listed_gross: "24.00", currency: "SAR",
+    known_units_subtotal: 2, known_listed_gross_subtotal: "24.00", unknown_orders: 0, held_orders: 0 };
+  api.post.mockResolvedValue({ data });
+  await show(); await click('[data-testid="proposal-lab-run"]');
+  const summary = host.querySelector('[data-testid="proposal-journey-amazon_sa-summary"]');
+  expect(summary.textContent).toContain("إجمالي الوحدات المدرجة: 2");
+  expect(summary.textContent).toContain("إجمالي المبلغ المدرج: 24.00 SAR");
+  expect(summary.textContent).toContain("السجلات المكررة المستبعدة: 2");
+  expect(summary.textContent).toContain("لا يمثل رصيدًا أو تسوية");
+});
+
+test("ambiguous journey totals stay unknown while independent proved subtotals remain labelled partial", async () => {
+  const data = result();
+  data.journeys[0].summary = { order_count: 2, duplicate_records: 1, units: null, listed_gross: null, currency: "SAR",
+    known_units_subtotal: 1, known_listed_gross_subtotal: "12.00", unknown_orders: 1, held_orders: 1 };
+  data.journeys[0].orders[0].match_status = "held";
+  data.journeys[0].orders[0].hold_reasons = ["native_identity_conflict"];
+  api.post.mockResolvedValue({ data });
+  await show(); await click('[data-testid="proposal-lab-run"]');
+  const summary = host.querySelector('[data-testid="proposal-journey-amazon_sa-summary"]');
+  expect(summary.textContent).toContain("إجمالي الوحدات المدرجة: غير معروف");
+  expect(summary.textContent).toContain("إجمالي المبلغ المدرج: غير معروف");
+  expect(summary.textContent).toContain("الجزء المثبت فقط: 1 وحدة · 12.00 SAR");
+  expect(summary.textContent).not.toContain("إجمالي المبلغ المدرج: 0");
+  expect(host.textContent).toContain("تعارض بين لقطات الصفحات لنفس الطلب");
+});
+
 test("runs only the fixed synthetic fixture once and renders resource, journey and step evidence", async () => {
   await show();
   expect(api.get).not.toHaveBeenCalled();

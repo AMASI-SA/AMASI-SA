@@ -57,6 +57,7 @@ async def test_http_last_shared_piece_read_match_hold_duplicate_partial_cancel_a
     assert shared(result["after_retry"])["remaining_units"] == 0
     assert {journey["channel"] for journey in result["journeys"]} == set(CHANNELS)
     assert all(journey["orders"][0]["match_status"] == "matched" for journey in result["journeys"])
+    assert all(journey["summary"]["units"] == 2 and journey["summary"]["listed_gross"] == "15.00" for journey in result["journeys"])
     assert all(journey["orders"][0]["match_status"] == "held" for journey in result["native_only"])
     cancellation = result["partial_cancellation"]["orders"][0]
     assert cancellation["lifecycle"]["known"] is True

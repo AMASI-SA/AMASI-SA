@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useId, useRef, useState } from "react";
 import api from "../lib/api";
 import MarketplaceProposalLab from "./MarketplaceProposalLab";
+import MarketplaceFulfillmentPreview from "./MarketplaceFulfillmentPreview";
 import "./MarketplaceHub.css";
 
 const CHANNELS = [
@@ -642,6 +643,7 @@ export default function MarketplaceHub() {
       })}
     </section>
     <MarketplaceProposalLab writable={writable} />
+    <MarketplaceFulfillmentPreview />
     <div className="marketplace-workspace">
       <aside className="marketplace-settings">
         <section className="marketplace-panel"><h2>حسابات {channelLabel(selectedChannel)}</h2><p className="marketplace-muted">سجّل هوية تجريبية فقط. لا تدخل مفاتيح أو بيانات حساب فعلي.</p>

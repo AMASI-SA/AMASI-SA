@@ -3,7 +3,7 @@ from __future__ import annotations
 
 from typing import Literal
 
-from fastapi import APIRouter, Depends, HTTPException, Response
+from fastapi import APIRouter, Depends, HTTPException, Request, Response
 from pydantic import BaseModel, ConfigDict, Field
 from pymongo.errors import PyMongoError
 
@@ -151,6 +151,18 @@ def make_marketplace_hub_router(db, current_user):
             return {**result, "can_manage": actor[1]}
         except ProviderReadError:
             raise HTTPException(503, detail={"code": "marketplace_lab_fixture_unavailable"}) from None
+
+    @router.get("/fulfillment/preview")
+    async def fulfillment_preview(request: Request, actor=Depends(access)):
+        if request.query_params or await request.body():
+            raise HTTPException(422, detail={"code": "marketplace_fixed_preview_has_no_inputs"})
+        from .fulfillment import build_fulfillment_demo
+        try:
+            # A pure fixed preview: do not initialize staging, write a lab pool,
+            # resolve account credentials or call an operational service.
+            return {**build_fulfillment_demo(), "can_manage": actor[1]}
+        except ContractError:
+            raise HTTPException(503, detail={"code": "marketplace_fulfillment_preview_unavailable"}) from None
 
     from .readonly_routes import make_readonly_router
     router.include_router(make_readonly_router(db, current_user))

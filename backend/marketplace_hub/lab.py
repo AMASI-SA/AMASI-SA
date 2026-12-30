@@ -24,11 +24,11 @@ SHARED = "SYNTHETIC-SHARED"
 
 def _public_journey(journey):
     result = {key: deepcopy(journey.get(key)) for key in (
-        "mode", "channel", "native_source_version", "native_read_complete", "native_gaps", "native_country_evidence")}
+        "mode", "channel", "native_source_version", "native_read_complete", "native_gaps", "native_country_evidence", "summary")}
     result.update(operational_effect=False, authorization_proven=False, orders=[])
     for order in journey["orders"]:
         result["orders"].append({key: deepcopy(order.get(key)) for key in (
-            "source_key", "external_order_id", "package_id", "match_status", "hold_reasons", "lifecycle", "matching", "impact", "provenance")})
+            "source_key", "external_order_id", "package_id", "match_status", "hold_reasons", "lifecycle", "matching", "impact", "provenance", "totals", "native_evidence")})
     return result
 
 
