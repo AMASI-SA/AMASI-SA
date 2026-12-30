@@ -288,6 +288,30 @@ def test_category_selection_waits_for_theme_handler_hydration():
     assert result["complete"] and result["sort_verified"] and page.readiness_ticks >= 3
 
 
+def test_preselected_sort_label_cannot_skip_actual_component_sort_application():
+    class Select(FakeLocator):
+        async def select_option(self, value):
+            self.page.applied = True
+            self.page.network.sort_request_seen = True
+            self.page.network.responses.append({"page": 1, "last_page": 1, "total": 15,
+                                                "count": 15, "terminal": True, "source": "categories", "sort": "bestSell"})
+    class Page(FakePage):
+        def __init__(self):
+            self.applied = False
+            super().__init__(15)
+        def locator(self, selector):
+            return Select(self)
+        async def evaluate(self, script, args=None):
+            state = await super().evaluate(script, args)
+            if script == _STATE:
+                state.update(source="product.index", sortHandlerReady=True, selectedSort="bestSell",
+                             sort="bestSell" if self.applied else "")
+            return state
+    page = Page()
+    result = asyncio.run(collect_loaded_page(page, PROFILE, page.network, clock=page.clock))
+    assert page.applied and result["complete"] and result["sort_verified"]
+
+
 def test_missing_page_or_total_mismatch_invalidates_terminal_proof():
     net = NetworkEvidence()
     net.responses = [{"page": 1, "last_page": 3, "total": 55, "terminal": False},

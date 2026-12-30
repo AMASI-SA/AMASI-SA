@@ -280,7 +280,7 @@ async def collect_loaded_page(page, profile: dict, network: NetworkEvidence, *, 
         if not await select.count() or not await select.locator('option[value="bestSell"]').count():
             return {"products": [], "complete": False, "sort_verified": False,
                     "evidence": {"reason": "best_selling_not_supported"}, "error_code": "best_selling_not_supported"}
-        if state.get("selectedSort") != "bestSell":
+        if state.get("selectedSort") != "bestSell" or state.get("sort") != "bestSell" or not network.sort_request_seen:
             # Default responses must never count as best-selling pagination proof.
             await network.drain()
             network.responses.clear()
