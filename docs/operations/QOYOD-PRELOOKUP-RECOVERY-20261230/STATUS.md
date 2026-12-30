@@ -1,5 +1,34 @@
 # Qoyod prelookup recovery — operational handoff
 
+## CURRENT #2678 shared /app MATERIALIZED; original prepare is next
+
+Shared /app now actually HEAD M7c0c0e46357ba5c0394bc149258341460cd7f689 on
+Production, exact tree-equivalent to approved B e5b3d99; tracked clean.
+Safe fast-forward preserved5258 individual untracked file paths (the previous
+git-status count17 was directory entries, not files). Original inactive status
+preceded both staging and materialization. Owned audit:
+/app/.release-preserved/QOYOD-2678-PUBLISH-8hxiujsw.
+
+Ordinary original App adapter attempt1 refused2 inherited backend bytecode files.
+Preserved BOTH intact outside the package,120900B/hashes checked/deleted0;
+record bytecode-preservation.json and prior state/log retained. No source edit
+or validator bypass. Attempt1 original log SHA256
+5a3c280934e50bc7e9771adb308ec48311f1240b89b58a9288e9b47f24529973.
+Attempt2 under PID175964 actually PASSED:20:01:32.346305–20:02:39.955054UTC.
+Original ordinary yarn build and reviewed verify_frontend_build succeeded;
+exact A fa6/RGfa6b, M unchanged, tracked clean and original guard STILL inactive.
+Original App log original-app-materialize-attempt2.log SHA256
+e0df5651767d945f6de567bf3bd763d65d478c944f801d129080a239fb128261.
+No release lease or publish YET; no new financial sends. User approval remains
+valid for exact2678, including conditional Deployment finished handling.
+
+Next: ORIGINAL prepare actor qoyod-wire-2678-root, then prepublish immediately
+before native publication, preserving raw outputs. Require actual platform
+completion/log proof, original verify3 and inactive status before financial work.
+Other publishers must preserve this current shared/app window; their source/CI
+may continue isolated. Current Code Server Terminal2/Chrome DOM is working;
+Terminal1 is foreign/preserved. No SSH/API configuration was established.
+
 ## CURRENT #2678 owner-authorized and MERGED; production publication pending
 
 Owner explicitly approved: publish exact2678 and accept its Deployment finished
