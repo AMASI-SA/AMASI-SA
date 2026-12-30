@@ -66,13 +66,24 @@ The read-only design reviewer approved direct atomic transfer and identified
 the earlier payment-only branch as requiring a leaf rejection. The implementation
 adds that rejection, exact old lock/actor/start/phase CAS, new lock identity and
 closed-run timestamp ordering. The focused original reference-review suite now
-passes 35 tests (exit 0), including changed/missing phase, closed-run/timestamp
+passes 36 tests (exit 0), including changed/missing phase, closed-run/timestamp
 validation, recent-lock transfer, old worker finalization, stale review refusal,
 mutually exclusive recovery options and leaf invoice/payment rejection.
-`git diff --check` passes. Added six disposable real-Mongo concurrency cases
-(one two-reviewer case and five old-worker CAS changes), not yet executed.
-This does not yet prove real-Mongo or full sender integration; no production or
-provider call was made. Independent implementation review is in progress.
+The real sender was also paused inside its provider reference GET, then its lock
+was transferred before releasing the GET. The old sender refused its write-phase
+transition, every provider POST mock stayed unused, and the new unmarked lock
+remained held (simulated crash after claim). `git diff --check` passes.
+Seven disposable real-Mongo cases (two-reviewer, five CAS changes, paused real
+sender) await CI. No production or provider transport was called.
+Independent read-only implementation review of runtime 69fd215 found no blocker,
+and independently checked both phase races, concurrent reviewers, changed CAS
+fields and eight ID exclusions with simulated storage. That review does not
+replace disposable-Mongo execution or a completed provider receipt.
+
+Draft PR #2666 is open for original CI, not merge or deployment. Its first
+source checkpoint c8f023b55e80fddc65f035a30cd6920a447b43e5 launched eleven
+workflows; the isolated Mongo workflow 52757405993 was still in progress when
+the paused-sender test was added. Do not transfer its results to a later SHA.
 
 Next: add negative and concurrency cases, obtain independent implementation
 review, then run isolated-Mongo and original CI evidence. The implementation is

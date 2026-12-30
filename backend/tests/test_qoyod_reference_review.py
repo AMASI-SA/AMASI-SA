@@ -1,5 +1,6 @@
 """Synthetic cases only. No provider or production database calls."""
 import unittest
+import asyncio
 from copy import deepcopy
 from datetime import datetime, timedelta, timezone
 from types import SimpleNamespace
@@ -409,6 +410,10 @@ class InterruptedTest(unittest.IsolatedAsyncioTestCase):
 
 
 class PrelookupRecoveryTest(unittest.IsolatedAsyncioTestCase):
+    async def test_paused_old_sender_cannot_write_after_transfer(self):
+        import mongomock_motor
+        await paused_sender_transfer(mongomock_motor.AsyncMongoMockClient(tz_aware=True).prelookup)
+
     def test_missing_or_changed_fence_never_authorizes_takeover(self):
         hold, lock, audit = prelookup_case()
         changes = [dict(status="failed"), dict(actor="manual-ui"), dict(lock_id="other"),
@@ -522,6 +527,58 @@ class PrelookupRecoveryTest(unittest.IsolatedAsyncioTestCase):
             self.assertEqual(refused.exception.code, "recovery_live_facts_changed")
             acquire.assert_not_awaited()
             payment.assert_not_awaited()
+
+
+async def paused_sender_transfer(db):
+    """Exercise the real sender while only the provider transport is synthetic."""
+    from unittest.mock import Mock
+    from integrations.qoyod_manual import send
+    from tests.test_qoyod_manual_send_plan_b import _inbox_row, _seed_settings
+    await _seed_settings(db)
+    await db.integration_inbox.insert_one(_inbox_row(order_number="123", total=115.0, sku="SKU-A"))
+    entered, release = asyncio.Event(), asyncio.Event()
+
+    async def lookup(*args, **kwargs):
+        entered.set()
+        await release.wait()
+        return None
+
+    client = SimpleNamespace(invalidate_invoice_absence=Mock(), find_invoice_by_reference=AsyncMock(side_effect=lookup),
+        create_customer=AsyncMock(), create_product=AsyncMock(), create_invoice=AsyncMock(),
+        create_invoice_payment=AsyncMock())
+    with patch.object(send, "get_api_key", AsyncMock(return_value="synthetic-only")), patch.object(
+            send, "ManualQoyodClient", return_value=client):
+        task = asyncio.create_task(send.manual_send_one(db, user_id="main", order_number="123",
+            actor="auto-plan-b:qoyod-auto-example"))
+        try:
+            await asyncio.wait_for(entered.wait(), timeout=5)
+            old = await db.qoyod_manual_send_locks.find_one({"order_number": "123"})
+            previous = review.prelookup_lock_snapshot(old, "main", "123")
+            claimed = await send._acquire_lock(db, user_id="main", order_number="123", actor="reviewer",
+                                                expected_prelookup_lock=previous)
+            release.set()
+            try:
+                await task
+            except review.ReviewRequired:
+                pass
+            else:
+                raise AssertionError("old sender crossed its lost reference fence")
+        finally:
+            release.set()
+            if not task.done():
+                task.cancel()
+            await asyncio.gather(task, return_exceptions=True)
+    client.find_invoice_by_reference.assert_awaited_once()
+    for operation in (client.create_customer, client.create_product, client.create_invoice, client.create_invoice_payment):
+        operation.assert_not_awaited()
+    current = await db.qoyod_manual_send_locks.find_one({"order_number": "123"})
+    assert current["lock_id"] == claimed and current["status"] == "in_progress"
+    assert "reference_phase" not in current
+    assert not current.get("manual_qoyod_invoice_id") and not current.get("manual_qoyod_payment_id")
+    # A crash here has no reference marker for the NEW generation, so it is
+    # still held and cannot become another reviewed prelookup recovery.
+    hold, _, audit = prelookup_case()
+    assert review.interruption_blocker(hold, current, "123", audit, False) == "open_lock"
 
 
 class AdmissionTest(unittest.IsolatedAsyncioTestCase):
