@@ -177,6 +177,8 @@ const READONLY_STATES = {
   not_configured: "لم تُضبط", disabled: "موقوفة", waiting_approval: "بانتظار الاعتماد",
   ready: "مؤهلة للفحص الأول", authorization_expired: "انتهى التفويض",
   permission_missing: "صلاحية القراءة ناقصة", error: "تعذر التحقق",
+  credentials_missing: "الإعداد الخاص غير متاح", provider_unavailable: "تعذر الوصول إلى المنصة",
+  readiness_unavailable: "بيانات القناة غير مكتملة",
 };
 const READONLY_DOCS = {
   amazon_sa: "https://developer-docs.amazon.com/sp-api/docs/authorizing-selling-partner-api-applications",
@@ -199,6 +201,13 @@ const nativeLimit = (connection) => connection.channel === "noon_ksa" ? 50 : 20;
 const qualifiedForPreview = (data, connection) => data?.can_manage === true && data.live_network_enabled === true
   && connection.enabled === true && connection.status === "ready" && connection.secret_configured === true
   && connection.preview_available === true;
+const hasCurrentOrdersProof = (readiness, channel) => readiness?.orders_read_permission?.state === "proven"
+  && typeof readiness.orders_read_permission.proved_at === "string"
+  && readiness.last_successful_read?.current === true && readiness.last_successful_read.scope?.resource === "orders"
+  && readiness.last_successful_read.scope?.country === "SA" && readiness.last_successful_read.scope?.channel === channel;
+const nativeErrorCode = (error) => typeof error?.response?.data?.detail?.code === "string" ? error.response.data.detail.code : null;
+const nativeCapabilityRevoked = (error, kind) => error?.response?.status === 401
+  || (error?.response?.status === 403 && (kind !== "preview" || !["permission_missing", "disabled"].includes(nativeErrorCode(error))));
 function toRiyadhInput(value) {
   if (!value || !Number.isFinite(Date.parse(value))) return "";
   const date = new Date(value);
@@ -207,11 +216,50 @@ function toRiyadhInput(value) {
 const fromRiyadhInput = (value) => /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d{1,3})?)?$/.test(value) ? `${value.length === 16 ? value + ":00" : value.replace(/\.0+$/, "")}+03:00` : null;
 function nativeError(error, { loading = false } = {}) {
   const status = error?.response?.status;
+  if (nativeErrorCode(error) === "authorization_expired") return "انتهى التفويض. راجع الاعتماد الخاص وأعد التحقق من الحالة.";
   if (status === 403) return loading ? privateReadAccessMessage : "صلاحية القراءة المطلوبة غير متاحة. راجع تفويض القناة من الدليل الرسمي.";
   if (status === 401) return "انتهى التفويض أو جلسة الدخول. راجع الاعتماد الخاص وأعد التحقق من الحالة.";
   if (status === 409) return "تغيرت إعدادات القناة أثناء الطلب. حدّث الحالة قبل المتابعة.";
   if (status === 400 || status === 422) return "تحقق من مرجع الإعداد ونافذة القراءة والحقول المطلوبة لهذه القناة.";
   return loading ? "تعذر تحميل حالة القراءة الرسمية. تبقى المحاكاة مستقلة؛ حدّث الحالة للمحاولة مجددًا." : "تعذرت القراءة الرسمية أو حفظ إعدادها. حدّث الحالة؛ لم تُستخدم بيانات المحاكاة بدلًا منها.";
+}
+
+function ConnectionReadiness({ channel, readiness }) {
+  const store = readiness?.store_setup?.state;
+  const reference = readiness?.secret_reference;
+  const permission = readiness?.orders_read_permission;
+  const last = readiness?.last_successful_read;
+  const scope = last?.scope;
+  const validScope = scope?.resource === "orders" && scope.country === "SA" && scope.channel === channel;
+  const proved = hasCurrentOrdersProof(readiness, channel);
+  const storeLabel = { unverified: "لم يُثبت إعداد المتجر", incomplete: "إعداد المتجر غير مكتمل", verified: "إعداد المتجر مثبت بدليل خاص" }[store] || "حالة إعداد المتجر غير معروفة";
+  const referenceLabel = reference?.state === "missing" ? "لا يوجد مرجع محفوظ"
+    : reference?.state === "saved" ? reference.credentials_available === true ? "المرجع محفوظ والإعداد الخاص متاح للخادم" : "المرجع محفوظ؛ الإعداد الخاص غير متاح للخادم"
+      : "حالة المرجع غير معروفة";
+  const permissionLabel = proved ? "مثبت لقراءة الطلبات فقط"
+    : { authorization_expired: "انتهى تفويض قراءة الطلبات", permission_missing: "صلاحية القراءة ناقصة",
+        unreachable: "تعذر الوصول؛ التفويض الحالي غير مثبت" }[permission?.state] || "غير مثبت لقراءة الطلبات";
+  return <section className="marketplace-readiness" aria-label={`جاهزية ${channelLabel(channel)}`}>
+    <h4>جاهزية القناة</h4>
+    <dl>
+      <div data-testid={`readiness-store-${channel}`}><dt>إعداد المتجر</dt><dd>{storeLabel}</dd></div>
+      <div data-testid={`readiness-secret-${channel}`}><dt>مرجع الإعداد</dt><dd>{referenceLabel}</dd></div>
+      <div data-testid={`readiness-orders-${channel}`}><dt>تفويض قراءة الطلبات</dt><dd>{permissionLabel}{proved && <small>أُثبت في <bdi>{permission.proved_at}</bdi></small>}</dd></div>
+      <div data-testid={`readiness-last-read-${channel}`}><dt>آخر قراءة ناجحة</dt><dd>{last?.observed_at && validScope
+        ? <>{last.current === true ? "قراءة ضمن السياق الحالي" : "قراءة سابقة؛ لا تثبت التفويض الحالي"}<small><bdi>{last.observed_at}</bdi></small></>
+        : "لا يوجد دليل قراءة ناجحة بنطاق مكتمل في بيانات الجاهزية"}</dd></div>
+    </dl>
+    {last && validScope && <details className="marketplace-readiness-scope" data-testid={`readiness-scope-${channel}`}>
+      <summary>نطاق قراءة الطلبات المثبتة</summary>
+      <p>{channelLabel(channel)} · السعودية · الطلبات فقط</p>
+      <p>البائع: <bdi>{nativeText(scope.seller_id)}</bdi></p>
+      <p>من: <bdi>{nativeText(scope.last_updated_after)}</bdi> إلى: <bdi>{nativeText(scope.last_updated_before, "نهاية غير محددة في المصدر")}</bdi></p>
+      <p>إصدار المصدر: <bdi>{nativeText(scope.source_version)}</bdi></p>
+      <p>السجلات: {count(scope.record_count)} · {scope.complete === true ? "مكتملة ضمن هذا النطاق" : scope.complete === false ? "قراءة جزئية" : "اكتمال القراءة غير مثبت"}</p>
+    </details>}
+    <p className="marketplace-readiness-limits" data-testid={`readiness-other-${channel}`}>المخزون: غير مثبت · الشحن: غير مثبت · التسوية: غير مثبت</p>
+    <p className="marketplace-muted">وجود مرجع أو نجاح المحاكاة لا يثبت التفويض. قراءة الطلبات لا تثبت صلاحيات المخزون أو الشحن أو التسوية.</p>
+  </section>;
 }
 
 function OfficialReadPreview({ channel, result, onNext, canPreview }) {
@@ -284,12 +332,12 @@ function OfficialConnectionCard({ definition, connection, canManage, globalEnabl
   };
   return <article className="marketplace-native-card" data-testid={`readonly-channel-${definition.channel}`}>
     <div className="marketplace-native-card-heading"><h3>{definition.label}</h3><span className="marketplace-pill">{READONLY_STATES[connection.status] || "الحالة غير مثبتة"}</span></div>
-    <p className="marketplace-muted">تأهيل الفحص لا يعني نجاح الاتصال. {preview ? "استجابة قراءة محدودة معروضة أدناه." : connection.connection_verified === true ? "توجد قراءة سابقة متحققة؛ راجع توقيتها وصلاحية التفويض." : "لم تُثبت قراءة رسمية بعد."}</p>
+    <p className="marketplace-muted">تأهيل الفحص لا يعني نجاح الاتصال. {!canManage ? "تفاصيل الجاهزية خاصة بالمالك." : preview ? "استجابة قراءة محدودة معروضة أدناه." : hasCurrentOrdersProof(connection.readiness, definition.channel) ? "توجد قراءة طلبات محددة النطاق؛ راجع دليلها أدناه." : "لم تُثبت قراءة رسمية بعد."}</p>
     <a className="marketplace-native-docs" href={READONLY_DOCS[definition.channel]} target="_blank" rel="noopener noreferrer">دليل تفويض التطبيق من لوحة البائع</a>
     <p className="marketplace-muted">أكمل تفويض القراءة حسب دليل {definition.label} واحفظ القيم في الإعداد الخاص بالخادم. {definition.channel === "trendyol_ksa" && "استخدم متطلبات الخليج والسعودية، لا افتراضات السوق التركي."}</p>
     {Array.isArray(connection.gaps) && connection.gaps.length > 0 && <ul className="marketplace-native-gaps">{connection.gaps.map((gap, index) => <li key={index}>{READONLY_GAPS[typeof gap === "string" ? gap : gap?.code] || "قدرة أو صلاحية تتطلب استكمال إثباتها لهذا السوق."}</li>)}</ul>}
     {canManage && <>
-      <p className="marketplace-muted">الإعداد الخاص للخادم: {connection.secret_configured === true ? "متاح للتحقق" : "غير مؤكد"} · آخر قراءة: <bdi>{nativeText(preview?.observed_at || connection.last_read_at)}</bdi></p>
+      <ConnectionReadiness channel={definition.channel} readiness={connection.readiness} />
       <form className="marketplace-form" data-testid={`readonly-config-${definition.channel}`} onSubmit={save}>
         <label htmlFor={`${prefix}-seller`}>معرّف البائع الرسمي</label><input id={`${prefix}-seller`} dir="ltr" maxLength={80} required autoComplete="off" {...field("seller_id")} />
         <label htmlFor={`${prefix}-ref`}>مرجع الإعداد الخاص</label><input id={`${prefix}-ref`} dir="ltr" maxLength={64} pattern="[A-Za-z0-9][A-Za-z0-9_-]{0,63}" required autoComplete="off" aria-describedby={`${prefix}-ref-help`} {...field("secret_ref")} />
@@ -330,6 +378,22 @@ function OfficialReadWorkspace() {
   const generation = useRef(0);
   const requests = useRef(new Map());
   const loads = useRef(new Set());
+  const mergeChannel = useCallback((channel, update) => {
+    setData((previous) => {
+      if (previous?.can_manage !== true) return previous;
+      const current = previous.connections.find((item) => item.channel === channel) || { channel, config: {}, revision: 0 };
+      const next = typeof update === "function" ? update(current) : update;
+      return { ...previous, connections: [...previous.connections.filter((item) => item.channel !== channel), next] };
+    });
+  }, []);
+  const clearPrivate = useCallback((failure) => {
+    generation.current += 1;
+    for (const controller of loads.current) controller.abort();
+    for (const request of requests.current.values()) request.controller.abort();
+    loads.current.clear(); requests.current.clear();
+    setData(null); setPreviews({}); setActionErrors({}); setNotices({}); setBusy({}); setLoading(false);
+    setPermissionDenied(failure?.response?.status === 403); setError(nativeError(failure, { loading: true }));
+  }, []);
   const load = useCallback(async () => {
     const current = ++generation.current;
     const controller = new AbortController(); loads.current.add(controller);
@@ -343,13 +407,40 @@ function OfficialReadWorkspace() {
       setData(result); setPreviews({}); setActionErrors({});
     } catch (failure) {
       if (mounted.current && current === generation.current && !isAbort(failure)) {
-        setData(null); setPreviews({}); setPermissionDenied(failure?.response?.status === 403); setError(nativeError(failure, { loading: true }));
+        if (nativeCapabilityRevoked(failure, "connections")) clearPrivate(failure);
+        else { setData(null); setPreviews({}); setPermissionDenied(false); setError(nativeError(failure, { loading: true })); }
       }
     } finally {
       loads.current.delete(controller);
       if (mounted.current && current === generation.current) setLoading(false);
     }
-  }, []);
+  }, [clearPrivate]);
+  const refreshChannel = useCallback(async (channel, operation) => {
+    const controller = new AbortController();
+    const current = generation.current;
+    loads.current.add(controller);
+    const unavailable = () => {
+      mergeChannel(channel, (connection) => ({ ...connection, status: "readiness_unavailable", enabled: false, preview_available: false, readiness: undefined }));
+      setActionErrors((value) => ({ ...value, [channel]: "تعذر تحديث جاهزية هذه القناة. حدّث الحالة قبل المتابعة." }));
+    };
+    try {
+      const { data: result } = await api.get(`${READONLY_ROOT}/connections`, { signal: controller.signal, timeout: 15000 });
+      if (!mounted.current || generation.current !== current || requests.current.get(channel) !== operation) return false;
+      if (!result || !Array.isArray(result.connections) || typeof result.can_manage !== "boolean" || typeof result.live_network_enabled !== "boolean") { unavailable(); return false; }
+      if (result.can_manage !== true) { clearPrivate({ response: { status: 403 } }); return false; }
+      const connection = result.connections.find((item) => item.channel === channel);
+      if (!connection) { unavailable(); return false; }
+      mergeChannel(channel, connection);
+      setData((previous) => previous ? { ...previous, live_network_enabled: result.live_network_enabled } : previous);
+      return true;
+    } catch (failure) {
+      if (mounted.current && generation.current === current && requests.current.get(channel) === operation && !isAbort(failure)) {
+        if (nativeCapabilityRevoked(failure, "connections")) clearPrivate(failure);
+        else unavailable();
+      }
+      return false;
+    } finally { loads.current.delete(controller); }
+  }, [clearPrivate, mergeChannel]);
   useEffect(() => {
     mounted.current = true; load();
     return () => { mounted.current = false; generation.current += 1; for (const controller of loads.current) controller.abort(); for (const request of requests.current.values()) request.controller.abort(); loads.current.clear(); requests.current.clear(); };
@@ -373,13 +464,31 @@ function OfficialReadWorkspace() {
           setActionErrors((value) => ({ ...value, [channel]: "تعذر تأكيد حدود القراءة أو عزل أثرها. لم تُعرض سجلات بديلة." })); return;
         }
         setPreviews((value) => ({ ...value, [channel]: result }));
+        mergeChannel(channel, (previousConnection) => ({ ...previousConnection,
+          readiness: result.readiness && typeof result.readiness === "object" ? result.readiness : undefined,
+          last_read_at: result.observed_at || previousConnection.last_read_at }));
         setNotices((value) => ({ ...value, [channel]: "استجابة قراءة محدودة فقط؛ لا استيراد أو أثر تشغيلي." }));
       } else {
-        await load();
-        if (mounted.current && requests.current.get(channel) === operation) setNotices((value) => ({ ...value, [channel]: kind === "stop" ? "سُجّل إيقاف هذه القناة دون إعادة نشر أو طلب إلى المزوّد." : "حُفظ مرجع الإعداد الخاص، وبقيت القراءة موقوفة." }));
+        const completeConnection = result?.channel === channel && typeof result.status === "string"
+          && Number.isInteger(result.revision) && result.config && typeof result.config === "object";
+        if (completeConnection) mergeChannel(channel, result);
+        const refreshed = completeConnection || await refreshChannel(channel, operation);
+        if (refreshed && mounted.current && requests.current.get(channel) === operation) setNotices((value) => ({ ...value, [channel]: kind === "stop" ? "سُجّل إيقاف هذه القناة دون إعادة نشر أو طلب إلى المزوّد." : "حُفظ مرجع الإعداد الخاص، وبقيت القراءة موقوفة." }));
       }
     } catch (failure) {
-      if (mounted.current && requests.current.get(channel) === operation && !isAbort(failure)) setActionErrors((value) => ({ ...value, [channel]: nativeError(failure) }));
+      if (mounted.current && requests.current.get(channel) === operation && !isAbort(failure)) {
+        if (nativeCapabilityRevoked(failure, kind)) clearPrivate(failure);
+        else {
+          setActionErrors((value) => ({ ...value, [channel]: nativeError(failure) }));
+          const code = nativeErrorCode(failure);
+          const state = code === "permission_missing" ? "permission_missing" : code === "authorization_expired" ? "authorization_expired"
+            : failure?.response?.status >= 500 ? "unreachable" : "unproven";
+          mergeChannel(channel, (connection) => ({ ...connection,
+            ...(code ? { status: code } : {}), ...(code === "disabled" ? { enabled: false, preview_available: false } : {}),
+            readiness: { ...connection.readiness, orders_read_permission: { state, proved_at: null },
+              last_successful_read: connection.readiness?.last_successful_read ? { ...connection.readiness.last_successful_read, current: false } : null } }));
+        }
+      }
     } finally {
       if (requests.current.get(channel) === operation) { requests.current.delete(channel); if (mounted.current) setBusy((value) => ({ ...value, [channel]: "" })); }
     }
@@ -392,7 +501,7 @@ function OfficialReadWorkspace() {
     {error && <p className="marketplace-native-error" role={permissionDenied ? "status" : "alert"}>{error}</p>}
     {data && !canManage && <p className="marketplace-native-permission" role="status">{privateReadAccessMessage}</p>}
     {data && <div className="marketplace-native-grid">{CHANNELS.filter((item) => item.channel !== "salla").map((definition) => {
-      const connection = data.connections.find((item) => item.channel === definition.channel) || { channel: definition.channel, status: "not_configured", enabled: false, config: {}, revision: 0 };
+      const connection = data.connections.find((item) => item.channel === definition.channel) || { channel: definition.channel, status: "readiness_unavailable", enabled: false, config: {}, revision: 0 };
       return <OfficialConnectionCard key={definition.channel} definition={definition} connection={connection} canManage={canManage} globalEnabled={data.live_network_enabled === true} loading={loading} busyKind={busy[definition.channel]} error={actionErrors[definition.channel]} notice={notices[definition.channel]} preview={previews[definition.channel]} onAction={(kind, body) => perform(definition.channel, kind, body)} />;
     })}</div>}
   </section>;

@@ -103,6 +103,16 @@
 .marketplace-native-card { padding: 17px; border: 1px solid #dce5dd; border-radius: 10px; background: #fff; min-width: 0; }
 .marketplace-native-card-heading { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; margin-bottom: 9px; }
 .marketplace-native-card-heading h3 { direction: ltr; }
+.marketplace-readiness { margin: 14px 0; padding: 12px; border: 1px solid #dbe5dc; border-radius: 8px; background: #f8fbf7; }
+.marketplace-readiness h4 { font-size: 13px; font-weight: 700; margin-bottom: 8px; }
+.marketplace-readiness dl { margin: 0; display: grid; gap: 8px; }
+.marketplace-readiness dl > div { padding-bottom: 8px; border-bottom: 1px solid #e3ebe1; }
+.marketplace-readiness dt { font-size: 10px; color: #71806f; }
+.marketplace-readiness dd { margin: 3px 0 0; color: #354e3e; font-size: 12px; line-height: 1.7; }
+.marketplace-readiness small { display: block; font-size: 10px; color: #6d7c69; overflow-wrap: anywhere; }
+.marketplace-readiness-scope { padding: 9px 0; color: #546b54; font-size: 10px; overflow-wrap: anywhere; }
+.marketplace-readiness-scope summary { cursor: pointer; font-weight: 650; margin-bottom: 5px; }
+.marketplace-readiness-limits { font-size: 10px; color: #74633c; padding: 7px 0; }
 .marketplace-native-docs { display: inline-block; color: #28624b; text-decoration: underline; text-underline-offset: 3px; font-size: 12px; margin: 10px 0 5px; }
 .marketplace-native-error { background: #fff5f2; border: 1px solid #e9bba9; padding: 10px; border-radius: 6px; margin: 10px 0 !important; font-size: 12px; color: #934528; }
 .marketplace-native-permission { padding: 13px; border-radius: 7px; background: #f3f0e7; margin-top: 12px !important; color: #74633c; font-size: 12px; }

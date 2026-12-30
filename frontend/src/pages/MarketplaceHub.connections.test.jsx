@@ -73,13 +73,15 @@ test("a native owner denial leaves synthetic staging available without substitut
 });
 
 test("a staging write grant cannot expose official private configuration when native management is false", async () => {
-  nativeGet.mockResolvedValue({ data: nativeState({ can_manage: false, connections: [qualified()] }) });
+  nativeGet.mockResolvedValue({ data: nativeState({ can_manage: false, connections: [{ ...qualified(), readiness: provedReadiness() }] }) });
   await show();
   const official = host.querySelector('[data-testid="official-read-workspace"]');
   expect(official.textContent).toContain("خاصة بالمالك");
   expect(official.querySelector("form")).toBeNull();
   expect(official.textContent).not.toContain("synthetic-private-seller");
   expect(official.textContent).not.toContain("synthetic-private-ref");
+  expect(official.querySelector('[data-testid="readiness-orders-amazon_sa"]')).toBeNull();
+  expect(official.textContent).not.toContain("توجد قراءة طلبات محددة النطاق");
   expect(host.querySelector('[data-testid="account-form"] button').disabled).toBe(false);
 });
 
@@ -149,7 +151,7 @@ test("a channel stop persists without a publish or preview and includes its know
 
 test("a provider preview failure clears official results and never falls back to synthetic data", async () => {
   nativeGet.mockResolvedValue({ data: nativeState({ live_network_enabled: true, connections: [qualified()] }) });
-  api.post.mockRejectedValue({ response: { status: 401, data: { detail: "Bearer MUST-NOT-RENDER-TOKEN" } } });
+  api.post.mockRejectedValue({ response: { status: 409, data: { detail: { code: "authorization_expired", message: "MUST-NOT-RENDER-TOKEN" } } } });
   await show();
   await click('[data-testid="readonly-preview-amazon_sa"]');
   const card = host.querySelector('[data-testid="readonly-channel-amazon_sa"]');
@@ -293,4 +295,130 @@ test("actual authorization and live-network approval gap codes have distinct act
   expect(gaps[0]).toContain("تسجيل البائع لا يثبت تفويض التطبيق");
   expect(gaps[1]).toContain("اعتماد منفصل");
   expect(gaps[0]).not.toBe(gaps[1]);
+});
+
+const unprovenReadiness = (extras = {}) => ({
+  store_setup: { state: "unverified" }, secret_reference: { state: "missing", credentials_available: false },
+  orders_read_permission: { state: "unproven", proved_at: null }, last_successful_read: null,
+  other_capabilities: { inventory: "unproven", shipping: "unproven", settlement: "unproven" }, ...extras,
+});
+const provedReadiness = (channel = "amazon_sa", extras = {}) => unprovenReadiness({
+  store_setup: { state: "verified" }, secret_reference: { state: "saved", credentials_available: true },
+  orders_read_permission: { state: "proven", proved_at: "2026-12-30T11:00:00+00:00" },
+  last_successful_read: { observed_at: "2026-12-30T11:00:00+00:00", current: true, scope: {
+    resource: "orders", country: "SA", channel, seller_id: "synthetic-private-seller",
+    last_updated_after: "2026-12-01T07:00:00+00:00", last_updated_before: "2026-12-01T08:00:00+00:00",
+    source_version: "synthetic-official-contract-v1", record_count: 1, complete: false,
+  } }, ...extras,
+});
+
+test("each channel distinguishes store evidence, saved reference, proved order permission and its historical scope", async () => {
+  const amazon = { ...qualified(), readiness: provedReadiness() };
+  amazon.readiness.last_successful_read.scope.record_count = 0;
+  const noon = { ...qualified("noon_ksa"), connection_verified: true, readiness: unprovenReadiness({ secret_reference: { state: "saved", credentials_available: true } }) };
+  const trendyol = { ...qualified("trendyol_ksa"), enabled: false, readiness: unprovenReadiness({ store_setup: { state: "incomplete" }, orders_read_permission: { state: "unreachable", proved_at: null } }) };
+  nativeGet.mockResolvedValue({ data: nativeState({ connections: [amazon, noon, trendyol] }) });
+  await show();
+  expect(host.querySelector('[data-testid="readiness-store-amazon_sa"]').textContent).toContain("مثبت");
+  expect(host.querySelector('[data-testid="readiness-store-noon_ksa"]').textContent).toContain("لم يُثبت");
+  expect(host.querySelector('[data-testid="readiness-store-trendyol_ksa"]').textContent).toContain("غير مكتمل");
+  expect(host.querySelector('[data-testid="readiness-secret-noon_ksa"]').textContent).toContain("محفوظ");
+  expect(host.querySelector('[data-testid="readiness-orders-noon_ksa"]').textContent).toContain("غير مثبت");
+  expect(host.querySelector('[data-testid="readiness-orders-trendyol_ksa"]').textContent).toContain("تعذر الوصول");
+  expect(host.querySelector('[data-testid="readiness-orders-amazon_sa"]').textContent).toContain("قراءة الطلبات فقط");
+  const scope = host.querySelector('[data-testid="readiness-scope-amazon_sa"]');
+  expect(scope.textContent).toContain("2026-12-01T07:00:00+00:00");
+  expect(scope.textContent).toContain("synthetic-official-contract-v1");
+  expect(scope.textContent).toContain("السجلات: 0");
+  expect(scope.textContent).toContain("قراءة جزئية");
+  expect(host.querySelector('[data-testid="readiness-other-amazon_sa"]').textContent).toContain("المخزون: غير مثبت");
+  expect(host.querySelector('[data-testid="readiness-other-amazon_sa"]').textContent).toContain("الشحن: غير مثبت");
+});
+
+test("legacy flags and incomplete channel entries never substitute for readiness evidence", async () => {
+  nativeGet.mockResolvedValue({ data: nativeState({ connections: [{ ...qualified(), connection_verified: true }] }) });
+  await show();
+  expect(host.querySelector('[data-testid="readiness-orders-amazon_sa"]').textContent).toContain("غير مثبت");
+  expect(host.querySelector('[data-testid="readiness-store-amazon_sa"]').textContent).toContain("غير معروفة");
+  const missing = host.querySelector('[data-testid="readonly-channel-noon_ksa"]');
+  expect(missing.textContent).toContain("بيانات القناة غير مكتملة");
+  expect(missing.querySelector('[data-testid="readonly-preview-noon_ksa"]').disabled).toBe(true);
+});
+
+test("persisted readiness returned with an official preview updates only its proved orders scope", async () => {
+  nativeGet.mockResolvedValue({ data: nativeState({ live_network_enabled: true, connections: [{ ...qualified(), readiness: unprovenReadiness() }] }) });
+  api.post.mockResolvedValue({ data: preview("amazon_sa", { readiness: provedReadiness() }) });
+  await show();
+  expect(host.querySelector('[data-testid="readiness-orders-amazon_sa"]').textContent).toContain("غير مثبت");
+  await click('[data-testid="readonly-preview-amazon_sa"]');
+  expect(host.querySelector('[data-testid="readiness-orders-amazon_sa"]').textContent).toContain("قراءة الطلبات فقط");
+  expect(host.querySelector('[data-testid="readiness-last-read-amazon_sa"]').textContent).toContain("2026-12-30T11:00:00+00:00");
+  expect(host.querySelector('[data-testid="readiness-other-amazon_sa"]').textContent).toContain("التسوية: غير مثبت");
+  expect(nativeGet).toHaveBeenCalledTimes(1);
+});
+
+test("records returned without explicit readiness cannot prove orders authorization", async () => {
+  nativeGet.mockResolvedValue({ data: nativeState({ live_network_enabled: true, connections: [{ ...qualified(), connection_verified: true }] }) });
+  api.post.mockResolvedValue({ data: preview() });
+  await show();
+  await click('[data-testid="readonly-preview-amazon_sa"]');
+  expect(host.querySelector('[data-testid="readonly-record"]')).not.toBeNull();
+  expect(host.querySelector('[data-testid="readiness-orders-amazon_sa"]').textContent).toContain("غير مثبت");
+});
+
+test.each(["full_connection_response", "scoped_legacy_refresh"])("stopping Amazon preserves the Noon preview and eligibility through %s", async (mode) => {
+  const amazon = { ...qualified(), readiness: provedReadiness() };
+  const noon = { ...qualified("noon_ksa"), readiness: provedReadiness("noon_ksa") };
+  const stopped = { ...amazon, enabled: false, status: "disabled", preview_available: false, revision: 4,
+    readiness: provedReadiness("amazon_sa", { orders_read_permission: { state: "unproven", proved_at: null },
+      last_successful_read: { ...provedReadiness().last_successful_read, current: false } }) };
+  nativeGet.mockResolvedValueOnce({ data: nativeState({ live_network_enabled: true, connections: [amazon, noon] }) })
+    .mockResolvedValue({ data: nativeState({ live_network_enabled: true, connections: [stopped, noon] }) });
+  let finishStop;
+  api.post.mockImplementation((path, body) => path.endsWith("/preview")
+    ? Promise.resolve({ data: preview(body.channel, { readiness: provedReadiness(body.channel) }) })
+    : new Promise((resolve) => { finishStop = resolve; }));
+  await show();
+  await click('[data-testid="readonly-preview-noon_ksa"]');
+  await click('[data-testid="readonly-stop-amazon_sa"]');
+  expect(host.querySelector('[data-testid="readonly-preview-noon_ksa"]').disabled).toBe(false);
+  expect(host.querySelector('[data-testid="readonly-preview-result-noon_ksa"]')).not.toBeNull();
+  await act(async () => finishStop({ data: mode === "full_connection_response" ? stopped : {} }));
+  expect(host.querySelector('[data-testid="readonly-preview-noon_ksa"]').disabled).toBe(false);
+  expect(host.querySelector('[data-testid="readonly-preview-result-noon_ksa"]')).not.toBeNull();
+  expect(host.querySelector('[data-testid="readiness-orders-amazon_sa"]').textContent).toContain("غير مثبت");
+  expect(host.querySelector('[data-testid="readiness-last-read-amazon_sa"]').textContent).toContain("سابقة");
+  expect(nativeGet).toHaveBeenCalledTimes(mode === "full_connection_response" ? 1 : 2);
+});
+
+test("a provider permission failure downgrades only its channel and leaves another channel usable", async () => {
+  nativeGet.mockResolvedValue({ data: nativeState({ live_network_enabled: true, connections: [
+    { ...qualified("noon_ksa"), readiness: provedReadiness("noon_ksa") },
+    { ...qualified("trendyol_ksa"), readiness: provedReadiness("trendyol_ksa") },
+  ] }) });
+  api.post.mockImplementation((_path, body) => body.channel === "noon_ksa"
+    ? Promise.reject({ response: { status: 403, data: { detail: { code: "permission_missing" } } } })
+    : Promise.resolve({ data: preview(body.channel, { readiness: provedReadiness(body.channel) }) }));
+  await show();
+  await click('[data-testid="readonly-preview-noon_ksa"]');
+  expect(host.querySelector('[data-testid="readiness-orders-noon_ksa"]').textContent).toContain("صلاحية القراءة ناقصة");
+  expect(host.querySelector('[data-testid="readonly-preview-trendyol_ksa"]').disabled).toBe(false);
+  await click('[data-testid="readonly-preview-trendyol_ksa"]');
+  expect(host.querySelector('[data-testid="readonly-preview-result-trendyol_ksa"]')).not.toBeNull();
+});
+
+test.each([
+  [403, "marketplace_readonly_owner_required"], [401, null],
+])("native capability revocation (%s) clears every private channel view", async (status, code) => {
+  nativeGet.mockResolvedValue({ data: nativeState({ live_network_enabled: true, connections: [qualified(), qualified("noon_ksa")] }) });
+  api.post.mockResolvedValueOnce({ data: preview("noon_ksa") })
+    .mockRejectedValue({ response: { status, data: { detail: code ? { code } : "not-public" } } });
+  await show();
+  await click('[data-testid="readonly-preview-noon_ksa"]');
+  expect(host.querySelector('[data-testid="readonly-preview-result-noon_ksa"]')).not.toBeNull();
+  await click('[data-testid="readonly-preview-amazon_sa"]');
+  expect(host.querySelector('[data-testid="readonly-record"]')).toBeNull();
+  expect(host.querySelector('[data-testid="readonly-config-amazon_sa"]')).toBeNull();
+  expect(host.querySelector('[data-testid="readonly-config-noon_ksa"]')).toBeNull();
+  expect(host.textContent).not.toContain("not-public");
 });

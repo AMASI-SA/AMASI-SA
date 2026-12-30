@@ -23,6 +23,7 @@ from .contract import CHANNELS, ContractError, ReviewConflict, identity, text, t
 from .impact import preview_impact
 from .providers.base import ProviderReadError, ReadPage
 from .retry import read_retry_plan
+from .readiness import project_readiness
 
 CONNECTIONS = "marketplace_hub_readonly_connections_v1"
 MAX_SEEN = 512
@@ -181,6 +182,10 @@ class ReadBroker:
         row = {"_id": key, "owner_id": owner_id, "channel": channel, "config": config,
                "enabled": False, "generation": uuid4().hex, "revision": current["revision"] + 1 if current else 1,
                "status": "disabled", "seen": {}, "preview": None, "last_read_at": None}
+        if current and current.get("config", {}).get("seller_id") == config["seller_id"]:
+            for field in ("store_setup_evidence", "last_successful_read", "last_read_at"):
+                if field in current:
+                    row[field] = deepcopy(current[field])
         if current:
             changed = await self.db[CONNECTIONS].replace_one({"_id": key, "revision": current["revision"]}, row)
             if changed.modified_count != 1:
@@ -207,25 +212,33 @@ class ReadBroker:
     async def connection(self, owner_id, channel, row=None):
         if row is None:
             row = await self.db[CONNECTIONS].find_one({"_id": identity(owner_id, channel), "owner_id": owner_id})
+        config = row.get("config", {}) if row else {}
+        config = config if isinstance(config, dict) else {}
         configured = False
         if row:
             try:
-                configured = bool(await self.secrets(owner_id, channel, row["config"]["secret_ref"]))
+                configured = bool(await self.secrets(owner_id, channel, config.get("secret_ref")))
             except ProviderReadError:
                 pass
         enabled = bool(row and row.get("enabled") is True)
         live = self.allowed() is True
         eligible = enabled and live and configured
+        row_status = row.get("status", "ready") if row else "not_configured"
+        row_status = row_status if isinstance(row_status, str) else "invalid_configuration"
         status = ("not_configured" if not row else "disabled" if not enabled else
-                  "waiting_approval" if not live else "credentials_missing" if not configured else row.get("status", "ready"))
+                  "waiting_approval" if not live else "credentials_missing" if not configured else row_status)
         if eligible and status in {"disabled", "waiting_approval"}:
             status = "ready"
+        readiness = project_readiness(row, channel, credentials_available=configured, status=status,
+                                      eligible=eligible, now=self.now())
         return {"channel": channel, "label": {"amazon_sa": "Amazon.sa", "noon_ksa": "Noon KSA", "trendyol_ksa": "Trendyol KSA"}[channel],
                 "status": status, "enabled": enabled, "secret_configured": configured,
-                "config": deepcopy(row["config"]) if row else {}, "revision": row["revision"] if row else 0,
+                "config": {key: deepcopy(config[key]) for key in ("seller_id", "secret_ref", "warehouse_code", "merchant_code",
+                    "last_updated_after", "last_updated_before", "country", "region", "fulfillment_model") if key in config},
+                "revision": row.get("revision", 0) if row else 0,
                 "last_read_at": row.get("last_read_at") if row else None,
-                "connection_verified": bool(eligible and status == "ready" and row
-                                            and row.get("last_read_generation") == row["generation"]),
+                "connection_verified": readiness["orders_read_permission"]["state"] == "proven",
+                "readiness": readiness,
                 "preview_available": eligible, "preferred_limit": 50 if channel == "noon_ksa" else 20,
                 "gaps": ["seller_registration_is_not_app_authorization"] + ([] if live else ["live_network_approval_required"])}
 
@@ -308,14 +321,20 @@ class ReadBroker:
                       "complete": page.complete, "gaps": list(page.gaps), "source_version": page.source_version,
                       "country_evidence": page.country_evidence, "observed_at": self.now().isoformat(),
                       "duplicate_records": duplicates, "impact_preview": preview_impact(list(unique.values()), approved_context)}
+            successful = {"observed_at": result["observed_at"], "scope": {
+                "resource": "orders", "country": "SA", "channel": channel, "seller_id": row["config"]["seller_id"],
+                "last_updated_after": row["config"]["last_updated_after"],
+                "last_updated_before": row["config"].get("last_updated_before"),
+                "source_version": page.source_version, "record_count": len(result["records"]), "complete": page.complete}}
             await guard()
             changed = await collection.find_one_and_update({**selector, "lease_until": {"$gt": self.now()}},
                 {"$set": {"seen": seen, "preview": result, "last_read_at": result["observed_at"],
+                          "last_successful_read": successful,
                           "last_read_generation": row["generation"], "status": "ready"},
                  "$unset": {"lease_id": "", "lease_until": ""}, "$inc": {"revision": 1}}, return_document=ReturnDocument.AFTER)
             if not changed:
                 raise ProviderReadError("disabled")
-            return result
+            return {**result, "readiness": (await self.connection(owner_id, channel, changed))["readiness"]}
         except (asyncio.TimeoutError, httpx.HTTPError):
             await collection.update_one(selector, {"$set": {"status": "provider_unavailable"}, "$unset": {"lease_id": "", "lease_until": ""}})
             raise ProviderReadError("provider_unavailable", retryable=True) from None

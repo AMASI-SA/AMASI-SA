@@ -9,7 +9,7 @@ def lifecycle_issue(order):
     if order.get("review_required") or order.get("review_status") == "conflicted":
         return "order_requires_review"
     status = order.get("status")
-    if status not in {"pending", "confirmed", "partially_shipped", "shipped", "cancelled", "partially_returned", "returned"}:
+    if not isinstance(status, str) or status not in {"pending", "confirmed", "partially_shipped", "shipped", "cancelled", "partially_returned", "returned"}:
         return "lifecycle_unknown"
     lines = order.get("lines")
     if not isinstance(lines, list) or not 1 <= len(lines) <= 100:

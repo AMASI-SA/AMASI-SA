@@ -7,6 +7,41 @@ owner approval; it does not activate the committed network or channel switches.
 
 ## Current PM follow-up — impact proof before further integration
 
+### WIP checkpoint after independent impact commit
+
+First required impact-only source was pushed at
+`06fa322f1290bdbaa608ddf868e7c0aafca9665d`. The next WIP adds four separate
+readiness evidence stages, orders-only successful-read scope/history and
+per-channel UI refresh/isolation. Reference presence and legacy flags cannot
+prove permission; stopping one channel does not erase another channel's preview.
+Store-registration evidence can only come from a private operator record, not
+the configuration form. POST preview returns the persisted readiness evidence.
+
+`ProposalStore` adds one isolated synthetic pool document holding an immutable
+net-available source snapshot and all proposed claims/receipts in one CAS.
+Duplicate/stale/identity/version rules are explicit. Complete cancellation
+replaces claims once; an ambiguous later update retains old capacity as a hold
+instead of inventing a release. Unknown balance, platform and unmatched requests
+never acquire new claims. Only this labelled lab collection is writable; it is
+not an operating stock balance, reservation, Salla mirror or accounting ledger.
+
+Fresh coordinator focused run: **134 passed /0 skips** (impact, scoped readiness,
+proposal unit cases and existing default-provider/read broker integration).
+Independent evidence: **70 frontend /3 suites** and **5 real-Mongo proposal
+cases**, including three separately launched Python workers racing the last
+shared unit with each channel serving as the bundle seller. Duplicate, partial
+cancellation, restart and retry preserve the immutable source and eight protected
+business sentinels. The original 84 Mongo cases remain unchanged and mandatory.
+Full integrated backend/frontend/build/CI verification follows the pure journey
+and runnable HTTP lab batch; these focused results do not replace that gate.
+
+The native-read-to-match/hold journey is still in an exclusive agent scope and
+is not part of this WIP checkpoint. Next: integrate its explicitly labelled
+synthetic enrichment, run the last-shared-piece journey from fake native HTTP to
+proposed allocation and known/unknown shipping/settlement, then capture the exact
+source and complete verification. No live account/credential details, runtime
+switch activation, operational import, /app, lease, merge or deployment.
+
 PM [8234161171](https://github.com/AMASI-SA/AMASI-SA/pull/2680#issuecomment-8234161171)
 accepted the prior ordering correction and native-read batch at
 `3cca5d313f0eb2444a66f1acd5c452c271189bf2` within mocked transport only.
