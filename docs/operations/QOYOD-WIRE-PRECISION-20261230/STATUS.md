@@ -45,8 +45,17 @@ sender, existing LRM, document rounding alignment and COD preflight. The new11
 checks cover positive/negative residuals, independent Decimal document arithmetic
 on JSON, source immutability, unchanged gift/shipping lines and the final0.01
 boundary. No provider requests or live writes occur in these tests. A narrow
-Python3.11 CI workflow runs the same suites with only test credentials and an
-invalid provider URL; its result is pending.
+Python3.11 CI workflow runs the same suites with a disposable process-only key
+and an invalid provider URL. The first run on b45a5939f2a68af43a92b564d9f6ba2dd877b924
+reported28 passed/1 failed because its newly added literal test key had the
+wrong decoded length, before the mocked sender ran (job163398382506). Replaced
+that fixture setup with the same Fernet.generate_key used by the passing local
+run; runtime and tests remain unchanged. Exact new-head CI remains pending.
+
+Independent read-only diff review found no blocker. It confirmed that per-line
+wire ranking is a heuristic, while the original document preflight remains the
+final authority. Its separate240 synthetic document differential found no new
+failure in that limited sample; it is not an exhaustive proof or extra live sends.
 
 Private offline numeric replay of all five currently held amount-error shapes
 also passes the original outgoing preflight:2 exact and3 at-0.01 within the

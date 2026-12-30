@@ -35,17 +35,25 @@ jobs:
         env:
           PYTHONPATH: backend:backend/tests
           QOYOD_API_BASE: https://example.invalid
-          # Disposable fixture key; no production credentials or network writes.
-          QOYOD_TOKEN_ENC_KEY: MDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDAwMDA=
         run: |
           python -m py_compile backend/integrations/qoyod_manual/rounding_lrm_exact.py
-          python -m pytest -q --junitxml=wire-precision-results.xml \
-            backend/tests/test_qoyod_lrm_wire_precision.py \
-            backend/tests/test_qoyod_item_mill_rounding.py \
-            backend/tests/test_qoyod_rounding_final_payload.py \
-            backend/tests/test_qoyod_rounding_lrm.py \
-            backend/tests/test_qoyod_manual_document_rounding_alignment.py \
-            backend/tests/test_qoyod_cod_preflight_iter293_2.py
+          python - <<'PY'
+          import os
+          import pytest
+          from cryptography.fernet import Fernet
+
+          # Disposable process-only fixture key; never use production credentials.
+          os.environ["QOYOD_TOKEN_ENC_KEY"] = Fernet.generate_key().decode()
+          raise SystemExit(pytest.main([
+              "-q", "--junitxml=wire-precision-results.xml",
+              "backend/tests/test_qoyod_lrm_wire_precision.py",
+              "backend/tests/test_qoyod_item_mill_rounding.py",
+              "backend/tests/test_qoyod_rounding_final_payload.py",
+              "backend/tests/test_qoyod_rounding_lrm.py",
+              "backend/tests/test_qoyod_manual_document_rounding_alignment.py",
+              "backend/tests/test_qoyod_cod_preflight_iter293_2.py",
+          ]))
+          PY
       - name: Retain contract results
         if: always()
         uses: actions/upload-artifact@v4
