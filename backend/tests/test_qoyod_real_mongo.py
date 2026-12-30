@@ -367,3 +367,79 @@ async def test_real_sender_unknown_reference_never_creates_invoice(real_db, monk
     await sender_tests.test_unknown_qoyod_reference_lookup_never_reaches_a_write(db, monkeypatch, 503, actor)
     assert await db.qoyod_invoices.count_documents({}) == 0
     assert (await db.qoyod_manual_send_locks.find_one({}))['status'] == 'failed'
+
+
+@pytest.mark.asyncio
+async def test_prelookup_transfer_has_one_winner_and_fences_old_finalization(real_db):
+    from integrations.qoyod_manual import reference_review as review
+    from integrations.qoyod_manual.send import _acquire_lock, _finalize_lock, ManualSendRefused
+    from tests.test_qoyod_reference_review import prelookup_case
+    db, _ = real_db
+    _, lock, _ = prelookup_case()
+    await db.qoyod_manual_send_locks.insert_one(lock)
+    saved = await db.qoyod_manual_send_locks.find_one({'order_number': '123'})
+    previous = review.prelookup_lock_snapshot(saved, 'main', '123')
+    results = await asyncio.gather(*[
+        _acquire_lock(db, user_id='main', order_number='123', actor=actor,
+                      expected_prelookup_lock=previous)
+        for actor in ('reviewer-one', 'reviewer-two')], return_exceptions=True)
+    winners = [value for value in results if isinstance(value, str)]
+    assert len(winners) == 1
+    assert sum(isinstance(value, ManualSendRefused) for value in results) == 1
+    await _finalize_lock(db, user_id='main', order_number='123', lock_id=lock['lock_id'],
+                         status='failed', error={'code': 'old-worker-returned'})
+    with pytest.raises(review.ReviewRequired):
+        await review.mark_reference_phase(db, 'main', '123', lock['actor'], lock['lock_id'], before_lookup=False)
+    current = await db.qoyod_manual_send_locks.find_one({'order_number': '123'})
+    assert current['lock_id'] == winners[0]
+    assert current['status'] == 'in_progress' and current['last_error'] is None
+    assert 'reference_phase' not in current
+    assert await db.qoyod_manual_send_locks.count_documents({}) == 1
+
+
+@pytest.mark.asyncio
+async def test_prelookup_transfer_fences_real_sender_paused_in_reference_get(real_db):
+    from tests.test_qoyod_reference_review import paused_sender_transfer
+    db, _ = real_db
+    await paused_sender_transfer(db)
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('changed_field', ['write_phase', 'invoice_id', 'phase_time', 'actor', 'started_at'])
+async def test_prelookup_transfer_loses_cas_if_old_worker_advances(real_db, changed_field):
+    from types import SimpleNamespace
+    from integrations.qoyod_manual import reference_review as review
+    from integrations.qoyod_manual.send import _acquire_lock, ManualSendRefused
+    from tests.test_qoyod_reference_review import prelookup_case
+    db, _ = real_db
+    _, lock, _ = prelookup_case()
+    coll = db.qoyod_manual_send_locks
+    await coll.insert_one(lock)
+    previous = review.prelookup_lock_snapshot(await coll.find_one({'order_number': '123'}), 'main', '123')
+    at_cas, continue_cas = asyncio.Event(), asyncio.Event()
+
+    class PausedCollection:
+        create_index = coll.create_index
+        find_one = coll.find_one
+
+        async def update_one(self, selector, update):
+            at_cas.set()
+            await continue_cas.wait()
+            return await coll.update_one(selector, update)
+
+    task = asyncio.create_task(_acquire_lock(SimpleNamespace(qoyod_manual_send_locks=PausedCollection()),
+        user_id='main', order_number='123', actor='reviewer', expected_prelookup_lock=previous))
+    await asyncio.wait_for(at_cas.wait(), timeout=5)
+    if changed_field == 'write_phase':
+        await review.mark_reference_phase(db, 'main', '123', lock['actor'], lock['lock_id'], before_lookup=False)
+    else:
+        change = {'invoice_id': {'manual_qoyod_invoice_id': '42'},
+                  'phase_time': {'reference_phase.at': datetime.now(timezone.utc)},
+                  'actor': {'actor': 'other-worker'},
+                  'started_at': {'started_at': datetime.now(timezone.utc)}}[changed_field]
+        await coll.update_one({'order_number': '123'}, {'$set': change})
+    before = await coll.find_one({'order_number': '123'})
+    continue_cas.set()
+    with pytest.raises(ManualSendRefused):
+        await task
+    assert await coll.find_one({'order_number': '123'}) == before
