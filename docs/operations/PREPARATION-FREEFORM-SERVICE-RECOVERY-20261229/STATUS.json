@@ -77,7 +77,7 @@
     "Own prepare actor preparation-2659-01a2c293-d947-7623-ba08-5d165d982a4c, fresh prepublish, one publish, newer explicit platform success and original verify3/inactive",
     "Original native stored same-file request resume; verify actual receipt/quantity/Nabil, then explicit financial preparation window handoff up to90minutes"
   ],
-  "updated_at": "2026-12-30T00:09:33.553Z",
+  "updated_at": "2026-12-30T00:15:47.952Z",
   "status_only": true,
   "deployment_forbidden": true,
   "source_branch": "codex/preparation-service-release-r4-20261230",
@@ -310,5 +310,15 @@
     "originals": "D:/AMASI-ERP-QA/resume-20261228/fifo13-20261229/release-2657-original-20261230",
     "no_Root_repeat_verification_or_takeover": true,
     "UI_observed_verbatim": "Green Deployment finished Dec30,12:45AM; current published100/build71dfca1/previous460214c. No exact Deployment Succeeded card claimed."
+  },
+  "actual_host_rehearsal": {
+    "helper_commit": "30b5a00f1d7fc8f3c4ffec11acdf255fa0eff0f1",
+    "helper_blob": "72b5e0fd33e7bc1dc809231ff1c62bd7a24d1fee",
+    "helper_path": "docs/operations/PREPARATION-FREEFORM-SERVICE-RECOVERY-20261229/host-rehearsal-r4.py",
+    "helper_readback_verified": true,
+    "helper_syntax_verified": true,
+    "evidence_directory": "/app/.release-preserved/PREPARATION-2659-R4-5833fe67",
+    "execution_started": false,
+    "no_lease_during_rehearsal": true
   }
 }
