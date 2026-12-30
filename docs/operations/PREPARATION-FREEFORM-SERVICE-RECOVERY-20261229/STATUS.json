@@ -79,12 +79,12 @@
   "production_assignment_verified": false,
   "task_complete": false,
   "next_safe_actions": [
-    "Do not prepare/prepublish/publish historical R4 5833. Preserve original335pass and host-rehearsal proofs.",
-    "Inspect current2662 readiness and original publisher status read-only; all six preparation fix blobs remain in its parent5833.",
-    "Resolve only owned temporary space, preserve unrelated App files and all pending native request data.",
-    "Accept original native309296347 same-token/Nabil only after current deployment has explicit newer platform success and original verify3/inactive. Then deliver finance window."
+    "Await the explicit user answer to the pending UI-wording question. Do not infer approval from elapsed time or broad prior publish authorization.",
+    "If approved, fresh ADB XML on emulator5554, then same-file resume of durable original309296347 request only; Nabil, quantity1, supplier deferred, automatic deadline. If already committed, inspect existing receipt; no replacement key or duplicate file.",
+    "Verify final actual file/order/unit/employee receipt, preserve original evidence locally and in scoped task checkpoint, then hand off the preparation window to the financial coordinator. Financial publication approval remains separate.",
+    "Do not republish historical5833 or repeat paid2662 original verify. Current release original verified3 and guard inactive already preserved byte-for-byte."
   ],
-  "updated_at": "2026-12-30 01:18:29 UTC",
+  "updated_at": "2026-12-30 01:27:51 UTC",
   "status_only": true,
   "deployment_forbidden": true,
   "source_branch": "codex/preparation-service-release-r4-20261230",
@@ -276,10 +276,12 @@
     "profile": "متجر",
     "Code_tab": "766763252",
     "project_tab": "766763256",
-    "own_terminal4": "read-only original status command waiting on guard operation lock; never type while busy",
-    "own_terminal5": "bash, available for read-only original stdout follow-up",
+    "own_terminal4": "bash; read-only status finished",
+    "own_terminal5": "bash; no pending command",
     "foreign_terminal1": "do not touch",
-    "current_project_panel": "latest deployment logs; newer green Deployment finished03:57, buildb264b44; no literal Succeeded text claimed"
+    "current_project_panel": "Overview; green Deployment finished Dec30 03:57/buildb264b44 replacing71dfca1",
+    "evidence_export_tab": "766763290 closed after successful downloads",
+    "Code_current_file": "/tmp/preparation-2659-r4-retained-5833fe67/paid2662-verify.original.json, opened read-only and not edited"
   },
   "production_branch_changed": true,
   "live_runtime_changed_by_this_task": false,
@@ -424,7 +426,52 @@
     "status": {
       "active": false
     },
-    "status_sha256": "595219792dd54a38a8ace80a6a7fc33b928ea74f0dd1bdfac6a2b708dbe0dd1e"
+    "status_sha256": "595219792dd54a38a8ace80a6a7fc33b928ea74f0dd1bdfac6a2b708dbe0dd1e",
+    "local_original_export": {
+      "directory": "D:\\codex-evidence\\mezan-preparation-309296347-20261229\\r4\\published2662-original",
+      "verified": true,
+      "checks": 3,
+      "guard": {
+        "active": false
+      },
+      "files": [
+        {
+          "file": "paid2662-verify.original.json",
+          "sha256": "aac6af6174e5ed0caa5d8642a31a9273fb042b1a821f27848b7bdb3e06573dab",
+          "bytes": 44121
+        },
+        {
+          "file": "paid2662-status.original.json",
+          "sha256": "595219792dd54a38a8ace80a6a7fc33b928ea74f0dd1bdfac6a2b708dbe0dd1e",
+          "bytes": 22
+        },
+        {
+          "file": "paid2662-completion-read.json",
+          "sha256": "e891283a099ffb167b4df53eaeee9e0bea174a13e036aa9effed25ef03c297f0",
+          "bytes": 873
+        }
+      ],
+      "frontend_requests_per_check": 788,
+      "original_result_keys": [
+        "verified",
+        "source_git_sha",
+        "source_base_git_sha",
+        "git_sha",
+        "deployment_git_sha",
+        "release_id",
+        "protocol_version",
+        "backend_runtime_source",
+        "release_control_source",
+        "url",
+        "checks",
+        "boot_started_at",
+        "boot_started_at_observations",
+        "frontend_artifact_tree_sha256",
+        "frontend_checked_requests",
+        "frontend_shell_cache",
+        "frontend_service_workers"
+      ]
+    }
   },
   "ui_wording_approval": {
     "required_for_strict_literal_gate": true,
@@ -432,5 +479,8 @@
     "requested": "Accept newer green Deployment finished03:57/buildb264b44 plus verified3/currentinactive as equivalent to required explicit Deployment Succeeded wording",
     "authority": "User-authored production protocol and actual AGENTS.md157-158",
     "no_approval_assumed": true
-  }
+  },
+  "fix_present_in_current_published_runtime": true,
+  "independent_publisher": "paid-ready-2662",
+  "financial_window_not_started": true
 }
