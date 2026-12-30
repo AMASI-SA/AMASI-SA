@@ -66,8 +66,13 @@ The read-only design reviewer approved direct atomic transfer and identified
 the earlier payment-only branch as requiring a leaf rejection. The implementation
 adds that rejection, exact old lock/actor/start/phase CAS, new lock identity and
 closed-run timestamp ordering. The focused original reference-review suite now
-passes 28 tests (exit 0); `git diff --check` passes. This does not yet verify the
-new concurrency and negative matrix; no production or provider call was made.
+passes 35 tests (exit 0), including changed/missing phase, closed-run/timestamp
+validation, recent-lock transfer, old worker finalization, stale review refusal,
+mutually exclusive recovery options and leaf invoice/payment rejection.
+`git diff --check` passes. Added six disposable real-Mongo concurrency cases
+(one two-reviewer case and five old-worker CAS changes), not yet executed.
+This does not yet prove real-Mongo or full sender integration; no production or
+provider call was made. Independent implementation review is in progress.
 
 Next: add negative and concurrency cases, obtain independent implementation
 review, then run isolated-Mongo and original CI evidence. The implementation is
