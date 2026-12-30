@@ -1,0 +1,104 @@
+{
+  "state": "FEE_DD9E_FIRST_ORIGINAL_CI_ACCEPTED_FINANCE_RECOMPOSITION_ON_CURRENT_MAIN84C_PENDING",
+  "recorded_utc": "2026-12-30T15:16:37.106815+00:00",
+  "parent_Root_checkpoint": "30194891a3aee6e1adca9a7ed5957549a4be2c31",
+  "fresh_production_origin": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
+  "fee_current_execution": {
+    "head": "dd9e89b6e2329fc60d9285d17770757a03b854d4",
+    "branch": "codex/amasi-native-charge-issue-index-ci-20261230",
+    "run": 52773234359,
+    "job": 163343073094,
+    "event": "push",
+    "attempt": 1,
+    "conclusion": "success",
+    "literal_checkout": "dd9e89b6e2329fc60d9285d17770757a03b854d4",
+    "separate_XML_cohorts_PASS": {
+      "main": 1479,
+      "immutable_fee_contract": 33,
+      "owner_navigation": 20,
+      "native_inventory": 93,
+      "focused_issue_fees": 139
+    },
+    "XML_FES": 0,
+    "new24_once_PASS": {
+      "main": 7,
+      "focused": 17
+    },
+    "current_consumers_PASS": {
+      "exporter": 78,
+      "MCP_order_cost_evidence": 94,
+      "provider_actual_source": 9
+    },
+    "main_shell": "Original34 ordered pytest modules and six-token prefix; actual Bash -euo pipefail; original four failed scope-profile parents now passed.",
+    "Root_acceptance": "Read full original report and two runtime-path diff, independently reopened first ZIP/CRC/all five XML and exact24 identities. Accept only this diagnostic execution for integration inputs.",
+    "cleanup": "Original upload and docker stop succeeded; no added post-stop container-absence/global database cleanup proof.",
+    "first7e_failure_preserved": 52764995937,
+    "no_rerun_or_global_unique_total": true
+  },
+  "current_Main_reconciliation": {
+    "input": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
+    "previous": "967ef4556c1cfc1b4679737323a41551076267a4",
+    "merge_PR": 2668,
+    "ordered_parents": [
+      "967ef4556c1cfc1b4679737323a41551076267a4",
+      "19253309635eaf434a8c4230e91ddb690eaebbd9"
+    ],
+    "tree": "0a8000a77fda3a379f482f530c9e3c754de3a55a",
+    "incoming_paths": [
+      "backend/stock_order_files.py",
+      "backend/tests/test_stock_order_files.py",
+      "release/release-intent-v5.json"
+    ],
+    "overlap_overlay19": [],
+    "other7725_records_exact": true,
+    "all19_target_baselines_exact": true,
+    "AGENTS_and_release_controls_unchanged": true,
+    "preserve": "Entire current stock runtime/test and new current intent; retain prior Qoyod and frontend dependency work.",
+    "Main_merge_is_publication_proof": false,
+    "model967_is_historical": true,
+    "model84c_and_new_Source_pending": true
+  },
+  "source_lineage": "Unchanged full-history intent gate still rejects importing old B039 history. Use a fresh ordinary current-Main child; no squash/rebase/retag/guard weakening.",
+  "existing_other_execution": "Native11f and Google0cc original execution remain accepted only at their literal diagnostic heads; neither is released or activated.",
+  "communication": "Latest owner instruction active: implement and test; no routine messages or polling of other user-owned chats. Contact only for a necessary technical dependency or actual release collision. Internal coding/verification agents continue.",
+  "release_gates": {
+    "old_financial_Draft2664_stale": true,
+    "new_source_or_intent_B_created": false,
+    "new_Source_or_B_CI": "NOT_RUN",
+    "actual_Code_rehearsal": "NOT_RUN; editor failed at last fresh attempt",
+    "fresh_original_guard_status": false,
+    "Root_window_or_lease": false,
+    "separate_exact_version_publication_authority": false
+  },
+  "reports": {
+    "fee_first_current_original": {
+      "D_relative_path": "FEE_DD9E_FIRST_ORIGINAL_CI_20261230/r11_port_after_guard/final/REPORT-01.json",
+      "sha256": "6db5f28a367e988cf44969975c853751903d933234a05bf8444d358b856c5ea1",
+      "raw": "PRIVATE_D_ONLY"
+    },
+    "Root_fee_direct_XML": {
+      "D_relative_path": "CONTINUOUS_RELEASE_COORDINATION_20261229/root/FEE-DD9E-DIRECT-ORIGINAL-READBACK-76.json",
+      "sha256": "16571e46d3a3db508bcdb75d44f2fb5a94578a543e77781d146752733a77cae4",
+      "raw": "PRIVATE_D_ONLY"
+    },
+    "Root_fee_acceptance": {
+      "D_relative_path": "CONTINUOUS_RELEASE_COORDINATION_20261229/root/FEE-DD9E-ROOT-ACCEPTANCE.json",
+      "sha256": "70f3d7d62b8b967aef9cb1421a1c2aca2179dc9b27baeeccf22f85863123c62a",
+      "raw": "PRIVATE_D_ONLY"
+    },
+    "Main84c_readonly_delta": {
+      "D_relative_path": "MAIN84CA_OVERLAY19_READONLY_REVIEW_20261230/metadata_capture_ff/REPORT-01.json",
+      "sha256": "20faeb7453836e0b94fae9d2b7268f63c2a6b64babfd32fc5e1d3899e31e115c",
+      "raw": "PRIVATE_D_ONLY"
+    }
+  },
+  "previous59": {
+    "HEAD": "30194891a3aee6e1adca9a7ed5957549a4be2c31",
+    "record_sha256": "214b4d6f131780a1fd13edb657d6056ffa0fd7708e36efe5fb9717475fb9cfd3",
+    "ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8224476775",
+    "exact_remote_record_and_ledger_readback": true
+  },
+  "production_changed_by_Root": false,
+  "Root_Main_Host_lease_publish_business_write": false,
+  "next_safe_action": "Preserve current Main84c stock module/test/intent in a newly bound model of exact financial13 plus fee5 and corrected workflow. After independent model binding and a fresh Main check, create a new ordinary source branch directly from current Main, not old B039 ancestry; verify actual object, checkpoint, normally push and open a new Draft PR for fresh integrated Source CI/candidate. Old Draft2664 and all prior A/B evidence remain unchanged and noncurrent. No historical CI or current diagnostic result substitutes for new Source/B/actual Host or publication proof."
+}

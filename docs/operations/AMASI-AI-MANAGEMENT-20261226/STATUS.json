@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "FEE7E_FIRST_FAILURE_PRESERVED_DD9E_CI_ONLY_CORRECTION_REVIEWED_FINANCIAL967_MODEL_READY_PENDING_FEE",
+  "status": "FEE_DD9E_FIRST_ORIGINAL_CI_ACCEPTED_FINANCE_RECOMPOSITION_ON_CURRENT_MAIN84C_PENDING",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
@@ -100,7 +100,7 @@
       ]
     },
     "release": {
-      "state": "FEE7E_FIRST_FAILURE_PRESERVED_DD9E_CI_ONLY_CORRECTION_REVIEWED_FINANCIAL967_MODEL_READY_PENDING_FEE",
+      "state": "FEE_DD9E_FIRST_ORIGINAL_CI_ACCEPTED_FINANCE_RECOMPOSITION_ON_CURRENT_MAIN84C_PENDING",
       "open": [
         "Financial2660 original first CI running; priority G47 success reported, full original acceptance pending. Shared production window awaits official2657 inactive then2659/Qoyod handoff; no new financial publication authorization.",
         "Future separate R2/R4/R6 recipe02 held for explicit R6 optimize refusal; all six functional candidates remain frozen. Source/SDK/native NOT_RUN for that future subject.",
@@ -143,7 +143,7 @@
     "Current2662 publishing under paid-ready-2662; wait original explicitSucceeded/verify3/inactive and Nabil native assignment/Qoyod handoff before Root Host window.",
     "23 inventory values remain financially_pending and actual budget/financial completeness unproved. Preserve R246 and independent Meta fixes; no estimate-to-cost promotion or ad/worker activation."
   ],
-  "next_safe_action": "Normally fast-forward fee diagnostic7e to reviewed CI-onlydd9e and collect its first original run. All24 fee cases require current execution; do not rerun7e or transfer its7partial passes. After successful fee validation and fresh Main reconciliation, create a fresh financial source branch directly from current Main, apply the exact financial13+fee5+correctedworkflow records, verify model and run new SourceCI. Do not merge oldB ancestry: existing full-history intent guard rejects it. Keep Host/lease/publish/business actions gated.",
+  "next_safe_action": "Preserve current Main84c stock module/test/intent in a newly bound model of exact financial13 plus fee5 and corrected workflow. After independent model binding and a fresh Main check, create a new ordinary source branch directly from current Main, not old B039 ancestry; verify actual object, checkpoint, normally push and open a new Draft PR for fresh integrated Source CI/candidate. Old Draft2664 and all prior A/B evidence remain unchanged and noncurrent. No historical CI or current diagnostic result substitutes for new Source/B/actual Host or publication proof.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2607",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "98d7bfc2f300619d0a0b743f4ac3f769f0694ae5",
@@ -306,7 +306,7 @@
     "v5_release_readiness": "BLOCKED WIP lineage contains inherited intent merge; final source A requires a clean reviewed lineage from current production with task delta excluding inherited intent",
     "dashboard_runtime_gate": "FAILURE historical JSON metadata mismatch; baseline under independent verification; no golden update or gate waiver"
   },
-  "current_checkpoint": "FEE7E_FIRST_FAILURE_PRESERVED_DD9E_CI_ONLY_CORRECTION_REVIEWED_FINANCIAL967_MODEL_READY_PENDING_FEE",
+  "current_checkpoint": "FEE_DD9E_FIRST_ORIGINAL_CI_ACCEPTED_FINANCE_RECOMPOSITION_ON_CURRENT_MAIN84C_PENDING",
   "production_git_update_observed": {
     "head": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
     "preserve_changes": [
@@ -9812,7 +9812,7 @@
     "independent_actual_peer_sha256": "e5f1f668b234df63dc1a51c0ac58fe6938c0cde99ab20f34fe35e09be3040ff7",
     "actual_acceptance": "CURRENT-B3B593-RELEASE/MAIN-STAGING/COLD-RELOCATION-INPUTS/RELOCATION-ACTUAL-ACCEPTANCE-01.json"
   },
-  "state": "FEE7E_FIRST_FAILURE_PRESERVED_DD9E_CI_ONLY_CORRECTION_REVIEWED_FINANCIAL967_MODEL_READY_PENDING_FEE",
+  "state": "FEE_DD9E_FIRST_ORIGINAL_CI_ACCEPTED_FINANCE_RECOMPOSITION_ON_CURRENT_MAIN84C_PENDING",
   "current_production_baseline": {
     "observed_Git_head": "3af65660a1fa9bc661d9b30ac461675c730c4de5",
     "financial_source_base": "8657995ec31d4a88ffa5ecc6c1547c5a2611be5d",
@@ -9830,7 +9830,7 @@
     "publication_authority": false,
     "CI_state": "30_ORIGINAL_WORKFLOW_SUCCESS_QUALIFIED"
   },
-  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-59.json",
+  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-60.json",
   "pinned_J6_static_input_acceptance": "FINANCIAL-RECONCILIATION/J6-INPUT-ACCEPTANCE-01.json",
   "historical_current_checkpoint_before_f166_success": "QUALIFIED_CURRENT_B_NATIVE_REHEARSAL_ACCEPTED_OWNER_PUBLICATION_APPROVAL_PENDING",
   "current_followups_source": {
@@ -10190,17 +10190,27 @@
     "CI_started": false
   },
   "current_Main_reconciliation": {
-    "base": "967ef4556c1cfc1b4679737323a41551076267a4",
-    "previous": "dd4b5aca084ed99187708b92b8839b83a5753ad3",
-    "new_change": "Normalmerge#2667 Qoyod prelookup recovery; its runtime2/test2/doc1/intent preserved. Combined stock/frontend/Qoyod incoming11 exact.",
-    "financial13_overlap": [],
-    "fee5_B_current_exact": true,
-    "AGENTS_unchanged": true,
-    "scope_model_only": "7730records/19delta=17modify+2add,7711otherMainrecords exact; currentfrontend/release subtrees andintent untouched.",
-    "corrected_model_root": "7221401297ad1158a534330625bcd52836a2397f",
-    "corrected_model_backend": "0d01e00fc18de114cd02cdeec74864443b4c5bc7",
-    "source_object_created": false,
-    "model_acceptance": "Pending actualfee results and freshMain; noCI/native/release transfer."
+    "input": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
+    "previous": "967ef4556c1cfc1b4679737323a41551076267a4",
+    "merge_PR": 2668,
+    "ordered_parents": [
+      "967ef4556c1cfc1b4679737323a41551076267a4",
+      "19253309635eaf434a8c4230e91ddb690eaebbd9"
+    ],
+    "tree": "0a8000a77fda3a379f482f530c9e3c754de3a55a",
+    "incoming_paths": [
+      "backend/stock_order_files.py",
+      "backend/tests/test_stock_order_files.py",
+      "release/release-intent-v5.json"
+    ],
+    "overlap_overlay19": [],
+    "other7725_records_exact": true,
+    "all19_target_baselines_exact": true,
+    "AGENTS_and_release_controls_unchanged": true,
+    "preserve": "Entire current stock runtime/test and new current intent; retain prior Qoyod and frontend dependency work.",
+    "Main_merge_is_publication_proof": false,
+    "model967_is_historical": true,
+    "model84c_and_new_Source_pending": true
   },
   "financial_source_lineage": {
     "old_B": "039ded9c74c3256708c93bb2397aef7e2cea0659",
@@ -10209,5 +10219,37 @@
     "evidence": "Exact967..B039 full-historyintent witness isB039; adapter631-692/workflow254,414 unchanged.",
     "safe_plan": "New ordinary branch with sourceA directly fromfreshMain967, nooldB ancestry; retain oldDraft2664 andall oldA/Bobjects. Newcandidate/intent-onlyB andtests required.",
     "supersedes_earlier_plan": "The tentative normal-merge/samePR plan inearlier checkpoints is invalid for this unchangedfull-history guard. No such merge/source was created; no guard was weakened. This is not a generic sole-parent rule."
+  },
+  "current_fee_execution": {
+    "head": "dd9e89b6e2329fc60d9285d17770757a03b854d4",
+    "branch": "codex/amasi-native-charge-issue-index-ci-20261230",
+    "run": 52773234359,
+    "job": 163343073094,
+    "event": "push",
+    "attempt": 1,
+    "conclusion": "success",
+    "literal_checkout": "dd9e89b6e2329fc60d9285d17770757a03b854d4",
+    "separate_XML_cohorts_PASS": {
+      "main": 1479,
+      "immutable_fee_contract": 33,
+      "owner_navigation": 20,
+      "native_inventory": 93,
+      "focused_issue_fees": 139
+    },
+    "XML_FES": 0,
+    "new24_once_PASS": {
+      "main": 7,
+      "focused": 17
+    },
+    "current_consumers_PASS": {
+      "exporter": 78,
+      "MCP_order_cost_evidence": 94,
+      "provider_actual_source": 9
+    },
+    "main_shell": "Original34 ordered pytest modules and six-token prefix; actual Bash -euo pipefail; original four failed scope-profile parents now passed.",
+    "Root_acceptance": "Read full original report and two runtime-path diff, independently reopened first ZIP/CRC/all five XML and exact24 identities. Accept only this diagnostic execution for integration inputs.",
+    "cleanup": "Original upload and docker stop succeeded; no added post-stop container-absence/global database cleanup proof.",
+    "first7e_failure_preserved": 52764995937,
+    "no_rerun_or_global_unique_total": true
   }
 }
