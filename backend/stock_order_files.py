@@ -64,6 +64,39 @@ async def locations(db, owner, number, line, decision):
     return result
 
 
+def _paid_business_source(source, order):
+    """Versioned preparation evidence, independent of shipment tracking and display metadata."""
+    from order_review_completion import _digest, provider_fingerprint
+
+    if not callable(getattr(order, "model_dump", None)):
+        return None
+    row = order.model_dump(mode="json")
+    raw = (source.get("raw_by_source") or {}).get("salla_direct") or {}
+    shipping = row.get("shipping") or {}
+    if (not raw.get("items") or not row.get("items") or not row.get("order_id")
+            or not shipping.get("address") or not shipping.get("company")
+            or not raw.get("id") or raw.get("address_incomplete")):
+        return None
+    return _digest({
+        "version": 1, "provider": provider_fingerprint(order),
+        "order": {k: row.get(k) for k in ("order_id", "order_number", "customer_notes",
+                                         "staff_notes", "is_gift", "totals", "payment")},
+        "shipping": {k: v for k, v in shipping.items() if k not in (
+            "status", "tracking_number", "tracking_url", "shipment_id")},
+        "source": {k: raw.get(k) for k in ("id", "reference_id", "customer", "notes", "options",
+                                           "payment_method", "payment_status", "amounts")},
+    })
+
+
+def _same_paid_business_source(source, workflow, order):
+    saved = workflow.get("paid_business_source_v1")
+    if (not saved or not workflow.get("stock_auto") or not workflow.get("paid_stock_intake")
+            or workflow.get("stock_route") != "full" or manual_payment(order)
+            or workflow.get("stock_carrier") != order.shipping.company):
+        return False
+    return saved == _paid_business_source(source, order)
+
+
 async def classify(db, owner, order, decision, rows=None, *, intake=None):
     from review_direct_preparation_sync import _direct_identity
     from order_review_completion import source_fingerprint
@@ -152,7 +185,9 @@ async def classify(db, owner, order, decision, rows=None, *, intake=None):
     if not source or not (source.get("raw_by_source") or {}).get("salla_direct", {}).get("items"):
         conflict("stock_source_missing")
     require_gift_address(source)
-    return {"stock_route": "full" if count + services == len(rows) and not any(
+    proof = _paid_business_source(source, order) if automatic and intake is not None else None
+    return {**({"paid_business_source_v1": proof} if proof else {}),
+            "stock_route": "full" if count + services == len(rows) and not any(
                 r.get("supplier_base_leaf") for r in lines) else "mixed",
             "stock_created_at": order.created_at.isoformat(), "stock_carrier": order.shipping.company,
             "stock_source": source_fingerprint(source), "stock_auto": automatic, "items": rows}
@@ -264,6 +299,67 @@ def _paid_source_equivalent(source, workflow, order, *, assembled, reading_pdf):
     return matches({**shipping, "address": address})
 
 
+async def _legacy_paid_reservation_matches(db, source, w, order, *, assembled, reading_pdf):
+    """Validate an old automatic file against its original decision and live reservation.
+
+    This read grants no authority on its own. verify still checks current acceptance,
+    piece IDs, operational route, exact allocations and physical locations.
+    """
+    from fulfillment_v2_routes import INVENTORY_RESERVATIONS, order_item_specifications
+    from reviewed_products_catalog import reviewed_customer_spec_fields
+    from math import isfinite
+
+    if ("paid_business_source_v1" in w or not w.get("stock_auto") or not w.get("paid_stock_intake")
+            or w.get("stock_route") != "full" or not w.get("stock_source") or manual_payment(order)
+            or not w.get("stock_carrier") or w["stock_carrier"] != order.shipping.company
+            or w.get("order_number") != order.order_number or not order.items):
+        return False
+    if w.get("stage") == "ready_to_ship":
+        if assembled or reading_pdf or w.get("stock_file") or w.get("salla_status_sync_state"):
+            return False
+    elif (w.get("stage") != "in_progress" or not (assembled or reading_pdf)
+          or w.get("salla_status_sync_state") != "sent" or not _confirmed_paid_assembly(w, order)):
+        return False
+    payment = order.payment
+    paid = float(getattr(payment, "paid_amount", None) or 0)
+    total = float(getattr(getattr(order, "totals", None), "total", None) or 0)
+    raw = (source.get("raw_by_source") or {}).get("salla_direct") or {}
+    if (not isfinite(paid) or not isfinite(total) or total <= 0 or paid < total
+            or getattr(payment, "has_remaining_amount", False) or getattr(payment, "remaining_amount", 0)
+            or raw.get("address_incomplete") or raw.get("notes") or raw.get("options")
+            or not raw.get("items") or len(raw["items"]) != len(order.items)
+            or str(raw.get("reference_id")) != str(order.order_number)
+            or (source.get("g47_salla_snapshot") or {}).get("cancelled")):
+        return False
+    decision = w.get("fulfillment_decision") or {}
+    saved = {r["order_item_id"]: r for r in w["items"]}
+    lines = {r["order_item_id"]: r for r in decision.get("lines") or []}
+    ids = decision.get("inventory_reservation_ids") or []
+    if (not ids or len(set(ids)) != len(ids) or len(saved) != len(order.items)
+            or len(lines) != len(saved) or decision.get("blockers")):
+        return False
+    for item in order.items:
+        key = item.order_item_id
+        row, line = saved.get(key), lines.get(key)
+        if (not row or not line or not row.get("stock_pick") or line.get("bundle_picks")
+                or line.get("supplier_base_leaf") or not line.get("requires_branch_inventory")
+                or not item.product_id or str(row.get("product_id")) != str(item.product_id)
+                or str(line.get("salla_product_id")) != str(item.product_id)
+                or not item.sku or row.get("sku") != item.sku or line.get("sku") != item.sku
+                or positive(item.quantity) != row.get("quantity") or line.get("quantity") != item.quantity
+                or line.get("order_specifications") != order_item_specifications(item)
+                or row.get("stock_specs") != reviewed_customer_spec_fields(item.model_dump(mode="json"), {})):
+            return False
+        holds = await db[INVENTORY_RESERVATIONS].find({
+            "user_id": w["user_id"], "order_number": w["order_number"],
+            "line_key": key, "status": "active"}).to_list(2)
+        if (len(holds) != 1 or holds[0].get("id") not in ids
+                or holds[0].get("quantity") != item.quantity or not holds[0].get("allocations")
+                or holds[0]["allocations"] != line.get("inventory_allocations")):
+            return False
+    return True
+
+
 async def verify(db, workflow, order, *, assembled=False, reading_pdf=False):
     from order_review_completion import source_fingerprint
     from review_local_policy import (
@@ -291,7 +387,10 @@ async def verify(db, workflow, order, *, assembled=False, reading_pdf=False):
     if (source_fingerprint(source) != workflow["stock_source"]
             and not ((reading_pdf or (assembled and _confirmed_paid_assembly(workflow, order)))
                      and _same_carrier_reprint(source, workflow))
-            and not _paid_source_equivalent(source, workflow, order, assembled=assembled, reading_pdf=reading_pdf)):
+            and not _same_paid_business_source(source, workflow, order)
+            and not _paid_source_equivalent(source, workflow, order, assembled=assembled, reading_pdf=reading_pdf)
+            and not await _legacy_paid_reservation_matches(
+                db, source, workflow, order, assembled=assembled, reading_pdf=reading_pdf)):
         reject("source_changed")
     require_gift_address(source)
     if not execution_status_allowed(order.status, getattr(order, "status_native", None)):
@@ -403,6 +502,48 @@ def visible(ctx, workflow):
                                     if item.get("stock_pick") for p in item["stock_locations"]])
 
 
+async def _active_queue_rows(db, selector):
+    """Join status before paging so cancelled files never inflate either counter."""
+    from types import SimpleNamespace
+
+    async def active_numbers(batch):
+        numbers = [w["order_number"] for w in batch]
+        active = set()
+        projection = {"order_number": 1, "order_status": 1, "order_status_slug": 1,
+                      "raw_by_source.salla_direct.status": 1, "raw_by_source.salla_direct.status_slug": 1}
+        async for src in db.unified_orders.find(
+                {"user_id": selector["user_id"], "order_number": {"$in": numbers}}, projection):
+            raw = (src.get("raw_by_source") or {}).get("salla_direct") or {}
+            states = (src.get("order_status"), src.get("order_status_slug"),
+                      raw.get("status"), raw.get("status_slug"))
+            def labels(value):
+                if isinstance(value, dict):
+                    for key in ("name", "label", "slug", "customized"):
+                        yield from labels(value.get(key))
+                elif isinstance(value, str) and value.strip():
+                    yield value
+
+            if all(order_is_active(SimpleNamespace(status=label))
+                   for value in states for label in labels(value)):
+                active.add(src["order_number"])
+        return active
+
+    batch = []
+    async for row in db[WORKFLOWS].find(selector).sort([("stock_created_at", 1), ("order_number", 1)]):
+        batch.append(row)
+        if len(batch) == 100:
+            allowed = await active_numbers(batch)
+            for w in batch:
+                if w["order_number"] in allowed:
+                    yield w
+            batch.clear()
+    if batch:
+        allowed = await active_numbers(batch)
+        for w in batch:
+            if w["order_number"] in allowed:
+                yield w
+
+
 def card(w):
     saved = w.get("stock_file") or {}
     picked = units(w)
@@ -465,7 +606,7 @@ def mount(router, db, current_user):
         selector = {"user_id": ctx["merchant_id"], "stock_route": scope,
                     "stage": {"$in": ["ready_to_ship", "reviewed", "in_progress"]},
                     "assembly_status": {"$ne": "completed"}}
-        async for w in db[WORKFLOWS].find(selector).sort([("stock_created_at", 1), ("order_number", 1)]):
+        async for w in _active_queue_rows(db, selector):
             if not visible(ctx, w) or query.strip().lstrip("#") not in w["order_number"]:
                 continue
             bucket = "working" if w.get("stock_file") else "waiting"
