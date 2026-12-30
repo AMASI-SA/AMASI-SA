@@ -1,6 +1,42 @@
 # Qoyod prelookup recovery — operational handoff
 
-## CURRENT source2692 on d80; foreign2688 release ACTIVE; no new sends
+## CURRENT2692 sourcec3db; glob approved/audit0;2688 guard INACTIVE; no new sends
+
+Latest source A=c3db67b1939a184a15f46f97b6ef35de9d3a137b on reviewed base
+J=d80b525496f3aa34f2ac17969e793df43538080e. Draft#2692/task branch
+codex/qoyod-prepaid-on-d80-20261231 is pushed and clean. It supersedes source9f
+below after the required Security Gate blocked inherited glob14.0.6. Owner
+explicitly authorized glob15.0.5 and fresh checks. Extra scope from9f: resolution,
+generated lock closure, existing compatibility version assertion and taskSTATUS.
+No Qoyod functional code, d80 fulfillment/options paths, intent, AGENTS, guard or
+audit policy changed. Existing shared node_modules was not modified.
+
+Isolated Yarn1.22.22/Node24.19.0 install exit0; real XLSX round-trip, archiver ZIP
+and sourceglob180 compatibility exit0. Strict production audit plus original
+checker exit0:404 dependencies, all severities0, Blocking0, exceptions NONE.
+Managed Codex Security evidence includes original baseline/install/compat/audit;
+audit SHA25646de96f77ba20c36505f905dbbcc36b4da0050ede18d1633d6f8ec319e572056.
+Independent upgrade review found no source blocker: lock closure/integrities/
+Node engines/resolutions and protected paths match; it did not rerun tests or
+rehash tarballs. Full local Frontend regression remains running. Fresh CI:
+readiness52861113367, SecurityGate52861113477, OperationalBalance52861113194;
+PaymentFreshness52861113261 already succeeded. No new intentB or release approval.
+
+Latest original /app guard status at2026-12-30T23:23:27.233358UTC is active=false.
+Public canonical build-meta JSON reports source07062cec2b4a1bd4e584162e3fb650ab508e260d,
+matching2688; this one read is not its owner's original triple verification or
+explicit handoff. Those completion records are still required before claiming
+2688 fully handed over. Root did not prepare/verify/abort its lease, modify/app,
+start a native rehearsal or send any new financial records.
+
+Owner's standing Qoyod priority is recorded at8237261912; observatory explicitly
+accepted it at8237595263. No CI lease reservation. Next: collect currentc3db
+CI/local results, freeze matching new intent-onlyB, qualify exactB/hosts/native
+after current owner handoff, then obtain separate exact2692 publication approval.
+Do not reuse earlier A/B/RG/artifacts/approvals. Ten confirmed NEW invoice/payment
+pairs remain the manual total;607 is not a paid-only count.
+
+## HISTORICAL source9f checkpoint; superseded by currentc3db above
 
 origin advanced to d80b525496f3aa34f2ac17969e793df43538080e via#2688 while
 the earlier candidate was qualifying. Original shared guard now identifies
@@ -42,7 +78,7 @@ after original2688 guard/handoff inactive. Then separate exact2692 approval,
 owned prepare/prepublish/publish/completion/originalverify3/inactive, and paid
 sends/reconciliation. Do not reuse any earlier A/B/RG or approval.
 
-## CURRENT prepaid retry candidate2687;2678 stays LIVE; no additional sends
+## HISTORICAL prepaid retry candidate2687; superseded, never published
 
 Full ORIGINAL2678 verify JSON44121B/gzip is exported and hash-checked outside
 Emergent: PRODUCTION-2678-ORIGINAL-VERIFY-20261231.json, SHA256
