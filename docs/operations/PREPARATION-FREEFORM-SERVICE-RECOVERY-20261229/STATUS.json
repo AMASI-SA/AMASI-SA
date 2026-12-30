@@ -84,7 +84,7 @@
     "Resolve only owned temporary space, preserve unrelated App files and all pending native request data.",
     "Accept original native309296347 same-token/Nabil only after current deployment has explicit newer platform success and original verify3/inactive. Then deliver finance window."
   ],
-  "updated_at": "2026-12-30 01:02:38 UTC",
+  "updated_at": "2026-12-30 01:10:18 UTC",
   "status_only": true,
   "deployment_forbidden": true,
   "source_branch": "codex/preparation-service-release-r4-20261230",
@@ -279,11 +279,13 @@
   },
   "browser_continuation": {
     "browser_id": "3",
-    "code_tab": "766763252",
+    "profile": "متجر",
+    "Code_tab": "766763252",
     "project_tab": "766763256",
-    "own_current_terminal": "Terminal 2",
-    "connection_reloaded_after_visible_Cannot_reconnect_dialog": true,
-    "no_financial_or_assignment_action": true
+    "own_terminal4": "read-only original status command waiting on guard operation lock; never type while busy",
+    "own_terminal5": "bash, available for read-only original stdout follow-up",
+    "foreign_terminal1": "do not touch",
+    "current_project_panel": "latest deployment logs; newer green Deployment finished03:57, buildb264b44; no literal Succeeded text claimed"
   },
   "production_branch_changed": true,
   "live_runtime_changed_by_this_task": false,
@@ -407,5 +409,17 @@
     "authored_or_merged_by_this_task": false,
     "publisher_identity_unconfirmed": true,
     "previous_pair_no_longer_current": true
+  },
+  "current_original_verification": {
+    "owner_actor": "paid-ready-2662",
+    "observed_original_command_running": true,
+    "process_id": 76198,
+    "elapsed_seconds_at_observation": 497,
+    "original_stdout": "/tmp/paid2662-verify.json",
+    "stdout_bytes_at_observation": 0,
+    "complete": false,
+    "own_read_only_status_waiting_process": 77539,
+    "own_status_holds_no_lease": true,
+    "not_repeated_or_interrupted": true
   }
 }
