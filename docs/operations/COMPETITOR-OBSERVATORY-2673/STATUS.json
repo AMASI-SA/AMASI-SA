@@ -1,0 +1,108 @@
+{
+  "task_id": "2673",
+  "scope": "Approved limited external-worker integration and v5 release readiness",
+  "repository": "AMASI-SA/AMASI-SA",
+  "branch": "codex/competitor-observatory-2673-runtime-proposal",
+  "base_sha": "6b69ea5eaf2af9edce30b305a2a18424ebdaf1c7",
+  "source_base_git_sha": "7c0c0e46357ba5c0394bc149258341460cd7f689",
+  "observed_at_utc": "2026-12-30T22:08:58.740146+00:00",
+  "state": "runtime_revision_verified_on_isolated_Linux_exact_source_CI_review_and_private_binding_pending",
+  "proposal_adopted": true,
+  "preserved_release": {
+    "source_A2": "6b69ea5eaf2af9edce30b305a2a18424ebdaf1c7",
+    "intent_B": "0954a2e528eeb1d8e8fb09436219162bbad9ca7e",
+    "draft_PR": 2683,
+    "B_status": "Immutable #2683 retained. Both attempts hit the unchanged25-minute operational job cap after9830passing tests; later mandatory gates were not executed. Final66SUCCESS+6conditionalSKIPPED+1CANCELLED. No third retry.",
+    "earlier_drafts_preserved": [
+      2674,
+      2681
+    ],
+    "B_in_proposal_ancestry": false
+  },
+  "completed": [
+    "External worker configuration is authoritative. Published owner policy contains destination/schedule metadata and an opaque combined revision; selectors, browser/execution settings, connection secrets and account allowlists remain private.",
+    "Default web factory never reads the worker file; it uses published owner settings after permission checks, or returns a private503. Bounded owner/revision service cache cannot replace tenant authority.",
+    "Two active slots per owner and two global permits fence owner/nonce/revision/lease. Sixteen replay records per owner coalesce concurrent/completed request keys with a fixed deadline and60-second outcome retention. Actual Mongo TTL removes temporary response records without active consumers/workers.",
+    "UI sends per-action Idempotency-Key headers; the router preserves preview/create/update identity and derives separate stable batch-item identities. URL/key conflicts return409. Keyed disconnects cannot extend the original210-second deadline.",
+    "Atomic publication and replay storage preserve exact outcomes across lost acknowledgements, worker recovery and late responses. Execution-only evidence fields are removed from web results.",
+    "Separate configure and preview-serve roles neither seed nor schedule daily observations. Worker children receive the filtered existing bridge environment.",
+    "True loopback Mongo/Python3.12 integration exercises the ASGI HTTP router and a separate worker process with only a synthetic browser boundary: preview/save, account isolation, outage, restart and stale-policy fences.",
+    "Operational backend job budget changes25 to35minutes only; all cases and mandatory acceptance gates remain intact. Diagnosis and both cancelled B attempts are retained."
+  ],
+  "changed_files": [
+    ".github/workflows/operational-balance-web.yml",
+    "backend/competitor_observatory/config_store.py",
+    "backend/competitor_observatory/preview.py",
+    "backend/competitor_observatory/preview_queue.py",
+    "backend/competitor_observatory/private_config.py",
+    "backend/competitor_observatory/routes.py",
+    "backend/competitor_observatory/service.py",
+    "backend/competitor_observatory/worker.py",
+    "backend/tests/test_competitor_observatory_config_store.py",
+    "backend/tests/test_competitor_observatory_mongo_preview_queue.py",
+    "backend/tests/test_competitor_observatory_preview_queue.py",
+    "backend/tests/test_competitor_observatory_runtime_integration.py",
+    "backend/tests/test_competitor_observatory_runtime_routes.py",
+    "backend/tests/test_competitor_observatory_worker_activation.py",
+    "docs/COMPETITOR-OBSERVATORY.md",
+    "docs/operations/COMPETITOR-OBSERVATORY-2673/STATUS.json",
+    "frontend/src/pages/CompetitorObservatory.test.jsx",
+    "frontend/src/services/competitorObservatory.js",
+    "frontend/src/services/competitorObservatory.test.js"
+  ],
+  "verification": {
+    "backend": {
+      "platform": "isolated Linux/Python3.12, actual loopback Mongo7.0.50",
+      "command": "PYTHONPATH=backend python -B -m pytest --noconftest -p no:cacheprovider -q -Werror --junitxml=<private evidence> backend/tests/test_competitor_observatory*.py",
+      "passed": 337,
+      "skipped": 0,
+      "failures": 0,
+      "errors": 0,
+      "seconds": 76.28,
+      "source_snapshot_sha256": "1184f5308c0d089f726f899876bc350186b2f8f26d766d2a897fbbad0c48628b",
+      "latest_test_only_delta": "Windows process-tree cleanup and optional bounded test timeout; default CI budget unchanged. Fresh immutable-source CI remains mandatory."
+    },
+    "frontend": {
+      "passed": 98,
+      "suites": 9,
+      "host_node": "24.19.0",
+      "canonical_release_build": false
+    },
+    "independent_review": "Scoped routes/client reviewed; strict no-file default reviewed separately. Additional independent lost-ACK/replay/deadline/TTL/config-revision functional harness passed without an open finding.",
+    "private_policy_readiness": {
+      "profiles": 2,
+      "approved_sources": 8,
+      "source_destination_and_schedule_match": true,
+      "web_execution_fields_absent": true,
+      "production_owner_and_database_binding_verified": false,
+      "production_collection": false
+    },
+    "exact_source_CI_required": true
+  },
+  "new_collections": [
+    "competitor_observatory_settings",
+    "competitor_observatory_preview_slots",
+    "competitor_observatory_preview_workers",
+    "competitor_observatory_preview_replays"
+  ],
+  "unchanged": [
+    "original collector and private source-qualification logic",
+    "financial/stock/order/advertising/messaging runtime writers and existing monitor processes",
+    "release guard, release-control scripts and inherited production intent",
+    "all operational CI steps and acceptance conditions; only backend job time budget changes"
+  ],
+  "remaining": [
+    "Push and inspect exact revised-source CI, including actual Mongo integration with zero skipped observatory cases; supervising technical review.",
+    "Establish trusted private owner/database binding and read-only worker connectivity without exposing values or opening a public endpoint.",
+    "After review, create fresh source A on latest valid production base, new exact candidate artifact and intent-only B, with full exact-B and actual host20/24 checks. Do not reuse frozen B or its artifact.",
+    "Explicit financial-window handoff and original shared status inactive, then own v5 publication and three-pass identity verification before any configuration publication, seed or activation.",
+    "Activate isolated persistent preview/daily roles for the approved lists and private schedule; first nonduplicated real round, image/rank checks, baseline/history/report verification and live page link."
+  ],
+  "private_data": "Real merchants, URLs, schedules, account/DB binding and observations remain outside public Git; fixtures are synthetic.",
+  "release_actions": "No shared /app change, own lease, merge, publication, active observatory daemon, production DB write or live collection by this chat.",
+  "production_changed": false,
+  "continuity": "Issue1006 is at the platform comment limit; task issue2673, Draft2684 and the separate unmerged Ops branch retain the canonical continuation fields. Frozen2683 is preserved outside this source ancestry.",
+  "next_safe_action": "Preserve this reviewable source checkpoint, complete exact-source CI and private binding readiness, read supervisor guidance and financial handoff. Keep all current monitors running; do not publish or activate before the v5 conditions.",
+  "supervisor_decision": "https://github.com/AMASI-SA/AMASI-SA/issues/2673#issuecomment-8234776408",
+  "draft_PR": 2684
+}
