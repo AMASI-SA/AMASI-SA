@@ -20,7 +20,84 @@ next requested slice is a synthetic single-product/bundle catalog preview for
 the three Saudi channels, with one shared net-after-safety source and no send.
 Receipt and scopes: PR comment8236908452. This is not production acceptance.
 
-### Integrated catalog and Noon acceptance source checkpoint
+### Final coordinator verification of the catalog/exposure source
+
+Verified source: **`b512c527631e0a333b152bec99f4bad84c163a01`**, pushed and
+clean. It follows the catalog WIP0dc checkpoint and includes the requested
+existing-offer acceptance in the same batch. The next handoff commit changes
+only this status record; it does not alter the verified runtime or tests.
+
+Fresh coordinator backend result: **1238 passed /0 failures/errors/skips**,
+with44 original unittest subtests passed, in138.45 seconds. The1238 include
+all20 byte-identical recovered Noon cases and **106 actual Mongo cases** against
+the owned disposable loopback Mongo8.0.12 fixture. No user/production database
+was used. `PYTHON_DOTENV_DISABLED=1`, `PYTEST_DISABLE_PLUGIN_AUTOLOAD=1`,
+`MARKETPLACE_HUB_REQUIRE_REAL_MONGO=1` and the explicit local mongod path were set;
+the shared Mongo URI was unset. Exact test selection:
+
+```powershell
+$catalogFullTests = @(git ls-files -- 'backend/tests/test_marketplace_hub*.py')
+.venv/Scripts/python.exe -m pytest --noconftest -p pytest_asyncio.plugin @catalogFullTests backend/tests/test_marketplace_channels_v1.py backend/tests/test_web_page_access.py -q --tb=short -o asyncio_default_fixture_loop_scope=function --junitxml=.venv/marketplace-catalog-final.xml
+```
+
+The exact workflow JUnit gate passed against that report, including all old
+Mongo identities, the recovered20 identities/four source hashes, catalog and
+Noon assertions, and the11 final black-box exposure names. Eleven separate
+count-preserving substitutions of those exposure names were all rejected;
+these gate checks are not additional application test cases. Independent
+review first reproduced the replay-reduction bug and coordinator review found
+the unchanged-quantity/BOM-switch gap; targeted regressions were RED before
+their corrections. The final black-box file has11 cases, helper unit file35,
+and Catalog UI26, all included in the appropriate broad run.
+
+Fresh coordinator frontend result: **175 passed /13 suites /0 skips** in33.27
+seconds. The run used `CI=true`, `--watchAll=false --runInBand`, the repository
+package-exports resolver, `--watchman=false` and testMatch patterns for all
+Marketplace, MezanV2NavigationShell, OwnerOnlyRoute and App.operationalRoutes
+tests. The earlier Windows cache-test timeouts did not recur in this fresh broad
+run; their original cause remains unestablished and no timeout was raised.
+
+The complete Vite source build exited0 with the review-only origin
+`http://127.0.0.1:8899`, using
+`node node_modules/vite/bin/vite.js build --outDir ../.venv/frontend-review-catalog-build --logLevel warn`.
+Existing global font-import ordering, large-chunk, sidebar mixed-import and
+Vite future-loader warnings remain outside this catalog change. No governed
+release build, intent, lease or deployment was involved.
+
+Local compiled-browser review used only the synthetic-owner loopback harness.
+Before clicking, no catalog result was loaded. All five cases rendered:
+create shared net9/existing0/additional9/total9/remaining0;
+update and unchanged9/9/0/9/0; held9/0/0/0/9; independent-channel failure9/0/6/6/3.
+Native identities remained6/6, or4/4 for the failed channel. Price/category/SKU/
+variant/identifier/diff/official-reference fields rendered; catalog image-node
+count was0, with image URLs shown only as text. The seven Noon scenarios were
+present. Opened detail views showed old Drop-off revision1 retained after a
+Pickup revision2 default, one batch trip10.00 plus parcel fees6.00 =16.00,
+and unknown trip cost/total retained as unknown. Reload cleared catalog results;
+manual reload reproduced unchanged9/9/0/9/0 and official reading remained
+disabled. The temporary tab was closed and only the owned review server stopped.
+This harness does not prove production authentication or any seller permission.
+
+[Source CI52860666878](https://github.com/AMASI-SA/AMASI-SA/actions/runs/52860666878)
+has a successful backend job163641068106 with **1230 passed**,44 subtests and
+all workflow guards; its eight-case difference from the local run is the
+additional local page-access file. The run is **completed/success** on the exact
+b512 source. Frontend job163641068545 passed **153 tests /9 suites**, then
+built7897 modules. [Artifact18285777375](https://github.com/AMASI-SA/AMASI-SA/actions/runs/52860666878/artifacts/18285777375)
+has digest `sha256:6dc37d36fc43f4f4a14d04d233135f600f36f0fad6e49dad86608397985c6288`.
+Both decoded logs were read. Exact-head handoff CI, its artifact and final review
+state are recorded in the issue/PR to avoid a self-referential status commit.
+
+The local Noon transfer is accepted separately by PM8237171812. Catalog and
+exposure acceptance are ready for PM review inside the isolated phase, without
+claiming completion of the eleven operational tracks. Next safe action: check
+the final handoff's Marketplace workflow/logs/artifact and latest PM comments,
+then follow the next authorized isolated slice. Account grants stay private and
+all live switches stay disabled. No grant/key creation, operational/financial/
+advertising writes, `/app`, intent, lease, rehearsal, merge or deployment.
+**Production changed:no.**
+
+### Previous source checkpoint, before the final coordinator run
 
 PM [8237171812](https://github.com/AMASI-SA/AMASI-SA/pull/2680#issuecomment-8237171812)
 closed the local Noon transfer blocker at55f30 and added existing-offer exposure
