@@ -1,5 +1,68 @@
 # Qoyod prelookup recovery — operational handoff
 
+## CURRENT platform finished b74f87c; ORIGINAL verify attempt2 RUNNING; lease ACTIVE
+
+Observed 2026-12-30 21:06:13 UTC. Native platform event fce21c4f now reports
+Deployment finished Dec30,11:58PM Riyadh. Overview has a new publish hashb74f87c;
+its displayed100th counter did NOT increment, so use actual hash/time and guard
+identity instead of assuming a new ordinal. This is the SAME approved2678:
+prepared deploymentM7c0c0e46357ba5c0394bc149258341460cd7f689 / sourceAfa6bf890
+/ B e5b3d99 / RGfa6b3279. Platform snapshot hash is a separate observed value.
+
+Native expanded stages passed Workspace ready, Changes packaged, Website built,
+Database ready, Keys & settings applied, then publishing to cloud. Exact native
+progress text saved at audit/platform-stages-before-live.original.txt,273B,SHA256
+be5f5364e9f4041bfb0e9892ac70333fc2af3c5850c0f1cdb4d5d4a7798a8104.
+Current runtime View Logs exposes healthy/health200 responses; full Cloud Build
+argv/transcript is STILL not claimed. Native completion metadata saved separately
+as platform-completion.observed.json. Owner already accepted Deployment finished
+for exact2678 conditional on success record and original verify3; DO NOT ask again.
+
+First original verify was interrupted by ROOT WRAPPER timeout180s, not a proven
+product failure. No successful result was observed, and its parent did not save
+the captured stdout. Explained the short wrapper limit to the owner. Fresh
+ORIGINAL status reconfirmed the exact ACTIVE owned lease at21:04:27.602660UTC.
+The frontend public proof has390 files: original verification checks canonical
+and cache-busted resources through THREE complete probes;180s was insufficient.
+
+Started original verify attempt2 from owned Terminal4 WITHOUT an overriding
+parent timeout, using the original guard command unchanged. Stdout/stderr go
+DIRECTLY to durable audit files, so disconnect cannot lose a completed result:
+verify-attempt2.original.json and verify-attempt2.original.stderr.log. Before2
+status saved as status-before-verify-attempt2.original.json. First interruption
+recorded at verify-attempt1.interruption.json. State phase verifying / attempt2 /
+release_gate_passed=false. Child still running at last observation; no result yet.
+
+IMPORTANT terminal observation: refresh Code getAXState before reading xterm
+accessibility text. DOM-only reads while tab is inactive can show stale output.
+Do not type into Terminal4 until the prompt returns. Do not rerun a successful
+verify, clear its lease, republish, or enqueue anything before ORIGINAL exit0,
+verified=true/checks3/exactA-M-RG AND subsequent original status active=false.
+
+Manual UI at exceptions: selected prepaid-only checkbox (forces native
+send-prepaid route), which clears the search. No sender action executed.
+Earlier search singled out the first math-held order. Payment-only read returned
+existing math-review reason; it did NOT establish fresh payment admission.
+Re-enter the exact selected order after verification, keep prepaid-only CHECKED,
+and verify native receipt plus original job/lock. Do not click global bulk blindly.
+
+Next: follow existing verify2, inspect the durable original output, then status.
+
+Independent Salla diagnosis: actual Production saved-raw clock metadata and a
+fresh connected Salla typed response now prove the incoming timestamp is older.
+Private files SALLA-TRIAL-PRODUCTION-SAVED-RAW-CLOCK-20261230.json and
+SALLA-TRIAL-LIVE-CONNECTOR-CLOCK-20261230.json are outside Git in task evidence.
+Typed response is NOT a complete raw payload; equality/admission is NOT proven.
+Read-only source review found no local-ingestion-time injection in checked paths.
+webhook_order_sync._order_payload can promote outer data fields into nested order
+when missing; the original saved webhook is needed to prove this case. No clocks,
+orders, holds or source changed. Reviewer is locating exact persisted query fields.
+
+If gate passes, record proof and inactive status publicly, coordinate the short
+financial-send window before any competing deployment, and resume five known
+math cases via ORIGINAL send-prepaid UI one at a time. Ten new invoice/payment
+pairs remain the proven task total; no additional financial send has started.
+
 ## CURRENT actual new platform deployment registered; packaging; NOT verified
 
 Observed 2026-12-30 20:48:02 UTC. Owner corrected the lack of new publication and
