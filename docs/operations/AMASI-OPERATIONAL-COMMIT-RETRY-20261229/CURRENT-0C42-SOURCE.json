@@ -1,0 +1,161 @@
+{
+  "state": "NEW_SOURCE_COMPOSED_ON_CURRENT0C42_ALL_REVIEWED_BYTES_PRESERVED_CURRENT_CI_PENDING",
+  "recorded_utc": "2026-12-29T03:40:04.826553+00:00",
+  "production_base": "0c42a172cc85eda26e1781b50dbaebfd19d5176d",
+  "reviewed_repair_source": "c950663c3f02d0cd96ed2ce77802a1a954caefa5",
+  "reviewed_source_parent": "dd95edd32d461f70086aaced76fb9beded092bc5",
+  "branch": "codex/amasi-0c42-inventory-budget-retry",
+  "composition": "Normal no-ff merge of reviewed source onto current production in isolated worktree; no conflict or runtime rewrite.",
+  "preserved_records": [
+    {
+      "group": "new-production",
+      "path": "backend/fulfillment_v2_routes.py",
+      "blob_oid": "8722c4157c7abe8726079067c829be4fc5581982"
+    },
+    {
+      "group": "new-production",
+      "path": "backend/operational_inventory_projection.py",
+      "blob_oid": "36f75f0761561456375549d9968789a410cb9d60"
+    },
+    {
+      "group": "new-production",
+      "path": "backend/operational_salla_release.py",
+      "blob_oid": "f92272224c1840182366b40b3f9d25e57912f5be"
+    },
+    {
+      "group": "new-production",
+      "path": "backend/option_preparation_policy.py",
+      "blob_oid": "8e068ee7ecdb7d3f73b4989979250ca17c0bbe44"
+    },
+    {
+      "group": "new-production",
+      "path": "backend/reviewed_preparation_batches.py",
+      "blob_oid": "337dbd3453f61bc57353eadd5a0ca537613bdf13"
+    },
+    {
+      "group": "new-production",
+      "path": "backend/reviewed_products_catalog.py",
+      "blob_oid": "ba8b56b9e215db200c5680b9c897e0ecc0f592d2"
+    },
+    {
+      "group": "new-production",
+      "path": "backend/stock_file_pdf.py",
+      "blob_oid": "792d14d2420edc18782797b0ac429a0c209313f2"
+    },
+    {
+      "group": "new-production",
+      "path": "backend/stock_order_files.py",
+      "blob_oid": "3ef9cf2bd3b4f287b1e0ba6595bfd7cfbba06a3c"
+    },
+    {
+      "group": "new-production",
+      "path": "backend/tests/test_operational_balance_inventory_projection.py",
+      "blob_oid": "264fb2901621b71ce6e5d95dfafb53cf92799023"
+    },
+    {
+      "group": "new-production",
+      "path": "backend/tests/test_stock_order_files.py",
+      "blob_oid": "84f32a538c91719faf0306af2e0ba35118570c05"
+    },
+    {
+      "group": "new-production",
+      "path": "backend/tests/test_stock_supplier_customization.py",
+      "blob_oid": "810a7c4da011cca7f09ebac822ba4ab84942058a"
+    },
+    {
+      "group": "new-production",
+      "path": "release/release-intent-v5.json",
+      "blob_oid": "0d10521c098b3ac1251e54120891d64d77536a25"
+    },
+    {
+      "group": "reviewed-source",
+      "path": ".github/workflows/g47-focused-integration.yml",
+      "blob_oid": "f598ead9ce1183c14efc5628cdc2076ff7ff18d7"
+    },
+    {
+      "group": "reviewed-source",
+      "path": ".github/workflows/operational-balance-web.yml",
+      "blob_oid": "3622dd882f99624058881e17c3347890e8be9afe"
+    },
+    {
+      "group": "reviewed-source",
+      "path": "backend/accounting_atomic.py",
+      "blob_oid": "7baff8a48138fe8567e001179388ec48403241a4"
+    },
+    {
+      "group": "reviewed-source",
+      "path": "backend/mezan_mcp/ai_ads_authority.py",
+      "blob_oid": "c4bd713ba223c14d0a8ce8a49ae04529c879e698"
+    },
+    {
+      "group": "reviewed-source",
+      "path": "backend/mezan_mcp/inventory_evidence_read.py",
+      "blob_oid": "03efe03cda2725f8483192e706df166471de3d6a"
+    },
+    {
+      "group": "reviewed-source",
+      "path": "backend/mezan_mcp/inventory_read.py",
+      "blob_oid": "696198ac890644bc71ee40d702391ac4f948e06d"
+    },
+    {
+      "group": "reviewed-source",
+      "path": "backend/mongo_transaction_retry.py",
+      "blob_oid": "94cba8cc08bf36f1ef279a8c8ccdaad51c2ce043"
+    },
+    {
+      "group": "reviewed-source",
+      "path": "backend/operational_atomic.py",
+      "blob_oid": "5ca1e644d4909a2ee0fc7a9f38cfc24f1d61bb51"
+    },
+    {
+      "group": "reviewed-source",
+      "path": "backend/tests/test_g47_operational_boundary.py",
+      "blob_oid": "1a9c202edd58fb81819c72e31504bbd1f8e8d691"
+    },
+    {
+      "group": "reviewed-source",
+      "path": "backend/tests/test_mezan_mcp_ai_ads_authority.py",
+      "blob_oid": "a896a5dd2d632bed9c9d6fd89188f207ca91b0fb"
+    },
+    {
+      "group": "reviewed-source",
+      "path": "backend/tests/test_mezan_mcp_inventory_snapshot.py",
+      "blob_oid": "fb17b0049046e049d94b90b01bb66aa678bf5b61"
+    },
+    {
+      "group": "reviewed-source",
+      "path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/CI-BALANCE-TIMEOUT-20261229/STATUS.json",
+      "blob_oid": "3e59568aa686fd32f179822b68c44958a81564a2"
+    },
+    {
+      "group": "reviewed-source",
+      "path": "docs/operations/AMASI-AI-RESERVATION-CLOCK-20261229/STATUS.json",
+      "blob_oid": "f96bf6200004eaefec166ed4684106e768816b04"
+    },
+    {
+      "group": "reviewed-source",
+      "path": "docs/operations/AMASI-INVENTORY-BUDGET-NEXT-20261229/STATUS.json",
+      "blob_oid": "0aadff13a1efc3a2f0cca87db958fede399bb384"
+    },
+    {
+      "group": "reviewed-source",
+      "path": "docs/operations/AMASI-OPERATIONAL-COMMIT-RETRY-20261229/STATUS.json",
+      "blob_oid": "d55fa0ad61262e15c376a06ef34c1c8950ecb86c"
+    },
+    {
+      "group": "reviewed-source",
+      "path": "docs/operations/AMASI-R1-NATIVE-ARRAY-SCOPE-20261229/STATUS.json",
+      "blob_oid": "289bc83068065540f6f651c7ceecabb63ec222b3"
+    }
+  ],
+  "new_production_paths": 12,
+  "reviewed_paths": 16,
+  "reviewed4code_and_native_registration_bytes_exact": true,
+  "latest_stock_release_intent_preserved": true,
+  "source_proofs": "Earlier semantic603842 and registratione619 apply unchanged bytes only. Local29protocol tests used exact earlieroverlay; all newSource CI/candidate proof required. Parent269 thirteen CI passes not transferred.",
+  "native_financial_recovery": "Existing16casefile explicitly selected and exactnine identities must appear once with0FES; execution pending newheadCI. No threshold weakened.",
+  "G47local": "OriginalRoot02 stopped at RAM beforeSTART; noA/B/native result, no retry. ExistingMotor implicitcommit handling reused; no namespace trigger mitigation claim.",
+  "production_changed": false,
+  "release_lease_rehearsal_build_publish_or_activation": false,
+  "next_safe_action": "Push this source normally, freshly read back exactref/blobs, open draft and collect all original CI including exact nine financial recovery nodes. Any newer production advance must be reconciled again before release preparation."
+}
