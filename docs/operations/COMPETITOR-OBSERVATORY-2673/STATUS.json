@@ -7,7 +7,7 @@
   "source_base_sha": "d80b525496f3aa34f2ac17969e793df43538080e",
   "status_branch": "codex/competitor-observatory-2673-ops",
   "status_branch_base_sha": "6b69ea5eaf2af9edce30b305a2a18424ebdaf1c7",
-  "observed_at_utc": "2026-12-30T23:34:14+00:00",
+  "observed_at_utc": "2026-12-30T23:44:30+00:00",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2690",
   "draft": true,
   "state": "historical_4d_CI_38_success_one_inherited_glob_security_failure; awaiting2692_final_base_and_platform_binding",
@@ -153,7 +153,7 @@
   "production_changed": false,
   "continuity_ledger": "Issue1006 is at platform comment limit; current task issue2673, Draft2683 and this separate unmerged Ops status branch hold continuation. Ops commits must not be merged into source A2 or after B.",
   "next_safe_action": "Resolve supported platform binding through authorized operator and monitor2692; diagnose historical security failure without retry. Do not freeze B on d80 or use an old artifact after final upstream changes.",
-  "previous_status_checkpoint_sha": "1e783fb20dbae82fc234a0883aedc261e8958761",
+  "previous_status_checkpoint_sha": "f3e578117a443dc6039e773d603df4b565472011",
   "historical_frozen_B_sha": "0954a2e528eeb1d8e8fb09436219162bbad9ca7e",
   "intent_commit_B": null,
   "frozen_B_final_checks": {
@@ -372,6 +372,16 @@
     "materialized_runtime_identity": false,
     "promoted_to_B": false,
     "invalidated_for_new_base": true
+  },
+  "current_monitor_readback": {
+    "observed_at_utc": "2026-12-30T23:44:30+00:00",
+    "method": "read-only service-state query; bounded SSH retry succeeded",
+    "accounting_monitors_active": 3,
+    "original_process_ids_preserved": true,
+    "other_managed_service": "inactive; its owning chat reported a planned transition in progress; ownership/expected stop and restoration handoff requested privately",
+    "this_chat_started_stopped_or_reconfigured_services": false,
+    "private_full_readback_saved": true,
+    "worker_destination_handoff": "Reconfirm actual approved worker host/runtime after other operator transition; no active observatory worker or binding exists"
   },
   "future_base_preflight": {
     "kind": "private_index_transfer_preflight_only",
