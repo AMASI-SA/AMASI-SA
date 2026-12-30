@@ -1,5 +1,23 @@
 # Qoyod prelookup recovery — operational handoff
 
+## CURRENT #2678 ORIGINAL PREPARE PASSED; owned lease ACTIVE
+
+Original prepare actually exited0 at20:04:48.608713UTC, actor
+qoyod-wire-2678-root. Exact deployment M7c0c0e46357ba5c0394bc149258341460cd7f689,
+source Afa6bf890def54a8153855aa21a448586f6805b90, runtime
+rg5-fa6b3279d30764e615e0444dbbc800e2f752aec058cdb877cbec505d8e8f2f04.
+Original stdout preserved at owned audit/prepare.original.json, SHA256
+10cabb9dd40eb291f9b8af43dc479de0edc51eba4d2dad24a15e2b9229fe5576.
+Audit /app/.release-preserved/QOYOD-2678-PUBLISH-8hxiujsw. No publish yet.
+Current native Republish control enabled; previous newest platform completion
+is accepted2668. This is preparation, NOT deployment success. No financial writes.
+
+Next IMMEDIATE action: original prepublish from shared/app, preserve raw output;
+only on exit0 trigger native approved publication. If initial Republish opens
+a confirmation, run prepublish again immediately before its final publish action.
+Then require newer platform completion/log success and ORIGINAL verify3/status.
+Do not clear this lease from another chat or start competing/app work.
+
 ## CURRENT #2678 shared /app MATERIALIZED; original prepare is next
 
 Shared /app now actually HEAD M7c0c0e46357ba5c0394bc149258341460cd7f689 on
