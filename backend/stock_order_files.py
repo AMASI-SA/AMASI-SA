@@ -299,6 +299,67 @@ def _paid_source_equivalent(source, workflow, order, *, assembled, reading_pdf):
     return matches({**shipping, "address": address})
 
 
+async def _legacy_paid_reservation_matches(db, source, w, order, *, assembled, reading_pdf):
+    """Validate an old automatic file against its original decision and live reservation.
+
+    This read grants no authority on its own. verify still checks current acceptance,
+    piece IDs, operational route, exact allocations and physical locations.
+    """
+    from fulfillment_v2_routes import INVENTORY_RESERVATIONS, order_item_specifications
+    from reviewed_products_catalog import reviewed_customer_spec_fields
+    from math import isfinite
+
+    if ("paid_business_source_v1" in w or not w.get("stock_auto") or not w.get("paid_stock_intake")
+            or w.get("stock_route") != "full" or not w.get("stock_source") or manual_payment(order)
+            or not w.get("stock_carrier") or w["stock_carrier"] != order.shipping.company
+            or w.get("order_number") != order.order_number or not order.items):
+        return False
+    if w.get("stage") == "ready_to_ship":
+        if assembled or reading_pdf or w.get("stock_file") or w.get("salla_status_sync_state"):
+            return False
+    elif (w.get("stage") != "in_progress" or not (assembled or reading_pdf)
+          or w.get("salla_status_sync_state") != "sent" or not _confirmed_paid_assembly(w, order)):
+        return False
+    payment = order.payment
+    paid = float(getattr(payment, "paid_amount", None) or 0)
+    total = float(getattr(getattr(order, "totals", None), "total", None) or 0)
+    raw = (source.get("raw_by_source") or {}).get("salla_direct") or {}
+    if (not isfinite(paid) or not isfinite(total) or total <= 0 or paid < total
+            or getattr(payment, "has_remaining_amount", False) or getattr(payment, "remaining_amount", 0)
+            or raw.get("address_incomplete") or raw.get("notes") or raw.get("options")
+            or not raw.get("items") or len(raw["items"]) != len(order.items)
+            or str(raw.get("reference_id")) != str(order.order_number)
+            or (source.get("g47_salla_snapshot") or {}).get("cancelled")):
+        return False
+    decision = w.get("fulfillment_decision") or {}
+    saved = {r["order_item_id"]: r for r in w["items"]}
+    lines = {r["order_item_id"]: r for r in decision.get("lines") or []}
+    ids = decision.get("inventory_reservation_ids") or []
+    if (not ids or len(set(ids)) != len(ids) or len(saved) != len(order.items)
+            or len(lines) != len(saved) or decision.get("blockers")):
+        return False
+    for item in order.items:
+        key = item.order_item_id
+        row, line = saved.get(key), lines.get(key)
+        if (not row or not line or not row.get("stock_pick") or line.get("bundle_picks")
+                or line.get("supplier_base_leaf") or not line.get("requires_branch_inventory")
+                or not item.product_id or str(row.get("product_id")) != str(item.product_id)
+                or str(line.get("salla_product_id")) != str(item.product_id)
+                or not item.sku or row.get("sku") != item.sku or line.get("sku") != item.sku
+                or positive(item.quantity) != row.get("quantity") or line.get("quantity") != item.quantity
+                or line.get("order_specifications") != order_item_specifications(item)
+                or row.get("stock_specs") != reviewed_customer_spec_fields(item.model_dump(mode="json"), {})):
+            return False
+        holds = await db[INVENTORY_RESERVATIONS].find({
+            "user_id": w["user_id"], "order_number": w["order_number"],
+            "line_key": key, "status": "active"}).to_list(2)
+        if (len(holds) != 1 or holds[0].get("id") not in ids
+                or holds[0].get("quantity") != item.quantity or not holds[0].get("allocations")
+                or holds[0]["allocations"] != line.get("inventory_allocations")):
+            return False
+    return True
+
+
 async def verify(db, workflow, order, *, assembled=False, reading_pdf=False):
     from order_review_completion import source_fingerprint
     from review_local_policy import (
@@ -323,14 +384,13 @@ async def verify(db, workflow, order, *, assembled=False, reading_pdf=False):
         reject("payment_ineligible")
     if workflow.get("claim_batch_id"):
         reject("shipping_claimed")
-    if (workflow.get("paid_business_source_v1") and workflow.get("stock_route") == "full"
-            and workflow.get("paid_stock_intake") and not _same_paid_business_source(source, workflow, order)):
-        reject("source_changed")
     if (source_fingerprint(source) != workflow["stock_source"]
             and not ((reading_pdf or (assembled and _confirmed_paid_assembly(workflow, order)))
                      and _same_carrier_reprint(source, workflow))
             and not _same_paid_business_source(source, workflow, order)
-            and not _paid_source_equivalent(source, workflow, order, assembled=assembled, reading_pdf=reading_pdf)):
+            and not _paid_source_equivalent(source, workflow, order, assembled=assembled, reading_pdf=reading_pdf)
+            and not await _legacy_paid_reservation_matches(
+                db, source, workflow, order, assembled=assembled, reading_pdf=reading_pdf)):
         reject("source_changed")
     require_gift_address(source)
     if not execution_status_allowed(order.status, getattr(order, "status_native", None)):

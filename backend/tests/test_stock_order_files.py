@@ -632,3 +632,43 @@ def test_paid_business_source_keeps_customer_intent_and_ignores_tracking():
         obj[field] = value
         assert not stock._same_paid_business_source(source, w, o)
         obj[field] = old
+
+
+@pytest.mark.asyncio
+async def test_legacy_auto_stock_revalidates_hold_without_replacement():
+    from product_inventory_rules import order_item_specifications
+    from copy import deepcopy
+
+    db, o, w = await fixture()
+    w.update(paid_stock_intake=True)
+    item = o.items[0]
+    item.product_id = "123"
+    row = w["items"][0]
+    row.update(product_id="123", option_plan={"route": "direct_assembly"})
+    line = w["fulfillment_decision"]["lines"][0]
+    line.update(sku=item.sku, salla_product_id="123", order_specifications=order_item_specifications(item),
+                option_preparation_route="direct_assembly")
+    o.payment.paid_amount = 105
+    o.totals = SimpleNamespace(total=105)
+    await db.unified_orders.update_one({}, {"$set": {
+        "raw_by_source.salla_direct.reference_id": 12345,
+        "raw_by_source.salla_direct.customer": {"updated_at": "later"}}})
+    holds = db.mezan_inventory_reservations_v2
+    before = await holds.find_one({})
+    await stock.verify(db, w, o)
+    w.update(stage="in_progress", salla_status_sync_state="sent", stock_file={"units": stock.units(w)})
+    o.status = "in_progress"
+    await stock.verify(db, w, o, assembled=True)
+    await stock.verify(db, w, o, reading_pdf=True)
+    assert await holds.find_one({}) == before
+    assert await holds.count_documents({}) == 1
+    for key, value in [("sku", "other"), ("product_id", "999"), ("quantity", 1),
+                       ("options_normalized", {"اللون": "فضي"})]:
+        original = deepcopy(getattr(item, key))
+        setattr(item, key, value)
+        with pytest.raises(HTTPException):
+            await stock.verify(db, w, o, assembled=True)
+        setattr(item, key, original)
+    await holds.update_one({}, {"$set": {"status": "released"}})
+    with pytest.raises(HTTPException):
+        await stock.verify(db, w, o, assembled=True)
