@@ -20,11 +20,16 @@ const order = {
   occurred_at: "2026-12-30T10:00:00+00:00", status: "partially_shipped", currency: "SAR", fulfillment: "merchant",
   lines: [{ external_line_id: "synthetic-line-a", seller_sku: "SYNTHETIC-SKU-A", variant_id: "synthetic-red", title: "منتج اختبار", quantity: 3, shipped_quantity: 1, cancelled_quantity: 0, returned_quantity: 0, unit_price: null, options: [{ name: "اللون", value: "أحمر" }], mapping_status: "unmatched" }],
 };
+const overviewGet = jest.fn();
 let host, root;
 beforeEach(() => {
   globalThis.IS_REACT_ACT_ENVIRONMENT = true;
   jest.clearAllMocks();
-  api.get.mockResolvedValue({ data: makeOverview() });
+  overviewGet.mockReset();
+  api.get.mockImplementation((path, options) => path === "/marketplace-hub/readonly/connections"
+    ? Promise.resolve({ data: { can_manage: false, live_network_enabled: false, connections: [] } })
+    : overviewGet(path, options));
+  overviewGet.mockResolvedValue({ data: makeOverview() });
   api.post.mockResolvedValue({ data: {} });
   host = document.createElement("div"); document.body.appendChild(host); root = createRoot(host);
 });
@@ -51,13 +56,13 @@ test("shows all four independent channels, RTL and unknown live counts without c
   }
   expect(host.textContent).toContain("المحاكاة لا تعني نجاح الاتصال");
   expect(host.querySelector('input[type="password"]')).toBeNull();
-  expect(api.get.mock.calls[0][0]).toBe("/marketplace-hub/overview");
+  expect(overviewGet.mock.calls[0][0]).toBe("/marketplace-hub/overview");
 });
 
 test("keeps a genuine zero distinct from unknown and ignores unproved connection-success flags", async () => {
   const data = makeOverview();
   data.channels[0] = { ...data.channels[0], products_count: 0, connection_status: "connected" };
-  api.get.mockResolvedValue({ data });
+  overviewGet.mockResolvedValue({ data });
   await render();
   const card = host.querySelector('[data-testid="channel-amazon_sa"]');
   expect(card.querySelector('[data-testid="live-products"]').textContent).toBe("0");
@@ -66,7 +71,7 @@ test("keeps a genuine zero distinct from unknown and ignores unproved connection
 });
 
 test("renders staged order identity, quantities, option and unmatched variant separately from real orders", async () => {
-  api.get.mockResolvedValue({ data: makeOverview({ accounts: [account], orders: [order] }) });
+  overviewGet.mockResolvedValue({ data: makeOverview({ accounts: [account], orders: [order] }) });
   await render();
   const card = host.querySelector('[data-testid="staged-order"]');
   expect(card.textContent).toContain("synthetic-order-a");
@@ -88,12 +93,12 @@ test("registers only a disconnected synthetic account and refreshes the authorit
   expect(api.post).toHaveBeenCalledWith("/marketplace-hub/accounts", {
     channel: "amazon_sa", seller_id: "synthetic-seller-b", display_name: "بائع تجريبي ب",
   }, expect.objectContaining({ signal: expect.any(AbortSignal), timeout: 15000 }));
-  expect(api.get).toHaveBeenCalledTimes(2);
+  expect(overviewGet).toHaveBeenCalledTimes(2);
   expect(host.textContent).toContain("حساب تجريبي غير متصل");
 });
 
 test("requires a registered account and prevents same-tick duplicate scenario requests", async () => {
-  api.get.mockResolvedValue({ data: makeOverview({ accounts: [account] }) });
+  overviewGet.mockResolvedValue({ data: makeOverview({ accounts: [account] }) });
   await render();
   let complete;
   api.post.mockImplementation(() => new Promise((resolve) => { complete = resolve; }));
@@ -108,7 +113,7 @@ test("requires a registered account and prevents same-tick duplicate scenario re
 });
 
 test("shows safe actionable errors while provider payloads and credential strings never render", async () => {
-  api.get.mockRejectedValue({ response: { status: 502, data: { detail: "token=secret-provider-token Bearer secret-key" } } });
+  overviewGet.mockRejectedValue({ response: { status: 502, data: { detail: "token=secret-provider-token Bearer secret-key" } } });
   await render();
   expect(host.querySelector('[role="alert"]').textContent).toContain("تعذر تحميل قنوات البيع");
   expect(host.textContent).not.toContain("secret-provider-token");
@@ -118,7 +123,7 @@ test("shows safe actionable errors while provider payloads and credential string
 });
 
 test("maps an explicit variant and a shared component within the synthetic account only", async () => {
-  api.get.mockResolvedValue({ data: makeOverview({ accounts: [account] }) });
+  overviewGet.mockResolvedValue({ data: makeOverview({ accounts: [account] }) });
   await render();
   await setValue('#marketplace-map-sku', "SYNTHETIC-KIT");
   await setValue('#marketplace-map-variant', "synthetic-large");
@@ -134,18 +139,18 @@ test("maps an explicit variant and a shared component within the synthetic accou
 });
 
 test("changing channel filters seller accounts and staged orders without making Salla requests", async () => {
-  api.get.mockResolvedValue({ data: makeOverview({ accounts: [account], orders: [order] }) });
+  overviewGet.mockResolvedValue({ data: makeOverview({ accounts: [account], orders: [order] }) });
   await render();
   await click('[data-testid="select-noon_ksa"]');
   expect(host.querySelector('[data-testid="demo-baseline"]').disabled).toBe(true);
   expect(host.querySelector('[data-testid="staged-order"]')).toBeNull();
   expect(host.textContent).toContain("لا يوجد حساب تجريبي لهذه القناة");
   expect(api.post).not.toHaveBeenCalled();
-  expect(api.get).toHaveBeenCalledTimes(1);
+  expect(overviewGet).toHaveBeenCalledTimes(1);
 });
 
 test("read-only grants disable every mutation even when a synthetic account exists", async () => {
-  api.get.mockResolvedValue({ data: makeOverview({ can_manage: false, accounts: [account], orders: [order] }) });
+  overviewGet.mockResolvedValue({ data: makeOverview({ can_manage: false, accounts: [account], orders: [order] }) });
   await render();
   expect(host.textContent).toContain("صلاحيتك للعرض فقط");
   expect(host.querySelector('[data-testid="demo-baseline"]').disabled).toBe(true);
@@ -156,7 +161,7 @@ test("read-only grants disable every mutation even when a synthetic account exis
 });
 
 test("shows shared-component requirements as a synthetic preview without claiming available stock", async () => {
-  api.get.mockResolvedValue({ data: makeOverview({ accounts: [account], orders: [order], component_preview: {
+  overviewGet.mockResolvedValue({ data: makeOverview({ accounts: [account], orders: [order], component_preview: {
     requirements: [{ component_sku: "SYNTHETIC-COMPONENT", required_units: 7 }], unknown_lines: 1, synthetic: true, stock_effect: false,
   } }) });
   await render();
@@ -169,7 +174,7 @@ test("shows shared-component requirements as a synthetic preview without claimin
 });
 
 test("the same external order number in two seller accounts stays visible as two scoped orders", async () => {
-  api.get.mockResolvedValue({ data: makeOverview({ accounts: [account], orders: [order, { ...order, seller_id: "synthetic-seller-b" }] }) });
+  overviewGet.mockResolvedValue({ data: makeOverview({ accounts: [account], orders: [order, { ...order, seller_id: "synthetic-seller-b" }] }) });
   await render();
   const cards = Array.from(host.querySelectorAll('[data-testid="staged-order"]'));
   expect(cards).toHaveLength(2);
@@ -178,7 +183,7 @@ test("the same external order number in two seller accounts stays visible as two
 });
 
 test("an unexpected live mode cannot enable synthetic mutations", async () => {
-  api.get.mockResolvedValue({ data: makeOverview({ live_enabled: true, accounts: [account] }) });
+  overviewGet.mockResolvedValue({ data: makeOverview({ live_enabled: true, accounts: [account] }) });
   await render();
   expect(host.querySelector('[role="alert"]').textContent).toContain("تعذر تأكيد وضع المحاكاة المعزول");
   expect(host.querySelector('[data-testid="demo-baseline"]').disabled).toBe(true);
@@ -190,7 +195,7 @@ test("201 mappings with one order disclose the 200-row mapping subset independen
   const mappings = Array.from({ length: 200 }, (_, index) => ({
     channel: "amazon_sa", seller_id: account.seller_id, seller_sku: `SYNTHETIC-SKU-${index}`, mezan_product_id: `synthetic-product-${index}`,
   }));
-  api.get.mockResolvedValue({ data: makeOverview({ accounts: [account], orders: [order], mappings,
+  overviewGet.mockResolvedValue({ data: makeOverview({ accounts: [account], orders: [order], mappings,
     mappings_truncated: true, accounts_truncated: false, orders_truncated: false, truncated: false,
   }) });
   await render();
@@ -203,7 +208,7 @@ test("201 mappings with one order disclose the 200-row mapping subset independen
 
 test("account overflow is distinct and cannot imply that a channel with no loaded account has none", async () => {
   const accounts = Array.from({ length: 200 }, (_, index) => ({ ...account, channel: "noon_ksa", seller_id: `synthetic-seller-${index}` }));
-  api.get.mockResolvedValue({ data: makeOverview({ accounts, accounts_truncated: true, mappings_truncated: false, orders_truncated: false, truncated: false }) });
+  overviewGet.mockResolvedValue({ data: makeOverview({ accounts, accounts_truncated: true, mappings_truncated: false, orders_truncated: false, truncated: false }) });
   await render();
   expect(host.querySelector('[data-testid="accounts-truncated"]').textContent).toContain("قائمة الحسابات محدودة");
   expect(host.querySelector('#marketplace-active-account').textContent).toContain("الجزء المحمّل");
@@ -221,7 +226,7 @@ const conflictedOrder = () => ({ ...order, status: "confirmed", revision: 4, ord
 });
 
 test("quarantines an unresolved conflict visibly with proved and candidate data and component exclusion", async () => {
-  api.get.mockResolvedValue({ data: makeOverview({ accounts: [account], orders: [conflictedOrder()], component_preview: {
+  overviewGet.mockResolvedValue({ data: makeOverview({ accounts: [account], orders: [conflictedOrder()], component_preview: {
     requirements: [], excluded_conflicted_orders: 1, unknown_lines: 0, excluded_platform_lines: 0, unproven_fulfillment_lines: 0, synthetic: true, stock_effect: false,
   } }) });
   await render();
@@ -243,7 +248,7 @@ test("a required reviewer reason records only retaining the proved snapshot with
   const resolved = { ...conflicted, revision: 5, review_status: "clear", review_required: false,
     conflicts: conflicted.conflicts.map((entry) => ({ ...entry, status: "resolved" })),
   };
-  api.get.mockResolvedValueOnce({ data: makeOverview({ accounts: [account], orders: [conflicted] }) })
+  overviewGet.mockResolvedValueOnce({ data: makeOverview({ accounts: [account], orders: [conflicted] }) })
     .mockResolvedValue({ data: makeOverview({ accounts: [account], orders: [resolved] }) });
   await render();
   await setValue('[data-testid="review-note"]', "رفض التراجع دون دليل مع إبقاء الحالة المثبتة");
@@ -265,7 +270,7 @@ test("a required reviewer reason records only retaining the proved snapshot with
 });
 
 test("read-only users can inspect a conflict but cannot resolve it or submit a forged review form", async () => {
-  api.get.mockResolvedValue({ data: makeOverview({ can_manage: false, accounts: [account], orders: [conflictedOrder()] }) });
+  overviewGet.mockResolvedValue({ data: makeOverview({ can_manage: false, accounts: [account], orders: [conflictedOrder()] }) });
   await render();
   expect(host.querySelector('[data-testid="conflict-candidate"]')).not.toBeNull();
   expect(host.querySelector('[data-testid="review-resolve"]').disabled).toBe(true);
@@ -275,7 +280,7 @@ test("read-only users can inspect a conflict but cannot resolve it or submit a f
 });
 
 test("a stale review CAS refusal keeps the conflict visible and never optimistically clears it", async () => {
-  api.get.mockResolvedValue({ data: makeOverview({ accounts: [account], orders: [conflictedOrder()] }) });
+  overviewGet.mockResolvedValue({ data: makeOverview({ accounts: [account], orders: [conflictedOrder()] }) });
   api.post.mockRejectedValue({ response: { status: 409, data: { detail: "secret-provider-token" } } });
   await render();
   await setValue('[data-testid="review-note"]', "إبقاء الحالة المثبتة إلى حين دليل جديد");
@@ -287,7 +292,7 @@ test("a stale review CAS refusal keeps the conflict visible and never optimistic
 });
 
 test("a visible state-conflict scenario uses the same isolated demo endpoint", async () => {
-  api.get.mockResolvedValue({ data: makeOverview({ accounts: [account] }) });
+  overviewGet.mockResolvedValue({ data: makeOverview({ accounts: [account] }) });
   await render();
   await click('[data-testid="demo-state_conflict"]');
   expect(api.post.mock.calls[0][0]).toBe("/marketplace-hub/demo");
@@ -295,7 +300,7 @@ test("a visible state-conflict scenario uses the same isolated demo endpoint", a
 });
 
 test("persisted event history exposes ignored events rather than hiding their disposition", async () => {
-  api.get.mockResolvedValue({ data: makeOverview({ orders: [{ ...order, event_history: [
+  overviewGet.mockResolvedValue({ data: makeOverview({ orders: [{ ...order, event_history: [
     { event_id: "synthetic-older-event", status: "pending", occurred_at: "2026-12-30T09:00:00+00:00", outcome: "stale" },
   ] }] }) });
   await render();
@@ -307,7 +312,7 @@ test("persisted event history exposes ignored events rather than hiding their di
 });
 
 test("legacy event receipts awaiting replay disable review decisions even for a manager", async () => {
-  api.get.mockResolvedValue({ data: makeOverview({ accounts: [account], orders: [{ ...conflictedOrder(), legacy_receipts_pending: 2 }] }) });
+  overviewGet.mockResolvedValue({ data: makeOverview({ accounts: [account], orders: [{ ...conflictedOrder(), legacy_receipts_pending: 2 }] }) });
   await render();
   const pending = host.querySelector('[data-testid="legacy-receipts-pending"]');
   expect(pending.textContent).toContain("إعادة المعالجة");

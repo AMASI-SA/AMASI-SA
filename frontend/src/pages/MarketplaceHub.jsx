@@ -168,6 +168,216 @@ function OrderCard({ order, canManage, onResolve }) {
   </article>;
 }
 
+const READONLY_ROOT = "/marketplace-hub/readonly";
+const READONLY_STATES = {
+  not_configured: "لم تُضبط", disabled: "موقوفة", waiting_approval: "بانتظار الاعتماد",
+  ready: "مؤهلة للفحص الأول", authorization_expired: "انتهى التفويض",
+  permission_missing: "صلاحية القراءة ناقصة", error: "تعذر التحقق",
+};
+const READONLY_DOCS = {
+  amazon_sa: "https://developer-docs.amazon.com/sp-api/docs/authorizing-selling-partner-api-applications",
+  noon_ksa: "https://supportagent.noon.partners/portal/en/kb/articles/noon-api-platform",
+  trendyol_ksa: "https://developers.trendyol.com/v3.0/docs/4-frequently-asked-questions",
+};
+const READONLY_GAPS = {
+  authorization_required: "يتطلب تفويض التطبيق من لوحة البائع.",
+  permission_missing: "لم تُثبت صلاحيات القراءة المطلوبة.",
+  secret_not_configured: "الإعداد الخاص غير متاح للخادم بعد.",
+  live_network_disabled: "بوابة الاتصال الحي مغلقة.",
+  contract_unverified: "عقد هذه القدرة لم يُثبت لهذا السوق.",
+  api_access_not_approved: "يتطلب اعتماد وصول API من المنصة.",
+};
+const privateReadAccessMessage = "القراءة الرسمية خاصة بالمالك حاليًا. صلاحيات المحاكاة لا تمنح الوصول إلى إعداداتها أو سجلاتها.";
+const nativeText = (value, fallback = "غير معروف") => typeof value === "string" && value ? value : fallback;
+const nativeLimit = (connection) => connection.channel === "noon_ksa" ? 50 : 20;
+const qualifiedForPreview = (data, connection) => data?.can_manage === true && data.live_network_enabled === true
+  && connection.enabled === true && connection.status === "ready" && connection.secret_configured === true
+  && connection.preview_available === true;
+function toRiyadhInput(value) {
+  if (!value || !Number.isFinite(Date.parse(value))) return "";
+  const date = new Date(value);
+  return new Intl.DateTimeFormat("sv-SE", { timeZone: "Asia/Riyadh", year: "numeric", month: "2-digit", day: "2-digit", hour: "2-digit", minute: "2-digit", second: "2-digit", hourCycle: "h23", ...(date.getMilliseconds() ? { fractionalSecondDigits: 3 } : {}) }).format(date).replace(" ", "T").replace(",", ".");
+}
+const fromRiyadhInput = (value) => /^\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(?::\d{2}(?:\.\d{1,3})?)?$/.test(value) ? `${value.length === 16 ? value + ":00" : value.replace(/\.0+$/, "")}+03:00` : null;
+function nativeError(error, { loading = false } = {}) {
+  const status = error?.response?.status;
+  if (status === 403) return loading ? privateReadAccessMessage : "صلاحية القراءة المطلوبة غير متاحة. راجع تفويض القناة من الدليل الرسمي.";
+  if (status === 401) return "انتهى التفويض أو جلسة الدخول. راجع الاعتماد الخاص وأعد التحقق من الحالة.";
+  if (status === 409) return "تغيرت إعدادات القناة أثناء الطلب. حدّث الحالة قبل المتابعة.";
+  if (status === 400 || status === 422) return "تحقق من مرجع الإعداد ونافذة القراءة والحقول المطلوبة لهذه القناة.";
+  return loading ? "تعذر تحميل حالة القراءة الرسمية. تبقى المحاكاة مستقلة؛ حدّث الحالة للمحاولة مجددًا." : "تعذرت القراءة الرسمية أو حفظ إعدادها. حدّث الحالة؛ لم تُستخدم بيانات المحاكاة بدلًا منها.";
+}
+
+function OfficialReadPreview({ channel, result, onNext, canPreview }) {
+  const impact = result.impact_preview;
+  return <section className="marketplace-native-preview" data-testid={`readonly-preview-result-${channel}`}>
+    <h4>نتائج الصفحة الرسمية المعروضة</h4>
+    <p className="marketplace-muted">قراءة محدودة بلا بيانات شخصية · التوقيت: <bdi>{nativeText(result.observed_at)}</bdi></p>
+    <p className="marketplace-muted">اكتمال القراءة: {result.complete === true ? "مكتملة وفق استجابة المنصة" : result.complete === false ? "جزئية" : "غير مثبت"} · السجلات المكررة المستبعدة: {count(result.duplicate_records)}</p>
+    {result.records.length === 0 && <p className="marketplace-muted">لا توجد سجلات في هذه الصفحة. لا تثبت هذه النتيجة خلو حساب البائع من الطلبات.</p>}
+    {result.records.map((record, index) => <article className="marketplace-native-record" data-testid="readonly-record" key={JSON.stringify([record.external_order_id, record.package_id, index])}>
+      <strong><bdi>{nativeText(record.external_order_id)}</bdi></strong>
+      <p>{ORDER_STATUS[record.status] || ORDER_STATUS.unknown} · <bdi>{nativeText(record.currency)}</bdi> · {record.fulfillment === "merchant" ? "تنفيذ البائع" : record.fulfillment === "platform" ? "مستودع المنصة" : "جهة التنفيذ غير مثبتة"}</p>
+      {record.package_id && <p>الحزمة: <bdi>{nativeText(record.package_id)}</bdi></p>}
+      {(Array.isArray(record.lines) ? record.lines : []).map((line, lineIndex) => <p key={`${line.external_line_id}-${lineIndex}`}>
+        السطر: <bdi>{nativeText(line.external_line_id)}</bdi> · SKU: <bdi>{nativeText(line.seller_sku)}</bdi> · الكمية: {count(line.quantity)}
+      </p>)}
+    </article>)}
+    <div className="marketplace-native-impact" data-testid={`readonly-impact-${channel}`}>
+      <strong>معاينة الأثر فقط · بلا أثر تشغيلي</strong>
+      <p>المكونات: {impact.inventory?.known === true ? "مثبتة وفق الاستجابة" : "غير معروف"}</p>
+      <p>الشحن: {impact.shipping?.known === true ? "مثبت وفق الاستجابة" : "غير معروف"}</p>
+      <p>التسوية: {impact.settlement?.known === true ? "مثبتة وفق الاستجابة" : "غير معروف"}</p>
+      <p className="marketplace-muted">سطور بلا احتياج مكونات مثبت: {count(impact.inventory?.unknown_lines)}. لا استيراد للطلبات ولا حجز أو شحن أو قيد محاسبي من هذه المعاينة.</p>
+    </div>
+    {typeof result.next_cursor === "string" && result.next_cursor && <button type="button" className="marketplace-button marketplace-button-secondary" data-testid={`readonly-next-${channel}`} disabled={!canPreview} onClick={() => onNext(result.next_cursor)}>الصفحة التالية للقراءة الرسمية</button>}
+  </section>;
+}
+
+function OfficialConnectionCard({ definition, connection, canManage, globalEnabled, loading, busyKind, error, notice, preview, onAction }) {
+  const config = connection.config || {};
+  const initialForm = () => ({ seller_id: nativeText(config.seller_id, ""), secret_ref: nativeText(config.secret_ref, ""),
+    warehouse_code: nativeText(config.warehouse_code, ""), merchant_code: nativeText(config.merchant_code, ""),
+    last_updated_after: toRiyadhInput(config.last_updated_after), last_updated_before: toRiyadhInput(config.last_updated_before) });
+  const [form, setForm] = useState(initialForm);
+  const [formError, setFormError] = useState("");
+  useEffect(() => { setForm(initialForm()); setFormError(""); }, [connection.revision, config.seller_id, config.secret_ref, config.last_updated_after, config.last_updated_before]); // eslint-disable-line react-hooks/exhaustive-deps
+  const prefix = `readonly-${definition.channel}`;
+  const canPreview = qualifiedForPreview({ can_manage: canManage, live_network_enabled: globalEnabled }, connection) && !loading && !busyKind && !error;
+  const canStop = canManage && !loading && !["connections", "stop"].includes(busyKind) && (connection.revision > 0 || connection.enabled === true);
+  const field = (name) => ({ name, value: form[name], onChange: (event) => setForm((previous) => ({ ...previous, [name]: event.target.value })) });
+  const save = (event) => {
+    event.preventDefault();
+    if (!canManage || loading || busyKind) return;
+    const seller = form.seller_id.trim();
+    const ref = form.secret_ref.trim();
+    const after = fromRiyadhInput(form.last_updated_after);
+    const before = fromRiyadhInput(form.last_updated_before);
+    if (!seller || !/^[A-Za-z0-9][A-Za-z0-9_-]{0,63}$/.test(ref) || !after
+      || (definition.channel !== "amazon_sa" && !before) || (before && Date.parse(before) <= Date.parse(after))) {
+      setFormError("أكمل معرّف البائع ومرجع الإعداد المختصر ونافذة قراءة صحيحة. قيمة المفتاح لا تُدخل هنا.");
+      return;
+    }
+    setFormError("");
+    const body = { channel: definition.channel, seller_id: seller, secret_ref: ref, last_updated_after: after, last_updated_before: before };
+    if (definition.channel === "noon_ksa") Object.assign(body, { warehouse_code: form.warehouse_code.trim() || null, merchant_code: form.merchant_code.trim() || null });
+    onAction("connections", body);
+  };
+  return <article className="marketplace-native-card" data-testid={`readonly-channel-${definition.channel}`}>
+    <div className="marketplace-native-card-heading"><h3>{definition.label}</h3><span className="marketplace-pill">{READONLY_STATES[connection.status] || "الحالة غير مثبتة"}</span></div>
+    <p className="marketplace-muted">تأهيل الفحص لا يعني نجاح الاتصال. {preview ? "استجابة قراءة محدودة معروضة أدناه." : connection.connection_verified === true ? "توجد قراءة سابقة متحققة؛ راجع توقيتها وصلاحية التفويض." : "لم تُثبت قراءة رسمية بعد."}</p>
+    <a className="marketplace-native-docs" href={READONLY_DOCS[definition.channel]} target="_blank" rel="noopener noreferrer">دليل تفويض التطبيق من لوحة البائع</a>
+    <p className="marketplace-muted">أكمل تفويض القراءة حسب دليل {definition.label} واحفظ القيم في الإعداد الخاص بالخادم. {definition.channel === "trendyol_ksa" && "استخدم متطلبات الخليج والسعودية، لا افتراضات السوق التركي."}</p>
+    {Array.isArray(connection.gaps) && connection.gaps.length > 0 && <ul className="marketplace-native-gaps">{connection.gaps.map((gap, index) => <li key={index}>{READONLY_GAPS[typeof gap === "string" ? gap : gap?.code] || "قدرة أو صلاحية تتطلب استكمال إثباتها لهذا السوق."}</li>)}</ul>}
+    {canManage && <>
+      <p className="marketplace-muted">الإعداد الخاص للخادم: {connection.secret_configured === true ? "متاح للتحقق" : "غير مؤكد"} · آخر قراءة: <bdi>{nativeText(preview?.observed_at || connection.last_read_at)}</bdi></p>
+      <form className="marketplace-form" data-testid={`readonly-config-${definition.channel}`} onSubmit={save}>
+        <label htmlFor={`${prefix}-seller`}>معرّف البائع الرسمي</label><input id={`${prefix}-seller`} dir="ltr" maxLength={80} required autoComplete="off" {...field("seller_id")} />
+        <label htmlFor={`${prefix}-ref`}>مرجع الإعداد الخاص</label><input id={`${prefix}-ref`} dir="ltr" maxLength={64} pattern="[A-Za-z0-9][A-Za-z0-9_-]{0,63}" required autoComplete="off" aria-describedby={`${prefix}-ref-help`} {...field("secret_ref")} />
+        <p id={`${prefix}-ref-help`} className="marketplace-muted">مرجع إعداد خاص، وليس قيمة المفتاح. لا تُدخل رمز وصول أو كلمة مرور.</p>
+        {definition.channel === "noon_ksa" && <>
+          <label htmlFor={`${prefix}-warehouse`}>رمز مستودع البائع</label><input id={`${prefix}-warehouse`} dir="ltr" maxLength={80} autoComplete="off" {...field("warehouse_code")} />
+          <label htmlFor={`${prefix}-merchant`}>رمز التاجر</label><input id={`${prefix}-merchant`} dir="ltr" maxLength={80} autoComplete="off" {...field("merchant_code")} />
+        </>}
+        <label htmlFor={`${prefix}-after`}>بداية نافذة القراءة · بتوقيت الرياض</label><input id={`${prefix}-after`} type="datetime-local" step="1" dir="ltr" required {...field("last_updated_after")} />
+        <label htmlFor={`${prefix}-before`}>نهاية نافذة القراءة · بتوقيت الرياض{definition.channel === "amazon_sa" ? " (اختياري)" : ""}</label><input id={`${prefix}-before`} type="datetime-local" step="1" dir="ltr" required={definition.channel !== "amazon_sa"} {...field("last_updated_before")} />
+        <p className="marketplace-muted">يتحقق الخادم من حدود النافذة؛ نهاية نافذة أمازون يجب أن تسبق الوقت الحالي بدقيقتين على الأقل. لا تُفعَّل القراءة بحفظ المرجع.</p>
+        {formError && <p className="marketplace-native-error" role="alert">{formError}</p>}
+        <button className="marketplace-button marketplace-button-secondary" disabled={loading || Boolean(busyKind)}>حفظ المرجع مع إبقاء القراءة موقوفة</button>
+      </form>
+      <div className="marketplace-native-actions">
+        <button type="button" className="marketplace-button" data-testid={`readonly-preview-${definition.channel}`} disabled={!canPreview} onClick={() => onAction("preview", { channel: definition.channel, cursor: null, limit: nativeLimit(connection) })}>معاينة قراءة محدودة ({nativeLimit(connection)})</button>
+        <button type="button" className="marketplace-button marketplace-button-review" data-testid={`readonly-stop-${definition.channel}`} disabled={!canStop} onClick={() => onAction("stop", { channel: definition.channel, ...(Number.isInteger(connection.revision) && connection.revision > 0 ? { expected_revision: connection.revision } : {}) })}>إيقاف هذه القناة</button>
+      </div>
+      {busyKind && <p className="marketplace-muted" role="status">{busyKind === "preview" ? "جارٍ تنفيذ القراءة المحدودة…" : "جارٍ حفظ إعداد القناة…"}</p>}
+      {error && <p className="marketplace-native-error" role="alert">{error}</p>}
+      {notice && <p className="marketplace-muted" role="status">{notice}</p>}
+      {preview && connection.enabled === true && !error && <OfficialReadPreview channel={definition.channel} result={preview} canPreview={canPreview} onNext={(cursor) => onAction("preview", { channel: definition.channel, cursor, limit: nativeLimit(connection) })} />}
+    </>}
+  </article>;
+}
+
+function OfficialReadWorkspace() {
+  const [data, setData] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState("");
+  const [permissionDenied, setPermissionDenied] = useState(false);
+  const [busy, setBusy] = useState({});
+  const [actionErrors, setActionErrors] = useState({});
+  const [notices, setNotices] = useState({});
+  const [previews, setPreviews] = useState({});
+  const mounted = useRef(true);
+  const generation = useRef(0);
+  const requests = useRef(new Map());
+  const loads = useRef(new Set());
+  const load = useCallback(async () => {
+    const current = ++generation.current;
+    const controller = new AbortController(); loads.current.add(controller);
+    if (mounted.current) { setLoading(true); setError(""); setPermissionDenied(false); }
+    try {
+      const { data: result } = await api.get(`${READONLY_ROOT}/connections`, { signal: controller.signal, timeout: 15000 });
+      if (!mounted.current || current !== generation.current) return;
+      if (!result || !Array.isArray(result.connections) || typeof result.can_manage !== "boolean" || typeof result.live_network_enabled !== "boolean") {
+        setData(null); setPreviews({}); setError("تعذر تأكيد حالة القراءة الرسمية. لم تُستخدم بيانات المحاكاة بدلًا منها."); return;
+      }
+      setData(result); setPreviews({}); setActionErrors({});
+    } catch (failure) {
+      if (mounted.current && current === generation.current && !isAbort(failure)) {
+        setData(null); setPreviews({}); setPermissionDenied(failure?.response?.status === 403); setError(nativeError(failure, { loading: true }));
+      }
+    } finally {
+      loads.current.delete(controller);
+      if (mounted.current && current === generation.current) setLoading(false);
+    }
+  }, []);
+  useEffect(() => {
+    mounted.current = true; load();
+    return () => { mounted.current = false; generation.current += 1; for (const controller of loads.current) controller.abort(); for (const request of requests.current.values()) request.controller.abort(); loads.current.clear(); requests.current.clear(); };
+  }, [load]);
+  const perform = async (channel, kind, body) => {
+    if (data?.can_manage !== true || loading || error) return;
+    const connection = data.connections.find((item) => item.channel === channel) || { channel };
+    if (kind === "preview" && (!qualifiedForPreview(data, connection) || actionErrors[channel])) return;
+    const previous = requests.current.get(channel);
+    if (previous && !(kind === "stop" && previous.kind === "preview")) return;
+    if (previous) previous.controller.abort();
+    const operation = { controller: new AbortController(), kind };
+    requests.current.set(channel, operation);
+    setBusy((value) => ({ ...value, [channel]: kind })); setActionErrors((value) => ({ ...value, [channel]: "" })); setNotices((value) => ({ ...value, [channel]: "" }));
+    setPreviews((value) => ({ ...value, [channel]: null }));
+    try {
+      const { data: result } = await api.post(`${READONLY_ROOT}/${kind}`, body, { signal: operation.controller.signal, timeout: 15000 });
+      if (!mounted.current || requests.current.get(channel) !== operation) return;
+      if (kind === "preview") {
+        if (result?.channel !== channel || !Array.isArray(result.records) || result.records.length > body.limit || result.impact_preview?.operational_effect !== false) {
+          setActionErrors((value) => ({ ...value, [channel]: "تعذر تأكيد حدود القراءة أو عزل أثرها. لم تُعرض سجلات بديلة." })); return;
+        }
+        setPreviews((value) => ({ ...value, [channel]: result }));
+        setNotices((value) => ({ ...value, [channel]: "استجابة قراءة محدودة فقط؛ لا استيراد أو أثر تشغيلي." }));
+      } else {
+        await load();
+        if (mounted.current && requests.current.get(channel) === operation) setNotices((value) => ({ ...value, [channel]: kind === "stop" ? "سُجّل إيقاف هذه القناة دون إعادة نشر أو طلب إلى المزوّد." : "حُفظ مرجع الإعداد الخاص، وبقيت القراءة موقوفة." }));
+      }
+    } catch (failure) {
+      if (mounted.current && requests.current.get(channel) === operation && !isAbort(failure)) setActionErrors((value) => ({ ...value, [channel]: nativeError(failure) }));
+    } finally {
+      if (requests.current.get(channel) === operation) { requests.current.delete(channel); if (mounted.current) setBusy((value) => ({ ...value, [channel]: "" })); }
+    }
+  };
+  const canManage = data?.can_manage === true && !error;
+  return <section className="marketplace-official-workspace" data-testid="official-read-workspace" aria-label="القراءة الرسمية">
+    <div className="marketplace-section-heading"><h2>{data?.live_network_enabled === true ? "القراءة الرسمية — معاينة محدودة" : "القراءة الرسمية — غير مفعّلة"}</h2><button type="button" className="marketplace-button marketplace-button-secondary" onClick={load} disabled={loading || Object.values(busy).some(Boolean)}>تحديث حالة القراءة</button></div>
+    <p className="marketplace-muted">إعداد مستقل لكل سوق. تسجيل البائع لا يثبت تفويض التطبيق، وحفظ المرجع لا يفعّل الاتصال. لا توجد أداة تفعيل للربط الحي في هذه المساحة.</p>
+    {loading && <p className="marketplace-muted" role="status">جارٍ تحميل حالة القراءة الرسمية…</p>}
+    {error && <p className="marketplace-native-error" role={permissionDenied ? "status" : "alert"}>{error}</p>}
+    {data && !canManage && <p className="marketplace-native-permission" role="status">{privateReadAccessMessage}</p>}
+    {data && <div className="marketplace-native-grid">{CHANNELS.filter((item) => item.channel !== "salla").map((definition) => {
+      const connection = data.connections.find((item) => item.channel === definition.channel) || { channel: definition.channel, status: "not_configured", enabled: false, config: {}, revision: 0 };
+      return <OfficialConnectionCard key={definition.channel} definition={definition} connection={connection} canManage={canManage} globalEnabled={data.live_network_enabled === true} loading={loading} busyKind={busy[definition.channel]} error={actionErrors[definition.channel]} notice={notices[definition.channel]} preview={previews[definition.channel]} onAction={(kind, body) => perform(definition.channel, kind, body)} />;
+    })}</div>}
+  </section>;
+}
+
 export default function MarketplaceHub() {
   const [overview, setOverview] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -273,6 +483,8 @@ export default function MarketplaceHub() {
       <div><p className="marketplace-eyebrow">ميزان · قنوات البيع</p><h1>قنوات البيع</h1><p>مساحة مستقلة لتجربة ربط القنوات ومطابقة المنتجات والطلبات.</p></div>
       <button type="button" className="marketplace-button marketplace-button-secondary" onClick={loadOverview} disabled={loading || busy}>{loading ? "جارٍ التحميل…" : "تحديث العرض"}</button>
     </header>
+    <OfficialReadWorkspace />
+    <h2 className="marketplace-synthetic-heading">المحاكاة المعزولة — بيانات اصطناعية</h2>
     <div className="marketplace-sandbox-notice">
       <strong>بيانات اصطناعية · الربط الحي معطّل</strong>
       <p>المحاكاة لا تعني نجاح الاتصال. هذه التجربة لا تُنشئ طلبًا تشغيليًا أو حجزًا أو قيدًا محاسبيًا، ولا ترسل تغييرًا إلى سلة أو منصات البيع.</p>

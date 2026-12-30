@@ -39,6 +39,7 @@ const overview = (extras = {}) => ({
     products_count: null, orders_count: null, staged_orders_count: 0,
   })), ...extras,
 });
+const overviewGet = jest.fn();
 let host, root;
 const auth = (user) => {
   const value = { user, loading: false, authStatus: user ? "authenticated" : "anonymous" };
@@ -47,8 +48,12 @@ const auth = (user) => {
 beforeEach(() => {
   globalThis.IS_REACT_ACT_ENVIRONMENT = true;
   jest.clearAllMocks();
+  overviewGet.mockReset();
+  api.get.mockImplementation((path, options) => path === "/marketplace-hub/readonly/connections"
+    ? Promise.resolve({ data: { can_manage: false, live_network_enabled: false, connections: [] } })
+    : overviewGet(path, options));
   auth({ id: "synthetic-owner", role: "owner", is_owner: true });
-  api.get.mockResolvedValue({ data: overview() }); api.post.mockResolvedValue({ data: {} });
+  overviewGet.mockResolvedValue({ data: overview() }); api.post.mockResolvedValue({ data: {} });
   host = document.createElement("div"); document.body.appendChild(host); root = createRoot(host);
 });
 afterEach(async () => { await act(async () => root.unmount()); host.remove(); globalThis.IS_REACT_ACT_ENVIRONMENT = false; });
@@ -59,14 +64,14 @@ test("the registered App route mounts the real isolated hub for an authenticated
   await showRoute();
   expect(host.querySelector('[data-testid="hub-layout"] .marketplace-hub')).not.toBeNull();
   expect(host.textContent).toContain("بيانات اصطناعية");
-  expect(api.get).toHaveBeenCalledTimes(1);
-  expect(api.get.mock.calls[0][0]).toBe("/marketplace-hub/overview");
+  expect(overviewGet).toHaveBeenCalledTimes(1);
+  expect(overviewGet.mock.calls[0][0]).toBe("/marketplace-hub/overview");
   expect(api.post).not.toHaveBeenCalled();
 });
 
 test.each(["read", "write"])("an explicit %s page grant reaches the hub and follows authoritative API management capability", async (mode) => {
   auth({ id: "synthetic-employee", role: "user", created_by: "synthetic-owner", web_page_access: { pages: [grant(mode)] } });
-  api.get.mockResolvedValue({ data: overview({ can_manage: mode === "write" }) });
+  overviewGet.mockResolvedValue({ data: overview({ can_manage: mode === "write" }) });
   await showRoute();
   const form = host.querySelector('[data-testid="account-form"]');
   expect(form).not.toBeNull();
@@ -119,7 +124,7 @@ test("Salla remains uninspected rather than falsely reporting its current live c
 });
 
 test("truncated staging results disclose the subset and excluded platform or unproven fulfillment lines", async () => {
-  api.get.mockResolvedValue({ data: overview({ truncated: true, component_preview: {
+  overviewGet.mockResolvedValue({ data: overview({ truncated: true, component_preview: {
     requirements: [{ component_sku: "SYNTHETIC-COMPONENT", required_units: 3 }],
     unknown_lines: 1, excluded_platform_lines: 2, unproven_fulfillment_lines: 4, synthetic: true, stock_effect: false,
   } }) });
@@ -133,7 +138,7 @@ test("truncated staging results disclose the subset and excluded platform or unp
 
 test("missing management capability cannot enable writes when the API omits its grant result", async () => {
   const data = overview(); delete data.can_manage;
-  api.get.mockResolvedValue({ data });
+  overviewGet.mockResolvedValue({ data });
   await showPage();
   const form = host.querySelector('[data-testid="account-form"]');
   expect(form.querySelector("button").disabled).toBe(true);
@@ -151,7 +156,7 @@ test.each(["read", "write"])("the real employee route keeps persisted conflict r
       status: "pending", occurred_at: "2026-12-30T10:00:01+00:00", lines: [],
     } }],
   };
-  api.get.mockResolvedValue({ data: overview({ can_manage: mode === "write", orders: [pendingConflict] }) });
+  overviewGet.mockResolvedValue({ data: overview({ can_manage: mode === "write", orders: [pendingConflict] }) });
   await showRoute();
   const note = host.querySelector('[data-testid="review-note"]');
   const button = host.querySelector('[data-testid="review-resolve"]');

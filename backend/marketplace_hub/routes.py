@@ -132,4 +132,6 @@ def make_marketplace_hub_router(db, current_user):
     async def resolve(body: ReviewBody, actor=Depends(writer), user=Depends(current_user)):
         return await execute(lambda: store.resolve_review(actor[0], body.model_dump(), actor_id=str(user["id"])))
 
+    from .readonly_routes import make_readonly_router
+    router.include_router(make_readonly_router(db, current_user))
     return router

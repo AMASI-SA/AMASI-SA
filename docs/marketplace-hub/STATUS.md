@@ -3,6 +3,52 @@
 Branch: `codex/marketplace-hub-2677`. Base: `b3a5442b1bd5c7b1804ec22ac197799713f613d9`.
 Production changed: **no**. No merge, deployment, provider connection or business write is authorized.
 
+## Current WIP — native read transport and terminal-evidence review
+
+Latest verified remote source before this WIP is
+`7d7d074c8dd6fed0c2ec4d5a23eff96ec6ea5777`. Its fresh integrated backend
+run passed **422 tests, zero skips**, including 39 real-Mongo cases; the
+[source CI](https://github.com/AMASI-SA/AMASI-SA/actions/runs/52827285135)
+also passed. Acceptance remains held by the subsequent
+[PM review 8232806154](https://github.com/AMASI-SA/AMASI-SA/pull/2680#issuecomment-8232806154):
+terminal cancellation/return evidence has asymmetric conflict dispositions.
+The reducer, durable resolution guard and additional real-Mongo regressions
+are being corrected in exclusive agent scopes. Prior successful cases are
+retained; the newer-after-terminal disposition must now require quarantine.
+
+This WIP adds operable injected HTTP transports for Amazon, Noon FBPI and
+Trendyol Order V2; owner-only private-reference configuration and bounded
+non-PII preview; no synthetic fallback; global and per-channel gates; atomic
+generation/lease STOP; and proposed inventory/shipping/settlement arithmetic
+without operational effects. [READINESS](READINESS.md) distinguishes implemented
+code from seller/application grants and unproved provider capabilities. Saving
+configuration disables the channel. There is no browser enable endpoint.
+
+Fresh coordinator verification of the native providers and read broker:
+`python -m pytest --noconftest backend/tests/test_marketplace_hub_readonly.py
+backend/tests/test_marketplace_hub_provider_amazon.py
+backend/tests/test_marketplace_hub_provider_noon_trendyol.py -q --tb=short
+-o asyncio_default_fixture_loop_scope=function`: **156 passed**, exit 0.
+The Arabic agent reports **52 passed / 3 page suites**; integrated frontend
+verification and full-source build follow the terminal correction. This WIP
+is reviewable and remotely recoverable, not a final acceptance or release intent.
+
+PM comment 8232727501 requests private seller-console inspection. Public
+comments alone are not account authorization; the original live-disabled
+boundary remains in place while private owner confirmation is pending.
+No seller session, credential or live read has been used. Source development
+continues independently. Production was freshly fetched at
+`7c0c0e46357ba5c0394bc149258341460cd7f689`; this branch neither changes that
+source nor owns a release lease, /app workspace or release window. Observatory
+coordination was recorded in #2673, comment 8232964430.
+
+Next: integrate the symmetric terminal-evidence policy and guarded review,
+run all Marketplace cases with owned real Mongo plus page/navigation tests,
+push the resulting source checkpoint and follow exact-head CI in #2680/#2677.
+No merge, release intent, lease, live connection, deployment or business write.
+#1006 remains unavailable at GitHub's comment limit; this document and the task
+and Draft PR are the continuation record.
+
 ## Current PM correction — review 8232236532
 
 New [PM priority 8232510920](https://github.com/AMASI-SA/AMASI-SA/pull/2680#issuecomment-8232510920)

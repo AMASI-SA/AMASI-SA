@@ -99,7 +99,7 @@ jobs:
           CI: 'true'
         run: >-
           yarn test --watchAll=false --runInBand --runTestsByPath
-          src/pages/MarketplaceHub.test.jsx src/pages/MarketplaceHub.integration.test.jsx
+          src/pages/MarketplaceHub.test.jsx src/pages/MarketplaceHub.integration.test.jsx src/pages/MarketplaceHub.connections.test.jsx
           src/components/MezanV2NavigationShell.test.jsx
           src/components/OwnerOnlyRoute.test.jsx src/App.operationalRoutes.test.jsx
       - name: Compile the complete source without deployment
