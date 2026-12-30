@@ -4,9 +4,9 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/competitor-observatory-2673",
   "base_sha": "b3a5442b1bd5c7b1804ec22ac197799713f613d9",
-  "previous_checkpoint_sha": "6c6220f0c4226cdfcb028f2994560028dbc79e1f",
+  "previous_checkpoint_sha": "f3d98cc7566c46e26eba048e1dea4ab929fc5a02",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2674",
-  "state": "native_dom_tail_guard_verified_final_refresh_and_ci_pending",
+  "state": "required_implementation_and_private_acceptance_complete_supervising_review_pending",
   "completed": [
     "Arabic responsive workspace and isolated browser page grants",
     "Safe public collectors and complete-snapshot qualification",
@@ -19,28 +19,55 @@
     "Known-next page chains and received-page/DOM-count guards prevent premature terminal acceptance"
   ],
   "verification": [
-    "Latest integrated local backend:224 passed,1 skipped(actual Mongo absent locally),-Werror;225 cases,no failures/errors",
-    "Latest collector/pagination suite:81 passed;independent17 focused tests and6 delayed/missing API/DOM harness cases passed",
-    "CI6c6220f0c4226cdfcb028f2994560028dbc79e1f:217 backend(actual Mongo,zero skips),95 frontend/9 suites and full frozen build passed;run52813374728",
-    "Post-base-sync Outreach backend/frontend and Operational frontend/browser-mobile/canonical-worker checks passed;Operational backend still running",
-    "Baseb3a5442 synchronized only into development branch;PR scope remains41 observatory/integration/documentation files",
-    "Private long category:full API/DOM order,terminal chain and three independent original-image/product audits passed on pinned code;preserved native first source revalidated by current count guard",
-    "Three smaller categories refreshed with strict scope/sort/API-ID proof;exact saved product/image sample fields and ranks matched",
-    "Existing Arabic PDF visual/font/formula-safe export evidence,isolated preview bridge and1440/390/320px UI evidence remain valid"
+    "CI52814895380 atf3d98cc7566c46e26eba048e1dea4ab929fc5a02:225 backend tests with actual Mongo,zero skips;95 frontend tests/9 suites;complete frozen build passed",
+    "Latest local backend224 passed,1 skipped(local Mongo absent),-Werror;225 JUnit cases,no failures/errors",
+    "Collector/pagination81 passed;independent17 focused tests and6 delayed/missing API/DOM harness cases passed",
+    "All eight required private entries independently accepted:requested general,all-products,and six sections separately;complete page chains,counts,sort,scope,and three product/link/original-image samples",
+    "Pinned capture provenance preserved separately from later current-guard revalidation;exact saved sample fields and ranks matched",
+    "private_test_config_matches_requested_schedule=true;only8 approved sources,no enabled worker accounts",
+    "Merchant homepage preview passed with actual category/sort/scope and6 matching sample identities;final trailing-slash URL and all8 captured source URLs accepted by private runtime allowlist",
+    "Additional discovered general remains a separate unqualified candidate:received API prefix matches DOM,but next page and final DOM tail were incomplete at bounded deadline;not seeded and excluded from approved defaults",
+    "Synthetic1440/390/320px UI:no overflow/page errors,loaded image/comparison fields;Arabic PDF rendered and visually inspected;isolated preview bridge passed",
+    "Post-sync Outreach and Operational frontend/browser-mobile/canonical-worker checks passed;Operational backend not claimed complete",
+    "Privacy scan41 public feature files passed;no real merchant identities,URLs or captured observations committed;git diff --check passed"
   ],
   "remaining": [
-    "Inspect CI including real Mongo on this latest count-guard checkpoint",
-    "Refresh the last small category and qualify discovered general list separately with pinned current code",
-    "Independently revalidate private acceptance aggregate,then update final supervising handoff",
-    "Supervising review and later private account/environment binding;no merge to production,deployment or activation"
+    "Supervising feature review and coordination of clean source-candidate lineage;current release readiness remains blocked",
+    "Optional additional general list needs independent future full qualification before approval",
+    "Approved private owner/environment binding and worker activation only after supervising coordination;no production deployment authorized"
   ],
   "private_evidence": "External only; no live source identity or captured data committed",
-  "ci": "Synchronized checkpoint6c6220f passed217 real-Mongo backend cases,95 frontend cases and full build;latest count-guard CI pending",
+  "ci": "Observatory passed225 real-Mongo backend cases,zero skips;95 frontend/9suites and full build at tested sourcef3d98cc;Release Readiness remains blocked independently",
   "merge": "not authorized",
   "deployment": "not authorized",
-  "release_guard": "not run; no production action",
+  "release_guard": "No production release guard command,lease,prepare/prepublish/verify or publish performed;only read-only adapter classification diagnosis",
   "production_changed": false,
-  "next_safe_action": "Push tested count-guard checkpoint,finish last private category/general list,inspect new CI and finalize recovery records",
+  "next_safe_action": "Read latest supervising comments in2673 and this status;preserve current branch;coordinate clean A lineage without editing guard/intent or rewriting this branch on own initiative;no merge/deployment/activation",
   "continuity_ledger": "Issue1006 refuses comments at platform limit; task issue2673,STATUS and draft2674 hold continuation records",
-  "original_base_sha": "84ca1ddebde82cb04aa2b4f11d9303d18f052953"
+  "original_base_sha": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
+  "tested_source_sha": "f3d98cc7566c46e26eba048e1dea4ab929fc5a02",
+  "private_acceptance": {
+    "required_general": "passed",
+    "required_all_products": "passed",
+    "required_sections": {
+      "1": "passed",
+      "2": "passed",
+      "3": "passed",
+      "4": "passed",
+      "5": "passed",
+      "6": "passed"
+    },
+    "private_test_config_matches_requested_schedule": true,
+    "additional_discovered_general": "candidate_only,incomplete,not_seeded",
+    "homepage_default": "qualified required list with explicit category scope;preview/final URL validated",
+    "capture_data": "external only"
+  },
+  "release_readiness": {
+    "status": "blocked",
+    "run": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52814895266",
+    "diagnosis": "read-only;source changes prevent reviewed B;full-history intent range includes base-sync merge95f83fde190a31b21c543b0c73c5cb2975fda5f4 despite final intent bytes matching J",
+    "reviewed_base_J": "b3a5442b1bd5c7b1804ec22ac197799713f613d9",
+    "proposed_path": "Supervisor to coordinate preserved checkpoints and a clean source candidate A from J with source diff only;no rewrite or release action performed",
+    "guard_or_intent_modified_to_bypass": false
+  }
 }
