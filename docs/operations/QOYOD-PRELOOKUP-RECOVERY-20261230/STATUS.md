@@ -1,5 +1,33 @@
 # Qoyod prelookup recovery — operational handoff
 
+## EIGHT new reference jobs ADMITTED ONCE — financial window active
+
+Fresh new-generation preview permits8 of265 interruptions, with unchanged
+blockers180/51/26. All8 were submitted ONCE through the native interrupted
+group and acknowledged saved8/8. Owner-bound progress316 confirms273 previous
+succeeded (including our1canary),35 previous needs_review,7 NEW queued and1 NEW
+running. No result from these8 has yet been counted as a completed send.
+Private order/job identifiers are retained in the D: execution ledger.
+
+Do NOT refresh the15:01:03 generation, change /app, start a source rehearsal or
+deploy until every admitted job is terminal. Do not resubmit any of the8 on
+uncertainty. Follow native saved progress/job receipts and require actual
+invoice AND payment IDs plus the matching succeeded lock. There are now9 new
+jobs admitted by this task in total:1 completed canary and8 in this cohort.
+
+Current HTTP health observation at15:12UTC matched the approved sourceAe3ef,
+RGbad39 and all verified source/critical/frontend/control flags. This was a
+read-only health check, NOT a repeated original verify. Original /app verify3
+and inactive are already recorded. No new publish or release lease was made.
+The Code endpoint navigation issue does not justify using foreign terminals,
+altering original guards or pretending to have a new status result.
+
+Independent read-only review found that ordinary send-prepaid retains the
+method/COD restriction but does not enforce review_reference's strict numeric
+settled_facts contract. Do not silently substitute generic retry for the12
+Salla-refresh refusals or historical unknown jobs. Diagnose those separately
+while this approved strict-reference cohort executes.
+
 ## Fresh reconciliation SUCCEEDED; re-preview current candidates
 
 The ONE native refresh published a genuinely NEW successful generation at
