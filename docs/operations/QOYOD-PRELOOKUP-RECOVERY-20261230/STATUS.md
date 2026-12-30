@@ -1,12 +1,19 @@
 # Qoyod prelookup recovery — WIP
 
 Task: complete the owner's paid-order recovery, using programmatic connections
-and without native screen control. Repository AMASI-SA/AMASI-SA, source branch
-`codex/qoyod-prelookup-recovery-20261230`. Base J:
-`8657995ec31d4a88ffa5ecc6c1547c5a2611be5d` (merged stock PR #2657).
+and without native screen control. Repository AMASI-SA/AMASI-SA, current source
+branch `codex/qoyod-prelookup-release-20261230`. Base J:
+`dd4b5aca084ed99187708b92b8839b83a5753ad3` (merged stock PR #2665).
+The earlier WIP branch `codex/qoyod-prelookup-recovery-20261230` remains intact at
+`9498b57865a21acf95011a087176b8d4c660020b`. Its four runtime/test blobs were
+transferred unchanged to this new branch above the latest production source;
+all newer inventory, assignment and security source is preserved.
 
-This source is incomplete and must not be merged, frozen as an intent, or
-deployed. No production change or provider financial write by this checkpoint.
+This source awaits current-base CI and is not yet ready to merge or deploy.
+No intent B, lease, production change or provider financial write by this
+checkpoint. The 36 focused tests were rerun successfully on this current base;
+the exact runtime/test blob comparison with 9498b57 is empty. J..HEAD contains
+no release-intent history. Earlier CI is not acceptance for this new source.
 
 ## Confirmed prior release
 
