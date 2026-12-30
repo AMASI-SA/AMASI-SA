@@ -114,7 +114,8 @@ def test_disconnect_stops_historical_review_before_snapshot_closes(monkeypatch, 
 
         monkeypatch.setattr(routes, "scope", scope)
         service = shipping if kind == "shipping" else providers
-        monkeypatch.setattr(service, "read", read)
+        reader = "read_financial_position_state" if kind == "shipping" else "read"
+        monkeypatch.setattr(service, reader, read)
         monkeypatch.setattr(service, "active_gate", noop)
         monkeypatch.setattr(service, "mutate", unexpected_write)
         monkeypatch.setattr(shipping, "_owner", noop)
