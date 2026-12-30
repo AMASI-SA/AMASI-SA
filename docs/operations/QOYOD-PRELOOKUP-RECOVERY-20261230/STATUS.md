@@ -1,5 +1,47 @@
 # Qoyod prelookup recovery — operational handoff
 
+## CURRENT actual new platform deployment registered; packaging; NOT verified
+
+Observed 2026-12-30 20:48:02 UTC. Owner corrected the lack of new publication and
+supplied native Overview screenshot showing version100/77472a7 from4h earlier.
+Continued already authorized exact2678 with the SAME owned lease. ORIGINAL
+prepublish exited0 at20:45:02.570952UTC, exact M7c/Afa6/RGfa6b, raw stdout SHA256
+82c962f0bab9bb36072b807a690552718b4950039eef80ad266477d86571b2af.
+Submitted native Publish changes and immediately opened View publish details.
+NOW there is a NEW persisted event: Deployment Started Dec30,11:45PM Riyadh,
+container fce21c4f-5e94-5a57-a547-9b22254cfeab. Expanded stage says Workspace ready,
+Packaging your latest changes, Taking a snapshot of your latest code. This is
+start only; no completion, failure, success log or verify3 is claimed.
+
+Audit truthfully records TWO native UI submissions, NOT two confirmed completed
+deployments. Earlier20:08 UI submission remains without a persisted terminal
+result. Current audit state recorded20:46:30.705007UTC SHA256
+8ffae88515966dde8c860a06dd01f6acfd9dece2cbf97428395f173cdb016dda; prior state saved
+as state-before-owner-steered-accepted-publish.json. Exact owned lease remains
+ACTIVE; shared/app source and reviewed intent unchanged. No early verify or
+financial write. Follow THIS persisted platform process, no further submission.
+
+Owner separately approved sending the prepared status-only report to Emergent
+Support. Sent ONCE through the authenticated Gmail connector, confirmed SENT.
+Native Contact Support supplied actual project Job ID
+ab0374e5-2a04-4e34-b24c-447b0238a858. Report includes current new start and asks
+for the earlier result / absence of overlap; explicitly forbids additional
+publish, source/config/billing changes and application-data writes. No secrets,
+customer data or order identifiers were sent. Private mail receipt retained.
+
+Also read the five original holds from authenticated Production Mongo Viewer,
+Edit=false, native Copy document and DocID. Saved private projection outside Git:
+PRODUCTION-FRESH-HOLDS-20261230.json,2707B,SHA256
+42ff52d0c9dc85c4a24895a64178f04ec8bc137a9428450ceb6f331a1bbf85ae.
+All five remain open/typed GET404 without retry/resolution metadata. Independent
+reviewer matched native hold IDs, run IDs and last_seen_at exactly to the old
+job.reference_failure. This strengthens evidence only, NOT send admission.
+
+Next: capture actual newer accepted completion and original success evidence,
+then original guard verify3/status inactive; only then resume ordinary prepaid
+manual sending. Keep unknown/held attempts quarantined. Do not claim607paid or
+completed: ten new invoice/payment pairs remain the proven task total.
+
 ## CURRENT connection recovered; original lease identity reconfirmed; completion still UNPROVEN
 
 Observed 2026-12-30 20:39:35 UTC. Restored authenticated own Code Server connection
