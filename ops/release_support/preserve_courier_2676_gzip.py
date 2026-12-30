@@ -11,7 +11,8 @@ import tarfile
 
 EXPECTED_HEAD = '84ca1ddebde82cb04aa2b4f11d9303d18f052953'
 TARGET = '.release-preserved/courier-source-2676-original-files-20261230-02'
-RESERVE = 64 * 1024 * 1024
+# /app is a separate small volume; stop compressed writes with 16 MiB free.
+RESERVE = 16 * 1024 * 1024
 
 
 def record(path):
