@@ -46,6 +46,8 @@ PRE_WRITE_REFUSALS = frozenset({
     "customer_name_missing", "authoritative_customer_identity_missing",
     "authoritative_payment_not_eligible", "authoritative_payment_needs_verification",
     "authoritative_payment_refresh_failed", "unified_sender_row_upsert_failed",
+    "prepaid_preflight_unconfirmed",
+    "prepaid_existing_hold_blocked",
 })
 
 
@@ -211,6 +213,9 @@ async def execute_send(db, row):
         return await retry_failed_order(db, orders_user_id=row["orders_user_id"],
             order_number=row["order_number"], actor=actor,
             send_fn=auto_send.manual_send_one)
+    if row["operation"] == "send_prepaid":
+        from .prepaid_send import send_settled_prepaid
+        return await send_settled_prepaid(db, row, actor, prewrite_codes=PRE_WRITE_REFUSALS)
     try:
         eligible, refresh = await auto_send._refresh_and_verify_salla_status(
             db, orders_user_id=row["orders_user_id"], order_number=row["order_number"])
@@ -224,8 +229,7 @@ async def execute_send(db, row):
             "حالة الطلب الحالية في سلة ليست ضمن حالات الإرسال المسموحة")
     return await auto_send.manual_send_one(db, user_id="main", orders_user_id=row["orders_user_id"],
         order_number=row["order_number"], actor=actor,
-        allow_missing_salla_order_date=True, allow_historical_positive_total=True,
-        **({"prepaid_only": True} if row["operation"] == "send_prepaid" else {}))
+        allow_missing_salla_order_date=True, allow_historical_positive_total=True)
 
 
 async def _hold_unknown(db, row):

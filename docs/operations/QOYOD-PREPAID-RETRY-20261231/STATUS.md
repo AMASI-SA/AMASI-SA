@@ -40,7 +40,21 @@ are linked read-only for local Jest; no package/lockfile or production source
 materialization has changed. Node24.19.0 and the private task Python environment
 provide the focused checks. Source is WIP and not a deployable A/B candidate.
 
-Next: run the focused regression, implement the smallest prepaid orchestration
-and separate amount-retry UI, then run affected suites and independent review.
+WIP implementation now uses fresh settled facts, the real accounting snapshot
+validator, existing pure SAR diagnostic and the original snapshot-fenced sender.
+Unknown/open holds are blocked; a confirmed paid receipt may resolve only the
+unchanged old amount hold. The Frontend exposes a separate per-order amount
+retry, binds every durable ACK/poll to operation and order, and retains results.
+
+Fresh local checks: Python -B -m pytest tests/test_qoyod_manual_send_jobs.py -q:
+exit0,34 passed in4.18s. The formerly red partial-payment case is green.
+Focused Jest client/page suites: exit0,53 passed in5.378s. git diff --check:
+exit0. Tests isolate provider boundaries; these are not production receipts.
+Dedicated currency/hold/receipt contract coverage and independent Backend
+review are still pending. No release lease, merge, publication or financial
+write was performed by this checkpoint; it is not a ready A/B candidate.
+
+Next: add dedicated contract regressions, complete independent review, run
+affected existing suites, then prepare a reviewed source and intent candidate.
 Any later publication requires its own exact reviewed A/B artifact and approval;
 the owner's completed2678 authorization is not treated as a new-source approval.
