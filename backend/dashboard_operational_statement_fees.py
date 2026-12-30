@@ -20,6 +20,75 @@ ZERO = Decimal("0.00")
 REVIEW = "provider_statement_fee_review_required"
 
 
+class _IssueWorkCapacity(RuntimeError):
+    """The invocation's original issue-work allowance was consumed."""
+
+
+class _IssueCheckpointFailure(RuntimeError):
+    def __init__(self, error):
+        self.error = error
+
+
+class _IssueReviewWork:
+    """One local index or legacy fallback; never accepts an external index.
+
+    A unit is one combined structural/index row, one actual _project_order
+    entry (including each provider), or one legacy fallback row. Probe work
+    remains charged after fallback. No whole-reducer complexity is promised.
+    """
+    def __init__(self, state, numbers_count, limit, checkpoint):
+        if type(limit) is not int or limit < 0:
+            raise _IssueWorkCapacity()
+        self.state, self.limit, self.checkpoint = state, limit, checkpoint
+        self.issues = (state.get("engine") or {}).get("issues", [])
+        self.used, self.project_calls, self.index = 0, 0, None
+        if type(self.issues) is list:
+            index = set()
+            for issue in self.issues:
+                self.charge()
+                if type(issue) is not dict or type(issue.get("code")) not in (str, type(None)):
+                    break
+                if issue.get("code") == "provider_statement_refund_alias_review":
+                    if any(type(issue.get(key)) not in (str, type(None)) for key in ("provider", "order_id", "source_id")):
+                        break
+                    identity = str(issue.get("order_id") or str(issue.get("source_id") or "").removeprefix("provider:"))
+                    index.add((identity, issue.get("provider")))
+            else:
+                self.index = index
+                return
+        # Unproved shapes retain the old preflight guard and exact scan.
+        # The actual counter additionally charges the probe and every scan.
+        if numbers_count * max(1, len(self.issues or [])) > limit:
+            raise _IssueWorkCapacity()
+
+    def charge(self):
+        if self.used >= self.limit:
+            raise _IssueWorkCapacity()
+        self.used += 1
+        if self.checkpoint is not None and self.used % 128 == 0:
+            try:
+                self.checkpoint()
+            except BaseException as error:
+                # The reducer's ordinary ValueError handling must not mask
+                # the exporter's original CPU/cancellation/resource refusal.
+                raise _IssueCheckpointFailure(error) from None
+
+    def begin_order(self):
+        self.project_calls += 1
+        self.charge()
+
+    def matches(self, order_id, provider):
+        if self.index is not None:
+            return (order_id, provider) in self.index
+        for issue in self.issues:
+            self.charge()
+            if (issue.get("code") == "provider_statement_refund_alias_review"
+                    and issue.get("provider") == provider
+                    and str(issue.get("order_id") or str(issue.get("source_id") or "").removeprefix("provider:")) == order_id):
+                return True
+        return False
+
+
 def _unavailable(reason, **details):
     return {"available": False, "reason_code": reason, "plan_id": None, **details}
 
@@ -173,6 +242,11 @@ def _verified_wallet_provider_share(state, oid, order, provider, context):
 def _project_order(state, order_id, order, events, context, *, statement_proof=None):
     checked, validated, by_key, by_cover = [], [], {}, {}
     try:
+        issue_work = context.get("_issue_review_work") if isinstance(context, dict) else None
+        if type(issue_work) is _IssueReviewWork and issue_work.state is state:
+            issue_work.begin_order()
+        else:
+            issue_work = None
         payment = order.get("payment") or {}
         providers = {event.get("provider") for event in events}
         if len(providers) != 1:
@@ -186,11 +260,15 @@ def _project_order(state, order_id, order, events, context, *, statement_proof=N
                 return _unavailable("provider_split_payment_review_required")
         elif statement_proof is None and payment.get("provider") != provider:
             return _unavailable("provider_statement_fee_provider_conflict")
-        for issue in state.get("engine", {}).get("issues", []):
-            if (issue.get("code") == "provider_statement_refund_alias_review"
-                    and issue.get("provider") == provider
-                    and str(issue.get("order_id") or str(issue.get("source_id") or "").removeprefix("provider:")) == order_id):
+        if issue_work is not None:
+            if issue_work.matches(order_id, provider):
                 return _unavailable("provider_statement_refund_alias_review")
+        else:
+            for issue in state.get("engine", {}).get("issues", []):
+                if (issue.get("code") == "provider_statement_refund_alias_review"
+                        and issue.get("provider") == provider
+                        and str(issue.get("order_id") or str(issue.get("source_id") or "").removeprefix("provider:")) == order_id):
+                    return _unavailable("provider_statement_refund_alias_review")
         currency = order.get("currency")
         for event in events:
             item = _check_event(state, event, context)
@@ -350,7 +428,7 @@ def _project_statement_order(state, oid, order, events, context):
         return _unavailable(REVIEW)
 
 
-def build_operational_statement_fee_index(owner, state, order_numbers, *, accepted_as_of):
+def build_operational_statement_fee_index(owner, state, order_numbers, *, accepted_as_of, issue_work_limit=None, issue_checkpoint=None):
     """Project the selected cohort from a validated, unpacked report state.
 
     Canonical accepted events or validated statement-principal proofs must
@@ -367,6 +445,8 @@ def build_operational_statement_fee_index(owner, state, order_numbers, *, accept
     if len(numbers) > MAX_COHORT_ORDERS:
         return rejected("provider_statement_fee_scope_limit")
     try:
+        issue_work = (_IssueReviewWork(state, len(numbers), issue_work_limit, issue_checkpoint)
+                      if issue_work_limit is not None else None)
         _, acceptance_limit = _report_boundary(accepted_as_of)
         if (not owner or state.get("owner_id") != owner or state.get("_id") != owner
                 or state.get("status") != "active"):
@@ -393,6 +473,8 @@ def build_operational_statement_fee_index(owner, state, order_numbers, *, accept
             if isinstance(event, dict) and str(event.get("order_id")) in wanted_ids:
                 frozen_by_key[event.get("event_key")].append(event)
         context = prepare_statement_fee_context(state)
+        if issue_work is not None:
+            context["_issue_review_work"] = issue_work
         events, failures, proof_pairs = defaultdict(list), {}, set()
         for key, event in proved.items():
             if not isinstance(event, dict) or str(event.get('order_id')) not in wanted_ids:
@@ -451,5 +533,7 @@ def build_operational_statement_fee_index(owner, state, order_numbers, *, accept
             result[number] = (_unavailable(failures[oid]) if oid in failures else
                               projection(state, oid, orders[oid], events[oid], context))
         return result
+    except _IssueCheckpointFailure as failure:
+        raise failure.error from None
     except (ValueError, TypeError, KeyError, AttributeError, OverflowError):
         return rejected("provider_statement_fee_source_invalid")

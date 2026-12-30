@@ -1,6 +1,16 @@
 name: AMASI AI management contracts
 
 on:
+  push:
+    branches:
+      - codex/amasi-native-charge-issue-index-ci-20261230
+    paths:
+      - backend/dashboard_operational_statement_fees.py
+      - backend/operational_order_charge_export.py
+      - backend/tests/test_dashboard_operational_statement_fees.py
+      - backend/tests/test_dashboard_statement_payment_fees.py
+      - backend/tests/test_operational_order_charge_export.py
+      - .github/workflows/amasi-ai-management.yml
   workflow_dispatch:
   pull_request:
     paths:
@@ -92,42 +102,44 @@ jobs:
           done
           exit 1
       - name: Verify bounded financial reads, attribution, ownership and restart fences
-        run: >-
-          python -m pytest --noconftest -q --junitxml=amasi-ai-contracts.xml
-          backend/tests/test_mezan_mcp_ads_decision.py
-          backend/tests/test_mezan_mcp_ai_executive.py
-          backend/tests/test_mezan_mcp_ads_order_cost_evidence.py
-          backend/tests/test_mezan_mcp_order_cost_components.py
-          backend/tests/test_mezan_ai_ads_budget_evidence.py
-          backend/tests/test_mezan_ai_ads_exposure_evidence.py
-          backend/tests/test_snapchat_native_budget_observations.py
-          backend/tests/test_meta_management_readiness.py
-          backend/tests/test_mezan_mcp_ads_decision_marketing.py
-          backend/tests/test_native_ads_hourly_evidence.py
-          backend/tests/test_mezan_product_profitability_catalogue_json.py
-          backend/tests/test_mezan_budget_catalogue_capacity.py
-          backend/tests/test_mezan_mcp_ads_inventory.py
-          backend/tests/test_mezan_mcp_ads_platforms.py
-          backend/tests/test_mezan_mcp_google_conversion_diagnostics.py
-          backend/tests/test_mezan_mcp_finance_stream.py
-          backend/tests/test_operational_preparation_cpu_budget.py
-          backend/tests/test_operational_finance_native_export.py
-          backend/tests/test_operational_order_charge_export.py
-          backend/tests/test_operational_order_charge_supervision.py
-          backend/tests/test_mezan_ai_team_runtime.py
-          backend/tests/test_mezan_ai_team_worker_hook.py
-          backend/tests/test_mezan_ai_team_plans.py
-          backend/tests/test_mezan_mcp_ai_team.py
-          backend/tests/test_mezan_mcp_ai_market.py
-          backend/tests/test_mezan_mcp_ai_market_gateway.py
-          backend/tests/test_verify_amasi_ai_mcp.py
-          backend/tests/test_amasi_ai_scope_profile.py
-          backend/tests/test_operational_monitor_worker_service.py
-          backend/tests/test_ai_management_routes.py
-          backend/tests/test_web_page_catalog_security.py
-          backend/tests/test_review_acceptance_requirements.py
-          backend/tests/test_mezan_mcp_ai_ads_authority.py
-          backend/tests/test_mezan_ai_ads_native_hooks.py
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pytest --noconftest -q --junitxml=amasi-ai-contracts.xml \
+          backend/tests/test_mezan_mcp_ads_decision.py \
+          backend/tests/test_mezan_mcp_ai_executive.py \
+          backend/tests/test_mezan_mcp_ads_order_cost_evidence.py \
+          backend/tests/test_mezan_mcp_order_cost_components.py \
+          backend/tests/test_mezan_ai_ads_budget_evidence.py \
+          backend/tests/test_mezan_ai_ads_exposure_evidence.py \
+          backend/tests/test_snapchat_native_budget_observations.py \
+          backend/tests/test_meta_management_readiness.py \
+          backend/tests/test_mezan_mcp_ads_decision_marketing.py \
+          backend/tests/test_native_ads_hourly_evidence.py \
+          backend/tests/test_mezan_product_profitability_catalogue_json.py \
+          backend/tests/test_mezan_budget_catalogue_capacity.py \
+          backend/tests/test_mezan_mcp_ads_inventory.py \
+          backend/tests/test_mezan_mcp_ads_platforms.py \
+          backend/tests/test_mezan_mcp_google_conversion_diagnostics.py \
+          backend/tests/test_mezan_mcp_finance_stream.py \
+          backend/tests/test_operational_preparation_cpu_budget.py \
+          backend/tests/test_operational_finance_native_export.py \
+          backend/tests/test_operational_order_charge_export.py \
+          backend/tests/test_operational_order_charge_supervision.py \
+          backend/tests/test_mezan_ai_team_runtime.py \
+          backend/tests/test_mezan_ai_team_worker_hook.py \
+          backend/tests/test_mezan_ai_team_plans.py \
+          backend/tests/test_mezan_mcp_ai_team.py \
+          backend/tests/test_mezan_mcp_ai_market.py \
+          backend/tests/test_mezan_mcp_ai_market_gateway.py \
+          backend/tests/test_verify_amasi_ai_mcp.py \
+          backend/tests/test_amasi_ai_scope_profile.py \
+          backend/tests/test_operational_monitor_worker_service.py \
+          backend/tests/test_ai_management_routes.py \
+          backend/tests/test_web_page_catalog_security.py \
+          backend/tests/test_review_acceptance_requirements.py \
+          backend/tests/test_mezan_mcp_ai_ads_authority.py \
+          backend/tests/test_mezan_ai_ads_native_hooks.py 2>&1 | tee amasi-ai-contracts.log
       - name: Verify the strict immutable fee-contract extension
         env:
           PYTHONPATH: backend:backend/tests:.
@@ -148,15 +160,29 @@ jobs:
           python -m pytest --noconftest -q --junitxml=amasi-native-inventory.xml
           backend/tests/test_operational_balance_inventory_projection.py
           backend/tests/test_operational_salla_release.py
+      - name: Verify bounded issue-index parity and existing provider actual-source contracts
+        env:
+          PYTHONPATH: backend:backend/tests:.
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m pytest --noconftest -q --junitxml=amasi-issue-index-fees.xml \
+            backend/tests/test_dashboard_operational_statement_fees.py \
+            backend/tests/test_dashboard_statement_payment_fees.py \
+            backend/tests/test_provider_fee_statement_actual_sources.py 2>&1 | tee amasi-issue-index-fees.log
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: amasi-ai-native-contracts
+          if-no-files-found: error
           path: |
             amasi-ai-contracts.xml
             amasi-fee-contracts.xml
             amasi-owner-navigation.xml
             amasi-native-inventory.xml
+            amasi-ai-contracts.log
+            amasi-issue-index-fees.xml
+            amasi-issue-index-fees.log
       - name: Stop the disposable test replica
         if: always()
         run: docker stop --time 10 amasi-ai-mongo
