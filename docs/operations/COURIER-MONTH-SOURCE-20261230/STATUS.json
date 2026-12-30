@@ -3,7 +3,7 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/courier-source-evidence-20261230",
   "base_sha": "967ef4556c1cfc1b4679737323a41551076267a4",
-  "state": "FROZEN_A_F969_B_E4B541_EXACT_B_CI_AND_CLOUD_SPACE_PENDING",
+  "state": "PR2676_MERGED_EXACT_CI_GREEN_COMPRESSED_PRESERVATION_RUNNING_NOT_PUBLISHED",
   "authorization": "Continue the courier-account repair under the existing unified courier contract; user instructed to continue fixing the pictured monthly account error.",
   "contract": "docs/operations/COURIER-MONTH-SOURCE-20261230/CONTRACT.md",
   "prior_authoritative_checkpoint": {
@@ -137,7 +137,7 @@
   "new_publication_started": false,
   "other_chats_or_agents_contacted": false,
   "blocker": "Exact f969 CI/intent and guarded publication pending. Native review cases plus complete monthly, cross-app balance and PDF acceptance remain open.",
-  "next_safe_action": "Resolve only the pending exact temporary dependency cleanup scope if owner authorizes it; do not extend the approved cache path on your own. Check fresh inactive and no running builds before any cleanup. Then fetch/verify compressed helper, run exclusive successful preservation, finish exact-B CI and inspect logs. No app FF/actual adapter/lease or publication before all gates. Existing financial source and native acceptance remain open.",
+  "next_safe_action": "Read the same running gzip helper result. Require complete original reread and archive-content proof; do not overwrite targets or count a partial packet. Before /app FF: fresh official inactive, fresh fetch Production and exact M3, tracked clean, original preservation comparison. Then actual configured adapter with its large cache on /tmp, without altering source/env values. Only after exact success prepare/prepublish/single publication/full official verify3/statusinactive. Native monthly, cross-app balance and PDF acceptance and statement ambiguities remain open; never repeat31+2 saved authorities.",
   "fresh_production_remote_observed": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
   "fresh_production_scope_diff": "Production advanced through stock-only PR2668 and its release intent. No overlap with the courier runtime patch. Current candidate is unfrozen and must be integrated above fresh Production without importing an intent change into its source-only history.",
   "integration_base_sha": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
@@ -185,7 +185,7 @@
     "fresh_guard_status_active_before_save": false,
     "current_read_matches_source_and_release": true
   },
-  "publication_blocker": "Latest official historical17:05 status inactive; fresh official status/origin/preservation/actual adapter still required. No governed B or own lease yet.",
+  "publication_blocker": "Successful compressed preservation receipt, fresh origin/status and actual configured adapter still needed; no shared app source update, own lease or publish yet. PR2676 merge is not deployed runtime proof.",
   "frozen_release": {
     "source_git_sha": "f9692b84bb58ff75313a6bef872c5b0fd34efc13",
     "intent_git_sha": "e4b5411dbf5ec36a3d654e0cfef5071582074eed",
@@ -195,10 +195,13 @@
     "intent_only_b_proved": true,
     "frontend_git_records_independently_verified": 1509,
     "backend_and_control_git_manifests_exact": true,
-    "production_merged": false,
+    "production_merged": true,
     "actual_app_rehearsal_started": false,
     "lease_created": false,
-    "publication_started": false
+    "publication_started": false,
+    "merge_git_sha": "b3a5442b1bd5c7b1804ec22ac197799713f613d9",
+    "merge_tree_equals_reviewed_B": true,
+    "A_ancestor_and_only_intent_after_A_verified": true
   },
   "browser_blocker": "Recovered own Chrome Portal766763568 and Code766763580. Own newly-created Terminal2 only; Terminal1 untouched. Editor initially showed bootstrap failure, then loaded normally without protection changes. Official status read succeeded. Original user Mongo filter restored to its initial exact anchored order query; no document mutation.",
   "preservation_helper": {
@@ -236,7 +239,7 @@
     "local_host_node": "24.19.0; tests only, no claim of a governed release build on NTFS",
     "pending_uncommitted": "none on source branch; source A f969 is retained unchanged while reviewing its exact CI producer and new intent-only B.",
     "production_source_correction_saved": false,
-    "production_merged": false,
+    "production_merged": true,
     "publication_started": false,
     "fresh_checks": {
       "courier-combined-review-monthly-20261230.xml": {
@@ -360,16 +363,34 @@
       "originals_or_source_deleted": false,
       "result": "Authorized cache removed; did not release usable space. Cause of non-reclamation not asserted."
     },
-    "pending_owner_question": "Permission for only two disposable frontend/node_modules directories in separate temporary source/intent clones. No deletion there until answer."
+    "pending_owner_question": null,
+    "second_owner_cleanup": "Explicit exact two temporary frontend/node_modules dirs authorized and removed18:19:01Z after fresh inactive/no-build-user check; no original/source files removed. /app free unchanged because /tmp is a separate device.",
+    "volume_evidence": {
+      "app_device": 66317,
+      "app_total_bytes": 10464022528,
+      "tmp_device": 66305,
+      "tmp_total_bytes": 298786598912,
+      "tmp_free_bytes": 268345368576
+    },
+    "diagnosis_correction": "Earlier expectation that deleting /tmp cache would free /app was incorrect. No deleted-open file handles found. No further cleanup expanded.",
+    "own_partial_archive_move": {
+      "to": "/tmp/courier-2676-partial-preserved-20261230-01/baseline.partial.tar",
+      "bytes": 49930240,
+      "sha256": "0c978b2940aae631cd65146a355f3bc00b827fa5bd200618782a209572fb5b56",
+      "hash_matched_before_move": true,
+      "observed_at": "2026-12-30T18:22:15.734037+00:00",
+      "app_free_after_move": 55386112,
+      "complete_baseline": false
+    }
   },
   "compressed_preservation_helper": {
-    "operations_commit": "95056277a6897141e47119f8881f6fa82ce2eb14",
+    "operations_commit": "3065f1871747bdb2d84fa5da588ddced6fee85d9",
     "path": "ops/release_support/preserve_courier_2676_gzip.py",
-    "sha256": "c65f3a0a32acbbb25e656d981d0136a28b2dc06ce133117813bf4f2174fac987",
+    "sha256": "95d8cc9727d8951d3f558e6a1185de0ed79789066571e62d7270ca7ce459647e",
     "exclusive_target": "/app/.release-preserved/courier-source-2676-original-files-20261230-02",
     "scope": "Private compressed file backup, validates all tar members/content/modes/symlinks and rereads originals; reserves64MiB. No source/DB/lease/publish write.",
-    "local_verification": "Synthetic content/mode roundtrip and refusal to overwrite passed.",
-    "cloud_state": "Fetch failed128 ENOSPC before retrieval; no gzip baseline execution/success."
+    "local_verification": "Synthetic roundtrip/exclusive target and reserve-before-write checks passed.16MiB compressed-output reserve on separate small app volume.",
+    "cloud_state": "Exact blob fetched and hash verified. Launched in own idle Terminal2; success receipt not yet read. Never count this as a completed baseline."
   },
   "exact_b_rehearsals": {
     "workflow": 52806693251,
@@ -380,6 +401,9 @@
     "stock_workflow": 52806692972,
     "stock_conclusion": "success",
     "operational_workflow": 52806692967,
-    "operational_conclusion": "in_progress at durable demand-read contracts"
+    "operational_conclusion": "success",
+    "backend_job": 163457841462,
+    "backend_log_review": "9830passed/173subtests/13warnings1081.66s; durable115passed/5warnings56.21s;16passed/18subtests0.41s. Suites not additive. All four workflow jobs successful.",
+    "all_pr_checks_reviewed": "success or expected out-of-scope/manual-publish skips; zero failed/pending; no outstanding reviews or threads"
   }
 }
