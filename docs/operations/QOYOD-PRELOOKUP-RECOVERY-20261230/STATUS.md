@@ -1,5 +1,51 @@
 # Qoyod prelookup recovery — operational handoff
 
+## CURRENT #2678 READY FOR SEPARATE PUBLICATION APPROVAL:24 success/6 skips
+
+Exact B e5b3d99acee496f8a2d0b7aa9402aefaaf8b2057 completed all30 checks:
+24 success,6 conditional skips,0 pending/failures. Original single cancelled
+Backend job was retried ONCE through the original job API; the retry completed
+successfully. Initial timeout and its9830-pass artifact remain preserved below;
+no cancelled check was waived and no successful job was deliberately rerun.
+Original native A and B rehearsals both passed with exact source/intent/RG.
+Fresh canonical Git fetch still J b3a5442b1bd5c7b1804ec22ac197799713f613d9;
+remote task e5b3d99 and clean worktree. No source/intent changes after freezing.
+PR2678 remains Draft/unmerged. No shared /app tracked edit, release lease,
+publication approval or publish by this repair. Prior2668 approval is exact-version
+only; now request owner approval for2678 B e5b3d99 and platform-label handling.
+
+Native reconciliation refresh actually COMPLETED19:26:32.932281UTC:15535 invoices,
+0 row errors, complete rows;607unsent/14820matched/476Qonly/120amount differences,
+0repair markers. This includes COD and holds, not607confirmed-paid orders.
+Ten manual task invoice/payment pairs remain proven; no further sends occurred.
+
+Production metadata access is now VERIFIED: official Emergent Database Manager,
+Production view and known successful job/receipt matched. Edit switch stayed
+false; ONLY owner-scoped filters and Copy document were used. Clipboard.read()
+entries work, while readText() returned empty; never print/store the copied
+connection URI. Direct preview-to-Atlas client failed server selection without
+weakening TLS/network/auth; official provider viewer succeeded. No DB/business
+writes. Read35 original held jobs+35 current locks.18exact actor/generation
+matches;22failed locks/13in-progress. Five typed GET/invoices502/504 lock failures
+match their job actors and execution windows and have no write IDs. This is
+evidence for further review, NOT admission permission or a recovery API.
+Other held jobs remain unproven. Existing public/MCP reads still lack this
+internal relation and existing enqueue does not rearm reference needs_review.
+
+Private projected proof22916B preserved outside Git at
+PRODUCTION-JOB-LOCK-EVIDENCE-20261230.json, SHA256
+687ccd5ceb119ca31fb561b303c6c5223824be64474857504b99ec320f8a396d;
+transport4101B SHA2564e01bba09fa2ad70bc7e907eabfc46a8ea8a08e52363c1463111e5ce624b17bf.
+Contains five candidate metadata pairs and35 derived relation records, not secrets
+or customer payloads. Native copies omit Mongo _id; observed document IDs were
+recorded separately. Do not publish these private financial identifiers in GitHub.
+
+Next safe actions: separately authorize exact2678 publication, then original
+inactive/status/materialize/prepare/prepublish/platform-success/verify3/inactive
+gates; only then retry the five amount-refused orders through the original UI.
+Independently review the new historical lookup evidence without changing holds,
+forging source/runtime proof or weakening duplicate/payment guards.
+
 ## CURRENT #2678: one CI job CANCELLED at its25-minute boundary; not ready
 
 Exact immutable B now has23 successful checks and6 conditional skips. Both
