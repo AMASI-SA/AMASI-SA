@@ -4,9 +4,9 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/competitor-observatory-2673",
   "base_sha": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
-  "previous_checkpoint_sha": "db3f40c9215a2a92f49f1b43e69e7831f8568316",
+  "previous_checkpoint_sha": "1f9782444f5ac809f44cbbf5223f82d99c92bba0",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2674",
-  "state": "implementation_verified_second_private_source_acceptance_pending",
+  "state": "implementation_ci_verified_private_long_list_qualification_in_progress",
   "completed": [
     "Arabic responsive workspace and isolated browser page grants",
     "Safe public collectors and complete-snapshot qualification",
@@ -17,26 +17,30 @@
     "External browser preview subprocess and configuration failure isolation"
   ],
   "verification": [
-    "Latest local integrated backend:181 passed,1 skipped(local Mongo only); -Werror",
-    "CI86710d9f541b8eaf36b5cdef3a634a2acff6193e:179 backend tests including actual Mongo,zero skipped; frontend34 tests and complete clean frozen build passed",
-    "Latest local frontend34 tests/2suites passed; navigation compatibility39 tests/5existing suites passed",
-    "Synthetic Playwright1440/390/320px:zero overflow,zero page errors,loaded image cards,functional preview/history",
-    "Arabic PDF rendered and independently visually inspected; font coverage, per-list context,currency and deltas tested",
-    "Actual external preview bridge passed privately from a web Python without Playwright; minimal child environment tested",
-    "Private first source fully exhausted and three independent rank sample gates passed; parent verified artifact uniqueness,rank continuity and sample booleans",
-    "Synthetic5000-product comparison before/after indexing:identical results; observed1.373s to0.047s in local check",
-    "Latest collector42 focused tests passed"
+    "CI 1f9782444f5ac809f44cbbf5223f82d99c92bba0:188 backend tests including actual Mongo,zero skips;95 frontend tests/9 suites and complete frozen build passed",
+    "Workflow run:https://github.com/AMASI-SA/AMASI-SA/actions/runs/52806442615",
+    "Independent source scope/sort rejection and correct-scope acceptance rechecked; five focused regressions passed",
+    "Synthetic Playwright1440/390/320px:zero overflow or page errors; all image cards and comparison fields loaded",
+    "Arabic PDF rendered and independently visually inspected; font coverage,currency,dates,deltas and safe Excel text verified",
+    "Actual isolated preview bridge passed privately from a web Python without Playwright; child credentials excluded",
+    "Private first source complete:full cursor chain,matching API/DOM counts,no remaining loader,contiguous ranks and three independent product/original-image audits",
+    "Four private second-source category captures passed complete cursor/count cross-checks and three independent product/original-image audits each",
+    "Synthetic5000-product comparison:identical results after indexing,observed1.373s to0.047s",
+    "Other runtime and operational compatibility checks on the latest published checkpoint passed; full repository checks may still run"
   ],
   "remaining": [
-    "Complete private second-source global and per-category sample proofs with no same-host overlap",
-    "Inspect fresh CI on the latest checkpoint",
-    "Supervising review; no merge,deployment or production activation"
+    "Commit bounded DOM retirement and exact scope/sort/API-order qualification after focused review",
+    "Add supervisor-requested early-terminal/known-next delayed and missing-batch regressions via collect_loaded_page",
+    "Finish remaining private long category captures and validate the discovered general list separately",
+    "Run fresh integrated tests and inspect CI at final source checkpoint",
+    "Supervising review and later private account/environment binding; no merge,deployment or production activation"
   ],
   "private_evidence": "External only; no live source identity or captured data committed",
-  "ci": "passed at86710d9f541b8eaf36b5cdef3a634a2acff6193e; latest checkpoint checks pending",
+  "ci": "passed at1f9782444f5ac809f44cbbf5223f82d99c92bba0; collector follow-up remains uncommitted",
   "merge": "not authorized",
   "deployment": "not authorized",
   "release_guard": "not run; no production action",
   "production_changed": false,
-  "next_safe_action": "Continue isolated private source acceptance,inspect latest CI and supervisor comments,then update final handoff"
+  "next_safe_action": "Finish collector regressions,freeze and push checkpoint,then finish private acceptance and inspect final CI",
+  "continuity_ledger": "Issue1006 refuses comments at platform limit; task issue2673,STATUS and draft2674 hold continuation records"
 }
