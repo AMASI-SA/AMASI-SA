@@ -359,7 +359,7 @@
   },
   "prior_shared_release_hold": {},
   "blocker": "Exact f969 CI/intent and guarded publication pending. Native review cases plus complete monthly, cross-app balance and PDF acceptance remain open.",
-  "publication_blocker": "Archive download incomplete: 1/3 parts durably hash verified. No /app source update or publication.",
+  "publication_blocker": "Archive download incomplete: 2/3 parts durably hash verified. No /app source update or publication.",
   "prior_balance_credit_review": {
     "finding": "An original native statement and latest owner clarification establish a documented older credit owed by the company, dating about a year before this operating period. Existing credit must not be reposted or replaced with cash.",
     "source_fix": "Only canonical documented unlinked bank-free SAR outgoing store-driver corrections enter prior-credit review context. Original amount/note/reference/recorded time are included in consent. Candidate fee still needs an explicit independent not-previously-booked review.",
@@ -505,6 +505,11 @@
         "part": 1,
         "bytes": 20971520,
         "sha256": "fbe5b73d33eb310bfe790511afceeab2777bf8a2aee2bf1abcffa94adf9a50ea"
+      },
+      {
+        "part": 2,
+        "bytes": 20971520,
+        "sha256": "367d60575c64ecc318283ba4ab123db337169360dce3bbea2d46ce1f1cbba30e"
       }
     ],
     "native_download_method": "Quick Open absolute transfer file; focus Explorer, Menu key, native Download. Browser event may expose no local path; exact local file size/hash is the completion evidence."

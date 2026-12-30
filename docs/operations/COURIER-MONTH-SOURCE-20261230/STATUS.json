@@ -185,7 +185,7 @@
     "fresh_guard_status_active_before_save": false,
     "current_read_matches_source_and_release": true
   },
-  "publication_blocker": "Archive download incomplete: 1/3 parts durably hash verified. No /app source update or publication.",
+  "publication_blocker": "Archive download incomplete: 2/3 parts durably hash verified. No /app source update or publication.",
   "frozen_release": {
     "source_git_sha": "f9692b84bb58ff75313a6bef872c5b0fd34efc13",
     "intent_git_sha": "e4b5411dbf5ec36a3d654e0cfef5071582074eed",
@@ -454,6 +454,11 @@
         "part": 1,
         "bytes": 20971520,
         "sha256": "fbe5b73d33eb310bfe790511afceeab2777bf8a2aee2bf1abcffa94adf9a50ea"
+      },
+      {
+        "part": 2,
+        "bytes": 20971520,
+        "sha256": "367d60575c64ecc318283ba4ab123db337169360dce3bbea2d46ce1f1cbba30e"
       }
     ],
     "native_download_method": "Quick Open absolute transfer file; focus Explorer, Menu key, native Download. Browser event may expose no local path; exact local file size/hash is the completion evidence."
