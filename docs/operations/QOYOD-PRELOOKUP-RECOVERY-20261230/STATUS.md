@@ -1,5 +1,44 @@
 # Qoyod prelookup recovery — operational handoff
 
+## RESUMED: #2668 accepted; one fresh reconciliation running
+
+The owner explicitly accepted Deployment finished for exact#2668/platform77472a7,
+source7baec633505234cc2f636da4ea0f3de7fdec97f0/RGf54a8f07. Read the existing
+original verify.json and status.json: both raw SHA256 values match the owner's
+published records, verified=true/checks3/protocol5/exact source/RG and inactive.
+Fresh original /app status again reports active=false. Live health matches all
+source/control/critical/frontend flags. Native history shows Deployment finished
+19:40Riyadh, platform77472a7. Neither publish nor verify was repeated. This owner
+approval applies only to already-published#2668, not #2675 or any future source.
+
+Current auto cycle completed17:04:06UTC: sent0,attempted24,processed615,already_sent8,
+review607. Reference jobs316=281succeeded+35held,0active. The8 already sent are our
+previous cohort, not additional results. After those gates, clicked ONE original
+native reconciliation refresh. Server report confirms running=true/last_error=null;
+the retained15:01:03UTC result/count615 is still OLD until a new success appears.
+Do not repeat the refresh, admit jobs against a changing generation, modify
+tracked/app or deploy during this window. Independent isolated source work may
+continue. Cumulative manual completions remain9; no new invoice/payment admitted.
+
+Native access is restored in own Code tab/own Terminal2. Its aria-label changes
+when the environment warning appears; target only this own terminal after
+checking its prior original guard command/output. Preserve all other terminal
+sessions and the unsaved editor. The default Python has no dotenv/PyMongo; its
+configured database is loopback, so it is NOT assumed to be the live database.
+No preview data is used as production evidence. Actual source/version evidence
+for the stopped Salla case remains outstanding; no guessed repair or replay.
+
+A source-only native build helper is added at
+docs/operations/QOYOD-WIRE-PRECISION-20261230/native_source_build.py. It requires a
+separate Linux Git clone, a fresh original inactive status and exact J/A; builds
+Source A twice with the original pinned toolchain and the repository's documented
+Source-A bootstrap interface, freezes outside the clone, invokes the ORIGINAL
+candidate loader and requires the exact preserved CI intent digest/RG. It never
+creates a release lease or publishes. The Source-A flag is child-only; it is not
+an alternative for the later ordinary B adapter rehearsal. This helper has not
+yet been launched at this checkpoint. SourceA1773 stays immutable; syntax/review
+and original native execution must be recorded before claiming success.
+
 ## FINAL SOURCE CHECKPOINT:22 successful checks; financial window stays closed
 
 At16:43:27UTC exact source1773c09ad309a419bccd38971ca4d4908485f438/Draft#2675
