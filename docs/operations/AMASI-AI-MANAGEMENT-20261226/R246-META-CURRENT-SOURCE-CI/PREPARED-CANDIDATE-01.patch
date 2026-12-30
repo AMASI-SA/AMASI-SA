@@ -1,0 +1,838 @@
+--- a/.github/workflows/amasi-ai-management.yml
++++ b/.github/workflows/amasi-ai-management.yml
+@@ -17,6 +17,9 @@
+       - backend/demand_read_jobs.py
+       - backend/integrations_control_center/*management.py
+       - backend/integrations_control_center/meta_management_readiness.py
++      - backend/integrations_control_center/ads_auto_sync_scheduler.py
++      - backend/tests/test_meta_dashboard_hourly_canonical_sync.py
++      - backend/tests/r246_meta_expected_identities.json
+       - backend/tests/test_meta_management_readiness.py
+       - backend/integrations_control_center/snapchat_campaign_publication.py
+       - backend/campaign_ai_monitor_legacy.py
+@@ -64,6 +67,30 @@
+       - uses: actions/setup-python@v5
+         with:
+           python-version: '3.12'
++      - name: Verify literal current-source checkout and exact next-phase inputs
++        env:
++          EXPECTED_CI_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
++        shell: bash
++        run: |
++          set -euo pipefail
++          test "$(git rev-parse HEAD)" = "$EXPECTED_CI_SOURCE_SHA"
++          python - <<'PY'
++          import hashlib, json, sys
++          from pathlib import Path
++          if sys.flags.optimize:
++              raise RuntimeError("optimized interpreter cannot verify the exact candidate tests")
++          path = Path("backend/tests/r246_meta_expected_identities.json")
++          raw = path.read_bytes()
++          if hashlib.sha256(raw).hexdigest() != "e8450058d9dad437a8bdec6b44812a59d99f1000519f89ff869e8dd1b2c648e6":
++              raise RuntimeError("expected identity reference bytes changed")
++          reference = json.loads(raw)
++          expected = dict(reference["source_sha256"])
++          expected["backend/tests/test_mezan_mcp_products_price_matrix.py"] = reference["matrix_sha256"]
++          for name, digest in expected.items():
++              if hashlib.sha256(Path(name).read_bytes()).hexdigest() != digest:
++                  raise RuntimeError("exact reviewed input changed: " + name)
++          print(json.dumps({"exact_reviewed_inputs": len(expected), "legacy_overlay": False}))
++          PY
+       - name: Install the existing native test dependencies
+         run: >-
+           python -m pip install fastapi==0.140.0 pydantic==2.13.4
+@@ -148,6 +175,70 @@
+           python -m pytest --noconftest -q --junitxml=amasi-native-inventory.xml
+           backend/tests/test_operational_balance_inventory_projection.py
+           backend/tests/test_operational_salla_release.py
++      - name: Verify the existing product preview bridge and gateway regressions
++        shell: bash
++        run: |
++          set -e -o pipefail
++          python -m pytest --noconftest -q --junitxml=amasi-r6-products.xml \
++            backend/tests/test_mezan_mcp_products_write.py \
++            backend/tests/test_mezan_mcp_products_gateway_writes.py \
++            2>&1 | tee "$RUNNER_TEMP/amasi-r6-products.log"
++      - name: Observe the unchanged product price characterization matrix
++        shell: bash
++        run: |
++          set -e -o pipefail
++          python -m pytest --noconftest -q --junitxml=amasi-r6-price-matrix.xml \
++            --basetemp="$RUNNER_TEMP/amasi-r6-matrix" \
++            backend/tests/test_mezan_mcp_products_price_matrix.py \
++            2>&1 | tee "$RUNNER_TEMP/amasi-r6-price-matrix.log"
++      - name: Verify the exact Meta hourly status regressions from repository root
++        env:
++          PYTHONPATH: backend:backend/tests:.
++        shell: bash
++        run: |
++          set -e -o pipefail
++          python -m pytest --noconftest -q --junitxml=amasi-meta-hourly.xml \
++            backend/tests/test_meta_dashboard_hourly_canonical_sync.py \
++            2>&1 | tee "$RUNNER_TEMP/amasi-meta-hourly.log"
++      - name: Require exact selected identities and retain matrix invariants
++        run: |
++          python - <<'PY'
++          from collections import Counter
++          from pathlib import Path
++          import json, os, sys
++          import xml.etree.ElementTree as ET
++          if sys.flags.optimize:
++              raise RuntimeError("optimized interpreter cannot verify original XML identities")
++          reference = json.loads(Path("backend/tests/r246_meta_expected_identities.json").read_text())
++          observed = {}
++          for filename, modules in reference["cohorts"].items():
++              root = ET.parse(filename).getroot()
++              selected = [c for c in root.findall(".//testcase") if c.get("classname", "").rsplit(".", 1)[-1] in modules]
++              actual = Counter((c.get("classname", "").rsplit(".", 1)[-1], c.get("name")) for c in selected)
++              expected = Counter((module, name) for module, names in modules.items() for name in names)
++              if actual != expected:
++                  raise RuntimeError("missing/extra/duplicate selected identities in " + filename)
++              if any(c.find(tag) is not None for c in selected for tag in ("failure", "error", "skipped")):
++                  raise RuntimeError("selected identity did not pass in " + filename)
++              observed[filename] = {module: len(names) for module, names in modules.items()}
++          records = list((Path(os.environ["RUNNER_TEMP"]) / "amasi-r6-matrix").rglob("price-observation.json"))
++          if len(records) != 17:
++              raise RuntimeError("missing or duplicate original matrix observations")
++          labels = []
++          for path in records:
++              row = json.loads(path.read_text())
++              if row.get("provider_mutations") != 0 or row.get("catalogue_unchanged") is not True:
++                  raise RuntimeError("matrix provider/catalogue invariant failed")
++              labels.append(row.get("case"))
++          if Counter(labels) != Counter(reference["matrix_labels"]):
++              raise RuntimeError("matrix labels changed")
++          result = {"selected_identities": observed, "R2_native4_pass_once": len(reference["R2_native4_names"]),
++                    "R4_required_Mongo61_pass_once": len(reference["R4_Mongo_required61"]),
++                    "matrix_observations": len(records), "global_test_total": None,
++                    "scope": "Current selected XML only; not historical phase/guard/provider/release acceptance"}
++          Path("amasi-r246-meta-identity-proof.json").write_text(json.dumps(result, indent=2) + "\n")
++          print(json.dumps(result))
++          PY
+       - uses: actions/upload-artifact@v4
+         if: always()
+         with:
+@@ -157,6 +248,15 @@
+             amasi-fee-contracts.xml
+             amasi-owner-navigation.xml
+             amasi-native-inventory.xml
++            amasi-r6-products.xml
++            amasi-r6-price-matrix.xml
++            amasi-meta-hourly.xml
++            amasi-r246-meta-identity-proof.json
++            ${{ runner.temp }}/amasi-r6-products.log
++            ${{ runner.temp }}/amasi-r6-price-matrix.log
++            ${{ runner.temp }}/amasi-meta-hourly.log
++            ${{ runner.temp }}/amasi-r6-matrix/**/price-observation.json
++          if-no-files-found: error
+       - name: Stop the disposable test replica
+         if: always()
+         run: docker stop --time 10 amasi-ai-mongo
+--- /dev/null
++++ b/backend/tests/test_mezan_mcp_products_price_matrix.py
+@@ -0,0 +1,61 @@
++"""Private characterization only; not part of the future two-path patch."""
++import json
++import math
++
++import pytest
++from fastapi import HTTPException
++
++from tests.test_mezan_mcp_products_write import h, seed, OWNER, PRODUCTS, control, bridge
++
++
++CASES = [
++    ("missing", "OMIT", {"amount": 279}, {"sale_price": 239}),
++    ("null", None, {"amount": 279}, {"sale_price": 239}),
++    ("empty", "", {"amount": 279}, {"sale_price": 239}),
++    ("invalid", "not-a-price", {"amount": 279}, {"sale_price": 239}),
++    ("bool-regular-true", True, 279, {"sale_price": 0.5}),
++    ("bool-regular-false", False, 279, {"sale_price": 1}),
++    ("nonfinite-regular-nan", float("nan"), 279, {"sale_price": 239}),
++    ("nonfinite-regular-inf", float("inf"), 279, {"sale_price": 239}),
++    ("null-regular-bool-price", None, True, {"sale_price": 0.5}),
++    ("null-regular-bool-amount", None, {"amount": True}, {"sale_price": 0.5}),
++    ("null-regular-nan-price", None, float("nan"), {"sale_price": 239}),
++    ("null-regular-inf-price", None, float("inf"), {"sale_price": 239}),
++    ("unknown", None, None, {"sale_price": 239}),
++    ("zero-discount", 279, 279, {"sale_price": 0}),
++    ("equal", 279, 279, {"sale_price": 279}),
++    ("greater", 279, 279, {"sale_price": 280}),
++    ("explicit-price", None, None, {"price": 279, "sale_price": 239}),
++]
++
++
++@pytest.mark.asyncio
++@pytest.mark.parametrize("label,regular,price,changes", CASES, ids=[row[0] for row in CASES])
++async def test_private_preview_boundary_observation_keeps_provider_and_catalogue_untouched(h, tmp_path, label, regular, price, changes):
++    db, provider = h
++    await seed(db, provider)
++    if regular == "OMIT":
++        provider.products["123"].pop("regular_price", None)
++    else:
++        provider.products["123"]["regular_price"] = regular
++    provider.products["123"]["price"] = price
++    before = await db[PRODUCTS].find_one({"user_id": OWNER["id"]})
++    native_price = control._price_snapshot(provider.products["123"])["price"]
++    if isinstance(native_price, float) and not math.isfinite(native_price):
++        native_price = "nan" if math.isnan(native_price) else "infinity"
++    record = {"case": label, "native_price_observation": native_price,
++              "classification": "Characterization only, not approval of native parser malformed-value behavior"}
++    try:
++        result = await bridge.preview(db, OWNER, {"action": "update", "product_id": "123",
++            "idempotency_key": "matrix-" + label, "changes": changes})
++        record.update(outcome=result["status"], provider_write_attempted=result["provider_write_attempted"])
++    except (HTTPException, ValueError, OverflowError) as error:
++        record.update(outcome=type(error).__name__)
++        if isinstance(error, HTTPException):
++            record.update(status=error.status_code, code=error.detail.get("code") if isinstance(error.detail, dict) else None)
++    record["native_draft_count"] = await db[control.DRAFTS].count_documents({"user_id": OWNER["id"]})
++    assert not provider.writes
++    assert await db[PRODUCTS].find_one({"user_id": OWNER["id"]}) == before
++    record["provider_mutations"] = 0
++    record["catalogue_unchanged"] = True
++    (tmp_path / "price-observation.json").write_text(json.dumps(record, allow_nan=False, indent=2) + "\n", encoding="utf-8")
+--- /dev/null
++++ b/backend/tests/r246_meta_expected_identities.json
+@@ -0,0 +1,641 @@
++{
++  "schema": 1,
++  "scope": "Identity and exact-body reference for a future literal current-source checkout. Names are references only; no previous PASS/RED/phase/native acceptance transfers.",
++  "prepared_against": {
++    "source": "12a27ff828a1a18f807b3543d8f7135409ae1182",
++    "tree": "677f6afc4d9292456e4abcb1b2da17b6bdc57233",
++    "not_a_future_HEAD_default": true
++  },
++  "source_sha256": {
++    "backend/mezan_mcp/ads_decision_marketing.py": "668a91eb817093f18c0c019b58ad846f1a93459d4ee85b711e06b320ff49f437",
++    "backend/tests/test_mezan_mcp_ads_decision_marketing.py": "d28a3cddb9a054d67320990d4ac1febfb9bad17cebba892c7ae151cea27ba59a",
++    "backend/mezan_ai_team_runtime.py": "cc4ab72fed2f666ca08de76f6eeaea157c52fa3bcbb995089260880ba5e5d515",
++    "backend/tests/test_mezan_mcp_ai_team.py": "6d531e5ce5d99db74dec25e6fa104cdad64af6de290a4de13f44093df7cfbe80",
++    "backend/mezan_mcp/products_write.py": "6fc853dc167727a94d8ae0acf0a0dd32138ed362f29270424fbb4db3af39062f",
++    "backend/tests/test_mezan_mcp_products_write.py": "544c79aa25639efccfc39fe4eb3de22a0740758568c89c94cbe642f392108a20",
++    "backend/integrations_control_center/ads_auto_sync_scheduler.py": "9056d948549f0e6317fe1f744291f3339fb66ba1c9d9ab3fd806d69e9a5a42f7",
++    "backend/tests/test_meta_dashboard_hourly_canonical_sync.py": "3234ccc8d0b510582704718fbcc19883fdfda3c569381d05afeecf50cb14eaa1"
++  },
++  "matrix_sha256": "2ef8dad152bc8c1a46042b5d3dcfd268b7803da3e949f358c5f5eb7758261389",
++  "cohorts": {
++    "amasi-ai-contracts.xml": {
++      "test_mezan_mcp_ads_decision_marketing": [
++        "test_budget_riyadh_hourly_total_and_forecast",
++        "test_campaign_pending_orders_excluded_and_ad_spend_once",
++        "test_campaign_roas_and_roi_use_ex_vat_revenue_and_actual_costs",
++        "test_campaign_unknown_cost_has_no_complete_profit",
++        "test_current_source_age_does_not_prove_freshness_from_request_time",
++        "test_daily_campaign_facts_do_not_cross_account_timezone_boundary",
++        "test_detached_campaign_product_does_not_reappear_from_old_verified_event",
++        "test_duplicate_hour_and_missing_hour_are_incomplete",
++        "test_duplicate_order_claimed_by_two_platforms_is_excluded_from_both",
++        "test_fresh_older_hour_cannot_hide_a_stale_or_missing_current_observation[False]",
++        "test_fresh_older_hour_cannot_hide_a_stale_or_missing_current_observation[True]",
++        "test_missing_account_spend_never_becomes_zero",
++        "test_missing_fx_does_not_use_fixed_usd_peg",
++        "test_native_account_fx_is_applied_to_actual_hourly_native_amount",
++        "test_native_order_margin_does_not_certify_campaign_profit_or_scale[False]",
++        "test_native_order_margin_does_not_certify_campaign_profit_or_scale[True]",
++        "test_partial_period_boundary_is_not_allocated_by_guess",
++        "test_r2_attribution_gaps_keep_known_facts_without_final_campaign_profit[ambiguous]",
++        "test_r2_attribution_gaps_keep_known_facts_without_final_campaign_profit[duplicate_facts]",
++        "test_r2_attribution_gaps_keep_known_facts_without_final_campaign_profit[duplicate_ledger]",
++        "test_r2_attribution_gaps_keep_known_facts_without_final_campaign_profit[inferred]",
++        "test_r2_attribution_gaps_keep_known_facts_without_final_campaign_profit[missing_identity]",
++        "test_r2_attribution_gaps_keep_known_facts_without_final_campaign_profit[unattributed]",
++        "test_r2_attribution_gaps_keep_known_facts_without_final_campaign_profit[unavailable_account]",
++        "test_r2_complete_attribution_preserves_known_and_true_empty_results[known_other_campaign]",
++        "test_r2_complete_attribution_preserves_known_and_true_empty_results[matched_complete]",
++        "test_r2_complete_attribution_preserves_known_and_true_empty_results[matched_pending]",
++        "test_r2_complete_attribution_preserves_known_and_true_empty_results[zero_source_orders]",
++        "test_r2_missing_campaign_fx_does_not_invent_an_exchange_rate",
++        "test_r2_unresolved_attribution_keeps_campaign_financial_row_unknown[ambiguous]",
++        "test_r2_unresolved_attribution_keeps_campaign_financial_row_unknown[matched_unknown_cost_control]",
++        "test_r2_unresolved_attribution_keeps_campaign_financial_row_unknown[unattributed]",
++        "test_r2_unresolved_empty_entity_bucket_does_not_zero_fill_financial_facts[False]",
++        "test_r2_unresolved_empty_entity_bucket_does_not_zero_fill_financial_facts[True]",
++        "test_saved_hourly_native_mongo_projection_and_tenant_isolation",
++        "test_saved_period_spend_uses_exact_hours_and_account_fx",
++        "test_scope_missing_avoids_hourly_reads",
++        "test_snap_budget_501_native_snapshot_via_public_caller",
++        "test_snap_budget_501_uses_existing_snapshot_read_budget",
++        "test_snap_budget_501_without_guard_keeps_original_capacity_refusal",
++        "test_snap_budget_existing_owner_account_active_hierarchy_filters_remain",
++        "test_snap_budget_extended_catalogue_does_not_certify_spend_or_other_accounts",
++        "test_snap_budget_extended_catalogue_never_resets_global_budget[bytes]",
++        "test_snap_budget_extended_catalogue_never_resets_global_budget[rows]",
++        "test_snap_budget_extended_catalogue_never_resets_global_budget[time]",
++        "test_snap_budget_extended_catalogue_preserves_missing_tail_metadata",
++        "test_snap_budget_guard_without_active_transaction_keeps_500[False]",
++        "test_snap_budget_guard_without_active_transaction_keeps_500[None]",
++        "test_snapchat_account_and_entity_hierarchy_never_double_count",
++        "test_snapchat_bson_hour_instants_are_read_as_utc_without_changing_saved_facts",
++        "test_snapchat_daily_limit_still_fails_closed_without_truncation",
++        "test_snapchat_daily_reads_keep_bound_snapshot_session_and_global_row_accounting",
++        "test_snapchat_daily_reads_never_reset_global_capacity_or_deadline[bytes]",
++        "test_snapchat_daily_reads_never_reset_global_capacity_or_deadline[rows]",
++        "test_snapchat_daily_reads_never_reset_global_capacity_or_deadline[time]",
++        "test_snapchat_exact_daily_capacity_preserves_next_window_row",
++        "test_snapchat_weekly_entity_read_preserves_all_daily_facts[ad]",
++        "test_snapchat_weekly_entity_read_preserves_all_daily_facts[campaign]",
++        "test_snapchat_weekly_entity_read_preserves_all_daily_facts[group]",
++        "test_snapchat_weekly_native_snapshot_stays_consistent_across_windows",
++        "test_snapchat_window_boundaries_preserve_duplicate_and_unknown_gates[duplicate-entity_fact_identity_ambiguous]",
++        "test_snapchat_window_boundaries_preserve_duplicate_and_unknown_gates[incomplete-entity_coverage_incomplete]",
++        "test_snapchat_window_boundaries_preserve_duplicate_and_unknown_gates[missing-entity_period_coverage_incomplete]",
++        "test_snapchat_window_filters_keep_owner_account_hierarchy_and_attribution[ad-filters2]",
++        "test_snapchat_window_filters_keep_owner_account_hierarchy_and_attribution[campaign-filters0]",
++        "test_snapchat_window_filters_keep_owner_account_hierarchy_and_attribution[group-filters1]",
++        "test_snapchat_windows_are_half_open_and_stop_at_now_or_end[cutoff0]",
++        "test_snapchat_windows_are_half_open_and_stop_at_now_or_end[cutoff1]",
++        "test_snapchat_windows_are_half_open_and_stop_at_now_or_end[cutoff2]"
++      ],
++      "test_mezan_ai_team_runtime": [
++        "test_aborted_first_namespace_commit_retries_same_task_identity",
++        "test_canonical_saved_review_reads_real_native_sources_without_writes",
++        "test_daily_schedule_runs_at_riyadh_clock",
++        "test_default_digest_has_no_provider_calls_and_public_result_is_json_safe",
++        "test_emergency_stop_fences_enqueues_claims_and_running_commits",
++        "test_enqueue_is_idempotent_and_does_not_dispatch_provider_work",
++        "test_lost_commit_ack_retries_same_transaction_without_replaying_callback",
++        "test_native_read_capacity_error_remains_terminal",
++        "test_native_read_timeout_cannot_mutate_a_lost_lease",
++        "test_native_read_timeout_does_not_resume_after_owner_revocation[owner_disabled]",
++        "test_native_read_timeout_does_not_resume_after_owner_revocation[stop]",
++        "test_native_read_timeout_respects_last_attempt_bound",
++        "test_native_read_timeout_retries_after_client_restart_without_duplicate_result[decision-finance_mcp_decision_read_timeout]",
++        "test_native_read_timeout_retries_after_client_restart_without_duplicate_result[finance-finance_mcp_read_timeout]",
++        "test_native_timeout_retry_allowlist_does_not_retry_other_http_errors[403-detail0]",
++        "test_native_timeout_retry_allowlist_does_not_retry_other_http_errors[403-detail2]",
++        "test_native_timeout_retry_allowlist_does_not_retry_other_http_errors[409-detail10]",
++        "test_native_timeout_retry_allowlist_does_not_retry_other_http_errors[503-detail3]",
++        "test_native_timeout_retry_allowlist_does_not_retry_other_http_errors[503-detail4]",
++        "test_native_timeout_retry_allowlist_does_not_retry_other_http_errors[503-detail5]",
++        "test_native_timeout_retry_allowlist_does_not_retry_other_http_errors[503-detail7]",
++        "test_native_timeout_retry_allowlist_does_not_retry_other_http_errors[503-detail8]",
++        "test_native_timeout_retry_allowlist_does_not_retry_other_http_errors[503-detail9]",
++        "test_native_timeout_retry_allowlist_does_not_retry_other_http_errors[503-finance_mcp_read_timeout]",
++        "test_native_timeout_retry_allowlist_does_not_retry_other_http_errors[503.0-detail1]",
++        "test_one_claim_and_expired_attempt_resumes_saved_checkpoint",
++        "test_owner_and_other_jobs_are_isolated",
++        "test_paused_schedule_fences_inflight_observation_commit",
++        "test_public_enqueue_task_id_remains_a_lookup_key_for_native_task",
++        "test_public_task_checks_capacity_after_restoring_a_compressed_native_id",
++        "test_public_task_does_not_exempt_invalid_or_unbound_identifiers[long]",
++        "test_public_task_does_not_exempt_invalid_or_unbound_identifiers[mismatched]",
++        "test_public_task_does_not_exempt_invalid_or_unbound_identifiers[missing_native_id]",
++        "test_public_task_does_not_exempt_invalid_or_unbound_identifiers[missing_task_id]",
++        "test_public_task_does_not_exempt_invalid_or_unbound_identifiers[non_hex]",
++        "test_public_task_does_not_exempt_invalid_or_unbound_identifiers[non_string]",
++        "test_public_task_does_not_exempt_invalid_or_unbound_identifiers[short]",
++        "test_public_task_does_not_exempt_invalid_or_unbound_identifiers[uppercase]",
++        "test_public_task_id_survives_client_restart_checkpoint_completion_and_dedup",
++        "test_public_task_keeps_the_existing_serialized_capacity_boundary",
++        "test_public_task_lookup_argument_validation_rejects_invalid_identifiers[149]",
++        "test_public_task_lookup_argument_validation_rejects_invalid_identifiers[None]",
++        "test_public_task_lookup_argument_validation_rejects_invalid_identifiers[\\ninvalid]",
++        "test_public_task_lookup_argument_validation_rejects_invalid_identifiers[contains space]",
++        "test_public_task_lookup_argument_validation_rejects_invalid_identifiers[contains[redacted]]",
++        "test_public_task_lookup_argument_validation_rejects_invalid_identifiers[identifier4]",
++        "test_public_task_lookup_argument_validation_rejects_invalid_identifiers[xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx]",
++        "test_public_task_preserves_only_bound_native_task_id_and_keeps_payload_redacted",
++        "test_r4_actual_run_captures_immutable_context_without_requiring_optional_release[False]",
++        "test_r4_actual_run_captures_immutable_context_without_requiring_optional_release[True]",
++        "test_report_periods_use_riyadh_days_and_preserve_legacy_idempotency_shape",
++        "test_retry_backoff_and_owner_revocation_prevent_work",
++        "test_saved_native_margin_preserves_its_scope_unknown_net_profit_and_no_scale_authority[complete_margin-saved_campaign_review]",
++        "test_saved_native_margin_preserves_its_scope_unknown_net_profit_and_no_scale_authority[complete_margin-saved_finance_review]",
++        "test_saved_native_margin_preserves_its_scope_unknown_net_profit_and_no_scale_authority[known_subtotal_only-saved_campaign_review]",
++        "test_saved_native_margin_preserves_its_scope_unknown_net_profit_and_no_scale_authority[known_subtotal_only-saved_finance_review]",
++        "test_saved_native_margin_preserves_its_scope_unknown_net_profit_and_no_scale_authority[missing_margin-saved_campaign_review]",
++        "test_saved_native_margin_preserves_its_scope_unknown_net_profit_and_no_scale_authority[missing_margin-saved_finance_review]",
++        "test_saved_reviews_use_canonical_read_boundary_and_keep_unknowns",
++        "test_schedules_require_owner_activation_and_do_not_queue_duplicate_slots",
++        "test_stop_interleaved_at_activation_cas_cannot_leave_an_active_schedule",
++        "test_unknown_commit_exhaustion_never_replays_work_or_claims_failure"
++      ],
++      "test_mezan_mcp_ai_team": [
++        "test_agents_cannot_promote_owner_instructions_or_native_facts",
++        "test_completed_observation_key_restore_is_top_level_only_and_keeps_projection",
++        "test_completed_task_reference_retrieves_owner_observation_without_privacy_bypass",
++        "test_explicit_report_window_is_persisted_without_changing_legacy_task_requests",
++        "test_invalid_operator_filters_and_oversized_pages_are_rejected",
++        "test_memory_save_is_idempotent_safe_and_never_approved_authority",
++        "test_native_memory_and_schedule_envelope_capacity_after_restoration[mezan_ai_memory_get-record_id]",
++        "test_native_memory_and_schedule_envelope_capacity_after_restoration[mezan_ai_schedules-schedule_id]",
++        "test_observation_key_exemption_rejects_uncompleted_unbound_or_untyped_rows[bson_id]",
++        "test_observation_key_exemption_rejects_uncompleted_unbound_or_untyped_rows[bson_observation]",
++        "test_observation_key_exemption_rejects_uncompleted_unbound_or_untyped_rows[bson_owner]",
++        "test_observation_key_exemption_rejects_uncompleted_unbound_or_untyped_rows[bson_task]",
++        "test_observation_key_exemption_rejects_uncompleted_unbound_or_untyped_rows[empty_owner]",
++        "test_observation_key_exemption_rejects_uncompleted_unbound_or_untyped_rows[failed]",
++        "test_observation_key_exemption_rejects_uncompleted_unbound_or_untyped_rows[foreign_owner]",
++        "test_observation_key_exemption_rejects_uncompleted_unbound_or_untyped_rows[mismatched_id]",
++        "test_observation_key_exemption_rejects_uncompleted_unbound_or_untyped_rows[mismatched_task]",
++        "test_observation_key_exemption_rejects_uncompleted_unbound_or_untyped_rows[missing_id]",
++        "test_observation_key_exemption_rejects_uncompleted_unbound_or_untyped_rows[missing_observation]",
++        "test_observation_key_exemption_rejects_uncompleted_unbound_or_untyped_rows[missing_owner]",
++        "test_observation_key_exemption_rejects_uncompleted_unbound_or_untyped_rows[missing_status]",
++        "test_observation_key_exemption_rejects_uncompleted_unbound_or_untyped_rows[missing_task]",
++        "test_observation_key_exemption_rejects_uncompleted_unbound_or_untyped_rows[non_hex_observation]",
++        "test_observation_key_exemption_rejects_uncompleted_unbound_or_untyped_rows[non_string_observation]",
++        "test_observation_key_exemption_rejects_uncompleted_unbound_or_untyped_rows[non_string_owner]",
++        "test_observation_key_exemption_rejects_uncompleted_unbound_or_untyped_rows[queued]",
++        "test_observation_key_exemption_rejects_uncompleted_unbound_or_untyped_rows[retry_wait]",
++        "test_observation_key_exemption_rejects_uncompleted_unbound_or_untyped_rows[running]",
++        "test_observation_key_exemption_rejects_uncompleted_unbound_or_untyped_rows[uppercase_observation]",
++        "test_owner_instruction_first_save_replay_lookup_after_restart",
++        "test_owner_instructions_remain_separate_from_agent_replacement_suggestions",
++        "test_owner_overview_native_schedule_key_supports_actual_activation",
++        "test_public_memory_identifier_requires_typed_native_owner_binding[bson_code_native_key]",
++        "test_public_memory_identifier_requires_typed_native_owner_binding[bson_code_owner]",
++        "test_public_memory_identifier_requires_typed_native_owner_binding[bson_code_value]",
++        "test_public_memory_identifier_requires_typed_native_owner_binding[foreign_owner]",
++        "test_public_memory_identifier_requires_typed_native_owner_binding[long]",
++        "test_public_memory_identifier_requires_typed_native_owner_binding[mismatched_native_id]",
++        "test_public_memory_identifier_requires_typed_native_owner_binding[missing_native_id]",
++        "test_public_memory_identifier_requires_typed_native_owner_binding[missing_owner]",
++        "test_public_memory_identifier_requires_typed_native_owner_binding[missing_record_id]",
++        "test_public_memory_identifier_requires_typed_native_owner_binding[non_hex]",
++        "test_public_memory_identifier_requires_typed_native_owner_binding[non_string]",
++        "test_public_memory_identifier_requires_typed_native_owner_binding[secret_text]",
++        "test_public_memory_identifier_requires_typed_native_owner_binding[short]",
++        "test_public_memory_identifier_requires_typed_native_owner_binding[unbound_owner]",
++        "test_public_memory_identifier_requires_typed_native_owner_binding[unknown_record_type]",
++        "test_public_memory_identifier_requires_typed_native_owner_binding[uppercase]",
++        "test_public_memory_identifier_requires_typed_native_owner_binding[valid]",
++        "test_public_native_id_roundtrip_memory_lookup_after_restart",
++        "test_public_native_id_roundtrip_schedule_activation_after_restart[False]",
++        "test_public_native_id_roundtrip_schedule_activation_after_restart[True]",
++        "test_public_native_memory_foreign_lookup_stays_tenant_bound",
++        "test_public_schedule_identifier_requires_typed_native_owner_binding[boolean_revision]",
++        "test_public_schedule_identifier_requires_typed_native_owner_binding[bson_code_native_key]",
++        "test_public_schedule_identifier_requires_typed_native_owner_binding[bson_code_owner]",
++        "test_public_schedule_identifier_requires_typed_native_owner_binding[bson_code_value]",
++        "test_public_schedule_identifier_requires_typed_native_owner_binding[foreign_owner]",
++        "test_public_schedule_identifier_requires_typed_native_owner_binding[long]",
++        "test_public_schedule_identifier_requires_typed_native_owner_binding[mismatched_native_id]",
++        "test_public_schedule_identifier_requires_typed_native_owner_binding[missing_native_id]",
++        "test_public_schedule_identifier_requires_typed_native_owner_binding[missing_owner]",
++        "test_public_schedule_identifier_requires_typed_native_owner_binding[non_hex]",
++        "test_public_schedule_identifier_requires_typed_native_owner_binding[non_string]",
++        "test_public_schedule_identifier_requires_typed_native_owner_binding[non_string_kind]",
++        "test_public_schedule_identifier_requires_typed_native_owner_binding[non_string_state]",
++        "test_public_schedule_identifier_requires_typed_native_owner_binding[short]",
++        "test_public_schedule_identifier_requires_typed_native_owner_binding[unbound_owner]",
++        "test_public_schedule_identifier_requires_typed_native_owner_binding[unknown_kind]",
++        "test_public_schedule_identifier_requires_typed_native_owner_binding[unknown_state]",
++        "test_public_schedule_identifier_requires_typed_native_owner_binding[uppercase]",
++        "test_public_schedule_identifier_requires_typed_native_owner_binding[valid]",
++        "test_public_schedule_identifier_requires_typed_native_owner_binding[zero_revision]",
++        "test_read_native_histories_without_creating_parallel_decision_or_execution_rows",
++        "test_saved_memory_first_save_replay_get_search_after_restart",
++        "test_scope_required_before_memory_write",
++        "test_signed_owner_routes_activate_schedules_and_staff_cannot",
++        "test_task_enqueue_cannot_request_paid_analysis_or_provider_execute",
++        "test_tenant_get_and_literal_search_never_show_other_owner",
++        "test_write_tools_are_opt_in_and_scope_annotated"
++      ]
++    },
++    "amasi-r6-products.xml": {
++      "test_mezan_mcp_products_gateway_writes": [
++        "test_binding_revocation_denies_execution_after_preview",
++        "test_flat_option_values_adapter_rejects_missing_ids_and_coerced_values",
++        "test_flat_option_values_preview_is_valid_and_never_mutates_salla",
++        "test_get_product_surfaces_live_customer_link_without_any_mutation",
++        "test_manage_existing_product_option_create_update_delete_preview",
++        "test_option_management_adapter_validates_mode_values_and_prices",
++        "test_revoked_product_write_binding_blocks_chatgpt_file_upload",
++        "test_tool_schema_complete_hoodie_publication_and_repeat",
++        "test_typed_input_errors_do_not_create_drafts_or_leak_values"
++      ],
++      "test_mezan_mcp_products_write": [
++        "test_browser_edit_between_bridge_check_and_native_approval_cannot_change_approved_price",
++        "test_concurrent_repeat_never_sends_second_native_update",
++        "test_create_rejects_changed_authority_or_proposal_before_provider[digest]",
++        "test_create_rejects_changed_authority_or_proposal_before_provider[draft_changed]",
++        "test_create_rejects_changed_authority_or_proposal_before_provider[expired]",
++        "test_create_rejects_changed_authority_or_proposal_before_provider[scope]",
++        "test_creation_readback_uses_immutable_proposal_not_mutated_native_row",
++        "test_executing_reconciliation_observes_but_never_claims_or_unfences_active_work",
++        "test_full_native_create_and_repeated_execution_are_idempotent",
++        "test_idempotency_key_cannot_be_reused_for_changed_product",
++        "test_ignored_content_is_unverified_and_cannot_be_reexecuted",
++        "test_late_native_save_cannot_reopen_a_publishing_draft",
++        "test_legacy_native_approved_draft_can_publish_without_new_query_parameter",
++        "test_media_rejects_image_id_from_another_product",
++        "test_media_treats_null_salla_alt_as_empty_but_still_requires_nonempty_alt",
++        "test_native_atomic_content_version_claim_rejects_same_status_content_race[approval]",
++        "test_native_atomic_content_version_claim_rejects_same_status_content_race[publication]",
++        "test_native_content_edit_preserves_price_and_uses_status_endpoint",
++        "test_native_media_addition_and_metadata_are_read_back",
++        "test_native_price_fallback_through_existing_public_product_preview",
++        "test_new_price_fallback_rejects_nonserializable_snapshot_before_superseding_draft",
++        "test_option_projection_preserves_quantity_and_cost_fields",
++        "test_physical_paid_options_report_native_blocker_before_execution",
++        "test_preview_explicit_regular_price_keeps_precedence_over_unknown_remote",
++        "test_preview_new_fallback_rejects_malformed_price_before_native_draft[bool-amount]",
++        "test_preview_new_fallback_rejects_malformed_price_before_native_draft[bool-price]",
++        "test_preview_new_fallback_rejects_malformed_price_before_native_draft[infinity]",
++        "test_preview_new_fallback_rejects_malformed_price_before_native_draft[nan]",
++        "test_preview_regular_price_fallback_preserves_unknown_and_sale_boundary[not-below]",
++        "test_preview_regular_price_fallback_preserves_unknown_and_sale_boundary[unknown]",
++        "test_preview_regular_price_fallback_uses_native_snapshot_without_publishing[empty]",
++        "test_preview_regular_price_fallback_uses_native_snapshot_without_publishing[null]",
++        "test_preview_regular_price_still_precedes_already_discounted_price",
++        "test_projection_failure_reconciles_local_only_without_another_provider_write",
++        "test_provider_and_native_product_paths_share_one_execution_fence",
++        "test_provider_clear_fields_and_documented_main_image_readback",
++        "test_provider_creation_identity_is_saved_before_readback_and_never_repeated",
++        "test_provider_creation_unknown_without_id_never_searches_or_resubmits",
++        "test_provider_stale_state_is_rejected_without_an_uncertain_write",
++        "test_provider_variant_projection_preserves_other_variants_costs_and_stock",
++        "test_public_proposal_omits_tenant_identity_and_internal_snapshots",
++        "test_remote_change_after_preview_blocks_publish",
++        "test_sale_price_is_validated_against_remote_regular_price",
++        "test_tenant_and_staff_cannot_access_owner_proposal",
++        "test_timeout_after_create_never_creates_duplicate",
++        "test_timeout_after_update_does_not_claim_native_audit_finished"
++      ]
++    },
++    "amasi-r6-price-matrix.xml": {
++      "test_mezan_mcp_products_price_matrix": [
++        "test_private_preview_boundary_observation_keeps_provider_and_catalogue_untouched[bool-regular-false]",
++        "test_private_preview_boundary_observation_keeps_provider_and_catalogue_untouched[bool-regular-true]",
++        "test_private_preview_boundary_observation_keeps_provider_and_catalogue_untouched[empty]",
++        "test_private_preview_boundary_observation_keeps_provider_and_catalogue_untouched[equal]",
++        "test_private_preview_boundary_observation_keeps_provider_and_catalogue_untouched[explicit-price]",
++        "test_private_preview_boundary_observation_keeps_provider_and_catalogue_untouched[greater]",
++        "test_private_preview_boundary_observation_keeps_provider_and_catalogue_untouched[invalid]",
++        "test_private_preview_boundary_observation_keeps_provider_and_catalogue_untouched[missing]",
++        "test_private_preview_boundary_observation_keeps_provider_and_catalogue_untouched[nonfinite-regular-inf]",
++        "test_private_preview_boundary_observation_keeps_provider_and_catalogue_untouched[nonfinite-regular-nan]",
++        "test_private_preview_boundary_observation_keeps_provider_and_catalogue_untouched[null-regular-bool-amount]",
++        "test_private_preview_boundary_observation_keeps_provider_and_catalogue_untouched[null-regular-bool-price]",
++        "test_private_preview_boundary_observation_keeps_provider_and_catalogue_untouched[null-regular-inf-price]",
++        "test_private_preview_boundary_observation_keeps_provider_and_catalogue_untouched[null-regular-nan-price]",
++        "test_private_preview_boundary_observation_keeps_provider_and_catalogue_untouched[null]",
++        "test_private_preview_boundary_observation_keeps_provider_and_catalogue_untouched[unknown]",
++        "test_private_preview_boundary_observation_keeps_provider_and_catalogue_untouched[zero-discount]"
++      ]
++    },
++    "amasi-meta-hourly.xml": {
++      "test_meta_dashboard_hourly_canonical_sync": [
++        "test_meta_actual_hourly_shape_updates_terminal_status_and_saved_summary[complete-0-Riyadh]",
++        "test_meta_actual_hourly_shape_updates_terminal_status_and_saved_summary[complete-0-UTC]",
++        "test_meta_actual_hourly_shape_updates_terminal_status_and_saved_summary[complete-0-no-zone]",
++        "test_meta_actual_hourly_shape_updates_terminal_status_and_saved_summary[failed-2-Riyadh]",
++        "test_meta_actual_hourly_shape_updates_terminal_status_and_saved_summary[failed-2-UTC]",
++        "test_meta_actual_hourly_shape_updates_terminal_status_and_saved_summary[failed-2-no-zone]",
++        "test_meta_actual_hourly_shape_updates_terminal_status_and_saved_summary[partial-1-Riyadh]",
++        "test_meta_actual_hourly_shape_updates_terminal_status_and_saved_summary[partial-1-UTC]",
++        "test_meta_actual_hourly_shape_updates_terminal_status_and_saved_summary[partial-1-no-zone]",
++        "test_meta_combines_daily_and_hourly_errors_without_changing_daily_facts",
++        "test_meta_daily_noncomplete_state_is_never_upgraded_by_successful_hourly[None-failed]",
++        "test_meta_daily_noncomplete_state_is_never_upgraded_by_successful_hourly[daily_status5-failed]",
++        "test_meta_daily_noncomplete_state_is_never_upgraded_by_successful_hourly[failed-failed]",
++        "test_meta_daily_noncomplete_state_is_never_upgraded_by_successful_hourly[partial-partial]",
++        "test_meta_daily_noncomplete_state_is_never_upgraded_by_successful_hourly[skipped-skipped]",
++        "test_meta_daily_noncomplete_state_is_never_upgraded_by_successful_hourly[unknown-failed]",
++        "test_meta_existing_active_run_still_blocks_new_reporting",
++        "test_meta_existing_disabled_gate_still_precedes_any_run[meta_oauth_configured]",
++        "test_meta_existing_disabled_gate_still_precedes_any_run[meta_reporting_enabled]",
++        "test_meta_hourly_projection_stays_inside_existing_meta_sync_not_new_scheduler",
++        "test_meta_incomplete_hourly_without_error_count_is_not_silently_complete[failed]",
++        "test_meta_incomplete_hourly_without_error_count_is_not_silently_complete[partial]",
++        "test_meta_known_disabled_hourly_shape_is_skipped_diagnostic_not_invalid",
++        "test_meta_malformed_hourly_result_is_retained_as_incomplete_without_raw_payload[bad-zone]",
++        "test_meta_malformed_hourly_result_is_retained_as_incomplete_without_raw_payload[bool-count]",
++        "test_meta_malformed_hourly_result_is_retained_as_incomplete_without_raw_payload[list]",
++        "test_meta_malformed_hourly_result_is_retained_as_incomplete_without_raw_payload[missing]",
++        "test_meta_malformed_hourly_result_is_retained_as_incomplete_without_raw_payload[none]",
++        "test_meta_malformed_hourly_result_is_retained_as_incomplete_without_raw_payload[rows]",
++        "test_meta_malformed_hourly_result_is_retained_as_incomplete_without_raw_payload[samples-type]",
++        "test_meta_malformed_hourly_result_is_retained_as_incomplete_without_raw_payload[status-object]",
++        "test_meta_malformed_hourly_result_is_retained_as_incomplete_without_raw_payload[status]",
++        "test_meta_malformed_hourly_result_is_retained_as_incomplete_without_raw_payload[unsafe-code]",
++        "test_meta_malformed_hourly_result_is_retained_as_incomplete_without_raw_payload[wrong-provider]",
++        "test_meta_original_daily_error_path_and_quotas_are_unchanged[meta_needs_reauth]",
++        "test_meta_original_daily_error_path_and_quotas_are_unchanged[meta_rate_limited]",
++        "test_meta_original_hourly_exception_path_does_not_retry_or_invent_success[meta_needs_reauth]",
++        "test_meta_original_hourly_exception_path_does_not_retry_or_invent_success[meta_rate_limited]",
++        "test_meta_scheduler_reuses_existing_dashboard_hourly_projection",
++        "test_non_meta_hourly_summary_keeps_existing_timezone_contract[Asia/Riyadh]",
++        "test_non_meta_hourly_summary_keeps_existing_timezone_contract[None]",
++        "test_non_meta_hourly_summary_keeps_existing_timezone_contract[UTC]"
++      ]
++    }
++  },
++  "R2_native4_names": [
++    "test_saved_hourly_native_mongo_projection_and_tenant_isolation",
++    "test_snapchat_bson_hour_instants_are_read_as_utc_without_changing_saved_facts",
++    "test_snapchat_weekly_native_snapshot_stays_consistent_across_windows",
++    "test_snap_budget_501_native_snapshot_via_public_caller"
++  ],
++  "R4_Mongo_required61": [
++    {
++      "module": "test_mezan_ai_team_runtime",
++      "name": "test_r4_actual_run_captures_immutable_context_without_requiring_optional_release[True]"
++    },
++    {
++      "module": "test_mezan_ai_team_runtime",
++      "name": "test_r4_actual_run_captures_immutable_context_without_requiring_optional_release[False]"
++    },
++    {
++      "module": "test_mezan_ai_team_runtime",
++      "name": "test_enqueue_is_idempotent_and_does_not_dispatch_provider_work"
++    },
++    {
++      "module": "test_mezan_ai_team_runtime",
++      "name": "test_one_claim_and_expired_attempt_resumes_saved_checkpoint"
++    },
++    {
++      "module": "test_mezan_ai_team_runtime",
++      "name": "test_retry_backoff_and_owner_revocation_prevent_work"
++    },
++    {
++      "module": "test_mezan_ai_team_runtime",
++      "name": "test_schedules_require_owner_activation_and_do_not_queue_duplicate_slots"
++    },
++    {
++      "module": "test_mezan_ai_team_runtime",
++      "name": "test_owner_and_other_jobs_are_isolated"
++    },
++    {
++      "module": "test_mezan_ai_team_runtime",
++      "name": "test_paused_schedule_fences_inflight_observation_commit"
++    },
++    {
++      "module": "test_mezan_ai_team_runtime",
++      "name": "test_default_digest_has_no_provider_calls_and_public_result_is_json_safe"
++    },
++    {
++      "module": "test_mezan_ai_team_runtime",
++      "name": "test_public_enqueue_task_id_remains_a_lookup_key_for_native_task"
++    },
++    {
++      "module": "test_mezan_ai_team_runtime",
++      "name": "test_public_task_id_survives_client_restart_checkpoint_completion_and_dedup"
++    },
++    {
++      "module": "test_mezan_ai_team_runtime",
++      "name": "test_emergency_stop_fences_enqueues_claims_and_running_commits"
++    },
++    {
++      "module": "test_mezan_ai_team_runtime",
++      "name": "test_saved_reviews_use_canonical_read_boundary_and_keep_unknowns"
++    },
++    {
++      "module": "test_mezan_ai_team_runtime",
++      "name": "test_canonical_saved_review_reads_real_native_sources_without_writes"
++    },
++    {
++      "module": "test_mezan_ai_team_runtime",
++      "name": "test_saved_native_margin_preserves_its_scope_unknown_net_profit_and_no_scale_authority[complete_margin-saved_finance_review]"
++    },
++    {
++      "module": "test_mezan_ai_team_runtime",
++      "name": "test_saved_native_margin_preserves_its_scope_unknown_net_profit_and_no_scale_authority[complete_margin-saved_campaign_review]"
++    },
++    {
++      "module": "test_mezan_ai_team_runtime",
++      "name": "test_saved_native_margin_preserves_its_scope_unknown_net_profit_and_no_scale_authority[missing_margin-saved_finance_review]"
++    },
++    {
++      "module": "test_mezan_ai_team_runtime",
++      "name": "test_saved_native_margin_preserves_its_scope_unknown_net_profit_and_no_scale_authority[missing_margin-saved_campaign_review]"
++    },
++    {
++      "module": "test_mezan_ai_team_runtime",
++      "name": "test_saved_native_margin_preserves_its_scope_unknown_net_profit_and_no_scale_authority[known_subtotal_only-saved_finance_review]"
++    },
++    {
++      "module": "test_mezan_ai_team_runtime",
++      "name": "test_saved_native_margin_preserves_its_scope_unknown_net_profit_and_no_scale_authority[known_subtotal_only-saved_campaign_review]"
++    },
++    {
++      "module": "test_mezan_ai_team_runtime",
++      "name": "test_stop_interleaved_at_activation_cas_cannot_leave_an_active_schedule"
++    },
++    {
++      "module": "test_mezan_ai_team_runtime",
++      "name": "test_aborted_first_namespace_commit_retries_same_task_identity"
++    },
++    {
++      "module": "test_mezan_ai_team_runtime",
++      "name": "test_lost_commit_ack_retries_same_transaction_without_replaying_callback"
++    },
++    {
++      "module": "test_mezan_ai_team_runtime",
++      "name": "test_native_read_timeout_retries_after_client_restart_without_duplicate_result[decision-finance_mcp_decision_read_timeout]"
++    },
++    {
++      "module": "test_mezan_ai_team_runtime",
++      "name": "test_native_read_timeout_retries_after_client_restart_without_duplicate_result[finance-finance_mcp_read_timeout]"
++    },
++    {
++      "module": "test_mezan_ai_team_runtime",
++      "name": "test_native_timeout_retry_allowlist_does_not_retry_other_http_errors[403-detail0]"
++    },
++    {
++      "module": "test_mezan_ai_team_runtime",
++      "name": "test_native_timeout_retry_allowlist_does_not_retry_other_http_errors[503.0-detail1]"
++    },
++    {
++      "module": "test_mezan_ai_team_runtime",
++      "name": "test_native_timeout_retry_allowlist_does_not_retry_other_http_errors[403-detail2]"
++    },
++    {
++      "module": "test_mezan_ai_team_runtime",
++      "name": "test_native_timeout_retry_allowlist_does_not_retry_other_http_errors[503-detail3]"
++    },
++    {
++      "module": "test_mezan_ai_team_runtime",
++      "name": "test_native_timeout_retry_allowlist_does_not_retry_other_http_errors[503-detail4]"
++    },
++    {
++      "module": "test_mezan_ai_team_runtime",
++      "name": "test_native_timeout_retry_allowlist_does_not_retry_other_http_errors[503-detail5]"
++    },
++    {
++      "module": "test_mezan_ai_team_runtime",
++      "name": "test_native_timeout_retry_allowlist_does_not_retry_other_http_errors[503-finance_mcp_read_timeout]"
++    },
++    {
++      "module": "test_mezan_ai_team_runtime",
++      "name": "test_native_timeout_retry_allowlist_does_not_retry_other_http_errors[503-detail7]"
++    },
++    {
++      "module": "test_mezan_ai_team_runtime",
++      "name": "test_native_timeout_retry_allowlist_does_not_retry_other_http_errors[503-detail8]"
++    },
++    {
++      "module": "test_mezan_ai_team_runtime",
++      "name": "test_native_timeout_retry_allowlist_does_not_retry_other_http_errors[503-detail9]"
++    },
++    {
++      "module": "test_mezan_ai_team_runtime",
++      "name": "test_native_timeout_retry_allowlist_does_not_retry_other_http_errors[409-detail10]"
++    },
++    {
++      "module": "test_mezan_ai_team_runtime",
++      "name": "test_native_read_capacity_error_remains_terminal"
++    },
++    {
++      "module": "test_mezan_ai_team_runtime",
++      "name": "test_native_read_timeout_respects_last_attempt_bound"
++    },
++    {
++      "module": "test_mezan_ai_team_runtime",
++      "name": "test_native_read_timeout_cannot_mutate_a_lost_lease"
++    },
++    {
++      "module": "test_mezan_ai_team_runtime",
++      "name": "test_native_read_timeout_does_not_resume_after_owner_revocation[stop]"
++    },
++    {
++      "module": "test_mezan_ai_team_runtime",
++      "name": "test_native_read_timeout_does_not_resume_after_owner_revocation[owner_disabled]"
++    },
++    {
++      "module": "test_mezan_ai_team_runtime",
++      "name": "test_unknown_commit_exhaustion_never_replays_work_or_claims_failure"
++    },
++    {
++      "module": "test_mezan_mcp_ai_team",
++      "name": "test_memory_save_is_idempotent_safe_and_never_approved_authority"
++    },
++    {
++      "module": "test_mezan_mcp_ai_team",
++      "name": "test_agents_cannot_promote_owner_instructions_or_native_facts"
++    },
++    {
++      "module": "test_mezan_mcp_ai_team",
++      "name": "test_scope_required_before_memory_write"
++    },
++    {
++      "module": "test_mezan_mcp_ai_team",
++      "name": "test_tenant_get_and_literal_search_never_show_other_owner"
++    },
++    {
++      "module": "test_mezan_mcp_ai_team",
++      "name": "test_read_native_histories_without_creating_parallel_decision_or_execution_rows"
++    },
++    {
++      "module": "test_mezan_mcp_ai_team",
++      "name": "test_task_enqueue_cannot_request_paid_analysis_or_provider_execute"
++    },
++    {
++      "module": "test_mezan_mcp_ai_team",
++      "name": "test_explicit_report_window_is_persisted_without_changing_legacy_task_requests"
++    },
++    {
++      "module": "test_mezan_mcp_ai_team",
++      "name": "test_invalid_operator_filters_and_oversized_pages_are_rejected"
++    },
++    {
++      "module": "test_mezan_mcp_ai_team",
++      "name": "test_owner_instructions_remain_separate_from_agent_replacement_suggestions"
++    },
++    {
++      "module": "test_mezan_mcp_ai_team",
++      "name": "test_signed_owner_routes_activate_schedules_and_staff_cannot"
++    },
++    {
++      "module": "test_mezan_mcp_ai_team",
++      "name": "test_public_native_id_roundtrip_memory_lookup_after_restart"
++    },
++    {
++      "module": "test_mezan_mcp_ai_team",
++      "name": "test_public_native_id_roundtrip_schedule_activation_after_restart[False]"
++    },
++    {
++      "module": "test_mezan_mcp_ai_team",
++      "name": "test_public_native_id_roundtrip_schedule_activation_after_restart[True]"
++    },
++    {
++      "module": "test_mezan_mcp_ai_team",
++      "name": "test_public_native_memory_foreign_lookup_stays_tenant_bound"
++    },
++    {
++      "module": "test_mezan_mcp_ai_team",
++      "name": "test_saved_memory_first_save_replay_get_search_after_restart"
++    },
++    {
++      "module": "test_mezan_mcp_ai_team",
++      "name": "test_owner_overview_native_schedule_key_supports_actual_activation"
++    },
++    {
++      "module": "test_mezan_mcp_ai_team",
++      "name": "test_native_memory_and_schedule_envelope_capacity_after_restoration[mezan_ai_memory_get-record_id]"
++    },
++    {
++      "module": "test_mezan_mcp_ai_team",
++      "name": "test_native_memory_and_schedule_envelope_capacity_after_restoration[mezan_ai_schedules-schedule_id]"
++    },
++    {
++      "module": "test_mezan_mcp_ai_team",
++      "name": "test_owner_instruction_first_save_replay_lookup_after_restart"
++    }
++  ],
++  "matrix_labels": [
++    "missing",
++    "null",
++    "empty",
++    "invalid",
++    "bool-regular-true",
++    "bool-regular-false",
++    "nonfinite-regular-nan",
++    "nonfinite-regular-inf",
++    "null-regular-bool-price",
++    "null-regular-bool-amount",
++    "null-regular-nan-price",
++    "null-regular-inf-price",
++    "unknown",
++    "zero-discount",
++    "equal",
++    "greater",
++    "explicit-price"
++  ],
++  "global_count": "NONE. Target subset is325 references; existing management workflow selects many other modules and XML files."
++}

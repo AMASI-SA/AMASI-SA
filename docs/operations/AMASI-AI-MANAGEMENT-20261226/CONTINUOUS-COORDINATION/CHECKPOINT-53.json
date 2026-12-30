@@ -1,0 +1,163 @@
+{
+  "state": "SOURCE12_CI_AND_CANDIDATE_PASS_LOCAL_B039_REVIEWED_META_LINUX_VERIFIED_BCI_PENDING",
+  "recorded_utc": "2026-12-30T01:41:44.180643+00:00",
+  "parent_Root_checkpoint": "21539badac2dc781cfd68bf4da548bb763d4cc6c",
+  "fresh_production_origin": "3af65660a1fa9bc661d9b30ac461675c730c4de5",
+  "financial": {
+    "Source_A": "12a27ff828a1a18f807b3543d8f7135409ae1182",
+    "base_Main": "3af65660a1fa9bc661d9b30ac461675c730c4de5",
+    "Source_tree": "677f6afc4d9292456e4abcb1b2da17b6bdc57233",
+    "backend": "ad0e53f5eff13a023565309a975c857a22837859",
+    "Draft_PR": 2664,
+    "original_Source_CI": {
+      "workflows_success": 23,
+      "attempt": 1,
+      "jobs": 52,
+      "jobs_success": 46,
+      "conditional_jobs_skipped": 6,
+      "checks": 53,
+      "checks_success": 47,
+      "checks_skipped": 6,
+      "original_logs": 46,
+      "literal_A_logs": 30,
+      "equal_merge_tree_logs": 16,
+      "artifacts": 23,
+      "XML_files": 24,
+      "all_retained_XML_FES_zero": true,
+      "warnings_annotations": 48,
+      "quiet_skips_and_log_only_cohorts_preserved": true
+    },
+    "G47": {
+      "parent_nodes": 485,
+      "FES": [
+        0,
+        0,
+        0
+      ],
+      "new_stock_paid_assembly_case_once": true,
+      "PaidBundle31_includes_canary": true,
+      "native_atomic16_includes_required9": true,
+      "policy29_operational15_accounting14": true,
+      "parallel1": true,
+      "restock_two_parameter_cases_once": true,
+      "no_global_unique_test_total": true
+    },
+    "candidate": {
+      "artifact": 18199696269,
+      "sha256": "a2925ade6c0d6d3079f9daf580fc03925be66bfaff7444b36354e3a7ca1da5d5",
+      "bytes": 1798854,
+      "RG": "rg5-144988f05ae5be9f5465d05a300909ebad15d75d5b8fcdd51753632c1028a78a",
+      "all3650_modes_OIDs_and_source_bodies_independently_verified": true,
+      "critical_entries": 6,
+      "scope": "1771backend+372control+1507frontend. Current independent local Git read has all3650bodies, unlike R11 earlier private-copy3534/116 observation.390public generated bodies/raw build-meta/proof/full generated records absent; no independent complete generated-artifact digest replay."
+    },
+    "B": {
+      "B": "039ded9c74c3256708c93bb2397aef7e2cea0659",
+      "B_tree": "4e57a8308d1ac36c2abe62d86a49ef136a4e4234",
+      "B_backend": "ad0e53f5eff13a023565309a975c857a22837859",
+      "sole_parent": "12a27ff828a1a18f807b3543d8f7135409ae1182",
+      "review_branch": "codex/amasi-finance-intent-12a27-20261230",
+      "financial_source_branch": "codex/amasi-finance-release-3af-20261230",
+      "intent_path": "release/release-intent-v5.json",
+      "intent_record": [
+        "100644",
+        "blob",
+        "bdfbebef74051e229caa0982c5290d889d5dc0d5"
+      ],
+      "intent_bytes": 1798854,
+      "intent_sha256": "a2925ade6c0d6d3079f9daf580fc03925be66bfaff7444b36354e3a7ca1da5d5",
+      "release_id": "rg5-144988f05ae5be9f5465d05a300909ebad15d75d5b8fcdd51753632c1028a78a",
+      "whole_B_records": 7729,
+      "only_changed_path": "release/release-intent-v5.json",
+      "other_Source_records_exact": 7728,
+      "actual_complete_intent_history": [
+        "039ded9c74c3256708c93bb2397aef7e2cea0659"
+      ]
+    },
+    "B_actual_object_review_pass": true,
+    "B_pushed": false,
+    "B_CI_started": false,
+    "B_required_checks": false,
+    "Host_rehearsal": false,
+    "publication_authority": false
+  },
+  "Meta_original_acceptance": {
+    "head": "2af00ba23e73a17f9104752ea0df8d9d0356d438",
+    "run": 52650979572,
+    "attempt": 1,
+    "jobs_success": 2,
+    "literal_head_both_jobs": true,
+    "backend": {
+      "original_focused": 209,
+      "separate_Meta": 42,
+      "FES": [
+        0,
+        0,
+        0
+      ],
+      "old_scheduler90_and_all30_prior_native_skip_names_params_once": true,
+      "Root_reopened_exact_original_ZIP_and_XML_and_matched_ids": true,
+      "original_ZIP_sha256": "6070440af90f3e1d02c364eec595916df2cfb7bbefd8dd36299cd0af57b02327",
+      "CRC": 4,
+      "focused_XML_sha256": "80435b3a864bf71193f99277e134be9d0de70df971148eaffaa374cde45422ff",
+      "Meta_XML_sha256": "711be5b5d85cd9786d9b9e326678d418df1d6fb7a038b6bb732efd9a47e4d1cf"
+    },
+    "frontend": {
+      "suites_passed": 8,
+      "tests_passed": 285,
+      "Root_read_original_Jest_summary_lines": true,
+      "evidence": "Decoded original job log only, no frontend XML or per-test identity artifact"
+    },
+    "actual_environment": "Ubuntu24.04/CPython3.12.16/PyMongo4.20.3/Motor3.7.1/Mongo8.0.12; original unpinned dependency resolution observed, not copied from earlier Windows/native packets.",
+    "limits": "Workflow author collected originals; Root nonauthor workflow review plus direct original ZIP/XML/Jest reread accepted selected execution only.42Meta are mocked/inmemory,30 use actual loopbackMongo. No full startup/provider/native-budget/globalSAR15000/production/activation proof. Original local03 refusal and warnings remain unchanged."
+  },
+  "reviews": {
+    "Source12_terminal": {
+      "D_relative_path": "FINANCE_12_ORIGINAL_CI_20261230/r11_port_after_guard/final/REPORT-01.json",
+      "sha256": "5ff342e7b2862e2d8fccb1e48f047f26bf0e76d3c6e70c456bc42c6b1a64ba29"
+    },
+    "candidate12_independent": {
+      "D_relative_path": "FINANCE_12_CANDIDATE_INDEPENDENT_REVIEW_20261230/metadata_capture_ff/REPORT-01.json",
+      "sha256": "baa2ba06b421b8e86edb7387e86ef9326ab3ae9466ca170cddc5289b6ad9e9e2"
+    },
+    "B_actual_independent": {
+      "D_relative_path": "FINANCE_12_CANDIDATE_INDEPENDENT_REVIEW_20261230/metadata_capture_ff/B-OBJECT-01/B-OBJECT-ADDENDUM-01.json",
+      "sha256": "b851dd102b4d60f82a65d016285d49b9bc8ef0867efed3d3b56d7844be442ebc"
+    },
+    "Meta_Linux_original": {
+      "D_relative_path": "META_2AF_FIRST_LINUX_CI_20261230/shared_memory/REPORT-ORIGINAL-CI-01.json",
+      "sha256": "f95410bdf012808c30772d44215dc3e8e6d1bf3dae288581845642e835d7fd2f"
+    },
+    "historical55_terminal": {
+      "D_relative_path": "FINANCE_55_ORIGINAL_CI_20261230/r11_port_after_guard/final/REPORT-01.json",
+      "sha256": "4e2732b13f169bd29a4c9a9a6c7d6993e43691026be91ff53f0072f68411f844"
+    }
+  },
+  "coordination": {
+    "authorized_chats": 4,
+    "fifth_destination_permission": "Pending human answer; no send/indirect forwarding.",
+    "Qoyod_reference_received": {
+      "declared_original": "/app/.release-preserved/QOYOD-PAID-2656-R2/verify-20261229T210219Z.stdout",
+      "sha256": "9b8b4a2364ddeb46275298ac7a9c075fe6157a4afbb0f347e234fa3057dc27dc",
+      "declared_Deployment_SHA": "87b3356bdf9e97bf3d5016f29bd14af7df3ff025",
+      "declared_verified_true_checks3_protocol5_then_inactive": true,
+      "Root_original_body_not_read": true,
+      "scope": "Old2656 lease closure only. Qoyod reports no later free-window handoff; latest saved observation there was old2657 active. No new verification or stopped send resumed."
+    },
+    "Nabil_latest": "Technical current2662 check reportedly complete; owner UI confirmation requested because AGENTS157 requires literal newer Deployment Succeeded while visible phrase differs. No Root waiver or original completion acceptance inferred. Native assignment acceptance/window still pending.",
+    "ERP": "Read-only reservation/valuation evidence reconciliation continues; opening approval/cutoff remain separate.",
+    "financial_window_started": false,
+    "Root_shared_Code_or_guard_action": false
+  },
+  "next_phase": "R246+Meta literal-current-source CI candidate is prepared in3files and independently reviewed as static NOT_RUN. Public patch checkpoint only, no promotion to financial Source12/B. Google saved-budget investigation found current date/metrics factset lacks full budget-resource/shared-scope evidence; no unknown-as-zero or liability proof permitted.",
+  "Root52_continuity": {
+    "HEAD": "21539badac2dc781cfd68bf4da548bb763d4cc6c",
+    "record_sha256": "4a3ea263979b437d65bad374c8e404ececa6984b644dac316e67d119d14a7d2f",
+    "record_blob": "b61bed2d3af8f539dd8e7f5ff5bcda5e3ced1053",
+    "ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8205823783",
+    "exact_remote_file_and_ledger_readback": true
+  },
+  "Root_Main_Host_lease_merge_publish_business_write": false,
+  "production_changed_by_Root": false,
+  "next_safe_action": "Normally fast-forward the same Draft2664 source branch fromA12 to reviewed intent-onlyB039, preservingA identity and all originals, then collect first B CI and independently review required contexts. No B publication authorization exists. Shared Host rehearsal waits current2662 owner original completion/inactive and agreed window; UI literal-success gate and Nabil native assignment remain unresolved toRoot. Continue independent next-phase R246/Meta CI preparation and Google saved-budget contract work without modifying frozen Source12/B."
+}
