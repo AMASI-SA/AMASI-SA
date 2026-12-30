@@ -115,7 +115,7 @@
     "es-toolkit": "1.53.1",
     "source-map-js": "1.2.2",
     "follow-redirects": "1.16.2",
-    "minimatch": "11.0.10",
+    "minimatch": "11.0.25",
     "glob": "14.0.6",
     "exceljs/unzipper": "0.12.5"
   }

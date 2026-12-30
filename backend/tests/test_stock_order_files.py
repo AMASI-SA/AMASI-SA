@@ -539,3 +539,60 @@ async def test_paid_assembly_duplicate_carrier_requires_exact_confirmed_units():
         await refresh(changed)
         with pytest.raises(HTTPException):
             await stock.verify(db, w, o, assembled=True)
+
+
+def test_paid_upload_source_transport_requires_original_proof():
+    from order_review_completion import source_fingerprint
+    from copy import deepcopy
+
+    o = order()
+    address = {"city": "Riyadh", "street": "A"}
+    raw = {"items": [{"id": "i", "quantity": 1}], "shipping": {"company": {"name": "AMASI"}}}
+    source = {"raw_by_source": {"salla_direct": raw}, "shipping_company": "AMASI",
+              "shipping_address_found": True, "shipping_address_raw": address,
+              "salla_address_verified_at": "2026-01-01"}
+    w = dict(stock_carrier="AMASI", stock_auto=True, paid_stock_intake=True,
+             stage="ready_to_ship", stock_source=source_fingerprint(source))
+
+    def check(doc=source, workflow=w, current=o):
+        return stock._paid_source_equivalent(doc, workflow, current, assembled=False, reading_pdf=False)
+
+    raw["shipping"]["company_name"] = "AMASI"
+    original = deepcopy(source)
+    assert check()
+    assert source == original
+    for change in [dict(stock_auto=False), dict(stock_file={"units": [1]}), dict(stage="reviewed"),
+                   dict(paid_stock_intake=False), dict(stock_carrier="Other"), dict(salla_status_sync_state="sent")]:
+        assert not check(workflow={**w, **change})
+    assert not check(current=order("cod"))
+    assert not check(current=order("bank_transfer"))
+    raw["shipping"] = {"address": address}
+    w["stock_source"] = source_fingerprint(source)
+    del raw["shipping"]
+    assert check()
+    for change in [dict(shipping_address_raw={"city": "Jeddah"}), dict(salla_address_verified_at=None),
+                   dict(shipping_address_found=False), dict(shipping_company="Other")]:
+        assert not check(doc={**source, **change})
+    for change in [dict(shipping=None), dict(shipping_address=None), dict(shipping={"address": {}}),
+                   dict(items=[{"id": "i", "quantity": 2}]), dict(notes="gift"), dict(address_incomplete=True),
+                   dict(options=["new"]), dict(amounts={"total": 200}), dict(customer={"id": "changed"})]:
+        assert not check(doc={**source, "raw_by_source": {"salla_direct": {**raw, **change}}})
+
+
+@pytest.mark.asyncio
+async def test_stock_check_reports_source_reason_without_file_or_write(monkeypatch):
+    db, o, w = await fixture()
+    await db[stock.WORKFLOWS].update_one({}, {"$set": {"stock_source": "stale"}})
+    before = await db[stock.WORKFLOWS].find_one({})
+    monkeypatch.setattr("order_engine.service.get_order", AsyncMock(return_value=o))
+    app = FastAPI()
+    app.include_router(make_preparation_piece_operations_router(db, lambda: {"id": "m", "role": "owner"}))
+    async with AsyncClient(transport=ASGITransport(app=app), base_url="https://test") as client:
+        result = await client.get("/preparation-work-v1/stock-files/check/12345?scope=full")
+        assert result.status_code == 200
+        assert result.headers["cache-control"] == "no-store"
+        assert result.json()["phase"] == "upload"
+        assert result.json()["reason"] == "source_changed"
+        assert not result.json()["stock_check_passed"]
+    assert await db[stock.WORKFLOWS].find_one({}) == before
+    assert await db[stock.FILES].count_documents({}) == 0
