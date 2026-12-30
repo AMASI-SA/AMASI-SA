@@ -1,5 +1,38 @@
 # Qoyod prelookup recovery — operational handoff
 
+## CURRENT #2678: one CI job CANCELLED at its25-minute boundary; not ready
+
+Exact immutable B now has23 successful checks and6 conditional skips. Both
+Host20.20.2 and24.19.0 original clean-clone adapter CI jobs passed, in addition
+to original native A+B proof below. Only Operational Balance Backend job
+163495329738/run52817724694 did not complete: GitHub concluded CANCELLED at
+19:21:46UTC, matching the unchanged workflow's25-minute job limit. Root did
+not cancel or waive it. Original decoded log confirms the FULL operational
+suite DID complete:9830 passed,173 subtests passed,13 warnings,1406.58s,
+at19:20:32UTC. The subsequent durable demand-read suite reached62% before
+the operation was cancelled19:21:43; later shipping/coverage checks did not
+run. No failed assertion was shown, but missing checks remain UNVERIFIED.
+Original result artifact18270219010 is173157B ZIP, SHA256
+3d2869a54eaa7ee7a23fed38b18a2eed4f651403e01d811382010fcd6bbd27d2.
+
+Next safe CI action: retry ONLY this cancelled job on exact e5b3d99 once,
+preserving the first attempt and without source/workflow/timeout edits or
+rerunning successful jobs. Exact Source-A backend had completed successfully;
+the A-to-B diff remains intent-only. A retry is not a readiness declaration.
+No new publication approval, merge, lease, /app tracked edit or publish.
+
+Fresh original auto cycle ran19:04:24–19:08:14UTC:607 processed/607 review,
+16 attempted,0 sent/0 already_sent, idle/complete, next21:08:14UTC. Native
+reference progress316 has281 historical+task successes,35needs_review
+(27reference_review_required/8manual_job_interrupted),0active,not truncated.
+These statuses do NOT prove the historical HTTP quarantine belongs to that
+job/lock generation; keep every unknown/stopped attempt held. Independent
+read-only source review confirms current public/MCP reads cannot expose the
+missing internal job-generation/reference_failure relation. No generic retry.
+Latest full reconciliation refresh was initiated ONCE and remains running;
+last published generation17:32:51UTC/608unsent remains stale for current counts.
+Confirmed manual task results remain10 invoice/payment pairs, no new sends.
+
 ## CURRENT #2678: original native B PASSED; exact-B CI still pending
 
 Actually executed the reviewed B helper from remote Ops
