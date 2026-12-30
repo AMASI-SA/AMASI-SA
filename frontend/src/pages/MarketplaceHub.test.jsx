@@ -322,3 +322,53 @@ test("legacy event receipts awaiting replay disable review decisions even for a 
   await act(async () => host.querySelector('[data-testid="review-form"]').dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })));
   expect(api.post).not.toHaveBeenCalled();
 });
+
+test.each([
+  ["full cancellation", "confirmed", 0, 0, "cancelled", 0, 2, 0],
+  ["full return", "shipped", 2, 0, "returned", 2, 0, 2],
+  ["mixed terminal labels", "shipped", 1, 1, "cancelled", 1, 1, 0],
+].flatMap((scenario) => [
+  [...scenario, "new_terminal_reason"], [...scenario, "legacy_reason_blocked_flag"],
+]))("%s stays quarantined with %s evidence (%s,%s,%s,%s,%s,%s) when %s arrives", async (
+  _scenario, provedStatus, provedShipped, provedCancelled, candidateStatus, candidateShipped, candidateCancelled, candidateReturned, guard,
+) => {
+  const source = conflictedOrder();
+  const line = { ...source.lines[0], quantity: 2, shipped_quantity: provedShipped, cancelled_quantity: provedCancelled, returned_quantity: 0 };
+  const candidateLine = { ...line, shipped_quantity: candidateShipped, cancelled_quantity: candidateCancelled, returned_quantity: candidateReturned };
+  const legacyConflict = { ...source.conflicts[0], reason: "conflict_source_time_regression", candidate: {
+    status: candidateStatus, occurred_at: "2026-12-30T10:00:00+00:00", lines: [candidateLine],
+  } };
+  const earlierView = { ...source, status: provedStatus, occurred_at: "2026-12-30T10:00:01+00:00", lines: [line], conflicts: [legacyConflict] };
+  const guardedConflict = guard === "new_terminal_reason"
+    ? { ...legacyConflict, reason: "conflict_terminal_evidence" }
+    : { ...legacyConflict, can_retain_confirmed: false, resolution_blocked_reason: "terminal_evidence_requires_reconciliation" };
+  const guardedView = { ...earlierView, conflicts: [guardedConflict] };
+  const makeData = (snapshot) => makeOverview({ can_manage: true, accounts: [account], orders: [snapshot], component_preview: {
+    requirements: [], excluded_conflicted_orders: 1, unknown_lines: 0, excluded_platform_lines: 0,
+    unproven_fulfillment_lines: 0, synthetic: true, stock_effect: false,
+  } });
+  overviewGet.mockResolvedValueOnce({ data: makeData(earlierView) }).mockResolvedValue({ data: makeData(guardedView) });
+  await render();
+  const reviewerNote = "سبب مكتوب سابقًا لا يبيح إسقاط دليل الإلغاء أو المرتجع";
+  await setValue('[data-testid="review-note"]', reviewerNote);
+  expect(host.querySelector('[data-testid="review-resolve"]').disabled).toBe(false);
+  await click('.marketplace-header button');
+  const warning = host.querySelector('[data-testid="terminal-reconciliation-required"]');
+  expect(warning.textContent).toContain("يلزم دليل مطابقة معتمد");
+  expect(warning.textContent).toContain("استبعاد الطلب من احتياج المكونات");
+  expect(host.querySelector('[data-testid="review-note"]').value).toBe(reviewerNote);
+  expect(host.querySelector('[data-testid="review-note"]').disabled).toBe(true);
+  expect(host.querySelector('[data-testid="review-resolve"]').disabled).toBe(true);
+  const evidence = host.querySelector('[data-testid="conflict-candidate"]');
+  expect(evidence.textContent).toContain("synthetic-event-regression");
+  expect(evidence.textContent).toContain("SYNTHETIC-SKU-A");
+  expect(evidence.textContent).toContain(`الملغي: ${candidateCancelled}`);
+  expect(evidence.textContent).toContain(`المرتجع: ${candidateReturned}`);
+  expect(evidence.textContent).toContain(`المشحون: ${candidateShipped}`);
+  expect(host.querySelector('[data-testid="order-review-required"]')).not.toBeNull();
+  expect(host.querySelector('[data-testid="excluded-conflicted-orders"]').textContent).toContain("1");
+  expect(host.querySelectorAll('.marketplace-component-requirements li')).toHaveLength(0);
+  await act(async () => host.querySelector('[data-testid="review-form"]').dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })));
+  expect(api.post).not.toHaveBeenCalled();
+  expect(host.querySelector('[data-testid="resolved-conflicts"]')).toBeNull();
+});

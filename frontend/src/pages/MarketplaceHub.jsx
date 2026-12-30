@@ -34,6 +34,7 @@ const OUTCOME_LABELS = {
   conflict_equal_timestamp: "تحديثان متعارضان بالتوقيت نفسه",
   conflict_source_time_regression: "تعارض التوقيت مع تقدم الكميات",
   conflict_terminal_revision: "تعديل متعارض لحالة نهائية",
+  conflict_terminal_evidence: "أدلة إلغاء أو مرتجع تتطلب المطابقة",
   conflict_unknown_status: "حالة غير معروفة معزولة للمراجعة",
   resolved: "قرار مراجعة محفوظ", resolution_duplicate: "قرار مراجعة محفوظ سابقًا",
   legacy_snapshot_evidence: "دليل الحالة المحفوظة في السجل السابق",
@@ -45,6 +46,7 @@ const CONFLICT_REASONS = {
   conflict_quantity_regression: "عدادات تراكمية أحدث تتراجع دون دليل تصحيح معتمد.",
   conflict_source_time_regression: "تقدم الكميات يتعارض مع توقيت المصدر ويحتاج إلى مراجعة.",
   conflict_terminal_revision: "التحديث يناقض أدلة الكميات في حالة نهائية محفوظة.",
+  conflict_terminal_evidence: "يتعارض دليل الإلغاء أو المرتجع مع توقيت المصدر أو الحالة؛ يبقى الطلب معزولًا حتى المطابقة.",
   conflict_unknown_status: "الحالة الواردة غير مثبتة ولا تستبدل الحالة المعروفة.",
   conflicting_timestamp: "تحديثان بالتوقيت نفسه دون دليل يحسم الانتقال.",
   state_regression: "تراجع في حالة الطلب دون دليل معتمد.",
@@ -70,11 +72,13 @@ function ConflictReview({ order, conflict, canManage, onResolve }) {
   const [note, setNote] = useState("");
   const noteId = useId();
   const validRevision = Number.isInteger(order.revision) && order.revision > 0;
-  const canResolve = canManage && validRevision && Boolean(conflict.event_id) && Boolean(note.trim());
+  const reconciliationRequired = conflict.can_retain_confirmed === false || conflict.reason === "conflict_terminal_evidence";
+  const canResolve = canManage && !reconciliationRequired && validRevision && Boolean(conflict.event_id) && Boolean(note.trim());
   const candidate = conflict.candidate;
   return <section className="marketplace-conflict" data-testid="conflict-candidate">
     <h4>تحديث معزول غير معتمد</h4>
     <p>{CONFLICT_REASONS[conflict.reason] || "لا يوجد دليل كاف لاعتماد هذا التحديث. راجع البيانات قبل تسجيل القرار."}</p>
+    {reconciliationRequired && <p role="alert" data-testid="terminal-reconciliation-required">لا يمكن رفض دليل الإلغاء أو المرتجع بقرار الاحتفاظ بالحالة. يلزم دليل مطابقة معتمد، ويستمر استبعاد الطلب من احتياج المكونات.</p>}
     <p className="marketplace-muted">معرّف الحدث: <bdi>{conflict.event_id}</bdi></p>
     {candidate ? <>
       <dl className="marketplace-identities">
@@ -95,7 +99,7 @@ function ConflictReview({ order, conflict, canManage, onResolve }) {
         event_id: conflict.event_id, expected_revision: order.revision, decision: "retain_confirmed", note: note.trim() });
     }}>
       <label htmlFor={noteId}>سبب اعتماد الحالة المثبتة ورفض التحديث المتعارض</label>
-      <textarea id={noteId} data-testid="review-note" value={note} required maxLength={500} rows={3} disabled={!canManage || !validRevision} onChange={(event) => setNote(event.target.value)} placeholder="سجّل سبب القرار التجريبي دون أسرار أو بيانات فعلية." />
+      <textarea id={noteId} data-testid="review-note" value={note} required maxLength={500} rows={3} disabled={!canManage || !validRevision || reconciliationRequired} onChange={(event) => setNote(event.target.value)} placeholder="سجّل سبب القرار التجريبي دون أسرار أو بيانات فعلية." />
       <p className="marketplace-muted">يحفظ هذا القرار الحالة المثبتة فقط؛ لا يعتمد البيانات المتعارضة ولا يعيد فتح طلب ملغي.</p>
       <button className="marketplace-button marketplace-button-review" data-testid="review-resolve" disabled={!canResolve}>اعتماد الحالة المثبتة ورفض التحديث المتعارض</button>
     </form>

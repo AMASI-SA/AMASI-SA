@@ -58,7 +58,7 @@ jobs:
           python - <<'PY'
           from xml.etree import ElementTree as ET
           cases = ET.parse('marketplace-results.xml').getroot().findall('.//testcase')
-          assert len(cases) >= 400
+          assert len(cases) >= 650
           channels = ('amazon_sa', 'noon_ksa', 'trendyol_ksa')
           original_names = (
               'test_separate_processes_commit_one_order_receipt_and_line',
@@ -70,6 +70,12 @@ jobs:
           review = [row for row in cases if row.get('classname', '').endswith('test_marketplace_hub_mongo_review')]
           assert len(review) >= 30, 'New lifecycle/restart/review Mongo matrix did not execute'
           assert all(sum(channel in row.get('name', '') for row in review) >= 10 for channel in channels)
+          terminal = [row for row in cases if row.get('classname', '').endswith('test_marketplace_hub_mongo_terminal_review')]
+          assert len(terminal) >= 36, 'Symmetric terminal-evidence Mongo matrix did not execute'
+          assert all(sum(channel in row.get('name', '') for row in terminal) >= 12 for channel in channels)
+          readonly = [row for row in cases if row.get('classname', '').endswith('test_marketplace_hub_readonly_mongo')]
+          assert len(readonly) >= 9, 'Native connection stop/restart Mongo matrix did not execute'
+          assert all(sum(channel in row.get('name', '') for row in readonly) >= 3 for channel in channels)
           assert not any(row.find(tag) is not None for row in cases for tag in ('skipped', 'failure', 'error'))
           PY
       - uses: actions/upload-artifact@v4

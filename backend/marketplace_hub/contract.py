@@ -26,7 +26,7 @@ class ReviewConflict(ContractError):
     """An explicit review's optimistic revision no longer matches."""
 
 
-POLICY_VERSION = "line-evidence-v2"
+POLICY_VERSION = "line-evidence-v3"
 # Full-snapshot lifecycle edges. An arrival timestamp never permits a backwards
 # edge. Equal timestamps additionally require strict cumulative line progress.
 TRANSITIONS = {
@@ -189,6 +189,35 @@ def reduce_event(previous, raw_event):
 
     older = event["occurred_at"] < previous["occurred_at"]
     equal_time = event["occurred_at"] == previous["occurred_at"]
+    # A terminal cumulative witness cannot become dismissible merely because it was
+    # delivered second. Newer source data that removes that witness contradicts
+    # it in either arrival direction; incomparable shipping/cancellation totals
+    # are likewise not a proved replacement, regardless of their source clock.
+    # The store retains both payloads and forbids choosing the first snapshot as
+    # a way to erase protected evidence. Never merge these quantities or elect
+    # an older source snapshot as authoritative here.
+    incoming_lines = {line["external_line_id"]: line for line in event["lines"]}
+    completed_states = {"shipped", "cancelled", "returned"}
+    for terminal, other, terminal_lines, other_lines in (
+        (previous, event, old_lines, incoming_lines),
+        (event, previous, incoming_lines, old_lines),
+    ):
+        if terminal["status"] not in completed_states:
+            continue
+        loses_terminal_progress = any(
+            terminal_lines[key][counter] > other_lines[key][counter]
+            for key in terminal_lines for counter in COUNTERS[1:]
+        )
+        if loses_terminal_progress and (other["occurred_at"] > terminal["occurred_at"] or (increases and decreases)):
+            return retain("conflict_terminal_evidence")
+    # Mixed S/C totals can validate both shipped and cancelled labels. Neither
+    # label proves the other wrong when quantities are identical, even if one
+    # timestamp is later: both lifecycle edges are forbidden by this contract.
+    if (not increases and not decreases and previous["status"] != event["status"]
+            and (previous["status"] in completed_states or event["status"] in completed_states)
+            and event["status"] not in TRANSITIONS[previous["status"]]
+            and previous["status"] not in TRANSITIONS[event["status"]]):
+        return retain("conflict_terminal_evidence")
     if increases and decreases:
         return retain("conflict_line_progress")
     if decreases:

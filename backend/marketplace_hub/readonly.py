@@ -224,7 +224,8 @@ class ReadBroker:
                 "status": status, "enabled": enabled, "secret_configured": configured,
                 "config": deepcopy(row["config"]) if row else {}, "revision": row["revision"] if row else 0,
                 "last_read_at": row.get("last_read_at") if row else None,
-                "connection_verified": bool(row and row.get("last_read_generation") == row["generation"]),
+                "connection_verified": bool(eligible and status == "ready" and row
+                                            and row.get("last_read_generation") == row["generation"]),
                 "preview_available": eligible, "preferred_limit": 50 if channel == "noon_ksa" else 20,
                 "gaps": ["seller_registration_is_not_app_authorization"] + ([] if live else ["live_network_approval_required"])}
 
@@ -319,7 +320,10 @@ class ReadBroker:
             await collection.update_one(selector, {"$set": {"status": "provider_unavailable"}, "$unset": {"lease_id": "", "lease_until": ""}})
             raise ProviderReadError("provider_unavailable", retryable=True) from None
         except ProviderReadError as exc:
-            await collection.update_one(selector, {"$set": {"status": exc.code}, "$unset": {"lease_id": "", "lease_until": ""}})
+            cleared = {"lease_id": "", "lease_until": ""}
+            if exc.code in {"authorization_expired", "permission_missing", "credentials_missing"}:
+                cleared["last_read_generation"] = ""
+            await collection.update_one(selector, {"$set": {"status": exc.code}, "$unset": cleared})
             raise
         except Exception:
             await collection.update_one(selector, {"$set": {"status": "provider_unavailable"}, "$unset": {"lease_id": "", "lease_until": ""}})

@@ -25,15 +25,22 @@ def preview_impact(records, context=None):
     context = context if isinstance(context, dict) and context.get("approved") is True else {}
     bindings = context.get("component_bindings", {})
     requirements, unknown, excluded_platform = {}, 0, 0
-    gross, gross_known = Decimal(0), bool(records)
+    gross, gross_known, settlement_lifecycle_known = Decimal(0), bool(records), bool(records)
     for order in records:
         lines = order.get("lines")
         if not lines:
             unknown += 1
             gross_known = False
+            settlement_lifecycle_known = False
             continue
         for line in lines:
             quantity = line.get("quantity")
+            lifecycle = [line.get(name) for name in ("quantity", "shipped_quantity", "cancelled_quantity", "returned_quantity")]
+            if (order.get("status") not in {"confirmed", "pending", "partially_shipped", "shipped"}
+                    or any(type(value) is not int or value < 0 for value in lifecycle)
+                    or lifecycle[0] <= 0 or lifecycle[1] + lifecycle[2] > lifecycle[0]
+                    or lifecycle[3] > lifecycle[1] or lifecycle[2] or lifecycle[3]):
+                settlement_lifecycle_known = False
             price = _money(line.get("unit_price"))
             if order.get("currency") != "SAR" or type(quantity) is not int or price is None:
                 gross_known = False
@@ -60,7 +67,7 @@ def preview_impact(records, context=None):
     shipping_amount = _money(shipping.get("amount")) if isinstance(shipping, dict) and shipping.get("currency") == "SAR" else None
     policy = context.get("settlement_policy")
     fees = [_money(policy.get(key)) for key in ("commission", "tax", "other_fees", "product_cost")] if isinstance(policy, dict) and policy.get("currency") == "SAR" else [None] * 4
-    financial_known = gross_known and shipping_amount is not None and all(value is not None for value in fees)
+    financial_known = gross_known and settlement_lifecycle_known and shipping_amount is not None and all(value is not None for value in fees)
     net = gross - shipping_amount - sum(fees[:3]) if financial_known else None
     return {"operational_effect": False,
             "inventory": {"known": bool(context) and unknown == 0, "requirements": [{"component_sku": sku, "required_units": value} for sku, value in sorted(requirements.items())],

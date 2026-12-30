@@ -29,13 +29,53 @@ def event_digest(event):
 def recorded_history(row):
     """Retain old digest-only receipts until their exact payload is replayed."""
     history = deepcopy(row.get("event_history", {})) if row else {}
+    if row and row.get("policy_version") != POLICY_VERSION:
+        # An old disposition is not proof under a stricter reduction policy.
+        # Keep the receipt fingerprints; exact payload replay is still required
+        # for all evidence except the full stored snapshot we can inspect now.
+        history = {key: value for key, value in history.items()
+                   if value.get("policy_version") == POLICY_VERSION}
     if row:
         snapshot = validate_event(row["snapshot"])
         key = identity(snapshot["event_id"])
         if key not in history and row["receipts"].get(key) == event_digest(snapshot):
             history[key] = {"event_id": snapshot["event_id"], "status": snapshot["status"],
-                            "occurred_at": snapshot["occurred_at"], "outcome": "legacy_snapshot_evidence"}
+                            "occurred_at": snapshot["occurred_at"], "outcome": "legacy_snapshot_evidence",
+                            "policy_version": POLICY_VERSION}
     return history
+
+
+def terminal_reconciliation_required(snapshot, conflict):
+    """Retaining the arrival winner cannot resolve protected quantity evidence."""
+    snapshot = conflict.get("baseline", snapshot)
+    if conflict.get("reason") == "conflict_terminal_evidence":
+        return True
+    candidate = conflict.get("candidate")
+    if not isinstance(candidate, dict):
+        return True
+    old_lines = {line["external_line_id"]: line for line in snapshot["lines"]}
+    new_lines = {line["external_line_id"]: line for line in candidate.get("lines", [])}
+    if old_lines.keys() != new_lines.keys():
+        return True
+    if any(old_lines[key].get(field) != new_lines[key].get(field)
+           for key in old_lines for field in ("cancelled_quantity", "returned_quantity")):
+        return True
+    return (snapshot["status"] != candidate.get("status")
+            and bool({snapshot["status"], candidate.get("status")} & {"cancelled", "returned"}))
+
+
+def projected_conflicts(row):
+    conflicts = deepcopy(row.get("conflicts", {}))
+    for conflict in conflicts.values():
+        blocked = terminal_reconciliation_required(row["snapshot"], conflict)
+        conflict["can_retain_confirmed"] = not blocked
+        conflict["resolution_blocked_reason"] = "terminal_evidence_requires_reconciliation" if blocked else None
+        if blocked and conflict.get("status") == "resolved":
+            # A v2 first-arrival override cannot erase terminal evidence. Keep
+            # its audit record visible while withdrawing the old acceptance.
+            conflict["status"] = "open"
+            conflict["resolution_invalidated_by_policy"] = POLICY_VERSION
+    return conflicts
 
 
 def scope(owner_id, channel=None, seller_id=None):
@@ -122,13 +162,16 @@ class StagingStore:
             receipts = dict(current["receipts"]) if current else {}
             if event_key not in receipts and len(receipts) >= MAX_EVENTS:
                 raise ContractError("staging_event_limit")
-            conflicts = deepcopy(current.get("conflicts", {})) if current else {}
+            conflicts = projected_conflicts(current) if current else {}
             if outcome.startswith("conflict_"):
-                conflicts[event_key] = {"event_id": event["event_id"], "reason": outcome,
-                                        "status": "open", "candidate": deepcopy(event)}
+                prior_conflict = conflicts.get(event_key, {})
+                conflicts[event_key] = {**prior_conflict, "event_id": event["event_id"], "reason": outcome,
+                                        "status": "open", "candidate": deepcopy(event),
+                                        "baseline": deepcopy(prior_conflict.get("baseline", current["snapshot"]))}
             history[event_key] = {"event_id": event["event_id"], "status": event["status"],
                                   "occurred_at": event["occurred_at"], "outcome": outcome,
-                                  "reprocessed_legacy_receipt": event_key in receipts}
+                                  "reprocessed_legacy_receipt": event_key in receipts,
+                                  "policy_version": POLICY_VERSION}
             receipts[event_key] = digest
             row = {"_id": order_key, **scope(owner_id, event["channel"], event["seller_id"]),
                    "revision": (current["revision"] + 1) if current else 1,
@@ -173,6 +216,8 @@ class StagingStore:
         conflict = row.get("conflicts", {}).get(key)
         if not conflict:
             raise ContractError("staging_review_not_found")
+        if terminal_reconciliation_required(row["snapshot"], conflict):
+            raise ContractError("terminal_evidence_requires_reconciliation")
         decision = {"decision": "retain_confirmed", "note": note, "reviewed_by": actor_id,
                     "expected_revision": expected}
         if conflict["status"] == "resolved":
@@ -188,7 +233,7 @@ class StagingStore:
             raise ContractError("known_snapshot_required_for_review")
         updated = deepcopy(row)
         updated["conflicts"][key].update(status="resolved", resolution={**decision,
-            "reviewed_at": datetime.now(timezone.utc).isoformat()})
+            "reviewed_at": datetime.now(timezone.utc).isoformat(), "policy_version": POLICY_VERSION})
         updated["revision"] += 1
         result = await self.db[ORDERS].replace_one(
             {"_id": order_key, "owner_id": owner_id, "revision": expected}, updated)
@@ -202,7 +247,7 @@ class StagingStore:
         snapshot["order_key"] = row["_id"]
         history = recorded_history(row)
         snapshot["event_history"] = sorted(history.values(), key=lambda item: (item["occurred_at"], item["event_id"]))
-        snapshot["conflicts"] = sorted(deepcopy(list(row.get("conflicts", {}).values())), key=lambda item: item["event_id"])
+        snapshot["conflicts"] = sorted(projected_conflicts(row).values(), key=lambda item: item["event_id"])
         snapshot["legacy_receipts_pending"] = len(set(row["receipts"]) - set(history))
         snapshot["review_required"] = bool(snapshot["legacy_receipts_pending"] or any(item["status"] == "open" for item in snapshot["conflicts"]))
         snapshot["review_status"] = "conflicted" if snapshot["review_required"] else "clear"

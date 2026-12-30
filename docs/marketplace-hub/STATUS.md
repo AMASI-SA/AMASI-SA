@@ -1,7 +1,58 @@
 # Marketplace Hub #2677 — phase 1, synthetic staging
 
 Branch: `codex/marketplace-hub-2677`. Base: `b3a5442b1bd5c7b1804ec22ac197799713f613d9`.
-Production changed: **no**. No merge, deployment, provider connection or business write is authorized.
+Production changed: **no**. No merge, deployment, synchronization or business write
+is authorized. Private limited seller-console/read verification has a separate
+owner approval; it does not activate the committed network or channel switches.
+
+## Current source candidate — symmetric evidence and gated native reads
+
+This checkpoint follows pushed native-read WIP
+`03491b34adf8267b5ada2c8d986289e5fe0862c5` and addresses PM 8232806154.
+`line-evidence-v3` symmetrically quarantines the reported cancelled/confirmed,
+returned/shipped and equal-counter shipped/cancelled pairs. Terminal cumulative
+shipping evidence is protected too. A first-arrival retain decision cannot
+discard cancellation/return evidence, regardless of the old conflict reason.
+Full baseline and candidate payloads, source time, event receipts and invalidated
+old decisions remain inspectable. Old v2 dispositions require exact replay;
+valid ordinary review decisions keep their original baseline and audit.
+
+Fresh root verification before this source checkpoint: **168 backend passed**,
+including 75 actual Mongo cases plus the original page-access regressions;
+**109 frontend passed / 10 suites**, zero skips; full Vite source build, compile
+and diff checks exit 0. Existing global CSS import/chunk warnings remain.
+Independent new-scope evidence: native-read Mongo **9 passed** (three/channel),
+v2 upgrade **24 passed**, actual-provider MockTransport integration **31 passed**.
+The complete backend run on the resulting pushed source and its fresh CI are
+the next gate; these independently scoped results are not substituted for it.
+
+CI preserves all original nine Mongo identities and race purposes. Their
+newer-after-cancellation assertion is strengthened to require quarantine and
+unchanged cancelled quantity, following the new PM rule. CI additionally
+requires the original new-review 30, terminal-evidence 36 and native-read 9
+real-Mongo cases, with per-channel minimums and no skips. The Arabic page shows
+and blocks terminal reconciliation decisions even with a previously entered
+note; a forged submit cannot bypass the control.
+
+Native connection proof is withdrawn after authorization/permission failure;
+credential presence alone remains separate. Settlement estimates require known
+qualified lifecycle evidence; cancelled/returned/unknown orders cannot turn
+listed price and generic fees into a known payout. STOP, retry, independent
+worker leases, restart deduplication, no-PII storage and absence of operational
+writes are covered through real default providers over isolated MockTransport.
+
+Private console verification was authorized by the owner in this chat. Account
+identities, grants, screenshots, authorization URLs and setup details are not
+recorded here. No provider API verification or operational import was executed.
+Provider/account readiness must therefore remain unproved in the public source.
+No release intent, lease, /app change, rehearsal, merge or deployment. Production
+source `7c0c0e46357ba5c0394bc149258341460cd7f689` and other projects are preserved.
+
+Next safe action: execute the complete Marketplace matrix with explicit owned
+Mongo, inspect exact-source CI and locally review the compiled Arabic connection
+panel. Record the full source SHA and evidence links in #2677/#2680. The branch
+is a Draft source candidate, not a governed v5 A/B deployment candidate. #1006
+remains at GitHub's comment limit; this document and the task/PR are the ledger.
 
 ## Current WIP — native read transport and terminal-evidence review
 

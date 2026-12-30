@@ -140,7 +140,10 @@ async def test_real_cancellation_race_restart_and_provider_warehouse_isolation(r
     # Cancellation must win against an old concurrently delivered snapshot.
     await asyncio.gather(*(StagingStore(db).ingest("synthetic-owner", event)
                            for event in [cancelled, base, cancelled, base] * 4))
-    assert (await StagingStore(db).ingest("synthetic-owner", active))["outcome"] == "terminal"
+    newer = await StagingStore(db).ingest("synthetic-owner", active)
+    assert newer["outcome"] == "conflict_terminal_evidence"
+    assert newer["order"]["review_required"] is True
+    assert newer["order"]["lines"][0]["cancelled_quantity"] == 2
     fresh_client = AsyncIOMotorClient(uri, serverSelectionTimeoutMS=3000)
     try:
         restarted = StagingStore(fresh_client[name])
