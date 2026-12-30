@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "PHASE1_SOURCE55_COMPOSED_ON_ACTUAL5833_NABIL_PUBLISHING_FINANCIAL_CI_PENDING",
+  "status": "SOURCE55_CI_HISTORICAL_MAIN_ADVANCED_2662_RECONCILIATION_PENDING",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
@@ -100,7 +100,7 @@
       ]
     },
     "release": {
-      "state": "PHASE1_SOURCE55_COMPOSED_ON_ACTUAL5833_NABIL_PUBLISHING_FINANCIAL_CI_PENDING",
+      "state": "SOURCE55_CI_HISTORICAL_MAIN_ADVANCED_2662_RECONCILIATION_PENDING",
       "open": [
         "Financial2660 original first CI running; priority G47 success reported, full original acceptance pending. Shared production window awaits official2657 inactive then2659/Qoyod handoff; no new financial publication authorization.",
         "Future separate R2/R4/R6 recipe02 held for explicit R6 optimize refusal; all six functional candidates remain frozen. Source/SDK/native NOT_RUN for that future subject.",
@@ -139,12 +139,11 @@
     "notes": "Google campaign totals and account daily series have distinct scopes; no diagnostic write performed. Need campaign-specific conversion actions/event diagnostics and exact Salla order attribution."
   },
   "blockers": [
-    "Financialf166 first30CI complete with scoped original and independent evidence. Final release awaits original2657 inactive/preparation2659/Qoyod handoff and then actual production-parent recomposition/own evidence/approval.",
-    "Actual budget monitor incomplete across19accounts (3complete); one real500/501catalogue gap already fixed/testedR2, other hourly/native-budget gaps under statictriage. Inventory23costs unproven; fullfinancial/valuation/hardcap/workeractivation not accepted.",
-    "No current-base financial B, Host/native rehearsal, original live guard result or owner publication approval. Old approvals and the historical e738 candidate cannot be reused.",
-    "Complete profit/cost coverage, physical quantities/valuation, production cold-read under2s and actual combined SAR15000 delivery protection remain unproven; R2/R4/R6 inputs and all ad/worker/memory activation remain separate."
+    "Main advanced to3af/#2662 during original Source55/#2663 CI. Preserve that historical original CI; agree stable Main window and compose a new current Source before candidate/B/B-CI/Host/approval.",
+    "Nabil publishing5833 was alerted to new Main3af before Root Host work; exact current owner/window reconciliation is pending. Qoyod original handoff and native assignment acceptance remain pending; no Root lease/Host action.",
+    "23 inventory valuation rows remain financially_pending; budget completeness and whole finance-profit acceptance remain unproved. Preserve original qualified reads and R246 followups; no estimated cost promotion or worker/ad activation."
   ],
-  "next_safe_action": "Complete independent actual-object review of55aaf44, then normal new-branch push and Draft PR for first original literal Source CI. Nabil owns current shared /app publish5833; no Root Host/lease work. Preserve all successful f166/134/Meta originals. After Source CI, freeze new governed candidate and intent-only B; require B CI, available inactive shared Host rehearsal and separate exact-version owner publication approval. Financial window up to90min starts only after Nabil verified/inactive/native assignment acceptance and Qoyod handoff.",
+  "next_safe_action": "Preserve first original Source55 CI on5833 without rerun/cancel or acceptance transfer. Main advanced through stock2662 to3af during the run; reconcile ownership and stable Main/Host window with authorized chats, then compose a new Source retaining the stock delta and current intent and collect its own CI/candidate/B/B-CI. Root has alerted Nabil/ERP/shipping and touches no shared Host/lease. Keep Meta native CI preparation and R246 independent; separate version-specific owner publication approval remains required.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2607",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "98d7bfc2f300619d0a0b743f4ac3f769f0694ae5",
@@ -307,7 +306,7 @@
     "v5_release_readiness": "BLOCKED WIP lineage contains inherited intent merge; final source A requires a clean reviewed lineage from current production with task delta excluding inherited intent",
     "dashboard_runtime_gate": "FAILURE historical JSON metadata mismatch; baseline under independent verification; no golden update or gate waiver"
   },
-  "current_checkpoint": "PHASE1_SOURCE55_COMPOSED_ON_ACTUAL5833_NABIL_PUBLISHING_FINANCIAL_CI_PENDING",
+  "current_checkpoint": "SOURCE55_CI_HISTORICAL_MAIN_ADVANCED_2662_RECONCILIATION_PENDING",
   "production_git_update_observed": {
     "head": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
     "preserve_changes": [
@@ -2385,10 +2384,9 @@
     }
   },
   "current_blockers": [
-    "Financialf166 first30CI complete with scoped original and independent evidence. Final release awaits original2657 inactive/preparation2659/Qoyod handoff and then actual production-parent recomposition/own evidence/approval.",
-    "Actual budget monitor incomplete across19accounts (3complete); one real500/501catalogue gap already fixed/testedR2, other hourly/native-budget gaps under statictriage. Inventory23costs unproven; fullfinancial/valuation/hardcap/workeractivation not accepted.",
-    "No current-base financial B, Host/native rehearsal, original live guard result or owner publication approval. Old approvals and the historical e738 candidate cannot be reused.",
-    "Complete profit/cost coverage, physical quantities/valuation, production cold-read under2s and actual combined SAR15000 delivery protection remain unproven; R2/R4/R6 inputs and all ad/worker/memory activation remain separate."
+    "Main advanced to3af/#2662 during original Source55/#2663 CI. Preserve that historical original CI; agree stable Main window and compose a new current Source before candidate/B/B-CI/Host/approval.",
+    "Nabil publishing5833 was alerted to new Main3af before Root Host work; exact current owner/window reconciliation is pending. Qoyod original handoff and native assignment acceptance remain pending; no Root lease/Host action.",
+    "23 inventory valuation rows remain financially_pending; budget completeness and whole finance-profit acceptance remain unproved. Preserve original qualified reads and R246 followups; no estimated cost promotion or worker/ad activation."
   ],
   "R6_current_independent_work": {
     "document": "R6-FINANCE-PROVENANCE-COMPONENT.json",
@@ -9814,9 +9812,9 @@
     "independent_actual_peer_sha256": "e5f1f668b234df63dc1a51c0ac58fe6938c0cde99ab20f34fe35e09be3040ff7",
     "actual_acceptance": "CURRENT-B3B593-RELEASE/MAIN-STAGING/COLD-RELOCATION-INPUTS/RELOCATION-ACTUAL-ACCEPTANCE-01.json"
   },
-  "state": "PHASE1_SOURCE55_COMPOSED_ON_ACTUAL5833_NABIL_PUBLISHING_FINANCIAL_CI_PENDING",
+  "state": "SOURCE55_CI_HISTORICAL_MAIN_ADVANCED_2662_RECONCILIATION_PENDING",
   "current_production_baseline": {
-    "observed_Git_head": "5833fe673de4bb2f9c1fffe4e81664650e424f7e",
+    "observed_Git_head": "3af65660a1fa9bc661d9b30ac461675c730c4de5",
     "financial_source_base": "8657995ec31d4a88ffa5ecc6c1547c5a2611be5d",
     "live_current_guard_read_by_Root": false
   },
@@ -9832,7 +9830,7 @@
     "publication_authority": false,
     "CI_state": "30_ORIGINAL_WORKFLOW_SUCCESS_QUALIFIED"
   },
-  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-49.json",
+  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-50.json",
   "pinned_J6_static_input_acceptance": "FINANCIAL-RECONCILIATION/J6-INPUT-ACCEPTANCE-01.json",
   "historical_current_checkpoint_before_f166_success": "QUALIFIED_CURRENT_B_NATIVE_REHEARSAL_ACCEPTED_OWNER_PUBLICATION_APPROVAL_PENDING",
   "current_followups_source": {
@@ -9947,290 +9945,39 @@
   },
   "current_financial_phase1": {
     "source_A": "55aaf44af1e1654fc2c6d027bbc0b9b7c34aaedc",
-    "source_tree": "4387da0d4e3b2b99b0cd8f502a24b4e7a7dcfce1",
-    "source_backend_tree": "e079037fee3292c3dc1d58d4617c3e242e442f17",
+    "tree": "4387da0d4e3b2b99b0cd8f502a24b4e7a7dcfce1",
+    "backend": "e079037fee3292c3dc1d58d4617c3e242e442f17",
     "sole_parent": "5833fe673de4bb2f9c1fffe4e81664650e424f7e",
-    "base_tree": "31bcf8820f898da497c19f903c4ad83508238734",
-    "base_ordered_parents": [
-      "8657995ec31d4a88ffa5ecc6c1547c5a2611be5d",
-      "85903976294d319d227a9eafc2c80515113f3744"
-    ],
     "branch": "codex/amasi-finance-release-5833-20261230",
-    "whole_tree_records": 7729,
+    "Draft_PR": 2663,
+    "normal_push_ref_readback": true,
     "changed_paths": 13,
-    "added_paths": 2,
-    "modified_paths": 11,
-    "other_current_records_exact": 7716,
-    "source_inputs": [
-      {
-        "path": ".github/workflows/g47-focused-integration.yml",
-        "base_record": [
-          "100644",
-          "blob",
-          "59a63a978ec9f4444706e28363bda46179d04029"
-        ],
-        "record": [
-          "100644",
-          "blob",
-          "dcde0929bb5c55d08f348264cdaa4218e4f3f594"
-        ],
-        "bytes": 24202,
-        "sha256": "32b00910b3daabac428949482b70033fc03cfb950ca667b20f2b047433497345",
-        "frozen_diagnostic_source": "f166a1adb13d8ae2c99cf3ce4be5342a8fe95266"
-      },
-      {
-        "path": ".github/workflows/operational-balance-web.yml",
-        "base_record": [
-          "100644",
-          "blob",
-          "31aae927970b4e8374ec2e6de076ca60ec4a7212"
-        ],
-        "record": [
-          "100644",
-          "blob",
-          "3622dd882f99624058881e17c3347890e8be9afe"
-        ],
-        "bytes": 47229,
-        "sha256": "df90222c5c6fa057c80c7e955e1148bcae81b0d915b1ecb03e0b8611cb8bfb40",
-        "frozen_diagnostic_source": "f166a1adb13d8ae2c99cf3ce4be5342a8fe95266"
-      },
-      {
-        "path": "backend/accounting_atomic.py",
-        "base_record": [
-          "100644",
-          "blob",
-          "54e4b7476d265071677fc90729decbcbd65c6a24"
-        ],
-        "record": [
-          "100644",
-          "blob",
-          "7baff8a48138fe8567e001179388ec48403241a4"
-        ],
-        "bytes": 7362,
-        "sha256": "899459a6553e2bc26547b8de8c1009197f37f8bb50f15714b03f7c47d741c389",
-        "frozen_diagnostic_source": "f166a1adb13d8ae2c99cf3ce4be5342a8fe95266"
-      },
-      {
-        "path": "backend/mezan_mcp/ai_ads_authority.py",
-        "base_record": [
-          "100644",
-          "blob",
-          "5a6d0fc635613602f9392c325c90026af4ef241b"
-        ],
-        "record": [
-          "100644",
-          "blob",
-          "c4bd713ba223c14d0a8ce8a49ae04529c879e698"
-        ],
-        "bytes": 44473,
-        "sha256": "461d43ff7de60faee138d698dc9a9a03ca129ef1b4832377ffb4cae2d9e3f929",
-        "frozen_diagnostic_source": "f166a1adb13d8ae2c99cf3ce4be5342a8fe95266"
-      },
-      {
-        "path": "backend/mezan_mcp/inventory_evidence_read.py",
-        "base_record": null,
-        "record": [
-          "100644",
-          "blob",
-          "03efe03cda2725f8483192e706df166471de3d6a"
-        ],
-        "bytes": 23793,
-        "sha256": "07ecfe09a96929623e8233ec61762cdac65e8f0c9dc1fee8669b14673220e93b",
-        "frozen_diagnostic_source": "f166a1adb13d8ae2c99cf3ce4be5342a8fe95266"
-      },
-      {
-        "path": "backend/mezan_mcp/inventory_read.py",
-        "base_record": [
-          "100644",
-          "blob",
-          "dc4e9f14a1947e6be52b99475b72c2afe95cf6db"
-        ],
-        "record": [
-          "100644",
-          "blob",
-          "696198ac890644bc71ee40d702391ac4f948e06d"
-        ],
-        "bytes": 25900,
-        "sha256": "b95d89a06e979282ef44f79af5c4e7bcce4e6010c0b528e6e20b8d7c035ef99a",
-        "frozen_diagnostic_source": "f166a1adb13d8ae2c99cf3ce4be5342a8fe95266"
-      },
-      {
-        "path": "backend/mongo_transaction_retry.py",
-        "base_record": null,
-        "record": [
-          "100644",
-          "blob",
-          "94cba8cc08bf36f1ef279a8c8ccdaad51c2ce043"
-        ],
-        "bytes": 1255,
-        "sha256": "9b43ffb300a72094a351e3ca8fca8b81243efce3a2a4586672d17bd72ba3a50a",
-        "frozen_diagnostic_source": "f166a1adb13d8ae2c99cf3ce4be5342a8fe95266"
-      },
-      {
-        "path": "backend/operational_atomic.py",
-        "base_record": [
-          "100644",
-          "blob",
-          "16fee2443373643d5338463d65258ec9f1b51bf0"
-        ],
-        "record": [
-          "100644",
-          "blob",
-          "7fe2bb51dcf9976491e8a15b7caf984d6f01db58"
-        ],
-        "bytes": 62933,
-        "sha256": "aa31113e510b36982e8f46ed9019e300f62306f6d0876e318088396a366c86ea",
-        "frozen_diagnostic_source": "f166a1adb13d8ae2c99cf3ce4be5342a8fe95266"
-      },
-      {
-        "path": "backend/tests/test_customer_return_restock.py",
-        "base_record": [
-          "100644",
-          "blob",
-          "f88fcfd6cbdf61c3484eb94e687743b39acb6adc"
-        ],
-        "record": [
-          "100644",
-          "blob",
-          "6a9305f1fd205dc4d088e41708910a168f25cc4a"
-        ],
-        "bytes": 20060,
-        "sha256": "c427627cb77f549c3c3c32328dd5928116cb3bc5d88bff6a776f4f1057b5cc2d",
-        "frozen_diagnostic_source": "f166a1adb13d8ae2c99cf3ce4be5342a8fe95266"
-      },
-      {
-        "path": "backend/tests/test_g47_operational_boundary.py",
-        "base_record": [
-          "100644",
-          "blob",
-          "16dd67e82ed8f4b752c6c7c392007ea9224e5df6"
-        ],
-        "record": [
-          "100644",
-          "blob",
-          "1a9c202edd58fb81819c72e31504bbd1f8e8d691"
-        ],
-        "bytes": 36489,
-        "sha256": "98cea113e7ac61b76c890962150c4707f151240b47f1344c8127574ec8f876d5",
-        "frozen_diagnostic_source": "f166a1adb13d8ae2c99cf3ce4be5342a8fe95266"
-      },
-      {
-        "path": "backend/tests/test_mezan_mcp_ai_ads_authority.py",
-        "base_record": [
-          "100644",
-          "blob",
-          "54a75f1e7efaea8aeefd41ddb4ede1428496657d"
-        ],
-        "record": [
-          "100644",
-          "blob",
-          "a896a5dd2d632bed9c9d6fd89188f207ca91b0fb"
-        ],
-        "bytes": 45491,
-        "sha256": "22a894aa756a878e4b1aa17e83d72fb46676940b2d65e1778b4da15d5f8a14e6",
-        "frozen_diagnostic_source": "f166a1adb13d8ae2c99cf3ce4be5342a8fe95266"
-      },
-      {
-        "path": "backend/tests/test_mezan_mcp_inventory_snapshot.py",
-        "base_record": [
-          "100644",
-          "blob",
-          "384b70ef4691086971565770ff27b7186553257e"
-        ],
-        "record": [
-          "100644",
-          "blob",
-          "fb17b0049046e049d94b90b01bb66aa678bf5b61"
-        ],
-        "bytes": 37045,
-        "sha256": "664c50cd44b14de86a4ffb9110b10cf2577097d27fe483b91cebf5e4fe811e95",
-        "frozen_diagnostic_source": "f166a1adb13d8ae2c99cf3ce4be5342a8fe95266"
-      },
-      {
-        "path": "backend/tests/test_paid_bundle_files.py",
-        "base_record": [
-          "100644",
-          "blob",
-          "5084a0fbecea0413f8d14f3f0135a2ef5f99dc8b"
-        ],
-        "record": [
-          "100644",
-          "blob",
-          "daaabe190a45792adb9b4a0b77dd7819bb1e090d"
-        ],
-        "bytes": 45319,
-        "sha256": "b33e79d93086a70d50af1305557546bf1b4eb05bc20f1d43398b7772222b8b3c",
-        "frozen_diagnostic_source": "f166a1adb13d8ae2c99cf3ce4be5342a8fe95266"
-      }
-    ],
-    "Nabil_seven_records_preserved": {
-      ".github/workflows/review-completion-resumable.yml": [
-        "100644",
-        "blob",
-        "3d197ff2c197e04092edb128dfa2f4356233b8aa"
-      ],
-      "backend/preparation_assignment_v2.py": [
-        "100644",
-        "blob",
-        "c1ab1d5c33e6afeae8050087a21644b0af6fc705"
-      ],
-      "backend/preparation_piece_line_services.py": [
-        "100644",
-        "blob",
-        "db5f62faa814c5e7af11df38c5b3a3458fb3034d"
-      ],
-      "backend/preparation_piece_operations.py": [
-        "100644",
-        "blob",
-        "343e139c7a9b777d40243f816f05f09b0508c75b"
-      ],
-      "backend/tests/test_preparation_assignment_v2.py": [
-        "100644",
-        "blob",
-        "adad2bfaa50ffa89d5d8391ff4d59651307b66cf"
-      ],
-      "backend/tests/test_preparation_freeform_service_bindings.py": [
-        "100644",
-        "blob",
-        "9eb399f21dbcc616493c17b3d023769f8edb1796"
-      ],
-      "docs/operations/PREPARATION-FREEFORM-SERVICE-RECOVERY-20261229/STATUS.json": [
-        "100644",
-        "blob",
-        "7911cc98d6f6ff396785d7bb2c554f092e2c36e4"
-      ]
-    },
-    "current_intent": [
-      "100644",
-      "blob",
-      "140b85e3f1425c95489c2643713a7487361683fc"
-    ],
-    "actual_intent_full_history_empty": true,
-    "phasing": "Finance first: exact13 paths; keep six R2/R4/R6 backend followups134 and Meta separate. No new adaptation of diagnostic overlay controllers in the financial release."
+    "added": 2,
+    "modified": 11,
+    "other_Main_records_exact": 7716,
+    "all_Nabil_records_current_status_and_intent_preserved": true
   },
   "latest_Meta_status_original_unit_result": {
-    "source_local": "babe473495e3acd9d35700af243571ed43d7ced2",
-    "source_parent": "134f9b798d861d8b1b46245e901e91e5333c777d",
-    "runtime_sha256": "9056d948549f0e6317fe1f744291f3339fb66ba1c9d9ab3fd806d69e9a5a42f7",
-    "test_sha256": "3234ccc8d0b510582704718fbcc19883fdfda3c569381d05afeecf50cb14eaa1",
-    "candidate_patch_sha256": "d24873f1ab01fda6fcd0c5ba7e1089964278aa207863dd71630a15b9647865ff",
-    "independent_static_review_sha256": "29d3a91472a5d82baa262390c261480099da7b56ed6c457b3410c3fa25f07194",
-    "actual_original03": {
-      "RED_cases": 1,
-      "RED_failure": 1,
-      "GREEN_cases": 132,
-      "GREEN_passed": 102,
-      "GREEN_skipped": 30,
-      "GREEN_failure": 0,
-      "GREEN_error": 0,
-      "GREEN_exit": 0,
-      "new_Meta_module_42_all_passed_once": true,
-      "controller_result": "Stopped at stricter zero-skip assertion; original FAILURE retained, not product failure or full GREEN. Independent original review pending.",
-      "skips": "All30 existing scheduler cases require existing loopback Google/ads-lease Mongo setting, absent from offline arm.",
-      "guards": "Original forbidden_attempts empty/profile_restored true in both arms. Windows3.13/in-memory/mocked provider only, not Linux/native/production acceptance."
+    "report_sha256": "746da7cf1c87c71f4778052216c1d065f6af055cd5409080881ac45108a9487c",
+    "RED": "One exact post-call AssertionError on old complete versus expected partial; no setup failure counted.",
+    "actual_fixed_Meta": {
+      "passed": 42,
+      "unique_once": 42,
+      "FES": [
+        0,
+        0,
+        0
+      ]
     },
-    "setup_history": "01 evidence-local temp binding omitted ->outside_write before backend/pytest;02 backend/tests fixture PYTHONPATH omitted ->ModuleNotFoundError not product RED;03 bound original declared settings, no source/test/worker/guard change.",
-    "independent_original_review_pending": true,
-    "activation_or_provider_write": false
+    "legacy_scheduler_v2": {
+      "passed": 60,
+      "skipped": 30,
+      "failure_error": [
+        0,
+        0
+      ]
+    },
+    "scope": "Original controller refuses because strict zero-skip condition not met; refusal/FAILURE retained. No full GREEN or Linux/native acceptance. All30 skip identities/fixture guards documented; per-phase source/profile/stream binding qualified, no original immediate post-test whole-tree receipt or top-controller OS exit in packet.",
+    "next": "Reuse existing ads-auto-sync-5min-v2 workflow with exact owned branch push and separate root-cwd Meta selector; prepare/review minimal CI-only successor before any new native execution. Existing tests and zero-skip rule unchanged."
   }
 }

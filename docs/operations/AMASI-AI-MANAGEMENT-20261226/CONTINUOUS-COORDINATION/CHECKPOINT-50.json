@@ -1,0 +1,269 @@
+{
+  "state": "SOURCE55_CI_HISTORICAL_MAIN_ADVANCED_2662_RECONCILIATION_PENDING",
+  "recorded_utc": "2026-12-30T00:42:18.750766+00:00",
+  "parent_Root_checkpoint": "75b90dd746ceb6efff2a0e875d857de550e5e33f",
+  "fresh_production_origin": "3af65660a1fa9bc661d9b30ac461675c730c4de5",
+  "new_Main_since_Source55": {
+    "merge": "3af65660a1fa9bc661d9b30ac461675c730c4de5",
+    "parent": "5833fe673de4bb2f9c1fffe4e81664650e424f7e",
+    "PR": 2662,
+    "tree": "fe92c987049c8e35c70e171a097c5c8e681363ba",
+    "paths": [
+      "backend/stock_order_files.py",
+      "backend/tests/test_stock_order_files.py",
+      "release/release-intent-v5.json"
+    ],
+    "historical_Source_CI_not_current_Main_acceptance": true
+  },
+  "financial_source": {
+    "source_A": "55aaf44af1e1654fc2c6d027bbc0b9b7c34aaedc",
+    "tree": "4387da0d4e3b2b99b0cd8f502a24b4e7a7dcfce1",
+    "backend": "e079037fee3292c3dc1d58d4617c3e242e442f17",
+    "sole_parent": "5833fe673de4bb2f9c1fffe4e81664650e424f7e",
+    "branch": "codex/amasi-finance-release-5833-20261230",
+    "Draft_PR": 2663,
+    "normal_push_ref_readback": true,
+    "changed_paths": 13,
+    "added": 2,
+    "modified": 11,
+    "other_Main_records_exact": 7716,
+    "all_Nabil_records_current_status_and_intent_preserved": true
+  },
+  "reviews": {
+    "actual_object": {
+      "report_relative_D_path": "FINANCE_5833_PHASE1_OBJECT_REVIEW_20261230/metadata_capture_ff/REPORT-01.json",
+      "sha256": "d39d057f9bc8683182c9b9442914cd39af7f5fc0690ac3e34c6c5e14e54b1b3f"
+    },
+    "integration_binding": {
+      "report_relative_D_path": "FINANCE_5833_PHASE1_STATIC_REVIEW_20261230/r11_port_after_guard/REPORT-01.json",
+      "sha256": "807327a7fa638d00868afafdfc42382e4c5ba094136bd461ba5fa8bdf82a914c"
+    },
+    "Meta_original03": {
+      "report_relative_D_path": "META_HOURLY_LOCAL_ORIGINAL_REVIEW_20261230/shared_memory/REPORT-ORIGINAL-03-01.json",
+      "sha256": "746da7cf1c87c71f4778052216c1d065f6af055cd5409080881ac45108a9487c"
+    }
+  },
+  "review_qualification": "Root read full reports. Actual-object/model and composition binding are qualified; prior code authorship disclosed. Previous nonauthor f166 semantic reviews remain historical and no old execution/candidate is relabelled as Source55.",
+  "original_CI_first_snapshot": {
+    "API_original_sha256": "bfdd24b6556efc6858288c28fecb265831ac9249d8d6f9c534a9b3a40d899ce1",
+    "PR_original_sha256": "75903faeb4e953ebf2d732a19fd2fad5c220958e020363a44c8c52afd1800894",
+    "registered_workflows_observed": 23,
+    "expected_terminal_count_not_assumed": true,
+    "runs": [
+      {
+        "id": 52646956264,
+        "name": "WhatsApp product commercial facts offline",
+        "status": "in_progress",
+        "conclusion": null,
+        "attempt": 1
+      },
+      {
+        "id": 52646956369,
+        "name": "MZ2 Accounting Module",
+        "status": "queued",
+        "conclusion": null,
+        "attempt": 1
+      },
+      {
+        "id": 52646956274,
+        "name": "Snapchat Settings Management V2",
+        "status": "queued",
+        "conclusion": null,
+        "attempt": 1
+      },
+      {
+        "id": 52646956376,
+        "name": "Mezan Release Readiness",
+        "status": "queued",
+        "conclusion": null,
+        "attempt": 1
+      },
+      {
+        "id": 52646956383,
+        "name": "Snapchat MCP native management",
+        "status": "queued",
+        "conclusion": null,
+        "attempt": 1
+      },
+      {
+        "id": 52646956418,
+        "name": "Security Gate",
+        "status": "queued",
+        "conclusion": null,
+        "attempt": 1
+      },
+      {
+        "id": 52646956368,
+        "name": "MZ2 Track F native shipping",
+        "status": "queued",
+        "conclusion": null,
+        "attempt": 1
+      },
+      {
+        "id": 52646956255,
+        "name": "MZ2 Employee Salary and Password",
+        "status": "in_progress",
+        "conclusion": null,
+        "attempt": 1
+      },
+      {
+        "id": 52646956310,
+        "name": "Review Completion Resumable",
+        "status": "queued",
+        "conclusion": null,
+        "attempt": 1
+      },
+      {
+        "id": 52646956234,
+        "name": "Operational Balance Web",
+        "status": "queued",
+        "conclusion": null,
+        "attempt": 1
+      },
+      {
+        "id": 52646956235,
+        "name": "Qoyod Payment Freshness",
+        "status": "queued",
+        "conclusion": null,
+        "attempt": 1
+      },
+      {
+        "id": 52646956259,
+        "name": "MZ2 Track G SSOT contracts",
+        "status": "queued",
+        "conclusion": null,
+        "attempt": 1
+      },
+      {
+        "id": 52646956296,
+        "name": "Mezan MCP Gateway security tests",
+        "status": "queued",
+        "conclusion": null,
+        "attempt": 1
+      },
+      {
+        "id": 52646956201,
+        "name": "Warehouse Cabinet Archive",
+        "status": "in_progress",
+        "conclusion": null,
+        "attempt": 1
+      },
+      {
+        "id": 52646956061,
+        "name": "G47 Focused Integration",
+        "status": "queued",
+        "conclusion": null,
+        "attempt": 1
+      },
+      {
+        "id": 52646956120,
+        "name": "Snapchat Direct Active Publication",
+        "status": "queued",
+        "conclusion": null,
+        "attempt": 1
+      },
+      {
+        "id": 52646956084,
+        "name": "MZ2 A+B source integration",
+        "status": "queued",
+        "conclusion": null,
+        "attempt": 1
+      },
+      {
+        "id": 52646956114,
+        "name": "CodeQL",
+        "status": "in_progress",
+        "conclusion": null,
+        "attempt": 1
+      },
+      {
+        "id": 52646956050,
+        "name": "Shipping Print Boundary",
+        "status": "in_progress",
+        "conclusion": null,
+        "attempt": 1
+      },
+      {
+        "id": 52646956039,
+        "name": "Store Delivery V1",
+        "status": "in_progress",
+        "conclusion": null,
+        "attempt": 1
+      },
+      {
+        "id": 52646956021,
+        "name": "Salla durable ingress and daily refresh",
+        "status": "in_progress",
+        "conclusion": null,
+        "attempt": 1
+      },
+      {
+        "id": 52646956083,
+        "name": "AMASI AI management contracts",
+        "status": "in_progress",
+        "conclusion": null,
+        "attempt": 1
+      },
+      {
+        "id": 52646956023,
+        "name": "Operational Stock Eligibility",
+        "status": "in_progress",
+        "conclusion": null,
+        "attempt": 1
+      }
+    ],
+    "source_readiness": 52646956376,
+    "G47": 52646956061,
+    "operational_balance": 52646956234,
+    "AMASI_AI_contracts": 52646956083,
+    "collector": "r11_port_after_guard: original API/artifact/log GET only, owned D storage. No rerun, dispatch, cancellation or Source/SDK/Host execution."
+  },
+  "Meta_independent_original_result": {
+    "report_sha256": "746da7cf1c87c71f4778052216c1d065f6af055cd5409080881ac45108a9487c",
+    "RED": "One exact post-call AssertionError on old complete versus expected partial; no setup failure counted.",
+    "actual_fixed_Meta": {
+      "passed": 42,
+      "unique_once": 42,
+      "FES": [
+        0,
+        0,
+        0
+      ]
+    },
+    "legacy_scheduler_v2": {
+      "passed": 60,
+      "skipped": 30,
+      "failure_error": [
+        0,
+        0
+      ]
+    },
+    "scope": "Original controller refuses because strict zero-skip condition not met; refusal/FAILURE retained. No full GREEN or Linux/native acceptance. All30 skip identities/fixture guards documented; per-phase source/profile/stream binding qualified, no original immediate post-test whole-tree receipt or top-controller OS exit in packet.",
+    "next": "Reuse existing ads-auto-sync-5min-v2 workflow with exact owned branch push and separate root-cwd Meta selector; prepare/review minimal CI-only successor before any new native execution. Existing tests and zero-skip rule unchanged."
+  },
+  "coordination": {
+    "authorized_chats": 4,
+    "Nabil_latest": "Owner reported Host storage exhaustion while preserving build outputs/evidence; stopped before /app update and lease, handling own temporary dependencies. Root did not clean Host or intervene.",
+    "ERP_shipping": "Notified actual5833 publication and unchanged agreed window. No Root window transfer to Draft2661; requested coordination before competing Main/Host/publish changes. ERP continues read-only pilot original export.",
+    "Qoyod": "Last wait still interrupted/idle; no human cancellation override or business mutation. Original handoff unresolved.",
+    "Main_change_alert": "Actual new3af parents/tree/three paths sent to Nabil, ERP and shipping; no claim of transferred release authority.",
+    "financial_window_started": false,
+    "Root_Host_access_or_guard_action": false
+  },
+  "continuity": {
+    "Root49": "75b90dd746ceb6efff2a0e875d857de550e5e33f",
+    "record_sha256": "c1127862f6c015d6d183585bcbf913e2ca189f51e764974d2c6d4b1b67a24004",
+    "record_Git_blob": "92f9ff0db2abc5ae0bbefc21ab0682017093f2cd",
+    "ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8204812877",
+    "remote_body_blob_and_exact_ledger_readbacks": true
+  },
+  "storage_qualification": "Node evidence writer unavailable (kernel-assets path error); first API and PR originals preserved through ordinary file patch tool and parsed/hashed. An earlier over-limit Node request did not execute. No cache/host/source cleanup or workaround modifying application state.",
+  "prior_checkpoint50_refusal": "Original CHECKPOINT-50.py caught fresh Main change before any doc/index/ref write; its five original command streams are retained separately. This continuation records the new observed Main without relaxing any release/source gate.",
+  "B_or_new_intent": null,
+  "Source_terminal_CI_acceptance": false,
+  "Host_rehearsal": false,
+  "publication_authority": false,
+  "Root_Main_lease_merge_publish_business_write": false,
+  "production_changed_by_Root": false,
+  "next_safe_action": "Preserve first original Source55 CI on5833 without rerun/cancel or acceptance transfer. Main advanced through stock2662 to3af during the run; reconcile ownership and stable Main/Host window with authorized chats, then compose a new Source retaining the stock delta and current intent and collect its own CI/candidate/B/B-CI. Root has alerted Nabil/ERP/shipping and touches no shared Host/lease. Keep Meta native CI preparation and R246 independent; separate version-specific owner publication approval remains required."
+}
