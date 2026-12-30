@@ -1,5 +1,39 @@
 # Qoyod prelookup recovery — operational handoff
 
+## Fresh reconciliation SUCCEEDED; re-preview current candidates
+
+The ONE native refresh published a genuinely NEW successful generation at
+2026-12-30T15:01:03.242619UTC: running=false, last_error=null, snapshot_available
+and rows_complete true. Sync fetched15525, updated15331, row_errors0,155 batches,
+finished15:00:42.378708UTC. Retained old606 is superseded: current unsent615
+includes285COD and330known non-COD methods, not330 proven current fully-paid.
+Current categories among330: interruptions265, HTTP35, manualunknown10,
+Salla-refresh12, total mismatch5, ordinary3. The ordinary3 still have prior
+needs_review jobs and must not be resubmitted.
+
+Published unsent view is complete: counts_complete=true, truncated=false,
+scan_truncated=false, duplicate reference count0, invoice_presence.complete=true.
+Presence began14:47:23.246516UTC, expires15:02:23.246516UTC; only its explicit24h
+REVIEW-SELECTION grace remains usable after expiry, never cached absence proof.
+Every admitted reference worker must still obtain fresh live payment/accounting
+and Qoyod reference proof. Re-preview the NEW generation before admitting any
+next order. No jobs have been admitted after the one succeeded canary.
+
+Automatic cycle finished15:00:09.884UTC, idle/complete, next_due17:00:09.884UTC.
+Its observed sent_count1 is independent and NOT counted as our manual result.
+Original #2667 verify/three probes and inactive remain completed evidence; no
+successful verify or deployment has been repeated. Native project history was
+re-read15:10UTC and has no newer deployment start after17:16Riyadh/platform5f7868c.
+
+Code-server tabs closed and new Code navigation timed out; the Mezan owner UI
+was restored in a fresh task-owned tab. Preserve all foreign/unsaved Code tabs;
+do not claim their terminals. No /app change, new build, lease or publish is
+needed to use the already-verified financial routes. V5 requires a fresh status
+before /app changes/rehearsal and inactive after verify, both already satisfied;
+it does not require repeating successful verify before each new financial job.
+Check current live release identity and native deployment state, re-preview,
+record the next admitted job window and continue through the native owner path.
+
 ## ONE full reconciliation refresh now RUNNING; no new admissions
 
 Fresh original status was inactive14:47:01.338515UTC. Owner-bound reference
