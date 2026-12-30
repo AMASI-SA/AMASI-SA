@@ -1,0 +1,155 @@
+{
+  "state": "CURRENT_NATIVE_FIRST_FAILURE_PRESERVED_REVIEWED_TEST_SUCCESSOR_AND_GOOGLE_READY_FOR_SEPARATE_FIRST_CI",
+  "recorded_utc": "2026-12-30T12:41:45.933388+00:00",
+  "parent_Root_checkpoint": "95972d390143cc255a2a03d0d78d52d84c4a9fd3",
+  "fresh_production_origin": "3af65660a1fa9bc661d9b30ac461675c730c4de5",
+  "financial_release": {
+    "PR": 2664,
+    "Draft_unmerged": true,
+    "Source_A": "12a27ff828a1a18f807b3543d8f7135409ae1182",
+    "B": "039ded9c74c3256708c93bb2397aef7e2cea0659",
+    "original_B_CI_and_package_reviews": "Complete as checkpoint55; unchanged, not affected by independent WIP failure.",
+    "actual_Code_rehearsal": "NOT_RUN",
+    "full_window_started": false,
+    "publication_authority": false
+  },
+  "first_current_diagnostic": {
+    "head": "0fcda82476bb56234a1dc26a91b2ae9a1ebd0aa7",
+    "run": 52745184414,
+    "attempt": 1,
+    "event": "push",
+    "job": 163248040632,
+    "conclusion": "failure",
+    "original_main_XML": {
+      "parents": 1506,
+      "passed": 1503,
+      "failures": 3,
+      "errors": 0,
+      "skips": 0
+    },
+    "actual_reference_subset": {
+      "R2_marketing": 69,
+      "R4_total": 142,
+      "R2_Mongo_nested_in69": 4,
+      "R4_fixture_map_nested_in142": 61,
+      "observed_once_pass": 211,
+      "later_R6_matrix_Meta_not_run": 114,
+      "identity_gate": "SKIPPED"
+    },
+    "no_global_overlapping_total": true,
+    "failures": "Two native Snap controls assert audit query limit501 but actual20001 after returned500 passed. Their insertion501 and later assertions were not reached. HTTP first budget tool requires old500 capacity gap at501; later tools/assertions not accepted. All original failures remain retained.",
+    "independent_diagnosis": "Reviewed R2 deliberately lifts only transactional DecisionDatabase Snap catalogue scan under unchanged shared20k/16MiB/15s. Meta/raw/nontransaction callers retain500. No product/paging bug demonstrated; public list100 and complete=false remain separate from source records read.",
+    "custody": "Original log70531B SHAe89f6c4090a54ea7e2e5f9cff339109bd7609316fee7fd4583a4db6dec13a01b; ZIP29299B SHA505852afd4678439c2a8f8818555b02d2bace2dd3cd1e7123c25122e0847abf7; XML266130B SHAa7d450b2b0fe96ecd368aec662f6c19fa84442f9cc4624207971dcd3a6ed9017. Firstfile_ref403 retained; one canonical authorizedghGET obtained exact original.31CRC/30hash. Private originalsDonly.",
+    "later_phase_provider_mutation_counters": "ABSENT because steps skipped; no zero claim",
+    "cleanup": "Original Docker stop step16 success only; no global live process/DB absence proof."
+  },
+  "native_test_successor": {
+    "head": "11f3cc9837701449a90cc52da89af252062fed53",
+    "sole_parent": "0fcda82476bb56234a1dc26a91b2ae9a1ebd0aa7",
+    "tree": "b0c5953ee9cf66d8cb2bba07356f0faa424490cf",
+    "backend": "e90ed10beb09f6d9f3238cac054a587bcf0ad834",
+    "branch": "codex/amasi-ai-current-native-ci-20261230",
+    "changed_paths": 2,
+    "whole_records": 7731,
+    "other_parent_records_exact": 7729,
+    "runtime_changes": 0,
+    "eight_frozen_inputs_unchanged": true,
+    "intent_unchanged": true,
+    "peer_static_pass": true,
+    "new_case": "Real20001syntheticrows plus7excluded,503shared capacity and cursor-close observation; all original spending/privacy/unknown/scope guards retained. NOT_RUN.",
+    "workflow": "One literal push path only; all jobs/selectors/pins unchanged.",
+    "pushed": false,
+    "CI_started": false,
+    "actual_object_independent_review": "Pending separate receipt at checkpoint time"
+  },
+  "Google_diagnostic": {
+    "head": "d582f38080da135bdfb82f631cd3231147307532",
+    "sole_parent": "039ded9c74c3256708c93bb2397aef7e2cea0659",
+    "tree": "4d7fb34111787149a319cef2965c40ba41a08d5b",
+    "backend": "1b2ed1087dcec819d97df0454e143a4bb7df0f6f",
+    "branch": "codex/amasi-google-budget-unknown-ci-20261230",
+    "changed_paths": 14,
+    "whole_records": 7729,
+    "other_B_records_exact": 7715,
+    "code03": "13 reviewed code/test paths; final successor changes only one UI test relative02. F01 getter/history proof and F02 DOM ordering statically closed.",
+    "CI02": "One existing workflow; old three push branches and65backend/35frontend selectors preserved; original JSON/XML/log capture added.",
+    "actual_object_review": "PASS for14body bindings and full tree",
+    "inherited_intent_unchanged": true,
+    "inherited_intent_describes_diagnostic_changes": false,
+    "pushed": false,
+    "CI_started": false,
+    "PR_or_release": false
+  },
+  "current_ChatGPT_readonly_smoke": {
+    "release_Source": "9980e98112836d3e16416ae21b08d0e78581fbb7",
+    "RG": "rg5-ffc0172029acf1e5a061115b8398b37c33dc27f7b027c814e338cbcb829ce05a",
+    "finance_manifest_revision": 19085,
+    "financial_coverage_complete": false,
+    "inventory_snapshot": "Complete fresh observation23records/23unknown_costs; not financial valuation.",
+    "finance_balance_status_revision": 19086,
+    "current_for_revision": true,
+    "update_state": "ready",
+    "data_complete": false,
+    "native_charge_export": "blocked/native_charge_export_fee_work_capacity; recovery0/3, retryAfternull",
+    "no_business_or_cache_refresh_triggered": true
+  },
+  "fee_capacity_next": {
+    "seven_source_bodies_B_vs_current_equal": true,
+    "live_failing_subbranch": "UNPROVED from status: movement/return shape/100k or feeNumbers*rawEngineIssues>1m; report19734issues not proven rawEngineIssues count.",
+    "guard": "Intentional before helper/pages; permanent blocked means no demand recovery admission. Paging is not a fix for preflight.",
+    "implementation_authorized_private_only": "Invocation-local exact refund-alias issue index and accurate bounded work accounting at unchanged1m, preserving malformed fallback, actual provider-call count, all fee/reducer/proof/CPU/page/binding rules. Reuse parity/negative tests, then independent review and first separate CI; no implementation accepted yet.",
+    "no_limit_bump_or_cost_liability_promotion": true
+  },
+  "coordination": {
+    "authorized_chat_count": 5,
+    "latest_inventory_owner": "New human request to fix/publish two orders observed. Root asked exact batch/A/B/window before shared changes and notified Nabil; no new release identity/window received yet.",
+    "Nabil": "Assignment of309296347 still active at last read; retains agreed priority. Asked updated Code access with handoff after his task.",
+    "shipping_and_ERP": "Shipping confirms operational-source responsibility; ERP owns13-evidence export, hidden input untouched. No new permissions, API or duplicated export.",
+    "Qoyod": "Stopped original business task remains stopped.",
+    "Code_browser_observation": "Fresh Chrome project opened and file tree loaded; original VSCode link startedIDE then displayed The editor failed to load after one reload. CSP-filtered dev log query empty, no cause inferred. Error/project temporary tabs closed. No terminal, clipboard, guard or shared-file change.",
+    "current2662_literal_UI_gate": "Newer Deployment finished visible; explicit Deployment Succeeded/owner waiver not retrieved here.",
+    "Root_fresh_original_guard_status": false,
+    "financial_window_started": false
+  },
+  "reports": {
+    "original0fc_failure": {
+      "D_relative_path": "R246_META_CURRENT_0FCD_FIRST_CI_20261230/metadata_capture_ff/REPORT-01.json",
+      "sha256": "e99ac89393c3951d00b9a91962e2723dfd63f8300e4f193053a70de243093d1f",
+      "raw": "PRIVATE_D_ONLY"
+    },
+    "capacity_test_successor_peer": {
+      "D_relative_path": "R246_CURRENT_CAPACITY_TEST_STATIC_REVIEW_20261230/r11_port_after_guard/REPORT-01.json",
+      "sha256": "2b94c9fd0b989f7243ce2040995cce6e9c7eb2dad9d9be24b169c7579e6f2386",
+      "raw": "PRIVATE_D_ONLY"
+    },
+    "Google03_code_peer": {
+      "D_relative_path": "GOOGLE_UNKNOWN_MODE_STATIC_REVIEW_20261230/r11_port_after_guard/SUCCESSOR-03/REPORT-03.json",
+      "sha256": "db85a5ffe02808fb63da850b893cdfa39c70d179b29cbbc0691c1abb0accb0ac",
+      "raw": "PRIVATE_D_ONLY"
+    },
+    "Google_CI02_peer": {
+      "D_relative_path": "GOOGLE_UNKNOWN_MODE_CI_STATIC_REVIEW_20261230/r11_port_after_guard/SUCCESSOR-02/REPORT-02.json",
+      "sha256": "94bab8f3f0f4fa9f6cf1c4afbd7c72a863606cfbaee00e9fd60039037a6f2b15",
+      "raw": "PRIVATE_D_ONLY"
+    },
+    "Google_actual_d582_peer": {
+      "D_relative_path": "GOOGLE_UNKNOWN_MODE_STATIC_REVIEW_20261230/r11_port_after_guard/ACTUAL-D582-01/REPORT-01.json",
+      "sha256": "8702e925800697939e89f8ea63d69363e68117e555bd574d577bf087c2fa26ac",
+      "raw": "PRIVATE_D_ONLY"
+    },
+    "fee_capacity_diagnosis": {
+      "D_relative_path": "NATIVE_CHARGE_FEE_WORK_CAPACITY_DIAGNOSIS_20261230/shared_memory/REPORT-01.json",
+      "sha256": "0bd9a838c467e06282c6232c353be045f999d1587f5c1b8f6114e0eb10912ae5",
+      "raw": "PRIVATE_D_ONLY"
+    }
+  },
+  "previous55": {
+    "HEAD": "95972d390143cc255a2a03d0d78d52d84c4a9fd3",
+    "record_sha256": "9f92f723f3c68a2e24417abded5132dbfb2290d266791f1eefab7288dbf91ab3",
+    "ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8220087454",
+    "exact_remote_record_and_ledger_readback": true
+  },
+  "production_changed_by_Root": false,
+  "Root_Main_Host_lease_publish_or_business_write": false,
+  "next_safe_action": "Normally push reviewed Google d582 diagnostic branch and native test-only11f successor after exact-object binding, collect first original runs without rerunning0fc. Keep financial B039 frozen/Draft; actual Emergent rehearsal and exact owner publication approval still absent. Coordinate pending inventory batch and Nabil acceptance before shared window. Continue narrow fee-index candidate review without raising any guard or claiming live subbranch causality."
+}
