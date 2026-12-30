@@ -620,7 +620,8 @@ def test_opaque_cursor_chain_rejects_a_missing_batch_without_leaking_tokens():
         # final response as a real retry would do.
         await net.observe(Response(three, None))
     asyncio.run(collect())
-    assert net.terminal(3)
+    # The fixture repeats one product on all pages; normalized DOM has one ID.
+    assert net.terminal(1)
     assert net.ordered_response_ids() == ["1", "1", "1"]
     assert "secret-one" not in json.dumps(net.responses)
     assert "secret-two" not in json.dumps(net.responses)

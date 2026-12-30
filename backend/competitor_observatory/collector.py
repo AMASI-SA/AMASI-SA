@@ -303,6 +303,23 @@ class NetworkEvidence:
                     return False
             if not visited or len(visited) != len(linked):
                 return False
+            chain_rows = [linked[key] for key in visited]
+            # A terminal response can precede the last DOM append. Account for
+            # every received page after linking/deduplicating requests, including
+            # native lists which do not opt into the stricter order ledger.
+            if all(isinstance(row.get("product_ids"), list)
+                   and len(row["product_ids"]) == row.get("count")
+                   and all(isinstance(pid, str) and re.fullmatch(r"[A-Za-z0-9_-]{1,150}", pid)
+                           for pid in row["product_ids"]) for row in chain_rows):
+                expected_count = len({pid for row in chain_rows for pid in row["product_ids"]})
+            elif all(type(row.get("count")) is int and row["count"] >= 0 for row in chain_rows):
+                # Without API identities a deduplication cannot be proved. Raw
+                # page counts are a conservative fallback, never invented IDs.
+                expected_count = sum(row["count"] for row in chain_rows)
+            else:
+                expected_count = None
+            if expected_count is not None and expected_count != count:
+                return False
         return True
 
     def terminal(self, count: int) -> bool:

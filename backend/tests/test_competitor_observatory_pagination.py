@@ -102,3 +102,29 @@ def test_empty_cursor_cannot_hide_a_known_next_link():
         result = await collect_loaded_page(page, PROFILE, network, clock=page.clock)
         assert result["complete"] and len(result["products"]) == 35
     asyncio.run(scenario())
+
+
+@pytest.mark.parametrize("protocol", ["cursor", "links"])
+@pytest.mark.parametrize("api_ids_available", [True, False])
+@pytest.mark.parametrize("delayed_dom", [True, False])
+def test_terminal_api_cannot_finish_before_its_last_dom_cards(protocol, api_ids_available, delayed_dom):
+    async def scenario():
+        network = NetworkEvidence()
+        first = Response(FIRST, range(1, 21), protocol, SECOND)
+        last = Response(SECOND, range(21, 36), protocol, None)
+        if not api_ids_available:
+            first.payload["data"] = [{} for _ in range(20)]
+            last.payload["data"] = [{} for _ in range(15)]
+        await network.observe(first)
+        await network.observe(last)
+        assert not network.consistent(20)
+        page = EarlyTerminalPage(network, protocol, delayed_dom)
+        result = await collect_loaded_page(page, PROFILE, network, clock=page.clock)
+        assert result["sort_verified"]
+        if delayed_dom:
+            assert result["complete"] and result["evidence"]["exhausted"] and page.polls >= 4
+            assert [p["product_id"] for p in result["products"]] == [str(i) for i in range(1, 36)]
+        else:
+            assert not result["complete"] and not result["evidence"]["exhausted"]
+            assert len(result["products"]) == 20
+    asyncio.run(scenario())

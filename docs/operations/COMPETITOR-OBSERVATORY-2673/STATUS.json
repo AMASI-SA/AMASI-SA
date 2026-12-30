@@ -4,9 +4,9 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/competitor-observatory-2673",
   "base_sha": "b3a5442b1bd5c7b1804ec22ac197799713f613d9",
-  "previous_checkpoint_sha": "95f83fde190a31b21c543b0c73c5cb2975fda5f4",
+  "previous_checkpoint_sha": "6c6220f0c4226cdfcb028f2994560028dbc79e1f",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2674",
-  "state": "base_synchronized_fresh_ci_and_final_private_acceptance_pending",
+  "state": "native_dom_tail_guard_verified_final_refresh_and_ci_pending",
   "completed": [
     "Arabic responsive workspace and isolated browser page grants",
     "Safe public collectors and complete-snapshot qualification",
@@ -16,39 +16,31 @@
     "Excel and font-embedded Arabic PDF exports",
     "External browser preview subprocess and configuration failure isolation",
     "Opt-in bounded DOM retention with exact API/DOM order and category/sort binding",
-    "Known-next chain guard prevents premature DOM terminal acceptance"
+    "Known-next page chains and received-page/DOM-count guards prevent premature terminal acceptance"
   ],
   "verification": [
-    "CI f5359b0629a2a18663fe12276d77015e683018e9:217 backend including actual Mongo,zero skips;95 frontend/9 suites and complete frozen build passed;run52811467352",
-    "Base advanced to reviewed productionb3a5442; synchronized only development branch without conflict; observatory collector SHA256 unchanged35f97f016b89f717d715775b7f3e89aef1b55aa505bdbe936b0e8fa240134dad",
-    "Private long-list capture completed on pinnedf535 code with full API/DOM ordered equality and terminal pagination; three product/image audits pending",
-    "Latest integrated local backend:216 passed,1 skipped(actual Mongo absent locally); -Werror;217 cases in JUnit,no failures/errors",
-    "Latest collector/pagination suite:73 passed with -Werror; independent delayed/missing cursor/link harness and wrong-sort/scope rechecks passed",
-    "Independent frontend handoff review:PASS; same UI as95-test/9-suite clean CI checkpoint",
-    "CI 1f9782444f5ac809f44cbbf5223f82d99c92bba0:188 backend tests including actual Mongo,zero skips;95 frontend tests/9 suites and complete frozen build passed",
-    "Workflow run:https://github.com/AMASI-SA/AMASI-SA/actions/runs/52806442615",
-    "Independent source scope/sort rejection and correct-scope acceptance rechecked; five focused regressions passed",
-    "Synthetic Playwright1440/390/320px:zero overflow or page errors; all image cards and comparison fields loaded",
-    "Arabic PDF rendered and independently visually inspected; font coverage,currency,dates,deltas and safe Excel text verified",
-    "Actual isolated preview bridge passed privately from a web Python without Playwright; child credentials excluded",
-    "Private first source complete:full cursor chain,matching API/DOM counts,no remaining loader,contiguous ranks and three independent product/original-image audits",
-    "Four private second-source category captures passed complete cursor/count cross-checks and three independent product/original-image audits each",
-    "Synthetic5000-product comparison:identical results after indexing,observed1.373s to0.047s",
-    "Other runtime and operational compatibility checks on the latest published checkpoint passed; full repository checks may still run"
+    "Latest integrated local backend:224 passed,1 skipped(actual Mongo absent locally),-Werror;225 cases,no failures/errors",
+    "Latest collector/pagination suite:81 passed;independent17 focused tests and6 delayed/missing API/DOM harness cases passed",
+    "CI6c6220f0c4226cdfcb028f2994560028dbc79e1f:217 backend(actual Mongo,zero skips),95 frontend/9 suites and full frozen build passed;run52813374728",
+    "Post-base-sync Outreach backend/frontend and Operational frontend/browser-mobile/canonical-worker checks passed;Operational backend still running",
+    "Baseb3a5442 synchronized only into development branch;PR scope remains41 observatory/integration/documentation files",
+    "Private long category:full API/DOM order,terminal chain and three independent original-image/product audits passed on pinned code;preserved native first source revalidated by current count guard",
+    "Three smaller categories refreshed with strict scope/sort/API-ID proof;exact saved product/image sample fields and ranks matched",
+    "Existing Arabic PDF visual/font/formula-safe export evidence,isolated preview bridge and1440/390/320px UI evidence remain valid"
   ],
   "remaining": [
-    "Inspect fresh post-base-sync CI; prior outreach/operational CI events used mismatched head/merge refs and failed before relevant tests",
-    "Finish private long-list sample audits and strict-scope refresh of preserved smaller categories",
-    "Validate discovered general list separately before enabling it",
-    "Supervising review and later private account/environment binding; no merge to production,deployment or production activation"
+    "Inspect CI including real Mongo on this latest count-guard checkpoint",
+    "Refresh the last small category and qualify discovered general list separately with pinned current code",
+    "Independently revalidate private acceptance aggregate,then update final supervising handoff",
+    "Supervising review and later private account/environment binding;no merge to production,deployment or activation"
   ],
   "private_evidence": "External only; no live source identity or captured data committed",
-  "ci": "Observatory run52811467352 passed217 real-Mongo backend cases and95 frontend cases; fresh synchronized-head CI pending",
+  "ci": "Synchronized checkpoint6c6220f passed217 real-Mongo backend cases,95 frontend cases and full build;latest count-guard CI pending",
   "merge": "not authorized",
   "deployment": "not authorized",
   "release_guard": "not run; no production action",
   "production_changed": false,
-  "next_safe_action": "Push synchronized development checkpoint,run fresh integrated tests,finish pinned private source qualification and inspect fresh-head CI",
+  "next_safe_action": "Push tested count-guard checkpoint,finish last private category/general list,inspect new CI and finalize recovery records",
   "continuity_ledger": "Issue1006 refuses comments at platform limit; task issue2673,STATUS and draft2674 hold continuation records",
   "original_base_sha": "84ca1ddebde82cb04aa2b4f11d9303d18f052953"
 }

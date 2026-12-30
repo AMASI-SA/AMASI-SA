@@ -86,6 +86,10 @@ override an outstanding next page. Delayed pages may finish within the batch
 budget; missing pages remain incomplete. Absence of pagination metadata remains
 distinct from an explicit pending page. Cursor values are retained only as
 one-way page-identity hashes.
+Even after the last response arrives, its complete received chain must agree
+with the observed DOM count. Known API identities are deduplicated; when those
+identities are absent, raw page counts provide a conservative check. A late DOM
+append is awaited, and an absent tail cannot become a complete native list.
 
 For a supported storefront whose native card renderer becomes slow on large
 lists, a private profile can opt into `max_retained_cards` (30–500; default 0
