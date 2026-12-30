@@ -1,0 +1,144 @@
+{
+  "state": "FINANCIAL_7555_DRAFT2693_PUSHED_FIRST_CI_RUNNING_C25_HISTORICAL_CLOSED_NO_INTENT_B",
+  "recorded_utc": "2026-12-30T23:13:17.621835+00:00",
+  "parent_Root_checkpoint": "a8ddf2d21431253f358c0e8d4ba692b80d6d1ceb",
+  "fresh_production_origin": "d80b525496f3aa34f2ac17969e793df43538080e",
+  "financial_release": {
+    "Source_A": "7555beb75b0c02089b16bb2ad104a459b1afd556",
+    "base_Main": "d80b525496f3aa34f2ac17969e793df43538080e",
+    "tree": "4eab8a1ff997c6998cf472af4a20494893164266",
+    "backend": "7ed0519f169a0802a8fcd0fd60b242d7656a6563",
+    "branch": "codex/amasi-finance-release-d80-20261231",
+    "pushed": true,
+    "Draft_PR": 2693,
+    "PR_url": "https://github.com/AMASI-SA/AMASI-SA/pull/2693",
+    "draft": true,
+    "merged": false,
+    "changed_Source_paths": 21,
+    "whole_records": 7745,
+    "other_current_Main_records_exact": 7724,
+    "current_inherited_intent_record": [
+      "100644",
+      "blob",
+      "d338d9d5d4de5554a9f94c7b627a8f65a6eedd1f"
+    ],
+    "inherited_intent_describes_new_A": false,
+    "new_B": null,
+    "new_release_identity": null,
+    "first_current_Source_CI": "RUNNING_NOT_ACCEPTED",
+    "current_base_matches_checkpoint_Main": true,
+    "actual_shared_Code_rehearsal": false,
+    "publication_authority": false
+  },
+  "first_7555_metadata_snapshot": {
+    "workflow_count": 25,
+    "counts": {
+      "queued": 23,
+      "success": 1,
+      "in_progress": 1
+    },
+    "observed_at": "2026-12-30T23:11:07.613Z",
+    "scope": "Original API metadata snapshot only; logs/XML/candidate acceptance pending. Initial normalized workflow wrapper omits head_sha/event/run_attempt, so Root refused identity binding from it and used full approved GET without rerunning CI."
+  },
+  "C25_historical_original_acceptance": {
+    "Source_A": "c25ca27cfa9a97dd666dd80c2a590f187afe0b99",
+    "base": "7c0c0e46357ba5c0394bc149258341460cd7f689",
+    "Draft_PR": 2686,
+    "Root_acceptance": "HISTORICAL_SOURCE_ONLY",
+    "workflows": {
+      "success": 25
+    },
+    "jobs": {
+      "success": 49,
+      "skipped": 6
+    },
+    "checks": {
+      "success": 50,
+      "skipped": 6
+    },
+    "actual_changed_case": "Once PASS0.052s in Stock and once PASS0.052s in Balance; current module22P each, not local33",
+    "direct_Root_readback": "24 original ZIPs/94 CRC members/all26XML FES0; AMI24 once/G47 policy29, Paid31, native16, required9 subset, restock2/parallel1 actual named cases. Gateway271/49inventory separate from native21.",
+    "candidate": "Original1e0f JSON/RG15929 and independent3656current Source bodies/critical6/Linux producer chain verified. JSON-only ZIP has no raw generated/package proof.",
+    "Main_advance": "Fresh D80 merged#2688 with three supplier paths plus intent; old C25 candidate was not frozen into B and no result transfers.",
+    "preserved": "51warnings/six conditional jobSKIPs/one original jobs-wrapper acquisition refusal; all original raw/private archive sealed."
+  },
+  "new_Main_reconciliation": {
+    "incoming_PR": 2688,
+    "Main": "d80b525496f3aa34f2ac17969e793df43538080e",
+    "delta_from7c": [
+      "backend/fulfillment_v2_routes.py",
+      "backend/option_preparation_policy.py",
+      "backend/tests/test_option_preparation_policy.py",
+      "release/release-intent-v5.json"
+    ],
+    "overlap_financial21": [],
+    "preserved": "All supplier3 raw bodies and currentD80intentd338 plus all other7724Main records. Qoyod4 retain7c; sharedintent correctly inheritsD80 instead of old8af.",
+    "new_Source_construction": "Exact21currentC25 bodies only, no new behavioral patch. Sole parentD80/no previous financialA/B ancestry/full-history intent-empty. Model and actual-object reviewers disclose authorship; data binding not semantic self-approval."
+  },
+  "next_parallel_preparation": {
+    "state": "EXACT40_COMPONENT_ASSEMBLY_WIP_NOT_SOURCE_OR_CI_ACCEPTED",
+    "actual_changed_paths": 40,
+    "modified": 33,
+    "added": 7,
+    "component_base": "C25 historical only",
+    "component_tree": "5df8c3f350cf0890372eb01e84cf36e21589638c",
+    "current7555_component_refresh": "RUNNING_DATA_ONLY",
+    "independent_full40_review": "RUNNING",
+    "scope": "Exact same-repo pull_request head codex/amasi-profit-campaign-integration-20261231;40literalpaths, no push/dispatch grant. All C01 script/test/Snapchat bodies required.",
+    "financial21_in_actual_Main_precondition": false,
+    "financial20_outside_AMI_must_remain_exact": true,
+    "C02": "Literal marketingee6f override once; Golden e845/325/17 oracles unchanged; final binding pending",
+    "C03": "Final actual Source/base/tree/body identities/tests remain null until financial21 is present in actual future base",
+    "inert_remote_inputs": "Root62/64/65 envelopes and fixed upstream branch bodies remain recoverable; final full40 model is WIP and not installed",
+    "activation_or_live_authority": false
+  },
+  "reports": {
+    "C25_original_CI": {
+      "D_relative_path": "FINANCE_C25_FIRST_ORIGINAL_CI_20261231/r11_port_after_guard/final/REPORT-01.json",
+      "sha256": "1912daf6fa65c6ad4089d36b000e73c67f7b7c67617d6c250bdf327ec968a743",
+      "raw": "PRIVATE_D_ONLY"
+    },
+    "C25_independent_candidate": {
+      "D_relative_path": "FINANCE_C25_CANDIDATE_INDEPENDENT_REVIEW_20261231/metadata_capture_ff/REPORT-01.json",
+      "sha256": "bf0f560ef527d40506b2b459b935618597b66743dc62f3194a2c5a3a515b76e4",
+      "raw": "PRIVATE_D_ONLY"
+    },
+    "C25_Root_original_readback": {
+      "D_relative_path": "CONTINUOUS_RELEASE_COORDINATION_20261229/root/C25-ROOT-ORIGINAL-CANDIDATE-READBACK-102.json",
+      "sha256": "422df69b2409d534d8fc27f8a44947cb49bf332c4929ee5cbca721e695b3132f",
+      "raw": "PRIVATE_D_ONLY"
+    },
+    "C25_Root_historical_CI_acceptance": {
+      "D_relative_path": "CONTINUOUS_RELEASE_COORDINATION_20261229/root/ROOT-C25-HISTORICAL-SOURCE-CI-ACCEPTANCE.json",
+      "sha256": "f37c659841bca3e557139e77367ef15864a8018e814897485f02d93d7faac38c",
+      "raw": "PRIVATE_D_ONLY"
+    },
+    "D80_model": {
+      "D_relative_path": "FINANCE_D80_NEXT_SOURCE_MODEL_20261231/metadata_capture_ff/REPORT-01.json",
+      "sha256": "f96eddfb4bc434105ec41d1bfd6b179d76c0db63c59430230655937e90117605",
+      "raw": "PRIVATE_D_ONLY"
+    },
+    "actual_7555_object": {
+      "D_relative_path": "FINANCE_D80_NEXT_SOURCE_MODEL_20261231/metadata_capture_ff/ACTUAL-A-01/ACTUAL-A-OBJECT-ADDENDUM-01.json",
+      "sha256": "f1cba2fd5f613655daac4cf98f32be3a8a705a4b359ca635092c92a3f95c67f0",
+      "raw": "PRIVATE_D_ONLY"
+    },
+    "next40_C25_component": {
+      "D_relative_path": "NEXT_PROFIT_CAMPAIGN_FULL40_MODEL_20261231/shared_memory/REPORT-01.json",
+      "sha256": "6e34009ebeeeaef41bd1cccb212b3e5bec72674898944b2b63d171679e1a464f",
+      "raw": "PRIVATE_D_ONLY"
+    }
+  },
+  "previous65": {
+    "HEAD": "a8ddf2d21431253f358c0e8d4ba692b80d6d1ceb",
+    "record_sha256": "2487669ae03df099dc2a344f0d3e25e956088efced5b8d6a6a064f44c2cf917f",
+    "ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8236933009",
+    "record_seven_full_remote_bodies_decoded_hashes_and_exact_ledger_readback": true
+  },
+  "coordination": "No new external-chat message. Actual root source status published here; no monitor-directed action or unauthorized destination reply. Existing one necessary authorized Qoyod release-window message remains separate. No Root lease or shared workspace change.",
+  "Code_and_guard": "No new original inactive status accepted; last editor rendered but own terminal environment became stale. No shared rehearsal/publish or pending manual takeover.",
+  "PR_attachment": "PR2693 link works; desktop attachment refused identity count exceeds100. Existing attachments untouched.",
+  "production_changed_by_Root": false,
+  "Root_Main_Host_lease_publish_business_write": false,
+  "next_safe_action": "Finish first original literal7555 Source CI and current Stock/Balance/AMI/G47/Gateway identities; preserve original skips/failures and actual merge/Source checkout proof. Independently audit the new7555 candidate and original Linux loader/equality/upload/clean chain. Recheck fresh Main; only then prepare intent-onlyB with independent actual-object review and first reviewed-B Host/package proofs. Actual Code rehearsal requires fresh original inactive guard and separate exact-version approval before publication. Continue full40 data review/7555 hypothetical-base refresh without asserting financial21 exists in actualMainD80 or transferring old outcomes. Root is sole shared-file/Git writer."
+}

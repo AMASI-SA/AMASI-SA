@@ -1,5 +1,5 @@
 {
-  "state": "FINANCIAL_C25_DRAFT2686_PUSHED_LOCAL_FIX_VERIFIED_FIRST_CI_RUNNING_NEXT_CI_SCOPE_WIP_PRESERVED",
+  "state": "FINANCIAL_7555_DRAFT2693_PUSHED_FIRST_CI_RUNNING_C25_HISTORICAL_CLOSED_NO_INTENT_B",
   "checkpoint_record": "CHECKPOINT-43.json",
   "historical_financial_source": "e738f0fed439050f85750f76e559ddfb2b699ee1",
   "historical_source_base": "b9bfa7fe59b3aef714523aa34c76eb2811aac19a",
@@ -35,10 +35,10 @@
     "source": "f166a1adb13d8ae2c99cf3ce4be5342a8fe95266",
     "no_release_authority": true
   },
-  "next_safe_action": "Finish first literal C25 current CI and read actual Stock/Balance timed-source cases and all original required gates; preserve first failures/skips and current checkout roles. Independently verify the new candidateJSON1e0f/RG/3656actual source bodies/critical6 and original Linux loader provenance. Only after current Source acceptance and fresh Main gate may Root create a new intent-onlyB and obtain its fresh Host/package evidence; never retag A306. Keep all old refs immutable. Review/bind next40 Source and narrow scope code against final financialMain before feature CI; no whole-old-tree apply or scope union. Actual Code rehearsal needs a fresh original inactive guard; exact-version publication approval and original deployed proof remain separate.",
+  "next_safe_action": "Finish first original literal7555 Source CI and current Stock/Balance/AMI/G47/Gateway identities; preserve original skips/failures and actual merge/Source checkout proof. Independently audit the new7555 candidate and original Linux loader/equality/upload/clean chain. Recheck fresh Main; only then prepare intent-onlyB with independent actual-object review and first reviewed-B Host/package proofs. Actual Code rehearsal requires fresh original inactive guard and separate exact-version approval before publication. Continue full40 data review/7555 hypothetical-base refresh without asserting financial21 exists in actualMainD80 or transferring old outcomes. Root is sole shared-file/Git writer.",
   "production_changed": false,
   "pinned_J6_static_input_acceptance": "FINANCIAL-RECONCILIATION/J6-INPUT-ACCEPTANCE-01.json",
-  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-65.json",
+  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-66.json",
   "current_financial_Source": {
     "source_A": "12a27ff828a1a18f807b3543d8f7135409ae1182",
     "source_tree": "677f6afc4d9292456e4abcb1b2da17b6bdc57233",
@@ -925,14 +925,14 @@
     "source_or_lease_changed": false
   },
   "current_financial_release": {
-    "Source_A": "c25ca27cfa9a97dd666dd80c2a590f187afe0b99",
-    "base_Main": "7c0c0e46357ba5c0394bc149258341460cd7f689",
-    "tree": "4eba1a867ff8fb664550d4dfbe360f0964ffbe81",
-    "backend": "e246b8e82a334f888e486c9422914def2f19aee2",
-    "branch": "codex/amasi-finance-release-7c-20261231",
+    "Source_A": "7555beb75b0c02089b16bb2ad104a459b1afd556",
+    "base_Main": "d80b525496f3aa34f2ac17969e793df43538080e",
+    "tree": "4eab8a1ff997c6998cf472af4a20494893164266",
+    "backend": "7ed0519f169a0802a8fcd0fd60b242d7656a6563",
+    "branch": "codex/amasi-finance-release-d80-20261231",
     "pushed": true,
-    "Draft_PR": 2686,
-    "PR_url": "https://github.com/AMASI-SA/AMASI-SA/pull/2686",
+    "Draft_PR": 2693,
+    "PR_url": "https://github.com/AMASI-SA/AMASI-SA/pull/2693",
     "draft": true,
     "merged": false,
     "changed_Source_paths": 21,
@@ -941,7 +941,7 @@
     "current_inherited_intent_record": [
       "100644",
       "blob",
-      "8afc622d796f5f057c2fef034bdb181bcdd789fb"
+      "d338d9d5d4de5554a9f94c7b627a8f65a6eedd1f"
     ],
     "inherited_intent_describes_new_A": false,
     "new_B": null,
@@ -1021,7 +1021,7 @@
     "Host_limits": "Actual Emergent snapshot order/runtime/native/production unproved; no full isolated-package body archive or independently serialized raw HTTP for every probe. Local NTFS0666 refusal stays separate from original Linux loader success.",
     "release_context": "Main advanced via2676; old CI merge tree belongs to84ca, not b3a or A306. OldA/B refs/intent remain immutable; no merge/release approval transferred."
   },
-  "current_financial_PR": 2686,
+  "current_financial_PR": 2693,
   "A306_first_CI": {
     "workflows": {
       "success": 24,
@@ -1090,5 +1090,37 @@
     "early_failures": "EX01 original outside-root pytest Temp write refusal; source-free same-guard scopedTemp probe5/Source0. EX02 helper import-path setup failure. EX03 adds exact isolated CI-equivalent backend+tests PYTHONPATH only. All first streams/metadata retained.",
     "boundary": "Windows3.13.15/pytest9.0.3/PyMongo4.20.3 synthetic, not Linux3.12/full Source/nativeMongo/Host/Production. Python audit/profile guard evidence is bounded, not a syscall-wide sandbox or cross-thread provenance proof.",
     "recovery_code_envelope": "docs/operations/AMASI-AI-MANAGEMENT-20261226/FINANCIAL-RECONCILIATION/DEADLINE-LOCAL-HARNESS-01.code.json"
+  },
+  "current_7555_CI": {
+    "workflow_count": 25,
+    "counts": {
+      "queued": 23,
+      "success": 1,
+      "in_progress": 1
+    },
+    "observed_at": "2026-12-30T23:11:07.613Z",
+    "scope": "Original API metadata snapshot only; logs/XML/candidate acceptance pending. Initial normalized workflow wrapper omits head_sha/event/run_attempt, so Root refused identity binding from it and used full approved GET without rerunning CI."
+  },
+  "C25_historical_original_acceptance": {
+    "Source_A": "c25ca27cfa9a97dd666dd80c2a590f187afe0b99",
+    "base": "7c0c0e46357ba5c0394bc149258341460cd7f689",
+    "Draft_PR": 2686,
+    "Root_acceptance": "HISTORICAL_SOURCE_ONLY",
+    "workflows": {
+      "success": 25
+    },
+    "jobs": {
+      "success": 49,
+      "skipped": 6
+    },
+    "checks": {
+      "success": 50,
+      "skipped": 6
+    },
+    "actual_changed_case": "Once PASS0.052s in Stock and once PASS0.052s in Balance; current module22P each, not local33",
+    "direct_Root_readback": "24 original ZIPs/94 CRC members/all26XML FES0; AMI24 once/G47 policy29, Paid31, native16, required9 subset, restock2/parallel1 actual named cases. Gateway271/49inventory separate from native21.",
+    "candidate": "Original1e0f JSON/RG15929 and independent3656current Source bodies/critical6/Linux producer chain verified. JSON-only ZIP has no raw generated/package proof.",
+    "Main_advance": "Fresh D80 merged#2688 with three supplier paths plus intent; old C25 candidate was not frozen into B and no result transfers.",
+    "preserved": "51warnings/six conditional jobSKIPs/one original jobs-wrapper acquisition refusal; all original raw/private archive sealed."
   }
 }

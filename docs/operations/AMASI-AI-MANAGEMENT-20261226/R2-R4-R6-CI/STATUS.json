@@ -1,5 +1,5 @@
 {
-  "state": "FINANCIAL_C25_DRAFT2686_PUSHED_LOCAL_FIX_VERIFIED_FIRST_CI_RUNNING_NEXT_CI_SCOPE_WIP_PRESERVED",
+  "state": "FINANCIAL_7555_DRAFT2693_PUSHED_FIRST_CI_RUNNING_C25_HISTORICAL_CLOSED_NO_INTENT_B",
   "source": {
     "source_A": "134f9b798d861d8b1b46245e901e91e5333c777d",
     "source_tree": "b319e9a447143b2856cda45ed8d908c1659a73ae",
@@ -37,8 +37,8 @@
     },
     "Root_read": "Complete original and peer terminal reports,03/04 reports/independent review, all three drivers/workflow, complete six functional patch including missing middle, actual04delta/source dependency pins and reuse contract."
   },
-  "next_safe_action": "Finish first literal C25 current CI and read actual Stock/Balance timed-source cases and all original required gates; preserve first failures/skips and current checkout roles. Independently verify the new candidateJSON1e0f/RG/3656actual source bodies/critical6 and original Linux loader provenance. Only after current Source acceptance and fresh Main gate may Root create a new intent-onlyB and obtain its fresh Host/package evidence; never retag A306. Keep all old refs immutable. Review/bind next40 Source and narrow scope code against final financialMain before feature CI; no whole-old-tree apply or scope union. Actual Code rehearsal needs a fresh original inactive guard; exact-version publication approval and original deployed proof remain separate.",
-  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-65.json",
+  "next_safe_action": "Finish first original literal7555 Source CI and current Stock/Balance/AMI/G47/Gateway identities; preserve original skips/failures and actual merge/Source checkout proof. Independently audit the new7555 candidate and original Linux loader/equality/upload/clean chain. Recheck fresh Main; only then prepare intent-onlyB with independent actual-object review and first reviewed-B Host/package proofs. Actual Code rehearsal requires fresh original inactive guard and separate exact-version approval before publication. Continue full40 data review/7555 hypothetical-base refresh without asserting financial21 exists in actualMainD80 or transferring old outcomes. Root is sole shared-file/Git writer.",
+  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-66.json",
   "publication_authority": false,
   "phase1_scope": "Not included in55aaf44 financial phase1. Preserve original134 success unchanged for next release.",
   "next_literal_source_CI_preparation": "Three-path existing-workflow extension prepared/static-reviewed NOT_RUN; public patch preserved in checkpoint53; no change to financial Source12/B.",
@@ -255,32 +255,21 @@
     "teams_may_propose_hunks": true
   },
   "next_parallel_preparation": {
-    "CI_review": "QUALIFIED_STATIC_UNION_PASS_NOT_RUN",
-    "scope_review": "QUALIFIED_STATIC_IMPLEMENTATION_PASS_NOT_RUN",
-    "future_head_ref": "codex/amasi-profit-campaign-integration-20261231",
-    "future_event": "pull_request",
-    "future_base_ref": "hotfix/prod-snap-meta-final",
-    "same_repo": "AMASI-SA/AMASI-SA",
-    "exact_declared_paths": 40,
-    "financial21_intersection_only": ".github/workflows/amasi-ai-management.yml",
-    "financial21_other20_not_granted": true,
-    "C01_remaining": "Root actual Source/base/complete changed-path binding and tests; prove financial21 already exists in that base, then install all three reviewed scope/routing bodies together.",
-    "C02_remaining": "Strict ee6f marketing body pin matches prepared merged body; final actual whole Source/body binding and current new tests still required. Golden325/17 bytes and oracles remain exact.",
-    "new_CI_invocations": 1,
-    "new_declared_scope_test_functions": 8,
-    "activation_or_live_authority": false,
-    "inert_remote_recovery": [
-      {
-        "repo_path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/NEXT-STREAM-INTEGRATION/CI-COMPATIBILITY-01.patch.json",
-        "decoded_patch_bytes": 38135,
-        "decoded_patch_sha256": "0f1562464adaec59099753efe7ecb06612eb7d3181ff8b152ed8a812988ff9db"
-      },
-      {
-        "repo_path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/NEXT-STREAM-INTEGRATION/SCOPE-AND-ROUTING-01.patch.json",
-        "decoded_patch_bytes": 21673,
-        "decoded_patch_sha256": "b198d5a90c7a081f748f66cf63d1dbe862d5cba4312cd3ccce8a5af82178d9ba"
-      }
-    ]
+    "state": "EXACT40_COMPONENT_ASSEMBLY_WIP_NOT_SOURCE_OR_CI_ACCEPTED",
+    "actual_changed_paths": 40,
+    "modified": 33,
+    "added": 7,
+    "component_base": "C25 historical only",
+    "component_tree": "5df8c3f350cf0890372eb01e84cf36e21589638c",
+    "current7555_component_refresh": "RUNNING_DATA_ONLY",
+    "independent_full40_review": "RUNNING",
+    "scope": "Exact same-repo pull_request head codex/amasi-profit-campaign-integration-20261231;40literalpaths, no push/dispatch grant. All C01 script/test/Snapchat bodies required.",
+    "financial21_in_actual_Main_precondition": false,
+    "financial20_outside_AMI_must_remain_exact": true,
+    "C02": "Literal marketingee6f override once; Golden e845/325/17 oracles unchanged; final binding pending",
+    "C03": "Final actual Source/base/tree/body identities/tests remain null until financial21 is present in actual future base",
+    "inert_remote_inputs": "Root62/64/65 envelopes and fixed upstream branch bodies remain recoverable; final full40 model is WIP and not installed",
+    "activation_or_live_authority": false
   },
   "next_CI_review": "QUALIFIED_STATIC_PASS_NOT_RUN",
   "next_stream_hunks": {

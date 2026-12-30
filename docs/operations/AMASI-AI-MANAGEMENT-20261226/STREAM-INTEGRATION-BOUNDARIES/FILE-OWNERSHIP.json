@@ -302,8 +302,8 @@
   ],
   "current_financial20": {
     "definition": "19 financial paths + Gateway capture; intent is not in overlay",
-    "actual_Source_SHA": "c25ca27cfa9a97dd666dd80c2a590f187afe0b99",
-    "state": "PROTECTED_CORE20_COMPONENT_WITHIN_CURRENT_C25_FINANCIAL21",
+    "actual_Source_SHA": "7555beb75b0c02089b16bb2ad104a459b1afd556",
+    "state": "PROTECTED_CORE20_COMPONENT_WITHIN_CURRENT_7555_FINANCIAL21",
     "rows": [
       {
         "path": ".github/workflows/amasi-ai-management.yml",
@@ -1192,14 +1192,14 @@
   },
   "adopted_by": "Root under owner integration instruction 2026-12-30",
   "current_financial21": {
-    "Source_A": "c25ca27cfa9a97dd666dd80c2a590f187afe0b99",
-    "base_Main": "7c0c0e46357ba5c0394bc149258341460cd7f689",
-    "tree": "4eba1a867ff8fb664550d4dfbe360f0964ffbe81",
-    "backend": "e246b8e82a334f888e486c9422914def2f19aee2",
-    "branch": "codex/amasi-finance-release-7c-20261231",
+    "Source_A": "7555beb75b0c02089b16bb2ad104a459b1afd556",
+    "base_Main": "d80b525496f3aa34f2ac17969e793df43538080e",
+    "tree": "4eab8a1ff997c6998cf472af4a20494893164266",
+    "backend": "7ed0519f169a0802a8fcd0fd60b242d7656a6563",
+    "branch": "codex/amasi-finance-release-d80-20261231",
     "pushed": true,
-    "Draft_PR": 2686,
-    "PR_url": "https://github.com/AMASI-SA/AMASI-SA/pull/2686",
+    "Draft_PR": 2693,
+    "PR_url": "https://github.com/AMASI-SA/AMASI-SA/pull/2693",
     "draft": true,
     "merged": false,
     "changed_Source_paths": 21,
@@ -1208,7 +1208,7 @@
     "current_inherited_intent_record": [
       "100644",
       "blob",
-      "8afc622d796f5f057c2fef034bdb181bcdd789fb"
+      "d338d9d5d4de5554a9f94c7b627a8f65a6eedd1f"
     ],
     "inherited_intent_describes_new_A": false,
     "new_B": null,
@@ -1390,31 +1390,20 @@
     ]
   },
   "next_CI_scope_preparation": {
-    "CI_review": "QUALIFIED_STATIC_UNION_PASS_NOT_RUN",
-    "scope_review": "QUALIFIED_STATIC_IMPLEMENTATION_PASS_NOT_RUN",
-    "future_head_ref": "codex/amasi-profit-campaign-integration-20261231",
-    "future_event": "pull_request",
-    "future_base_ref": "hotfix/prod-snap-meta-final",
-    "same_repo": "AMASI-SA/AMASI-SA",
-    "exact_declared_paths": 40,
-    "financial21_intersection_only": ".github/workflows/amasi-ai-management.yml",
-    "financial21_other20_not_granted": true,
-    "C01_remaining": "Root actual Source/base/complete changed-path binding and tests; prove financial21 already exists in that base, then install all three reviewed scope/routing bodies together.",
-    "C02_remaining": "Strict ee6f marketing body pin matches prepared merged body; final actual whole Source/body binding and current new tests still required. Golden325/17 bytes and oracles remain exact.",
-    "new_CI_invocations": 1,
-    "new_declared_scope_test_functions": 8,
-    "activation_or_live_authority": false,
-    "inert_remote_recovery": [
-      {
-        "repo_path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/NEXT-STREAM-INTEGRATION/CI-COMPATIBILITY-01.patch.json",
-        "decoded_patch_bytes": 38135,
-        "decoded_patch_sha256": "0f1562464adaec59099753efe7ecb06612eb7d3181ff8b152ed8a812988ff9db"
-      },
-      {
-        "repo_path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/NEXT-STREAM-INTEGRATION/SCOPE-AND-ROUTING-01.patch.json",
-        "decoded_patch_bytes": 21673,
-        "decoded_patch_sha256": "b198d5a90c7a081f748f66cf63d1dbe862d5cba4312cd3ccce8a5af82178d9ba"
-      }
-    ]
+    "state": "EXACT40_COMPONENT_ASSEMBLY_WIP_NOT_SOURCE_OR_CI_ACCEPTED",
+    "actual_changed_paths": 40,
+    "modified": 33,
+    "added": 7,
+    "component_base": "C25 historical only",
+    "component_tree": "5df8c3f350cf0890372eb01e84cf36e21589638c",
+    "current7555_component_refresh": "RUNNING_DATA_ONLY",
+    "independent_full40_review": "RUNNING",
+    "scope": "Exact same-repo pull_request head codex/amasi-profit-campaign-integration-20261231;40literalpaths, no push/dispatch grant. All C01 script/test/Snapchat bodies required.",
+    "financial21_in_actual_Main_precondition": false,
+    "financial20_outside_AMI_must_remain_exact": true,
+    "C02": "Literal marketingee6f override once; Golden e845/325/17 oracles unchanged; final binding pending",
+    "C03": "Final actual Source/base/tree/body identities/tests remain null until financial21 is present in actual future base",
+    "inert_remote_inputs": "Root62/64/65 envelopes and fixed upstream branch bodies remain recoverable; final full40 model is WIP and not installed",
+    "activation_or_live_authority": false
   }
 }
