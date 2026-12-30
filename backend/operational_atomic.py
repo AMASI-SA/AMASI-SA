@@ -7,12 +7,14 @@ caller catches the refusal. No database or session handle is exposed to callers.
 from contextvars import ContextVar
 from copy import deepcopy
 from datetime import datetime, timezone
+from time import monotonic
 import re
 
 from fastapi import HTTPException
 from pymongo import ReadPreference
 from pymongo.read_concern import ReadConcern
 from pymongo.write_concern import WriteConcern
+from mongo_transaction_retry import retry_transaction_call
 
 
 _ACTIVE = ContextVar("operational_transaction", default=None)
@@ -969,5 +971,8 @@ async def operational_owner(db, owner, callback, *, profile="fulfillment", revie
             await db.mz2_atomic_owners.update_one(
                 {"_id": owner}, {"$inc": {"revision": 1}}, upsert=True, session=active_session)
             return await run(db, active_session)
-        return await session.with_transaction(commit, read_concern=ReadConcern("snapshot"),
-            write_concern=WriteConcern("majority", j=True), read_preference=ReadPreference.PRIMARY)
+        return await retry_transaction_call(
+            lambda: session.with_transaction(commit, read_concern=ReadConcern("snapshot"),
+                write_concern=WriteConcern("majority", j=True), read_preference=ReadPreference.PRIMARY),
+            clock=monotonic,
+        )
