@@ -8,6 +8,7 @@ from operational_balance_store import audit, check_authorization, digest, fail, 
 from operational_historical_shipping_fee import APPROVALS, review, saved_for
 from operational_supplier_invoice_preview import SnapshotReads
 from operational_financial_activity_runtime import checked_rows, preparation_checkpoint, prepare_in_thread
+from operational_financial_position_state import read_financial_position_state
 
 
 async def _owner(db, owner, actor):
@@ -17,12 +18,16 @@ async def _owner(db, owner, actor):
     await check_authorization()
 
 
-async def _preview(db, owner, actor, number, stamp):
+async def _preview(db, owner, actor, number, stamp, *, report_only=False):
     try:
         async with await db.client.start_session() as session:
             async with session.start_transaction(read_concern=ReadConcern("snapshot")):
                 scoped = SnapshotReads(db, owner, session)
-                state = await read(scoped, owner)
+                # A visible preview needs every financial source, but not the
+                # old write/idempotency histories. Approval still rereads the
+                # full store, including its audit archive, before any mutation.
+                state = (await read_financial_position_state(scoped, owner) if report_only
+                         else await read(scoped, owner))
                 await active_gate(scoped, owner, state)
                 sources = await collect_sources(scoped, owner, state["started_at"], stamp, operational_state=state,
                                                 historical_fee_order=number)
@@ -65,7 +70,7 @@ def _preview_result(state, sources, number, owner, actor):
 
 async def preview(db, owner, actor, number, *, clock=None):
     await _owner(db, owner, actor)
-    state, result = await _preview(db, owner, actor, number, clock or now())
+    state, result = await _preview(db, owner, actor, number, clock or now(), report_only=True)
     await active_gate(db, owner, state)
     await _owner(db, owner, actor)
     return result

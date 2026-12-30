@@ -82,6 +82,9 @@ from operational_statement_payment_sources import COLLECTION as OPERATIONAL_STAT
 ALLOWED_COLLECTIONS = ALLOWED_COLLECTIONS | {TXN_COLLECTION, DELIVERY_HISTORY, SHIPPING_EVENT_BLOCKERS, SHIPPING_V2_BLOCKERS}
 ALLOWED_COLLECTIONS = ALLOWED_COLLECTIONS | STATEMENT_COLLECTIONS
 ALLOWED_COLLECTIONS = ALLOWED_COLLECTIONS | {OPERATIONAL_STATEMENTS}
+from operational_cancelled_delivery_review import NATIVE as NON_DELIVERY_NATIVE
+NON_DELIVERY_EXTRA = NON_DELIVERY_NATIVE - ALLOWED_COLLECTIONS
+ALLOWED_COLLECTIONS = ALLOWED_COLLECTIONS | NON_DELIVERY_EXTRA
 
 MAX_ROWS = 20000
 # Refresh consumers use the canonical payload plus these independent identity,
@@ -395,7 +398,7 @@ def usable(row):
 
 
 def _source_cursor(db, owner, collection, *, refresh=False, fields=None, selected_ids=None):
-    if not owner or collection not in ALLOWED_COLLECTIONS or collection in {OPERATIONAL_STATEMENTS, TXN_COLLECTION, DELIVERY_HISTORY, SHIPPING_EVENT_BLOCKERS, SHIPPING_V2_BLOCKERS, 'store_delivery_events', 'users', 'settings', 'accounts', 'mz2_operational_bank_accounts'}:
+    if not owner or collection not in ALLOWED_COLLECTIONS or collection in NON_DELIVERY_EXTRA or collection in {OPERATIONAL_STATEMENTS, TXN_COLLECTION, DELIVERY_HISTORY, SHIPPING_EVENT_BLOCKERS, SHIPPING_V2_BLOCKERS, 'store_delivery_events', 'users', 'settings', 'accounts', 'mz2_operational_bank_accounts'}:
         raise ValueError('operational_source_rejected')
     if collection == 'store_delivery_payment_reviews':
         from operational_driver_pending_receipts import REVIEW_FIELDS
@@ -1413,6 +1416,7 @@ async def _collect_sources(db, owner, started_at, as_of, baselines=None, operati
         raise ValueError('operational_source_time_range_invalid')
     out = {key: [] for key in ('orders', 'delivery_events', 'prepaid_shipping_events', 'completed_shipping_events',
                                'driver_delivery_adoption_events', 'driver_cash_adoption_events', 'executor_confirmation_events',
+                               'cancelled_non_delivery_events',
                                'dispatch_shipping_events',
                                'completed_shipping_candidates', 'supplier_receipts', 'supplier_returns', 'employees',
                                'ad_snapshots', 'recurring', 'fee_policies', 'issues')}
@@ -1433,7 +1437,7 @@ async def _collect_sources(db, owner, started_at, as_of, baselines=None, operati
         # order left it last, leaving less of the overall deadline for its read.
         # Orders get bounded full-cohort headroom within the inherited/request
         # deadline; other reads retain 15s and the same four-reader concurrency.
-        source_names = sorted(ALLOWED_COLLECTIONS - BUNDLE_READ_COLLECTIONS - STATEMENT_COLLECTIONS - {OPERATIONAL_STATEMENTS, TXN_COLLECTION,
+        source_names = sorted(ALLOWED_COLLECTIONS - NON_DELIVERY_EXTRA - BUNDLE_READ_COLLECTIONS - STATEMENT_COLLECTIONS - {OPERATIONAL_STATEMENTS, TXN_COLLECTION,
             DELIVERY_HISTORY, SHIPPING_EVENT_BLOCKERS, SHIPPING_V2_BLOCKERS, 'store_delivery_events', 'users', 'settings', 'expense_categories',
             'mezan_products_v2', 'mz2_opening_facts_v2', 'accounts', 'mz2_operational_bank_accounts'},
             key=lambda name: (name != 'unified_orders', name))
@@ -1441,6 +1445,15 @@ async def _collect_sources(db, owner, started_at, as_of, baselines=None, operati
                                       per_read_timeouts={'unified_orders': 20}, observe_primary_orders=True)
         from operational_driver_pending_receipts import delivery_events as pending_delivery_events
         data['_pending_event_index'] = await pending_delivery_events(db, owner, data['store_delivery_payment_reviews'])
+        from operational_cancelled_delivery_review import authorities, read_evidence, evidence_for, check as check_non_delivery
+        non_deliveries = await prepare_in_thread(authorities, operational_state)
+        non_delivery_evidence = {}
+        targets = list(non_deliveries.values())
+        for offset in range(0, len(targets), 50):
+            batch = targets[offset:offset + 50]
+            checked = await read_evidence(db, owner, batch)
+            non_delivery_evidence.update({target['order_id']: evidence_for(checked, target) for target in batch})
+        seen_non_deliveries = set()
     if on_primary_reads_complete is not None:
         on_primary_reads_complete()
     with refresh_stage('source_fee_settings'):
@@ -1682,6 +1695,24 @@ async def _collect_sources(db, owner, started_at, as_of, baselines=None, operati
                     raise ValueError('order_identity_missing')
                 if source_ids[identity] != 1 or source_numbers[order_number] != 1:
                     raise ValueError('canonical_order_identity_ambiguous')
+                if identity in non_deliveries:
+                    seen_non_deliveries.add(identity)
+                    try:
+                        authority = non_deliveries[identity]
+                        await prepare_in_thread(check_non_delivery, operational_state, source, non_delivery_evidence[identity],
+                            as_of=as_of, saved=authority)
+                        out['cancelled_non_delivery_events'].append(authority)
+                        register = None
+                        out['delivery_register'].pop(identity, None)
+                        service_candidates.pop(identity, None)
+                        out['delivery_history_candidates'] = [row for row in out['delivery_history_candidates']
+                            if row.get('order_id') != identity]
+                    except (ValueError, TypeError, KeyError, ArithmeticError) as exc:
+                        code = str(exc)
+                        issue(out, code if code.startswith('non_delivery_review_') else 'non_delivery_review_source_invalid',
+                            identity, order_id=identity, order_number=order_number,
+                            party_type='store_driver', component='shipping_fee',
+                            required_action='طابق تصحيح عدم التوصيل مع المصدر والأدلة الأصلية الجديدة.')
                 if retained and operational_state:
                     try:
                         register, executor_event = executor_record(operational_state, source, register, setup,
@@ -2160,6 +2191,10 @@ async def _collect_sources(db, owner, started_at, as_of, baselines=None, operati
                     order['carrier'].update(cost=None, fee_complete=False, fee_recognition_held=True)
                     order['carrier'].pop('fee_components', None)
                 out['delivery_events'].append(order)
+        for oid in set(non_deliveries) - seen_non_deliveries:
+            issue(out, 'non_delivery_review_source_missing', oid, order_id=oid,
+                party_type='store_driver', component='shipping_fee',
+                required_action='تعذر العثور على المصدر الأصلي لتصحيح عدم التوصيل؛ أعد المطابقة.')
         # Outside per-order recovery: a changed attempt must never return
         # partially accepted financial observations or enter reconciliation.
         await prepare_in_thread(retained_fact_scope.validate)

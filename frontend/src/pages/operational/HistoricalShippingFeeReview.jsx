@@ -82,8 +82,10 @@ export default function HistoricalShippingFeeReview({orders = []}) {
             {result && <div>{result.issues.map((v,i) => <p key={i}>{v}</p>)}
                 {result.already_approved && <p>سُجل اعتماد سابق لهذا الطلب.</p>}
                 {result.candidate && <p>الأجرة الأساسية {result.candidate.amount} {result.candidate.currency}، الجهة {result.candidate.party_id}، وقت التسليم {result.candidate.delivered_at}. {result.candidate.waybill && 'البوليصة ' + result.candidate.waybill}</p>}
-                {['openings','payouts'].map(key => <div key={key}><strong>{key === 'openings' ? 'الأرصدة الافتتاحية ذات الصلة' : 'السدادات ذات الصلة'}</strong>
-                    {(result[key] || []).length ? <ul>{result[key].map((row,i) => <li key={row.id || i}>{row.name || row.kind || row.id} {row.amount} {row.currency} {row.direction === 'for_us' ? 'لنا' : row.direction === 'for_party' ? 'علينا' : ''}</li>)}</ul> : <p>لا توجد سجلات معروضة.</p>}</div>)}
+                {['openings','payouts'].map(key => <div key={key}><strong>{key === 'openings' ? 'الافتتاحات وتسويات الرصيد ذات الصلة' : 'السدادات ذات الصلة'}</strong>
+                    {(result[key] || []).length ? <ul>{result[key].map((row,i) => <li key={row.id || i}>{row.kind === 'correction' ? 'تسوية رصيد موثقة' : row.name || row.kind || row.id} {row.amount} {row.currency} {row.direction === 'for_us' ? 'لنا' : row.direction === 'for_party' ? 'علينا' : ''}
+                        {row.kind === 'correction' && <p>{row.note}{row.reference && ` · ${row.reference}`}</p>}
+                    </li>)}</ul> : <p>لا توجد سجلات معروضة.</p>}</div>)}
                 {!result.candidate && <button className="ofp-button" onClick={() => preview(true)}>جلب سجل هذا الطلب من سلة وإعادة المعاينة</button>}
                 {result.can_approve && <div><label>مرجع مستند المطابقة <input value={reference} maxLength={300} onChange={e => setReference(e.target.value)} /></label>
                     <label className="block"><input type="checkbox" checked={confirmed} onChange={e => setConfirmed(e.target.checked)} /> راجعت الافتتاح والسدادات وتحققت أن الأجرة غير محتسبة وغير مسددة.</label>
