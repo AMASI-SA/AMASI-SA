@@ -43,6 +43,31 @@ def make_app(db, user=OWNER):
 
 
 @pytest.mark.asyncio
+async def test_prepaid_job_rejects_partial_payment_before_sender(monkeypatch):
+    from integrations.qoyod_manual import payment_recheck
+
+    db = await make_db()
+    monkeypatch.setattr(payment_recheck, "recheck_payment_read_only", AsyncMock(return_value={
+        "ok": True, "read_only": True, "order_number": "123", "outcome": "ready",
+        "total_amount": "100.00", "paid_amount": "40.00", "remaining_amount": "60.00",
+        "currency": "SAR", "payment_method": "mada", "is_pending_payment": False,
+    }))
+    monkeypatch.setattr(auto_send, "_refresh_and_verify_salla_status", AsyncMock(
+        return_value=(True, {"after": {"user_id": "owner", "order_number": "123"}})))
+    sender = AsyncMock(return_value={"ok": True, "invoice_id": "101", "payment_id": "201"})
+    monkeypatch.setattr(auto_send, "manual_send_one", sender)
+    queued = await jobs.enqueue(db, user=OWNER, order_number="123", operation="send_prepaid",
+                                request_id="synthetic-prepaid-partial")
+
+    await jobs.run_once(db)
+
+    result = (await jobs.read_job(db, user=OWNER, job_id=queued["job"]["id"]))["job"]
+    assert result["status"] == "refused"
+    assert result["error"]["code"] == "authoritative_payment_not_eligible"
+    sender.assert_not_awaited()
+
+
+@pytest.mark.asyncio
 async def test_send_acknowledges_before_slow_provider_and_duplicate_reuses_job(monkeypatch):
     db = await make_db()
     async def slow(*args, **kwargs):
