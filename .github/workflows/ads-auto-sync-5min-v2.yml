@@ -1,6 +1,13 @@
 name: Ads Auto Sync 5 Minutes V2
 
 on:
+  push:
+    branches:
+      - codex/amasi-meta-hourly-status-20261230
+    paths:
+      - "backend/integrations_control_center/ads_auto_sync_scheduler.py"
+      - "backend/tests/test_meta_dashboard_hourly_canonical_sync.py"
+      - ".github/workflows/ads-auto-sync-5min-v2.yml"
   pull_request:
     branches:
       - hotfix/prod-snap-meta-final
@@ -15,6 +22,7 @@ on:
       - "backend/dashboard_eligibility_filter.py"
       - "backend/tests/test_dashboard_eligibility_filter.py"
       - "backend/tests/test_ads_auto_sync_scheduler_v2.py"
+      - "backend/tests/test_meta_dashboard_hourly_canonical_sync.py"
       - "backend/tests/test_ads_auto_sync_global_lease_mongo.py"
       - "backend/tests/test_ads_scheduler_completion_cadence.py"
       - "backend/tests/test_snapchat_background_responsiveness.py"
@@ -60,19 +68,23 @@ jobs:
             integrations_control_center/__init__.py
       - name: Run focused tests
         working-directory: backend
-        run: >-
-          pytest -q
-          tests/test_ads_auto_sync_scheduler_v2.py
-          tests/test_ads_auto_sync_global_lease_mongo.py
-          tests/test_ads_scheduler_completion_cadence.py
-          tests/test_snapchat_background_responsiveness.py
-          tests/test_snapchat_manual_spend_refresh.py
-          tests/test_snapchat_account_hourly_refresh_v2.py
-          tests/test_snapchat_dashboard_summary_v2.py
-          tests/test_snapchat_native_data_sync_v2.py
-          tests/test_snapchat_native_tracking_diagnostics_v2.py::test_optional_signal_readiness_403_is_partial_without_false_zero
-          tests/test_snapchat_native_tracking_diagnostics_v2.py::test_required_pixel_401_raises_reauth_and_writes_no_tracking_facts
-          tests/test_snapchat_refresh_token_rotation_race.py
+        shell: bash
+        run: |
+          set -e -o pipefail
+          pytest -q \
+            tests/test_ads_auto_sync_scheduler_v2.py \
+            tests/test_ads_auto_sync_global_lease_mongo.py \
+            tests/test_ads_scheduler_completion_cadence.py \
+            tests/test_snapchat_background_responsiveness.py \
+            tests/test_snapchat_manual_spend_refresh.py \
+            tests/test_snapchat_account_hourly_refresh_v2.py \
+            tests/test_snapchat_dashboard_summary_v2.py \
+            tests/test_snapchat_native_data_sync_v2.py \
+            tests/test_snapchat_native_tracking_diagnostics_v2.py::test_optional_signal_readiness_403_is_partial_without_false_zero \
+            tests/test_snapchat_native_tracking_diagnostics_v2.py::test_required_pixel_401_raises_reauth_and_writes_no_tracking_facts \
+            tests/test_snapchat_refresh_token_rotation_race.py \
+            --junitxml="$RUNNER_TEMP/ads-auto-sync-v2.xml" \
+            2>&1 | tee "$RUNNER_TEMP/ads-auto-sync-v2.log"
       - name: Enforce provider-only isolation
         run: |
           FILE=backend/integrations_control_center/ads_auto_sync_scheduler.py
@@ -87,6 +99,26 @@ jobs:
             backend/integrations_control_center/snapchat_account_hourly_refresh.py
           grep -q 'day_start.*"00:00"' \
             backend/integrations_control_center/snapchat_dashboard_summary_routes.py
+
+      - name: Run Meta hourly status regressions
+        working-directory: .
+        shell: bash
+        env:
+          PYTHONPATH: "backend:backend/tests"
+        run: |
+          set -e -o pipefail
+          pytest -q --noconftest             backend/tests/test_meta_dashboard_hourly_canonical_sync.py             --junitxml="$RUNNER_TEMP/meta-hourly-status.xml"             2>&1 | tee "$RUNNER_TEMP/meta-hourly-status.log"
+      - name: Retain original regression XML and combined output
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ads-auto-sync-v2-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/ads-auto-sync-v2.xml
+            ${{ runner.temp }}/ads-auto-sync-v2.log
+            ${{ runner.temp }}/meta-hourly-status.xml
+            ${{ runner.temp }}/meta-hourly-status.log
+          if-no-files-found: error
 
   frontend-manual-spend:
     runs-on: ubuntu-24.04
