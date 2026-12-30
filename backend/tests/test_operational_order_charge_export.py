@@ -589,6 +589,7 @@ async def test_recovery_cooldown_and_ceiling_survive_new_generations_and_restart
 @pytest.mark.asyncio
 @pytest.mark.parametrize("h", ["automatic_failure"], indirect=True)
 @pytest.mark.parametrize("code", ["not_captured", "native_charge_export_source_capacity",
+                                  "native_charge_export_fee_work_capacity",
                                   "native_charge_export_cpu_capacity", "native_charge_export_generation_conflict"])
 async def test_permanent_charge_denial_does_not_loop_or_consume_admission(h, code, monkeypatch):
     db = h[0]
@@ -903,3 +904,75 @@ async def test_same_native_key_keeps_ready_cache_until_original_expiry_before_re
     assert ready["native_report_generation"] != before["native_report_generation"]
     assert ready["native_charge_recovery"]["attempts"] == 1
     assert ready["native_charge_export"]["outcome"] == "updated"
+
+
+
+def _three_paid_fee_order_state():
+    from tests.test_dashboard_operational_statement_fees import paid_state, accepted_event
+    from operational_provider_statement_fees import freeze_statement_fee_events
+    state = native_state()
+    engine = state["engine"]
+    for index in (2, 3):
+        oid, number, reference = f"extra-{index}", f"number-{index}", f"receipt-{index}"
+        piece, order = paid_state()
+        order["order_number"] = number
+        order["payment"]["captures"][0]["id"] = reference
+        engine["provider_fee_inputs"]["orders"][oid] = order
+        fact = deepcopy(piece["engine"]["facts"]["capture:receipt"])
+        fact["order_id"] = oid
+        engine["facts"]["capture:" + reference] = fact
+        claim = deepcopy(piece["engine"]["obligations"]["provider:one"])
+        claim["id"] = "provider:" + oid
+        engine["obligations"][claim["id"]] = claim
+        engine["order_versions"][oid] = engine["order_versions"]["one"]
+        event = accepted_event(state, key=f"sale-{index}", cover="capture:" + reference)
+        event["order_id"] = oid
+        event["source"]["row_fingerprint"] = f"{index:064x}"
+        state["provider_statement_reconciliation"]["events"][event["event_key"]] = event
+    freeze_statement_fee_events(state)
+    return state
+
+
+def test_native_export_replaces_product_proxy_with_bounded_index_and_preserves_all_fee_payloads(monkeypatch):
+    from dashboard_operational_statement_fees import build_operational_statement_fee_index
+    state = _three_paid_fee_order_state()
+    assert state["engine"]["issues"] == []
+    state["engine"]["issues"].extend({"code": "inventory_cost_unknown", "order_id": f"unrelated-{index}"} for index in range(4))
+    before = deepcopy(state)
+    capture = pure_capture(state)
+    expected = build_operational_statement_fee_index(OWNER, state, ['order-one', 'number-2', 'number-3'], accepted_as_of=capture.started_at)
+    assert len(expected) == 3 and all(item['available'] is True for item in expected.values())
+    monkeypatch.setattr(export, "MAX_ISSUE_WORK", 10)  # Test-only lower cap: old3*4=12, actual4+3=7.
+    built = export.build_capture(capture)
+    assert len(built.pages) == 3
+    for page in built.pages:
+        payload = page['payload']
+        assert payload['payment_entry'] == expected[payload['order_number']]
+        assert payload['payment_entry']['fee_total'] == '8.05'
+    assert state == before and not built.manifest['unavailable_rows']
+
+
+@pytest.mark.parametrize('field,value', [('movements', {}), ('customer_returns', {}), ('movements', [None] * 100001), ('customer_returns', [None] * 100001)])
+def test_fee_index_keeps_original_movement_return_shape_and_event_caps(field, value):
+    state = native_state()
+    state[field] = value
+    with pytest.raises(export.ExportUnavailable, match='^native_charge_export_fee_work_capacity$'):
+        export.build_capture(pure_capture(state))
+
+
+def test_fee_index_checkpoint_preserves_original_export_cpu_refusal(monkeypatch):
+    import dashboard_operational_statement_fees as fees
+    state = native_state()
+    state['engine']['issues'] = [{'code': 'unrelated'} for _ in range(129)]
+    in_helper = [False]
+    native = fees.build_operational_statement_fee_index
+    def observed(*args, **kwargs):
+        in_helper[0] = True
+        try:
+            return native(*args, **kwargs)
+        finally:
+            in_helper[0] = False
+    monkeypatch.setattr(fees, 'build_operational_statement_fee_index', observed)
+    monkeypatch.setattr(export.time, 'thread_time', lambda: 2.0 if in_helper[0] else 0.0)
+    with pytest.raises(export.ExportUnavailable, match='^native_charge_export_cpu_capacity$'):
+        export.build_capture(pure_capture(state))
