@@ -19,7 +19,7 @@ on:
 permissions:
   contents: read
 concurrency:
-  group: competitor-observatory-${{ github.event.pull_request.number || github.ref }}
+  group: competitor-observatory-${{ github.head_ref || github.ref_name }}
   cancel-in-progress: true
 jobs:
   backend:

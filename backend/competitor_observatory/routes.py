@@ -124,6 +124,10 @@ def make_observatory_router(db, current_user, *, service=None, config=None):
                 saved.append(await service.save_source(owner, row.model_dump(exclude_none=True)))
             except ObservatoryError as exc:
                 errors.append({"index": position, "code": exc.code})
+            except PreviewWorkerError as exc:
+                errors.append({"index": position, "code": exc.code})
+            except ValueError:
+                errors.append({"index": position, "code": "observatory_invalid_request"})
         return {"sources": saved, "errors": errors}
 
     @router.patch("/sources/{source_id}")

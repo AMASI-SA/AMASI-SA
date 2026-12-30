@@ -358,9 +358,13 @@ async def collect_loaded_page(page, profile: dict, network: NetworkEvidence, *, 
             if visible is None:
                 reason = "load_more_disappeared_without_terminal"
                 break
-            await visible.click(timeout=10000)
+            # The public loader has one read-only handler. The list can keep
+            # growing while Playwright waits for actionability, so invoke that
+            # handler without a layout-stability prerequisite.
+            await visible.evaluate("button => button.click()")
         else:
-            await page.locator(selectors["listSelector"]).scroll_into_view_if_needed(timeout=10000)
+            # A growing infinite-scroll container is intentionally unstable.
+            # Scrolling the document directly still uses the store's own loader.
             await page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
     verified = sort_is_verified(state, network)
     if not verified and not preview:
@@ -470,7 +474,10 @@ async def _browser_collect(url: str, profile: dict, *, preview=False) -> dict:
                                          "dns_pinned": True, "http_status": response.status,
                                          "navigation_attempts": navigation_attempts})
             if preview:
-                categories = await page.locator('a[href*="/category/"]').evaluate_all(
+                # Main-content category tabs describe children. Whole-page
+                # navigation would incorrectly propose unrelated departments.
+                category_selector = profile.get("selectors", {}).get("categories", 'main a[href*="/category/"]')
+                categories = await page.locator(category_selector).evaluate_all(
                     "els => els.map(a => ({url:a.href,scope:(a.textContent || '').trim().slice(0,250)}))")
                 suggestions, seen = [], set()
                 for category in categories[:300]:
@@ -484,7 +491,10 @@ async def _browser_collect(url: str, profile: dict, *, preview=False) -> dict:
                     except ValueError:
                         continue
                 result["suggested_sources"] = suggestions
-                result["scope"] = (await page.evaluate(_STATE, _selectors(profile))).get("heading", "")
+                final_state = await page.evaluate(_STATE, _selectors(profile))
+                result["scope_kind"] = "global" if final_state.get("source") == "product.index.sales" else "category"
+                result["scope"] = (("جميع الأقسام — " if result["scope_kind"] == "global" else "")
+                                   + final_state.get("heading", ""))
             if not preview and result.get("complete") and profile.get("_private_probe_dir"):
                 fetch_images = True
                 await _capture_private_samples(page, profile, result)
@@ -605,7 +615,8 @@ async def preview_source(url: str, config: dict | None = None) -> dict:
         result = await asyncio.wait_for(_browser_collect(canonical, profile, preview=True), timeout=180)
         return {"supported": bool(result.get("products") and result.get("sort_verified")),
                 "url": result.get("url", canonical), "store_name": profile.get("store_name", ""),
-                "scope": result.get("scope", ""), "sort": "best_selling", "profile_id": profile["id"],
+                "scope": result.get("scope", ""), "scope_kind": result.get("scope_kind"),
+                "sort": "best_selling", "profile_id": profile["id"],
                 "sort_verified": result.get("sort_verified", False), "sample": result.get("products", [])[:6],
                 "suggested_sources": result.get("suggested_sources", []), "evidence": result.get("evidence", {}),
                 **({"error_code": result["error_code"]} if result.get("error_code") else {})}

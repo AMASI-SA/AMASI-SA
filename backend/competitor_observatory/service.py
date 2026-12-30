@@ -559,7 +559,7 @@ class ObservatoryService:
                     row["first_seen_at"] = previous_appearance
                     if row["status"] == "new":
                         row["status"], row["first_observed_in_list"] = "returning", False
-                row.update({"source_id": source["id"], "store_name": source.get("store_name"),
+                row.update({"source_id": source["id"], "store_name": current.get("store_name", source.get("store_name")),
                     "definition_key": selected_definition, "current_series": selected_definition == source["definition_key"],
                     "scope": current.get("scope", source.get("scope")), "captured_at": current["captured_at"],
                     "baseline_at": comparison_meta["baseline_at"], "comparison_available": comparison_meta["comparison_available"]})
@@ -594,7 +594,7 @@ class ObservatoryService:
         for meta in records:
             product = meta.get("products", [None])[0]
             definition = meta["definition_key"]
-            series.setdefault(definition, {"definition_key": definition, "source_url": meta.get("source_url"),
+            series.setdefault(definition, {"definition_key": definition, "source_url": meta.get("source_url"), "store_name": meta.get("store_name"),
                 "scope": meta.get("scope"), "sort": meta.get("sort"), "first_at": meta["captured_at"],
                 "last_at": meta["captured_at"], "snapshot_count": 0,
                 "current_series": definition == source["definition_key"]})

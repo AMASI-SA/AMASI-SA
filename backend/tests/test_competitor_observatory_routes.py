@@ -153,3 +153,31 @@ async def test_strict_payloads_timezone_validation_and_archive_preview_before_im
         assert preview.status_code == 200 and preview.json()["compatible"] is False
         assert await db.competitor_observatory_snapshots.count_documents({}) == 0
         assert (await client.post("/api/competitor-observatory/worker/run")).status_code == 404
+
+
+@pytest.mark.asyncio
+async def test_batch_preserves_successes_and_reports_worker_or_validation_failures():
+    from competitor_observatory.preview import PreviewWorkerError
+
+    db, collector, service, client = await fixture()
+    original = collector.preview_source
+
+    async def preview(url, config):
+        if url.endswith("busy"):
+            raise PreviewWorkerError("preview_worker_busy")
+        if url.endswith("invalid"):
+            raise ValueError("invalid")
+        return await original(url, config)
+
+    collector.preview_source = preview
+    async with client:
+        client.headers["actor"] = "manager"
+        result = await client.post("/api/competitor-observatory/sources/batch", json={"sources": [
+            {"url": "https://catalog.example/list"}, {"url": "https://catalog.example/busy"},
+            {"url": "https://catalog.example/invalid"},
+        ]})
+        assert result.status_code == 201
+        assert len(result.json()["sources"]) == 1
+        assert result.json()["errors"] == [{"index": 1, "code": "preview_worker_busy"},
+                                           {"index": 2, "code": "observatory_invalid_request"}]
+        assert await db.competitor_observatory_sources.count_documents({"user_id": "owner-a"}) == 1

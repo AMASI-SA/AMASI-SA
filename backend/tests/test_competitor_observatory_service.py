@@ -69,6 +69,25 @@ async def capture(service, source, *, day=30, hour=12, key=None, slot=None):
 
 
 @pytest.mark.asyncio
+async def test_historical_report_keeps_observed_store_name_after_source_edit(db):
+    service, collector, source = await setup(db, [complete(), complete()])
+    await capture(service, source, day=28, key="old-store")
+    original = collector.preview_source
+
+    async def renamed(url, config):
+        result = await original(url, config)
+        return {**result, "store_name": "متجر اصطناعي آخر"}
+
+    collector.preview_source = renamed
+    await service.save_source("owner-one", {"url": "https://shop.test/category/two?sort=bestSell"}, source["id"])
+    await capture(service, source, day=29, key="new-store")
+    historical = await service.report("owner-one", source_id=source["id"], current_at=NOW.replace(day=28, hour=20).isoformat())
+    latest = await service.report("owner-one", source_id=source["id"])
+    assert historical["products"][0]["store_name"] == "متجر اصطناعي"
+    assert latest["products"][0]["store_name"] == "متجر اصطناعي آخر"
+
+
+@pytest.mark.asyncio
 async def test_source_tracking_dedup_preserves_sort_and_owner_isolation(db):
     service, _, source = await setup(db)
     same = await service.save_source("owner-one", {"url": source["url"] + "&utm_source=fixture"})

@@ -150,8 +150,10 @@ class FakeLocator:
         self.page.loading = True
         self.page.ticks = 0
         self.page.clicks += 1
+    async def evaluate(self, script):
+        await self.click()
     async def scroll_into_view_if_needed(self, **kwargs):
-        pass
+        raise AssertionError("Growing product lists must not wait for layout stability")
 
 
 class FakePage:
