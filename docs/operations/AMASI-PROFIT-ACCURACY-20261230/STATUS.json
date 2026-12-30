@@ -1,0 +1,105 @@
+{
+  "task_id": "AMASI-PROFIT-ACCURACY-20261230",
+  "repository": "AMASI-SA/AMASI-SA",
+  "project_issue": 2563,
+  "reviewed_related_pr": 2672,
+  "task_branch": "codex/amasi-profit-accuracy-20261230",
+  "baseline_commit": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
+  "state": "SOURCE_VERIFIED_CHECKPOINT_FOR_REVIEW",
+  "remote_checkpoint": {
+    "authorization_url": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8230954303",
+    "scope": "commit reviewed task files, non-force push only the dedicated branch, one sanitized issue2563 handoff",
+    "exact_commit_location": "Git commit containing this record and the AMASI-PROFIT-DONE ledger entry",
+    "record_kind": "creation-time source evidence; push/readback and ledger result recorded externally"
+  },
+  "source_paths": [
+    "backend/mezan_mcp/ads_decision_profit.py",
+    "backend/mezan_mcp/ads_decision_sources.py",
+    "backend/tests/test_mezan_mcp_profit_accuracy.py"
+  ],
+  "verification": {
+    "environment": {
+      "os": "Windows",
+      "python": "3.13.15",
+      "mongodb": "7.0.16",
+      "data": "synthetic_only",
+      "mongo_isolation": "owned_loopback_replica_process_and_new_storage_directory",
+      "ci_environment_equivalence": false
+    },
+    "integrated": {
+      "exit_code": 0,
+      "passed": 515,
+      "failed": 0,
+      "errors": 0,
+      "skipped": 0,
+      "suite_file_counts": {
+        "backend/tests/test_mezan_mcp_profit_accuracy.py": 54,
+        "backend/tests/test_mezan_mcp_ads_decision.py": 46,
+        "backend/tests/test_mezan_mcp_order_cost_components.py": 37,
+        "backend/tests/test_mezan_mcp_ads_order_cost_evidence.py": 94,
+        "backend/tests/test_mezan_mcp_ai_executive.py": 79,
+        "backend/tests/test_mezan_mcp_ads_decision_marketing.py": 58,
+        "backend/tests/test_mezan_mcp_finance_read.py": 28,
+        "backend/tests/test_mezan_mcp_finance_selected_reads.py": 11,
+        "backend/tests/test_mezan_mcp_finance_stream.py": 20,
+        "backend/tests/test_mezan_mcp_finance_snapshot.py": 25,
+        "backend/tests/test_mezan_product_profitability_catalogue_json.py": 21,
+        "backend/tests/test_order_cost_authority.py": 16,
+        "backend/tests/test_order_profitability_summary.py": 12,
+        "backend/tests/test_sold_product_cost_details.py": 14
+      },
+      "receipt_filename": "profit-accuracy-final-full.xml",
+      "receipt_sha256": "8746479b886e0fe3f1dd1fd9dde0f943997e9019f98aae40e9d823fcbc94a6ac"
+    },
+    "independent_review": {
+      "verdict": "PASS",
+      "new_regression_cases": 54,
+      "unresolved_material_findings": 0,
+      "receipt_filename": "review-profit-accuracy-final-54.xml"
+    },
+    "changed_path_overlap_with_2672": [],
+    "diff_check": {
+      "command": "git diff --check",
+      "exit_code": 0
+    },
+    "command": "PYTHONPATH=backend:backend/tests:. python -m pytest --noconftest -q -rs backend/tests/test_mezan_mcp_profit_accuracy.py backend/tests/test_mezan_mcp_ads_decision.py backend/tests/test_mezan_mcp_order_cost_components.py backend/tests/test_mezan_mcp_ads_order_cost_evidence.py backend/tests/test_mezan_mcp_ai_executive.py backend/tests/test_mezan_mcp_ads_decision_marketing.py backend/tests/test_mezan_mcp_finance_read.py backend/tests/test_mezan_mcp_finance_selected_reads.py backend/tests/test_mezan_mcp_finance_stream.py backend/tests/test_mezan_mcp_finance_snapshot.py backend/tests/test_mezan_product_profitability_catalogue_json.py backend/tests/test_order_cost_authority.py backend/tests/test_order_profitability_summary.py backend/tests/test_sold_product_cost_details.py",
+    "mongo_setup": "Use an owned disposable loopback replica and the repository test environment variables; do not target production.",
+    "baseline_red": [
+      {
+        "receipt": "profit-accuracy-baseline.xml",
+        "result": "26 failed/6 passed; 23 production regression cases and 3 fixture defects. Fixture defects were corrected; not 26 product bugs."
+      },
+      {
+        "receipt": "profit-accuracy-cost-baseline.xml",
+        "result": "4 failed/9 passed/23 deselected after correcting the fixture; frozen detail and refund flag regressions."
+      },
+      {
+        "receipt": "profit-accuracy-review-regressions-red.xml",
+        "result": "3 failed/4 passed/47 deselected; optional-detail overflow and child scope completeness regressions."
+      }
+    ]
+  },
+  "production_changed_by_this_task": false,
+  "financial_writes": false,
+  "advertising_writes": false,
+  "merge": false,
+  "deployment": false,
+  "release_lease": false,
+  "ci": "integration CI not claimed; main conversation must explicitly invoke the new regression file",
+  "next_safe_action": "Complete the authorized non-force branch push and one AMASI-PROFIT-DONE issue2563 entry, verify remote HEAD, then wait for the reply there. No PR, shared CI/2672 changes, merge, deploy, financial or advertising action.",
+  "updated_at_utc": "2026-12-30T18:42:44.943161+00:00",
+  "source_sha256": {
+    "backend/mezan_mcp/ads_decision_profit.py": "dca91242fbbb5068b5a321f58670301ab7eab0d004546ff4d3dbeadae4ad410b",
+    "backend/mezan_mcp/ads_decision_sources.py": "35f76d003124cdce357169c0511664587d1e11f07634f3436d9f8c1b071f60c7",
+    "backend/tests/test_mezan_mcp_profit_accuracy.py": "2850113df05b8b6fee722b43f8e722c48a8235191621284cc566836435e0e4b9"
+  },
+  "last_observed_production_ref": "b3a5442b1bd5c7b1804ec22ac197799713f613d9",
+  "source_hash_basis": "SHA256 of raw reviewed working-file bytes; Git may normalize newlines.",
+  "remaining": [
+    "After the verified branch push and single handoff entry, wait for the reply in issue2563.",
+    "Main conversation must reconcile latest production and run the new test file explicitly in CI; shared workflows were preserved.",
+    "Fresh Python3.12/MongoDB8.0.26 CI on the integrated source is separate from these Windows local receipts.",
+    "Live profit snapshot availability, store expense/cost coverage and production latency were not tested or claimed.",
+    "No raw-Salla status conflict authority was added; normalized native lifecycle classification is the changed seam."
+  ]
+}

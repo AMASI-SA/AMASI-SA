@@ -207,6 +207,33 @@ ORDER_PROJECTION = {"_id": 0, **{key: 1 for key in ORDER_FIELDS}, "actual_paymen
         "exchange_rate", "date", "created_at", "updated_at", "payment_method", "payment_status", "paid_amount", "remaining_amount")}}
 
 
+def _profitability_status_category(status, policy):
+    from order_status_policy import DEFAULT_POLICY, default_category_for
+
+    status = str(status or "").strip()
+    native = default_category_for(status)
+    # A financial policy override cannot revive an explicitly cancelled or
+    # returned order. Keep those lifecycle states visible even if payment is
+    # still pending or needs review.
+    if native in {"cancelled", "refunded"}:
+        return native
+    configured = policy.get(status or "__none__", native)
+    if configured in {"cancelled", "refunded"}:
+        return configured
+    normalized = " ".join(status.casefold().replace("_", " ").split())
+    known_pending = DEFAULT_POLICY.get(status, DEFAULT_POLICY.get(status.casefold())) == "pending"
+    awaiting_review = normalized in {
+        "under review", "in review", "awaiting review", "waiting review", "waiting for review", "pending review",
+        "قيد المراجعة", "انتظار المراجعة", "بانتظار المراجعة", "بإنتظار المراجعة",
+        "قيد المراجعه", "انتظار المراجعه", "بانتظار المراجعه", "بإنتظار المراجعه",
+    }
+    # Known unfinished states cannot be promoted to confirmed sales by a
+    # saved mapping. Other merchant-defined statuses retain the native policy.
+    if status in {"", "\\N"} or known_pending or awaiting_review:
+        return "pending"
+    return configured if configured in {"confirmed", "pending"} else "pending"
+
+
 async def catalogue(db, owner, arguments):
     query = {"user_id": owner}
     selectors = []
@@ -238,7 +265,6 @@ async def catalogue(db, owner, arguments):
 async def load_facts(db, owner, period, arguments=None, products=None):
     from order_cost_authority import load_order_cost_authority, order_items, resolve_order_line_cost
     from order_currency import hydrate_order_currency_fields
-    from order_status_policy import default_category_for
     from awaiting_payment_eligibility import financial_cohort_eligibility
     from .ads_decision_profit import order_facts
     from operational_payment_evidence import _instant
@@ -316,9 +342,9 @@ async def load_facts(db, owner, period, arguments=None, products=None):
             if not number or number in seen:
                 fail("duplicate_order_identity", 409)
             seen.add(number)
-            category = policy.get(order.get("order_status"), default_category_for(order.get("order_status")))
+            category = _profitability_status_category(order.get("order_status"), policy)
             eligibility = financial_cohort_eligibility(order, (order.get("raw_by_source") or {}).get("salla_direct") or {}, owner=owner)
-            if not eligibility["eligible"] or eligibility["review_required"]:
+            if category == "confirmed" and (not eligibility["eligible"] or eligibility["review_required"]):
                 category = "pending"
             costs = [resolve_order_line_cost(item, order_number=number, product_id=item.get("parent_product_id") or item.get("product_id"),
                 catalog_cost={"historical_cost_verified": False, "calculation_cost_available": False,
