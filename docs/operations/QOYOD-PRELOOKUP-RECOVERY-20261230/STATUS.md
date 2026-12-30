@@ -1,5 +1,56 @@
 # Qoyod prelookup recovery — operational handoff
 
+## Rounding source1773 verified locally and in Linux; native connection blocked
+
+Draft#2675 current source A is1773c09ad309a419bccd38971ca4d4908485f438,
+base84ca1ddebde82cb04aa2b4f11d9303d18f052953. The new focused Linux job
+163400050846/run52789883133 passed29 tests, exit0, using the real builder and
+preflight plus independent document arithmetic and a mocked sender. It checked
+merge e5444f0 of that exact source into84ca. The first b45 CI run's fixture-key
+length error is fixed in1773 without changing runtime/tests. Independent review
+found no blocker; runtime/test working-byte SHA256 values are05c96eeb60123215c27223a98bf9b3df79677eacac407a593b4046b78ea26880
+and82b39683a028d7489318d13b0d2e6e87e9878dca3d9b4871327e1c9993134d5e.
+
+Fresh offline differential: all five recorded numeric shapes refuse at-0.02 on
+unchanged84ca runtime; the candidate passes all five (2 exact,3 at-0.01 within
+the existing contract). The two historical intermediate-total assertions also
+fail on unchanged source with proper isolated test environment (2failed/3passed);
+they are preserved. No live replay followed these calculations.
+
+GitHub governed build produced candidate artifact18258485089/run52789883160.
+Its downloaded intent file SHA256 is5110463232582f88f4e87f54f893f509ca01a67295facc5d684c0b6ccde75033;
+candidate RG rg5-968d1fb4529a1c39647d7b91c2a15cc30dd8f0883a884b8238c5989f2f90b483,
+Frontend tree c16f685b2b534d20c5ca8b657eabc79669860527ce75db06e0f3b7c1a6092f03.
+Read-only comparison of both complete Backend/control manifests with Git A/J
+passes. Original full local candidate validation on Windows refuses source
+permissions0666; no permissions monkeypatch, surrogate success or bypass was
+used. The Linux CI performed its original candidate validation. Actual original
+Emergent rehearsal/status remain required and have not run for this source.
+
+Latest exact-head check snapshot:28 checks,20 success,6 expected scope skips,
+2 still running (Stock eligibility and Operational Balance Backend), no failure.
+Preserve the immutable source while collecting their terminal results. No new B,
+merge, /app change, rehearsal, lease or publication. New publication authorization
+and the original native gates are still outstanding.
+
+The owner-bound native project view again shows published version100/platform
+5f7868c, latest Deployment finished17:16Riyadh, with no newer deployment visible.
+Public health still matches the previously verified #2667 source/RG/flags. This
+is a fresh read, not a repeated original verify. A fresh own Code root briefly
+loaded a nonexistent remembered workspace; opening /app and one normal reload
+then show The editor failed to load. Do not disable CSP/extensions or restart a
+shared workspace to bypass the issue. Own failed Code/DB diagnostic tabs closed;
+foreign/unsaved tabs and all server processes were preserved. Production DB
+viewer required its original production connection; no secret was copied/read
+and no production DB query or data edit occurred through that viewer.
+
+Financial window remains CLOSED:9 confirmed new manual completions,1 stopped
+Salla-refresh job held,0 active jobs from this task. The exact next safe action
+is collect current-head CI, restore a legitimate original native terminal,
+read original guard status, and continue only if inactive. Do not infer a current
+lease status from health or clear a foreign lease. Salla cause still requires
+the saved component/version evidence; no guessed source change was made.
+
 ## Operation window CLOSED: NINE successes, ONE stopped Salla follow-up
 
 The prepared normal Salla case was submitted ONCE at15:42:59UTC and finished
