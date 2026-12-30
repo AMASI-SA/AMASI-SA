@@ -1,0 +1,78 @@
+{
+  "task_id": "preparation-freeform-service-recovery-20261229",
+  "repository": "AMASI-SA/AMASI-SA",
+  "branch": "codex/preparation-service-release-r4-20261230",
+  "generation": "R4",
+  "implementation_sha": "6271cfdcc2abdef124fc42507b1a06938ee02190",
+  "production_base": "8657995ec31d4a88ffa5ecc6c1547c5a2611be5d",
+  "original_implementation_commits": [
+    "9daedc63ae8f112c5884a1b3140ab7c031259ce2",
+    "37b02fd5abe635136506a219dcca1439600309de"
+  ],
+  "state": "Fresh source candidate on stock2657 production merge; R4 local suite and new source/intent CI pending",
+  "scope": "Resolve option-level free-form customization services, confirmed-abort assignment rejection and authoritative empty original snapshots; preserve all2657 stock logic",
+  "changed_files": [
+    ".github/workflows/review-completion-resumable.yml",
+    "backend/preparation_assignment_v2.py",
+    "backend/preparation_piece_operations.py",
+    "backend/preparation_piece_line_services.py",
+    "backend/tests/test_preparation_assignment_v2.py",
+    "backend/tests/test_preparation_freeform_service_bindings.py"
+  ],
+  "stock_preservation": {
+    "production_merge": "8657995ec31d4a88ffa5ecc6c1547c5a2611be5d",
+    "reviewed_B": "d48dd63bca8a07c01551f4fa042f51d23a221cfa",
+    "merge_tree_equals_reviewed_B": true,
+    "all_nine_changed_backend_files_identical_to_base": true,
+    "operational_atomic_blob": "16fee2443373643d5338463d65258ec9f1b51bf0",
+    "four_guards_preserved": "customer_return_restock profile; private authorized write/owner/method fence; generic event insertion rejection; admission fence",
+    "proof_command": "git diff --exit-code 8657995ec31d4a88ffa5ecc6c1547c5a2611be5d HEAD -- <all nine2657 backend paths>: exit0",
+    "scope_check": "Only original six functional/test/CI paths changed before this status document; diff --check exit0"
+  },
+  "verification": {
+    "R4_local": "pending",
+    "planned_command": "python -B -m pytest --noconftest --asyncio-mode=auto -q -p no:cacheprovider -o asyncio_default_fixture_loop_scope=function --tb=short --junitxml=<evidence>/r4/integration-regression.xml backend/tests/test_preparation_assignment_v2.py backend/tests/test_preparation_freeform_service_bindings.py backend/tests/test_combined_preparation_assignment_contract.py backend/tests/test_preparation_piece_operations.py backend/tests/test_preparation_piece_line_services.py backend/tests/test_supplier_option_service_policy.py backend/tests/test_preparation_file_failure_safety.py backend/tests/test_preparation_supplier_dispatch.py backend/tests/test_stock_order_files.py backend/tests/test_stock_supplier_customization.py backend/tests/test_supplier_invoice_service_eligibility.py backend/tests/test_supplier_invoice_service_candidates.py backend/tests/test_opening_stock_policy_compat.py backend/tests/test_operational_salla_release.py backend/tests/test_customer_return_restock.py backend/tests/test_inventory_pilot_handoff.py backend/tests/test_pilot13_restock_coverage.py",
+    "environment": "Disposable loopback Mongo replica only; no provider, ERP, accounting or production writes",
+    "original_trace_limit": "Original production incident trace unavailable; live legacy binding and exact-shape reproduction support matching mechanism"
+  },
+  "historical_R3": {
+    "PR": 2658,
+    "A": "548be5f6d7e3e6f5be31ceb7494d3d98d080383b",
+    "B": "8576c9980e5c72a8a7a30f188e73635ee1f06b8d",
+    "base": "87b3356bdf9e97bf3d5016f29bd14af7df3ff025",
+    "verification": "265 local tests and34 exact-B checks passed; identity obsolete after production advanced; preserve immutable pair, never deploy"
+  },
+  "priority_release": {
+    "PR": 2657,
+    "actor": "pilot13-restock-2657",
+    "source": "4dbe0ed30bd177d7583eda94ef4a9772bada05b6",
+    "runtime": "rg5-9a5fef179fb3aef00e3c4e86bd2a97e102247017c048f773fcfb32a0965568a4",
+    "state": "Owner reports one deployment started00:29Riyadh on2026-12-30; newer visible success/original verify3/inactive and explicit window handoff pending",
+    "foreign_lease": "Coordination data only; never use or clear another owner's lease"
+  },
+  "native_state": "User previously signed in and original pending attempt/same-file controls confirmed on staff101; preserved, no new request or replay. Reinspect after verified R4 deployment.",
+  "authorization": "Original user explicitly authorized fix, merge and publish; authorization persists. No additional publication permission required after gates and handoff.",
+  "release_order": [
+    "Finish current2657 deployment with owner original verify3/inactive and explicit handoff, retaining Qoyod work",
+    "Preparation releaseR4: fresh A/B and CI, authorized deployment and original native acceptance",
+    "Financial proposed90minute window after our official handoff; financial publication authorization separate; no lease during CI"
+  ],
+  "source_A": "Record exact immutable source SHA externally in PR and ledger",
+  "intent_B": null,
+  "candidate_runtime_release_id": null,
+  "production_changed_by_this_task": false,
+  "own_shared_app_mutations": false,
+  "own_release_lease_or_deployment_started": false,
+  "production_assignment_verified": false,
+  "task_complete": false,
+  "next_safe_actions": [
+    "Push source A and Draft PR, run new Linux source build and isolated335-scope integration suite; actual collected result determines count",
+    "Review new candidate full manifests/provenance and freeze new intent-only B; preserve R3 pair",
+    "Complete exact-B checks and Node20/24 adapter rehearsals",
+    "Wait original2657 verification/inactive plus explicit release-window handoff before production merge or /app changes",
+    "Fresh origin, ordinary merge/tree proof, actual /app status and governed rehearsal, own prepare/prepublish, one publish and newer visible success/original verify3",
+    "Resume same native pending attempt and verify requested employee; then hand off financial window"
+  ],
+  "updated_at": "2026-12-29T21:44:30.629Z"
+}
+

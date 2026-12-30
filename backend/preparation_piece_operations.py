@@ -254,6 +254,7 @@ def inherit_required_services(
 ) -> list[dict[str, Any]]:
     """Inherit services while preserving why each service is invoice-eligible."""
     selected_pairs = _selected_spec_pairs(line)
+    filled_option_names = {name for name, _value in selected_pairs}
     inherited: dict[str, dict[str, Any]] = {}
 
     def add(
@@ -311,9 +312,15 @@ def inherit_required_services(
             continue
         option_name = _normalized(binding.get("option_name"))
         value_name = _normalized(binding.get("value_name"))
-        if not option_name or not value_name:
+        if not option_name:
             continue
-        if (option_name, value_name) not in selected_pairs:
+        # Free-form bindings describe presence, not a literal customer answer.
+        # Legacy __option__ and current filled labels cannot equal every name.
+        if _text(binding.get("value_id")) in {"__option__", "filled"}:
+            selected = option_name in filled_option_names
+        else:
+            selected = bool(value_name) and (option_name, value_name) in selected_pairs
+        if not selected:
             continue
         add(
             binding.get("resource_id"),
@@ -410,7 +417,10 @@ def build_piece_documents(
         )
         services = list(line_service_context.get("services") or [])
         if line.get("stock_service_only") and not services:
-            raise HTTPException(409, detail={"code": "stock_service_link_required"})
+            raise HTTPException(409, detail={
+                "code": "stock_service_link_required",
+                "message": "لا توجد خدمة تجهيز مرتبطة بخيارات هذه القطعة المخزنية؛ راجع ربط الخدمات في إعدادات المنتج.",
+            })
         signature = "|".join(sorted(_text(row.get("service_id")) for row in services))
         duration_minutes = int(duration_by_signature.get(
             (employee_id, product_id, signature),
