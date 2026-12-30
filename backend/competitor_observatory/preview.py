@@ -11,6 +11,7 @@ import os
 from pathlib import Path
 import signal
 import sys
+from urllib.parse import urlsplit
 
 from .safety import canonicalize_url, profile_for_url
 
@@ -24,6 +25,20 @@ class PreviewWorkerError(RuntimeError):
     def __init__(self, code):
         super().__init__(code)
         self.code = code
+
+
+def _preview_profile(url, config):
+    profile = profile_for_url(url, config)
+    if profile is not None:
+        return profile
+    parts = urlsplit(url)
+    for candidate in config.get("profiles", []):
+        if (candidate.get("host") == parts.hostname and parts.path in candidate.get("entry_paths", [])
+                and candidate.get("default_list_path")):
+            mapped = parts._replace(path=candidate["default_list_path"]).geturl()
+            if profile_for_url(mapped, {"profiles": [candidate]}) is not None:
+                return candidate
+    return None
 
 
 def _worker_environment():
@@ -76,7 +91,7 @@ async def _exchange(process, payload):
 async def preview_in_worker(url, config):
     # Limit browser pressure independently from the operational request pool.
     canonical = canonicalize_url(url)
-    if profile_for_url(canonical, config) is None:
+    if _preview_profile(canonical, config) is None:
         return {"supported": False, "sort_verified": False, "sample": [], "suggested_sources": [],
                 "error_code": "unsupported_source"}
     try:
@@ -91,7 +106,7 @@ async def preview_in_worker(url, config):
 
 async def _run_preview_in_worker(url, config):
     canonical = canonicalize_url(url)
-    profile = profile_for_url(canonical, config)
+    profile = _preview_profile(canonical, config)
     if profile is None:
         return {"supported": False, "sort_verified": False, "sample": [], "suggested_sources": [],
                 "error_code": "unsupported_source"}

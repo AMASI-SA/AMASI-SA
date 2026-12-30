@@ -80,6 +80,24 @@ async def test_missing_worker_reports_unavailable_instead_of_unsupported_store(m
 
 
 @pytest.mark.asyncio
+async def test_store_homepage_reaches_private_default_list_in_separate_worker(tmp_path, monkeypatch):
+    interpreter = tmp_path / "worker-python"
+    interpreter.touch()
+    monkeypatch.setenv("COMPETITOR_OBSERVATORY_WORKER_PYTHON", str(interpreter))
+    config = {"profiles": [{**CONFIG["profiles"][0], "entry_paths": ["/"], "default_list_path": "/products"}]}
+    process = Process(json.dumps({"supported": True, "sort_verified": True, "sample": []}).encode())
+
+    async def create(*args, **kwargs):
+        return process
+
+    monkeypatch.setattr(asyncio, "create_subprocess_exec", create)
+    assert (await preview.preview_in_worker("https://catalog.example/", config))["supported"]
+    request = json.loads(process.stdin.data)
+    assert request["url"] == "https://catalog.example/"
+    assert request["config"]["profiles"][0]["default_list_path"] == "/products"
+
+
+@pytest.mark.asyncio
 async def test_oversized_worker_reply_is_bounded_and_process_is_cleaned_up(tmp_path, monkeypatch):
     interpreter = tmp_path / "worker-python"
     interpreter.touch()
