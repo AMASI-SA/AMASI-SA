@@ -25,6 +25,7 @@ from preparation_supplier_dispatch import (
     _require_preparation_worker,
 )
 from preparation_piece_operations import PIECES
+from preparation_pdf_unit_card_expansion import split_quantity_card_note
 from reviewed_preparation_batches import (
     BATCHES,
     _card_field_projection,
@@ -233,8 +234,25 @@ async def build_supplier_dispatch_pdf(
         unit_row["unit_index"] = int(piece.get("unit_index") or 1)
         unit_row["unit_indices"] = [unit_row["unit_index"]]
         unit_row["quantity"] = 1
+        # Older batches may cache a different projection. Rebuild only the
+        # print copy from the reviewed snapshot, retaining legacy-only fields.
+        fields = [field for field in source.get("file_spec_fields") or []
+                  if isinstance(field, dict)]
+        if fields:
+            projected = _card_field_projection(fields, source.get("preparation_note"))
+            for key in ("customer_name", "size", "color", "note"):
+                if projected[key]:
+                    unit_row[key] = projected[key]
+            unit_row["product_options"] = {
+                **dict(unit_row.get("product_options") or {}),
+                **projected["product_options"],
+            }
         line = _line_from_batch_storage(unit_row, batch)
         _assert_saved_customer_options_preserved(source, line, piece=piece)
+        # Ordered cards print preparation_note separately from customer fields.
+        split = split_quantity_card_note(source.get("source_line_quantity"), unit_row["unit_index"])
+        if fields and split and split in _text(source.get("note")) and split not in _text(line.preparation_note):
+            line.preparation_note = " | ".join(filter(None, [line.preparation_note, split]))
         lines.append(line)
 
     return generate_amasi_product_file_pdf(
