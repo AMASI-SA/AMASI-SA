@@ -403,6 +403,48 @@ def visible(ctx, workflow):
                                     if item.get("stock_pick") for p in item["stock_locations"]])
 
 
+async def _active_queue_rows(db, selector):
+    """Join status before paging so cancelled files never inflate either counter."""
+    from types import SimpleNamespace
+
+    async def active_numbers(batch):
+        numbers = [w["order_number"] for w in batch]
+        active = set()
+        projection = {"order_number": 1, "order_status": 1, "order_status_slug": 1,
+                      "raw_by_source.salla_direct.status": 1, "raw_by_source.salla_direct.status_slug": 1}
+        async for src in db.unified_orders.find(
+                {"user_id": selector["user_id"], "order_number": {"$in": numbers}}, projection):
+            raw = (src.get("raw_by_source") or {}).get("salla_direct") or {}
+            states = (src.get("order_status"), src.get("order_status_slug"),
+                      raw.get("status"), raw.get("status_slug"))
+            def labels(value):
+                if isinstance(value, dict):
+                    for key in ("name", "label", "slug", "customized"):
+                        yield from labels(value.get(key))
+                elif isinstance(value, str) and value.strip():
+                    yield value
+
+            if all(order_is_active(SimpleNamespace(status=label))
+                   for value in states for label in labels(value)):
+                active.add(src["order_number"])
+        return active
+
+    batch = []
+    async for row in db[WORKFLOWS].find(selector).sort([("stock_created_at", 1), ("order_number", 1)]):
+        batch.append(row)
+        if len(batch) == 100:
+            allowed = await active_numbers(batch)
+            for w in batch:
+                if w["order_number"] in allowed:
+                    yield w
+            batch.clear()
+    if batch:
+        allowed = await active_numbers(batch)
+        for w in batch:
+            if w["order_number"] in allowed:
+                yield w
+
+
 def card(w):
     saved = w.get("stock_file") or {}
     picked = units(w)
@@ -465,7 +507,7 @@ def mount(router, db, current_user):
         selector = {"user_id": ctx["merchant_id"], "stock_route": scope,
                     "stage": {"$in": ["ready_to_ship", "reviewed", "in_progress"]},
                     "assembly_status": {"$ne": "completed"}}
-        async for w in db[WORKFLOWS].find(selector).sort([("stock_created_at", 1), ("order_number", 1)]):
+        async for w in _active_queue_rows(db, selector):
             if not visible(ctx, w) or query.strip().lstrip("#") not in w["order_number"]:
                 continue
             bucket = "working" if w.get("stock_file") else "waiting"

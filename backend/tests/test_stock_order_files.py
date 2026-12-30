@@ -140,6 +140,12 @@ async def exercise_upload(monkeypatch, replica=None):
         assert (await client.post(root, json={**payload, "client_request_id": "two"})).status_code == 409
         work = (await client.get(root+"/orders?scope=full&state=working")).json()
         assert work["working_count"] == 1 and work["waiting_count"] == 0
+        for field, value in (("order_status", "ملغي"), ("order_status_slug", "cancelled"),
+                             ("raw_by_source.salla_direct.status", {"slug": "canceled"})):
+            await db.unified_orders.update_one({}, {"$set": {field: value}})
+            hidden = (await client.get(root+"/orders?scope=full&state=working")).json()
+            assert hidden["working_count"] == hidden["total"] == 0 and not hidden["items"]
+            await db.unified_orders.update_one({}, {"$unset": {field: ""}})
         url = root+"/"+res.json()["batch_id"]+"/pdf"
         pdf = (await client.get(url)).content
         assert pdf.startswith(b"%PDF") and (await client.get(url)).content == pdf
