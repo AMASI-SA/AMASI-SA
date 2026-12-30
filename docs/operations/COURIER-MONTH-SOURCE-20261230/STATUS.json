@@ -3,7 +3,7 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/courier-source-evidence-20261230",
   "base_sha": "967ef4556c1cfc1b4679737323a41551076267a4",
-  "state": "PR2676_MERGED_CI_GREEN_BACKUP_STAGED_AGENT_DOWNLOAD_IN_PROGRESS_NOT_PUBLISHED",
+  "state": "PR2676_MERGED_PRIVATE_BACKUP_DOWNLOAD_PARTS_IN_PROGRESS_NOT_PUBLISHED",
   "authorization": "Continue the courier-account repair under the existing unified courier contract; user instructed to continue fixing the pictured monthly account error.",
   "contract": "docs/operations/COURIER-MONTH-SOURCE-20261230/CONTRACT.md",
   "prior_authoritative_checkpoint": {
@@ -185,7 +185,7 @@
     "fresh_guard_status_active_before_save": false,
     "current_read_matches_source_and_release": true
   },
-  "publication_blocker": "Durable local archive/manifest download and exact hash checks remain unproved; user explicitly returned the work to this agent and cannot perform the download. No /app source FF, actual adapter, own lease or publication.",
+  "publication_blocker": "Archive download incomplete: 1/3 parts durably hash verified. No /app source update or publication.",
   "frozen_release": {
     "source_git_sha": "f9692b84bb58ff75313a6bef872c5b0fd34efc13",
     "intent_git_sha": "e4b5411dbf5ec36a3d654e0cfef5071582074eed",
@@ -427,7 +427,8 @@
     "original_files_rechecked": true,
     "staged_only": true,
     "durable_download_verified": false,
-    "financial_db_snapshot": false
+    "financial_db_snapshot": false,
+    "local_archive_sha256": null
   },
   "private_download_shortcuts": {
     "directory": "/app/.release-preserved/courier-2676-private-download",
@@ -446,6 +447,15 @@
   "agent_download_attempt": {
     "download_verified": false,
     "normal_https_result": "No download event/object returned; navigation timeout. No archive/manifest found in limited local Downloads/private file search.",
-    "next": "Use a supported normal file-link download without opening private content in the page; stop on authentication denial, no URL/token guessing."
+    "next": "Use a supported normal file-link download without opening private content in the page; stop on authentication denial, no URL/token guessing.",
+    "verified_manifest_sha256": "de56757a2f3e3bb55f23d9f6ea1e9921d9bf1edf2688a844166480ae57c8c68c",
+    "verified_durable_archive_parts": [
+      {
+        "part": 1,
+        "bytes": 20971520,
+        "sha256": "fbe5b73d33eb310bfe790511afceeab2777bf8a2aee2bf1abcffa94adf9a50ea"
+      }
+    ],
+    "native_download_method": "Quick Open absolute transfer file; focus Explorer, Menu key, native Download. Browser event may expose no local path; exact local file size/hash is the completion evidence."
   }
 }

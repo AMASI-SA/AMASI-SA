@@ -8,7 +8,7 @@
   "integrated_supplier_commit": "0dc0c9491e",
   "native_repository": "AMASI-SA/amasi-mobile",
   "native_branch": "codex/courier-monthly-unified-20261219",
-  "state": "PR2676_MERGED_CI_GREEN_BACKUP_STAGED_AGENT_DOWNLOAD_IN_PROGRESS_NOT_PUBLISHED",
+  "state": "PR2676_MERGED_PRIVATE_BACKUP_DOWNLOAD_PARTS_IN_PROGRESS_NOT_PUBLISHED",
   "continuation_chat": "01a2940d-3491-7543-a4bf-51a0ae70f814",
   "fresh_production_base": "2cd727749ec1e0f07e192942386af219e1664eca",
   "integrated_production_checkpoint": "5155ab07a10bc8f9d5ae54da773c85e4002b0f30",
@@ -359,7 +359,7 @@
   },
   "prior_shared_release_hold": {},
   "blocker": "Exact f969 CI/intent and guarded publication pending. Native review cases plus complete monthly, cross-app balance and PDF acceptance remain open.",
-  "publication_blocker": "Durable local archive/manifest download and exact hash checks remain unproved; user explicitly returned the work to this agent and cannot perform the download. No /app source FF, actual adapter, own lease or publication.",
+  "publication_blocker": "Archive download incomplete: 1/3 parts durably hash verified. No /app source update or publication.",
   "prior_balance_credit_review": {
     "finding": "An original native statement and latest owner clarification establish a documented older credit owed by the company, dating about a year before this operating period. Existing credit must not be reposted or replaced with cash.",
     "source_fix": "Only canonical documented unlinked bank-free SAR outgoing store-driver corrections enter prior-credit review context. Original amount/note/reference/recorded time are included in consent. Candidate fee still needs an explicit independent not-previously-booked review.",
@@ -478,7 +478,8 @@
     "original_files_rechecked": true,
     "staged_only": true,
     "durable_download_verified": false,
-    "financial_db_snapshot": false
+    "financial_db_snapshot": false,
+    "local_archive_sha256": null
   },
   "private_download_shortcuts": {
     "directory": "/app/.release-preserved/courier-2676-private-download",
@@ -497,6 +498,15 @@
   "agent_download_attempt": {
     "download_verified": false,
     "normal_https_result": "No download event/object returned; navigation timeout. No archive/manifest found in limited local Downloads/private file search.",
-    "next": "Use a supported normal file-link download without opening private content in the page; stop on authentication denial, no URL/token guessing."
+    "next": "Use a supported normal file-link download without opening private content in the page; stop on authentication denial, no URL/token guessing.",
+    "verified_manifest_sha256": "de56757a2f3e3bb55f23d9f6ea1e9921d9bf1edf2688a844166480ae57c8c68c",
+    "verified_durable_archive_parts": [
+      {
+        "part": 1,
+        "bytes": 20971520,
+        "sha256": "fbe5b73d33eb310bfe790511afceeab2777bf8a2aee2bf1abcffa94adf9a50ea"
+      }
+    ],
+    "native_download_method": "Quick Open absolute transfer file; focus Explorer, Menu key, native Download. Browser event may expose no local path; exact local file size/hash is the completion evidence."
   }
 }
