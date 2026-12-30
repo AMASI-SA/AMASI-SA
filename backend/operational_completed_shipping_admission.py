@@ -11,6 +11,7 @@ from decimal import Decimal
 from operational_balance_store import digest
 from operational_delivery_evidence import _instant
 from operational_financial_activity_runtime import checked_rows, preparation_checkpoint
+from operational_shipping_fee_review import payout_review_context
 
 MARKER = 'completed_shipping_admission'
 APPROVALS = 'completed_shipping_fee_approvals'
@@ -130,7 +131,7 @@ class CompletionReviewIndex:
             if row.get('direction') != 'outgoing':
                 continue
             party = tuple(row.get(k) for k in ('party_type', 'party_id', 'currency'))
-            self.payouts[party].append({k: deepcopy(row.get(k)) for k in ('id', 'amount', 'currency', 'kind', 'allocations')})
+            self.payouts[party].append(payout_review_context(row))
             if row.get('party_type') == 'courier':
                 for field in ('order_id', 'order_number'):
                     if row.get(field):
@@ -158,6 +159,8 @@ class CompletionReviewIndex:
             invalid = False
             for payout in payouts:
                 preparation_checkpoint()
+                if payout.get('settlement_scope') == 'account':
+                    continue  # Classified from the full canonical cash row above.
                 allocations = payout.get('allocations') or []
                 invalid |= (payout.get('kind') != 'payment' or not allocations
                     or sum((Decimal(str(a.get('amount'))) for a in allocations), Decimal(0)) != Decimal(str(payout['amount']))
@@ -189,7 +192,7 @@ class CompletionReviewIndex:
         self.movement_ids.add(movement['id'])
         self.allocated.add(charge['id'])
         self.positive_allocated.add(charge['id'])
-        self.payouts[party].append({k: deepcopy(movement.get(k)) for k in ('id', 'amount', 'currency', 'kind', 'allocations')})
+        self.payouts[party].append(payout_review_context(movement))
         for field in ('order_id', 'order_number'):
             if movement.get(field):
                 self.linked[(field, str(movement[field]))].append(movement)

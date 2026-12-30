@@ -6,6 +6,7 @@ orders by this reader. An owner-priced assignment and matching earned fee
 support the base delivery cost. Any applicable delivery policy must agree.
 """
 from collections import Counter, defaultdict
+from copy import deepcopy
 from decimal import Decimal, InvalidOperation
 from zoneinfo import ZoneInfo
 
@@ -97,6 +98,20 @@ def independent_driver_cash(movement):
                     "obligation_id", "ledger_txn_group_id", "accounting_operation_id")))
     except (ValueError, TypeError, ArithmeticError):
         return False
+
+
+def payout_review_context(movement):
+    """Keep cash visible in owner review without inventing an order allocation.
+
+    Preserve legacy context/hash bytes unless the complete original movement
+    satisfies the existing canonical on-account cash contract. Reclassifying
+    that movement later therefore invalidates the saved review basis as well.
+    """
+    result = {key: deepcopy(movement.get(key))
+              for key in ('id', 'amount', 'currency', 'kind', 'allocations')}
+    if _independent_driver_payment(movement):
+        result['settlement_scope'] = 'account'
+    return result
 
 
 class DriverEarnings:

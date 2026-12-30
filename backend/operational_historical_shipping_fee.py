@@ -3,7 +3,7 @@ from collections import Counter, defaultdict
 from decimal import Decimal
 
 from operational_balance_store import digest
-from operational_shipping_fee_review import amount
+from operational_shipping_fee_review import amount, payout_review_context
 from dashboard_cpu_budget import CPUWorkBudget, PARSER_BUDGET_MS
 from operational_financial_activity_runtime import checked_rows, preparation_checkpoint
 
@@ -87,7 +87,10 @@ def review(state, candidate):
             issues.append("يوجد سداد مخصص لأجرة هذا الطلب.")
         if not same_party(m) or m.get("direction") != "outgoing":
             continue
-        payouts.append({k: m.get(k) for k in ("id", "amount", "currency", "kind", "allocations")})
+        context = payout_review_context(m)
+        payouts.append(context)
+        if context.get('settlement_scope') == 'account':
+            continue
         if (m.get("kind") != "payment" or not allocations
                 or sum((amount(a["amount"]) for a in checked_rows(allocations)), Decimal(0)) != amount(m["amount"])
                 or any(a["obligation_id"] not in payable_ids for a in checked_rows(allocations))):

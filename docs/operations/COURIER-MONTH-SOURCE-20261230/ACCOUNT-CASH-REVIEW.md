@@ -1,0 +1,13 @@
+# Historical driver fee and account cash
+
+This source-only continuation starts at source A1756dff38f342ddff6aa2d6a0f9ca17a5168101f. It does not alter or reuse the frozen prior A/B pair on PR2671. It must receive a new reviewed source/intent pair before publication.
+
+The canonical native driver-earning reader distinguishes an explicitly recorded independent account payment from a payment allocated to a delivery fee. The generic completion-review index and the historical-fee reader instead reject every outgoing payment with empty allocations. A real-Mongo public regression reproduced the mismatch in all three review paths: missing-driver adoption, original-assignment adoption, and historical-fee preview. All three failed specifically on the previous-payment blocker, then passed after sharing the existing strict canonical predicate.
+
+The change retains every payment in owner review and its approval fingerprint. Only full original movements satisfying the existing independent driver cash contract receive the account-scope context. No fabricated allocation, payment, collection, opening, native completion or fee posting occurs during preview/confirmation. Gross fees still require the original physical-source review and explicit owner confirmation; reconciliation independently revalidates them. Legacy and allocated review contexts keep their prior shape and hashes. Source, party, cutoff, prior-money and stale-consent checks remain required.
+
+Initial verification: intended RED3 in11.54s; focused GREEN3 in12.29s with isolated real Mongo. Additional negative and integration cases are in progress; this is a WIP checkpoint, not release or financial acceptance. The first expanded run exposed five duplicate-keyword test setup errors and one expected malformed-allocation rejection; those assertions/setup have been corrected without weakening the production malformed-state guard. The fresh integrated run is recorded separately when complete.
+
+The owner also confirmed that the remaining cancelled completion had no delivery attempt, fee, customer cash or remittance. No source correction for that case has been saved. A separate bounded source correction must preserve prior provider history and reject existing financial/native claims; a cancellation alone must never erase an actual completed delivery.
+
+The last independently read official Production lease belongs to another release. This task has not cleared it, changed shared/app, merged, rehearsed, prepared or published. Actual monthly, cross-app balance and PDF acceptance remain open. Existing previously saved source authorities must not be saved again.
