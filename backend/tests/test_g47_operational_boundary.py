@@ -14,6 +14,241 @@ from accounting_ledger_v2 import (
 )
 from operational_atomic import operational_owner
 from stock_component_consumption_service import PLANS, UNITS, CLAIMS, LOCATIONS
+from pymongo.errors import ConnectionFailure, OperationFailure
+
+
+class _CommitProtocolCollection:
+    """Storage protocol double; no Mongo/client or durability claim."""
+    def __init__(self, db, name):
+        self.database, self.name = db, name
+
+    async def update_one(self, query, update, *, upsert=False, session=None):
+        row = self.database.rows.setdefault(self.name, {}).get(query["_id"])
+        if row is None and upsert:
+            row = {"_id": query["_id"], **update.get("$setOnInsert", {})}
+            self.database.rows[self.name][query["_id"]] = row
+        if row is not None:
+            row.update(update.get("$set", {}))
+            for key, value in update.get("$inc", {}).items():
+                row[key] = row.get(key, 0) + value
+
+    async def find_one(self, query, **kwargs):
+        return copy.deepcopy(self.database.rows.get(self.name, {}).get(query["_id"]))
+
+    async def insert_one(self, document, *, session=None):
+        self.database.rows.setdefault(self.name, {})[document["id"]] = copy.deepcopy(document)
+        self.database.write_sessions.append(session)
+
+
+class _CommitProtocolSession:
+    def __init__(self, db, faults):
+        self.db, self.faults = db, list(faults)
+        self.awaitables, self.options, self.calls = [], [], 0
+
+    async def __aenter__(self):
+        return self
+
+    async def __aexit__(self, *error):
+        return False
+
+    def with_transaction(self, callback, **options):
+        async def attempt():
+            self.calls += 1
+            self.options.append(options)
+            before = copy.deepcopy(self.db.rows)
+            committed = False
+            try:
+                result = await callback(self)
+                fault = self.faults.pop(0) if self.faults else None
+                if fault is not None:
+                    error, committed = fault
+                    raise error
+                committed = True
+                return result
+            finally:
+                if not committed:
+                    self.db.rows = before
+        pending = attempt()
+        self.awaitables.append(pending)
+        return pending
+
+
+class _CommitProtocolDatabase:
+    def __init__(self, faults, *, paused):
+        self.rows = {"mz2_atomic_owners": {"owner": {
+            "_id": "owner", "revision": 0, "writes_paused": paused, "control_revision": 7,
+        }}}
+        self.write_sessions = []
+        self.session = _CommitProtocolSession(self, faults)
+        self.session_starts = 0
+        self.client = self
+
+    async def command(self, command):
+        if command != "hello":
+            raise AssertionError("Unexpected protocol command")
+        return {"setName": "protocol_only", "logicalSessionTimeoutMinutes": 30}
+
+    async def start_session(self):
+        self.session_starts += 1
+        return self.session
+
+    def __getitem__(self, name):
+        return _CommitProtocolCollection(self, name)
+
+    def __getattr__(self, name):
+        return self[name]
+
+
+class _CommitRetryPolicyCases:
+    """Exercise real owner entry/capability boundaries against a commit seam."""
+    async def asyncSetUp(self):
+        self.callback_calls = 0
+
+    def database(self, *faults):
+        return _CommitProtocolDatabase(faults, paused=self.boundary == "operational")
+
+    async def write(self, scoped):
+        self.callback_calls += 1
+        await scoped.order_review_events.insert_one({"user_id": "owner", "id": "one"})
+        return "saved"
+
+    async def invoke(self, db, callback=None):
+        entry = operational_owner if self.boundary == "operational" else atomic_owner
+        return await entry(db, "owner", callback or self.write)
+
+    @staticmethod
+    def conflict(*labels):
+        return OperationFailure("synthetic aborted commit", 112, {"errorLabels": list(labels)})
+
+    def event_count(self, db):
+        return len(db.rows.get("order_review_events", {}))
+
+    async def test_aborted_transient_commit_replays_work_once(self):
+        db = self.database((self.conflict("TransientTransactionError"), False))
+        self.assertEqual(await self.invoke(db), "saved")
+        self.assertEqual((db.session.calls, self.callback_calls, self.event_count(db)), (2, 2, 1))
+        self.assertEqual(db.rows["mz2_atomic_owners"]["owner"], {
+            "_id": "owner", "revision": 1, "writes_paused": self.boundary == "operational", "control_revision": 7,
+        })
+
+    async def test_unknown_only_keeps_committed_effect_and_never_replays(self):
+        error = self.conflict("UnknownTransactionCommitResult")
+        db = self.database((error, True))
+        with self.assertRaises(OperationFailure) as caught:
+            await self.invoke(db)
+        self.assertIs(caught.exception, error)
+        self.assertEqual((db.session.calls, self.callback_calls, self.event_count(db)), (1, 1, 1))
+
+    async def test_dual_labels_keep_unknown_boundary(self):
+        error = self.conflict("TransientTransactionError", "UnknownTransactionCommitResult")
+        db = self.database((error, True))
+        with self.assertRaises(OperationFailure) as caught:
+            await self.invoke(db)
+        self.assertIs(caught.exception, error)
+        self.assertEqual((db.session.calls, self.callback_calls, self.event_count(db)), (1, 1, 1))
+
+    async def test_numeric_conflict_without_label_is_not_replayed(self):
+        db = self.database((self.conflict(), False))
+        with self.assertRaises(OperationFailure):
+            await self.invoke(db)
+        self.assertEqual((db.session.calls, self.callback_calls, self.event_count(db)), (1, 1, 0))
+
+    async def test_nontransient_failure_is_not_replayed(self):
+        db = self.database((OperationFailure("synthetic validation denial", 121), False))
+        with self.assertRaises(OperationFailure):
+            await self.invoke(db)
+        self.assertEqual((db.session.calls, self.callback_calls, self.event_count(db)), (1, 1, 0))
+
+    async def test_connection_failure_does_not_authorize_replay(self):
+        error = ConnectionFailure("synthetic lost connection")
+        db = self.database((error, True))
+        with self.assertRaises(ConnectionFailure) as caught:
+            await self.invoke(db)
+        self.assertIs(caught.exception, error)
+        self.assertEqual((db.session.calls, self.callback_calls, self.event_count(db)), (1, 1, 1))
+
+    async def test_domain_failure_is_not_replayed(self):
+        db = self.database()
+        async def denied(scoped):
+            await self.write(scoped)
+            raise HTTPException(409, "synthetic domain denial")
+        with self.assertRaises(HTTPException):
+            await self.invoke(db, denied)
+        self.assertEqual((db.session.calls, self.callback_calls, self.event_count(db)), (1, 1, 0))
+
+    async def test_cancelled_commit_is_not_replayed(self):
+        db = self.database((asyncio.CancelledError(), False))
+        with self.assertRaises(asyncio.CancelledError):
+            await self.invoke(db)
+        self.assertEqual((db.session.calls, self.callback_calls, self.event_count(db)), (1, 1, 0))
+
+    async def test_repeated_aborted_commits_stop_after_three(self):
+        error = self.conflict("TransientTransactionError")
+        db = self.database(*[(error, False)] * 4)
+        with self.assertRaises(OperationFailure) as caught:
+            await self.invoke(db)
+        self.assertIs(caught.exception, error)
+        self.assertEqual((db.session.calls, self.callback_calls, self.event_count(db)), (3, 3, 0))
+
+    async def test_exact_expiry_does_not_admit_another_transaction(self):
+        db = self.database((self.conflict("TransientTransactionError"), False))
+        with patch(self.boundary + "_atomic.monotonic", side_effect=[1000, 1120], create=True) as clock:
+            with self.assertRaises(OperationFailure):
+                await self.invoke(db)
+        self.assertEqual((db.session.calls, self.callback_calls), (1, 1))
+        self.assertEqual(clock.call_count, 2)
+
+    async def test_before_expiry_admits_one_fresh_attempt(self):
+        db = self.database((self.conflict("TransientTransactionError"), False))
+        with patch(self.boundary + "_atomic.monotonic", side_effect=[1000, 1119.999], create=True) as clock:
+            self.assertEqual(await self.invoke(db), "saved")
+        self.assertEqual((db.session.calls, self.callback_calls, clock.call_count), (2, 2, 2))
+
+    async def test_fresh_awaitables_preserve_session_and_transaction_options(self):
+        db = self.database((self.conflict("TransientTransactionError"), False))
+        await self.invoke(db)
+        self.assertEqual(db.session_starts, 1)
+        self.assertEqual(len(db.session.awaitables), 2)
+        self.assertIsNot(db.session.awaitables[0], db.session.awaitables[1])
+        self.assertTrue(all(session is db.session for session in db.write_sessions))
+        for options in db.session.options:
+            self.assertEqual(options["read_concern"].document, {"level": "snapshot"})
+            self.assertEqual(options["write_concern"].document, {"j": True, "w": "majority"})
+            self.assertEqual(options["read_preference"].name, "Primary")
+
+    async def test_success_is_not_cancelled_after_admission_window(self):
+        db = self.database()
+        with patch(self.boundary + "_atomic.monotonic", side_effect=[1000], create=True) as clock:
+            self.assertEqual(await self.invoke(db), "saved")
+        self.assertEqual((db.session.calls, clock.call_count), (1, 1))
+
+    async def test_replay_rechecks_inventory_fence_before_callback(self):
+        db = self.database((self.conflict("TransientTransactionError"), False))
+        with patch("inventory_write_gate.fence", side_effect=[None, HTTPException(423, "inventory paused")]) as fence:
+            with self.assertRaises(HTTPException) as caught:
+                await self.invoke(db)
+        self.assertEqual(caught.exception.status_code, 423)
+        self.assertEqual((db.session.calls, self.callback_calls, fence.await_count, self.event_count(db)), (2, 1, 2, 0))
+
+
+class OperationalCommitRetryPolicyTests(_CommitRetryPolicyCases, unittest.IsolatedAsyncioTestCase):
+    boundary = "operational"
+
+    async def test_caught_financial_denial_poison_remains_atomic(self):
+        db = self.database()
+        async def denied(scoped):
+            try:
+                await atomic_owner(scoped, "owner", AsyncMock())
+            except HTTPException:
+                pass
+            await self.write(scoped)
+        with self.assertRaises(HTTPException):
+            await self.invoke(db, denied)
+        self.assertEqual((db.session.calls, self.event_count(db)), (1, 0))
+
+
+class AccountingCommitRetryPolicyTests(_CommitRetryPolicyCases, unittest.IsolatedAsyncioTestCase):
+    boundary = "accounting"
 
 
 class OperationalBoundaryTests(unittest.IsolatedAsyncioTestCase):
