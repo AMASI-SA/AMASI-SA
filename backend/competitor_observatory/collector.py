@@ -22,7 +22,7 @@ from .safety import (canonicalize_url, chromium_host_rules, permitted_resource,
 
 normalize_url = canonicalize_url
 
-_EXTRACT = r"""({listSelector, cardSelector}) => {
+_EXTRACT = r"""({listSelector, cardSelector, titleSelector}) => {
   const list = document.querySelector(listSelector);
   if (!list) return {cards: [], rawCount: 0, malformed: 0};
   const tidy = x => typeof x === 'string' ? x.replace(/\s+/g,' ').trim().slice(0,500) : '';
@@ -32,11 +32,12 @@ _EXTRACT = r"""({listSelector, cardSelector}) => {
   let malformed = 0;
   const cards = nodes.map(el => {
     const p = el.product && typeof el.product === 'object' ? el.product : {};
-    const a = el.querySelector('h3 a[href], h2 a[href], .s-product-card-content-title a[href], a[href*="/p"]');
+    const heading = el.querySelector(titleSelector);
+    const a = heading?.querySelector('a[href]') || heading?.closest('a[href]') || el.querySelector('a[href*="/p"]');
     const url = typeof p.url === 'string' ? p.url : a?.href;
     const pathID = /\/p(\d+)(?:[/?#]|$)/.exec(url || '')?.[1];
     const id = p.id ?? el.getAttribute('product-id') ?? el.getAttribute('data-product-id') ?? pathID;
-    const title = tidy(p.name) || tidy(a?.getAttribute('title')) || tidy(a?.textContent);
+    const title = tidy(heading?.textContent) || tidy(p.name) || tidy(a?.getAttribute('title')) || tidy(a?.textContent);
     if (id === undefined || id === null || !url || !title) { malformed++; return null; }
     const image = el.querySelector('img');
     const rating = p.rating && typeof p.rating === 'object' ? p.rating : {};
@@ -76,10 +77,11 @@ _STATE = r"""({listSelector, moreSelector, errorSelector}) => {
     heading:document.querySelector('h1')?.textContent?.trim().slice(0,250) || ''};
 }"""
 
-_LOAD_MORE = """async selector => {
+_LOAD_MORE = """selector => {
   const list = document.querySelector(selector);
   if (typeof list?.loadMore !== 'function') return false;
-  await list.loadMore();
+  const pending = list.loadMore();
+  if (pending && typeof pending.catch === 'function') pending.catch(() => {});
   return true;
 }"""
 
@@ -138,25 +140,40 @@ class NetworkEvidence:
             headers = await response.all_headers()
             if int(headers.get("content-length", "0")) > 4_000_000:
                 self.failure_sources.add(source)
+                if len(self.errors) < 20:
+                    self.errors.append({"kind": "list_body_too_large", "source": source})
                 self.failed = True
                 return
-            payload = await asyncio.wait_for(response.json(), 10)
+            # Headers can arrive long before a slow public response body. Keep
+            # this inside the 45s batch budget instead of rejecting at 10s.
+            payload = await asyncio.wait_for(response.json(), 40)
             if len(json.dumps(payload, ensure_ascii=False)) > 4_000_000:
                 self.failure_sources.add(source)
+                if len(self.errors) < 20:
+                    self.errors.append({"kind": "list_body_too_large", "source": source})
                 self.failed = True
                 return
-        except Exception:
+        except Exception as exc:
             self.failure_sources.add(source)
+            if len(self.errors) < 20:
+                self.errors.append({"kind": "list_body_unavailable", "source": source, "type": type(exc).__name__})
             self.failed = True
             return
         if not isinstance(payload, dict):
+            self.failed = True
+            if len(self.errors) < 20:
+                self.errors.append({"kind": "list_protocol_invalid", "source": source})
             return
-        pagination = payload.get("pagination") or (payload.get("meta") or {}).get("pagination") or {}
+        metadata = payload.get("meta") if isinstance(payload.get("meta"), dict) else {}
+        pagination = payload.get("pagination") or metadata.get("pagination") or {}
         data = payload.get("data")
         if isinstance(data, dict):
             pagination = data.get("pagination") or pagination
             data = data.get("data") or data.get("products")
         if not isinstance(data, list) or not isinstance(pagination, dict):
+            self.failed = True
+            if len(self.errors) < 20:
+                self.errors.append({"kind": "list_protocol_invalid", "source": source})
             return
         cursor = payload.get("cursor") if isinstance(payload.get("cursor"), dict) else {}
         page = _numeric(pagination.get("currentPage", pagination.get("current_page", cursor.get("current"))))
@@ -218,6 +235,7 @@ def _selectors(profile):
     return {
         "listSelector": configured.get("list", "salla-products-list"),
         "cardSelector": configured.get("card", "custom-salla-product-card, salla-product-card"),
+        "titleSelector": configured.get("title", "h3, h2, .s-product-card-content-title, .product-card__title"),
         "moreSelector": configured.get("more", ".s-infinite-scroll-btn, .s-infinite-scroll-button, .s-products-list-load-more, button.load-more, button[data-load-more]"),
         "errorSelector": configured.get("error", ".s-products-list-error, .s-infinite-scroll-error, [data-products-error]"),
     }
@@ -376,7 +394,7 @@ async def collect_loaded_page(page, profile: dict, network: NetworkEvidence, *, 
             # A growing infinite-scroll container is intentionally unstable.
             # Use its own public loader method when available. Re-scrolling to
             # an unchanged bottom position need not emit a browser scroll event.
-            triggered = await page.evaluate(_LOAD_MORE, selectors["listSelector"])
+            triggered = await asyncio.wait_for(page.evaluate(_LOAD_MORE, selectors["listSelector"]), timeout=10)
             if not triggered:
                 await page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
     verified = sort_is_verified(state, network)
@@ -515,7 +533,13 @@ async def _browser_collect(url: str, profile: dict, *, preview=False) -> dict:
                                    + final_state.get("heading", ""))
             if not preview and result.get("complete") and profile.get("_private_probe_dir"):
                 fetch_images = True
-                await _capture_private_samples(page, profile, result)
+                try:
+                    await _capture_private_samples(page, profile, result)
+                except Exception as exc:
+                    # A failed optional screenshot must not discard a complete
+                    # collected catalogue or turn the private proof gate green.
+                    result["evidence"]["private_sample_match"] = False
+                    result["evidence"]["private_sample_error"] = type(exc).__name__
             await network.drain()
             return result
         finally:
@@ -532,7 +556,7 @@ async def _capture_private_samples(page, profile: dict, result: dict) -> None:
     selectors = _selectors(profile)
     # An independent visible-DOM pass uses anchors and images, rather than the
     # product object's fields used by the main extractor.
-    observed = await page.evaluate(r"""({listSelector, cardSelector}) => {
+    observed = await page.evaluate(r"""({listSelector, cardSelector, titleSelector}) => {
       const nodes = [...document.querySelector(listSelector).querySelectorAll(cardSelector)];
       const seen = new Set();
       return nodes.map((el, position) => {
@@ -540,7 +564,7 @@ async def _capture_private_samples(page, profile: dict, result: dict) -> None:
         const id = String(p.id ?? el.getAttribute('product-id') ?? el.getAttribute('data-product-id') ?? '');
         if (!id || seen.has(id)) return null;
         seen.add(id);
-        const heading = el.querySelector('h3, h2, .s-product-card-content-title');
+        const heading = el.querySelector(titleSelector);
         const a = heading?.querySelector('a[href]') || heading?.closest('a[href]') || el.querySelector('a[href]');
         const img = el.querySelector('img');
         const clean = x => (x || '').replace(/\s+/g,' ').trim();
@@ -560,23 +584,57 @@ async def _capture_private_samples(page, profile: dict, result: dict) -> None:
         except ValueError:
             pass
         screenshot = destination / f"rank-{saved['rank']}.png"
+        image_loaded = False
+        image_matches = saved.get("image_url") is None
+        screenshot_captured = False
         if sample.get("raw_position") is not None:
             card = page.locator(selectors["listSelector"]).locator(selectors["cardSelector"]).nth(sample["raw_position"])
-            await card.scroll_into_view_if_needed(timeout=10000)
+            await card.evaluate("el => el.scrollIntoView({block:'center', inline:'nearest', behavior:'instant'})")
             image = card.locator("img").first
-            if await image.count():
-                await image.evaluate("img => { const src = img.currentSrc || img.getAttribute('data-src') || img.src; img.src = ''; img.src = src; }")
+            if await image.count() and saved.get("image_url"):
+                # Restore precisely the original observed CDN URL. Collection
+                # blocked bulk image downloads; an onerror placeholder is not
+                # evidence of the product photograph.
                 try:
-                    await image.evaluate("img => img.complete ? true : new Promise(resolve => {img.addEventListener('load', () => resolve(true), {once:true});img.addEventListener('error', () => resolve(false), {once:true});setTimeout(() => resolve(false),5000);})")
+                    image_loaded = bool(await asyncio.wait_for(image.evaluate(r"""(img, original) => new Promise(resolve => {
+                      let settled = false;
+                      const done = ok => {if (!settled) {settled = true; resolve(ok);}};
+                      img.onerror = null;
+                      img.removeAttribute('srcset');
+                      img.loading = 'eager';
+                      img.addEventListener('load', () => {
+                        const decoded = typeof img.decode === 'function' ? img.decode() : Promise.resolve();
+                        decoded.then(() => done(img.naturalWidth > 0)).catch(() => done(false));
+                      }, {once:true});
+                      img.addEventListener('error', () => done(false), {once:true});
+                      img.src = original;
+                      if (img.complete && img.naturalWidth > 0) done(true);
+                      setTimeout(() => done(false), 12000);
+                    })""", saved["image_url"]), timeout=13))
+                    actual_image = await image.evaluate("img => img.currentSrc || img.src")
+                    image_matches = image_loaded and actual_image == saved["image_url"]
                 except Exception:
                     pass
-            await card.screenshot(path=str(screenshot), timeout=10000)
+            box = await card.bounding_box()
+            viewport = page.viewport_size
+            if box and viewport:
+                left, top = max(0, box["x"]), max(0, box["y"])
+                width = min(box["width"], viewport["width"] - left)
+                height = min(box["height"], viewport["height"] - top)
+                if width > 0 and height > 0:
+                    await page.screenshot(path=str(screenshot), clip={"x": left, "y": top, "width": width, "height": height},
+                                          animations="disabled", timeout=10000)
+                    screenshot_captured = True
         proof.append({"rank": saved["rank"], "expected": saved, "observed": sample,
                       "identity_matches": saved["product_id"] == sample.get("product_id"),
                       "title_matches": saved["title"] == sample.get("title"), "url_matches": url_match,
+                      "image_loaded": image_loaded, "image_matches": image_matches,
+                      "screenshot_captured": screenshot_captured,
                       "screenshot": screenshot.name})
     accepted = len(proof) == len(positions) and all(
-        sample["identity_matches"] and sample["title_matches"] and sample["url_matches"] for sample in proof)
+        sample["identity_matches"] and sample["title_matches"] and sample["url_matches"] and sample["screenshot_captured"]
+        and (sample["expected"].get("image_url") is None or sample["image_loaded"] and sample["image_matches"])
+        for sample in proof)
     (destination / "sample-match.json").write_text(json.dumps({"matched": accepted, "count": len(expected), "samples": proof},
                                                               ensure_ascii=False, indent=2), encoding="utf-8")
     result["evidence"]["private_sample_match"] = accepted

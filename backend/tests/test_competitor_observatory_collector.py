@@ -435,3 +435,24 @@ def test_unrelated_product_carousel_cannot_supply_list_terminal_evidence():
     net.allowed_sources = {"sales"}
     asyncio.run(net.observe(Response()))
     assert net.responses == [] and not net.terminal(1)
+
+
+@pytest.mark.parametrize("malformed", [False, True])
+def test_unreadable_or_invalid_list_body_has_bounded_nonsecret_failure_evidence(malformed):
+    class Request:
+        resource_type = "xhr"
+    class Response:
+        request = Request()
+        status = 200
+        url = "https://api.example/products?source=sales&cursor=do-not-log"
+        async def all_headers(self):
+            return {}
+        async def json(self):
+            if malformed:
+                return {"meta": "invalid-shape", "data": {"error": "unavailable"}}
+            raise ValueError("Provider text must not enter public diagnostics")
+    net = NetworkEvidence()
+    asyncio.run(net.observe(Response()))
+    assert net.failed and not net.terminal(1)
+    assert net.errors[0]["kind"] == ("list_protocol_invalid" if malformed else "list_body_unavailable")
+    assert "do-not-log" not in json.dumps(net.errors) and "Provider text" not in json.dumps(net.errors)
