@@ -19,16 +19,27 @@ retry, per-POST hold plus lease/owner checks, and actor-matched paid receipts.
 Unknown/legacy retry evidence stays held. Local136 tests+91subtests,177 original
 sender regressions and53Frontend tests passed; final independent review clear.
 
-ExactB CI runs pending, readiness52851888985. Native clean-clone reviewedB
-adapter running at/tmp/qoyod-prepaid-2687-B8426-z1zyytd9, Terminal6 owned here.
-Native status before rehearsal was inactive; /app source stays7c and tracked
-clean. No Rootlease, materialization, new publication or financial job admitted.
+ExactB readiness52851888985 PASSED including both host20.20.2/24.19.0 clean-clone
+adapter/runtime rehearsals. Current total25 success,6 conditional skips, only
+Operational Balance Backend still running (2026-12-30T22:40:51UTC). Stock passed.
+Native reviewedB adapter also PASSED original exit0 with the same A/B/RG/intent;
+source and /app tracked files remain7c clean, fresh original status inactive.
+
+The first native B attempt was unconfirmed: IDE reset removed its /tmp path.
+It was not counted. The controlled retry retained original logs/state under
+/app/.release-preserved/QOYOD-2687-B8426-civ6j76e and ran only an isolated clean
+clone. Adapter log222655B SHA256c13e436009a68b35de31596670f0bccb1d7a45ab2b832cb16f0bbfcf4a82047b;
+original state SHA256a8152e4ac84e2071e2f365713bc2645db42adfdb683b924bd8691fb600049732
+exported/hash-checked privately outside Emergent. Both CI host evidence bundles
+are also retained outside Emergent. No Rootlease, source materialization,
+publication or financial job admitted. Old PTYs disappeared; currently only
+newly created recovery Terminal2 is owned here, never use foreign Terminal1.
 Three ordinary prepaid UI rows now have ready read-only payment results; this
 is not a send or paid receipt. Header607 is still the saved full reconciliation,
 including COD/holds, not607 paid orders. Confirmed NEW task pairs remain10.
 
-Next: read existing native B completion, finish all exactB CI/host20+24 checks,
-then request separate exact2687 publication approval required by AGENTS. Only
+Next: finish the last exactB operational check, confirm B/J still current, then
+request separate exact2687 publication approval required by AGENTS. Only
 after approved publish/completion/originalverify3/inactive send and reconcile
 remaining paid orders. Private source clocks/holds/receipts stay preserved.
 
