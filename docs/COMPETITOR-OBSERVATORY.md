@@ -80,6 +80,26 @@ non-read requests/downloads/service workers/WebSockets are blocked, and request,
 batch, product and wall-clock limits are enforced. Unsupported or conflicting
 sorting is reported explicitly. No authentication state is reused.
 
+An explicit next cursor or pagination link must be received in the same list's
+verified page chain before completion. A temporary DOM terminal marker cannot
+override an outstanding next page. Delayed pages may finish within the batch
+budget; missing pages remain incomplete. Absence of pagination metadata remains
+distinct from an explicit pending page. Cursor values are retained only as
+one-way page-identity hashes.
+
+For a supported storefront whose native card renderer becomes slow on large
+lists, a private profile can opt into `max_retained_cards` (30–500; default 0
+disables retirement). Every card is recorded before its DOM element can be
+retired. A WeakMap ledger distinguishes repeated reads of the same node from a
+new duplicate product card. Completion additionally requires the entire captured
+product-ID order to match the successful public API page chain for the exact
+component category scope and best-selling sort, as well as terminal pagination
+and no remaining loader. Missing or mismatched records remain incomplete; API
+records never fill in unobserved cards. The default full-DOM path is unchanged.
+Sampling after retirement uses independent public product and original-image
+audits against the captured ranks; source identities and audit payloads stay
+outside this repository.
+
 The external `user_ids` allowlist contains approved owner IDs. The worker needs
 explicit `COMPETITOR_OBSERVATORY_MONGO_URL` and
 `COMPETITOR_OBSERVATORY_DB_NAME`; it does not infer production credentials.

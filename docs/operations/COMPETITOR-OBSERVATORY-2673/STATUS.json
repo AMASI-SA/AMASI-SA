@@ -4,9 +4,9 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/competitor-observatory-2673",
   "base_sha": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
-  "previous_checkpoint_sha": "1f9782444f5ac809f44cbbf5223f82d99c92bba0",
+  "previous_checkpoint_sha": "786abc433fb17bc7c65a1d47455bb9356a1579ec",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2674",
-  "state": "implementation_ci_verified_private_long_list_qualification_in_progress",
+  "state": "collector_followup_verified_final_private_qualification_pending",
   "completed": [
     "Arabic responsive workspace and isolated browser page grants",
     "Safe public collectors and complete-snapshot qualification",
@@ -14,9 +14,14 @@
     "Per-list comparison series, history, filters, flags and internal alerts",
     "Preview-only archive compatibility and idempotent import",
     "Excel and font-embedded Arabic PDF exports",
-    "External browser preview subprocess and configuration failure isolation"
+    "External browser preview subprocess and configuration failure isolation",
+    "Opt-in bounded DOM retention with exact API/DOM order and category/sort binding",
+    "Known-next chain guard prevents premature DOM terminal acceptance"
   ],
   "verification": [
+    "Latest integrated local backend:216 passed,1 skipped(actual Mongo absent locally); -Werror;217 cases in JUnit,no failures/errors",
+    "Latest collector/pagination suite:73 passed with -Werror; independent delayed/missing cursor/link harness and wrong-sort/scope rechecks passed",
+    "Independent frontend handoff review:PASS; same UI as95-test/9-suite clean CI checkpoint",
     "CI 1f9782444f5ac809f44cbbf5223f82d99c92bba0:188 backend tests including actual Mongo,zero skips;95 frontend tests/9 suites and complete frozen build passed",
     "Workflow run:https://github.com/AMASI-SA/AMASI-SA/actions/runs/52806442615",
     "Independent source scope/sort rejection and correct-scope acceptance rechecked; five focused regressions passed",
@@ -29,18 +34,17 @@
     "Other runtime and operational compatibility checks on the latest published checkpoint passed; full repository checks may still run"
   ],
   "remaining": [
-    "Commit bounded DOM retirement and exact scope/sort/API-order qualification after focused review",
-    "Add supervisor-requested early-terminal/known-next delayed and missing-batch regressions via collect_loaded_page",
-    "Finish remaining private long category captures and validate the discovered general list separately",
-    "Run fresh integrated tests and inspect CI at final source checkpoint",
+    "Inspect fresh CI at the new source checkpoint,including actual Mongo and zero skips",
+    "Finish private remaining long category qualification and independent product/original-image audit",
+    "Validate discovered general list separately before enabling it",
     "Supervising review and later private account/environment binding; no merge,deployment or production activation"
   ],
   "private_evidence": "External only; no live source identity or captured data committed",
-  "ci": "passed at1f9782444f5ac809f44cbbf5223f82d99c92bba0; collector follow-up remains uncommitted",
+  "ci": "Previous published source1f9782444f5ac809f44cbbf5223f82d99c92bba0 passed188 backend(real Mongo,zero skips),95 frontend/9suites,full build; new collector checkpoint CI pending",
   "merge": "not authorized",
   "deployment": "not authorized",
   "release_guard": "not run; no production action",
   "production_changed": false,
-  "next_safe_action": "Finish collector regressions,freeze and push checkpoint,then finish private acceptance and inspect final CI",
+  "next_safe_action": "Run remaining private source qualification with pinned code identity,inspect final CI,then update supervising handoff",
   "continuity_ledger": "Issue1006 refuses comments at platform limit; task issue2673,STATUS and draft2674 hold continuation records"
 }

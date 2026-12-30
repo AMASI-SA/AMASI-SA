@@ -22,15 +22,18 @@ from .safety import (canonicalize_url, chromium_host_rules, permitted_resource,
 
 normalize_url = canonicalize_url
 
-_EXTRACT = r"""({listSelector, cardSelector, titleSelector}) => {
+_EXTRACT = r"""({listSelector, cardSelector, titleSelector, trackNodes}) => {
   const list = document.querySelector(listSelector);
   if (!list) return {cards: [], rawCount: 0, malformed: 0};
   const tidy = x => typeof x === 'string' ? x.replace(/\s+/g,' ').trim().slice(0,500) : '';
   const num = x => typeof x === 'number' && Number.isFinite(x) && x >= 0 ? x : null;
   const amount = x => num(typeof x === 'object' && x !== null ? x.amount : x);
   const nodes = [...list.querySelectorAll(cardSelector)];
+  const ledger = trackNodes ? (window.__mezanObservedNodes ||
+    (window.__mezanObservedNodes = {nodes:new WeakMap(), next:0})) : null;
   let malformed = 0;
   const cards = nodes.map(el => {
+    if (ledger && !ledger.nodes.has(el)) ledger.nodes.set(el, String(++ledger.next));
     const p = el.product && typeof el.product === 'object' ? el.product : {};
     const heading = el.querySelector(titleSelector);
     const a = heading?.querySelector('a[href]') || heading?.closest('a[href]') || el.querySelector('a[href*="/p"]');
@@ -47,7 +50,8 @@ _EXTRACT = r"""({listSelector, cardSelector, titleSelector}) => {
       typeof p.price?.currency === 'string' ? p.price.currency : null;
     const available = typeof p.is_available === 'boolean' ? p.is_available :
       typeof p.is_out_of_stock === 'boolean' ? !p.is_out_of_stock : null;
-    return {product_id:String(id), title, url, image_url:
+    return {product_id:String(id), title, url,
+      _observation_key:ledger ? ledger.nodes.get(el) : null, image_url:
       (typeof p.image?.url === 'string' && p.image.url) ||
       (typeof p.image === 'string' && p.image) || image?.currentSrc ||
       image?.getAttribute('data-src') || image?.src || null,
@@ -65,13 +69,14 @@ _STATE = r"""({listSelector, moreSelector, errorSelector}) => {
     getComputedStyle(el).visibility !== 'hidden' && getComputedStyle(el).display !== 'none';
   const candidates = list ? [...list.querySelectorAll(moreSelector)] : [];
   const more = candidates.some(visible);
-  const loading = !!list && !!list.querySelector('.s-products-list-loading, .s-infinite-scroll-loading:not(.hidden), [aria-busy="true"]');
+  const loading = !!list && [...list.querySelectorAll('.s-products-list-loading, .s-products-list-loading-wrapper, .s-infinite-scroll-loading, .s-infinite-scroll-btn-loader, [aria-busy="true"]')].some(visible);
   const error = !!list && [...list.querySelectorAll(errorSelector)].some(visible);
   const terminal = !!list && [...list.querySelectorAll('.s-infinite-scroll-last, .infinite-scroll-last, [data-list-complete="true"]')].some(visible);
   const select = document.querySelector('#product-filter');
   return {exists:!!list, more, loading, error, terminal,
     sortHandlerReady:typeof list?.reload === 'function' && window.app?.status === 'ready',
     source:list?.getAttribute('source') || '', sort:list?.sortBy || list?.getAttribute('sort-by') || '',
+    sourceValue:list?.getAttribute('source-value') || list?.sourceValue || null,
     selectedSort:select?.value || '',
     hasMore:typeof list?.hasMore === 'boolean' ? list.hasMore : null,
     heading:document.querySelector('h1')?.textContent?.trim().slice(0,250) || ''};
@@ -83,6 +88,15 @@ _LOAD_MORE = """selector => {
   const pending = list.loadMore();
   if (pending && typeof pending.catch === 'function') pending.catch(() => {});
   return true;
+}"""
+
+_RETIRE_CARDS = """({listSelector,cardSelector,retentionLimit}) => {
+  const list = document.querySelector(listSelector);
+  if (!list) return 0;
+  const nodes = [...list.querySelectorAll(cardSelector)];
+  const retired = nodes.slice(0, Math.max(0, nodes.length - retentionLimit));
+  retired.forEach(node => node.remove());
+  return retired.length;
 }"""
 
 
@@ -99,6 +113,36 @@ def _page_key(url: str) -> str:
     return hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()
 
 
+def _scope_key(values) -> str:
+    return hashlib.sha256(json.dumps(sorted(set(map(str, values)))).encode()).hexdigest()
+
+
+def _query_scope_values(pairs) -> list[str]:
+    # The supported storefront emits indexed source_value[0]; older public
+    # Salla clients also emit source_value[] or the scalar source_value.
+    return [value for key, value in pairs if value and re.fullmatch(r"source_value(?:\[\d*\])?", key)]
+
+
+def _component_scope_values(value) -> list[str] | None:
+    if isinstance(value, str):
+        if len(value) > 2000:
+            return None
+        try:
+            values = json.loads(value) if value.strip().startswith("[") else [value.strip()]
+        except ValueError:
+            return None
+    elif isinstance(value, list):
+        values = value
+    elif isinstance(value, int) and not isinstance(value, bool):
+        values = [str(value)]
+    else:
+        return None
+    if not isinstance(values, list) or not values or len(values) > 20:
+        return None
+    normalized = [str(item) for item in values]
+    return normalized if all(re.fullmatch(r"[A-Za-z0-9_-]{1,150}", item) for item in normalized) else None
+
+
 class NetworkEvidence:
     """Keep only list protocol facts, never tokens or raw provider responses."""
 
@@ -108,10 +152,35 @@ class NetworkEvidence:
         self.sort_request_seen = False
         self.native_sales_seen = False
         self.required_sort: str | None = None
+        self.required_scope_key: str | None = None
         self.allowed_sources: set[str] | None = None
         self.failure_sources: set[str] = set()
         self.errors: list[dict] = []
         self.pending: set[asyncio.Task] = set()
+
+    def matches_current(self, source, sort, scope_key) -> bool:
+        return ((self.allowed_sources is None or source in self.allowed_sources)
+                and (self.required_sort is None or sort == self.required_sort)
+                and (self.required_scope_key is None or scope_key == self.required_scope_key))
+
+    def active_responses(self) -> list[dict]:
+        return [row for row in self.responses if self.matches_current(row.get("source"), row.get("sort"), row.get("scope_key"))]
+
+    def bind_category(self, scope_values) -> None:
+        self.allowed_sources = {"categories", "category"}
+        self.required_sort = "bestSell"
+        self.required_scope_key = _scope_key(scope_values)
+        self.responses[:] = self.active_responses()
+        self.sort_request_seen = bool(self.responses)
+        self.failed = any(self.matches_current(row.get("source"), row.get("sort"), row.get("scope_key")) for row in self.errors)
+
+    def record_failure(self, kind, source, sort, scope_key, **fields) -> None:
+        if not self.matches_current(source, sort, scope_key):
+            return
+        self.failure_sources.add(source)
+        self.failed = True
+        if len(self.errors) < 20:
+            self.errors.append({"kind": kind, "source": source, "sort": sort, "scope_key": scope_key, **fields})
 
     async def observe(self, response):
         parts = urlsplit(response.url)
@@ -119,50 +188,41 @@ class NetworkEvidence:
             return
         if response.request.resource_type not in {"fetch", "xhr"}:
             return
-        query = dict(parse_qsl(parts.query))
+        pairs = parse_qsl(parts.query)
+        query = dict(pairs)
+        scope_key = _scope_key(_query_scope_values(pairs))
         sort = query.get("sort") or query.get("sort_by") or query.get("sortBy")
         source = query.get("source", "")
-        if self.allowed_sources is not None and source not in self.allowed_sources:
+        if not self.matches_current(source, sort, scope_key):
             return
-        if self.required_sort and sort != self.required_sort:
-            return
-        if sort in {"bestSell", "best_selling", "sales"}:
-            self.sort_request_seen = True
-        if source in {"sales", "product.index.sales"} or "/products/sales" in parts.path:
-            self.native_sales_seen = True
         if response.status != 200:
-            self.failure_sources.add(source)
-            if len(self.errors) < 20:
-                self.errors.append({"kind": "list_http_error", "status": response.status, "source": source})
-            self.failed = True
+            self.record_failure("list_http_error", source, sort, scope_key, status=response.status)
             return
         try:
             headers = await response.all_headers()
             if int(headers.get("content-length", "0")) > 4_000_000:
-                self.failure_sources.add(source)
-                if len(self.errors) < 20:
-                    self.errors.append({"kind": "list_body_too_large", "source": source})
-                self.failed = True
+                self.record_failure("list_body_too_large", source, sort, scope_key)
                 return
             # Headers can arrive long before a slow public response body. Keep
             # this inside the 45s batch budget instead of rejecting at 10s.
             payload = await asyncio.wait_for(response.json(), 40)
             if len(json.dumps(payload, ensure_ascii=False)) > 4_000_000:
-                self.failure_sources.add(source)
-                if len(self.errors) < 20:
-                    self.errors.append({"kind": "list_body_too_large", "source": source})
-                self.failed = True
+                self.record_failure("list_body_too_large", source, sort, scope_key)
                 return
         except Exception as exc:
-            self.failure_sources.add(source)
-            if len(self.errors) < 20:
-                self.errors.append({"kind": "list_body_unavailable", "source": source, "type": type(exc).__name__})
-            self.failed = True
+            self.record_failure("list_body_unavailable", source, sort, scope_key, type=type(exc).__name__)
+            return
+        # Binding can change while headers/body are awaited (for example the
+        # default-sort response arriving after selection). Recheck at commit.
+        if not self.matches_current(source, sort, scope_key):
             return
         if not isinstance(payload, dict):
-            self.failed = True
-            if len(self.errors) < 20:
-                self.errors.append({"kind": "list_protocol_invalid", "source": source})
+            self.record_failure("list_protocol_invalid", source, sort, scope_key)
+            return
+        api_status = payload.get("status")
+        if (payload.get("success") is False or api_status is False
+                or isinstance(api_status, (int, float)) and not isinstance(api_status, bool) and api_status >= 400):
+            self.record_failure("list_api_error", source, sort, scope_key)
             return
         metadata = payload.get("meta") if isinstance(payload.get("meta"), dict) else {}
         pagination = payload.get("pagination") or metadata.get("pagination") or {}
@@ -171,25 +231,35 @@ class NetworkEvidence:
             pagination = data.get("pagination") or pagination
             data = data.get("data") or data.get("products")
         if not isinstance(data, list) or not isinstance(pagination, dict):
-            self.failed = True
-            if len(self.errors) < 20:
-                self.errors.append({"kind": "list_protocol_invalid", "source": source})
+            self.record_failure("list_protocol_invalid", source, sort, scope_key)
             return
         cursor = payload.get("cursor") if isinstance(payload.get("cursor"), dict) else {}
         page = _numeric(pagination.get("currentPage", pagination.get("current_page", cursor.get("current"))))
         last = _numeric(pagination.get("totalPages", pagination.get("last_page")))
         total = _numeric(pagination.get("total"))
         links = pagination.get("links") if isinstance(pagination.get("links"), dict) else {}
-        next_known = "next" in links or "next_page_url" in pagination or "next" in cursor
-        next_url = cursor.get("next", links.get("next", pagination.get("next_page_url")))
+        next_values = [mapping[key] for mapping, key in
+                       ((cursor, "next"), (links, "next"), (pagination, "next_page_url")) if key in mapping]
+        next_known, has_next = bool(next_values), any(bool(value) for value in next_values)
+        next_keys = {_page_key(urljoin(response.url, value)) for value in next_values if isinstance(value, str) and value}
+        if len(next_keys) > 1:
+            self.record_failure("list_pagination_conflict", source, sort, scope_key)
+            return
+        if sort in {"bestSell", "best_selling", "sales"}:
+            self.sort_request_seen = True
+        if source in {"sales", "product.index.sales"} or "/products/sales" in parts.path:
+            self.native_sales_seen = True
         self.responses.append({"page": page, "last_page": last, "total": total, "count": len(data),
                                "terminal": bool((page is not None and last is not None and page == last)
-                                                or (next_known and not next_url)),
-                               "sort": sort, "source": source,
+                                                or (next_known and not has_next)),
+                               "sort": sort, "source": source, "scope_key": scope_key,
                                "request_page_key": _page_key(response.url),
-                               "next_page_key": _page_key(next_url) if isinstance(next_url, str) and next_url else None,
+                               "next_page_key": next(iter(next_keys), None),
+                               "next_known": next_known, "has_next": has_next,
                                "first_page": not query.get("cursor") and query.get("page", "1") == "1",
-                               "cursor_protocol": bool(cursor and "next" in cursor)})
+                               "cursor_protocol": bool(cursor and "next" in cursor),
+                               "product_ids": [str(row["id"]) if isinstance(row, dict) and row.get("id") is not None else None
+                                               for row in data]})
 
     def schedule(self, response):
         task = asyncio.create_task(self.observe(response))
@@ -201,33 +271,81 @@ class NetworkEvidence:
             await asyncio.gather(*list(self.pending), return_exceptions=True)
 
     def consistent(self, count: int) -> bool:
-        if self.failed or not self.responses:
+        responses = self.active_responses()
+        if self.failed or not responses:
             return False
-        latest = self.responses[-1]
+        latest = responses[-1]
         total = latest.get("total")
         if total is not None and total != count:
             return False
-        pages = {r["page"] for r in self.responses if r["page"] is not None}
+        pages = {r["page"] for r in responses if r["page"] is not None}
         last = latest.get("last_page")
         if last is not None and (last < 1 or pages != set(range(1, int(last) + 1))):
             return False
         if last is None and latest.get("page") is not None and pages != set(range(1, int(latest["page"]) + 1)):
             return False
-        if latest.get("cursor_protocol") and latest.get("terminal"):
-            linked = {r["request_page_key"]: r for r in self.responses if r.get("cursor_protocol")}
-            first = next((r["request_page_key"] for r in self.responses if r.get("first_page")), None)
+        if any(r.get("next_known") or r.get("cursor_protocol") or r.get("next_page_key") for r in responses):
+            # An explicit next reference remains outstanding even if the DOM
+            # temporarily reports terminal/hasMore=false. Validate the same
+            # list's whole chain before allowing that DOM state to finish it.
+            if any(not r.get("request_page_key") for r in responses):
+                return False
+            linked = {r["request_page_key"]: r for r in responses}
+            first = next((r["request_page_key"] for r in responses if r.get("first_page")), None)
             visited = set()
             while first:
                 if first in visited or first not in linked:
                     return False
                 visited.add(first)
-                first = linked[first].get("next_page_key")
+                row = linked[first]
+                first = row.get("next_page_key")
+                if row.get("has_next") and not first:
+                    return False
             if not visited or len(visited) != len(linked):
                 return False
         return True
 
     def terminal(self, count: int) -> bool:
-        return self.consistent(count) and self.responses[-1]["terminal"]
+        responses = self.active_responses()
+        return self.consistent(count) and bool(responses) and responses[-1]["terminal"]
+
+    def ordered_response_ids(self, *, require_terminal=True) -> list[str] | None:
+        """The exact accepted public page chain, including repeated product IDs."""
+        responses = self.active_responses()
+        if not responses:
+            return None
+        chain = []
+        if responses[-1].get("cursor_protocol"):
+            linked = {row["request_page_key"]: row for row in responses if row.get("cursor_protocol")}
+            key = next((row["request_page_key"] for row in responses if row.get("first_page")), None)
+            seen = set()
+            while key:
+                if key not in linked and not require_terminal and len(seen) == len(linked):
+                    break
+                if key in seen or key not in linked:
+                    return None
+                seen.add(key)
+                row = linked[key]
+                chain.append(row)
+                key = row.get("next_page_key")
+            if not chain or len(seen) != len(linked) or require_terminal and not chain[-1].get("terminal"):
+                return None
+        else:
+            pages = {row["page"]: row for row in responses if row.get("page") is not None}
+            if not pages or set(pages) != set(range(1, int(max(pages)) + 1)):
+                return None
+            chain = [pages[key] for key in sorted(pages)]
+            if require_terminal and not chain[-1].get("terminal"):
+                return None
+        ids = []
+        for row in chain:
+            product_ids = row.get("product_ids")
+            if not isinstance(product_ids, list) or len(product_ids) != row["count"]:
+                return None
+            if any(not isinstance(pid, str) or not re.fullmatch(r"[A-Za-z0-9_-]{1,150}", pid) for pid in product_ids):
+                return None
+            ids.extend(product_ids)
+        return ids
 
 
 def _selectors(profile):
@@ -236,6 +354,7 @@ def _selectors(profile):
         "listSelector": configured.get("list", "salla-products-list"),
         "cardSelector": configured.get("card", "custom-salla-product-card, salla-product-card"),
         "titleSelector": configured.get("title", "h3, h2, .s-product-card-content-title, .product-card__title"),
+        "trackNodes": bool(profile.get("max_retained_cards")),
         "moreSelector": configured.get("more", ".s-infinite-scroll-btn, .s-infinite-scroll-button, .s-products-list-load-more, button.load-more, button[data-load-more]"),
         "errorSelector": configured.get("error", ".s-products-list-error, .s-infinite-scroll-error, [data-products-error]"),
     }
@@ -275,10 +394,11 @@ def normalize_products(cards: list[dict], profile: dict) -> tuple[list[dict], in
 
 def sort_is_verified(state: dict, network: NetworkEvidence) -> bool:
     # Both component intent and actual successful list request must agree.
+    responses = network.active_responses()
     if state.get("source") == "product.index.sales":
-        return bool(network.responses and not network.failed and network.native_sales_seen)
+        return bool(responses and not network.failed and network.native_sales_seen)
     return bool(state.get("selectedSort") == "bestSell" and state.get("sort") == "bestSell"
-                and network.sort_request_seen and network.responses and not network.failed)
+                and network.sort_request_seen and responses and not network.failed)
 
 
 async def collect_loaded_page(page, profile: dict, network: NetworkEvidence, *, preview=False, clock=None) -> dict:
@@ -289,12 +409,23 @@ async def collect_loaded_page(page, profile: dict, network: NetworkEvidence, *, 
     batch_timeout = min(max(int(profile.get("batch_timeout_seconds", 45)), 2), 90)
     max_batches = min(max(int(profile.get("max_batches", 400)), 1), 750)
     max_products = min(max(int(profile.get("max_products", 5000)), 1), 10000)
+    retention_limit = min(max(int(profile["max_retained_cards"]), 30), 500) if profile.get("max_retained_cards") else None
+    captured_products, captured_node_keys, captured_ids = {}, set(), set()
+    raw_card_count, duplicate_card_count, retired_card_count, max_live_cards = 0, 0, 0, 0
     state = await page.evaluate(_STATE, selectors)
+    verify_order = bool(retention_limit or state.get("source") != "product.index.sales")
     network.allowed_sources = ({"sales", "product.index.sales"} if state.get("source") == "product.index.sales"
                                else {"categories", "category"})
     network.responses[:] = [r for r in network.responses if r.get("source") in network.allowed_sources]
     network.failed = bool(network.failure_sources.intersection(network.allowed_sources))
     if state.get("source") != "product.index.sales":
+        scope_values = _component_scope_values(state.get("sourceValue"))
+        if not scope_values:
+            return {"products": [], "complete": False, "sort_verified": False,
+                    "evidence": {"reason": "source_scope_unverified"}, "error_code": "source_scope_unverified"}
+        # Always bind, including a preselected bestSell control. Otherwise an
+        # old default-sort or another category response can poison page proof.
+        network.bind_category(scope_values)
         # A server-rendered select can appear before its theme change handler.
         # Changing it then only changes the label and leaves default ranking.
         ready_deadline = min(deadline, now() + batch_timeout)
@@ -314,13 +445,13 @@ async def collect_loaded_page(page, profile: dict, network: NetworkEvidence, *, 
             network.responses.clear()
             network.failed = False
             network.failure_sources.clear()
-            network.required_sort = "bestSell"
             await select.select_option("bestSell")
     observed_more = False
     batches = []
     latest = {"cards": [], "rawCount": 0, "malformed": 0}
     products, duplicates, invalid = [], 0, 0
     complete, reason = False, "deadline_exceeded"
+    order_pending, action_timeout_stage = False, None
     for iteration in range(max_batches + 1):
         batch_deadline = min(deadline, now() + batch_timeout)
         previous_count = len(products)
@@ -328,8 +459,36 @@ async def collect_loaded_page(page, profile: dict, network: NetworkEvidence, *, 
         while now() < batch_deadline:
             await network.drain()
             latest = await page.evaluate(_EXTRACT, selectors)
-            products, duplicates, invalid = normalize_products(latest.get("cards", []), profile)
+            observed_products, duplicates, invalid = normalize_products(latest.get("cards", []), profile)
             state = await page.evaluate(_STATE, selectors)
+            prefix_ids = network.ordered_response_ids(require_terminal=False) if verify_order else None
+            prefix_order = list(dict.fromkeys(prefix_ids)) if prefix_ids is not None else None
+            max_live_cards = max(max_live_cards, latest.get("rawCount", 0))
+            if retention_limit:
+                # Ignore a pre-hydration/default-sort frame. Only observations
+                # backed by the requested successful public source enter the ledger.
+                eligible_start = (sort_is_verified(state, network) and prefix_order is not None
+                                  and [product["product_id"] for product in observed_products] == prefix_order[:len(observed_products)])
+                if captured_products or eligible_start:
+                    for card in latest.get("cards", []):
+                        key = card.get("_observation_key")
+                        if not key:
+                            invalid += 1
+                            continue
+                        if key not in captured_node_keys:
+                            captured_node_keys.add(key)
+                            raw_card_count += 1
+                            pid = str(card.get("product_id") or "")
+                            duplicate_card_count += int(pid in captured_ids)
+                            captured_ids.add(pid)
+                    for product in observed_products:
+                        pid = product["product_id"]
+                        product["rank"] = captured_products[pid]["rank"] if pid in captured_products else len(captured_products) + 1
+                        captured_products[pid] = product
+                products, duplicates = list(captured_products.values()), duplicate_card_count
+            else:
+                products = observed_products
+            order_pending = verify_order and (prefix_order is None or [product["product_id"] for product in products] != prefix_order)
             if state.get("error") or network.failed:
                 reason = "batch_failed"
                 break
@@ -339,10 +498,12 @@ async def collect_loaded_page(page, profile: dict, network: NetworkEvidence, *, 
             observed_more = observed_more or bool(state.get("more"))
             has_evidence = network.terminal(len(products)) or (network.consistent(len(products)) and
                 (state.get("terminal") or state.get("hasMore") is False))
-            if products and not state.get("loading") and (iteration == 0 or len(products) > previous_count or has_evidence):
+            if products and not state.get("loading") and not order_pending and (iteration == 0 or len(products) > previous_count or has_evidence):
                 stable += 1
                 if stable >= 2:
                     break
+            else:
+                stable = 0
             await page.wait_for_timeout(350)
         await network.drain()
         batches.append({"iteration": iteration, "count": len(products), "raw_count": latest.get("rawCount", 0),
@@ -359,6 +520,19 @@ async def collect_loaded_page(page, profile: dict, network: NetworkEvidence, *, 
         if latest.get("malformed") or invalid:
             reason = "unidentified_product_cards"
             break
+        if order_pending:
+            # A successful API response/terminal marker can precede the store's
+            # asynchronous beforeAppendItems hook and final DOM cards. Wait in
+            # the same batch; never advance the loader while observed rows lag.
+            reason = "display_order_unverified"
+            break
+        if retention_limit and not preview and latest.get("rawCount", 0) > retention_limit:
+            try:
+                removed = await asyncio.wait_for(page.evaluate(_RETIRE_CARDS, {**selectors, "retentionLimit": retention_limit}), batch_timeout)
+            except asyncio.TimeoutError:
+                action_timeout_stage, reason = "retire_cards", "browser_action_timeout"
+                break
+            retired_card_count += int(removed)
         if preview and products:
             reason = "preview_only"
             break
@@ -394,10 +568,19 @@ async def collect_loaded_page(page, profile: dict, network: NetworkEvidence, *, 
             # A growing infinite-scroll container is intentionally unstable.
             # Use its own public loader method when available. Re-scrolling to
             # an unchanged bottom position need not emit a browser scroll event.
-            triggered = await asyncio.wait_for(page.evaluate(_LOAD_MORE, selectors["listSelector"]), timeout=10)
+            try:
+                triggered = await asyncio.wait_for(page.evaluate(_LOAD_MORE, selectors["listSelector"]), timeout=batch_timeout)
+            except asyncio.TimeoutError:
+                action_timeout_stage, reason = "load_more_dispatch", "browser_action_timeout"
+                break
             if not triggered:
                 await page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
     verified = sort_is_verified(state, network)
+    response_ids = network.ordered_response_ids() if verify_order else None
+    api_unique_order = list(dict.fromkeys(response_ids)) if response_ids is not None else None
+    api_order_matches = api_unique_order == [product["product_id"] for product in products] if api_unique_order is not None else None
+    if verify_order and complete and api_order_matches is not True:
+        complete, reason = False, "display_order_unverified"
     if not verified and not preview:
         complete = False
         if reason in {"terminal_confirmed", "preview_only"}:
@@ -410,8 +593,16 @@ async def collect_loaded_page(page, profile: dict, network: NetworkEvidence, *, 
                          "load_more_observed": observed_more,
                          "load_more_visible_at_end": bool(state.get("more")), "duplicates": duplicates,
                          "malformed_cards": latest.get("malformed", 0) + invalid,
+                         **({"dom_retention_limit": retention_limit, "retired_card_count": retired_card_count,
+                             "raw_card_count": raw_card_count, "max_live_dom_cards": max_live_cards}
+                            if retention_limit else {}),
+                         **({"api_order_matches": api_order_matches,
+                             "api_raw_card_count": len(response_ids) if response_ids is not None else None,
+                             "api_duplicate_count": len(response_ids) - len(api_unique_order) if response_ids is not None else None}
+                            if verify_order else {}),
                          "unique_count": len(products), "batches": batches, "list_responses": network.responses,
                          "errors": network.errors,
+                         **({"action_timeout_stage": action_timeout_stage} if action_timeout_stage else {}),
                          "rank_fingerprint": fingerprint,
                          "sort_request_seen": network.sort_request_seen, "native_sales_request_seen": network.native_sales_seen},
             **({"error_code": reason} if not complete and not preview else {})}
@@ -486,17 +677,12 @@ async def _browser_collect(url: str, profile: dict, *, preview=False) -> dict:
             page.on("response", network.schedule)
             def request_failed(request):
                 if request.resource_type in {"xhr", "fetch"} and re.search(r"/(?:products|product)(?:/sales)?/?$", urlsplit(request.url).path):
-                    query = dict(parse_qsl(urlsplit(request.url).query))
-                    if network.allowed_sources is not None and query.get("source", "") not in network.allowed_sources:
-                        return
-                    if network.required_sort and query.get("sort") != network.required_sort:
-                        return
-                    network.failure_sources.add(query.get("source", ""))
-                    if len(network.errors) < 20:
-                        failure = request.failure or "unknown"
-                        network.errors.append({"kind": "list_request_failed", "source": query.get("source", ""),
-                                               "code": failure if re.fullmatch(r"[A-Za-z0-9_: -]{1,80}", failure) else "network_error"})
-                    network.failed = True
+                    pairs = parse_qsl(urlsplit(request.url).query)
+                    query = dict(pairs)
+                    failure = request.failure or "unknown"
+                    network.record_failure("list_request_failed", query.get("source", ""), query.get("sort"),
+                                           _scope_key(_query_scope_values(pairs)),
+                                           code=failure if re.fullmatch(r"[A-Za-z0-9_: -]{1,80}", failure) else "network_error")
             page.on("requestfailed", request_failed)
             response, navigation_attempts = await navigate_public_page(page, url)
             if not response or response.status != 200 or urlsplit(page.url).hostname != profile["host"]:
@@ -568,16 +754,17 @@ async def _capture_private_samples(page, profile: dict, result: dict) -> None:
         const a = heading?.querySelector('a[href]') || heading?.closest('a[href]') || el.querySelector('a[href]');
         const img = el.querySelector('img');
         const clean = x => (x || '').replace(/\s+/g,' ').trim();
-        return {product_id:id, raw_position:position, title:clean(heading?.textContent || a?.getAttribute('title') || a?.textContent),
+        return {product_id:id, rank:seen.size, raw_position:position, title:clean(heading?.textContent || a?.getAttribute('title') || a?.textContent),
                 url:a?.href || null, image_url:img?.currentSrc || img?.getAttribute('data-src') || img?.src || null};
       }).filter(Boolean);
     }""", selectors)
     expected = result["products"]
     positions = sorted({0, (len(expected) - 1) // 2, len(expected) - 1})
+    observed_by_id = {sample["product_id"]: sample for sample in observed}
     proof = []
     for position in positions:
-        sample = observed[position] if position < len(observed) else {}
         saved = expected[position]
+        sample = observed_by_id.get(saved["product_id"], {})
         url_match = False
         try:
             url_match = canonicalize_url(sample.get("url", "")) == saved["url"]
@@ -626,13 +813,14 @@ async def _capture_private_samples(page, profile: dict, result: dict) -> None:
                                           animations="disabled", timeout=10000)
                     screenshot_captured = True
         proof.append({"rank": saved["rank"], "expected": saved, "observed": sample,
+                      "rank_matches": saved["rank"] == sample.get("rank"),
                       "identity_matches": saved["product_id"] == sample.get("product_id"),
                       "title_matches": saved["title"] == sample.get("title"), "url_matches": url_match,
                       "image_loaded": image_loaded, "image_matches": image_matches,
                       "screenshot_captured": screenshot_captured,
                       "screenshot": screenshot.name})
     accepted = len(proof) == len(positions) and all(
-        sample["identity_matches"] and sample["title_matches"] and sample["url_matches"] and sample["screenshot_captured"]
+        sample["rank_matches"] and sample["identity_matches"] and sample["title_matches"] and sample["url_matches"] and sample["screenshot_captured"]
         and (sample["expected"].get("image_url") is None or sample["image_loaded"] and sample["image_matches"])
         for sample in proof)
     (destination / "sample-match.json").write_text(json.dumps({"matched": accepted, "count": len(expected), "samples": proof},

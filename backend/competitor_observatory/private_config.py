@@ -54,4 +54,8 @@ def load_private_config(path: str | Path | None = None) -> dict[str, Any]:
             raise ValueError("observatory_profile_paths_invalid")
         for pattern in profile["list_paths"]:
             re.compile(pattern)
+        retained = profile.get("max_retained_cards", 0)
+        if (not isinstance(retained, int) or isinstance(retained, bool)
+                or retained != 0 and not 30 <= retained <= 500):
+            raise ValueError("observatory_retention_limit_invalid")
     return {**data, "timezone": "Asia/Riyadh", "schedule_times": times}
