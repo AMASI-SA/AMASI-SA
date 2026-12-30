@@ -1,5 +1,37 @@
 # Qoyod prelookup recovery — operational handoff
 
+## #2678 CI candidate preserved; original native source helper ready, NOT run
+
+Actual source producer run52812587250 uploaded artifact18267505691,
+release-v5-reviewed-intent-candidate, for exact A fa6bf890def54a8153855aa21a448586f6805b90.
+Downloaded original ZIP digest matches GitHub5949380827d18450012b09a7d401efbeedfdcb6a6fb2658470b469c7431a2dc1.
+Its sole release-intent-v5.json has SHA256
+5cef558e0160abc015c291d55adfdaa486b9816f4c1705108534046b46645e3a,
+RG rg5-fa6b3279d30764e615e0444dbbc800e2f752aec058cdb877cbec505d8e8f2f04,
+Frontend tree081cb0e31daa58cdbbcb600b8bc8668e00d9fe4476038c1e74b230b86ea690b8.
+Source/base/branch/protocol5/schema2 exact. Both COMPLETE original Git-derived
+manifests compare exactly (Backend1772/control373). Windows full source-mode
+validation was not bypassed or claimed. Original native full validation pending.
+Private original bytes: WIRE-2678-AFA6-ARTIFACT-18267505691 in the task directory.
+Do not record temporary file-download URLs or credentials in this ledger.
+
+Added native_source_2678.py to OPS ONLY, pinning exact A/J/branch and now the
+ACTUAL CI digest/RG above. An earlier reviewed prototype had a clearly pending
+CI-binding stage while the producer was queued; it was NEVER EXECUTED. The final
+reviewed version restored mandatory exact digest/RG equality before success or
+ci_digest_binding_confirmed=True. It still never creates B, a lease, approval or
+publish. Terminal source CI remains required before B. New review found no blocker
+on the final helper; syntax/diff checks pass. Git-context overrides rejected,
+private Git/objects/origin/top verified, original inactive /app status required,
+original pinned Source-A child bootstrap/freeze/candidate loader used, and only
+its own process groups cleaned on abnormal exits. No /app tracked edits.
+
+The NEXT action is execute this remotely checkpointed helper in a NEW separate
+Linux clone only after fresh original inactive status, preserving2676 ownership.
+Do not reuse old native A/B proof for this source or manipulate permissions.
+Latest public health remains2668 source7ba/RGf54; it does not prove2676 deployed.
+10 manual completions,0 active task financial jobs; all unknown/stopped jobs held.
+
 ## CURRENT: NEW immutable source fa6bf890 / Draft #2678 on canonical #2676
 
 Fresh origin Production advanced to b3a5442b1bd5c7b1804ec22ac197799713f613d9 via
