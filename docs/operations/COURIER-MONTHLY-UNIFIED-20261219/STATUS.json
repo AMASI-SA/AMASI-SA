@@ -8,7 +8,7 @@
   "integrated_supplier_commit": "0dc0c9491e",
   "native_repository": "AMASI-SA/amasi-mobile",
   "native_branch": "codex/courier-monthly-unified-20261219",
-  "state": "COURIER2676_PRESERVED_IN_REVIEWED_CANONICAL2678_READY_FOR_SHARED_APP_FF",
+  "state": "CANONICAL2678_SHARED_APP_ALREADY_ADVANCED_EXTERNALLY_OWN_ADAPTER_PENDING",
   "continuation_chat": "01a2940d-3491-7543-a4bf-51a0ae70f814",
   "fresh_production_base": "2cd727749ec1e0f07e192942386af219e1664eca",
   "integrated_production_checkpoint": "5155ab07a10bc8f9d5ae54da773c85e4002b0f30",
@@ -32,7 +32,7 @@
   "latest_focused_evidence": "Correction happy+edge run33 passed46.80s before final standard import-claim parity; separate final cross-namespace reimport test1 passed5.19s. Earlier existing manual/strict review106 passed45.59s. Settlement public HTTP/mobile actor2 passed5.22s. Tracking HTTP41 passed plus10 subtests; native proof/global/compact12+19+19 contracts pass. Monthly/PDF43 passed75.49s before final opening-row refinement, PDF19 passed28.02s after refinement and all7 synthetic pages inspected. These runs overlap and are not additive. Full exact-checkpoint combined verification remains pending.",
   "native_state": "Signed APK97/runtimeea66 unchanged; normal initial MFA and96-to97 update were verified. A later owned cold boot again verified version97/UID10209/dataDir/original firstInstallTime. Last screenshot showed login and a SystemUI boot ANR; observed Wait was selected. No full native account/fontScale/keyboard/proof acceptance claim. Emulator cooperatively stopped again for temporary user-authorized resource coordination; resume only after resource handoff.",
   "release_state": "Final combined source is ready for checkpoint, not frozen. Prior source393c/deployment2cd completed official verify3 and closeditslease normally; monitor CUA window still reserved. Root owns next publication. No own/app change,actualrehearsal,lease,prepare/prepublish/publish orfinancial action.",
-  "next_safe_action": "Fresh officialinactive, branch/tracked cleanliness,5251nonmetadata originals/env exact and generated-descriptor same-name-set; fresh fetch exact canonical7c0c. Transfer folder already removed, release folder exists empty: do not rerun old cleanup. FF only7c0c after all original gates. Actual configured adapter with/tmp cache, then ownprepare/prepublish/one publish/full officialverify3/statusinactive. Old2676 A/B preserved, never deploy superseded intent. No other-chat coordination or financial writes before final proof.",
+  "next_safe_action": "Do not FF/reset/re-run old cleanup. Fresh original status and correctly NUL-parsed shared build/guard process metadata, exact7c0c/origin/branch/tracked cleanliness and original/env preservation. If no lease or shared build, run and preserve actual configured adapter; otherwise observe existing operation. Recover legitimate existing project UI via Chrome inventory. Ownprepare/prepublish/one publish/officialverify3/statusinactive only after actual adapter acceptance and no foreign lease. No financial/source correction writes before final proof.",
   "latest_actual_contract_evidence": {
     "asgi_requests": 38,
     "result": "passed",
@@ -359,7 +359,7 @@
   },
   "prior_shared_release_hold": {},
   "blocker": "Exact f969 CI/intent and guarded publication pending. Native review cases plus complete monthly, cross-app balance and PDF acceptance remain open.",
-  "publication_blocker": "Current origin advanced to reviewed2678 during the download. Old2676 FF stopped before merge. Current2678 source/intent/CI independently reviewed; actual shared /app FF and configured adapter remain required.",
+  "publication_blocker": "Original own FF refused because shared /app is already current7c0c. Fresh guard/build-process/original preservation check required before an actual configured adapter. If a foreign lease/build is active, monitor without parallel work or clearing it. Own Portal733 was empty and closed; current usable project publish UI not yet recovered.",
   "prior_balance_credit_review": {
     "finding": "An original native statement and latest owner clarification establish a documented older credit owed by the company, dating about a year before this operating period. Existing credit must not be reposted or replaced with cash.",
     "source_fix": "Only canonical documented unlinked bank-free SAR outgoing store-driver corrections enter prior-credit review context. Original amount/note/reference/recorded time are included in consent. Candidate fee still needs an explicit independent not-previously-booked review.",
@@ -584,11 +584,17 @@
   },
   "canonical_production_git_sha": "7c0c0e46357ba5c0394bc149258341460cd7f689",
   "cloud_workspace_before_resume": {
-    "head": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
+    "head": "7c0c0e46357ba5c0394bc149258341460cd7f689",
+    "branch": "hotfix/prod-snap-meta-final",
     "guard_active": false,
     "tracked_clean": true,
-    "release_directory": "/app/.release-preserved/courier-2676-release-20261230",
-    "release_directory_state": "created empty before old source mismatch; no FF/adapter/lease/publication",
-    "origin_tracking_and_lsremote": "7c0c0e46357ba5c0394bc149258341460cd7f689"
+    "changed_by_this_task": false,
+    "provenance": "Externally advanced after prior84ca read; own resumed FF command refused at initial old-head assertion before any mutation. Never repeat FF from84ca.",
+    "generated_backend_source": "fa6bf890def54a8153855aa21a448586f6805b90",
+    "generated_backend_release": "rg5-fa6b3279d30764e615e0444dbbc800e2f752aec058cdb877cbec505d8e8f2f04",
+    "generated_backend_mtime": "2026-12-30T20:02:36.759318+00:00",
+    "generated_frontend_proof_source": "fa6bf890def54a8153855aa21a448586f6805b90",
+    "generated_frontend_proof_mtime": "2026-12-30T20:02:30.273318+00:00",
+    "limit": "Generated identities do not prove successful configured adapter/package verification or deployed acceptance. No own launcher/lease/publication started."
   }
 }

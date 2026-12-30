@@ -3,7 +3,7 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/courier-source-evidence-20261230",
   "base_sha": "967ef4556c1cfc1b4679737323a41551076267a4",
-  "state": "COURIER2676_PRESERVED_IN_REVIEWED_CANONICAL2678_READY_FOR_SHARED_APP_FF",
+  "state": "CANONICAL2678_SHARED_APP_ALREADY_ADVANCED_EXTERNALLY_OWN_ADAPTER_PENDING",
   "authorization": "Continue the courier-account repair under the existing unified courier contract; user instructed to continue fixing the pictured monthly account error.",
   "contract": "docs/operations/COURIER-MONTH-SOURCE-20261230/CONTRACT.md",
   "prior_authoritative_checkpoint": {
@@ -137,7 +137,7 @@
   "new_publication_started": false,
   "other_chats_or_agents_contacted": false,
   "blocker": "Exact f969 CI/intent and guarded publication pending. Native review cases plus complete monthly, cross-app balance and PDF acceptance remain open.",
-  "next_safe_action": "Fresh officialinactive, branch/tracked cleanliness,5251nonmetadata originals/env exact and generated-descriptor same-name-set; fresh fetch exact canonical7c0c. Transfer folder already removed, release folder exists empty: do not rerun old cleanup. FF only7c0c after all original gates. Actual configured adapter with/tmp cache, then ownprepare/prepublish/one publish/full officialverify3/statusinactive. Old2676 A/B preserved, never deploy superseded intent. No other-chat coordination or financial writes before final proof.",
+  "next_safe_action": "Do not FF/reset/re-run old cleanup. Fresh original status and correctly NUL-parsed shared build/guard process metadata, exact7c0c/origin/branch/tracked cleanliness and original/env preservation. If no lease or shared build, run and preserve actual configured adapter; otherwise observe existing operation. Recover legitimate existing project UI via Chrome inventory. Ownprepare/prepublish/one publish/officialverify3/statusinactive only after actual adapter acceptance and no foreign lease. No financial/source correction writes before final proof.",
   "fresh_production_remote_observed": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
   "fresh_production_scope_diff": "Production advanced through stock-only PR2668 and its release intent. No overlap with the courier runtime patch. Current candidate is unfrozen and must be integrated above fresh Production without importing an intent change into its source-only history.",
   "integration_base_sha": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
@@ -185,7 +185,7 @@
     "fresh_guard_status_active_before_save": false,
     "current_read_matches_source_and_release": true
   },
-  "publication_blocker": "Current origin advanced to reviewed2678 during the download. Old2676 FF stopped before merge. Current2678 source/intent/CI independently reviewed; actual shared /app FF and configured adapter remain required.",
+  "publication_blocker": "Original own FF refused because shared /app is already current7c0c. Fresh guard/build-process/original preservation check required before an actual configured adapter. If a foreign lease/build is active, monitor without parallel work or clearing it. Own Portal733 was empty and closed; current usable project publish UI not yet recovered.",
   "frozen_release": {
     "source_git_sha": "fa6bf890def54a8153855aa21a448586f6805b90",
     "intent_git_sha": "e5b3d99acee496f8a2d0b7aa9402aefaaf8b2057",
@@ -533,11 +533,17 @@
   },
   "canonical_production_git_sha": "7c0c0e46357ba5c0394bc149258341460cd7f689",
   "cloud_workspace_before_resume": {
-    "head": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
+    "head": "7c0c0e46357ba5c0394bc149258341460cd7f689",
+    "branch": "hotfix/prod-snap-meta-final",
     "guard_active": false,
     "tracked_clean": true,
-    "release_directory": "/app/.release-preserved/courier-2676-release-20261230",
-    "release_directory_state": "created empty before old source mismatch; no FF/adapter/lease/publication",
-    "origin_tracking_and_lsremote": "7c0c0e46357ba5c0394bc149258341460cd7f689"
+    "changed_by_this_task": false,
+    "provenance": "Externally advanced after prior84ca read; own resumed FF command refused at initial old-head assertion before any mutation. Never repeat FF from84ca.",
+    "generated_backend_source": "fa6bf890def54a8153855aa21a448586f6805b90",
+    "generated_backend_release": "rg5-fa6b3279d30764e615e0444dbbc800e2f752aec058cdb877cbec505d8e8f2f04",
+    "generated_backend_mtime": "2026-12-30T20:02:36.759318+00:00",
+    "generated_frontend_proof_source": "fa6bf890def54a8153855aa21a448586f6805b90",
+    "generated_frontend_proof_mtime": "2026-12-30T20:02:30.273318+00:00",
+    "limit": "Generated identities do not prove successful configured adapter/package verification or deployed acceptance. No own launcher/lease/publication started."
   }
 }
