@@ -248,16 +248,18 @@
     "status_document": "docs/operations/COURIER-MONTH-SOURCE-20261230/STATUS.json",
     "branch": "codex/courier-source-evidence-20261230",
     "base_sha": "967ef4556c1cfc1b4679737323a41551076267a4",
-    "state": "WIP_SAVED_AUTHORITIES_VISIBLE_IN_CANONICAL_REPORT_NATIVE_SOURCE_AND_MONTHLY_ACCEPTANCE_OPEN",
+    "state": "WIP_REVIEWED_PREVIEW_SOURCE_AND_INTENT_FROZEN_CI_PENDING_NATIVE_ACCOUNT_ACCEPTANCE_OPEN",
     "prior_authoritative_metadata": "baeeeffe27810a8928354423c5a88f8c3290e4cb",
     "production_changed": true,
     "financial_writes": true,
     "other_chat_coordination": false,
-    "next_safe_action": "Finish integrated80-case check and exact-head CI; read the bounded executor-correction preview without submitting a financial action. Inspect the three remaining native fee sources and unassigned completed-event evidence. Do not repeat saved authorities or infer complete monthly/cross-app acceptance.",
-    "source_candidate_branch": "codex/courier-fee-preview-clean-20261230",
-    "source_candidate_sha": "f6ef114ec3a503831ab4e6b6fb237656037a98c9",
+    "next_safe_action": "Finish reviewed-B exact CI and Linux clean-clone rehearsals. Recover the own Chrome Portal/Code UI, then inspect fresh official lease status and actual current identity before any /app update or publication. Preserve frozenA/B and all original files; do not repeat source save or modify a different lease. Full monthly, source-correction, cross-app balance and PDF acceptance remain open.",
+    "source_candidate_branch": "codex/courier-preview-release-20261230",
+    "source_candidate_sha": "1756dff38f342ddff6aa2d6a0f9ca17a5168101f",
     "production_source_code_changed": false,
     "canonical_saved_authorities_visible": true,
-    "monthly_and_cross_app_financial_acceptance": "OPEN"
+    "monthly_and_cross_app_financial_acceptance": "OPEN",
+    "reviewed_intent_b": "141df8db9bf84cbffd2aa40bcc50c47634bab59d",
+    "current_draft_pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2671"
   }
 }
