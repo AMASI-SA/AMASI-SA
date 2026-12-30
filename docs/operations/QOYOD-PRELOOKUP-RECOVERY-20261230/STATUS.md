@@ -1,5 +1,44 @@
 # Qoyod prelookup recovery — operational handoff
 
+## CURRENT #2678 PUBLISHED and ORIGINAL verify3 PASSED; financial window requested
+
+Native completion Deployment finished Dec30,11:58PM Riyadh / snapshotb74f87c.
+ORIGINAL verify attempt2 exited0: verified=true, checks=3, exact Afa6bf890def54a8153855aa21a448586f6805b90,
+M7c0c0e46357ba5c0394bc149258341460cd7f689 and
+rg5-fa6b3279d30764e615e0444dbbc800e2f752aec058cdb877cbec505d8e8f2f04.
+Original stdout SHA2568d4cca56846c04d4ed2caa45bcd7534eb64154f54386390c8baa6a176c75af73;
+audit/verify-attempt2.original.json plus original stderr/status retained. Two
+healthy boot observations20:57:53.844322+00:00 and20:57:53.532475+00:00. Subsequent
+ORIGINAL status ACTIVE=false. No manual abort/lease clearing. Fresh original
+status before first paid-math send at21:22:03.646297UTC is STILL inactive.
+
+Shared coordination proof and request to hold a SHORT financial-send window:
+https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8235034089 . Other
+source/CI work may continue; no competing production release during this batch.
+No new release lease. Ten new invoice/payment pairs remain the proven task total.
+
+UI reloaded after verification. Prepaid-only mode hides the five math-refused
+attempts because they require the native separate retry action. No sender was
+clicked. Reviewer is checking original retry-failed server full-payment gates;
+use that original intended path only when paid-only scope is proved. Do not
+bypass UI/locks, lower clocks, or create review-reference jobs for math failures.
+
+Actual Production webhook clock evidence is now captured privately: six accepted
+full-order frames match the newer saved clock. In status-updated frames the
+updated_at clock already exists INSIDE data.order, so outer-field promotion is
+NOT the cause of that updated clock; created_at alone is inherited from outer.
+The fresh provider typed GET still reports an older clock. No raw-equality or
+send-admission inference follows. Private projection8443B,SHA256
+732ab4969a04a2c4ebd1a14aee35ae31b64c8190a26f69cc2efa5e2fbebb6105 at
+/app/.release-preserved/QOYOD-PROD-READONLY-20261230-wrbp1foi/private-webhook-clocks-20261231.json;
+Windows private export saved and hash-checked outside Git as
+SALLA-TRIAL-PRODUCTION-WEBHOOK-CLOCKS-20261231.json. No customer payloads or
+credentials are in the projection or public records. No clock/source/order edit.
+
+Next: preserve full original verify bytes outside ephemeral workspace, complete
+native paid-only retry of the five math cases, inspect actual invoice/payment IDs
+and original jobs/locks, then update outcomes/counts and hand off zero-active state.
+
 ## CURRENT platform finished b74f87c; ORIGINAL verify attempt2 RUNNING; lease ACTIVE
 
 Observed 2026-12-30 21:06:13 UTC. Native platform event fce21c4f now reports
