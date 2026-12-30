@@ -75,6 +75,8 @@ def compare_products(current, baseline=None, history=(), flags=None, *, strong_r
     current_products = current.get("products", [])
     prior = {str(p["product_id"]): p for p in (baseline or {}).get("products", [])}
     chronological = sorted(history, key=lambda s: parse_time(s["captured_at"]))
+    recent_rank_maps = [{str(product["product_id"]): product["rank"] for product in snapshot.get("products", [])}
+                        for snapshot in chronological[-2:]]
     first_seen = {}
     historical_ids = set()
     for snapshot in chronological:
@@ -97,10 +99,7 @@ def compare_products(current, baseline=None, history=(), flags=None, *, strong_r
             status = "falling"
         else:
             status = "steady"
-        recent = []
-        for snapshot in chronological[-2:]:
-            point = next((p for p in snapshot.get("products", []) if str(p["product_id"]) == identity), None)
-            recent.append(point["rank"] if point else None)
+        recent = [ranks.get(identity) for ranks in recent_rank_maps]
         recent.append(product["rank"])
         consistent = (len(recent) == 3 and all(x is not None for x in recent)
                       and recent[0] >= recent[1] >= recent[2] and recent[0] > recent[2])
