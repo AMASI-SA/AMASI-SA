@@ -1,0 +1,12 @@
+# Runtime versions match backend/requirements.txt; remaining pins are test-only.
+fastapi==0.140.0
+starlette==1.3.1
+pydantic==2.13.4
+httpx==0.28.1
+motor==3.7.1
+pymongo==4.18.3
+pytest==9.0.3
+pytest-asyncio==1.3.0
+mongomock==4.3.0
+mongomock-motor==0.0.36
+uvicorn==0.25.0

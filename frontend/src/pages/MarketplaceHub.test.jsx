@@ -11,8 +11,8 @@ const channels = [
 ];
 const account = { channel: "amazon_sa", seller_id: "synthetic-seller-a", display_name: "بائع اصطناعي", connection_status: "disconnected" };
 const makeOverview = (extras = {}) => ({
-  mode: "synthetic_staging", live_enabled: false,
-  channels: channels.map(([channel, label]) => ({ channel, label, connection_status: "disconnected", products_count: null, orders_count: null, staged_orders_count: 0, accounts: [] })),
+  mode: "synthetic_staging", live_enabled: false, can_manage: true,
+  channels: channels.map(([channel, label]) => ({ channel, label, connection_status: channel === "salla" ? "not_inspected" : "disconnected", products_count: null, orders_count: null, staged_orders_count: 0, accounts: [] })),
   accounts: [], orders: [], mappings: [], ...extras,
 });
 const order = {
@@ -44,7 +44,7 @@ test("shows all four independent channels, RTL and unknown live counts without c
   for (const [channel, label] of channels) {
     const card = host.querySelector(`[data-testid="channel-${channel}"]`);
     expect(card.textContent).toContain(label);
-    expect(card.textContent).toContain("غير متصل");
+    expect(card.textContent).toContain(channel === "salla" ? "غير مفحوص" : "غير متصل");
     expect(card.querySelector('[data-testid="live-products"]').textContent).toBe("غير معروف");
     expect(card.querySelector('[data-testid="live-orders"]').textContent).toBe("غير معروف");
     expect(card.querySelector('[data-testid="staged-orders"]').textContent).toBe("0");

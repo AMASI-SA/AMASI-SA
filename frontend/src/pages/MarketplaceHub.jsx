@@ -131,7 +131,7 @@ export default function MarketplaceHub() {
   const accounts = (overview?.accounts || []).filter((account) => account.channel === selectedChannel);
   const activeSellerId = accounts.some((account) => account.seller_id === sellerId) ? sellerId : accounts[0]?.seller_id || "";
   const ready = overview?.mode === "synthetic_staging" && overview?.live_enabled === false && !error && !loading;
-  const writable = ready && overview?.can_manage !== false;
+  const writable = ready && overview?.can_manage === true;
   const canRun = writable && !busy && selectedChannel !== "salla" && Boolean(activeSellerId);
   const orders = (overview?.orders || []).filter((order) => order.channel === selectedChannel);
   const mappings = (overview?.mappings || []).filter((mapping) => mapping.channel === selectedChannel && mapping.seller_id === activeSellerId);
@@ -188,14 +188,14 @@ export default function MarketplaceHub() {
     {overview?.can_manage === false && <p className="marketplace-readonly" role="status">صلاحيتك للعرض فقط. إضافة الحسابات والمطابقات وتشغيل المحاكاة تتطلب صلاحية الإدارة.</p>}
     {error && <div className="marketplace-error" role="alert">{error}{overview && <p>تظهر آخر بيانات محمّلة؛ لا تمثل هذه البيانات فحص اتصال حديثًا.</p>}</div>}
     {notice && <div className="marketplace-success" role="status">{notice}
-      {outcomes.length > 0 && <ul>{outcomes.map((item, index) => <li key={index}>{OUTCOME_LABELS[item.outcome || item.status] || "نتيجة تجربة محفوظة"}</li>)}</ul>}
+      {outcomes.length > 0 && <ul>{outcomes.map((item, index) => <li key={index}>{OUTCOME_LABELS[typeof item === "string" ? item : item.outcome || item.status] || "نتيجة تجربة محفوظة"}</li>)}</ul>}
     </div>}
     <section className="marketplace-channels" aria-label="حالة قنوات البيع">
       {CHANNELS.map((definition) => {
         const channel = overview?.channels.find((item) => item.channel === definition.channel);
         return <article className={`marketplace-channel ${selectedChannel === definition.channel ? "marketplace-channel-selected" : ""}`} data-testid={`channel-${definition.channel}`} key={definition.channel}>
           <div className="marketplace-channel-heading"><span className={`marketplace-logo marketplace-logo-${definition.channel}`} aria-hidden="true">{definition.initial}</span><div><h2>{definition.label}</h2><p>{definition.caption}</p></div></div>
-          <p className="marketplace-connection"><span aria-hidden="true" />غير متصل <span className="marketplace-muted">· {definition.channel === "salla" ? "حالتها الفعلية غير مفحوصة هنا" : "بانتظار الترخيص والتحقق الفعلي"}</span></p>
+          <p className="marketplace-connection"><span aria-hidden="true" />{definition.channel === "salla" ? "غير مفحوص" : "غير متصل"} <span className="marketplace-muted">· {definition.channel === "salla" ? "حالتها الفعلية غير مفحوصة هنا" : "بانتظار الترخيص والتحقق الفعلي"}</span></p>
           <dl className="marketplace-channel-counts">
             <div><dt>المنتجات الفعلية</dt><dd data-testid="live-products">{count(channel?.products_count)}</dd></div>
             <div><dt>الطلبات الفعلية</dt><dd data-testid="live-orders">{count(channel?.orders_count)}</dd></div>
@@ -244,12 +244,14 @@ export default function MarketplaceHub() {
         </section>
         {overview?.component_preview?.synthetic === true && overview?.component_preview?.stock_effect === false && <section className="marketplace-panel" data-testid="component-preview">
           <h2>احتياج المكونات التجريبي</h2>
-          <p className="marketplace-muted">تجميع لجميع الطلبات التجريبية عبر القنوات. هذه الكميات لا تمثل رصيدًا متاحًا ولا تخصم أو تحجز مخزونًا.</p>
+          <p className="marketplace-muted">{overview.truncated ? "تجميع للجزء المحمّل من الطلبات التجريبية عبر القنوات." : "تجميع للطلبات التجريبية المحمّلة عبر القنوات."} هذه الكميات لا تمثل رصيدًا متاحًا ولا تخصم أو تحجز مخزونًا.</p>
           <ul className="marketplace-component-requirements">{(overview.component_preview.requirements || []).map((part) => <li key={part.component_sku}><bdi>{part.component_sku}</bdi><span>وحدات مطلوبة: {count(part.required_units)}</span></li>)}</ul>
           <p className="marketplace-muted">سطور غير محسوبة: {count(overview.component_preview.unknown_lines)}</p>
+          <p className="marketplace-muted"><span data-testid="excluded-platform-lines">سطور مستودعات المنصات المستبعدة: {count(overview.component_preview.excluded_platform_lines)}</span> · <span data-testid="unproven-fulfillment-lines">سطور جهة تنفيذ غير مثبتة: {count(overview.component_preview.unproven_fulfillment_lines)}</span></p>
         </section>}
         <section className="marketplace-staged" aria-label="الطلبات التجريبية">
           <div className="marketplace-section-heading"><h2>الطلبات التجريبية</h2><span className="marketplace-pill">{overview && !error ? orders.length : "غير معروف"}</span></div>
+          {overview?.truncated && <p className="marketplace-readonly" role="status" data-testid="overview-truncated">العرض محدود بأول 200 طلب تجريبي. الأعداد المعروضة ومعاينة المكونات تخص الجزء المحمّل؛ ليست إجمالي الحساب.</p>}
           {loading && !overview && <p className="marketplace-empty" role="status">جارٍ تحميل بيانات التجربة…</p>}
           {!loading && overview && !error && orders.length === 0 && <div className="marketplace-empty"><strong>لا توجد طلبات تجريبية لهذه القناة</strong><p>أضف حسابًا تجريبيًا ثم شغّل «طلب وخيار» لعرض الطلب وسطره ومطابقته.</p></div>}
           {orders.map((order) => <OrderCard key={JSON.stringify([order.channel, order.seller_id, order.external_order_id])} order={order} />)}

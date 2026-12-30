@@ -71,3 +71,20 @@ def test_unrepresentable_money_is_rejected_without_formatting(amount):
     event["lines"][0]["unit_price"] = amount
     with pytest.raises(ContractError, match="invalid_money"):
         validate_event(event)
+
+
+def test_return_of_shipped_portion_after_cancelled_remainder_preserves_cancellation():
+    created = sample()
+    old, _ = reduce_event(None, created)
+    cancelled = sample(event="synthetic-mixed-cancellation")
+    cancelled.update(status="cancelled", occurred_at="2026-12-30T12:01:00+03:00")
+    cancelled["lines"][0].update(shipped_quantity=1, cancelled_quantity=1)
+    old, _ = reduce_event(old, cancelled)
+    returned = deepcopy(cancelled)
+    returned.update(status="returned", event_id="synthetic-returned-shipped", occurred_at="2026-12-30T12:02:00+03:00")
+    returned["lines"][0]["returned_quantity"] = 1
+    after, outcome = reduce_event(old, returned)
+    assert outcome == "updated"
+    assert after["lines"][0]["returned_quantity"] == 1
+    assert after["lines"][0]["cancelled_quantity"] == 1
+    assert reduce_event(after, {**created, "event_id": "synthetic-reopen", "occurred_at": "2026-12-30T12:03:00+03:00"})[1] == "terminal"

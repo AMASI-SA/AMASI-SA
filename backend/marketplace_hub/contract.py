@@ -148,7 +148,9 @@ def reduce_event(previous, raw_event):
         raise ContractError("event_identity_conflict")
     if event["occurred_at"] < previous["occurred_at"]:
         return deepcopy(previous), "stale"
-    if previous["status"] in {"cancelled", "returned"}:
+    if previous["status"] == "returned":
+        return deepcopy(previous), "terminal"
+    if previous["status"] == "cancelled" and event["status"] not in {"partially_returned", "returned"}:
         return deepcopy(previous), "terminal"
     old_lines = {line["external_line_id"]: line for line in previous["lines"]}
     if set(old_lines) != {line["external_line_id"] for line in event["lines"]}:
@@ -159,6 +161,10 @@ def reduce_event(previous, raw_event):
             raise ContractError("line_identity_conflict")
         if any(line[key] < old[key] for key in COUNTERS[1:]):
             return deepcopy(previous), "regressive"
+        if previous["status"] == "cancelled" and any(
+            line[key] != old[key] for key in ("shipped_quantity", "cancelled_quantity")
+        ):
+            return deepcopy(previous), "terminal"
     if event["occurred_at"] == previous["occurred_at"]:
         if event["status"] != "cancelled":
             return deepcopy(previous), "conflicting_timestamp"

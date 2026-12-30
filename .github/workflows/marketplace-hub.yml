@@ -1,0 +1,99 @@
+name: Marketplace Hub isolated acceptance
+
+on:
+  pull_request:
+    branches: [hotfix/prod-snap-meta-final]
+    paths:
+      - 'backend/marketplace_hub/**'
+      - 'backend/tests/test_marketplace_hub*'
+      - 'backend/web_page_access.py'
+      - 'frontend/src/pages/MarketplaceHub*'
+      - 'scripts/testing/marketplace_hub/**'
+      - '.github/workflows/marketplace-hub.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: marketplace-hub-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Three Saudi channels, permissions and real Mongo races
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    services:
+      mongo:
+        image: mongo:8.0.12
+        ports: ['27017:27017']
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.runCommand({ping:1}).ok'"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PYTHONPATH: backend
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHON_DOTENV_DISABLED: '1'
+      PYTEST_DISABLE_PLUGIN_AUTOLOAD: '1'
+      MARKETPLACE_HUB_TEST_MONGO_URI: mongodb://127.0.0.1:27017/
+      MARKETPLACE_HUB_REQUIRE_REAL_MONGO: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r scripts/testing/marketplace_hub/requirements.txt
+      - name: Run the complete offline acceptance matrix
+        run: >-
+          python -m pytest --noconftest -p pytest_asyncio.plugin
+          -o asyncio_default_fixture_loop_scope=function
+          -q --tb=short --junitxml=marketplace-results.xml
+          backend/tests/test_marketplace_hub*.py
+      - name: Require real tests and zero skips
+        run: |
+          python - <<'PY'
+          from xml.etree import ElementTree as ET
+          cases = ET.parse('marketplace-results.xml').getroot().findall('.//testcase')
+          assert len(cases) >= 200
+          assert sum('test_marketplace_hub_mongo' in row.get('classname', '') for row in cases) == 9
+          assert not any(row.find(tag) is not None for row in cases for tag in ('skipped', 'failure', 'error'))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: marketplace-backend-acceptance
+          path: marketplace-results.xml
+          if-no-files-found: error
+  frontend:
+    name: Arabic staging, page grants and navigation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.2'
+      - run: corepack enable && corepack prepare yarn@1.22.22 --activate
+      - run: yarn install --frozen-lockfile --non-interactive
+        working-directory: frontend
+      - name: Test Arabic page and real route guards
+        working-directory: frontend
+        env:
+          CI: 'true'
+        run: >-
+          yarn test --watchAll=false --runInBand --runTestsByPath
+          src/pages/MarketplaceHub.test.jsx src/pages/MarketplaceHub.integration.test.jsx
+          src/components/MezanV2NavigationShell.test.jsx
+          src/components/OwnerOnlyRoute.test.jsx src/App.operationalRoutes.test.jsx
+      - name: Compile the complete source without deployment
+        working-directory: frontend
+        env:
+          REACT_APP_BACKEND_URL: http://127.0.0.1:8897
+        run: node node_modules/vite/bin/vite.js build
