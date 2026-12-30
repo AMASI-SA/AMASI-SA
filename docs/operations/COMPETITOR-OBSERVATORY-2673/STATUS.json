@@ -4,12 +4,30 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/competitor-observatory-2673",
   "base_sha": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
-  "previous_checkpoint_sha": "3ad885bc9a175232449395a5c51883f53f29db01",
+  "previous_checkpoint_sha": "5c56cb42705d331020a6f8baea03bb10f0fad7a9",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2674",
   "state": "implementation_in_progress_draft",
-  "completed": ["Independent worktree and branch", "Issue start record and Draft PR", "Public change contract", "Independent browser permission boundary"],
-  "verification": ["Fresh fetch of production base; initial checkpoint pushed successfully", "Application tests pending implementation"],
-  "remaining": ["Collectors and private source validation", "Persistence, comparisons, scheduling and archive", "Arabic responsive UI", "HTTP routes, worker and Arabic exports", "Integrated tests, mobile evidence and supervising review"],
+  "completed": [
+    "Independent branch and Draft PR #2674",
+    "Independent browser page permission boundary",
+    "Bounded public collector with synthetic pagination and sort checks",
+    "Native Arabic responsive page and isolated navigation",
+    "Source CRUD, comparisons, history, flags, alerts, exports and archive UI"
+  ],
+  "verification": [
+    "Collector checkpoint: 33 passed; later protocol hardening pending integrated rerun",
+    "Fresh parent frontend run: 2 suites, 31 tests passed",
+    "Navigation compatibility: 5 existing suites, 39 tests passed",
+    "Synthetic browser checks 1440/390/320 px: zero overflow, zero page errors, all8 images loaded",
+    "Arabic PDF rendered and visually inspected; Noto font coverage test passes",
+    "Backend integration tests rerun pending after scheduled-pause regression fix"
+  ],
+  "remaining": [
+    "Final backend integration tests and actual Mongo CI",
+    "Complete private source collections and first/middle/last sample proof",
+    "Independent integration review",
+    "Supervising review; no merge/deployment"
+  ],
   "private_evidence": "External only; no live source identity or captured data committed",
   "ci": "pending",
   "merge": "not authorized",
