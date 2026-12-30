@@ -9,7 +9,7 @@
     "9daedc63ae8f112c5884a1b3140ab7c031259ce2",
     "37b02fd5abe635136506a219dcca1439600309de"
   ],
-  "state": "2662 current buildb264b44 now has newer green Deployment finished03:57 UI; awaiting original verify3/inactive. Same native request retained; no duplicate publication or business resubmission.",
+  "state": "Current2662 original verification succeeded3/checks788 and matching exact A/M/RG; fresh guard inactive. User approval pending for UI wording mismatch; native same-request acceptance not executed.",
   "scope": "Resolve option-level free-form customization services, confirmed-abort assignment rejection and authoritative empty original snapshots; preserve all2657 stock logic",
   "changed_files": [
     ".github/workflows/review-completion-resumable.yml",
@@ -84,7 +84,7 @@
     "Resolve only owned temporary space, preserve unrelated App files and all pending native request data.",
     "Accept original native309296347 same-token/Nabil only after current deployment has explicit newer platform success and original verify3/inactive. Then deliver finance window."
   ],
-  "updated_at": "2026-12-30 01:10:18 UTC",
+  "updated_at": "2026-12-30 01:18:29 UTC",
   "status_only": true,
   "deployment_forbidden": true,
   "source_branch": "codex/preparation-service-release-r4-20261230",
@@ -176,16 +176,10 @@
   },
   "exact_B_CI_acceptance": true,
   "current_original_guard_status": {
-    "source": "actual /app original production_release_guard.py status, ownTerminal4 read-only",
-    "active": true,
-    "actor": "paid-ready-2662",
-    "source_git_sha": "9980e98112836d3e16416ae21b08d0e78581fbb7",
-    "deployment_git_sha": "3af65660a1fa9bc661d9b30ac461675c730c4de5",
-    "release_id": "rg5-ffc0172029acf1e5a061115b8398b37c33dc27f7b027c814e338cbcb829ce05a",
-    "prepared_at": "2026-12-30T00:43:14.189433+00:00",
-    "protocol_version": 5,
-    "tracked_clean": true,
-    "free_bytes": 8269824
+    "active": false,
+    "source": "fresh original /app guard status after original publisher verify",
+    "recorded_at": "2026-12-30T01:15:13.333721+00:00",
+    "sha256": "595219792dd54a38a8ace80a6a7fc33b928ea74f0dd1bdfac6a2b708dbe0dd1e"
   },
   "R3_R4_functional_equivalence": {
     "old_PR": 2658,
@@ -412,14 +406,31 @@
   },
   "current_original_verification": {
     "owner_actor": "paid-ready-2662",
-    "observed_original_command_running": true,
-    "process_id": 76198,
-    "elapsed_seconds_at_observation": 497,
+    "complete": true,
     "original_stdout": "/tmp/paid2662-verify.json",
-    "stdout_bytes_at_observation": 0,
-    "complete": false,
-    "own_read_only_status_waiting_process": 77539,
-    "own_status_holds_no_lease": true,
-    "not_repeated_or_interrupted": true
+    "retained_original_stdout": "/tmp/preparation-2659-r4-retained-5833fe67/paid2662-verify.original.json",
+    "sha256": "aac6af6174e5ed0caa5d8642a31a9273fb042b1a821f27848b7bdb3e06573dab",
+    "bytes": 44121,
+    "verified": true,
+    "checks": 3,
+    "source_A": "9980e98112836d3e16416ae21b08d0e78581fbb7",
+    "deployment_M": "3af65660a1fa9bc661d9b30ac461675c730c4de5",
+    "runtime": "rg5-ffc0172029acf1e5a061115b8398b37c33dc27f7b027c814e338cbcb829ce05a",
+    "frontend_checked_request_count": 788,
+    "protocol_version": 5,
+    "original_verify_not_repeated": true,
+    "readback_at": "2026-12-30T01:15:13.333721+00:00",
+    "retained_status": "/tmp/preparation-2659-r4-retained-5833fe67/paid2662-status.original.json",
+    "status": {
+      "active": false
+    },
+    "status_sha256": "595219792dd54a38a8ace80a6a7fc33b928ea74f0dd1bdfac6a2b708dbe0dd1e"
+  },
+  "ui_wording_approval": {
+    "required_for_strict_literal_gate": true,
+    "pending": true,
+    "requested": "Accept newer green Deployment finished03:57/buildb264b44 plus verified3/currentinactive as equivalent to required explicit Deployment Succeeded wording",
+    "authority": "User-authored production protocol and actual AGENTS.md157-158",
+    "no_approval_assumed": true
   }
 }
