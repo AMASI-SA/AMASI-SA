@@ -4,29 +4,31 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/competitor-observatory-2673",
   "base_sha": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
-  "previous_checkpoint_sha": "5c56cb42705d331020a6f8baea03bb10f0fad7a9",
+  "previous_checkpoint_sha": "e2c74824d35d103c9c27b567008c0f127baa8009",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2674",
-  "state": "implementation_in_progress_draft",
+  "state": "integration_verified_private_acceptance_and_ci_pending",
   "completed": [
-    "Independent branch and Draft PR #2674",
-    "Independent browser page permission boundary",
-    "Bounded public collector with synthetic pagination and sort checks",
-    "Native Arabic responsive page and isolated navigation",
-    "Source CRUD, comparisons, history, flags, alerts, exports and archive UI"
+    "Arabic responsive workspace and isolated browser page grants",
+    "Safe public collectors and complete-snapshot qualification",
+    "Durable round claims, source leases and fenced snapshot publication",
+    "Per-list comparison series, history, filters, flags and internal alerts",
+    "Preview-only archive compatibility and idempotent import",
+    "Excel and font-embedded Arabic PDF exports",
+    "External browser preview subprocess and configuration failure isolation"
   ],
   "verification": [
-    "Collector checkpoint: 33 passed; later protocol hardening pending integrated rerun",
-    "Fresh parent frontend run: 2 suites, 31 tests passed",
-    "Navigation compatibility: 5 existing suites, 39 tests passed",
-    "Synthetic browser checks 1440/390/320 px: zero overflow, zero page errors, all8 images loaded",
-    "Arabic PDF rendered and visually inspected; Noto font coverage test passes",
-    "Backend integration tests rerun pending after scheduled-pause regression fix"
+    "Integrated backend: 176 passed, 1 skipped; -Werror; skipped test requires explicit local Mongo supplied by CI",
+    "Fresh frontend: 2 suites,34 tests passed",
+    "Navigation compatibility:5 existing suites,39 tests passed",
+    "Synthetic Playwright desktop/mobile1440,390,320: zero overflow and page errors; loaded images and working preview/history",
+    "Arabic PDF rendered and inspected; font glyph coverage regression test",
+    "Separate preview process JSON protocol and scrubbed credentials tested",
+    "Collector later40 focused tests passed; final integrated rerun/CI pending"
   ],
   "remaining": [
-    "Final backend integration tests and actual Mongo CI",
-    "Complete private source collections and first/middle/last sample proof",
-    "Independent integration review",
-    "Supervising review; no merge/deployment"
+    "Fresh CI complete application build and real-Mongo test with zero skips",
+    "Complete private source first/middle/last proof; preview alone is insufficient",
+    "Supervising review; no merge or production activation"
   ],
   "private_evidence": "External only; no live source identity or captured data committed",
   "ci": "pending",
@@ -34,5 +36,5 @@
   "deployment": "not authorized",
   "release_guard": "not run; no production action",
   "production_changed": false,
-  "next_safe_action": "Integrate isolated components, run synthetic tests, update review checkpoints"
+  "next_safe_action": "Push complete review checkpoint, inspect GitHub CI and supervisor comments, complete private source proofs"
 }

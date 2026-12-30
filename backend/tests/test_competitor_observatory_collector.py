@@ -10,7 +10,7 @@ import pytest
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from competitor_observatory.collector import (
     NetworkEvidence, _EXTRACT, _STATE, collect_loaded_page, collect_source,
-    normalize_products, preview_source, sort_is_verified,
+    navigate_public_page, normalize_products, preview_source, sort_is_verified,
 )
 from competitor_observatory.private_config import load_private_config
 from competitor_observatory.safety import (
@@ -127,6 +127,14 @@ def test_sort_requires_actual_request_not_ui_label_or_query_alone():
     assert not sort_is_verified({**state, "selectedSort": "ourSuggest"}, network)
 
 
+def test_explicit_different_or_ambiguous_sort_is_not_silently_replaced():
+    config = {"profiles": [PROFILE]}
+    for suffix in ["?sort=topRated", "?sort=bestSell&sort=bestSell", "?sort=", "?sort_by=priceFromTopToLow"]:
+        result = asyncio.run(collect_source({"url": "https://shop.example/all" + suffix,
+                                            "profile_id": "synthetic", "sort": "best_selling"}, config))
+        assert not result["complete"] and result["error_code"] == "unsupported_sort"
+
+
 class FakeLocator:
     def __init__(self, page):
         self.page = page
@@ -152,6 +160,7 @@ class FakePage:
         self.count = min(20, total)
         self.clicks = 0
         self.ticks = 0
+        self.virtual_time = 0.0
         self.loading = False
         self.failure_batch = failure_batch
         self.wrong_sort = wrong_sort
@@ -182,6 +191,7 @@ class FakePage:
     async def wait_for_timeout(self, ms):
         # Three virtual polling ticks after each click model slow batches; the
         # collector must not declare completion from an unchanged first page.
+        self.virtual_time += ms / 1000
         if self.loading:
             self.ticks += 1
             if self.ticks >= 3:
@@ -193,10 +203,13 @@ class FakePage:
                     self.add_response()
         await asyncio.sleep(0)
 
+    def clock(self):
+        return self.virtual_time
+
 
 def test_slow_more_than_450_cards_loads_to_terminal_without_more_button():
     page = FakePage(487, duplicate=True)
-    result = asyncio.run(collect_loaded_page(page, PROFILE, page.network))
+    result = asyncio.run(collect_loaded_page(page, PROFILE, page.network, clock=page.clock))
     assert result["complete"] and result["sort_verified"]
     assert len(result["products"]) == 487 and page.clicks == 24
     assert result["evidence"]["load_more_observed"]
@@ -207,7 +220,7 @@ def test_slow_more_than_450_cards_loads_to_terminal_without_more_button():
 
 def test_failed_batch_never_promoted_as_complete():
     page = FakePage(487, failure_batch=3)
-    result = asyncio.run(collect_loaded_page(page, PROFILE, page.network))
+    result = asyncio.run(collect_loaded_page(page, PROFILE, page.network, clock=page.clock))
     assert not result["complete"] and not result["sort_verified"]
     assert result["evidence"]["reason"] in {"sort_not_verified", "batch_failed"}
     assert len(result["products"]) == 60
@@ -215,9 +228,64 @@ def test_failed_batch_never_promoted_as_complete():
 
 def test_wrong_sort_never_promoted_despite_complete_pagination():
     page = FakePage(35, wrong_sort=True)
-    result = asyncio.run(collect_loaded_page(page, PROFILE, page.network))
+    result = asyncio.run(collect_loaded_page(page, PROFILE, page.network, clock=page.clock))
     assert not result["complete"] and not result["sort_verified"]
     assert len(result["products"]) == 35 and result["error_code"] == "sort_not_verified"
+
+
+def test_autoload_scrolls_slow_batches_without_assuming_absent_button_is_terminal():
+    class AutoPage(FakePage):
+        @property
+        def more(self):
+            return False
+        async def evaluate(self, script, args=None):
+            if script == "window.scrollTo(0, document.body.scrollHeight)":
+                self.loading = True
+                self.ticks = 0
+                self.clicks += 1
+                return
+            return await super().evaluate(script, args)
+    page = AutoPage(487)
+    result = asyncio.run(collect_loaded_page(page, PROFILE, page.network, clock=page.clock))
+    assert result["complete"] and len(result["products"]) == 487 and page.clicks == 24
+    assert result["evidence"]["load_more_observed"] is False
+    assert result["evidence"]["exhausted"] is True
+
+
+def test_category_selection_waits_for_theme_handler_hydration():
+    class Select(FakeLocator):
+        def locator(self, selector):
+            return self
+        async def select_option(self, value):
+            assert self.page.ready
+            self.page.selected = value
+            self.page.network.sort_request_seen = True
+            self.page.add_response()
+    class CategoryPage(FakePage):
+        def __init__(self):
+            self.ready = False
+            self.readiness_ticks = 0
+            self.selected = "ourSuggest"
+            super().__init__(15)
+        def locator(self, selector):
+            return Select(self)
+        def add_response(self):
+            super().add_response()
+            self.network.responses[-1]["source"] = "categories"
+        async def evaluate(self, script, args=None):
+            result = await super().evaluate(script, args)
+            if script == _STATE:
+                result.update(source="product.index", sortHandlerReady=self.ready,
+                              selectedSort=self.selected, sort=self.selected)
+            return result
+        async def wait_for_timeout(self, ms):
+            self.readiness_ticks += 1
+            if self.readiness_ticks >= 3:
+                self.ready = True
+            await super().wait_for_timeout(ms)
+    page = CategoryPage()
+    result = asyncio.run(collect_loaded_page(page, PROFILE, page.network, clock=page.clock))
+    assert result["complete"] and result["sort_verified"] and page.readiness_ticks >= 3
 
 
 def test_missing_page_or_total_mismatch_invalidates_terminal_proof():
@@ -245,3 +313,80 @@ def test_cursor_pagination_and_native_sales_protocol_facts():
     asyncio.run(net.observe(Response()))
     assert net.native_sales_seen and net.terminal(1)
     assert sort_is_verified({"source": "product.index.sales"}, net)
+
+
+def test_opaque_cursor_chain_rejects_a_missing_batch_without_leaking_tokens():
+    class Request:
+        resource_type = "xhr"
+    class Response:
+        request = Request()
+        status = 200
+        def __init__(self, url, next_url):
+            self.url, self.next_url = url, next_url
+        async def all_headers(self):
+            return {}
+        async def json(self):
+            return {"data": [product(1)], "cursor": {"current": "opaque", "next": self.next_url}}
+    one = "https://api.example/products?source=sales"
+    two = "https://api.example/products?source=sales&page=2&cursor=secret-one"
+    three = "https://api.example/products?source=sales&page=3&cursor=secret-two"
+    net = NetworkEvidence()
+    async def collect():
+        await net.observe(Response(one, two))
+        await net.observe(Response(three, None))
+        assert not net.terminal(3)
+        await net.observe(Response(two, three))
+        # The last response must itself be terminal, so observe the duplicate
+        # final response as a real retry would do.
+        await net.observe(Response(three, None))
+    asyncio.run(collect())
+    assert net.terminal(3)
+    assert "secret-one" not in json.dumps(net.responses)
+    assert "secret-two" not in json.dumps(net.responses)
+
+
+def test_merchant_root_resolves_only_operator_configured_public_default(monkeypatch):
+    import competitor_observatory.collector as collector
+    called = []
+    async def browser(url, profile, **kwargs):
+        called.append(url)
+        return {"url": url, "products": [product(1)], "sort_verified": True, "evidence": {}}
+    monkeypatch.setattr(collector, "_browser_collect", browser)
+    profile = {**PROFILE, "entry_paths": ["/"], "default_list_path": "/all"}
+    result = asyncio.run(preview_source("https://shop.example/?utm_source=example", {"profiles": [profile]}))
+    assert result["supported"] and called == ["https://shop.example/all"]
+
+
+def test_navigation_retries_are_bounded_and_respect_capped_retry_after():
+    class Response:
+        status = 503
+        async def all_headers(self):
+            return {"retry-after": "9999"}
+    class Page:
+        def __init__(self):
+            self.calls, self.delays = 0, []
+        async def goto(self, url, **kwargs):
+            self.calls += 1
+            return Response()
+        async def wait_for_timeout(self, ms):
+            self.delays.append(ms)
+    page = Page()
+    response, attempts = asyncio.run(navigate_public_page(page, "https://shop.example/all"))
+    assert response.status == 503 and attempts == page.calls == 2 and page.delays == [10000]
+
+
+def test_unrelated_product_carousel_cannot_supply_list_terminal_evidence():
+    class Request:
+        resource_type = "xhr"
+    class Response:
+        request = Request()
+        status = 200
+        url = "https://api.example/products?source=related"
+        async def all_headers(self):
+            return {}
+        async def json(self):
+            return {"data": [product(1)], "cursor": {"current": 1, "next": None}}
+    net = NetworkEvidence()
+    net.allowed_sources = {"sales"}
+    asyncio.run(net.observe(Response()))
+    assert net.responses == [] and not net.terminal(1)

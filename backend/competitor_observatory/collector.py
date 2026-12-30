@@ -9,9 +9,11 @@ from __future__ import annotations
 import asyncio
 import hashlib
 import json
+import math
 import re
 import time
 from datetime import datetime, timezone
+from pathlib import Path
 from urllib.parse import parse_qsl, urljoin, urlsplit
 
 from .private_config import load_private_config
@@ -50,7 +52,7 @@ _EXTRACT = r"""({listSelector, cardSelector}) => {
       image?.getAttribute('data-src') || image?.src || null,
       price:sale !== null && sale > 0 ? sale : regular,
       currency, availability:available === null ? null : available ? 'available' : 'unavailable',
-      rating:num(rating.stars ?? rating.average ?? p.rating_average),
+      rating:rating.count === 0 ? null : num(rating.stars ?? rating.average ?? p.rating_average),
       rating_count:num(rating.count ?? p.rating_count)};
   }).filter(Boolean);
   return {cards, rawCount:nodes.length, malformed};
@@ -67,7 +69,8 @@ _STATE = r"""({listSelector, moreSelector, errorSelector}) => {
   const terminal = !!list && [...list.querySelectorAll('.s-infinite-scroll-last, .infinite-scroll-last, [data-list-complete="true"]')].some(visible);
   const select = document.querySelector('#product-filter');
   return {exists:!!list, more, loading, error, terminal,
-    source:list?.getAttribute('source') || '', sort:list?.getAttribute('sort-by') || '',
+    sortHandlerReady:typeof list?.reload === 'function' && window.app?.status === 'ready',
+    source:list?.getAttribute('source') || '', sort:list?.sortBy || list?.getAttribute('sort-by') || '',
     selectedSort:select?.value || '',
     hasMore:typeof list?.hasMore === 'boolean' ? list.hasMore : null,
     heading:document.querySelector('h1')?.textContent?.trim().slice(0,250) || ''};
@@ -75,9 +78,16 @@ _STATE = r"""({listSelector, moreSelector, errorSelector}) => {
 
 
 def _numeric(value):
-    if isinstance(value, (int, float)) and not isinstance(value, bool) and value >= 0:
+    if isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value) and value >= 0:
         return value
     return None
+
+
+def _page_key(url: str) -> str:
+    query = dict(parse_qsl(urlsplit(url).query))
+    # Cursor tokens can be signed. Keep only a one-way digest in the evidence.
+    identity = {"cursor": query.get("cursor"), "page": query.get("page", "1")}
+    return hashlib.sha256(json.dumps(identity, sort_keys=True).encode()).hexdigest()
 
 
 class NetworkEvidence:
@@ -89,17 +99,21 @@ class NetworkEvidence:
         self.sort_request_seen = False
         self.native_sales_seen = False
         self.required_sort: str | None = None
+        self.allowed_sources: set[str] | None = None
+        self.failure_sources: set[str] = set()
         self.pending: set[asyncio.Task] = set()
 
     async def observe(self, response):
         parts = urlsplit(response.url)
-        if not re.search(r"/(?:products|product)(?:/|$)", parts.path):
+        if not re.search(r"/(?:products|product)(?:/sales)?/?$", parts.path):
             return
         if response.request.resource_type not in {"fetch", "xhr"}:
             return
         query = dict(parse_qsl(parts.query))
         sort = query.get("sort") or query.get("sort_by") or query.get("sortBy")
         source = query.get("source", "")
+        if self.allowed_sources is not None and source not in self.allowed_sources:
+            return
         if self.required_sort and sort != self.required_sort:
             return
         if sort in {"bestSell", "best_selling", "sales"}:
@@ -107,18 +121,22 @@ class NetworkEvidence:
         if source in {"sales", "product.index.sales"} or "/products/sales" in parts.path:
             self.native_sales_seen = True
         if response.status != 200:
+            self.failure_sources.add(source)
             self.failed = True
             return
         try:
             headers = await response.all_headers()
             if int(headers.get("content-length", "0")) > 4_000_000:
+                self.failure_sources.add(source)
                 self.failed = True
                 return
             payload = await asyncio.wait_for(response.json(), 10)
             if len(json.dumps(payload, ensure_ascii=False)) > 4_000_000:
+                self.failure_sources.add(source)
                 self.failed = True
                 return
         except Exception:
+            self.failure_sources.add(source)
             self.failed = True
             return
         if not isinstance(payload, dict):
@@ -140,7 +158,11 @@ class NetworkEvidence:
         self.responses.append({"page": page, "last_page": last, "total": total, "count": len(data),
                                "terminal": bool((page is not None and last is not None and page == last)
                                                 or (next_known and not next_url)),
-                               "sort": sort, "source": source})
+                               "sort": sort, "source": source,
+                               "request_page_key": _page_key(response.url),
+                               "next_page_key": _page_key(next_url) if isinstance(next_url, str) and next_url else None,
+                               "first_page": not query.get("cursor") and query.get("page", "1") == "1",
+                               "cursor_protocol": bool(cursor and "next" in cursor)})
 
     def schedule(self, response):
         task = asyncio.create_task(self.observe(response))
@@ -151,7 +173,7 @@ class NetworkEvidence:
         if self.pending:
             await asyncio.gather(*list(self.pending), return_exceptions=True)
 
-    def terminal(self, count: int) -> bool:
+    def consistent(self, count: int) -> bool:
         if self.failed or not self.responses:
             return False
         latest = self.responses[-1]
@@ -164,7 +186,21 @@ class NetworkEvidence:
             return False
         if last is None and latest.get("page") is not None and pages != set(range(1, int(latest["page"]) + 1)):
             return False
-        return latest["terminal"]
+        if latest.get("cursor_protocol") and latest.get("terminal"):
+            linked = {r["request_page_key"]: r for r in self.responses if r.get("cursor_protocol")}
+            first = next((r["request_page_key"] for r in self.responses if r.get("first_page")), None)
+            visited = set()
+            while first:
+                if first in visited or first not in linked:
+                    return False
+                visited.add(first)
+                first = linked[first].get("next_page_key")
+            if not visited or len(visited) != len(linked):
+                return False
+        return True
+
+    def terminal(self, count: int) -> bool:
+        return self.consistent(count) and self.responses[-1]["terminal"]
 
 
 def _selectors(profile):
@@ -204,7 +240,8 @@ def normalize_products(cards: list[dict], profile: dict) -> tuple[list[dict], in
                          "image_url": image, "price": _numeric(card.get("price")),
                          "currency": card.get("currency") if re.fullmatch(r"[A-Z]{3}", str(card.get("currency") or "")) else None,
                          "availability": card.get("availability") if card.get("availability") in {"available", "unavailable"} else None,
-                         "rating": _numeric(card.get("rating")), "rating_count": _numeric(card.get("rating_count"))})
+                         "rating": _numeric(card.get("rating")) if _numeric(card.get("rating")) is not None and card["rating"] <= 5 else None,
+                         "rating_count": int(card["rating_count"]) if _numeric(card.get("rating_count")) is not None and float(card["rating_count"]).is_integer() else None})
     return products, duplicates, invalid
 
 
@@ -216,15 +253,29 @@ def sort_is_verified(state: dict, network: NetworkEvidence) -> bool:
                 and network.sort_request_seen and network.responses and not network.failed)
 
 
-async def collect_loaded_page(page, profile: dict, network: NetworkEvidence, *, preview=False) -> dict:
+async def collect_loaded_page(page, profile: dict, network: NetworkEvidence, *, preview=False, clock=None) -> dict:
     """Collect one loaded page through explicit terminal evidence, with no sleeps-only success."""
     selectors = _selectors(profile)
-    deadline = time.monotonic() + min(max(int(profile.get("max_seconds", 600)), 30), 900)
+    now = clock or time.monotonic
+    deadline = now() + min(max(int(profile.get("max_seconds", 600)), 30), 900)
     batch_timeout = min(max(int(profile.get("batch_timeout_seconds", 45)), 2), 90)
-    max_batches = min(max(int(profile.get("max_batches", 100)), 1), 250)
+    max_batches = min(max(int(profile.get("max_batches", 400)), 1), 750)
     max_products = min(max(int(profile.get("max_products", 5000)), 1), 10000)
     state = await page.evaluate(_STATE, selectors)
+    network.allowed_sources = ({"sales", "product.index.sales"} if state.get("source") == "product.index.sales"
+                               else {"categories", "category"})
+    network.responses[:] = [r for r in network.responses if r.get("source") in network.allowed_sources]
+    network.failed = bool(network.failure_sources.intersection(network.allowed_sources))
     if state.get("source") != "product.index.sales":
+        # A server-rendered select can appear before its theme change handler.
+        # Changing it then only changes the label and leaves default ranking.
+        ready_deadline = min(deadline, now() + batch_timeout)
+        while not state.get("sortHandlerReady") and now() < ready_deadline:
+            await page.wait_for_timeout(350)
+            state = await page.evaluate(_STATE, selectors)
+        if not state.get("sortHandlerReady"):
+            return {"products": [], "complete": False, "sort_verified": False,
+                    "evidence": {"reason": "sort_handler_unavailable"}, "error_code": "sort_handler_unavailable"}
         select = page.locator(profile.get("selectors", {}).get("sort", "#product-filter"))
         if not await select.count() or not await select.locator('option[value="bestSell"]').count():
             return {"products": [], "complete": False, "sort_verified": False,
@@ -234,6 +285,7 @@ async def collect_loaded_page(page, profile: dict, network: NetworkEvidence, *, 
             await network.drain()
             network.responses.clear()
             network.failed = False
+            network.failure_sources.clear()
             network.required_sort = "bestSell"
             await select.select_option("bestSell")
     observed_more = False
@@ -242,10 +294,10 @@ async def collect_loaded_page(page, profile: dict, network: NetworkEvidence, *, 
     products, duplicates, invalid = [], 0, 0
     complete, reason = False, "deadline_exceeded"
     for iteration in range(max_batches + 1):
-        batch_deadline = min(deadline, time.monotonic() + batch_timeout)
+        batch_deadline = min(deadline, now() + batch_timeout)
         previous_count = len(products)
         stable = 0
-        while time.monotonic() < batch_deadline:
+        while now() < batch_deadline:
             await network.drain()
             latest = await page.evaluate(_EXTRACT, selectors)
             products, duplicates, invalid = normalize_products(latest.get("cards", []), profile)
@@ -257,15 +309,23 @@ async def collect_loaded_page(page, profile: dict, network: NetworkEvidence, *, 
                 reason = "product_budget_exhausted"
                 break
             observed_more = observed_more or bool(state.get("more"))
-            has_evidence = network.terminal(len(products)) or state.get("terminal") or state.get("hasMore") is False
+            has_evidence = network.terminal(len(products)) or (network.consistent(len(products)) and
+                (state.get("terminal") or state.get("hasMore") is False))
             if products and not state.get("loading") and (iteration == 0 or len(products) > previous_count or has_evidence):
                 stable += 1
-                if (state.get("more") or has_evidence) and stable >= 2:
+                if stable >= 2:
                     break
             await page.wait_for_timeout(350)
         await network.drain()
         batches.append({"iteration": iteration, "count": len(products), "raw_count": latest.get("rawCount", 0),
                         "more_visible": bool(state.get("more")), "network_responses": len(network.responses)})
+        if profile.get("_private_probe_dir"):
+            progress = Path(profile["_private_probe_dir"]).resolve()
+            checkout = Path(__file__).resolve().parents[2]
+            if not Path(profile["_private_probe_dir"]).is_absolute() or progress == checkout or checkout in progress.parents:
+                raise ValueError("sample_evidence_requires_external_path")
+            progress.mkdir(parents=True, exist_ok=True)
+            (progress / "progress.json").write_text(json.dumps({**batches[-1], "at": datetime.now(timezone.utc).isoformat()}), encoding="utf-8")
         if reason in {"batch_failed", "product_budget_exhausted"}:
             break
         if latest.get("malformed") or invalid:
@@ -274,11 +334,12 @@ async def collect_loaded_page(page, profile: dict, network: NetworkEvidence, *, 
         if preview and products:
             reason = "preview_only"
             break
-        terminal_proven = network.terminal(len(products)) or state.get("terminal") or state.get("hasMore") is False
+        terminal_proven = network.terminal(len(products)) or (network.consistent(len(products)) and
+            (state.get("terminal") or state.get("hasMore") is False))
         if products and not state.get("loading") and not state.get("more") and terminal_proven:
             complete, reason = True, "terminal_confirmed"
             break
-        if time.monotonic() >= deadline:
+        if now() >= deadline:
             break
         if iteration >= max_batches:
             reason = "batch_budget_exhausted"
@@ -303,7 +364,9 @@ async def collect_loaded_page(page, profile: dict, network: NetworkEvidence, *, 
             await page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
     verified = sort_is_verified(state, network)
     if not verified and not preview:
-        complete, reason = False, "sort_not_verified"
+        complete = False
+        if reason in {"terminal_confirmed", "preview_only"}:
+            reason = "sort_not_verified"
     fingerprint = hashlib.sha256(json.dumps([(p["product_id"], p["rank"]) for p in products]).encode()).hexdigest()
     return {"products": products, "complete": complete and verified, "sort_verified": verified,
             "evidence": {"reason": reason, "observed_at": datetime.now(timezone.utc).isoformat(),
@@ -318,6 +381,30 @@ async def collect_loaded_page(page, profile: dict, network: NetworkEvidence, *, 
             **({"error_code": reason} if not complete and not preview else {})}
 
 
+async def navigate_public_page(page, url: str):
+    """At most two idempotent navigation attempts, within the outer worker deadline."""
+    for attempt in range(2):
+        try:
+            response = await page.goto(url, wait_until="domcontentloaded", timeout=45000)
+        except asyncio.CancelledError:
+            raise
+        except Exception:
+            if attempt:
+                raise
+            await page.wait_for_timeout(1000)
+            continue
+        if response and response.status in {429, 500, 502, 503, 504} and attempt == 0:
+            headers = await response.all_headers()
+            try:
+                delay = min(max(float(headers.get("retry-after", "2")), 1), 10)
+            except ValueError:
+                delay = 2
+            await page.wait_for_timeout(delay * 1000)
+            continue
+        return response, attempt + 1
+    raise RuntimeError("navigation_attempts_exhausted")
+
+
 async def _browser_collect(url: str, profile: dict, *, preview=False) -> dict:
     try:
         from playwright.async_api import async_playwright
@@ -330,43 +417,58 @@ async def _browser_collect(url: str, profile: dict, *, preview=False) -> dict:
     resolved = await resolve_public_hosts(hosts)
     network = NetworkEvidence()
     request_count = 0
+    intercepted_count = 0
     blocked_count = 0
+    fetch_images = profile.get("load_images") is True
     max_requests = min(max(int(profile.get("max_requests", 1500)), 50), 3000)
     async with async_playwright() as playwright:
         browser = await playwright.chromium.launch(headless=True,
             **({"channel": profile["browser_channel"]} if profile.get("browser_channel") in {"msedge", "chrome"} else {}),
-            args=["--disable-quic", "--disable-background-networking", "--disable-features=DnsOverHttps,UseDnsHttpsSvcb",
+            args=["--no-proxy-server", "--disable-quic", "--disable-background-networking", "--disable-features=DnsOverHttps,UseDnsHttpsSvcb",
                   "--host-resolver-rules=" + chromium_host_rules(resolved)])
         try:
             context = await browser.new_context(service_workers="block", accept_downloads=False, locale="ar-SA")
             await context.route_web_socket("**/*", lambda ws: ws.close())
             async def route_request(route):
-                nonlocal request_count, blocked_count
-                request_count += 1
+                nonlocal request_count, blocked_count, intercepted_count
+                intercepted_count += 1
                 request = route.request
-                permitted = request_count <= max_requests and request.method in {"GET", "HEAD"} and permitted_resource(request.url, hosts)
+                permitted = (request_count < max_requests and intercepted_count <= 15000
+                             and request.method in {"GET", "HEAD"} and permitted_resource(request.url, hosts)
+                             and request.resource_type not in {"media", "font"}
+                             and (request.resource_type != "image" or fetch_images))
                 if request.is_navigation_request():
                     permitted = permitted and request.frame == page.main_frame and bool(profile_for_url(request.url, {"profiles": [profile]}))
                 if not permitted:
                     blocked_count += 1
                     await route.abort()
                 else:
+                    request_count += 1
                     await route.continue_()
             await context.route("**/*", route_request)
             page = await context.new_page()
             page.on("response", network.schedule)
             def request_failed(request):
-                if request.resource_type in {"xhr", "fetch"} and re.search(r"/(?:products|product)(?:/|$)", urlsplit(request.url).path):
+                if request.resource_type in {"xhr", "fetch"} and re.search(r"/(?:products|product)(?:/sales)?/?$", urlsplit(request.url).path):
+                    query = dict(parse_qsl(urlsplit(request.url).query))
+                    if network.allowed_sources is not None and query.get("source", "") not in network.allowed_sources:
+                        return
+                    if network.required_sort and query.get("sort") != network.required_sort:
+                        return
+                    network.failure_sources.add(query.get("source", ""))
                     network.failed = True
             page.on("requestfailed", request_failed)
-            response = await page.goto(url, wait_until="domcontentloaded", timeout=45000)
+            response, navigation_attempts = await navigate_public_page(page, url)
             if not response or response.status != 200 or urlsplit(page.url).hostname != profile["host"]:
                 return {"products": [], "complete": False, "sort_verified": False,
                         "evidence": {"reason": "public_page_unavailable"}, "error_code": "public_page_unavailable"}
             await page.locator(_selectors(profile)["listSelector"]).wait_for(state="attached", timeout=20000)
             result = await collect_loaded_page(page, profile, network, preview=preview)
-            result["evidence"].update({"request_count": request_count, "blocked_requests": blocked_count,
-                                         "dns_pinned": True, "http_status": response.status})
+            result["url"] = canonicalize_url(page.url)
+            result["evidence"].update({"request_count": request_count, "intercepted_requests": intercepted_count,
+                                         "blocked_requests": blocked_count,
+                                         "dns_pinned": True, "http_status": response.status,
+                                         "navigation_attempts": navigation_attempts})
             if preview:
                 categories = await page.locator('a[href*="/category/"]').evaluate_all(
                     "els => els.map(a => ({url:a.href,scope:(a.textContent || '').trim().slice(0,250)}))")
@@ -383,10 +485,80 @@ async def _browser_collect(url: str, profile: dict, *, preview=False) -> dict:
                         continue
                 result["suggested_sources"] = suggestions
                 result["scope"] = (await page.evaluate(_STATE, _selectors(profile))).get("heading", "")
+            if not preview and result.get("complete") and profile.get("_private_probe_dir"):
+                fetch_images = True
+                await _capture_private_samples(page, profile, result)
             await network.drain()
             return result
         finally:
             await browser.close()
+
+
+async def _capture_private_samples(page, profile: dict, result: dict) -> None:
+    """Probe-only acceptance proof. Real sample records never enter source control."""
+    destination = Path(profile["_private_probe_dir"]).resolve()
+    checkout = Path(__file__).resolve().parents[2]
+    if not Path(profile["_private_probe_dir"]).is_absolute() or destination == checkout or checkout in destination.parents:
+        raise ValueError("sample_evidence_requires_external_path")
+    destination.mkdir(parents=True, exist_ok=True)
+    selectors = _selectors(profile)
+    # An independent visible-DOM pass uses anchors and images, rather than the
+    # product object's fields used by the main extractor.
+    observed = await page.evaluate(r"""({listSelector, cardSelector}) => {
+      const nodes = [...document.querySelector(listSelector).querySelectorAll(cardSelector)];
+      const seen = new Set();
+      return nodes.map((el, position) => {
+        const p = el.product || {};
+        const id = String(p.id ?? el.getAttribute('product-id') ?? el.getAttribute('data-product-id') ?? '');
+        if (!id || seen.has(id)) return null;
+        seen.add(id);
+        const heading = el.querySelector('h3, h2, .s-product-card-content-title');
+        const a = heading?.querySelector('a[href]') || heading?.closest('a[href]') || el.querySelector('a[href]');
+        const img = el.querySelector('img');
+        const clean = x => (x || '').replace(/\s+/g,' ').trim();
+        return {product_id:id, raw_position:position, title:clean(heading?.textContent || a?.getAttribute('title') || a?.textContent),
+                url:a?.href || null, image_url:img?.currentSrc || img?.getAttribute('data-src') || img?.src || null};
+      }).filter(Boolean);
+    }""", selectors)
+    expected = result["products"]
+    positions = sorted({0, (len(expected) - 1) // 2, len(expected) - 1})
+    proof = []
+    for position in positions:
+        sample = observed[position] if position < len(observed) else {}
+        saved = expected[position]
+        url_match = False
+        try:
+            url_match = canonicalize_url(sample.get("url", "")) == saved["url"]
+        except ValueError:
+            pass
+        screenshot = destination / f"rank-{saved['rank']}.png"
+        if sample.get("raw_position") is not None:
+            card = page.locator(selectors["listSelector"]).locator(selectors["cardSelector"]).nth(sample["raw_position"])
+            await card.scroll_into_view_if_needed(timeout=10000)
+            image = card.locator("img").first
+            if await image.count():
+                await image.evaluate("img => { const src = img.currentSrc || img.getAttribute('data-src') || img.src; img.src = ''; img.src = src; }")
+                try:
+                    await image.evaluate("img => img.complete ? true : new Promise(resolve => {img.addEventListener('load', () => resolve(true), {once:true});img.addEventListener('error', () => resolve(false), {once:true});setTimeout(() => resolve(false),5000);})")
+                except Exception:
+                    pass
+            await card.screenshot(path=str(screenshot), timeout=10000)
+        proof.append({"rank": saved["rank"], "expected": saved, "observed": sample,
+                      "identity_matches": saved["product_id"] == sample.get("product_id"),
+                      "title_matches": saved["title"] == sample.get("title"), "url_matches": url_match,
+                      "screenshot": screenshot.name})
+    accepted = len(proof) == len(positions) and all(
+        sample["identity_matches"] and sample["title_matches"] and sample["url_matches"] for sample in proof)
+    (destination / "sample-match.json").write_text(json.dumps({"matched": accepted, "count": len(expected), "samples": proof},
+                                                              ensure_ascii=False, indent=2), encoding="utf-8")
+    result["evidence"]["private_sample_match"] = accepted
+    result["evidence"]["private_sample_ranks"] = [sample["rank"] for sample in proof]
+
+
+def _supported_sort_url(url: str) -> bool:
+    supplied = [value for key, value in parse_qsl(urlsplit(url).query, keep_blank_values=True)
+                if key in {"sort", "sort_by", "sortBy"}]
+    return len(supplied) <= 1 and all(value == "bestSell" for value in supplied)
 
 
 async def collect_source(source: dict, config: dict | None = None) -> dict:
@@ -394,6 +566,8 @@ async def collect_source(source: dict, config: dict | None = None) -> dict:
     try:
         selected = config if config is not None else load_private_config()
         url = canonicalize_url(source.get("url", ""))
+        if not _supported_sort_url(url):
+            raise ValueError("unsupported_sort")
         profile = profile_for_url(url, selected)
         if not profile or source.get("profile_id", profile["id"]) != profile["id"] or source.get("sort") != "best_selling":
             raise ValueError("unsupported_source")
@@ -413,12 +587,24 @@ async def preview_source(url: str, config: dict | None = None) -> dict:
     selected = config if config is not None else load_private_config()
     try:
         canonical = canonicalize_url(url)
+        if not _supported_sort_url(canonical):
+            raise ValueError("unsupported_sort")
         profile = profile_for_url(canonical, selected)
+        if not profile:
+            parts = urlsplit(canonical)
+            for candidate_profile in selected.get("profiles", []):
+                if (candidate_profile.get("host") == parts.hostname and parts.path in candidate_profile.get("entry_paths", [])
+                        and candidate_profile.get("default_list_path")):
+                    candidate = parts._replace(path=candidate_profile["default_list_path"]).geturl()
+                    matched = profile_for_url(candidate, {"profiles": [candidate_profile]})
+                    if matched:
+                        canonical, profile = candidate, matched
+                        break
         if not profile:
             raise ValueError("unsupported_source")
         result = await asyncio.wait_for(_browser_collect(canonical, profile, preview=True), timeout=180)
         return {"supported": bool(result.get("products") and result.get("sort_verified")),
-                "url": canonical, "store_name": profile.get("store_name", ""),
+                "url": result.get("url", canonical), "store_name": profile.get("store_name", ""),
                 "scope": result.get("scope", ""), "sort": "best_selling", "profile_id": profile["id"],
                 "sort_verified": result.get("sort_verified", False), "sample": result.get("products", [])[:6],
                 "suggested_sources": result.get("suggested_sources", []), "evidence": result.get("evidence", {}),

@@ -57,12 +57,17 @@ async def observation_scope(db, user: dict, *, write: bool = False) -> str:
         raise HTTPException(403, detail={"code": "observatory_permission_required"})
     if role == "owner":
         return actor
-    from web_page_access import configured_page_modes
-
-    modes = configured_page_modes(user)
-    if modes is None or modes.get(PAGE_ID) not in ({"write"} if write else {"read", "write"}):
-        raise HTTPException(403, detail={"code": "observatory_permission_required"})
+    grant = user.get("web_page_access")
     owner_id = str(user.get("created_by") or "").strip()
+    if user.get("_session_client") == "amasi_mobile" or not isinstance(grant, dict) or grant.get("owner_id") != owner_id:
+        raise HTTPException(403, detail={"code": "observatory_permission_required"})
+    rows = grant.get("grants")
+    allowed = {"write"} if write else {"read", "write"}
+    if not isinstance(rows, list) or not any(
+        isinstance(row, dict) and row.get("id") == PAGE_ID and row.get("mode") in allowed
+        for row in rows
+    ):
+        raise HTTPException(403, detail={"code": "observatory_permission_required"})
     owner = await db.users.find_one({"id": owner_id, "role": "owner"}, {
         "_id": 0, "id": 1, "disabled": 1, "is_active": 1, "deleted_at": 1,
     })

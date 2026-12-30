@@ -1,0 +1,199 @@
+"""Authenticated API; catalogue jobs are consumed by the separate worker."""
+from __future__ import annotations
+
+import asyncio
+from datetime import datetime
+from typing import Literal
+
+from fastapi import APIRouter, Depends, Header, HTTPException, Query, Response
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, model_validator
+
+from .exports import MAX_EXPORT_ROWS, make_pdf, make_xlsx
+from .permissions import observation_scope
+from .preview import PreviewWorkerError
+
+
+class _Payload(BaseModel):
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
+
+class PreviewPayload(_Payload):
+    url: str = Field(min_length=8, max_length=4096)
+
+
+class SourcePayload(PreviewPayload):
+    profile_id: str | None = Field(default=None, max_length=120)
+    scope: str | None = Field(default=None, max_length=300)
+    sort: Literal["best_selling"] = "best_selling"
+
+
+class SourcePatch(_Payload):
+    url: str | None = Field(default=None, min_length=8, max_length=4096)
+    profile_id: str | None = Field(default=None, max_length=120)
+    scope: str | None = Field(default=None, max_length=300)
+    sort: Literal["best_selling"] | None = None
+    enabled: StrictBool | None = None
+
+    @model_validator(mode="after")
+    def nonempty(self):
+        if not self.model_fields_set or all(getattr(self, key) is None for key in self.model_fields_set):
+            raise ValueError("empty_source_patch")
+        return self
+
+
+class BatchPayload(_Payload):
+    sources: list[SourcePayload] = Field(min_length=1, max_length=100)
+
+
+class FlagsPayload(_Payload):
+    favorite: StrictBool | None = None
+    candidate: StrictBool | None = None
+
+    @model_validator(mode="after")
+    def nonempty(self):
+        if self.favorite is None and self.candidate is None:
+            raise ValueError("empty_flags_patch")
+        return self
+
+
+class ArchivePayload(_Payload):
+    archive: dict
+
+
+class ImportPayload(_Payload):
+    preview_token: str = Field(min_length=10, max_length=200)
+
+
+def _private(response: Response):
+    response.headers["Cache-Control"] = "private, no-store"
+    response.headers["Vary"] = "Cookie, Authorization"
+
+
+def make_observatory_router(db, current_user, *, service=None, config=None):
+    from .service import ObservatoryService, ObservatoryError
+
+    service = service or ObservatoryService(db, config=config)
+    router = APIRouter(prefix="/competitor-observatory", tags=["competitor-observatory"], dependencies=[Depends(_private)])
+
+    async def read_scope(user=Depends(current_user)):
+        return await observation_scope(db, user)
+
+    async def write_scope(user=Depends(current_user)):
+        return await observation_scope(db, user, write=True)
+
+    async def invoke(method, *args, **kwargs):
+        try:
+            return await method(*args, **kwargs)
+        except ObservatoryError as exc:
+            raise HTTPException(exc.status_code, detail={"code": exc.code}) from exc
+        except PreviewWorkerError as exc:
+            raise HTTPException(503, detail={"code": exc.code}) from exc
+        except ValueError as exc:
+            # Error messages from adapters can contain private source data.
+            raise HTTPException(422, detail={"code": "observatory_invalid_request"}) from exc
+
+    def report_options(source_id, comparison, baseline_at, current_at, filter, store, limit, offset):
+        for value in (baseline_at, current_at):
+            if value is not None and value.tzinfo is None:
+                raise HTTPException(422, detail={"code": "timezone_required"})
+        if comparison == "custom" and baseline_at is None:
+            raise HTTPException(422, detail={"code": "comparison_time_required"})
+        return {"source_id": source_id, "comparison": comparison,
+                "baseline_at": baseline_at.isoformat() if baseline_at else None,
+                "current_at": current_at.isoformat() if current_at else None,
+                "filter": filter, "store": store, "limit": limit, "offset": offset}
+
+    @router.get("/sources")
+    async def sources(owner=Depends(read_scope)):
+        return await invoke(service.list_sources, owner)
+
+    @router.post("/sources/preview")
+    async def preview(payload: PreviewPayload, owner=Depends(write_scope)):
+        return await invoke(service.preview, owner, payload.url)
+
+    @router.post("/sources", status_code=201)
+    async def create_source(payload: SourcePayload, owner=Depends(write_scope)):
+        return await invoke(service.save_source, owner, payload.model_dump(exclude_none=True))
+
+    @router.post("/sources/batch", status_code=201)
+    async def create_batch(payload: BatchPayload, owner=Depends(write_scope)):
+        saved = []
+        errors = []
+        for position, row in enumerate(payload.sources):
+            try:
+                saved.append(await service.save_source(owner, row.model_dump(exclude_none=True)))
+            except ObservatoryError as exc:
+                errors.append({"index": position, "code": exc.code})
+        return {"sources": saved, "errors": errors}
+
+    @router.patch("/sources/{source_id}")
+    async def update_source(source_id: str, payload: SourcePatch, owner=Depends(write_scope)):
+        return await invoke(service.save_source, owner, payload.model_dump(exclude_none=True), source_id=source_id)
+
+    @router.post("/sources/{source_id}/runs", status_code=202)
+    async def queue_run(source_id: str, idempotency_key: str | None = Header(default=None, max_length=160), owner=Depends(write_scope)):
+        return await invoke(service.queue_run, owner, source_id, idempotency_key=idempotency_key)
+
+    @router.get("/runs")
+    async def runs(source_id: str | None = Query(default=None, max_length=120), owner=Depends(read_scope)):
+        return await invoke(service.list_runs, owner, source_id=source_id)
+
+    @router.get("/report")
+    async def report(
+        source_id: str | None = Query(default=None, max_length=120),
+        comparison: Literal["previous", "yesterday_slot", "custom"] = "previous",
+        baseline_at: datetime | None = None, current_at: datetime | None = None,
+        filter: str = Query(default="all", max_length=40), store: str | None = Query(default=None, max_length=300),
+        limit: int = Query(default=100, ge=1, le=500), offset: int = Query(default=0, ge=0, le=100000),
+        owner=Depends(read_scope),
+    ):
+        options = report_options(source_id, comparison, baseline_at, current_at, filter, store, limit, offset)
+        return await invoke(service.report, owner, **options)
+
+    @router.get("/products/{source_id}/{product_id}/history")
+    async def history(source_id: str, product_id: str, owner=Depends(read_scope)):
+        return await invoke(service.product_history, owner, source_id, product_id)
+
+    @router.patch("/products/{source_id}/{product_id}/flags")
+    async def flags(source_id: str, product_id: str, payload: FlagsPayload, owner=Depends(write_scope)):
+        return await invoke(service.set_flags, owner, source_id, product_id, payload.model_dump(exclude_none=True))
+
+    @router.get("/alerts")
+    async def alerts(owner=Depends(read_scope)):
+        return await invoke(service.list_alerts, owner)
+
+    @router.post("/alerts/{alert_id}/ack")
+    async def acknowledge(alert_id: str, owner=Depends(write_scope)):
+        return await invoke(service.acknowledge_alert, owner, alert_id)
+
+    @router.post("/archive/preview")
+    async def archive_preview(payload: ArchivePayload, owner=Depends(write_scope)):
+        return await invoke(service.preview_archive, owner, payload.archive)
+
+    @router.post("/archive/import")
+    async def archive_import(payload: ImportPayload, owner=Depends(write_scope)):
+        return await invoke(service.import_archive, owner, {"preview_token": payload.preview_token}, confirmed_preview_id=payload.preview_token)
+
+    @router.get("/export.{file_format}")
+    async def export(
+        file_format: Literal["xlsx", "pdf"],
+        source_id: str | None = Query(default=None, max_length=120),
+        comparison: Literal["previous", "yesterday_slot", "custom"] = "previous",
+        baseline_at: datetime | None = None, current_at: datetime | None = None,
+        filter: str = Query(default="all", max_length=40), store: str | None = Query(default=None, max_length=300),
+        owner=Depends(read_scope),
+    ):
+        options = report_options(source_id, comparison, baseline_at, current_at, filter, store, MAX_EXPORT_ROWS, 0)
+        result = await invoke(service.report, owner, **options)
+        try:
+            data = await asyncio.to_thread(make_xlsx if file_format == "xlsx" else make_pdf, result)
+        except ValueError as exc:
+            raise HTTPException(422, detail={"code": "export_limit_exceeded"}) from exc
+        media = "application/pdf" if file_format == "pdf" else "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"
+        return Response(data, media_type=media, headers={
+            "Content-Disposition": f'attachment; filename="observatory.{file_format}"',
+            "Cache-Control": "private, no-store", "Vary": "Cookie, Authorization",
+            "X-Content-Type-Options": "nosniff",
+        })
+
+    return router

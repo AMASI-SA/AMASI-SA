@@ -46,7 +46,134 @@ with explicit yesterday-slot and selected-time alternatives and visible gaps.
 Deployment and merge require the supervising review and coordination requested
 by the owner. This change does not alter production or the existing monitor.
 
-## Runtime and review notes
+## Runtime configuration
 
-Implementation and verification instructions are added here as the integrated
-interfaces settle. The draft PR remains the review checkpoint for both phases.
+`COMPETITOR_OBSERVATORY_CONFIG` points to an absolute JSON path **outside the
+checkout**. There is no `.env` loading, implicit merchant seed, or fallback to
+operational settings. Missing configuration leaves sources and scheduling off.
+The private schema is version 1:
+
+```json
+{
+  "version": 1,
+  "timezone": "Asia/Riyadh",
+  "schedule_times": [],
+  "user_ids": [],
+  "profiles": [
+    {
+      "id": "synthetic",
+      "host": "catalog.example",
+      "store_name": "Synthetic store",
+      "allowed_hosts": ["catalog.example", "cdn.catalog.example"],
+      "list_paths": ["/products", "/category/[A-Za-z0-9]+"],
+      "sources": [{"url": "https://catalog.example/products", "scope": "Synthetic list"}]
+    }
+  ]
+}
+```
+
+The real profile supplies verified public list paths, exact dependency/CDN
+hosts, stable product-card selectors and its selected sorting protocol. Every
+navigation and redirect is constrained to an approved list path. Subresources
+are constrained to exact approved HTTPS hosts, public DNS answers are pinned,
+non-read requests/downloads/service workers/WebSockets are blocked, and request,
+batch, product and wall-clock limits are enforced. Unsupported or conflicting
+sorting is reported explicitly. No authentication state is reused.
+
+The external `user_ids` allowlist contains approved owner IDs. The worker needs
+explicit `COMPETITOR_OBSERVATORY_MONGO_URL` and
+`COMPETITOR_OBSERVATORY_DB_NAME`; it does not infer production credentials.
+These identify the application database containing the dedicated
+`competitor_observatory_*` namespace. Staff access comes from the existing
+`intelligence.competitor_observatory` browser-page grant: `read` permits reports
+and exports, `write` permits source management, flags, internal acknowledgments
+and archive import. A staff member remains bound to their server-stored owner;
+the client cannot choose another account. Native-app delegations and advertising
+review identities do not gain observatory authority.
+
+## Separate worker
+
+Use a dedicated virtual environment for the worker. Existing web dependencies
+already provide the persistence and export libraries; browser dependencies are
+listed separately in `backend/competitor_observatory/worker-requirements.txt`.
+Install a Playwright Chromium browser into that worker environment, or explicitly
+configure a supported system-browser channel. Set `PYTHONPATH=backend`.
+
+```bash
+python -m competitor_observatory.worker check-config
+python -m competitor_observatory.worker seed --user-id <approved-owner-id>
+python -m competitor_observatory.worker once --user-id <approved-owner-id>
+python -m competitor_observatory.worker serve
+```
+
+`check-config` performs no database writes or browser work. `seed` is explicit
+and only saves the private configured lists for one approved account. `once`
+enqueues the latest due private slot and consumes queued work; `--manual-only`
+consumes only previously queued work. `serve` is the long-running separate
+worker. None is launched by `server.py`, module import or an existing scheduler.
+Source previews use a separate bounded child process rather than importing a
+browser into web workers. Set `COMPETITOR_OBSERVATORY_WORKER_PYTHON` to the
+absolute Python executable of the isolated browser environment. The child gets
+only the selected private profile via stdin and a minimal OS environment, with
+no operational Mongo, JWT or advertising credentials. At most two preview
+children run per web process, with a hard timeout and process-tree cleanup.
+Missing worker configuration returns an observatory-only 503. Invalid private
+configuration also fails only the observatory namespace; application startup
+and other pages remain available.
+These runtime commands require the supervisor's later environment coordination;
+they are not run against production during this development task.
+
+The scheduled slot is a Riyadh timestamp and remains distinct from the actual
+capture time. The durable round identity includes account, list definition and
+slot. A source-level lease prevents overlapping runs; publication of an accepted
+snapshot is fenced by that same lease. Worker restart reconciles an already
+published snapshot instead of recollecting it. Missing previous days remain
+gaps, never fabricated historical observations.
+
+## Comparisons and exports
+
+The default baseline is the latest earlier accepted complete snapshot of the
+same list definition and sort. Alternative baselines select yesterday's exact
+scheduled slot or an aware selected timestamp. Missing slots never fall back
+silently. A changed list URL/scope starts a new series; the old snapshots remain
+available as labelled historical series, with no chart line joining definitions.
+
+The report discloses actual current/baseline timestamps and gap per list.
+`delta_rank = previous_rank - rank`; price changes require the same known
+currency. Unknown ratings, review counts, prices and availability remain null.
+The current catalogue has its own rank in each list. New/returning labels refer
+to observed membership in that list, never a claimed market launch.
+
+Excel output has an RTL worksheet, comparison context and formula-safe scraped
+text. PDF embeds the bundled Arabic Noto font and uses Riyadh comparison times.
+Exports refuse to silently truncate beyond 5,000 filtered rows; narrow the
+source/filter when that limit is reached. Raw legacy archives are previewed for
+schema, source definition, sort, completeness, timestamp and duplicate
+compatibility. Import requires the exact account-bound server-stored preview.
+
+## Verification and private source acceptance
+
+```bash
+PYTHONPATH=backend python -m pytest --noconftest -q -Werror backend/tests/test_competitor_observatory*.py
+```
+
+The Mongo concurrency test additionally requires
+`COMPETITOR_OBSERVATORY_TEST_MONGO_URL` pointing to a local disposable test
+service. It refuses other destinations and creates/drops only its uniquely named
+test database. The dedicated GitHub workflow supplies that service and requires
+zero skipped tests. Frontend tests exercise the real page and HTTP client;
+synthetic mobile/desktop captures and PDF rendering are retained outside the
+public tree. Fresh results and any environment limitations are recorded in
+`docs/operations/COMPETITOR-OBSERVATORY-2673/STATUS.json`, #2673 and draft #2674.
+
+Private source acceptance uses `scripts/competitor_observatory_probe.py` with
+the external config/output directory. A successful preview does **not** prove
+full collection. Readiness additionally requires terminal pagination,
+load-more disappearance, actual best-selling sorting, and first/middle/last
+product rank/identity/link/image matches against the visible source. Do not
+publish these merchant identities, screenshots or observation payloads to CI,
+GitHub comments or the repository.
+
+The repository continuity ledger #1006 currently rejects new comments because
+it exceeds GitHub's comment limit. Task-specific status and #2673 retain the
+same checkpoint fields until a supervising conversation provides a new ledger.

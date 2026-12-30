@@ -16,7 +16,7 @@ const FILTERS = [
     ["returning", "العائدة"], ["price_changed", "تغير السعر"], ["availability_changed", "تغير التوفر"],
     ["favorites", "المفضلة"], ["candidates", "المرشحة"],
 ];
-const STATUS = { queued: "في الانتظار", running: "قيد التنفيذ", complete: "مكتملة", succeeded: "مكتملة", quarantined: "معزولة للمراجعة", failed: "فشلت", skipped: "تم تجاوزها", superseded: "استُبدل تعريف القائمة", lease_lost: "أُعيدت جدولة الجولة" };
+const STATUS = { queued: "في الانتظار", running: "قيد التنفيذ", complete: "مكتملة", succeeded: "مكتملة", quarantined: "معزولة للمراجعة", failed: "فشلت", skipped: "تم تجاوزها", skipped_paused: "تم تجاوزها لإيقاف القائمة", superseded: "استُبدل تعريف القائمة", lease_lost: "أُعيدت جدولة الجولة" };
 const ALERT_TITLES = { collection_failure: "تعذّر اكتمال جولة الرصد", strong_risers: "منتجات صاعدة بقوة", new_observations: "أول ظهور في المرصد", returned_products: "منتجات عادت للقائمة", price_changes: "تغيرات في السعر", availability_changes: "تغيرات في التوفر" };
 const MISSING_REASONS = { yesterday_slot_missing: "لقطة نفس فترة أمس مفقودة", current_capture_has_no_scheduled_slot: "اللقطة الحالية يدوية ولا تمثل فترة مجدولة", no_current_snapshot: "لا توجد لقطة حالية مؤهلة", no_previous_snapshot: "لا توجد لقطة سابقة مؤهلة", custom_baseline_missing: "لا توجد لقطة أساس في الفترة المحددة" };
 const ARCHIVE_ISSUES = { unsupported_archive_schema: "صيغة الأرشيف غير مدعومة", invalid_archive_snapshot_count: "عدد اللقطات غير صالح", invalid_or_oversized_archive: "حجم الأرشيف أو تنسيقه غير صالح", invalid_snapshot: "لقطة غير صالحة", source_not_in_account: "القائمة غير موجودة في حسابك", archive_sort_mismatch: "فرز الأرشيف لا يطابق القائمة", archive_source_definition_mismatch: "تعريف قائمة الأرشيف لا يطابق القائمة الحالية", archive_unqualified_snapshot: "لقطة غير كاملة أو فرز غير مثبت", archive_missing_exhaustion_proof: "دليل الوصول إلى نهاية القائمة مفقود", archive_invalid_timestamp: "توقيت اللقطة غير صالح", archive_product_limit: "تجاوز الأرشيف حد المنتجات", missing_stable_identity: "هوية منتج ثابتة مفقودة", duplicate_product_identity: "يوجد تكرار في هوية المنتجات", invalid_product_rank: "ترتيب منتج غير صالح", noncontiguous_product_ranks: "توجد فجوات في ترتيب المنتجات" };
@@ -143,6 +143,7 @@ export function ObservatoryWorkspace({ canManage = false }) {
     const [url, setUrl] = useState("");
     const [preview, setPreview] = useState(null);
     const [suggestions, setSuggestions] = useState(new Set());
+    const [savedPreviewUrls, setSavedPreviewUrls] = useState(new Set());
     const [editId, setEditId] = useState(null);
     const [history, setHistory] = useState(null);
     const [busy, setBusy] = useState("");
@@ -192,14 +193,14 @@ export function ObservatoryWorkspace({ canManage = false }) {
         try {
             const result = await task();
             if (!mounted.current) return;
-            setNotice(message || "تم حفظ التغيير.");
+            if (message !== null) setNotice(message || "تم حفظ التغيير.");
             if (refresh) setRevision((value) => value + 1);
             return result;
         } catch (failure) { if (mounted.current) setError(service.observatoryError(failure)); }
         finally { actionLock.current = false; if (mounted.current) setBusy(""); }
     };
     const resetPreview = (value) => {
-        setUrl(value); setPreview(null); setSuggestions(new Set());
+        setUrl(value); setPreview(null); setSuggestions(new Set()); setSavedPreviewUrls(new Set());
         previewSequence.current += 1; previewController.current?.abort();
         if (busy === "preview") setBusy("");
     };
@@ -212,17 +213,37 @@ export function ObservatoryWorkspace({ canManage = false }) {
         setBusy("preview"); setError(""); setPreview(null);
         try {
             const result = await service.previewSource(url, controller.signal);
-            if (sequence === previewSequence.current && !controller.signal.aborted) { setPreview(result); setSuggestions(new Set()); }
+            if (sequence === previewSequence.current && !controller.signal.aborted) { setPreview(result); setSuggestions(new Set()); setSavedPreviewUrls(new Set()); }
         } catch (failure) { if (!controller.signal.aborted) setError(service.observatoryError(failure, "تعذّر التحقق من القائمة. راجع الرابط وأعد المعاينة.")); }
         finally { if (sequence === previewSequence.current && mounted.current) setBusy(""); }
     };
     const doSave = async () => {
+        const selected = [preview, ...(preview.suggested_sources || []).filter((item) => suggestions.has(item.url))]
+            .filter((item) => !savedPreviewUrls.has(item.url));
+        const batch = !editId && (suggestions.size > 0 || savedPreviewUrls.size > 0);
+        if (!selected.length) return;
         const result = await act("save", async () => {
             if (editId) return service.updateSource(editId, sourcePayload(preview));
-            if (suggestions.size) return service.saveSourceBatch([sourcePayload(preview), ...(preview.suggested_sources || []).filter((item) => suggestions.has(item.url)).map(sourcePayload)]);
+            if (batch) return service.saveSourceBatch(selected.map(sourcePayload));
             return service.saveSource(sourcePayload(preview));
-        }, "حُفظت القائمة. ستبدأ المقارنات بعد اكتمال أول جولتين.");
-        if (result) { setShowAdd(false); setPreview(null); setUrl(""); setEditId(null); }
+        }, null, false);
+        if (!result) return;
+        if (batch && result.errors?.length) {
+            const failedIndices = new Set(result.errors.map((failure) => failure.index));
+            const savedCount = (result.sources || []).length;
+            setSavedPreviewUrls((current) => new Set([...current, ...selected.filter((item, index) => !failedIndices.has(index)).map((item) => item.url)]));
+            setSuggestions(new Set(selected.filter((item, index) => item.url !== preview.url && failedIndices.has(index)).map((item) => item.url)));
+            if (savedCount) {
+                setNotice(`حُفظت ${number(savedCount)} قائمة، وتعذّر حفظ ${number(result.errors.length)} قائمة. احتُفظ بالقوائم المتبقية لإعادة المحاولة.`);
+                setRevision((value) => value + 1);
+            } else {
+                setError("لم تُحفظ أي قائمة. احتُفظ بالقوائم المختارة؛ راجعها وأعد المحاولة.");
+            }
+            return;
+        }
+        setNotice("حُفظت القائمة. ستبدأ المقارنات بعد اكتمال أول جولتين.");
+        setRevision((value) => value + 1);
+        setShowAdd(false); setPreview(null); setUrl(""); setEditId(null); setSavedPreviewUrls(new Set());
     };
     const doArchivePreview = () => act("archive-preview", async () => {
         let parsed;
@@ -251,8 +272,9 @@ export function ObservatoryWorkspace({ canManage = false }) {
             {preview && <div className="co-source-preview" data-testid="source-preview">
                 <div className="co-preview-meta"><h3><Storefront size={20} />{preview.store_name || "مصدر غير معروف"}</h3><p>{preview.scope || "نطاق القائمة غير معروف"}</p><span className={`co-badge ${preview.supported && preview.sort_verified ? "success" : "warning"}`}>{!preview.supported ? "هذا المصدر غير مدعوم" : preview.sort_verified ? "تم إثبات تطبيق الأكثر مبيعًا" : "لم يثبت فرز الأكثر مبيعًا"}</span><p className="co-muted">ترتيب كل قائمة مستقل. تحفظ معلمات الفرز وتحذف معلمات التتبع فقط.</p></div>
                 {!!preview.sample?.length && <div className="co-preview-sample">{preview.sample.slice(0, 5).map((product, index) => <div key={product.product_id || index}><Thumbnail src={product.image_url} title={product.title} /><span>{product.title}</span></div>)}</div>}
-                {!!preview.suggested_sources?.length && <fieldset className="co-suggestions"><legend>أقسام مكتشفة — أضف ما يناسبك دفعة واحدة</legend>{preview.suggested_sources.map((source) => <label key={source.url}><input type="checkbox" checked={suggestions.has(source.url)} onChange={(event) => setSuggestions((current) => { const next = new Set(current); if (event.target.checked) next.add(source.url); else next.delete(source.url); return next; })} />{source.scope || source.store_name || source.url}</label>)}</fieldset>}
-                <button className="co-button co-primary" disabled={!!busy || !preview.supported || !preview.sort_verified} onClick={doSave}><CheckCircle size={18} />{editId ? "حفظ التعديل" : `حفظ ${suggestions.size ? `القوائم (${suggestions.size + 1})` : "القائمة"}`}</button>
+                {savedPreviewUrls.has(preview.url) && <p className="co-positive">حُفظت القائمة الأساسية؛ بقيت الأقسام المحددة أدناه.</p>}
+                {!!preview.suggested_sources?.length && <fieldset className="co-suggestions"><legend>أقسام مكتشفة — أضف ما يناسبك دفعة واحدة</legend>{preview.suggested_sources.map((source) => <label key={source.url}><input type="checkbox" checked={suggestions.has(source.url)} disabled={savedPreviewUrls.has(source.url)} onChange={(event) => setSuggestions((current) => { const next = new Set(current); if (event.target.checked) next.add(source.url); else next.delete(source.url); return next; })} />{source.scope || source.store_name || source.url}{savedPreviewUrls.has(source.url) && " — حُفظت"}</label>)}</fieldset>}
+                <button className="co-button co-primary" disabled={!!busy || !preview.supported || !preview.sort_verified || (savedPreviewUrls.has(preview.url) && !suggestions.size)} onClick={doSave}><CheckCircle size={18} />{editId ? "حفظ التعديل" : savedPreviewUrls.size ? "إعادة محاولة القوائم المتبقية" : `حفظ ${suggestions.size ? `القوائم (${suggestions.size + 1})` : "القائمة"}`}</button>
             </div>}
         </section>}
 

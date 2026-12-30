@@ -184,3 +184,42 @@ test("product chart never joins different list definitions and allows an explici
     expect(container.querySelector(".co-history-panel tbody").textContent).toContain("٩٠٠");
     expect(container.querySelector(".co-history-panel tbody").textContent).not.toContain("٦٤");
 });
+
+async function previewBatch() {
+    const suggested = [{ url: "https://example.test/category/one", profile_id: "generic", scope: "قسم أول" }, { url: "https://example.test/category/two", profile_id: "generic", scope: "قسم ثان" }];
+    api.post.mockImplementation(async (url) => ({ data: url.endsWith("/preview") ? { supported: true, sort_verified: true, profile_id: "generic", store_name: "متجر اختباري", scope: "كل المنتجات", url: source.url, sample: [], suggested_sources: suggested } : {
+        sources: [{ id: "base", url: source.url }, { id: "one", url: suggested[0].url }], errors: [{ index: 2, code: "unsupported_source" }],
+    } }));
+    await render(); await click("إضافة متجر بالرابط"); await input("#co-source-url", source.url);
+    await act(async () => container.querySelector(".co-url-form").dispatchEvent(new Event("submit", { bubbles: true, cancelable: true })));
+    await act(async () => { container.querySelectorAll(".co-suggestions input").forEach((node) => node.click()); });
+    return suggested;
+}
+
+test("partial batch save keeps failed selections and retries only unsaved lists", async () => {
+    const suggested = await previewBatch(); await click("حفظ القوائم");
+    expect(container.querySelector('[data-testid="source-preview"]')).not.toBeNull();
+    expect(container.textContent).toContain("تعذّر حفظ ١ قائمة");
+    const options = container.querySelectorAll(".co-suggestions input");
+    expect(options[0].disabled).toBe(true); expect(options[0].checked).toBe(false); expect(options[1].checked).toBe(true);
+    api.post.mockResolvedValue({ data: { sources: [{ id: "two", url: suggested[1].url }], errors: [] } });
+    await click("إعادة محاولة القوائم المتبقية");
+    expect(api.post).toHaveBeenLastCalledWith("/competitor-observatory/sources/batch", { sources: [{ url: suggested[1].url, profile_id: "generic" }] });
+    expect(container.querySelector('[data-testid="source-preview"]')).toBeNull();
+});
+
+test("all-failed batch stays open with selected lists and an explicit failure", async () => {
+    await previewBatch();
+    api.post.mockResolvedValue({ data: { sources: [], errors: [0, 1, 2].map((index) => ({ index, code: "unsupported_source" })) } });
+    await click("حفظ القوائم");
+    expect(container.querySelector('[data-testid="source-preview"]')).not.toBeNull();
+    expect(container.querySelector('[role="alert"]').textContent).toContain("لم تُحفظ أي قائمة");
+    expect(container.querySelector(".co-notice")).toBeNull();
+    expect([...container.querySelectorAll(".co-suggestions input")].every((node) => node.checked && !node.disabled)).toBe(true);
+});
+
+test("paused scheduled rounds have an explicit Arabic status", async () => {
+    const normalGet = api.get.getMockImplementation();
+    api.get.mockImplementation((url, options) => url.endsWith("/runs") ? Promise.resolve({ data: { runs: [{ id: "paused-run", source_id: "list-a", status: "skipped_paused" }] } }) : normalGet(url, options));
+    await render(); await click("سجل الرصد"); expect(container.textContent).toContain("تم تجاوزها لإيقاف القائمة");
+});

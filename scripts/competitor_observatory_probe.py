@@ -35,6 +35,7 @@ async def run(args):
             if args.source is not None and args.source != index:
                 continue
             metadata = {**source, "profile_id": profile["id"], "store_name": profile.get("store_name", "")}
+            profile["_private_probe_dir"] = str(output / f"{profile['id']}-{index}-samples")
             result = await (preview_source(source["url"], config) if args.preview else collect_source(metadata, config))
             destination = output / f"{profile['id']}-{index}-{'preview' if args.preview else 'collection'}.json"
             destination.write_text(json.dumps({"source": metadata, "recorded_at": datetime.now(timezone.utc).isoformat(),
@@ -42,10 +43,11 @@ async def run(args):
             summaries.append({"profile": profile["id"], "source_index": index, "complete": result.get("complete", False),
                               "supported": result.get("supported"), "sort_verified": result.get("sort_verified", False),
                               "count": len(result.get("products", result.get("sample", []))),
+                              "private_sample_match": result.get("evidence", {}).get("private_sample_match"),
                               "reason": result.get("evidence", {}).get("reason")})
             print(json.dumps(summaries[-1]), flush=True)
     (output / "summary.json").write_text(json.dumps(summaries, indent=2), encoding="utf-8")
-    if not summaries or any(not s["sort_verified"] or (not args.preview and not s["complete"]) for s in summaries):
+    if not summaries or any(not s["sort_verified"] or (not args.preview and (not s["complete"] or not s["private_sample_match"])) for s in summaries):
         raise SystemExit(1)
 
 
