@@ -9,7 +9,7 @@ import pytest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from competitor_observatory.collector import (
-    NetworkEvidence, _EXTRACT, _STATE, collect_loaded_page, collect_source,
+    NetworkEvidence, _EXTRACT, _STATE, _LOAD_MORE, collect_loaded_page, collect_source,
     navigate_public_page, normalize_products, preview_source, sort_is_verified,
 )
 from competitor_observatory.private_config import load_private_config
@@ -252,6 +252,25 @@ def test_autoload_scrolls_slow_batches_without_assuming_absent_button_is_termina
     assert result["complete"] and len(result["products"]) == 487 and page.clicks == 24
     assert result["evidence"]["load_more_observed"] is False
     assert result["evidence"]["exhausted"] is True
+
+
+def test_autoload_public_loader_advances_when_already_at_scroll_bottom():
+    class AutoPage(FakePage):
+        @property
+        def more(self):
+            return False
+        async def evaluate(self, script, args=None):
+            if script == _LOAD_MORE:
+                self.loading = True
+                self.ticks = 0
+                self.clicks += 1
+                return True
+            if script == "window.scrollTo(0, document.body.scrollHeight)":
+                raise AssertionError("Use the available public loader instead of relying on a new scroll event")
+            return await super().evaluate(script, args)
+    page = AutoPage(487)
+    result = asyncio.run(collect_loaded_page(page, PROFILE, page.network, clock=page.clock))
+    assert result["complete"] and result["evidence"]["exhausted"] and page.clicks == 24
 
 
 def test_category_selection_waits_for_theme_handler_hydration():

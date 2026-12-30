@@ -76,6 +76,13 @@ _STATE = r"""({listSelector, moreSelector, errorSelector}) => {
     heading:document.querySelector('h1')?.textContent?.trim().slice(0,250) || ''};
 }"""
 
+_LOAD_MORE = """async selector => {
+  const list = document.querySelector(selector);
+  if (typeof list?.loadMore !== 'function') return false;
+  await list.loadMore();
+  return true;
+}"""
+
 
 def _numeric(value):
     if isinstance(value, (int, float)) and not isinstance(value, bool) and math.isfinite(value) and value >= 0:
@@ -101,6 +108,7 @@ class NetworkEvidence:
         self.required_sort: str | None = None
         self.allowed_sources: set[str] | None = None
         self.failure_sources: set[str] = set()
+        self.errors: list[dict] = []
         self.pending: set[asyncio.Task] = set()
 
     async def observe(self, response):
@@ -122,6 +130,8 @@ class NetworkEvidence:
             self.native_sales_seen = True
         if response.status != 200:
             self.failure_sources.add(source)
+            if len(self.errors) < 20:
+                self.errors.append({"kind": "list_http_error", "status": response.status, "source": source})
             self.failed = True
             return
         try:
@@ -364,8 +374,11 @@ async def collect_loaded_page(page, profile: dict, network: NetworkEvidence, *, 
             await visible.evaluate("button => button.click()")
         else:
             # A growing infinite-scroll container is intentionally unstable.
-            # Scrolling the document directly still uses the store's own loader.
-            await page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
+            # Use its own public loader method when available. Re-scrolling to
+            # an unchanged bottom position need not emit a browser scroll event.
+            triggered = await page.evaluate(_LOAD_MORE, selectors["listSelector"])
+            if not triggered:
+                await page.evaluate("window.scrollTo(0, document.body.scrollHeight)")
     verified = sort_is_verified(state, network)
     if not verified and not preview:
         complete = False
@@ -380,6 +393,7 @@ async def collect_loaded_page(page, profile: dict, network: NetworkEvidence, *, 
                          "load_more_visible_at_end": bool(state.get("more")), "duplicates": duplicates,
                          "malformed_cards": latest.get("malformed", 0) + invalid,
                          "unique_count": len(products), "batches": batches, "list_responses": network.responses,
+                         "errors": network.errors,
                          "rank_fingerprint": fingerprint,
                          "sort_request_seen": network.sort_request_seen, "native_sales_request_seen": network.native_sales_seen},
             **({"error_code": reason} if not complete and not preview else {})}
@@ -460,6 +474,10 @@ async def _browser_collect(url: str, profile: dict, *, preview=False) -> dict:
                     if network.required_sort and query.get("sort") != network.required_sort:
                         return
                     network.failure_sources.add(query.get("source", ""))
+                    if len(network.errors) < 20:
+                        failure = request.failure or "unknown"
+                        network.errors.append({"kind": "list_request_failed", "source": query.get("source", ""),
+                                               "code": failure if re.fullmatch(r"[A-Za-z0-9_: -]{1,80}", failure) else "network_error"})
                     network.failed = True
             page.on("requestfailed", request_failed)
             response, navigation_attempts = await navigate_public_page(page, url)
