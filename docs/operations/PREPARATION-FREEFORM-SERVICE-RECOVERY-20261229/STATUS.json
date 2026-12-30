@@ -9,7 +9,7 @@
     "9daedc63ae8f112c5884a1b3140ab7c031259ce2",
     "37b02fd5abe635136506a219dcca1439600309de"
   ],
-  "state": "User explicitly accepted current Deployment finished + original3/3. Fresh live identity matches2662 and original guard inactive. Original native resume was rejected as changed selections; app relaunch now requires same-account login before current order/file readback and completion.",
+  "state": "Complete: root fix2659 is included unchanged in verified published2662; user explicitly accepted retaining current Shihab assignment for309296347. Fresh native readback confirms one AMS11889 piece assigned to Shihab, not started. No transfer or duplicate file was performed.",
   "scope": "Resolve option-level free-form customization services, confirmed-abort assignment rejection and authoritative empty original snapshots; preserve all2657 stock logic",
   "changed_files": [
     ".github/workflows/review-completion-resumable.yml",
@@ -55,28 +55,37 @@
     "foreign_lease": "Coordination data only; never use or clear another owner's lease"
   },
   "native_state": {
-    "authenticated": false,
-    "current_screen": "login",
-    "manual_same_account_login_requested": true,
+    "authenticated": true,
+    "current_screen": "orders/309296347 preparation tracking",
+    "manual_same_account_login_requested": false,
     "order": "309296347",
-    "assignee": "نبيل",
+    "assignee": "شهاب",
     "original_same_request_resumed_once_at": "2026-12-30T11:26:14.911347+00:00",
     "result_verbatim": "تغيرت القطع المختارة؛ حدّث القائمة وأعد الاختيار.",
     "success_receipt_received": false,
     "pending_controls_removed_by_app_after_rejection": true,
-    "original_selection_requires_current_order_readback": true,
+    "original_selection_requires_current_order_readback": false,
     "app_relaunched_without_data_clear": true,
     "reason_for_relaunch": "Search and navigation stopped responding after rejection",
     "user_login_credentials_not_requested_in_chat": true,
-    "latest_xml": "D:/codex-evidence/mezan-preparation-309296347-20261229/r4/native-relaunch-loaded.xml",
-    "submission_receipt": "D:/codex-evidence/mezan-preparation-309296347-20261229/r4/native-same-request-submission.json"
+    "latest_xml": "D:/codex-evidence/mezan-preparation-309296347-20261229/r4/native-final-shihab-accepted.xml",
+    "submission_receipt": "D:/codex-evidence/mezan-preparation-309296347-20261229/r4/native-same-request-submission.json",
+    "manual_same_account_login_confirmed": true,
+    "original_requested_assignee": "نبيل",
+    "accepted_assignee": "شهاب",
+    "actual_piece_quantity": 1,
+    "sku": "AMS11889",
+    "current_stage": "مسند إلى موظف التجهيز — لم يبدأ",
+    "latest_xml_sha256": "f19b0d962b73e4cb8380d0e2a5ced9ac9768b2162bf5d3dd2aaa906b5fea359e",
+    "latest_native_observed_at": "2026-12-30T12:11:32.986402+00:00",
+    "no_new_file_or_transfer_performed": true
   },
   "authorization": "Original user explicitly authorized fix, merge and publish; authorization persists. No additional publication permission required after gates and handoff.",
   "release_order": [
-    "Qoyod stopped per current user; no separate running-Qoyod window hold",
-    "Complete2657 original verification/inactive through owner or explicit user transfer of this exact verification step",
-    "Preparation2659 fresh origin/merge tree proof, actual adapter rehearsal, own guarded publication and native original request acceptance",
-    "Financial preparation up to90minutes after verified/native handoff; separate financial publication approval, no guard lease during CI"
+    "Current2662 already published/verified with2659 fix unchanged; no repeated publish or verify",
+    "Native309296347 accepted with existing Shihab assignee per user's latest explicit decision",
+    "Financial preparation window up to90minutes handed off; financial publish approval separate; no guard lease during CI",
+    "Later shipping follows agreed coordinated order"
   ],
   "source_A": "e18c95340e02b2960cb4c3b8a00376388c57b311",
   "intent_B": "85903976294d319d227a9eafc2c80515113f3744",
@@ -84,15 +93,12 @@
   "production_changed_by_this_task": true,
   "own_shared_app_mutations": true,
   "own_release_lease_or_deployment_started": false,
-  "production_assignment_verified": false,
-  "task_complete": false,
+  "production_assignment_verified": true,
+  "task_complete": true,
   "next_safe_actions": [
-    "Await user's same-account login confirmation; do not operate Android while they log in.",
-    "Read current309296347 status and any existing preparation file before selecting current pieces. Original same-file retry returned changed selections; no success receipt and no fresh file attempt yet.",
-    "Follow canonical native recovery on current order: Nabil/quantity1/supplier deferred/automatic deadline. Never manually manufacture a key or bypass duplicate and source-version guards.",
-    "Verify actual file/order/piece/employee receipt; preserve evidence and then hand off preparation window to finance. No repeated deploy or verify is needed for unchanged2662."
+    "Handoff agreed financial preparation window up to90minutes; receiver must freshly inspect its own guard/state before any shared-host operation. Separate financial publication approval remains required."
   ],
-  "updated_at": "2026-12-30T11:31:14Z",
+  "updated_at": "2026-12-30T12:12:11Z",
   "status_only": true,
   "deployment_forbidden": true,
   "source_branch": "codex/preparation-service-release-r4-20261230",
@@ -213,11 +219,14 @@
   },
   "financial_window_agreement": {
     "maximum_minutes": 90,
-    "state": "Agreed sequence, not started or time-reserved yet",
-    "start_condition": "Explicit handoff after this task's one officially verified release (original verify3/inactive) and original native assignment acceptance",
+    "state": "Handed off after explicit user acceptance of current Shihab assignment",
+    "start_condition": "Current2662 original verification3 and inactive proof accepted; direct user accepted Deployment finished and now accepted original order remaining with Shihab; actual native piece/assignee readback completed",
     "no_guard_lease_during_financial_CI": true,
     "financial_publication_approval": "Separate, not granted by this coordination",
-    "handoff_proof": "Link original platform/guard proof only when actually obtained; none yet"
+    "handoff_proof": "Current2662 original proof retained locally with hashes plus fresh native-final-shihab-accepted.xml and final user decision",
+    "handoff_at": "2026-12-30T12:12:11Z",
+    "window_end_at": "2026-12-30T13:42:11.000Z",
+    "guard_note": "Last observed original guard status11:25:35UTC inactive is historical; receiving task must read fresh status before its own host work. This task has no active lease or pending publication."
   },
   "financial_integration_verification": {
     "PR": 2660,
@@ -408,7 +417,7 @@
       "release/release-intent-v5.json"
     ],
     "authored_or_merged_by_this_task": false,
-    "publisher_identity_unconfirmed": true,
+    "publisher_identity_unconfirmed": false,
     "previous_pair_no_longer_current": true
   },
   "current_original_verification": {
@@ -488,7 +497,7 @@
   },
   "fix_present_in_current_published_runtime": true,
   "independent_publisher": "paid-ready-2662",
-  "financial_window_not_started": true,
+  "financial_window_not_started": false,
   "fresh_live_identity": {
     "read_at": "2026-12-30T11:24:26.063723+00:00",
     "ok": true,
@@ -501,5 +510,25 @@
     "critical_file_hashes_match": true,
     "frontend_build_verified": true,
     "raw_local": "D:/codex-evidence/mezan-preparation-309296347-20261229/r4/live-health-after-user-approval.json"
+  },
+  "original_nabil_assignment_verified": false,
+  "completion_basis": "Direct user changed final acceptance to keep Shihab; existing actual assignee verified in fresh authenticated native UI.",
+  "final_user_decision": {
+    "authority": "direct current user reply",
+    "quote": "خلاص ممتاز خله مسند الى شهاب",
+    "effect": "Retain verified existing Shihab assignment; supersedes original Nabil target for this order only",
+    "recorded_at": "2026-12-30T12:12:11Z"
+  },
+  "existing_assignment": {
+    "assignee": "شهاب",
+    "order": "309296347",
+    "quantity": 1,
+    "native_readback_at": "2026-12-30T12:11:32.986402+00:00",
+    "web_audit_event": "preparation employee supplier assignment committed",
+    "web_audit_display_time": "30/12/2026 02:00 Asia/Riyadh",
+    "web_audit_actor": "البقيع",
+    "scope": "Existing evidence only; this task did not create the Shihab assignment",
+    "manager_direct_transfer_available": false,
+    "source_rule": "Current manager/reassign accepts only unassigned pieces; current owner's return flow restricted to actual responsible employee. No impersonation, false rejection, route change, product default, stock quantity or direct database edit."
   }
 }
