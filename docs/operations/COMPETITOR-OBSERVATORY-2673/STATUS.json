@@ -7,10 +7,10 @@
   "source_base_sha": "7c0c0e46357ba5c0394bc149258341460cd7f689",
   "status_branch": "codex/competitor-observatory-2673-ops",
   "status_branch_base_sha": "6b69ea5eaf2af9edce30b305a2a18424ebdaf1c7",
-  "observed_at_utc": "2026-12-30T20:40:23.732452+00:00",
+  "observed_at_utc": "2026-12-30T20:49:05.356547+00:00",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2683",
   "draft": true,
-  "state": "A2_candidate_validated_in_isolated_Linux_full_CI_and_runtime_readiness_pending",
+  "state": "B_intent_frozen_original_Linux_validation_passed_exact_B_CI_and_runtime_provisioning_pending",
   "development_acceptance": {
     "reviewed_source_sha": "42cfebf7b83fbd47bb13cdd8ba64b9ebc3c72fc2",
     "original_delivery_sha": "bc299d8440cfa8abf76c985117eae89cd262942d",
@@ -66,7 +66,19 @@
     },
     {
       "scope": "Full A2 pull-request workflows",
-      "result": "38 of 39 successful; Operational Balance Web backend still in progress at last snapshot; zero failure observed"
+      "result": "39 of39 completed successfully; direct final rollup65 SUCCESS and6 conditional SKIPPED, zero pending/failures"
+    },
+    {
+      "scope": "Original load_release_intent on actual B in isolated Linux checkout",
+      "result": "passed B0954a2e5 with sourceA2/baseJ; exact artifact JSON, intent-only B and clean tree; no manual rehearsal or lease"
+    },
+    {
+      "scope": "Separate worker image build and offline probes",
+      "result": "passed non-root UID/GID10001 Chromium161.0.8219.4 and Playwright1.66.1;15 source hashes matched A2; default no-source check and private unbound config check passed with network none; no DB/collection; existing services/PIDs unchanged; own temporary builder stopped"
+    },
+    {
+      "scope": "Exact B checks",
+      "result": "40 workflows triggered including the additional conditional TikTok workflow; readiness52836890668 and real reviewed-B host20/24 adapter jobs pending; no A2 result substituted"
     }
   ],
   "candidate": {
@@ -81,7 +93,10 @@
     "backend_source_files": 1787,
     "control_source_files": 375,
     "frontend_source_files": 1514,
-    "tracked_B_created": false
+    "tracked_B_created": true,
+    "intent_commit_B": "0954a2e528eeb1d8e8fb09436219162bbad9ca7e",
+    "intent_bytes_exact": true,
+    "reviewed_B_original_Linux_load_release_intent": "passed"
   },
   "private_runtime_readiness": {
     "external_configuration_valid": true,
@@ -95,7 +110,18 @@
     "production_web_bootstrap_verified": false,
     "observatory_worker_started": false,
     "live_collection_started": false,
-    "image_build": "bounded isolated preparation in progress; source-only context independently verified; no merchant config or DB in image"
+    "image_build": "completed; offline runtime and source identity validation passed; no observatory daemon started",
+    "image_id": "sha256:bfb6b3583f7a8e37e033d488a754a1d2bb7ffb7a09c116dfe96d509381fdaa4f",
+    "offline_validation": {
+      "network": "none",
+      "non_root": true,
+      "browser_launch": true,
+      "synthetic_dom": true,
+      "source_hashes_verified": 15,
+      "private_unbound_configuration": true,
+      "existing_services_unchanged": true,
+      "own_builder_stopped": true
+    }
   },
   "runtime_boundaries": {
     "daily_collection": "explicit standalone serve process; once processes only one source per account",
@@ -109,13 +135,14 @@
     "shared_window_reference": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8233375057",
     "active_other_lease": "owner-reported; no fresh shared status executed by this chat",
     "source_extension_decision_requested": "https://github.com/AMASI-SA/AMASI-SA/issues/2673#issuecomment-8233698550",
-    "gui_access": "new local browser and native kernels fail asset initialization; no supported Emergent SSH/API path established"
+    "gui_access": "new local browser and native kernels fail asset initialization; no supported Emergent SSH/API path established",
+    "prior_release_window": "PR2678 remains held by its owner while a platform publish attempt is investigated with support; no handoff or fresh inactive status observed here"
   },
   "remaining": [
-    "Finish all exact-A2 workflows and inspect final rollup.",
+    "Finish all exact-B workflows and both reviewed-intent host20/24 clean-clone adapter jobs; inspect final rollup and original logs.",
     "Prove repeatable actual Production config/browser provisioning or obtain review of a minimal activation source delta and create a fresh A/artifact.",
     "Establish approved owner and explicit application database binding with observatory-scoped access.",
-    "For unchanged approved A2, copy exact validated artifact to tracked intent, commit intent-only B and require exact-B CI including both clean-clone host adapter rehearsals.",
+    "Preserve frozen A2/B and exact candidate; if runtime integration needs source changes, retain these checkpoints and create a new reviewed A/artifact/B pair.",
     "After PR2678 actual handoff, obtain fresh /app status inactive, perform authorized normal merge, governed rehearsal and own v5 prepare/prepublish/publication.",
     "Require newer Deployment Succeeded plus original guard three-pass verification and matching source/runtime identity; close own lease.",
     "Only afterward bind and seed the eight approved lists, supervise persistent serve, perform the first nonduplicated actual round, and verify cards/images/ranks/baseline/history/reports on the live page."
@@ -125,5 +152,7 @@
   "release_guard": "isolated original adapter candidate validation only; no shared /app status, rehearsal, prepare, prepublish, verify or lease by this chat",
   "production_changed": false,
   "continuity_ledger": "Issue1006 is at platform comment limit; current task issue2673, Draft2683 and this separate unmerged Ops status branch hold continuation. Ops commits must not be merged into source A2 or after B.",
-  "next_safe_action": "Read latest2673/2563 coordination, finish current CI/build evidence, and resolve actual Production runtime provisioning before a release identity is frozen or any shared environment changes."
+  "next_safe_action": "Finish exact-B CI independently while coordinating actual Production web provisioning and approved owner/database binding; preserve prior release lease until its owner hands it off and fresh original status is inactive. No merge/publication or activation until all applicable gates pass.",
+  "previous_status_checkpoint_sha": "63c6ce805f00ce9e8b441d59a95d73238f5ef4a9",
+  "intent_commit_B": "0954a2e528eeb1d8e8fb09436219162bbad9ca7e"
 }
