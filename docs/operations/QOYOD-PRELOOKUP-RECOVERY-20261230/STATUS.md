@@ -1,5 +1,23 @@
 # Qoyod prelookup recovery — operational handoff
 
+## Manual canary SUCCEEDED; prepare one fresh reconciliation generation
+
+The ONE new canary finished2026-12-30T14:43:51.285UTC, status succeeded.
+Its owner-bound original job contains actual invoice_id AND payment_id, and
+the exact current manual lock is succeeded with the SAME saved IDs and no error.
+Those private identifiers are preserved in the task-local D: ledger. This is
+one new invoice plus one new payment result; historical272 are not counted.
+The job was admitted once and was not retried. Its new prelookup CAS and fencing
+worked; provider writes occurred only after the live reference/payment gates.
+
+That one-job window is now terminal. No next job is admitted. After fresh
+original status inactive and confirmation no other pending/running manual jobs,
+start ONE full reconciliation refresh, require genuinely new complete success,
+then reread the candidate list/preview. Do not refresh after the next admissions
+until all admitted jobs are terminal. Automatic cycle next_due14:53UTC must be
+respected; preview/admission/worker remain idle-gated. Unknown old jobs and
+missing-phase locks stay held. No source edits, new lease or publish are needed.
+
 ## ONE new manual canary RUNNING — do not refresh or publish
 
 After the successful original three-probe verification and fresh inactive,
