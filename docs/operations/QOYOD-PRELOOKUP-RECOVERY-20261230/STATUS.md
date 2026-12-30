@@ -1,5 +1,21 @@
 # Qoyod prelookup recovery — operational handoff
 
+## ONE full reconciliation refresh now RUNNING; no new admissions
+
+Fresh original status was inactive14:47:01.338515UTC. Owner-bound reference
+progress showed308 total:273 succeeded including our ONE new canary,35 previous
+needs_review, ZERO queued/running. Only after those gates, clicked the native
+full-refresh action ONCE. GET reconciliation-report now confirms running=true,
+last_error=null. The displayed606/counts and Dec29 16:17:51 last_success are still
+the RETAINED OLD generation, not completion of this new refresh.
+
+Do not click refresh again or admit new jobs until this run is terminal and its
+result is assessed. Require a genuinely new updated_at plus successful complete
+snapshot/rows/absence metadata, not running=false alone. Do not change /app or
+deploy during this in-progress financial mirror operation. No release lease is
+held and no further provider send was admitted. The canary's actual new invoice
+AND payment remain verified; all unknown earlier attempts stay held.
+
 ## Manual canary SUCCEEDED; prepare one fresh reconciliation generation
 
 The ONE new canary finished2026-12-30T14:43:51.285UTC, status succeeded.
