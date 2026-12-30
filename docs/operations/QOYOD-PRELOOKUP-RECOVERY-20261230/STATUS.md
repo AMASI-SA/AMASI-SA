@@ -1,5 +1,47 @@
 # Qoyod prelookup recovery — operational handoff
 
+## CURRENT source2692 on d80; foreign2688 release ACTIVE; no new sends
+
+origin advanced to d80b525496f3aa34f2ac17969e793df43538080e via#2688 while
+the earlier candidate was qualifying. Original shared guard now identifies
+foreign actor codex-rose-2688, prepared2026-12-30T22:50:07.686454UTC,
+source07062cec2b4a1bd4e584162e3fb650ab508e260d,
+RG rg5-ec9e382c43c85c598784ba5865cf64cf8ae3cd0561f17bacf5749b8f8e7ae55a.
+Its owner retains publish/verify/lease handoff; no Root lease clearing/reuse or
+/app change. The supplementary-test launch was refused by the active guard
+before creating any process/audit. Do not restart it against this foreign lease.
+
+Old#2687 A77/B842602f remains immutable and its branch is retained, PR CLOSED
+as superseded. It is not a valid candidate on the newer Main. Its optional
+Operational Backend job hit25min AFTER9830 tests+173subtests passed in1447.43s;
+the next step was cut after27sec. Original CI XML9830/0FES, B/tree and the exact
+original completeness validator exit0 are privately retained and independently
+verified. The four REQUIRED checks and25 total checks passed; cancellation is
+not represented as a green job. Its native/host20+24 proofs are historical.
+
+New worktree C:/Users/amasi/.codex/worktrees/qoyod-prepaid-on-d80-20261231/AMASI-SA,
+branch codex/qoyod-prepaid-on-d80-20261231, sourceA
+9f39062f98eb83b1c0ca23be1051c43d8fb1a38d, sole parentd80. Draft
+https://github.com/AMASI-SA/AMASI-SA/pull/2692 . Ten source paths imported with
+exact Git blobs; all newer fulfillment/options/test/current-intent bytes kept.
+Only additional CI change is Backend budget25→40min; every original test,
+assertion, fixture, skip rule and runtime limit remains intact. Fresh combined
+Backend+current-option336+91subtests passed19.55s, Jest53passed5.679s; final
+independent integration review clear. No new intent B yet. Readiness A run
+52857727435 queued; new exact A/B/native/CI evidence is still required.
+
+Owner standing priority is Qoyod after the current release; explicit sequencing
+objection in#2563/8237261912 requests next READY/authorized slot before the
+observatory/new finance batches. No lease reservation during CI, no silence
+treated as approval. Source/test work continues locally while2688 finishes.
+Ten confirmed NEW manual invoice/payment pairs remain the total. Do not call
+saved header607 a paid-only count. No current source publication approval.
+
+Next: CI A freeze → new intent-only B, exactB checks; native rehearsal only
+after original2688 guard/handoff inactive. Then separate exact2692 approval,
+owned prepare/prepublish/publish/completion/originalverify3/inactive, and paid
+sends/reconciliation. Do not reuse any earlier A/B/RG or approval.
+
 ## CURRENT prepaid retry candidate2687;2678 stays LIVE; no additional sends
 
 Full ORIGINAL2678 verify JSON44121B/gzip is exported and hash-checked outside
