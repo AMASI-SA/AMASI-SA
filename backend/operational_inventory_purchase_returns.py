@@ -79,11 +79,11 @@ def public(event):
     return {key:value for key,value in event.items() if key not in ('_id','preview_hash','request_hash','user_id')}
 
 
-def changed_occupancy(location, event):
+def changed_occupancy(location, event, *, source=purchases.SOURCE):
     occupancy = deepcopy(location['occupancy'])
     items = occupancy['items']
     matches = [x for x in items if x.get('receipt_id') == event['proof_id']]
-    check(len(matches) == 1 and matches[0]['source_type'] == purchases.SOURCE)
+    check(len(matches) == 1 and matches[0]['source_type'] == source)
     target = matches[0]
     check(target['source_id'] == event['receipt_id'] and target['source_line_id'] == event['source_line_id']
           and target['quantity'] >= event['quantity'] and target['unit'] == event['unit'])
@@ -106,6 +106,9 @@ async def validate_release(db, owner, query, update):
         return False
     matches = await db[EVENTS].find({'user_id':owner, 'event_type':RETURN, 'location_id':loc['id'],
         'occurred_at':update['$set'].get('updated_at')}).limit(2).to_list(2)
+    if not matches:
+        from operational_opening_supplier_exit import validate_decrement
+        return await validate_decrement(db, owner, loc, update)
     if len(matches) != 1 or not event_valid(matches[0]):
         return False
     event = matches[0]
@@ -224,28 +227,40 @@ async def execute(db,user,invoice_id,receipt_id,request,*,save):
             return public(prior)
         result,loc,revision = await compile_exit(scoped,owner,invoice_id,receipt_id,request)
         check(result['preview_hash'] == expected,'stale')
-        fence = await scoped[STATES].update_one({'_id':owner,'owner_id':owner,'revision':revision},
-                                               {'$inc':{'revision':1}})
-        check(fence.matched_count == 1,'stale')
-        event = dict(result,_id=eid,id=eid,user_id=owner,recorded_by=owner,occurred_at=now(),request_hash=fingerprint)
-        await scoped[EVENTS].insert_one(event)
-        changed = await scoped[stock.LOCATIONS].update_one({'user_id':owner,'id':loc['id'],'occupancy':loc['occupancy']},
-                                                           changed_occupancy(loc,event))
-        check(changed.matched_count == 1,'stale')
-        return public(event)
+        return await persist_exit(scoped, owner, result, loc, revision, eid, fingerprint)
     return await admitted(db,owner,RETURN,lambda:operational_owner(db,owner,commit,profile='purchase_receiving'),
                           standalone=True)
 
 
+async def persist_exit(scoped, owner, result, loc, revision, eid, fingerprint, *, opening=False):
+    fence = await scoped[STATES].update_one({'_id':owner,'owner_id':owner,'revision':revision},
+                                           {'$inc':{'revision':1}})
+    check(fence.matched_count == 1,'stale')
+    event = dict(result,_id=eid,id=eid,user_id=owner,recorded_by=owner,occurred_at=now(),request_hash=fingerprint)
+    if opening:
+        event['event_hash'] = digest(event)
+    await scoped[EVENTS].insert_one(event)
+    changed = await scoped[stock.LOCATIONS].update_one({'user_id':owner,'id':loc['id'],'occupancy':loc['occupancy']},
+                                                       changed_occupancy(loc,event,source=event['source_type'] if opening else purchases.SOURCE))
+    check(changed.matched_count == 1,'stale')
+    return public(event)
+
+
 async def residual_evidence(db, owner, locations, evidence):
     """Adjust only the in-memory read projection when original proof and exits agree."""
+    import operational_opening_supplier_exit as opening
+    sources = {purchases.SOURCE}
+    types = [RETURN]
+    if opening.ENABLED:
+        sources.update((stock.SOURCE, opening.entry.SOURCE))
+        types.append(opening.EVENT)
     candidates = {}
     for loc in locations.values():
         occupancy = loc.get('occupancy')
         if not isinstance(occupancy,dict) or not isinstance(occupancy.get('items'), list):
             continue
         for item in occupancy['items']:
-            if not isinstance(item,dict) or item.get('source_type') != purchases.SOURCE:
+            if not isinstance(item,dict) or item.get('source_type') not in sources:
                 continue
             pid = item.get('receipt_id')
             key = (str(loc['id']),str(pid))
@@ -254,14 +269,17 @@ async def residual_evidence(db, owner, locations, evidence):
                 candidates[pid] = (key,loc,item,rows[0])
     ids = list(candidates)
     for pos in range(0,len(ids),500):
-        rows = await db[EVENTS].find({'user_id':owner,'event_type':RETURN,
+        rows = await db[EVENTS].find({'user_id':owner,'event_type':{'$in':types},
             'proof_id':{'$in':ids[pos:pos+500]}}).limit(20001).to_list(20001)
         check(len(rows)<=20000)
         totals = {}
         for event in rows:
-            check(event_valid(event))
             pid = event['proof_id']
             key,loc,item,proof = candidates[pid]
+            if item['source_type'] == purchases.SOURCE:
+                check(event_valid(event))
+            else:
+                check(opening.valid(event) and event['proof_hash'] == digest(proof))
             check(event['receipt_id']==proof['source_id'] and event['source_line_id']==proof['source_line_id']
                   and event['warehouse_id']==loc['warehouse_id'] and event['location_id']==loc['id']
                   and event['original_quantity']==proof['quantity'])
