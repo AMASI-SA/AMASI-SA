@@ -10,7 +10,7 @@ from operational_balance_store import digest
 from operational_completed_shipping_sources import _values
 from operational_delivery_evidence import _instant
 from operational_delivery_executor_confirmation import no_money
-from operational_delivery_register import PREFIX as REGISTER, order_status
+from operational_delivery_register import PREFIX as REGISTER, notice_category, order_status
 from operational_driver_delivery_adoption import source_binding
 from operational_financial_activity_runtime import checked_rows
 
@@ -29,8 +29,10 @@ FIELDS = frozenset(('schema', 'owner_id', 'order_id', 'order_number', 'source_ha
 
 
 def authorities(state):
-    values = {key[len(PREFIX):]: value for key, value in
-        (state or {}).get('engine', {}).get('facts', {}).items() if key.startswith(PREFIX)}
+    facts = (state or {}).get('engine', {}).get('facts', {})
+    values = {key[len(PREFIX):]: value for key, value in facts.items() if key.startswith(PREFIX)}
+    if any(key.startswith(APPLIED) and key[len(APPLIED):] not in values for key in facts):
+        raise ValueError('non_delivery_review_saved_conflict')
     return values
 
 
@@ -88,7 +90,8 @@ def validate(value, owner, as_of):
                 or previous.get('order_number') != value['order_number']
                 or previous.get('party_type') != 'store_driver' or previous.get('party_id')
                 or previous.get('assignment_id')
-                or _instant(previous['order_created_at']) > _instant(value['confirmed_at'])):
+                or _instant(previous['order_created_at']) > _instant(value['confirmed_at'])
+                or _instant(previous['recorded_at']) > _instant(value['confirmed_at'])):
             raise ValueError()
     except (ValueError, KeyError, TypeError, ArithmeticError):
         raise ValueError('non_delivery_review_authority_invalid') from None
@@ -100,7 +103,7 @@ def check(state, source, evidence, *, as_of, saved=None):
     raw = (source.get('raw_by_source') or {}).get('salla_direct') or {}
     oid, number = str(raw.get('id') or ''), str(raw.get('reference_id') or raw.get('order_number') or '')
     if (not owner or state.get('status') != 'active' or source.get('user_id') != owner
-            or not oid or not number or order_status(raw)[0] not in {'canceled', 'cancelled'}
+            or not oid or not number or notice_category(*order_status(raw)) != 'canceled'
             or (source.get('g47_salla_snapshot') or {}).get('requires_authoritative_refresh')):
         raise ValueError('non_delivery_review_source_changed')
     created = _instant(raw.get('date') or raw.get('created_at') or raw.get('order_date'))

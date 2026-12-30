@@ -1446,7 +1446,7 @@ async def _collect_sources(db, owner, started_at, as_of, baselines=None, operati
         from operational_driver_pending_receipts import delivery_events as pending_delivery_events
         data['_pending_event_index'] = await pending_delivery_events(db, owner, data['store_delivery_payment_reviews'])
         from operational_cancelled_delivery_review import authorities, read_evidence, evidence_for, check as check_non_delivery
-        non_deliveries = authorities(operational_state)
+        non_deliveries = await prepare_in_thread(authorities, operational_state)
         non_delivery_evidence = {}
         targets = list(non_deliveries.values())
         for offset in range(0, len(targets), 50):
@@ -1699,7 +1699,7 @@ async def _collect_sources(db, owner, started_at, as_of, baselines=None, operati
                     seen_non_deliveries.add(identity)
                     try:
                         authority = non_deliveries[identity]
-                        check_non_delivery(operational_state, source, non_delivery_evidence[identity],
+                        await prepare_in_thread(check_non_delivery, operational_state, source, non_delivery_evidence[identity],
                             as_of=as_of, saved=authority)
                         out['cancelled_non_delivery_events'].append(authority)
                         register = None

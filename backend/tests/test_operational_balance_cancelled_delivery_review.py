@@ -21,18 +21,23 @@ def request():
         'expected_session_scope': digest(['owner', 'owner']), 'visible': True}
 
 
-async def cancelled(db):
+async def cancelled(db, status='canceled'):
     state = await seed(db)
     await db.unified_orders.update_one({'user_id': 'owner'}, {'$set': {
-        'raw_by_source.salla_direct.status': 'canceled',
+        'raw_by_source.salla_direct.status': status,
         'raw_by_source.salla_direct.updated_at': LATER,
         'salla_shipping_current.status': 'canceled'}})
     return state
 
 
-def test_owner_preview_and_confirmation_preserve_provider_history_and_zero_money():
+@pytest.mark.parametrize('status', ['canceled', 'cancelled', 'ملغي',
+    {'customized': {'slug': 'canceled', 'name_ar': 'ملغي'}}])
+def test_owner_preview_and_confirmation_preserve_provider_history_and_zero_money(status):
     async def scenario(db):
-        before = await cancelled(db)
+        before = await cancelled(db, status)
+        archive = {'_id': 'unchanged-closed-month', 'owner_id': 'owner',
+            'model': {'status': 'closed', 'month': '2026-10', 'delivery_count': 0}}
+        await db.operational_driver_monthly_archives_v1.insert_one(deepcopy(archive))
         originals = await db.unified_orders.find({}, {'_id': 0}).to_list(None)
         previous_register = deepcopy(before['engine']['delivery_register'][REGISTER + '100'])
         assert previous_register['party_type'] == 'store_driver' and not previous_register.get('party_id')
@@ -73,6 +78,86 @@ def test_owner_preview_and_confirmation_preserve_provider_history_and_zero_money
         assert await db.unified_orders.find({}, {'_id': 0}).to_list(None) == originals
         assert await db.store_delivery_assignments.count_documents({}) == 0
         assert await db.general_ledger.count_documents({}) == 0
+        assert await db.operational_driver_monthly_archives_v1.find_one({'_id': archive['_id']}) == archive
+    run(scenario)
+
+
+@pytest.mark.parametrize('change', ['native', 'money', 'source', 'missing', 'tampered'])
+def test_reconciliation_rechecks_original_evidence_after_authority_save(change):
+    async def scenario(db):
+        await cancelled(db)
+        async with client_for(db) as client:
+            proposal = (await client.post(BASE + '/preview', json=request())).json()
+            saved = await client.post(BASE + '/confirm', json={**request(),
+                'expected_preview_hash': proposal['preview_hash'], 'request_id': 'save-before-source-change',
+                'no_attempt_fee_cash_or_remittance': True})
+            assert saved.status_code == 200, saved.text
+        state = await read(db, 'owner')
+        proof = state['engine']['facts'][AUTHORITY + '100']
+        as_of = (datetime.fromisoformat(proof['confirmed_at']) + timedelta(seconds=1)).isoformat()
+        if change == 'native':
+            await db.store_delivery_receipts.insert_one({'user_id': 'owner', 'order_number': '10'})
+        elif change == 'money':
+            state['engine']['facts']['cod:100'] = {'preserve': 'original financial claim'}
+        elif change == 'source':
+            await db.unified_orders.update_one({}, {'$set': {'raw_by_source.salla_direct.updated_at': as_of}})
+        elif change == 'missing':
+            await db.unified_orders.delete_many({})
+        elif change == 'tampered':
+            proof['delivery_attempt_started'] = True
+        original = deepcopy(state)
+        sources = await collect_sources(db, 'owner', state['started_at'], as_of, operational_state=state)
+        assert not sources['cancelled_non_delivery_events']
+        assert any(i['code'].startswith('non_delivery_review_') for i in sources['issues'])
+        result = reconcile(state, sources, as_of)
+        assert REGISTER + '100' in result['engine']['delivery_register']
+        assert result['movements'] == original['movements']
+        assert result['engine']['obligations'] == original['engine']['obligations']
+        if change == 'money':
+            assert result['engine']['facts']['cod:100'] == original['engine']['facts']['cod:100']
+    run(scenario)
+
+
+def test_applied_marker_without_its_authority_never_looks_like_a_valid_zero():
+    from operational_cancelled_delivery_review import authorities, APPLIED
+    with pytest.raises(ValueError, match='non_delivery_review_saved_conflict'):
+        authorities({'engine': {'facts': {APPLIED + '100': {'authority_seal': 'a' * 64}}}})
+
+
+def test_more_than_fifty_saved_reviews_keep_bounded_reads_and_report_missing_sources(monkeypatch):
+    import operational_cancelled_delivery_review as review
+    original_read = review.read_evidence
+    batches = []
+
+    async def observed_read(db, owner, targets):
+        batches.append(deepcopy(targets))
+        return await original_read(db, owner, targets)
+
+    monkeypatch.setattr(review, 'read_evidence', observed_read)
+
+    async def scenario(db):
+        await cancelled(db)
+        async with client_for(db) as client:
+            proposal = (await client.post(BASE + '/preview', json=request())).json()
+            saved = await client.post(BASE + '/confirm', json={**request(),
+                'expected_preview_hash': proposal['preview_hash'], 'request_id': 'save-for-bounded-census',
+                'no_attempt_fee_cash_or_remittance': True})
+            assert saved.status_code == 200, saved.text
+        state = await read(db, 'owner')
+        original = state['engine']['facts'][AUTHORITY + '100']
+        for i in range(50):
+            oid, number = 'missing-source-' + str(i), str(900 + i)
+            value = deepcopy(original)
+            value.update(order_id=oid, order_number=number)
+            value['previous_register'].update(order_id=oid, order_number=number)
+            value['seal'] = digest({k: v for k, v in value.items() if k != 'seal'})
+            state['engine']['facts'][AUTHORITY + oid] = value
+        batches.clear()
+        as_of = (datetime.fromisoformat(original['confirmed_at']) + timedelta(seconds=1)).isoformat()
+        sources = await collect_sources(db, 'owner', state['started_at'], as_of, operational_state=state)
+        assert sum(len(batch) for batch in batches) == 51 and max(map(len, batches)) <= 50
+        assert len(sources['cancelled_non_delivery_events']) == 1
+        assert sum(i['code'] == 'non_delivery_review_source_missing' for i in sources['issues']) == 50
     run(scenario)
 
 
