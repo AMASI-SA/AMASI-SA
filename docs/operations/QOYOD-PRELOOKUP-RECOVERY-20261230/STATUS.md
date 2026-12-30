@@ -2,6 +2,31 @@
 
 ## Latest checkpoint: evidence branch only, 2026-12-30 13:31 UTC
 
+Later observations: original stock verify was identified read-only as PID29897,
+stdout `/tmp/paid2665.ZUCbUS/verify.json`, elapsed637 seconds at observation.
+It is still the original owner's process. Owned Terminal2 has a waiting original
+status subprocess; owned Terminal4 performs bounded read-only diagnostics.
+Do not type into the busy Terminal2 or touch any other terminal.
+
+Source A's CodeQL completed successfully. Its operational-balance and stock
+workflows were automatically cancelled when B was pushed, not accepted as
+passing. B has separate first executions. Original B readiness52759983412
+succeeded, including clean-clone adapter jobs for Host20.20.2 and24.19.0;
+this is simulated Ubuntu CI, not actual native Emergent proof. B isolated-Mongo,
+payment and backlog suites also succeeded. Some other B checks remain pending.
+
+Original generated B outputs were downloaded for independent full-byte review:
+artifact18245730861 (Host20), ZIP SHA256
+`dea22e334e128bedcc1ddcb5bfcc825462cec66617ada464c159ce60622f3ca8`,
+verified tar SHA256 `6e8734d1b21606cc81a10fc3796fe5708b6bda776092a64a05cef11562094402`;
+artifact18243904234 (Host24), ZIP SHA256
+`6597844bed05508f5488f6908746f7df07dd5ec9883b31bdf8d5af9b169379b2`,
+verified tar SHA256 `faf919722f76e64c331f764deaac3ecc2ce369fc2dd41ef2025b7625c70d8adb`.
+Each tar has402 members/14,203,989 uncompressed bytes, including complete
+frontend/build, build-meta, both headers, raw reproducibility proof and Backend
+release identity. Source A/B remain unchanged. No actual native rehearsal or
+publication approval is claimed, and no financial job has been admitted.
+
 This document is updated on `codex/qoyod-prelookup-status-20261230`, which must
 never be merged or deployed. It preserves the immutable Source A and intent-only
 B on `codex/qoyod-prelookup-release-20261230`, Draft PR #2667:
