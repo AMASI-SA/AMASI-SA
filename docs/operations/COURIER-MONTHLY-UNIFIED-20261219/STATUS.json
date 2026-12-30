@@ -8,7 +8,7 @@
   "integrated_supplier_commit": "0dc0c9491e",
   "native_repository": "AMASI-SA/amasi-mobile",
   "native_branch": "codex/courier-monthly-unified-20261219",
-  "state": "PR2676_MERGED_CI_GREEN_FULL_BACKUP_VERIFIED_MANUAL_CHROME_DOWNLOAD_PENDING_NOT_PUBLISHED",
+  "state": "PR2676_MERGED_CI_GREEN_BACKUP_STAGED_AGENT_DOWNLOAD_IN_PROGRESS_NOT_PUBLISHED",
   "continuation_chat": "01a2940d-3491-7543-a4bf-51a0ae70f814",
   "fresh_production_base": "2cd727749ec1e0f07e192942386af219e1664eca",
   "integrated_production_checkpoint": "5155ab07a10bc8f9d5ae54da773c85e4002b0f30",
@@ -32,7 +32,7 @@
   "latest_focused_evidence": "Correction happy+edge run33 passed46.80s before final standard import-claim parity; separate final cross-namespace reimport test1 passed5.19s. Earlier existing manual/strict review106 passed45.59s. Settlement public HTTP/mobile actor2 passed5.22s. Tracking HTTP41 passed plus10 subtests; native proof/global/compact12+19+19 contracts pass. Monthly/PDF43 passed75.49s before final opening-row refinement, PDF19 passed28.02s after refinement and all7 synthetic pages inspected. These runs overlap and are not additive. Full exact-checkpoint combined verification remains pending.",
   "native_state": "Signed APK97/runtimeea66 unchanged; normal initial MFA and96-to97 update were verified. A later owned cold boot again verified version97/UID10209/dataDir/original firstInstallTime. Last screenshot showed login and a SystemUI boot ANR; observed Wait was selected. No full native account/fontScale/keyboard/proof acceptance claim. Emulator cooperatively stopped again for temporary user-authorized resource coordination; resume only after resource handoff.",
   "release_state": "Final combined source is ready for checkpoint, not frozen. Prior source393c/deployment2cd completed official verify3 and closeditslease normally; monitor CUA window still reserved. Root owns next publication. No own/app change,actualrehearsal,lease,prepare/prepublish/publish orfinancial action.",
-  "next_safe_action": "Wait for explicit user return; no CUA calls or completion while takeover pending. Then inspect current Chrome state and file download results, hash-match archive/manifest privately and retain them durably. Remove only own two download shortcut symlinks, compare all5252 originals (classify only known generated metadata/bytecode without deleting originals), fresh inactive/origin/cleanliness, FF exact M3, actual configured adapter with cache on/tmp. Only after success prepare/prepublish/one publish/full official verify3/statusinactive. Native source corrections and monthly/cross-app/PDF acceptance follow final proof; never repeat31+2 prior saved authorities.",
+  "next_safe_action": "Agent completes authorized private browser download and exact archive/manifest hash verification. Then remove only owned transfer shortcuts/copies, compare all5252 originals, fresh official inactive/origin/tracked cleanliness, FF exact reviewed production M, actual configured adapter with cache on/tmp; prepare/prepublish/one publication/full official verify3/statusinactive. Native source reviews/monthly/cross-app/PDF acceptance remain open. Never repeat31+2 saved authorities.",
   "latest_actual_contract_evidence": {
     "asgi_requests": 38,
     "result": "passed",
@@ -359,7 +359,7 @@
   },
   "prior_shared_release_hold": {},
   "blocker": "Exact f969 CI/intent and guarded publication pending. Native review cases plus complete monthly, cross-app balance and PDF acceptance remain open.",
-  "publication_blocker": "Manual browser return plus durable archive/manifest download and exact hash checks. No shared /app source FF, configured adapter, prepare/lease or publish has happened. GitHub Production M3 is merged, live runtime not updated by this task.",
+  "publication_blocker": "Durable local archive/manifest download and exact hash checks remain unproved; user explicitly returned the work to this agent and cannot perform the download. No /app source FF, actual adapter, own lease or publication.",
   "prior_balance_credit_review": {
     "finding": "An original native statement and latest owner clarification establish a documented older credit owed by the company, dating about a year before this operating period. Existing credit must not be reposted or replaced with cash.",
     "source_fix": "Only canonical documented unlinked bank-free SAR outgoing store-driver corrections enter prior-credit review context. Original amount/note/reference/recorded time are included in consent. Candidate fee still needs an explicit independent not-previously-booked review.",
@@ -483,15 +483,20 @@
   "private_download_shortcuts": {
     "directory": "/app/.release-preserved/courier-2676-private-download",
     "mode": "0700",
-    "contents": "Only two task-created symlinks to the staged archive and manifest. Original target files remain private.",
-    "before_publication": "After durable download/hash verification, remove only these two task-created symlinks and empty task-created shortcut directory; never remove the target originals."
+    "contents": "Owned baseline.tar.gz symlink plus exact verified regular baseline.json copy; original /tmp targets retained. Manifest copy1421241bytes SHA de56757a2f3e3bb55f23d9f6ea1e9921d9bf1edf2688a844166480ae57c8c68c.",
+    "before_publication": "After durable hash verification remove only task-created transfer symlinks/copies and empty owned folder; preserve target originals."
   },
   "manual_browser_handoff": {
-    "pending": true,
-    "target": "Own existing Chrome Code tab766763580; Terminal2 idle, no launcher/adapter/verifier running.",
-    "reason": "Repeated CDP operation deadlines and Input.dispatch failures while trying the native private download workflow. New temporary Code tab bootstrap failed and was closed. No protection changed.",
-    "last_action": "requestUserTakeover(other) returned; no CUA calls afterwards until user explicitly returns control.",
-    "required_user_step": "In Code Explorer download only baseline.tar.gz and baseline.json from .release-preserved/courier-2676-private-download, then return control. If Code is unresponsive restore/reload the existing Code page first.",
-    "ui_state": "Owned baseline.tar.gz binary preview opened; no OpenAnyway/ConfigureLimit. Existing user editors/Terminal1 preserved. Explorer revealed own private alias. No download action observed or event receipt obtained. Control-P command dispatch uncertain; inspect current UI on return before further input."
+    "pending": false,
+    "user_return": "User explicitly said they cannot download and instructed this agent to download instead. Browser work resumed. No new permission needed for inbound private file download.",
+    "target": "Existing own Chrome Code766763580; Terminal2 retained. No source adapter/launcher/verifier started.",
+    "diagnosis": "Native directory picker aborted; large archive exceeds documented32MiB native-editor small-file threshold. Repeated input/CDP deadlines. One same-origin normal HTTPS archive URL navigation timed out without a download object. No verified local baseline file found. Code page reloaded and existing editor/terminal session restored.",
+    "security_boundary": "No cookies/tokens/profile extraction or protection changes. chrome://downloads internal-page navigation was denied by browser URL policy; not repeated or circumvented. Only authorized normal HTTPS file download alternatives.",
+    "ui_state": "Code restored. Existing user editors and Terminal1 retained. No financial/source refresh/write."
+  },
+  "agent_download_attempt": {
+    "download_verified": false,
+    "normal_https_result": "No download event/object returned; navigation timeout. No archive/manifest found in limited local Downloads/private file search.",
+    "next": "Use a supported normal file-link download without opening private content in the page; stop on authentication denial, no URL/token guessing."
   }
 }

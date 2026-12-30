@@ -3,7 +3,7 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/courier-source-evidence-20261230",
   "base_sha": "967ef4556c1cfc1b4679737323a41551076267a4",
-  "state": "PR2676_MERGED_CI_GREEN_FULL_BACKUP_VERIFIED_MANUAL_CHROME_DOWNLOAD_PENDING_NOT_PUBLISHED",
+  "state": "PR2676_MERGED_CI_GREEN_BACKUP_STAGED_AGENT_DOWNLOAD_IN_PROGRESS_NOT_PUBLISHED",
   "authorization": "Continue the courier-account repair under the existing unified courier contract; user instructed to continue fixing the pictured monthly account error.",
   "contract": "docs/operations/COURIER-MONTH-SOURCE-20261230/CONTRACT.md",
   "prior_authoritative_checkpoint": {
@@ -137,7 +137,7 @@
   "new_publication_started": false,
   "other_chats_or_agents_contacted": false,
   "blocker": "Exact f969 CI/intent and guarded publication pending. Native review cases plus complete monthly, cross-app balance and PDF acceptance remain open.",
-  "next_safe_action": "Wait for explicit user return; no CUA calls or completion while takeover pending. Then inspect current Chrome state and file download results, hash-match archive/manifest privately and retain them durably. Remove only own two download shortcut symlinks, compare all5252 originals (classify only known generated metadata/bytecode without deleting originals), fresh inactive/origin/cleanliness, FF exact M3, actual configured adapter with cache on/tmp. Only after success prepare/prepublish/one publish/full official verify3/statusinactive. Native source corrections and monthly/cross-app/PDF acceptance follow final proof; never repeat31+2 prior saved authorities.",
+  "next_safe_action": "Agent completes authorized private browser download and exact archive/manifest hash verification. Then remove only owned transfer shortcuts/copies, compare all5252 originals, fresh official inactive/origin/tracked cleanliness, FF exact reviewed production M, actual configured adapter with cache on/tmp; prepare/prepublish/one publication/full official verify3/statusinactive. Native source reviews/monthly/cross-app/PDF acceptance remain open. Never repeat31+2 saved authorities.",
   "fresh_production_remote_observed": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
   "fresh_production_scope_diff": "Production advanced through stock-only PR2668 and its release intent. No overlap with the courier runtime patch. Current candidate is unfrozen and must be integrated above fresh Production without importing an intent change into its source-only history.",
   "integration_base_sha": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
@@ -185,7 +185,7 @@
     "fresh_guard_status_active_before_save": false,
     "current_read_matches_source_and_release": true
   },
-  "publication_blocker": "Manual browser return plus durable archive/manifest download and exact hash checks. No shared /app source FF, configured adapter, prepare/lease or publish has happened. GitHub Production M3 is merged, live runtime not updated by this task.",
+  "publication_blocker": "Durable local archive/manifest download and exact hash checks remain unproved; user explicitly returned the work to this agent and cannot perform the download. No /app source FF, actual adapter, own lease or publication.",
   "frozen_release": {
     "source_git_sha": "f9692b84bb58ff75313a6bef872c5b0fd34efc13",
     "intent_git_sha": "e4b5411dbf5ec36a3d654e0cfef5071582074eed",
@@ -432,15 +432,20 @@
   "private_download_shortcuts": {
     "directory": "/app/.release-preserved/courier-2676-private-download",
     "mode": "0700",
-    "contents": "Only two task-created symlinks to the staged archive and manifest. Original target files remain private.",
-    "before_publication": "After durable download/hash verification, remove only these two task-created symlinks and empty task-created shortcut directory; never remove the target originals."
+    "contents": "Owned baseline.tar.gz symlink plus exact verified regular baseline.json copy; original /tmp targets retained. Manifest copy1421241bytes SHA de56757a2f3e3bb55f23d9f6ea1e9921d9bf1edf2688a844166480ae57c8c68c.",
+    "before_publication": "After durable hash verification remove only task-created transfer symlinks/copies and empty owned folder; preserve target originals."
   },
   "manual_browser_handoff": {
-    "pending": true,
-    "target": "Own existing Chrome Code tab766763580; Terminal2 idle, no launcher/adapter/verifier running.",
-    "reason": "Repeated CDP operation deadlines and Input.dispatch failures while trying the native private download workflow. New temporary Code tab bootstrap failed and was closed. No protection changed.",
-    "last_action": "requestUserTakeover(other) returned; no CUA calls afterwards until user explicitly returns control.",
-    "required_user_step": "In Code Explorer download only baseline.tar.gz and baseline.json from .release-preserved/courier-2676-private-download, then return control. If Code is unresponsive restore/reload the existing Code page first.",
-    "ui_state": "Owned baseline.tar.gz binary preview opened; no OpenAnyway/ConfigureLimit. Existing user editors/Terminal1 preserved. Explorer revealed own private alias. No download action observed or event receipt obtained. Control-P command dispatch uncertain; inspect current UI on return before further input."
+    "pending": false,
+    "user_return": "User explicitly said they cannot download and instructed this agent to download instead. Browser work resumed. No new permission needed for inbound private file download.",
+    "target": "Existing own Chrome Code766763580; Terminal2 retained. No source adapter/launcher/verifier started.",
+    "diagnosis": "Native directory picker aborted; large archive exceeds documented32MiB native-editor small-file threshold. Repeated input/CDP deadlines. One same-origin normal HTTPS archive URL navigation timed out without a download object. No verified local baseline file found. Code page reloaded and existing editor/terminal session restored.",
+    "security_boundary": "No cookies/tokens/profile extraction or protection changes. chrome://downloads internal-page navigation was denied by browser URL policy; not repeated or circumvented. Only authorized normal HTTPS file download alternatives.",
+    "ui_state": "Code restored. Existing user editors and Terminal1 retained. No financial/source refresh/write."
+  },
+  "agent_download_attempt": {
+    "download_verified": false,
+    "normal_https_result": "No download event/object returned; navigation timeout. No archive/manifest found in limited local Downloads/private file search.",
+    "next": "Use a supported normal file-link download without opening private content in the page; stop on authentication denial, no URL/token guessing."
   }
 }
