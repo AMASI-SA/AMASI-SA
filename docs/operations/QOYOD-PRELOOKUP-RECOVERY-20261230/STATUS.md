@@ -1,5 +1,37 @@
 # Qoyod prelookup recovery — operational handoff
 
+## New native finish observed; original live verification running
+
+Native Emergent now reports a NEW Deployment finished at Dec 30, 17:16 Riyadh,
+platform version `5f7868c`, newer than stock `3030252` at 16:21. Its own latest
+View Logs shows Error logs (0), Warning logs (0), healthy `/health` 200 and
+application API 200 responses at 14:19–14:20 UTC. This is runtime log evidence;
+it is not a claim that the complete Cloud Build transcript was exposed.
+The owner's explicit scoped finished-label approval applies to this version.
+
+At 2026-12-30T14:20:50Z, launched ORIGINAL `/app` guard verify ONCE against
+https://mezansalla.com. It is still running. Preserve and inspect this process;
+DO NOT launch a second verification or click Publish/Republish again.
+Original outputs are being retained at:
+
+- `/app/.release-preserved/QOYOD-PRELOOKUP-2667/verify-20261230T142050Z.stdout`
+- `/app/.release-preserved/QOYOD-PRELOOKUP-2667/verify-20261230T142050Z.stderr`
+
+Own lease remains actor `qoyod-prelookup-2667-01a2c2da`, M
+`967ef4556c1cfc1b4679737323a41551076267a4`, source
+`e3ef9ae5aafb9908ff2d17a02d979ad7574b7736`, RG
+`rg5-bad39b0b0666d5ac1c2df2aad168b11888981f7d8acce866649cb47718169dbd`.
+Require verified=true, three original probes, exact identity/hashes and original
+status inactive before financial writes. No new financial job/write admitted.
+
+After verification, refresh the full reconciliation ONCE while no manual jobs
+are pending/running, and require a genuinely NEW successful complete snapshot.
+Then use interruption preview, a genuinely new paid eligible canary and bounded
+groups. All 30 displayed historical 404 candidates already have prior
+needs_review jobs; do not resubmit them. The three ordinary rows also have
+historical needs_review jobs. Unknown/manual-job phases remain held. No refresh
+or source update during newly admitted pending/running generation-bound jobs.
+
 ## Publication invoked ONCE — wait for new native success before verify
 
 The actual final `Publish changes` action was clicked ONCE for approved #2667.
