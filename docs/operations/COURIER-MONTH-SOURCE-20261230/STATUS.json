@@ -3,7 +3,7 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/courier-source-evidence-20261230",
   "base_sha": "967ef4556c1cfc1b4679737323a41551076267a4",
-  "state": "PREVIEW_FIX_ALL_EXACT_CI_PASSED_READY_UNMERGED_OTHER_LEASE_ACTIVE_NATIVE_ACCEPTANCE_OPEN",
+  "state": "ACCOUNT_CASH_REVIEW_RED3_GREEN111_NEW_SOURCE_WIP_OTHER_LEASE_HOLD_ACCEPTANCE_OPEN",
   "authorization": "Continue the courier-account repair under the existing unified courier contract; user instructed to continue fixing the pictured monthly account error.",
   "contract": "docs/operations/COURIER-MONTH-SOURCE-20261230/CONTRACT.md",
   "prior_authoritative_checkpoint": {
@@ -137,7 +137,7 @@
   "new_publication_started": false,
   "other_chats_or_agents_contacted": false,
   "blocker": "Source gaps remain. Current native original-assignment preview refuses the selected source; no guessed fee/cash/driver or relaxed completeness gate. The generic preview archive fix is not published and still needs fresh-base review/CI/release evidence.",
-  "next_safe_action": "Keep the ready source/intent pair immutable and unmerged while the stock-review-2668 lease remains active. Continue bounded read-only native source diagnostics for the unresolved cases, and official lease monitoring, without app/financial writes or cross-chat coordination. After actual inactive, verify fresh origin and all identity/file preservation gates before merging/updating/rehearsing/preparing/publishing. Never repeat the saved authorities or substitute an incomplete accepted account.",
+  "next_safe_action": "Continue the new isolated source branch; implement and test only the owner-confirmed no-attempt/no-fee/no-cash source correction, preserving all original histories and financial/native claims. Monitor the official other-owner lease without clearing it or cross-chat contact. No shared app/financial write, merge or new release while active. Do not repeat saved authorities.",
   "fresh_production_remote_observed": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
   "fresh_production_scope_diff": "Production advanced through stock-only PR2668 and its release intent. No overlap with the courier runtime patch. Current candidate is unfrozen and must be integrated above fresh Production without importing an intent change into its source-only history.",
   "integration_base_sha": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
@@ -225,5 +225,16 @@
     "target": "/app/.release-preserved/courier-preview-2671-original-files-20261230-01",
     "verification": "Compiles; AST identical to the previously reviewed file-preservation helper except its docstring, exact expectedHEAD and new exclusive target. NUL-separated path parsing and JSON newline independently checked.",
     "executed_on_production": false
+  },
+  "account_cash_review_source_fix": {
+    "source_branch": "codex/courier-account-source-20261230",
+    "checkpoint": "13386fcab1e46bd170f656390271adf0b022abd7",
+    "intended_public_real_mongo_red": "3 failed11.54s, exact independent account-payment blocker in three public review paths",
+    "focused_green": "3 passed12.29s",
+    "integrated_green": "111 passed56.47s; zero failures/errors/skips",
+    "junit_sha256": "ddb0cd65cb7a80156481480634a3d0444f2dddd0516a591c8df8ee1362185bb0",
+    "behavior": "Historical fee and completion/adoption review retain cash in owner context/hash while applying the existing strict canonical independent-driver-account-payment distinction. No payment or allocation is fabricated; legacy allocated contexts preserve their original hash shape.",
+    "expanded_test_setup": "Initial expanded tests had duplicate amount kwargs and malformed-allocation rejection assertions; corrected test setup/assertions only. Production malformed allocation guards retained.",
+    "unfinished": "Bounded negative-delivery correction is not implemented or saved. Native cross-app/monthly/PDF acceptance is open. Prior frozen release pair remains unchanged and unmerged."
   }
 }

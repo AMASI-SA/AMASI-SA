@@ -8,7 +8,7 @@
   "integrated_supplier_commit": "0dc0c9491e",
   "native_repository": "AMASI-SA/amasi-mobile",
   "native_branch": "codex/courier-monthly-unified-20261219",
-  "state": "combined_source_ready_exact_CI_and_frozen_intent_pending",
+  "state": "ACCOUNT_CASH_REVIEW_RED3_GREEN111_NEW_SOURCE_WIP_OTHER_LEASE_HOLD_ACCEPTANCE_OPEN",
   "continuation_chat": "01a2940d-3491-7543-a4bf-51a0ae70f814",
   "fresh_production_base": "2cd727749ec1e0f07e192942386af219e1664eca",
   "integrated_production_checkpoint": "5155ab07a10bc8f9d5ae54da773c85e4002b0f30",
@@ -32,7 +32,7 @@
   "latest_focused_evidence": "Correction happy+edge run33 passed46.80s before final standard import-claim parity; separate final cross-namespace reimport test1 passed5.19s. Earlier existing manual/strict review106 passed45.59s. Settlement public HTTP/mobile actor2 passed5.22s. Tracking HTTP41 passed plus10 subtests; native proof/global/compact12+19+19 contracts pass. Monthly/PDF43 passed75.49s before final opening-row refinement, PDF19 passed28.02s after refinement and all7 synthetic pages inspected. These runs overlap and are not additive. Full exact-checkpoint combined verification remains pending.",
   "native_state": "Signed APK97/runtimeea66 unchanged; normal initial MFA and96-to97 update were verified. A later owned cold boot again verified version97/UID10209/dataDir/original firstInstallTime. Last screenshot showed login and a SystemUI boot ANR; observed Wait was selected. No full native account/fontScale/keyboard/proof acceptance claim. Emulator cooperatively stopped again for temporary user-authorized resource coordination; resume only after resource handoff.",
   "release_state": "Final combined source is ready for checkpoint, not frozen. Prior source393c/deployment2cd completed official verify3 and closeditslease normally; monitor CUA window still reserved. Root owns next publication. No own/app change,actualrehearsal,lease,prepare/prepublish/publish orfinancial action.",
-  "next_safe_action": "Commit/push combined sourceA, dispatch candidate-onlymezan-production-release with explicitJ2cd and exact-source whatsapp-outreach workflow. Review externalcandidate/manifests/6criticalhashes,freeze intent-onlyB without source/doc edits. Wait for monitorCUA handoff,read freshofficial/app active:false before reviewedB PR/rehearsal/appchange. Require finalallCI andLinuxcleanclone, preservingproductionmerge, actual/appadapter, ownprepare/prepublish/singlepublish,newexplicitSucceeded,official3probes/inactive. Send finalidentity proof tooutreachowner; resumeexistingAVD onlyafterOVH315resourcehandoff fornormalMFA/nativeacceptance andexisting97linkdelivery.",
+  "next_safe_action": "Continue the new isolated source branch; implement and test only the owner-confirmed no-attempt/no-fee/no-cash source correction, preserving all original histories and financial/native claims. Monitor the official other-owner lease without clearing it or cross-chat contact. No shared app/financial write, merge or new release while active. Do not repeat saved authorities.",
   "latest_actual_contract_evidence": {
     "asgi_requests": 38,
     "result": "passed",
@@ -263,5 +263,16 @@
     "current_draft_pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2671",
     "shared_release_hold_actor": "stock-review-2668",
     "exact_b_ci": "all applicable checks passed; ready2671 unmerged"
+  },
+  "account_cash_review_source_fix": {
+    "source_branch": "codex/courier-account-source-20261230",
+    "checkpoint": "13386fcab1e46bd170f656390271adf0b022abd7",
+    "intended_public_real_mongo_red": "3 failed11.54s, exact independent account-payment blocker in three public review paths",
+    "focused_green": "3 passed12.29s",
+    "integrated_green": "111 passed56.47s; zero failures/errors/skips",
+    "junit_sha256": "ddb0cd65cb7a80156481480634a3d0444f2dddd0516a591c8df8ee1362185bb0",
+    "behavior": "Historical fee and completion/adoption review retain cash in owner context/hash while applying the existing strict canonical independent-driver-account-payment distinction. No payment or allocation is fabricated; legacy allocated contexts preserve their original hash shape.",
+    "expanded_test_setup": "Initial expanded tests had duplicate amount kwargs and malformed-allocation rejection assertions; corrected test setup/assertions only. Production malformed allocation guards retained.",
+    "unfinished": "Bounded negative-delivery correction is not implemented or saved. Native cross-app/monthly/PDF acceptance is open. Prior frozen release pair remains unchanged and unmerged."
   }
 }
