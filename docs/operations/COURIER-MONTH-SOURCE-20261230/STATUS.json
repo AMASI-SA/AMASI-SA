@@ -3,7 +3,7 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/courier-source-evidence-20261230",
   "base_sha": "967ef4556c1cfc1b4679737323a41551076267a4",
-  "state": "NEW_OWNER_SOURCE_REVIEW_GREEN122_BACKEND_137_UI_ADVERSE_CHECKS_AND_CI_PENDING_RELEASE_NOT_STARTED",
+  "state": "SOURCE5DD1_LOCALLY_VERIFIED_EXACT_CI_PENDING_INTENT_AND_PRODUCTION_ACCEPTANCE_OPEN",
   "authorization": "Continue the courier-account repair under the existing unified courier contract; user instructed to continue fixing the pictured monthly account error.",
   "contract": "docs/operations/COURIER-MONTH-SOURCE-20261230/CONTRACT.md",
   "prior_authoritative_checkpoint": {
@@ -136,8 +136,8 @@
   "release_lease_created": false,
   "new_publication_started": false,
   "other_chats_or_agents_contacted": false,
-  "blocker": "Source gaps remain. Current native original-assignment preview refuses the selected source; no guessed fee/cash/driver or relaxed completeness gate. The generic preview archive fix is not published and still needs fresh-base review/CI/release evidence.",
-  "next_safe_action": "Finish adverse/source/monthly/PDF and owner-page checks, inspect exact-source CI, update source evidence then freeze a new A/B via the governed producer. Fresh status/origin and original-file preservation precede any shared app change or adapter. Use only the owner-confirmed no-attempt correction after verified publication and fresh current preview; never repeat previously saved authorities or assume unresolved fees paid/unpaid.",
+  "blocker": "Exact5dd1 CI and new source/intent release proof pending; latest official other lease inactive. Two original-assignment fees need statement matching, another native executor review remains unproved, and complete monthly/cross-app/PDF acceptance is open.",
+  "next_safe_action": "Keep source5dd1 immutable; inspect exact-source CI and producer52800166957, retain/verify its exact candidate intent, create intent-only B and verify new exact-B CI. Review existing owner statements without guessing unpaid fees. Before any shared app change: fresh inactive guard, exact origin/branch/cleanliness, preserve original files privately, then actual governed adapter and release gates. After verified publication, preview only the owner-confirmed no-attempt case against current sources before its one source-authority save. Never repeat31+2 prior saved authorities.",
   "fresh_production_remote_observed": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
   "fresh_production_scope_diff": "Production advanced through stock-only PR2668 and its release intent. No overlap with the courier runtime patch. Current candidate is unfrozen and must be integrated above fresh Production without importing an intent change into its source-only history.",
   "integration_base_sha": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
@@ -185,7 +185,7 @@
     "fresh_guard_status_active_before_save": false,
     "current_read_matches_source_and_release": true
   },
-  "publication_blocker": "The exact other-owner release lease above is active. Portal also currently displays out-of-credits; no purchase was made and no claim that the message alone determines publish eligibility.",
+  "publication_blocker": "No active lease at last official17:05read. Fresh status/origin/preservation and actual adapter still required before preparation. No governed candidate intent yet.",
   "frozen_release": {
     "base_j": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
     "source_a": "1756dff38f342ddff6aa2d6a0f9ca17a5168101f",
@@ -204,19 +204,6 @@
     "publication_started": false
   },
   "browser_blocker": "Recovered own Chrome Portal766763568 and Code766763580. Own newly-created Terminal2 only; Terminal1 untouched. Editor initially showed bootstrap failure, then loaded normally without protection changes. Official status read succeeded. Original user Mongo filter restored to its initial exact anchored order query; no document mutation.",
-  "shared_release_hold": {
-    "observed_at": "2026-12-30T15:59:55.233215+00:00",
-    "official_status_exit_code": 0,
-    "active": true,
-    "actor": "stock-review-2668",
-    "source_git_sha": "7baec633505234cc2f636da4ea0f3de7fdec97f0",
-    "deployment_git_sha": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
-    "release_id": "rg5-f54a8f07ea9cf43332e71d3ac45ff52d8c04aab2314715d1693ae0e0d9d35e5e",
-    "prepared_at": "2026-12-30T15:03:11.757268+00:00",
-    "owner_lease_changed_by_this_task": false,
-    "other_chat_contacted": false,
-    "app_financial_or_source_write_during_this_hold": false
-  },
   "preservation_helper": {
     "path": "ops/release_support/preserve_courier_2671_files.py",
     "sha256": "497ed85761dcdab3a2e4c8f276e2e67c9fb3d3e2a4da8932dbb75541bc04634f",
@@ -235,11 +222,11 @@
     "junit_sha256": "ddb0cd65cb7a80156481480634a3d0444f2dddd0516a591c8df8ee1362185bb0",
     "behavior": "Historical fee and completion/adoption review retain cash in owner context/hash while applying the existing strict canonical independent-driver-account-payment distinction. No payment or allocation is fabricated; legacy allocated contexts preserve their original hash shape.",
     "expanded_test_setup": "Initial expanded tests had duplicate amount kwargs and malformed-allocation rejection assertions; corrected test setup/assertions only. Production malformed allocation guards retained.",
-    "unfinished": "Bounded negative-delivery correction is not implemented or saved. Native cross-app/monthly/PDF acceptance is open. Prior frozen release pair remains unchanged and unmerged."
+    "unfinished": "Source defect repaired/tested on new branch; not yet published. Complete native monthly/account acceptance still open."
   },
   "current_source_wip": {
     "branch": "codex/courier-account-source-20261230",
-    "checkpoint": "6fca289aebeed37870a467be32b44380815e28ce",
+    "checkpoint": "5dd1ea5ed7b2979c3caf537168f055ea944e582e",
     "draft_pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2676",
     "changed_behavior": "Strict independent-account payment review plus explicit owner-only correction for one unassigned cancelled false delivery status witness. Original source/previous registry preserved; original native or financial evidence blocks correction; no zero guessed from a cancellation.",
     "feature_red": "Public endpoint404 feature gap before implementation.",
@@ -248,10 +235,38 @@
     "ui": "137passed/4suites14.621s, zero skips/failures; actual owner workflow, report integration, scope and retry identity.",
     "ui_json_sha256": "9ec56a1fa63b0f6d0f41e1f598daa5531114b10906076b39c3d676f05fb53a4d",
     "local_host_node": "24.19.0; tests only, no claim of a governed release build on NTFS",
-    "pending_uncommitted": "Further original-evidence-after-save, orphan marker, closed archive and lifetime bounded-read tests plus stronger validation are under fresh integrated check; do not treat current WIP as frozen A.",
+    "pending_uncommitted": "none; all reviewed source and evidence committed/pushed as5dd1. Do not edit this A while producing its intent; a new material edit requires a new A/B.",
     "production_source_correction_saved": false,
     "production_merged": false,
-    "publication_started": false
+    "publication_started": false,
+    "fresh_checks": {
+      "courier-combined-review-monthly-20261230.xml": {
+        "passed": 223,
+        "seconds": "122.191",
+        "sha256": "0f0cfcabf6564adda8a8ed25d9f1aaa83f2810de04fcbdcf0962d4640b3057ed"
+      },
+      "courier-source-lifetime-final-20261230.xml": {
+        "passed": 91,
+        "seconds": "50.283",
+        "sha256": "93f0df38369c00da51a19812013b175f150eccff67a7cd61af8b2e2230c31d32"
+      },
+      "courier-cancelled-final-20261230.xml": {
+        "passed": 40,
+        "seconds": "50.550",
+        "sha256": "84eb8fb78c44a1a62bb16a2a569004f134b1db229d6375fe11bd17ecee8f1317"
+      }
+    },
+    "owner_page_catalog": "49passed16.92s/2existingwarnings",
+    "source_only_history_checked": true,
+    "source_base": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
+    "intent_b": null,
+    "ci_runs": {
+      "OperationalBalance": 52800167007,
+      "MezanReleaseReadinessProducer": 52800166957,
+      "Stock": 52800166924
+    },
+    "prior_pr2671": "closed unmerged; immutable A1756/B141d branch and all CI evidence preserved",
+    "ci_superseded": "Old1338/6fca checks are not counted for this head; most were already completed/superseded when cancel was requested. Only old6fca CodeQL52798249336 cancellation was accepted. No Production verifier or foreign run was interrupted."
   },
   "latest_official_release_status": {
     "observed_at": "2026-12-30T17:05:20.822325+00:00",
@@ -261,5 +276,32 @@
     "branch": "hotfix/prod-snap-meta-final",
     "tracked_clean": true,
     "owner_lease_was_not_cleared_by_this_task": true
+  },
+  "owner_unresolved_fee_history": "Latest owner answer: cannot confirm prior booking/payment; review statements. Do not attest unpaid/unbooked fees for the two original-assignment cases. Continue read-only statement matching; no additional fee approval saved.",
+  "cancelled_order_owner_authority": "Exact private owner clarification confirms no attempt, fee, customer cash or remittance. New bounded authority workflow is tested but no Production correction saved.",
+  "latest_running_release_read": {
+    "source_git_sha": "7baec633505234cc2f636da4ea0f3de7fdec97f0",
+    "release_id": "rg5-f54a8f07ea9cf43332e71d3ac45ff52d8c04aab2314715d1693ae0e0d9d35e5e",
+    "verified_identity_available": true,
+    "boot_started_at": "2026-12-30T16:40:18.355892+00:00",
+    "stored_finance_revision": 19103,
+    "stored_finance_as_of": "2026-12-30T16:05:08.975201+00:00",
+    "native_logical_state_verified": false,
+    "read_scope": "storage_manifest",
+    "balance_recalculated": false,
+    "acceptance": "none"
+  },
+  "prior_shared_release_hold": {
+    "observed_at": "2026-12-30T15:59:55.233215+00:00",
+    "official_status_exit_code": 0,
+    "active": true,
+    "actor": "stock-review-2668",
+    "source_git_sha": "7baec633505234cc2f636da4ea0f3de7fdec97f0",
+    "deployment_git_sha": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
+    "release_id": "rg5-f54a8f07ea9cf43332e71d3ac45ff52d8c04aab2314715d1693ae0e0d9d35e5e",
+    "prepared_at": "2026-12-30T15:03:11.757268+00:00",
+    "owner_lease_changed_by_this_task": false,
+    "other_chat_contacted": false,
+    "app_financial_or_source_write_during_this_hold": false
   }
 }
