@@ -186,10 +186,16 @@ def public_task(row):
         result["result"] = safe_result(row["result"])
     result = safe_result(result)
     task_id = row.get("task_id")
-    # Only the generated native lookup key is opaque; text in all other fields
-    # keeps the ordinary redaction contract, including copies of this key.
+    # Only the bound native lookup keys below are opaque; copies and text
+    # in all other fields keep the ordinary redaction contract.
     if isinstance(task_id, str) and re.fullmatch(r"[a-f0-9]{64}", task_id) and task_id == row.get("_id"):
         result["task_id"] = task_id
+        owner, observation_id = row.get("user_id"), row.get("source_observation_id")
+        if (type(task_id) is str and type(row.get("_id")) is str and type(owner) is str and owner
+                and type(row.get("status")) is str and row["status"] == "completed"
+                and type(observation_id) is str and re.fullmatch(r"[a-f0-9]{64}", observation_id)
+                and observation_id == key(owner, "task-observation:" + task_id)):
+            result["source_observation_id"] = observation_id
     if len(canonical(result).encode()) > 32768:
         raise ValueError("task_result_capacity")
     return result

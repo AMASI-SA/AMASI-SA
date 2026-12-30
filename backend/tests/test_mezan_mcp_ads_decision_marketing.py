@@ -849,3 +849,276 @@ async def test_r2_unresolved_empty_entity_bucket_does_not_zero_fill_financial_fa
     assert row["profit_after_advertising_sar"] is None
     assert row["spend_sar"] == 30 and row["platform_attribution"]["complete"] is True
     assert row["complete"] is False and row["profitability_status"] == "unknown"
+
+
+# Pure regression: synthetic saved catalogues; no DB client or provider calls.
+def _synthetic_budget_catalogue(count=501):
+    return [{"ad_account_id": "synthetic-snap-account", "entity_type": "campaign",
+             "external_id": "synthetic-campaign-" + str(i), "active": True,
+             "status": "ACTIVE", "updated_at": NOW,
+             "raw": {"daily_budget_micro": 1000000}} for i in range(count)]
+
+
+@pytest.mark.asyncio
+async def test_snap_budget_501_uses_existing_snapshot_read_budget():
+    from types import SimpleNamespace
+    from mezan_mcp.ads_decision_sources import DecisionDatabase
+    from mezan_mcp.ads_decision_marketing import _budget_observations, SNAP_ENTITIES
+    session = SimpleNamespace(in_transaction=True)
+    raw = SnapshotDB(session, mezan_snapchat_entity_facts_v2=_synthetic_budget_catalogue())
+    db = DecisionDatabase(raw, "owner", session=session)
+    result = await _budget_observations(db, "owner",
+        {("snapchat", "synthetic-snap-account"): account("snapchat_ads", "synthetic-snap-account")},
+        {}, NOW, SCOPES)
+    assert not any(gap["reason"] == "saved_budget_catalogue_capacity" for gap in result["gaps"])
+    assert db.evidence[SNAP_ENTITIES]["records_read"] == 501
+    assert len(result["items"]) == 100 and result["complete"] is False
+    assert all(item["configured_limit_only"] and item["authority_eligible"] is False for item in result["items"])
+    assert raw.closed == len(raw.sessions) == 1
+
+
+@pytest.mark.asyncio
+async def test_snap_budget_501_without_guard_keeps_original_capacity_refusal():
+    from mezan_mcp.ads_decision_marketing import _budget_observations
+    raw = DB(mezan_snapchat_entity_facts_v2=_synthetic_budget_catalogue())
+    result = await _budget_observations(raw, "owner",
+        {("snapchat", "synthetic-snap-account"): account("snapchat_ads", "synthetic-snap-account")},
+        {}, NOW, SCOPES)
+    assert any(gap["reason"] == "saved_budget_catalogue_capacity" and gap["source_limit"] == 500
+               and gap["observed_rows"] == 501 for gap in result["gaps"])
+    assert len(result["items"]) == 100 and result["complete"] is False
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("active", [None, False])
+async def test_snap_budget_guard_without_active_transaction_keeps_500(active):
+    from types import SimpleNamespace
+    from mezan_mcp.ads_decision_sources import DecisionDatabase
+    from mezan_mcp.ads_decision_marketing import _budget_observations
+    session = None if active is None else SimpleNamespace(in_transaction=active)
+    raw = SnapshotDB(session, mezan_snapchat_entity_facts_v2=_synthetic_budget_catalogue())
+    result = await _budget_observations(DecisionDatabase(raw, "owner", session=session), "owner",
+        {("snapchat", "synthetic-snap-account"): account("snapchat_ads", "synthetic-snap-account")},
+        {}, NOW, SCOPES)
+    assert any(g["reason"] == "saved_budget_catalogue_capacity" and g["source_limit"] == 500 for g in result["gaps"])
+    assert result["complete"] is False and raw.closed == 1
+
+
+@pytest.mark.asyncio
+async def test_snap_budget_extended_catalogue_preserves_missing_tail_metadata():
+    from types import SimpleNamespace
+    from mezan_mcp.ads_decision_sources import DecisionDatabase
+    from mezan_mcp.ads_decision_marketing import _budget_observations
+    rows = _synthetic_budget_catalogue(); rows[-1]["raw"] = {}
+    session = SimpleNamespace(in_transaction=True)
+    raw = SnapshotDB(session, mezan_snapchat_entity_facts_v2=rows)
+    result = await _budget_observations(DecisionDatabase(raw, "owner", session=session), "owner",
+        {("snapchat", "synthetic-snap-account"): account("snapchat_ads", "synthetic-snap-account")},
+        {}, NOW, SCOPES)
+    assert any(g["reason"] == "saved_native_budget_value_unproven" for g in result["gaps"])
+    assert result["complete"] is False and len(result["items"]) == 100
+
+
+@pytest.mark.asyncio
+async def test_snap_budget_existing_owner_account_active_hierarchy_filters_remain():
+    from types import SimpleNamespace
+    from mezan_mcp.ads_decision_sources import DecisionDatabase
+    from mezan_mcp.ads_decision_marketing import _budget_observations, SNAP_ENTITIES
+    rows = _synthetic_budget_catalogue()
+    rows += [{**rows[0], "user_id": "synthetic-other-owner"},
+             {**rows[0], "ad_account_id": "synthetic-other-account"},
+             {**rows[0], "entity_type": "ad"}, {**rows[0], "active": False}]
+    session = SimpleNamespace(in_transaction=True)
+    raw = SnapshotDB(session, mezan_snapchat_entity_facts_v2=rows)
+    db = DecisionDatabase(raw, "owner", session=session)
+    result = await _budget_observations(db, "owner",
+        {("snapchat", "synthetic-snap-account"): account("snapchat_ads", "synthetic-snap-account")},
+        {}, NOW, SCOPES)
+    assert db.evidence[SNAP_ENTITIES]["records_read"] == 501
+    query = raw.reads[0][1]
+    assert query["user_id"] == "owner" and query["active"] is True
+    assert query["entity_type"] == {"$in": ["campaign", "ad_squad"]}
+    assert not any(g["reason"] == "saved_budget_catalogue_capacity" for g in result["gaps"])
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("resource", ["rows", "bytes", "time"])
+async def test_snap_budget_extended_catalogue_never_resets_global_budget(resource, monkeypatch):
+    from types import SimpleNamespace
+    from fastapi import HTTPException
+    from mezan_mcp import ads_decision_sources as source
+    from mezan_mcp.ads_decision_marketing import _budget_observations
+    assert (source.MAX_ROWS, source.MAX_BYTES, source.MAX_SECONDS) == (20000, 16 * 1024 * 1024, 15)
+    clock = [100]
+    if resource == "time":
+        monkeypatch.setattr(source, "time", SimpleNamespace(monotonic=lambda: clock[0]))
+        original = SnapshotCursor.to_list
+        async def delayed(self, length):
+            rows = await original(self, length); clock[0] = 116; return rows
+        monkeypatch.setattr(SnapshotCursor, "to_list", delayed)
+    session = SimpleNamespace(in_transaction=True)
+    raw = SnapshotDB(session, mezan_snapchat_entity_facts_v2=_synthetic_budget_catalogue())
+    db = source.DecisionDatabase(raw, "owner", session=session)
+    if resource == "rows": db.consume("prior_saved_hour_read", [{} for _ in range(source.MAX_ROWS - 400)])
+    if resource == "bytes": db.consume("prior_saved_hour_read", [{"padding": "x" * (source.MAX_BYTES - 4096)}])
+    with pytest.raises(HTTPException) as caught:
+        await _budget_observations(db, "owner",
+            {("snapchat", "synthetic-snap-account"): account("snapchat_ads", "synthetic-snap-account")},
+            {}, NOW, SCOPES)
+    assert caught.value.status_code == 503
+    assert caught.value.detail["code"] == "finance_mcp_decision_" + ("read_timeout" if resource == "time" else "source_capacity")
+    assert raw.closed == 1
+
+
+@pytest.mark.asyncio
+async def test_snap_budget_extended_catalogue_does_not_certify_spend_or_other_accounts():
+    from types import SimpleNamespace
+    from mezan_mcp.ads_decision_sources import DecisionDatabase
+    session = SimpleNamespace(in_transaction=True)
+    raw = SnapshotDB(session,
+        mezan_integration_accounts_v2=[account("snapchat_ads", "synthetic-snap-account"), account("meta_ads", "synthetic-meta-account")],
+        mezan_snapchat_entity_facts_v2=_synthetic_budget_catalogue(),
+        mezan_meta_campaign_performance_daily_v2=[{"ad_account_id": "synthetic-meta-account",
+            "campaign_id": "synthetic-meta-campaign", "date": NOW.date().isoformat(),
+            "daily_budget_native": 1, "status": "ACTIVE", "observed_at": NOW}])
+    db = DecisionDatabase(raw, "owner", session=session)
+    result = await budget_monitor(db, "owner", PERIOD, scopes=SCOPES)
+    assert result["complete"] is False and result["unknown_is_zero"] is False
+    assert result["total_spend_sar"] is None and result["remaining_sar"] is None
+    assert result["automatic_spend_enforcement"] is False
+    parts = [part for platform in result["platforms"] for part in platform["accounts"]]
+    assert {p["account_id"] for p in parts} == {"synthetic-snap-account", "synthetic-meta-account"}
+    assert all(p["complete"] is False and p["spend_sar"] is None for p in parts)
+    assert db.evidence["mezan_meta_campaign_performance_daily_v2"]["records_read"] == 1
+    assert result["budgets"]["complete"] is False and len(result["budgets"]["items"]) == 100
+    assert "nested_and_lifetime_limits_not_added" in result["budgets"]["aggregation"]
+
+
+@pytest.mark.asyncio
+async def test_snap_budget_501_native_snapshot_via_public_caller(monkeypatch):
+    """Native501 regression; auth/release fixtures only, real public snapshot reader."""
+    uri = os.environ.get("GOOGLE_ADS_TEST_MONGO_URI")
+    if not uri:
+        pytest.skip("disposable exact-loopback Mongo replica set not configured")
+    import re
+    import hashlib
+    from urllib.parse import urlsplit
+    from threading import Lock
+    from types import SimpleNamespace
+    from bson import BSON
+    from motor.motor_asyncio import AsyncIOMotorClient
+    from pymongo.monitoring import CommandListener
+    from mezan_mcp import ads_decision_read, finance_read
+    from mezan_mcp.ads_decision_marketing import SNAP_ENTITIES
+
+    parsed = urlsplit(uri)
+    assert parsed.scheme == "mongodb" and parsed.hostname == "127.0.0.1"
+    assert parsed.username is None and parsed.password is None
+    assert parsed.port is not None and 0 < parsed.port <= 65535
+    assert parsed.netloc == "127.0.0.1:" + str(parsed.port)
+    assert parsed.path in {"", "/"}
+    name = "mezan_snap_budget_native501_" + uuid4().hex
+    assert re.fullmatch(r"mezan_snap_budget_native501_[a-f0-9]{32}", name)
+
+    class ReadWindow(CommandListener):
+        def __init__(self):
+            self.enabled = False
+            self.events, self.failed_names = [], []
+            self.overflow = False
+            self.lock = Lock()
+
+        def started(self, event):
+            if not self.enabled:
+                return
+            command = event.command
+            with self.lock:
+                if len(self.events) >= 2048:
+                    self.overflow = True
+                    return
+                record = {"name": event.command_name,
+                    "owned_database": event.database_name == name,
+                    "starts_snapshot": command.get("startTransaction") is True
+                        and (command.get("readConcern") or {}).get("level") == "snapshot",
+                    "in_transaction": command.get("autocommit") is False
+                        and "txnNumber" in command and "lsid" in command,
+                    "catalogue": command.get("find") == SNAP_ENTITIES}
+                if record["catalogue"]:
+                    record["filter"] = dict(command.get("filter") or {})
+                self.events.append(record)
+
+        def succeeded(self, event):
+            pass
+
+        def failed(self, event):
+            if self.enabled:
+                with self.lock:
+                    self.failed_names.append(event.command_name)
+
+    window = ReadWindow()
+    client, owned = None, False
+    try:
+        client = AsyncIOMotorClient(uri, serverSelectionTimeoutMS=3000,
+            connectTimeoutMS=3000, socketTimeoutMS=5000, event_listeners=[window])
+        raw = client[name]
+        assert await raw.list_collection_names() == []
+        owned = True
+        await raw.mezan_integration_accounts_v2.insert_one(
+            account("snapchat_ads", "synthetic-snap-account"))
+        stamp = datetime.now(timezone.utc)
+        rows = [{"user_id": "owner", **row, "updated_at": stamp}
+                for row in _synthetic_budget_catalogue()]
+        assert len(rows) == 501
+        await raw[SNAP_ENTITIES].insert_many(rows)
+        before = await raw[SNAP_ENTITIES].find({}).sort("external_id", 1).to_list(None)
+        before_digest = hashlib.sha256(b"".join(BSON.encode(row) for row in before)).hexdigest()
+        principal = SimpleNamespace(scopes=SCOPES)
+        release = {"source_git_sha": "a" * 40, "release_id": "rg5-" + "b" * 64,
+                   "protocol_version": 5}
+        async def fixture_authorize(db, actor, *, deadline=None):
+            assert db is raw and actor is principal
+            return "owner"
+        monkeypatch.setattr(finance_read, "authorize", fixture_authorize)
+        monkeypatch.setattr(finance_read, "release_identity", lambda: deepcopy(release))
+        window.enabled = True
+        try:
+            result = await ads_decision_read.invoke(
+                raw, "mezan_ads_budget_monitor", principal, {})
+        finally:
+            window.enabled = False
+
+        # On unchanged B this is the intended RED: local500 catalogue refusal.
+        assert not any(gap["reason"] == "saved_budget_catalogue_capacity"
+                       for gap in result["budgets"]["gaps"])
+        assert result["read_only"] is True and result["unknown_is_zero"] is False
+        assert result["automatic_spend_enforcement"] is False
+        assert result["complete"] is False and result["total_spend_sar"] is None
+        assert result["remaining_sar"] is None
+        assert len(result["budgets"]["items"]) == 100 and result["budgets"]["complete"] is False
+        assert all(item["configured_limit_only"] is True and item["authority_eligible"] is False
+                   for item in result["budgets"]["items"])
+        selected = [item for item in result["sources"] if item["source"] == SNAP_ENTITIES]
+        assert len(selected) == 1 and selected[0]["records_read"] == 501
+        assert not window.overflow and not window.failed_names
+        assert any(event["owned_database"] and event["starts_snapshot"]
+                   and event["in_transaction"] for event in window.events)
+        catalogue_reads = [event for event in window.events if event["catalogue"]]
+        assert catalogue_reads and all(event["owned_database"] and event["in_transaction"]
+                                       for event in catalogue_reads)
+        assert all(event["filter"] == {"user_id": "owner",
+            "ad_account_id": "synthetic-snap-account", "active": True,
+            "entity_type": {"$in": ["campaign", "ad_squad"]}} for event in catalogue_reads)
+        assert not any(event["name"] in {"insert", "update", "delete", "findAndModify",
+            "bulkWrite", "create", "createIndexes", "drop", "dropDatabase", "renameCollection"}
+                       for event in window.events)
+        after = await raw[SNAP_ENTITIES].find({}).sort("external_id", 1).to_list(None)
+        assert len(before) == len(after) == 501
+        assert hashlib.sha256(b"".join(BSON.encode(row) for row in after)).hexdigest() == before_digest
+    finally:
+        if client is not None:
+            try:
+                if owned:
+                    assert re.fullmatch(r"mezan_snap_budget_native501_[a-f0-9]{32}", name)
+                    await client.drop_database(name)
+                    assert await client[name].list_collection_names() == []
+            finally:
+                client.close()

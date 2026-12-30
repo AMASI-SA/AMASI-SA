@@ -2,6 +2,21 @@ name: AMASI AI management contracts
 
 on:
   workflow_dispatch:
+  push:
+    branches:
+      - codex/amasi-ai-current-native-ci-20261230
+    paths:
+      - .github/workflows/amasi-ai-management.yml
+      - backend/mezan_mcp/ads_decision_marketing.py
+      - backend/tests/test_mezan_mcp_ads_decision_marketing.py
+      - backend/mezan_ai_team_runtime.py
+      - backend/tests/test_mezan_mcp_ai_team.py
+      - backend/mezan_mcp/products_write.py
+      - backend/tests/test_mezan_mcp_products_write.py
+      - backend/integrations_control_center/ads_auto_sync_scheduler.py
+      - backend/tests/test_meta_dashboard_hourly_canonical_sync.py
+      - backend/tests/test_mezan_mcp_products_price_matrix.py
+      - backend/tests/r246_meta_expected_identities.json
   pull_request:
     paths:
       - backend/mezan_mcp/**
@@ -17,6 +32,9 @@ on:
       - backend/demand_read_jobs.py
       - backend/integrations_control_center/*management.py
       - backend/integrations_control_center/meta_management_readiness.py
+      - backend/integrations_control_center/ads_auto_sync_scheduler.py
+      - backend/tests/test_meta_dashboard_hourly_canonical_sync.py
+      - backend/tests/r246_meta_expected_identities.json
       - backend/tests/test_meta_management_readiness.py
       - backend/integrations_control_center/snapchat_campaign_publication.py
       - backend/campaign_ai_monitor_legacy.py
@@ -64,6 +82,30 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
+      - name: Verify literal current-source checkout and exact next-phase inputs
+        env:
+          EXPECTED_CI_SOURCE_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git rev-parse HEAD)" = "$EXPECTED_CI_SOURCE_SHA"
+          python - <<'PY'
+          import hashlib, json, sys
+          from pathlib import Path
+          if sys.flags.optimize:
+              raise RuntimeError("optimized interpreter cannot verify the exact candidate tests")
+          path = Path("backend/tests/r246_meta_expected_identities.json")
+          raw = path.read_bytes()
+          if hashlib.sha256(raw).hexdigest() != "e8450058d9dad437a8bdec6b44812a59d99f1000519f89ff869e8dd1b2c648e6":
+              raise RuntimeError("expected identity reference bytes changed")
+          reference = json.loads(raw)
+          expected = dict(reference["source_sha256"])
+          expected["backend/tests/test_mezan_mcp_products_price_matrix.py"] = reference["matrix_sha256"]
+          for name, digest in expected.items():
+              if hashlib.sha256(Path(name).read_bytes()).hexdigest() != digest:
+                  raise RuntimeError("exact reviewed input changed: " + name)
+          print(json.dumps({"exact_reviewed_inputs": len(expected), "legacy_overlay": False}))
+          PY
       - name: Install the existing native test dependencies
         run: >-
           python -m pip install fastapi==0.140.0 pydantic==2.13.4
@@ -148,6 +190,70 @@ jobs:
           python -m pytest --noconftest -q --junitxml=amasi-native-inventory.xml
           backend/tests/test_operational_balance_inventory_projection.py
           backend/tests/test_operational_salla_release.py
+      - name: Verify the existing product preview bridge and gateway regressions
+        shell: bash
+        run: |
+          set -e -o pipefail
+          python -m pytest --noconftest -q --junitxml=amasi-r6-products.xml \
+            backend/tests/test_mezan_mcp_products_write.py \
+            backend/tests/test_mezan_mcp_products_gateway_writes.py \
+            2>&1 | tee "$RUNNER_TEMP/amasi-r6-products.log"
+      - name: Observe the unchanged product price characterization matrix
+        shell: bash
+        run: |
+          set -e -o pipefail
+          python -m pytest --noconftest -q --junitxml=amasi-r6-price-matrix.xml \
+            --basetemp="$RUNNER_TEMP/amasi-r6-matrix" \
+            backend/tests/test_mezan_mcp_products_price_matrix.py \
+            2>&1 | tee "$RUNNER_TEMP/amasi-r6-price-matrix.log"
+      - name: Verify the exact Meta hourly status regressions from repository root
+        env:
+          PYTHONPATH: backend:backend/tests:.
+        shell: bash
+        run: |
+          set -e -o pipefail
+          python -m pytest --noconftest -q --junitxml=amasi-meta-hourly.xml \
+            backend/tests/test_meta_dashboard_hourly_canonical_sync.py \
+            2>&1 | tee "$RUNNER_TEMP/amasi-meta-hourly.log"
+      - name: Require exact selected identities and retain matrix invariants
+        run: |
+          python - <<'PY'
+          from collections import Counter
+          from pathlib import Path
+          import json, os, sys
+          import xml.etree.ElementTree as ET
+          if sys.flags.optimize:
+              raise RuntimeError("optimized interpreter cannot verify original XML identities")
+          reference = json.loads(Path("backend/tests/r246_meta_expected_identities.json").read_text())
+          observed = {}
+          for filename, modules in reference["cohorts"].items():
+              root = ET.parse(filename).getroot()
+              selected = [c for c in root.findall(".//testcase") if c.get("classname", "").rsplit(".", 1)[-1] in modules]
+              actual = Counter((c.get("classname", "").rsplit(".", 1)[-1], c.get("name")) for c in selected)
+              expected = Counter((module, name) for module, names in modules.items() for name in names)
+              if actual != expected:
+                  raise RuntimeError("missing/extra/duplicate selected identities in " + filename)
+              if any(c.find(tag) is not None for c in selected for tag in ("failure", "error", "skipped")):
+                  raise RuntimeError("selected identity did not pass in " + filename)
+              observed[filename] = {module: len(names) for module, names in modules.items()}
+          records = list((Path(os.environ["RUNNER_TEMP"]) / "amasi-r6-matrix").rglob("price-observation.json"))
+          if len(records) != 17:
+              raise RuntimeError("missing or duplicate original matrix observations")
+          labels = []
+          for path in records:
+              row = json.loads(path.read_text())
+              if row.get("provider_mutations") != 0 or row.get("catalogue_unchanged") is not True:
+                  raise RuntimeError("matrix provider/catalogue invariant failed")
+              labels.append(row.get("case"))
+          if Counter(labels) != Counter(reference["matrix_labels"]):
+              raise RuntimeError("matrix labels changed")
+          result = {"selected_identities": observed, "R2_native4_pass_once": len(reference["R2_native4_names"]),
+                    "R4_required_Mongo61_pass_once": len(reference["R4_Mongo_required61"]),
+                    "matrix_observations": len(records), "global_test_total": None,
+                    "scope": "Current selected XML only; not historical phase/guard/provider/release acceptance"}
+          Path("amasi-r246-meta-identity-proof.json").write_text(json.dumps(result, indent=2) + "\n")
+          print(json.dumps(result))
+          PY
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -157,6 +263,15 @@ jobs:
             amasi-fee-contracts.xml
             amasi-owner-navigation.xml
             amasi-native-inventory.xml
+            amasi-r6-products.xml
+            amasi-r6-price-matrix.xml
+            amasi-meta-hourly.xml
+            amasi-r246-meta-identity-proof.json
+            ${{ runner.temp }}/amasi-r6-products.log
+            ${{ runner.temp }}/amasi-r6-price-matrix.log
+            ${{ runner.temp }}/amasi-meta-hourly.log
+            ${{ runner.temp }}/amasi-r6-matrix/**/price-observation.json
+          if-no-files-found: error
       - name: Stop the disposable test replica
         if: always()
         run: docker stop --time 10 amasi-ai-mongo

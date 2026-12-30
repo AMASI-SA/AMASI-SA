@@ -253,6 +253,15 @@ async def preview(db, actor_user, arguments):
             if action == "update":
                 changes = values["changes"]
                 regular = _money(changes.get("price", raw.get("regular_price", raw.get("price"))))
+                if regular is None and "price" not in changes:
+                    from .products_provider import _number
+                    from product_control_center_routes import _price_snapshot
+                    # Qualify new fallback evidence before reusing native selection.
+                    # Existing accepted paths and sale-price parsing stay unchanged.
+                    fallback = _number(raw.get("price"))
+                    if fallback is not None and _price_snapshot(raw)["price"] == fallback:
+                        _hash(before)
+                        regular = fallback
                 sale = _money(changes.get("sale_price", raw.get("sale_price")))
                 if ("sale_price" in changes or "price" in changes) and sale not in (None, 0):
                     if regular is None or sale >= regular:
