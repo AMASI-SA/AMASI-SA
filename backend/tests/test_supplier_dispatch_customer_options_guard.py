@@ -101,3 +101,39 @@ async def test_supplier_pdf_prints_all_saved_fields_in_salla_order_without_ellip
         assert "…" not in printed and "..." not in printed
         assert len(page.get_images(full=True)) >= 1
         assert max(block[3] for block in page.get_text("blocks")) < page.rect.height / 3
+
+
+@pytest.mark.asyncio
+async def test_reprint_nine_pieces_uses_frozen_options_without_reassignment(monkeypatch):
+    from copy import deepcopy
+    import supplier_dispatch_pdf as supplier_pdf
+
+    source = _source()
+    source.update(size="old", color="old", customer_name="old", note="old",
+                  product_options={"النوع": "old"})
+    source["file_spec_fields"].append({"name": "النوع", "value": "custom"})
+    pieces = [dict(_piece(), piece_id=f"piece-{i}", batch_id="batch",
+                   unit_index=i) for i in range(1, 10)]
+    from preparation_pdf_unit_card_expansion import split_quantity_card_note
+    rows = [dict(source, unit_index=i, unit_indices=[i], source_line_quantity=9,
+                 note="دام عزك | " + split_quantity_card_note(9, i))
+            for i in range(1, 10)]
+    batch = {"user_id": "merchant", "id": "batch", "lines": rows}
+    dispatch = {"piece_ids": [p["piece_id"] for p in pieces]}
+    original = deepcopy((batch, pieces, dispatch))
+    db = {PIECES: MagicMock(), BATCHES: MagicMock()}
+    db[PIECES].find.return_value.to_list = AsyncMock(return_value=pieces)
+    db[BATCHES].find.return_value.to_list = AsyncMock(return_value=[batch])
+    render = MagicMock(return_value=b"pdf")
+    monkeypatch.setattr(supplier_pdf, "generate_amasi_product_file_pdf", render)
+    await build_supplier_dispatch_pdf(db, user_id="merchant", dispatch=dispatch)
+    lines = render.call_args.args[0]
+    assert len(lines) == len({line.barcode_payload for line in lines}) == 9
+    for i, line in enumerate(lines, 1):
+        assert line.preparation_note == split_quantity_card_note(9, i)
+        assert (line.size, line.color, line.customer_name, line.note) == (
+            "42", "أخضر", "محمد", "دام عزك")
+        assert line.product_options["النوع"] == "custom"
+    assert original == (batch, pieces, dispatch)
+    for collection in db.values():
+        assert all(call[0] == "find" for call in collection.method_calls)
