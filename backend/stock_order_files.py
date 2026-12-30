@@ -208,6 +208,62 @@ def _confirmed_paid_assembly(workflow, order):
     return bool(confirmed) and confirmed == units(workflow)
 
 
+_STOCK_REVIEW_MESSAGES = {
+    "source_missing": "تعذّر العثور على بيانات الطلب في ميزان.",
+    "order_inactive": "الطلب غير نشط. راجع حالته في سلة.",
+    "address_incomplete": "عنوان التوصيل غير مكتمل.",
+    "payment_ineligible": "حالة الدفع لا تسمح بالتجهيز.",
+    "shipping_claimed": "الطلب مرتبط بدفعة شحن.",
+    "source_changed": "تغيّرت بيانات الطلب بعد حجز المخزون. راجع المنتجات والخيارات والشحن قبل المتابعة.",
+    "status_ineligible": "حالة الطلب الحالية لا تسمح بالتجهيز.",
+    "stage_changed": "تغيّرت مرحلة التجهيز. حدّث قائمة الطلبات.",
+    "manual_review_required": "طريقة الدفع تتطلب مراجعة يدوية.",
+    "intake_mismatch": "بيانات القطع أو المبلغ المتبقي لا تطابق ملف التجهيز.",
+}
+
+
+def _paid_source_equivalent(source, workflow, order, *, assembled, reading_pdf):
+    """Prove an additive alias or a missing verified address against the original hash."""
+    from order_review_completion import source_fingerprint
+
+    if not workflow.get("stock_auto") or not workflow.get("paid_stock_intake") or manual_payment(order):
+        return False
+    if workflow.get("stage") == "ready_to_ship":
+        if assembled or reading_pdf or workflow.get("stock_file") or workflow.get("salla_status_sync_state"):
+            return False
+    elif (workflow.get("stage") != "in_progress" or not (assembled or reading_pdf)
+          or workflow.get("salla_status_sync_state") != "sent"
+          or not _confirmed_paid_assembly(workflow, order)):
+        return False
+    carrier = workflow.get("stock_carrier")
+    if not carrier or carrier != order.shipping.company or source.get("shipping_company") != carrier:
+        return False
+    raw = (source.get("raw_by_source") or {}).get("salla_direct") or {}
+    if not raw.get("items") or raw.get("address_incomplete"):
+        return False
+    shipping = raw.get("shipping", {})
+    if not isinstance(shipping, dict):
+        return False
+
+    def matches(candidate):
+        restored = {"raw_by_source": {"salla_direct": {**raw, "shipping": candidate}}}
+        return source_fingerprint(restored) == workflow["stock_source"]
+
+    company = shipping.get("company")
+    name = company.get("name") if isinstance(company, dict) else company
+    if name == carrier and shipping.get("company_name") == carrier:
+        if matches({k: v for k, v in shipping.items() if k != "company_name"}):
+            return True
+    # Absence only. Explicit nulls, replacements and conflicting addresses must fail.
+    address = source.get("shipping_address_raw")
+    if ("address" in shipping or "shipping_address" in raw
+            or not source.get("salla_address_verified_at")
+            or source.get("shipping_address_found") is not True
+            or not isinstance(address, dict) or not address):
+        return False
+    return matches({**shipping, "address": address})
+
+
 async def verify(db, workflow, order, *, assembled=False, reading_pdf=False):
     from order_review_completion import source_fingerprint
     from review_local_policy import (
@@ -217,7 +273,10 @@ async def verify(db, workflow, order, *, assembled=False, reading_pdf=False):
     owner, number = workflow["user_id"], workflow["order_number"]
     source = await db.unified_orders.find_one({"user_id": owner, "order_number": number})
     def reject(reason):
-        conflict("stock_pdf_" + reason if reading_pdf else "stock_review_required")
+        if reading_pdf:
+            conflict("stock_pdf_" + reason)
+        raise HTTPException(409, detail={"code": "stock_review_required", "reason": reason,
+                                         "message": _STOCK_REVIEW_MESSAGES[reason]})
 
     if not source:
         reject("source_missing")
@@ -231,7 +290,8 @@ async def verify(db, workflow, order, *, assembled=False, reading_pdf=False):
         reject("shipping_claimed")
     if (source_fingerprint(source) != workflow["stock_source"]
             and not ((reading_pdf or (assembled and _confirmed_paid_assembly(workflow, order)))
-                     and _same_carrier_reprint(source, workflow))):
+                     and _same_carrier_reprint(source, workflow))
+            and not _paid_source_equivalent(source, workflow, order, assembled=assembled, reading_pdf=reading_pdf)):
         reject("source_changed")
     require_gift_address(source)
     if not execution_status_allowed(order.status, getattr(order, "status_native", None)):
@@ -414,6 +474,29 @@ def mount(router, db, current_user):
             counts[bucket] += 1
         return {"items": rows, "routing_enabled": enabled(), "total": counts[state], "waiting_count": counts["waiting"],
                 "working_count": counts["working"]}
+
+    @router.get("/stock-files/check/{order_number}")
+    async def stock_check(order_number: str, response: Response, scope: Literal["full", "mixed"],
+                          user: dict = Depends(current_user)):
+        """Check current stock evidence only. No allocation, file generation or dispatch."""
+        response.headers["Cache-Control"] = "no-store"
+        ctx = await access(db, user, scope)
+        owner = ctx["merchant_id"]
+        w = await db[WORKFLOWS].find_one({"user_id": owner, "order_number": order_number,
+                                         "stock_route": scope})
+        if not w or not visible(ctx, w):
+            raise HTTPException(404)
+        order = await get_order(MongoOrderRepository(db), user_id=owner, order_number=order_number)
+        phase = "assembly" if w.get("stock_file") else "upload"
+        try:
+            await verify(db, w, order, assembled=phase == "assembly")
+        except HTTPException as exc:
+            detail = exc.detail
+            if exc.status_code != 409 or not isinstance(detail, dict) or detail.get("code") != "stock_review_required":
+                raise
+            return {"phase": phase, "stock_check_passed": False, "reason": detail["reason"],
+                    "message": detail["message"]}
+        return {"phase": phase, "stock_check_passed": True}
 
     @router.post("/stock-files")
     async def upload(payload: Upload, user: dict=Depends(current_user)):
