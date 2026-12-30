@@ -409,3 +409,161 @@ git() {{
     assert result.returncode == exit_code, result.stdout + result.stderr
     output = output_file.read_text() if output_file.exists() else ""
     assert output == (f"run_tests={run_tests}\n" if run_tests else "")
+
+
+ADS_INTELLIGENCE_PATHS = (
+    ".github/workflows/amasi-ai-management.yml",
+    ".github/workflows/snapchat-settings-management-v2.yml",
+    "backend/integrations_control_center/snapchat_decision_outcomes.py",
+    "backend/mezan_mcp/ads_decision_marketing.py",
+    "backend/mezan_mcp/ads_decision_sources.py",
+    "backend/mezan_mcp/snapchat_reporting.py",
+    "backend/tests/test_amasi_ai_scope_profile.py",
+    "backend/tests/test_mezan_mcp_ads_identity_integrity.py",
+    "backend/tests/test_mezan_mcp_ads_order_identity_batches.py",
+    "backend/tests/test_mezan_mcp_ads_shared_precision.py",
+    "backend/tests/test_mezan_mcp_snapchat_reporting_scope.py",
+    "backend/tests/test_snapchat_decision_outcomes_v1.py",
+    "docs/operations/AMASI-ADS-INTELLIGENCE-20261230/NATIVE-VERIFICATION.zip",
+    "docs/operations/AMASI-ADS-INTELLIGENCE-20261230/STATUS.md",
+    "scripts/amasi_ai_scope_profile.py",
+)
+
+
+def ads_intelligence_env():
+    return {
+        "GITHUB_REPOSITORY": "AMASI-SA/AMASI-SA",
+        "PULL_REQUEST_HEAD_REPOSITORY": "AMASI-SA/AMASI-SA",
+        "PULL_REQUEST_BASE_REPOSITORY": "AMASI-SA/AMASI-SA",
+        "PULL_REQUEST_HEAD_REF": "codex/amasi-ads-intelligence-20261230",
+        "PULL_REQUEST_BASE_REF": "hotfix/prod-snap-meta-final",
+        "GITHUB_EVENT_NAME": "pull_request",
+    }
+
+
+def test_ads_intelligence_profile_accepts_only_its_fifteen_literal_paths():
+    profile = load_profile()
+    assert profile.select_profile(ads_intelligence_env()) == "amasi-ads-intelligence-20261230"
+    assert profile.ADS_INTELLIGENCE_EVENT_METADATA == ads_intelligence_env()
+    assert profile.ADS_INTELLIGENCE_APPROVED_PATHS == frozenset(ADS_INTELLIGENCE_PATHS)
+    assert len(profile.ADS_INTELLIGENCE_APPROVED_PATHS) == 15
+    assert profile.validate_ads_intelligence_paths(ADS_INTELLIGENCE_PATHS, ads_intelligence_env()) == ADS_INTELLIGENCE_PATHS
+    for env in (task_env(), purchase_env(), {}):
+        with pytest.raises(profile.ScopeProfileError, match="exact approved"):
+            profile.validate_ads_intelligence_paths(ADS_INTELLIGENCE_PATHS, env)
+    for validator in (profile.validate_extra_paths, profile.validate_purchase_paths):
+        with pytest.raises(profile.ScopeProfileError, match="exact approved"):
+            validator(ADS_INTELLIGENCE_PATHS, ads_intelligence_env())
+
+
+@pytest.mark.parametrize("changed_key,value", [
+    ("GITHUB_REPOSITORY", "fork/AMASI-SA"),
+    ("PULL_REQUEST_HEAD_REPOSITORY", "fork/AMASI-SA"),
+    ("PULL_REQUEST_BASE_REPOSITORY", "fork/AMASI-SA"),
+    ("PULL_REQUEST_HEAD_REF", "codex/amasi-ads-intelligence-20261230-extra"),
+    ("PULL_REQUEST_HEAD_REF", "codex/amasi-ads-intelligence-2026123"),
+    ("PULL_REQUEST_HEAD_REF", "codex/other-task"),
+    ("PULL_REQUEST_BASE_REF", "main"),
+    ("PULL_REQUEST_BASE_REF", "hotfix/prod-snap-meta-final-extra"),
+    ("GITHUB_EVENT_NAME", "workflow_dispatch"),
+    ("GITHUB_EVENT_NAME", "pull_request_target"),
+])
+def test_ads_intelligence_profile_rejects_wrong_event_metadata(changed_key, value):
+    profile = load_profile()
+    env = dict(ads_intelligence_env(), **{changed_key: value})
+    assert profile.select_profile(env) == "legacy"
+    with pytest.raises(profile.ScopeProfileError, match="exact approved"):
+        profile.validate_ads_intelligence_paths(ADS_INTELLIGENCE_PATHS, env)
+
+
+@pytest.mark.parametrize("missing", list(ads_intelligence_env()))
+def test_ads_intelligence_profile_requires_every_metadata_field(missing):
+    profile = load_profile()
+    env = ads_intelligence_env()
+    env.pop(missing)
+    assert profile.select_profile(env) == "legacy"
+    with pytest.raises(profile.ScopeProfileError, match="exact approved"):
+        profile.validate_ads_intelligence_paths(ADS_INTELLIGENCE_PATHS, env)
+
+
+@pytest.mark.parametrize("path", [
+    "backend/mezan_mcp/gateway.py",  # Legacy ownership is not a grant here.
+    "backend/mezan_mcp/ai_ads_authority.py",  # Original AMASI scope is separate.
+    "backend/background_worker_runner.py",
+    "backend/campaign_ai_monitor.py",
+    "backend/integrations_control_center/snapchat_campaign_publication.py",
+    "backend/integrations_control_center/meta_campaign_management.py",
+    "backend/integrations_control_center/tiktok_campaign_management.py",
+    "backend/orders_db.py",
+    "backend/integrations/qoyod/api_client.py",
+    "backend/requirements.txt",
+    "scripts/production_release_guard.py",
+    "release/release-intent-v5.json",
+    ".github/workflows/security-gate.yml",
+    "backend/mezan_mcp/ads_decision_profit.py",
+    "backend/tests/test_mezan_mcp_ads_identity_integrity_extra.py",
+    "docs/operations/AMASI-ADS-INTELLIGENCE-20261230/extra.md",
+    "docs/operations/AMASI-ADS-INTELLIGENCE-20261230/NATIVE-VERIFICATION-extra.zip",
+    "docs/operations/AMASI-ADS-INTELLIGENCE-20261230/NATIVE-VERIFICATION.json",
+    "backend/mezan_mcp/*",
+    "./backend/mezan_mcp/ads_decision_marketing.py",
+    "backend/mezan_mcp/../mezan_mcp/ads_decision_marketing.py",
+    "backend//mezan_mcp/ads_decision_marketing.py",
+    "backend\\mezan_mcp\\ads_decision_marketing.py",
+    "/backend/mezan_mcp/ads_decision_marketing.py",
+    "backend/mezan_mcp/ads_decision_marketing.py\n::notice::injected",
+    "backend/mezan_mcp/ads_decision_marketing.py\r",
+    "backend/mezan_mcp/ads_decision_marketing.py\x00",
+])
+def test_ads_intelligence_profile_does_not_union_other_profiles_or_adjacent_paths(path):
+    profile = load_profile()
+    with pytest.raises(profile.ScopeProfileError):
+        profile.validate_ads_intelligence_paths([ADS_INTELLIGENCE_PATHS[0], path], ads_intelligence_env())
+
+
+@pytest.mark.parametrize("paths", [[], [ADS_INTELLIGENCE_PATHS[0]] * 2, [None], [1]])
+def test_ads_intelligence_profile_rejects_empty_duplicate_or_nonliteral_paths(paths):
+    profile = load_profile()
+    with pytest.raises(profile.ScopeProfileError):
+        profile.validate_ads_intelligence_paths(paths, ads_intelligence_env())
+
+
+def test_ads_intelligence_cli_checks_nul_paths_and_exact_event(tmp_path):
+    paths = tmp_path / "changed.nul"
+    paths.write_bytes(b"".join(path.encode() + b"\0" for path in ADS_INTELLIGENCE_PATHS))
+    env = dict(os.environ, **ads_intelligence_env())
+    command = [sys.executable, str(SCRIPT), "check-ads-intelligence-paths", "--paths-nul", str(paths)]
+    result = subprocess.run(command, env=env, capture_output=True, text=True)
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert json.loads(result.stdout) == {"ok": True, "profile": "amasi-ads-intelligence-20261230", "validated_paths": 15}
+    for raw in (b"no-terminator", b"\0", b"path\0\0", b"\xff\0",
+                b"unreviewed\n::notice::injected\0", b"backend/mezan_mcp/gateway.py\0"):
+        paths.write_bytes(raw)
+        result = subprocess.run(command, env=env, capture_output=True, text=True)
+        assert result.returncode == 1
+        assert json.loads(result.stdout)["ok"] is False
+        assert "\n::notice::" not in result.stdout + result.stderr
+    paths.write_bytes(b"".join(path.encode() + b"\0" for path in ADS_INTELLIGENCE_PATHS))
+    env["GITHUB_EVENT_NAME"] = "workflow_dispatch"
+    result = subprocess.run(command, env=env, capture_output=True, text=True)
+    assert result.returncode == 1
+
+
+@pytest.mark.parametrize("changed,metadata,exit_code,run_tests", [
+    (list(ADS_INTELLIGENCE_PATHS), ads_intelligence_env(), 0, "true"),
+    (["backend/mezan_mcp/ads_decision_sources.py"], ads_intelligence_env(), 0, "true"),
+    (["docs/operations/AMASI-ADS-INTELLIGENCE-20261230/STATUS.md"], ads_intelligence_env(), 0, "true"),
+    (["backend/mezan_mcp/gateway.py"], ads_intelligence_env(), 1, None),
+    (["backend/mezan_mcp/snapchat_reporting.py", "backend/mezan_mcp/gateway.py"], ads_intelligence_env(), 1, None),
+    (["backend/mezan_mcp/snapchat_reporting.py", "backend/mezan_mcp/ai_ads_authority.py"], ads_intelligence_env(), 1, None),
+    (["backend/mezan_mcp/snapchat_reporting.py", "scripts/production_release_guard.py"], ads_intelligence_env(), 1, None),
+    (list(ADS_INTELLIGENCE_PATHS), dict(ads_intelligence_env(), PULL_REQUEST_HEAD_REPOSITORY="fork/AMASI-SA"), 1, None),
+    (list(ADS_INTELLIGENCE_PATHS), dict(ads_intelligence_env(), GITHUB_EVENT_NAME="workflow_dispatch"), 1, None),
+    (list(ADS_INTELLIGENCE_PATHS), dict(ads_intelligence_env(), PULL_REQUEST_HEAD_REF="codex/amasi-ads-intelligence-20261230-extra"), 1, None),
+])
+def test_ads_intelligence_workflow_checks_its_complete_pr_before_legacy_scope(
+    tmp_path, changed, metadata, exit_code, run_tests,
+):
+    test_actual_workflow_shell_keeps_legacy_behavior_and_checks_whole_task_pr(
+        tmp_path, changed, metadata, exit_code, run_tests,
+    )

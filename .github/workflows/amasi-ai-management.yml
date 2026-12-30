@@ -106,6 +106,7 @@ jobs:
           backend/tests/test_meta_management_readiness.py
           backend/tests/test_mezan_mcp_ads_decision_marketing.py
           backend/tests/test_mezan_mcp_ads_identity_integrity.py
+          backend/tests/test_mezan_mcp_ads_order_identity_batches.py
           backend/tests/test_mezan_mcp_ads_shared_precision.py
           backend/tests/test_mezan_mcp_snapchat_reporting_scope.py
           backend/tests/test_snapchat_decision_outcomes_v1.py

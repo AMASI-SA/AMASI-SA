@@ -2,7 +2,7 @@
 
 Task: delegated advertising intelligence work for [project #2563](https://github.com/AMASI-SA/AMASI-SA/issues/2563).
 
-State: **WIP CHECKPOINT — GitHub commit/push/Draft PR authorized; native Mongo verification in progress. Not a release candidate.**
+State: **WIP — Draft PR #2679 saved; original 177 Mongo cases passed. Integrated follow-up verification in progress. Not a release candidate.**
 
 - Repository: `AMASI-SA/AMASI-SA`.
 - Branch: `codex/amasi-ads-intelligence-20261230`.
@@ -11,6 +11,19 @@ State: **WIP CHECKPOINT — GitHub commit/push/Draft PR authorized; native Mongo
 - Worktree: `C:/Users/amasi/.codex/worktrees/amasi-ads-intelligence-20261230/AMASI-SA`.
 - Production changed by this task: **no**. No merge, release intent, lease, deployment, worker activation, provider call, campaign change or financial write was performed. On 2026-12-30 the user explicitly authorized committing/pushing this dedicated branch, opening a Draft PR, linking it to #2563 and preserving further in-scope milestones without another approval.
 - Integration and publication belong to the main conversation. Preserve the user's unrelated original checkout.
+- First remote source checkpoint: `d605486a530b6b86775ec1aef4236e9adee3cbcb`, [Draft PR #2679](https://github.com/AMASI-SA/AMASI-SA/pull/2679), [project handoff](https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8230952027).
+
+## Native Mongo follow-up (2026-12-30)
+
+The exact **177 previously skipped identities now passed with zero failures, errors or skips** on a detached, tracked-clean checkout of source `d605486a530b6b86775ec1aef4236e9adee3cbcb`. The identity verifier found exactly 177 unique original identities, with no missing or duplicate case. Original JUnit: SHA256 `8ae5ba924822dd9902968fdd5de4b51b44f79afd0e8cbcea1b70232c627ad0c5`.
+
+The owned disposable MongoDB 8.0.12 single-member replica set uses a separate task directory and loopback listener, cache 0.25 GiB and oplog 64 MiB. No existing server or real data was used. The test-run audit allowed only the owned Mongo port and stdlib loopback IPC, blocked environment-file loading and external network/subprocess attempts, recorded zero denied attempts, and confirmed the test source remained tracked-clean. Test runner/fixture versions remain the local versions declared below; this is distinct from Linux CI.
+
+A separate follow-up found canonical order IDs could repeat under different source order numbers across batches of 100. A bounded request-wide identity set now rejects this with the existing 409 conflict contract before duplicate costs/revenue can reach aggregates. Five source tests plus two native public MCP tests passed; the 101-order positive control preserves distinct saved text IDs and leaves unproven product cost, profit and CPA null. The first native assertion used a nested error shape instead of the existing MCP string error contract; that test-only correction and the first failure are retained. No public response shape was changed.
+
+The original branch CI scope guard refused the first checkpoint because this dedicated branch had no approved profile. A separate exact branch/repository/base/event profile is being added with a complete-PR literal path list, preserving legacy/task grants and all original suites. Negative cases deny adjacent writers, authority, release and unapproved sibling paths. No broad directory grant or gate waiver is used. The final evidence ZIP is a single explicitly named data-only scope entry.
+
+All source and verification milestones will be pushed under the existing authorization. Current work does not grant Main integration or publication authority. Full combined-source verification and final native fixture cleanup are pending at this checkpoint; do not transfer the initial 177 result to modified source without the fresh combined run.
 
 ## Review existing work first
 
