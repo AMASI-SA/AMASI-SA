@@ -248,14 +248,16 @@
     "status_document": "docs/operations/COURIER-MONTH-SOURCE-20261230/STATUS.json",
     "branch": "codex/courier-source-evidence-20261230",
     "base_sha": "967ef4556c1cfc1b4679737323a41551076267a4",
-    "state": "WIP: owner-authorized31service and2cash source authorities saved once and independently read back. Normal reconciliation and monthly/PDF/account acceptance remain OPEN. Narrow read-only preview fix PR2670 awaits exact-head CI/publication.",
+    "state": "WIP_SAVED_AUTHORITIES_VISIBLE_IN_CANONICAL_REPORT_NATIVE_SOURCE_AND_MONTHLY_ACCEPTANCE_OPEN",
     "prior_authoritative_metadata": "baeeeffe27810a8928354423c5a88f8c3290e4cb",
     "production_changed": true,
     "financial_writes": true,
     "other_chat_coordination": false,
-    "next_safe_action": "Read/reconcile saved sources and exact remaining blockers; do not repeat the save. Source candidate8b9/PR2670 remains unchanged; operations evidence continues on this separate branch.",
+    "next_safe_action": "Finish integrated80-case check and exact-head CI; read the bounded executor-correction preview without submitting a financial action. Inspect the three remaining native fee sources and unassigned completed-event evidence. Do not repeat saved authorities or infer complete monthly/cross-app acceptance.",
     "source_candidate_branch": "codex/courier-fee-preview-clean-20261230",
-    "source_candidate_sha": "8b9a60f1188f9edad85c9eb41539528581223f1b",
-    "production_source_code_changed": false
+    "source_candidate_sha": "f6ef114ec3a503831ab4e6b6fb237656037a98c9",
+    "production_source_code_changed": false,
+    "canonical_saved_authorities_visible": true,
+    "monthly_and_cross_app_financial_acceptance": "OPEN"
   }
 }
