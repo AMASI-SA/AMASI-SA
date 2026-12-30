@@ -1,5 +1,24 @@
 # Qoyod prelookup recovery — operational handoff
 
+## ONE new manual canary RUNNING — do not refresh or publish
+
+After the successful original three-probe verification and fresh inactive,
+the owner-authorized one-order interrupted/prepaid review group was admitted
+ONCE at2026-12-30T14:40:45.248UTC and started14:40:46.209UTC. Native UI confirmed
+saved1/1; the owner-bound job read confirms operation review_reference/running.
+Private job/order identifiers are in the task ledger, not this public record.
+Reference progress increased307 to308:272 HISTORICAL succeeded,35 HISTORICAL
+needs_review and1 NEW running. No new financial completion is claimed yet.
+
+No new full reconciliation refresh has been started. The current generation
+must remain unchanged while this job is pending/running; DO NOT refresh,
+change /app or publish during this admitted financial operation. Original
+deployment lease remains inactive; no artificial lease was created. Follow
+the existing saved job only, never resubmit on uncertainty. Require actual
+saved invoice AND payment IDs and succeeded lock before declaring success.
+Record terminal result and close this job window before any next generation.
+Canonical active-window notice: #2563 comment8224383633.
+
 ## Publication verified; owner requests one manual canary now
 
 ORIGINAL #2667 verify finished exit0: verified=true, checks3, protocol5, exact
