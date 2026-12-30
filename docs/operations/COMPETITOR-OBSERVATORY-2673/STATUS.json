@@ -1,0 +1,20 @@
+{
+  "task_id": "2673",
+  "scope": "Competitor observatory phases 1 and 2",
+  "repository": "AMASI-SA/AMASI-SA",
+  "branch": "codex/competitor-observatory-2673",
+  "base_sha": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
+  "previous_checkpoint_sha": "3ad885bc9a175232449395a5c51883f53f29db01",
+  "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2674",
+  "state": "implementation_in_progress_draft",
+  "completed": ["Independent worktree and branch", "Issue start record and Draft PR", "Public change contract", "Independent browser permission boundary"],
+  "verification": ["Fresh fetch of production base; initial checkpoint pushed successfully", "Application tests pending implementation"],
+  "remaining": ["Collectors and private source validation", "Persistence, comparisons, scheduling and archive", "Arabic responsive UI", "HTTP routes, worker and Arabic exports", "Integrated tests, mobile evidence and supervising review"],
+  "private_evidence": "External only; no live source identity or captured data committed",
+  "ci": "pending",
+  "merge": "not authorized",
+  "deployment": "not authorized",
+  "release_guard": "not run; no production action",
+  "production_changed": false,
+  "next_safe_action": "Integrate isolated components, run synthetic tests, update review checkpoints"
+}
