@@ -19,6 +19,7 @@ on:
       - backend/integrations_control_center/meta_management_readiness.py
       - backend/tests/test_meta_management_readiness.py
       - backend/integrations_control_center/snapchat_campaign_publication.py
+      - backend/integrations_control_center/snapchat_decision_outcomes.py
       - backend/campaign_ai_monitor_legacy.py
       - backend/integrations_control_center/ads_platform_hourly.py
       - backend/integrations_control_center/dashboard_ads_platform_refresh.py
@@ -26,6 +27,7 @@ on:
       - backend/tests/test_mezan_mcp_*.py
       - backend/tests/test_mezan_ai_*.py
       - backend/tests/test_snapchat_native_budget_observations.py
+      - backend/tests/test_snapchat_decision_outcomes_v1.py
       - backend/tests/test_native_ads_hourly_evidence.py
       - backend/tests/test_mezan_product_profitability_catalogue_json.py
       - backend/tests/test_mezan_budget_catalogue_capacity.py
@@ -103,6 +105,10 @@ jobs:
           backend/tests/test_snapchat_native_budget_observations.py
           backend/tests/test_meta_management_readiness.py
           backend/tests/test_mezan_mcp_ads_decision_marketing.py
+          backend/tests/test_mezan_mcp_ads_identity_integrity.py
+          backend/tests/test_mezan_mcp_ads_shared_precision.py
+          backend/tests/test_mezan_mcp_snapchat_reporting_scope.py
+          backend/tests/test_snapchat_decision_outcomes_v1.py
           backend/tests/test_native_ads_hourly_evidence.py
           backend/tests/test_mezan_product_profitability_catalogue_json.py
           backend/tests/test_mezan_budget_catalogue_capacity.py

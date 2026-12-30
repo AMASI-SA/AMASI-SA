@@ -1,0 +1,73 @@
+# AMASI AI Management — advertising intelligence review
+
+Task: delegated advertising intelligence work for [project #2563](https://github.com/AMASI-SA/AMASI-SA/issues/2563).
+
+State: **WIP CHECKPOINT — GitHub commit/push/Draft PR authorized; native Mongo verification in progress. Not a release candidate.**
+
+- Repository: `AMASI-SA/AMASI-SA`.
+- Branch: `codex/amasi-ads-intelligence-20261230`.
+- Exact development base: `84ca1ddebde82cb04aa2b4f11d9303d18f052953`.
+- A later read-only `ls-remote` observed production at `b3a5442b1bd5c7b1804ec22ac197799713f613d9`. These changes were not rebased/integrated onto it; that reconciliation belongs to the main conversation.
+- Worktree: `C:/Users/amasi/.codex/worktrees/amasi-ads-intelligence-20261230/AMASI-SA`.
+- Production changed by this task: **no**. No merge, release intent, lease, deployment, worker activation, provider call, campaign change or financial write was performed. On 2026-12-30 the user explicitly authorized committing/pushing this dedicated branch, opening a Draft PR, linking it to #2563 and preserving further in-scope milestones without another approval.
+- Integration and publication belong to the main conversation. Preserve the user's unrelated original checkout.
+
+## Review existing work first
+
+Reviewed the current project record and production source, existing R2 attribution and R4 hourly proof, `11f3cc9837701449a90cc52da89af252062fed53`, and the inert 25-file next-stage patch recorded at `529a246bf0f885ec66d243d3321800a9ecb70eae`.
+
+Existing order deduplication, inventory/scale gates, native Google exposure limits, and recommendation/causal-memory engines were reused. The separate Snapchat catalogue capacity, Meta synchronization, Google management, and financial/inventory follow-ups were not replayed or integrated. This patch does not replace their review.
+
+## Prepared changes and acceptance evidence
+
+| Requirement | Changed behavior | Evidence and limit |
+| --- | --- | --- |
+| Accurate combined Snapchat, Meta, TikTok and Google spend | Preserve exact native/FX amounts through account, platform and combined aggregation. Round each requested result only for display. Cap alerts and closed-hour forecasts use the exact amounts. | 14 precision cases: all four providers, identical external IDs across providers, two Meta accounts, saved FX, missing hours, explicit zero, cap boundaries and JSON compatibility. Eight corrected regression cases failed on the old aggregation before the fix. |
+| Do not attribute the same spend/order to arbitrary parents | TikTok catalogue duplicates and missing/conflicting campaign or group parents invalidate certified spend/profit/scale. Keep each native amount once as known evidence. Apply campaign/group/ad filters to resolved identities. | 35 focused cases plus existing order-deduplication and profitability cases. Independent review also exercised native identity normalization and combined filters. |
+| Explain hourly/daily/headline scope | Snapchat campaign workspace exposes the native scope of totals, daily and hourly series. Filtered campaign totals and account-wide series explicitly differ. Missing provenance remains unverified. | 13 public-reader seam cases and native chart/source regression tests. Numeric payloads are preserved. This does not create campaign-specific hourly facts or prove simultaneous snapshots/equal totals. |
+| Evaluate recommendations using proven costs | Existing Snapchat outcome evaluator requires literal `cost_complete is True` for campaign/account/store in baseline and post windows. Missing/malformed proof remains inconclusive, retryable and absent from final learning judgments. | 42 new cases plus 17 existing cases; independent 59-case run. This proves product-cost completeness only, not final net profit after shipping/payment/shared expenses. |
+| Keep profit/inventory requirements conservative | Existing attribution, actual-profit, verified physical stock and shared-budget scale gates remain in place. | Existing decision/inventory/exposure suites are included in the combined run. Mongo-dependent paths remain unverified locally. |
+
+Rounded displayed account/platform amounts can differ from a combined displayed total by a minor currency unit. They are presentation values; raw native/FX evidence is summed before rounding. No configured parent/child or shared lifetime limits are added to observed spend.
+
+## Initial local verification (before native Mongo follow-up)
+
+The final integrated run from the worktree's `backend` directory completed with exit **0**: **400 passed, 177 skipped, zero failures/errors**, and three existing deprecation warnings. Counts are from one run and are not the sum of overlapping author/reviewer runs. The 177 cases require a disposable native Mongo fixture not configured in this local run; none is claimed as passed.
+
+```powershell
+$env:PYTHONPATH='.'
+& 'C:/Users/amasi/.codex/venvs/amasi-native-numpy246-20261227/Scripts/python.exe' -m pytest --noconftest -q `
+  tests/test_mezan_mcp_ads_decision_marketing.py `
+  tests/test_mezan_mcp_ads_identity_integrity.py `
+  tests/test_mezan_mcp_ads_shared_precision.py `
+  tests/test_mezan_mcp_snapchat_reporting_scope.py `
+  tests/test_snapchat_decision_outcomes_v1.py `
+  tests/test_native_ads_hourly_evidence.py `
+  tests/test_mezan_mcp_ads_platforms.py `
+  tests/test_mezan_mcp_ads_decision.py `
+  tests/test_mezan_mcp_ads_inventory.py `
+  tests/test_snapchat_platform_source_integrity_v1.py `
+  tests/test_snapchat_account_hourly_chart_v1.py `
+  tests/test_mezan_ai_ads_exposure_evidence.py `
+  tests/test_amasi_ai_scope_profile.py `
+  --junitxml=C:/Users/amasi/.codex/reports/amasi-ads-intelligence-20261230/integrated-final.xml
+```
+
+`--noconftest` avoids the repository's environment-loading conftest. No dependencies were installed. The final workflow adds the four affected test modules to the existing AMASI contract job and exact outcome trigger paths; no gates or allowlists were weakened.
+
+Local runtime is Python 3.13.15 / pytest 9.0.3 / pytest-asyncio 1.5.0 / FastAPI 0.110.1 / Pydantic 2.13.4 / Motor 3.7.1 / PyMongo 4.20.3 / httpx 0.28.1. This is an existing test environment, not the workflow's Python 3.12 locked dependency installation. Exact-head CI and the newly authorized isolated native Mongo run have not completed at this checkpoint.
+
+Three specialist agents implemented separate surfaces, then reviewed each other's changes. Independent checks reported no blocking finding in TikTok identity, exact aggregation, Snapchat scope or outcome completeness. The coordinator inspected the combined diff and executed the integrated run above.
+
+Evidence directory: `C:/Users/amasi/.codex/reports/amasi-ads-intelligence-20261230/`. Additional author/reviewer identity/outcome XML files are in `C:/Users/amasi/.codex/outputs/`. Evidence hashes and patch files are preserved outside temporary directories in `C:/Users/amasi/.codex/artifacts/amasi-ads-intelligence-20261230/`.
+
+Earlier diagnostics are retained: default Python could not collect missing FastAPI/httpx; the first precision test version included an unobserved future period and was corrected before the eight-case RED proof; one combined invocation used a nonexistent test filename and ran no tests; native source tests initially used the wrong working directory. These are environment/harness qualifications, not green product results. The corrected final run above uses the unchanged intended assertions and correct native working directory.
+
+## Remaining work and exact next safe action
+
+1. Preserve this checkpoint on the authorized dedicated branch, open the Draft PR and link #2563. Continue isolated native Mongo verification of the exact 177 skipped identities, diagnose/fix any in-scope failures, then push reviewed follow-up commits and document actual fresh results. No additional GitHub-save approval is required within this task.
+2. The main conversation should reconcile these bounded changes with its current financial source and queued 25-file/CI preparation, preserve every unrelated source/release-intent record, and run fresh native Mongo and exact-head CI after integration.
+3. Do not infer native/live acceptance from this local source run. No new intent A/B, lease, publication or business action is authorized here.
+4. Aligned actual financial outcome scoring for Meta/TikTok/Google was not established as complete by this task. Their existing saved recommendations and observations remain distinct from causal profit proof. Final profit remains unknown with missing historical costs, attribution, expense or stock evidence.
+
+No original source history, historical evaluations, flags, authorization paths or release guard was rewritten. This status is additive task documentation; the main conversation's canonical project status remains its responsibility.
