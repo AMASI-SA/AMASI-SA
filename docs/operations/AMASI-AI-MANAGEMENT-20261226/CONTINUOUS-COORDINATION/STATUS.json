@@ -1,6 +1,6 @@
 {
-  "state": "CURRENT_NATIVE_FIRST_FAILURE_PRESERVED_REVIEWED_TEST_SUCCESSOR_AND_GOOGLE_READY_FOR_SEPARATE_FIRST_CI",
-  "checkpoint_record": "CHECKPOINT-56.json",
+  "state": "NATIVE11F_FIRST_ORIGINAL_EXECUTION_PASS_GOOGLE_SELECTOR_CHILD_REVIEWED_FEE_INDEX_PENDING_PEER_AND_CI",
+  "checkpoint_record": "CHECKPOINT-57.json",
   "financial_Source": "12a27ff828a1a18f807b3543d8f7135409ae1182",
   "Draft_PR": 2660,
   "Source_CI": "30_ORIGINAL_WORKFLOW_SUCCESS_QUALIFIED",
@@ -9,8 +9,8 @@
   "intent_B": null,
   "publication_authority": false,
   "production_changed": false,
-  "next_safe_action": "Normally push reviewed Google d582 diagnostic branch and native test-only11f successor after exact-object binding, collect first original runs without rerunning0fc. Keep financial B039 frozen/Draft; actual Emergent rehearsal and exact owner publication approval still absent. Coordinate pending inventory batch and Nabil acceptance before shared window. Continue narrow fee-index candidate review without raising any guard or claiming live subbranch causality.",
-  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-56.json",
+  "next_safe_action": "Normally fast-forward Google diagnostic d582 to Root-reviewed selector-only0cc and collect its first original CI without rerunningd582. Review the two-runtime/three-test fee-index candidate and minimal existing-workflow recipe before any first diagnostic CI. Keep financial B039 frozen; prepare a fresh A/B only after concrete shared release/Host availability and final current Main reconciliation. Contact other user-owned chats only for a necessary technical dependency or actual release collision.",
+  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-57.json",
   "followups_run": 52634608959,
   "financial_source_CI_started": true,
   "financial_Draft_PR": 2664,
@@ -22,5 +22,10 @@
   "authorized_chats": 5,
   "financial_B_CI_terminal": true,
   "financial_B_CI_success": true,
-  "financial_window_started": false
+  "financial_window_started": false,
+  "communication_policy": {
+    "instruction": "الان اشتغل عملك وباقي المحادثات توقف عن التواصل معها اذا لم يكن هناك حاجه",
+    "applied": "Focus on implementation/testing. Stop routine coordination messages and foreign-chat polling. Five existing destinations only when necessary for a concrete technical dependency or real deployment conflict. Internal coding agents continue authorized work.",
+    "new_other_user_chat_message_after_instruction": false
+  }
 }

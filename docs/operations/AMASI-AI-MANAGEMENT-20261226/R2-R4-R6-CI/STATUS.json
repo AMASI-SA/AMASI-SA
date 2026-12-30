@@ -1,5 +1,5 @@
 {
-  "state": "CURRENT_NATIVE_FIRST_FAILURE_PRESERVED_REVIEWED_TEST_SUCCESSOR_AND_GOOGLE_READY_FOR_SEPARATE_FIRST_CI",
+  "state": "NATIVE11F_FIRST_ORIGINAL_EXECUTION_PASS_GOOGLE_SELECTOR_CHILD_REVIEWED_FEE_INDEX_PENDING_PEER_AND_CI",
   "source": {
     "source_A": "134f9b798d861d8b1b46245e901e91e5333c777d",
     "source_tree": "b319e9a447143b2856cda45ed8d908c1659a73ae",
@@ -37,8 +37,8 @@
     },
     "Root_read": "Complete original and peer terminal reports,03/04 reports/independent review, all three drivers/workflow, complete six functional patch including missing middle, actual04delta/source dependency pins and reuse contract."
   },
-  "next_safe_action": "Normally push reviewed Google d582 diagnostic branch and native test-only11f successor after exact-object binding, collect first original runs without rerunning0fc. Keep financial B039 frozen/Draft; actual Emergent rehearsal and exact owner publication approval still absent. Coordinate pending inventory batch and Nabil acceptance before shared window. Continue narrow fee-index candidate review without raising any guard or claiming live subbranch causality.",
-  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-56.json",
+  "next_safe_action": "Normally fast-forward Google diagnostic d582 to Root-reviewed selector-only0cc and collect its first original CI without rerunningd582. Review the two-runtime/three-test fee-index candidate and minimal existing-workflow recipe before any first diagnostic CI. Keep financial B039 frozen; prepare a fresh A/B only after concrete shared release/Host availability and final current Main reconciliation. Contact other user-owned chats only for a necessary technical dependency or actual release collision.",
+  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-57.json",
   "publication_authority": false,
   "phase1_scope": "Not included in55aaf44 financial phase1. Preserve original134 success unchanged for next release.",
   "next_literal_source_CI_preparation": "Three-path existing-workflow extension prepared/static-reviewed NOT_RUN; public patch preserved in checkpoint53; no change to financial Source12/B.",
@@ -108,5 +108,92 @@
     "custody": "Original log70531B SHAe89f6c4090a54ea7e2e5f9cff339109bd7609316fee7fd4583a4db6dec13a01b; ZIP29299B SHA505852afd4678439c2a8f8818555b02d2bace2dd3cd1e7123c25122e0847abf7; XML266130B SHAa7d450b2b0fe96ecd368aec662f6c19fa84442f9cc4624207971dcd3a6ed9017. Firstfile_ref403 retained; one canonical authorizedghGET obtained exact original.31CRC/30hash. Private originalsDonly.",
     "later_phase_provider_mutation_counters": "ABSENT because steps skipped; no zero claim",
     "cleanup": "Original Docker stop step16 success only; no global live process/DB absence proof."
+  },
+  "current_native_first_execution": {
+    "head": "11f3cc9837701449a90cc52da89af252062fed53",
+    "run": 52752778501,
+    "attempt": 1,
+    "event": "push",
+    "job": 163273630584,
+    "all_steps_1_16_success": true,
+    "per_XML_0FES": {
+      "amasi-ai-contracts.xml": 1507,
+      "amasi-fee-contracts.xml": 33,
+      "amasi-owner-navigation.xml": 20,
+      "amasi-native-inventory.xml": 93,
+      "amasi-r6-products.xml": 55,
+      "amasi-r6-price-matrix.xml": 17,
+      "amasi-meta-hourly.xml": 42
+    },
+    "selected325": {
+      "state": "ACTUAL_JSON_AND_XML_MATCH_ONCE",
+      "groups": {
+        "amasi-ai-contracts.xml": {
+          "test_mezan_mcp_ads_decision_marketing": 69,
+          "test_mezan_ai_team_runtime": 62,
+          "test_mezan_mcp_ai_team": 80
+        },
+        "amasi-r6-products.xml": {
+          "test_mezan_mcp_products_gateway_writes": 9,
+          "test_mezan_mcp_products_write": 46
+        },
+        "amasi-r6-price-matrix.xml": {
+          "test_mezan_mcp_products_price_matrix": 17
+        },
+        "amasi-meta-hourly.xml": {
+          "test_meta_dashboard_hourly_canonical_sync": 42
+        }
+      },
+      "global_test_total": null
+    },
+    "nested_native4_and_fixture61": "Current once-pass identities within existing groups, not additive global total or old426phase proof.",
+    "new_native20001": "Passed once in1.256s under existing20k/16MiB/15s, exact503 refusal and namespace-matched startedkillCursors oracle; not raw-wire acknowledgement or an entitlement to20000catalogue rows.",
+    "matrix": "17 actual numbered synthetic records showprovider_mutations0/catalogue_unchangedtrue. Extra current-named serialization equals record16; retained, not18thcase. No zeroDBwrites/liveprovider claim.",
+    "Root_nonauthor_acceptance": "Read full collector report, independently reopened exact original ZIP/CRC/all7XML/golden JSON, verified new20001 identity. Prior static nonauthor code/test reviews retained. Selected current execution accepted; no semantic self-approval or production/release acceptance.",
+    "original_zip_sha256": "881f1d17f42bb716d0fcef13cd2246a0d8cc6aa760a341abffaa581e68e5d0c5",
+    "old0fc_failure_retained": 52745184414,
+    "global_unique_test_total": null,
+    "financial_release_or_Main_authority": false
+  },
+  "Google_first_failure": {
+    "head": "d582f38080da135bdfb82f631cd3231147307532",
+    "run": 52752726903,
+    "attempt": 1,
+    "backend": {
+      "passed": 1905,
+      "FES": [
+        0,
+        0,
+        0
+      ],
+      "new_backend_contract_cases": 50,
+      "scope": "Existing standalone Mongo and fake Google provider; no provider-native mutation proof."
+    },
+    "frontend": {
+      "suites_pass": 34,
+      "suites_fail": 1,
+      "assertions_pass": 783,
+      "assertions_fail": 4,
+      "pending": 0,
+      "total": 787,
+      "build": "NOT_RUN after failedteststep"
+    },
+    "reason": "Four new Workspace cases search for تعديل الحملة but actual existing button is إدارة الحملة. Unknown display assertions beforeclick passed; editor/noPOST assertions afterclick were not reached. Original overall failure remains failure. Composer suite passed.",
+    "Root_direct_originals": "Reopened both originalZIP/CRC/backendXML/JestJSON and independently confirmed1905/783+4. No old result transfer."
+  },
+  "Google_selector_successor": {
+    "head": "0cc12c76d71ed4053c8fe87197666b58a99da3fa",
+    "sole_parent": "d582f38080da135bdfb82f631cd3231147307532",
+    "tree": "3942b8adf12e60be73b972b59111d74fd19ad25e",
+    "backend": "1b2ed1087dcec819d97df0454e143a4bb7df0f6f",
+    "branch": "codex/amasi-google-budget-unknown-ci-20261230",
+    "changed_paths": 1,
+    "other_parent_records_exact": 7728,
+    "runtime_or_workflow_changes": 0,
+    "Root_independent_nonauthor_review": "Read actual source label and complete one-line diff, proved exact literal inverse to original wholebody. Same test IDs/parameters/oracles/permissions. Git construction is Root-owned; no separate extra peer object audit claimed for this low-impact change.",
+    "inherited_intent_unchanged": true,
+    "pushed": false,
+    "first_CI_started": false,
+    "PR_or_release": false
   }
 }
