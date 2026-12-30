@@ -3,7 +3,7 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/courier-month-source-20261230",
   "base_sha": "3af65660a1fa9bc661d9b30ac461675c730c4de5",
-  "state": "WIP_CURRENT_ERROR_REPRODUCED_SOURCE_SCOPE_CHARACTERIZED_NOT_FIXED",
+  "state": "WIP_AUTHENTICATED_SOURCE_CENSUS_PROVED_NO_PRODUCTION_BEHAVIOR_FIX",
   "authorization": "Continue the courier-account repair under the existing unified courier contract; user instructed to continue fixing the pictured monthly account error.",
   "contract": "docs/operations/COURIER-MONTH-SOURCE-20261230/CONTRACT.md",
   "prior_authoritative_checkpoint": {
@@ -15,27 +15,52 @@
   },
   "evidence": {
     "actual_employee_ui": "Authenticated preserved emulator reproduces the incomplete-financial-source message on the selected December account. No receive/pay, review, cancellation or closing action was taken.",
-    "saved_finance_revision": 19094,
+    "saved_finance_revision": 19095,
     "saved_finance_snapshot_current": true,
     "saved_finance_update_state": "ready",
-    "saved_finance_source_as_of": "2026-12-30T12:47:30.523976+00:00",
+    "saved_finance_source_as_of": "2026-12-30T13:09:57.571987+00:00",
     "saved_finance_data_complete": false,
-    "saved_finance_source_issue_count": 19740,
-    "observed_running_source": "9980e98112836d3e16416ae21b08d0e78581fbb7",
-    "observed_running_release": "rg5-ffc0172029acf1e5a061115b8398b37c33dc27f7b027c814e338cbcb829ce05a",
+    "saved_finance_source_issue_count": 19737,
+    "observed_running_source": "438adcae1758307b7145f7aa5ca50ee5a64ca9cc",
+    "observed_running_release": "rg5-e42376adc1f0601e3ac22062ac5690b3cd43725dacde44a21bf8f95cba67a8ed",
     "saved_driver_rows_read": 8,
     "saved_driver_rows_incomplete": 8,
     "saved_driver_rows_with_no_assigned_pending_orders": 5,
     "saved_coverage_limit": "Tenant-scoped aliased saved evidence; not a fresh provider census or identification of an individual driver's exact blocker.",
     "code_boundary": "operational_driver_monthly_routes._require_complete evaluates selected-driver source coverage before building any open monthly model. Unassigned store-driver exceptions can block every driver's accepted month. Explicitly different driver and external-carrier issues do not block the selected account.",
-    "exact_current_live_blocking_order_proved": false,
+    "exact_current_live_blocking_order_proved": true,
     "normal_canonical_account_503_cause_proved": false,
     "bilal_cross_app_balance_match_proved": false,
-    "database_review": "Existing cloud Mongo review access is no longer usable. A fresh same-browser viewer reports Session Ended; the project portal shows its sign-in page. No credentials copied, stored, bypassed or changed. Authenticated source details are required before a financial/source correction.",
-    "emulator": "User's preserved device reconnected. Both installed apps and existing sessions retained. This continuation neither stopped nor restarted the emulator."
+    "database_review": "Existing authenticated Chrome Production Database Viewer restored through DOM-only interaction. Correct anchored contains queries return exact scoped native assignment; both order-reference and assignment-reference lookups show its original earning is absent. Read-only UI filter changes only. A separate Cloud Python configuration probe could not import its dependencies and was not used as Production evidence.",
+    "emulator": "User's preserved device reconnected. Both installed apps and existing sessions retained. This continuation neither stopped nor restarted the emulator.",
+    "authenticated_driver_table_census": {
+      "pages_read": 13,
+      "distinct_unassigned_orders": 127,
+      "reasons": {
+        "generic_dispatch_review_only": 70,
+        "confirmed_delivery_missing_executor": 32,
+        "generic_dispatch_and_unproved_identity_or_rate": 18,
+        "unclassified_incomplete_evidence": 1,
+        "unproved_identity_or_rate_only": 6
+      },
+      "selected_native_assignment_review_cases": 3,
+      "financial_refresh_or_save": false,
+      "limits": "Saved evidence, not a fresh provider census or approval to post fees/cash."
+    },
+    "previous_owner_review_comparison": {
+      "previous_unsaved_eligible_orders": 31,
+      "current_confirmed_unassigned_orders": 32,
+      "intersection": 31,
+      "new_extra": 1,
+      "extra_matches_prior_owner_refused_cancelled_case": true,
+      "save_executed": false,
+      "next": "Match current source and explicit correction authority; never blanket-remove later-cancelled actual deliveries."
+    },
+    "exact_blocker_limit": "Current selected-driver and unassigned source cases are identified. A producer/reader defect causing false incompleteness has not yet been established; missing historical original evidence remains a real blocker.",
+    "external_pricing_hypothesis": "Three extra source/reducer diagnostics pass on unchanged production code. Known external pricing failures already remain scoped away from an unrelated driver in these scenarios. Do not implement the disproved generalized scoping patch."
   },
   "changes": [
-    "backend/tests/test_operational_driver_monthly_source_scope.py: three public HTTP characterization cases covering unknown driver ownership, a different known driver and an external carrier; assert canonical state, archives and general ledger remain unchanged.",
+    "backend/tests/test_operational_driver_monthly_source_scope.py: initial three public HTTP source-scope cases plus three original-source/reducer diagnostics for external pricing gaps. No production behavior change.",
     "Task contract/status and parent continuation record only. No production behavior change yet."
   ],
   "verification": {
@@ -44,7 +69,8 @@
     "command": "python -B -m pytest --noconftest -p no:cacheprovider -q backend/tests/test_operational_driver_monthly.py backend/tests/test_operational_driver_monthly_http.py backend/tests/test_operational_driver_monthly_source_scope.py",
     "junit_sha256": "6fba8e539e21789ef4f8107c784ce3678ae80fd6ccbef9cca7a953b34dda4802",
     "source_diff_check": "git diff --check exit 0",
-    "classification": "Characterization, not a failing defect regression or repaired production acceptance. No check or missing source was weakened."
+    "classification": "Characterization, not a failing defect regression or repaired production acceptance. No check or missing source was weakened.",
+    "external_pricing_diagnostics": "3 passed, 3 deselected in 5.98s on unchanged production source; characterization, not RED or proof of repair."
   },
   "production_changed": false,
   "financial_writes": false,
@@ -52,6 +78,8 @@
   "release_lease_created": false,
   "new_publication_started": false,
   "other_chats_or_agents_contacted": false,
-  "blocker": "Read-only access to the exact current unassigned/selected source evidence requires restoring the existing authenticated cloud project/viewer session.",
-  "next_safe_action": "Restore the existing project session, inspect the current driver-table unassigned details and selected-account reasons without refresh/write, match current original sources and existing finite owner attestations, then demonstrate the precise producer/reader defect before changing production behavior. Native account and print acceptance remain open."
+  "blocker": "Source review access works. Historical executor/fee gaps still require source-backed bounded repair; no verified producer/reader defect or complete current account acceptance yet.",
+  "next_safe_action": "Retain exact private native/source evidence; distinguish legitimate historical review from any demonstrable scope/producer defect with a failing public-seam regression. Prepare bounded current review previews from existing owner attestations without a financial save or source refresh.",
+  "fresh_production_remote_observed": "967ef4556c1cfc1b4679737323a41551076267a4",
+  "fresh_production_scope_diff": "No changes between the task base and the freshly fetched Production head in operational_driver*, operational_balance_sources.py, operational_balance_completeness.py or operational_courier_dispatch.py."
 }
