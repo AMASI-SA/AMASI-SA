@@ -1,5 +1,41 @@
 # Qoyod prelookup recovery — operational handoff
 
+## CURRENT: TEN confirmed manual completions; isolated B rehearsal prepared
+
+The one new prepaid original-UI job succeeded17:45:50.518UTC. Its durable result
+reports both invoice and payment IDs; the separate original send-lock read is
+succeeded with the SAME invoice/payment IDs, finished17:45:50.337UTC. Exact
+financial identifiers remain in the private continuity ledger only. Cumulative
+confirmed NEW manual invoice/payment completions are now10, including9 earlier
+ones. The previously stopped Salla job and all prior unknown outcomes remain
+held. There are0 active financial jobs from this task; do not replay this success.
+
+Prepared native_intent_rehearsal.py in the Ops branch only. Independent static
+review found two isolation/cleanup gaps; both are fixed and re-reviewed with no
+remaining blocker. It rejects Git context overrides before commands, requires a
+new independently owned clone and exact fresh J/A/B/origin/top/common-dir, checks
+fresh ORIGINAL inactive /app status, validates the original B intent/ancestry,
+then mirrors the original ordinary host adapter with Git metadata retained
+outside its OWN clone. It uses no bootstrap/CI flag or lease/publish operation.
+After original frontend/package verification, it restores private Git metadata
+and requires clean tracked state/generated outputs untracked. On every abnormal
+step exit it terminates only that step's new process group, including descendants
+after their leader exits. Syntax compilation and diff check pass. Static review
+is not execution evidence; this B helper has NOT yet been launched.
+
+Exact B CI currently has30 checks:19 success,6 conditional skips,1 neutral and4
+in progress, no failure. Both original clean-clone Emergent adapter jobs already
+passed under host Node20.20.2 and24.19.0 (jobs163452740396/163452740614,
+run52804930823), including runtime-route/package checks. Remaining running checks
+are G47 Mongo, stock eligibility, operational backend and Python CodeQL. Source
+A tests were completed previously; do not cancel/rerun those broad jobs to rush.
+
+Next: remotely preserve this helper, execute its ORIGINAL isolated native B
+adapter rehearsal, collect exact-B terminal CI and reviewable release evidence.
+No new publication approval or lease, Main merge/shared tracked /app change, or
+publication. #2668 approval stays scoped to2668. The manual window is idle;
+Qoyod remains the requested next priority, with no lease reserved during CI.
+
 ## CURRENT: fresh scan complete; native Source A validated; intent B pushed
 
 The ONE fresh reconciliation completed17:32:51.529411UTC, with15,534 provider
