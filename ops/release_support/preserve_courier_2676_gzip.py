@@ -1,4 +1,5 @@
 """Exclusive file preservation in /app; no DB, source, lease or publish writes."""
+import argparse
 import datetime
 import hashlib
 import json
@@ -49,7 +50,7 @@ def save_archive(root, paths, target):
     records = {name: record(root / name) for name in paths}
     packet_path = target / 'baseline.tar.gz'
     with packet_path.open('xb') as raw:
-        with tarfile.open(fileobj=ReservedWriter(raw, root), mode='w:gz') as packet:
+        with tarfile.open(fileobj=ReservedWriter(raw, target), mode='w:gz') as packet:
             for name in paths:
                 packet.add(root / name, arcname=name, recursive=False)
     with tarfile.open(packet_path, 'r:gz') as packet:
@@ -70,7 +71,7 @@ def save_archive(root, paths, target):
     return records, archive_hash
 
 
-def main():
+def main(*, stage_in_tmp=False):
     root = Path('/app')
     assert Path.cwd() == root
     git = lambda *args: subprocess.check_output(['git', *args], cwd=root)
@@ -86,9 +87,11 @@ def main():
     for name in env_paths:
         assert (root / name).is_file() and not (root / name).is_symlink()
     paths.update(env_paths)
-    target = root / TARGET
+    # A staged copy must be downloaded and hash-verified durably before /app changes.
+    target = (Path('/tmp/courier-2676-original-files-20261230-03')
+              if stage_in_tmp else root / TARGET)
     assert not target.exists(), 'Exclusive target exists; inspect it, never overwrite.'
-    assert shutil.disk_usage(root).free > RESERVE
+    assert shutil.disk_usage(target.parent).free > RESERVE
     os.umask(0o077)
     target.mkdir(mode=0o700)
     records, archive_hash = save_archive(root, paths, target)
@@ -101,9 +104,13 @@ def main():
     print(json.dumps({'baseline_dir': str(target), 'files': len(records), 'env_count': len(env_paths),
                       'baseline_sha256': hashlib.sha256(manifest.read_bytes()).hexdigest(),
                       'archive_sha256': archive_hash, 'archive_bytes': (target / 'baseline.tar.gz').stat().st_size,
-                      'disk_free': shutil.disk_usage(root).free, 'head': EXPECTED_HEAD,
+                      'destination_free': shutil.disk_usage(target).free,
+                      'app_free': shutil.disk_usage(root).free, 'staged_only': stage_in_tmp,
+                      'head': EXPECTED_HEAD,
                       'guard_active': False, 'original_files_rechecked': True, 'archive_content_verified': True}))
 
 
 if __name__ == '__main__':
-    main()
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--stage-in-tmp', action='store_true')
+    main(stage_in_tmp=parser.parse_args().stage_in_tmp)
