@@ -505,3 +505,37 @@ async def test_confirmed_cod_reprint_duplicate_carrier_only():
     with pytest.raises(HTTPException) as error:
         await stock.verify(db, w, o, reading_pdf=True)
     assert error.value.detail["code"] == "stock_approval_changed"
+
+
+@pytest.mark.asyncio
+async def test_paid_assembly_duplicate_carrier_requires_exact_confirmed_units():
+    from order_review_completion import source_fingerprint
+    from review_direct_preparation_sync import _direct_identity
+
+    db, o, w = await fixture()
+    o.status, o.status_native = "in_progress", "قيد التنفيذ"
+    shipping = {"company": {"name": "iMile Delivery"}, "address": {"city": "Riyadh"}}
+
+    async def refresh(value):
+        await db.unified_orders.update_one({}, {"$set": {"raw_by_source.salla_direct.shipping": value}})
+
+    await refresh(shipping)
+    w["items"][0].update(option_plan={"route": "direct_assembly"}, supplier_export=False,
+                         direct_assembly_piece_ids=[_direct_identity("12345", "i", i) for i in (1, 2)])
+    w["fulfillment_decision"]["lines"][0]["option_preparation_route"] = "direct_assembly"
+    w.update(stock_source=source_fingerprint(await db.unified_orders.find_one({})),
+             paid_stock_intake=True, stock_auto=True, stage="in_progress",
+             salla_status_sync_state="sent", stock_file={"units": stock.units(w)})
+    alias = dict(shipping, company_name="iMile Delivery")
+    await refresh(alias)
+    await stock.verify(db, w, o, assembled=True)
+    with pytest.raises(HTTPException):
+        await stock.verify(db, w, o)
+    for change in [dict(stock_file={"units": stock.units(w)[:1]}), dict(paid_stock_intake=False),
+                   dict(salla_status_sync_state="pending"), dict(stage="ready_to_ship")]:
+        with pytest.raises(HTTPException):
+            await stock.verify(db, {**w, **change}, o, assembled=True)
+    for changed in [dict(alias, company_name="other"), dict(alias, address={"city": "Jeddah"})]:
+        await refresh(changed)
+        with pytest.raises(HTTPException):
+            await stock.verify(db, w, o, assembled=True)
