@@ -7,10 +7,10 @@
   "source_base_sha": "d80b525496f3aa34f2ac17969e793df43538080e",
   "status_branch": "codex/competitor-observatory-2673-ops",
   "status_branch_base_sha": "6b69ea5eaf2af9edce30b305a2a18424ebdaf1c7",
-  "observed_at_utc": "2026-12-30T23:10:58.797316+00:00",
+  "observed_at_utc": "2026-12-30T23:30:00+00:00",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2690",
   "draft": true,
-  "state": "clean_A_4d_on_d80_fresh_CI_and_final_worker_verified_operator_binding_and_window_pending",
+  "state": "historical_4d_CI_38_success_one_inherited_glob_security_failure; awaiting2692_final_base_and_platform_binding",
   "development_acceptance": {
     "reviewed_source_sha": "42cfebf7b83fbd47bb13cdd8ba64b9ebc3c72fc2",
     "original_delivery_sha": "bc299d8440cfa8abf76c985117eae89cd262942d",
@@ -35,7 +35,7 @@
     ]
   },
   "source_transition": {
-    "sole_parent": "7c0c0e46357ba5c0394bc149258341460cd7f689",
+    "sole_parent": "d80b525496f3aa34f2ac17969e793df43538080e",
     "commits_after_base": 1,
     "intent_changed": false,
     "intent_history_empty": true,
@@ -81,7 +81,7 @@
       "result": "40 workflows triggered including the additional conditional TikTok workflow; readiness52836890668 and real reviewed-B host20/24 adapter jobs pending; no A2 result substituted"
     }
   ],
-  "candidate": {
+  "historical_A2_candidate": {
     "run_id": 52831909141,
     "artifact_id": 18273633837,
     "zip_bytes": 517280,
@@ -110,14 +110,14 @@
     "production_web_bootstrap_verified": false,
     "observatory_worker_started": false,
     "live_collection_started": false,
-    "image_build": "completed; offline runtime and source identity validation passed; no observatory daemon started",
-    "image_id": "sha256:bfb6b3583f7a8e37e033d488a754a1d2bb7ffb7a09c116dfe96d509381fdaa4f",
+    "image_build": "Actual4d offline validation passed; historical source only, no production daemon or activation",
+    "image_id": "sha256:00df642df98172ae489718eb03545b1d650231af756b722e5eebed036b78ffbe",
     "offline_validation": {
       "network": "none",
       "non_root": true,
       "browser_launch": true,
       "synthetic_dom": true,
-      "source_hashes_verified": 15,
+      "source_hashes_verified": 17,
       "private_unbound_configuration": true,
       "existing_services_unchanged": true,
       "own_builder_stopped": true
@@ -125,25 +125,25 @@
   },
   "runtime_boundaries": {
     "daily_collection": "explicit standalone serve process; once processes only one source per account",
-    "web_preview": "requires local configured child Python/Playwright/Chromium in actual web runtime under current accepted source",
-    "production_configuration": "current source requires external absolute JSON path; durable production provisioning not yet proven",
+    "web_preview": "HTTP router consumes minimal per-owner Mongo policy and queue only; private browser execution is confined to the separate preview-serve role",
+    "production_configuration": "Approved platform-managed scoped binding or genuinely supported native persistent roles required; no shared app-secret extraction, Preview fallback, privilege/network expansion or paid resource",
     "first_snapshot": "actual first accepted capture is baseline only; no fabricated earlier history",
     "existing_monitors": "no start/stop/configuration actions taken against existing monitors"
   },
   "coordination": {
-    "next_release_turn": "after owner of PR2678 completes and hands off actual v5 lease",
-    "shared_window_reference": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8233375057",
+    "next_release_turn": "Qoyod2692 has next priority after2688 actual lease handoff; observatory follows on final production base",
+    "shared_window_reference": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8237595263",
     "active_other_lease": "owner-reported; no fresh shared status executed by this chat",
     "source_extension_decision_requested": "https://github.com/AMASI-SA/AMASI-SA/issues/2673#issuecomment-8233698550",
     "gui_access": "new local browser and native kernels fail asset initialization; no supported Emergent SSH/API path established",
-    "prior_release_window": "PR2678 remains held by its owner while a platform publish attempt is investigated with support; no handoff or fresh inactive status observed here"
+    "prior_release_window": "Wait for actual2688 handoff and2692 completion; live2688 identity does not prove an inactive lease; do not freeze on a base already known to change"
   },
   "remaining": [
-    "Finish all exact-B workflows and both reviewed-intent host20/24 clean-clone adapter jobs; inspect final rollup and original logs.",
-    "Prove repeatable actual Production config/browser provisioning or obtain review of a minimal activation source delta and create a fresh A/artifact.",
-    "Establish approved owner and explicit application database binding with observatory-scoped access.",
-    "Preserve frozen A2/B and exact candidate; if runtime integration needs source changes, retain these checkpoints and create a new reviewed A/artifact/B pair.",
-    "After PR2678 actual handoff, obtain fresh /app status inactive, perform authorized normal merge, governed rehearsal and own v5 prepare/prepublish/publication.",
+    "Obtain trusted operator confirmation of actual production storage kind and an existing supported scoped binding or native persistent-worker path; never transfer shared app secrets or widen access.",
+    "Wait for2688 handoff and2692 completion; preserve final upstream changes including backend timeout40 and glob15.0.5.",
+    "Create fresh clean A on final production base, run complete CI including strict audit, consume its exact governed candidate artifact, then freeze intent-only B and qualify actual B clean-clone Host20/24.",
+    "Preserve all older source, intent and artifact checkpoints; none substitutes for qualification on the final base.",
+    "After actual handoff, obtain fresh /app status inactive, perform authorized normal merge, governed rehearsal and own v5 prepare/prepublish/publication.",
     "Require newer Deployment Succeeded plus original guard three-pass verification and matching source/runtime identity; close own lease.",
     "Only afterward bind and seed the eight approved lists, supervise persistent serve, perform the first nonduplicated actual round, and verify cards/images/ranks/baseline/history/reports on the live page."
   ],
@@ -152,9 +152,10 @@
   "release_guard": "isolated original adapter candidate validation only; no shared /app status, rehearsal, prepare, prepublish, verify or lease by this chat",
   "production_changed": false,
   "continuity_ledger": "Issue1006 is at platform comment limit; current task issue2673, Draft2683 and this separate unmerged Ops status branch hold continuation. Ops commits must not be merged into source A2 or after B.",
-  "next_safe_action": "Complete fresh4d CI/readiness and new artifact; fresh origin check before B freeze and merge. Continue approved-private-path/operator binding readiness. Once conditions pass, exact new B/Host20+24 and original v5 gates. Preserve all older A/B/artifacts and current production paths; no production action before explicit handoff/status and verified binding.",
-  "previous_status_checkpoint_sha": "63c6ce805f00ce9e8b441d59a95d73238f5ef4a9",
-  "intent_commit_B": "0954a2e528eeb1d8e8fb09436219162bbad9ca7e",
+  "next_safe_action": "Resolve supported platform binding through authorized operator and monitor2692; diagnose historical security failure without retry. Do not freeze B on d80 or use an old artifact after final upstream changes.",
+  "previous_status_checkpoint_sha": "bc6e20425f52e0039a5c199dd7ec09f557f15996",
+  "historical_frozen_B_sha": "0954a2e528eeb1d8e8fb09436219162bbad9ca7e",
+  "intent_commit_B": null,
   "frozen_B_final_checks": {
     "sha": "0954a2e528eeb1d8e8fb09436219162bbad9ca7e",
     "success": 66,
@@ -184,13 +185,13 @@
     "root_cause": "Distributed slowdown; identical test IDs, installed dependency list, Python and runner-image versions. Resource cause remains unproved; intent scans do not explain the difference. No third retry or timeout change."
   },
   "runtime_revision": {
-    "branch": "codex/competitor-observatory-2673-runtime-proposal",
+    "branch": "codex/competitor-observatory-2673-runtime-clean-a",
     "checkpoint_sha": "4d40c57172ebfe43fa430d2eef43d08e757f86ba",
     "draft_PR": 2690,
     "supervisor_decision": "https://github.com/AMASI-SA/AMASI-SA/issues/2673#issuecomment-8234776408",
     "path_adopted": true,
     "technical_revision_ready": true,
-    "in_progress": "Minimal web destination/schedule policy, opaque authoritative worker revision, bounded replay cache with TTL and idempotent request headers, missing-configuration503, actual queue/HTTP worker-process integration. Changes not yet frozen for release.",
+    "in_progress": "Runtime code reviewed and historical CI completed; final base, strict dependency gate and approved private production binding remain required. No current B exists.",
     "latest_local_evidence": {
       "immutable_source_backend": {
         "passed": 337,
@@ -209,8 +210,8 @@
       },
       "independent_reviews": "Routes/client, strict no-file web factory, combined ACK-loss/replay/deadline/nonce/stale-policy invariants reviewed without open finding."
     },
-    "supervisor_review": "https://github.com/AMASI-SA/AMASI-SA/issues/2673#issuecomment-8236232137",
-    "source_classification": "candidate_A_directly_on_d80",
+    "supervisor_review": "https://github.com/AMASI-SA/AMASI-SA/issues/2673#issuecomment-8237599909",
+    "source_classification": "historical_candidate_A_on_d80_not_for_promotion",
     "delta_from_A2_files": 19,
     "total_changed_paths_from_J": 50,
     "full_history_intent_unchanged": true,
@@ -259,7 +260,7 @@
         "original_log_sha256": "f04229f9305e4a688aec529ea4e864a9dab497ff32e631276fd11acfc8ff36d0",
         "diagnostic_retry_limit": 1,
         "retry_job": 163621296332,
-        "retry_state": "queued; no additional retry authorized by this checkpoint"
+        "retry_state": "single diagnostic retry succeeded:451PASS/82.16s; root cause remains unresolved; no source fix or further retry"
       }
     },
     "total_changed_paths_from_base": 50,
@@ -271,18 +272,21 @@
       "store_delivery_run": 52857176555,
       "store_delivery": "451PASS/63.04s on first attempt",
       "readiness_run": 52857177054,
-      "readiness": "queued; no new candidate artifact yet",
+      "readiness": "SUCCESS; A dispatcher20/24 and governed double build passed. Actual reviewed-B clean-clone rehearsal skipped because no B exists",
       "operational_run": 52857176856,
-      "operational": "running",
+      "operational": "9834PASS/1060.78s;115 demand-read zero skips;16 shipping plus18 subtests; mandatory gates all executed",
+      "security_run": 52857176624,
+      "security_job": 163629307993,
+      "security": "FAIL at strict dependency audit: inherited glob14.0.6 has6 moderate findings across2 exceljs/archiver paths and3 GHSA IDs; no exceptions or retries. Pending2692 pins15.0.5",
       "latest_workflow_counts": {
-        "success": 34,
-        "pending_or_running": 5,
-        "failure": 0
+        "success": 38,
+        "pending_or_running": 0,
+        "failure": 1
       },
-      "acceptance": "Full fresh source checks still required; historical d7 green does not substitute."
+      "acceptance": "Historical only. Final upstream2692 and fresh exact A/B qualification required; no green result substitutes for the security failure."
     }
   },
-  "release_coordination": "Supervisor8237227424 ordered2688completion→observatory→2687coordination. Shared role handoff unproved; last original observation elsewhere found active newer release lease. No /app or lease action by this chat; never infer inactive from live identity.",
+  "release_coordination": "Supervisor8237599909 gives2692 priority after2688 handoff. Preserve upstream backend timeout40; never reapply historical35. Requalify fresh A/artifact/B on final base without mutating other branches or shared /app. No lease action by this chat.",
   "production_writes_or_activation_by_this_chat": false,
   "runtime_worker_image": {
     "source_git_sha": "4d40c57172ebfe43fa430d2eef43d08e757f86ba",
@@ -293,7 +297,9 @@
     "receipt_sha256": "b6c82df800bf3c901c4e665b5609ed3024e7c2ba250f62345e13a8e9e501b481",
     "offline_validation": "PASS on actual4d image:17exact Git blobs/read-only code/UID10001/pinned deps/imports; Chromium161.0.8219.4 launchednetworknone. Owned bounded builder stopped afterwards.",
     "owned_builder_stopped": true,
-    "production_worker_active": false
+    "production_worker_active": false,
+    "eligible_for_final_source_promotion": false,
+    "future_rebuild": "Rebuild and verify against the final source SHA after2692, even if worker module bytes remain identical"
   },
   "synthetic_role_lifetime_proof": {
     "source_git_sha": "4d40c57172ebfe43fa430d2eef43d08e757f86ba",
@@ -325,7 +331,16 @@
     "same_store_and_owner": "not_verified",
     "platform_operator_action_required": true,
     "status_comment": "https://github.com/AMASI-SA/AMASI-SA/issues/2673#issuecomment-8237375404",
-    "private_checker_preparation": "Standalone read-only operator/worker matching helper being prepared outside public repo; does not obtain credentials or create access."
+    "private_checker_preparation": "Standalone33-synthetic-test helper only; never a substitute for trusted production provenance, approved references or authority. No live connection or privilege expansion",
+    "actual_production_storage_kind": "not_yet_verified",
+    "managed_production_external_client_support": "Official platform policy rejects direct external clients; actual project storage kind still requires trusted operator confirmation",
+    "native_managed_worker_support": "not_yet_verified; generic worker glossary is not deployment support evidence",
+    "official_database_document": "https://help.emergent.sh/database-mongodb",
+    "official_secrets_document": "https://emergent.sh/docs/keep-it-safe",
+    "application_secrets_extracted_or_transferred": false,
+    "privileges_or_network_access_expanded": false,
+    "paid_resources_created": false,
+    "capability_status_comment": "https://github.com/AMASI-SA/AMASI-SA/issues/2673#issuecomment-8237795960"
   },
   "base_transition": {
     "previous_source": "d7b66f8ffe5ffb2f6f1887025254408086233e3c",
@@ -359,6 +374,10 @@
     "source_git_sha": "4d40c57172ebfe43fa430d2eef43d08e757f86ba",
     "source_base_git_sha": "d80b525496f3aa34f2ac17969e793df43538080e",
     "readiness_run": 52857177054,
-    "state": "not yet available; do not promote historical artifact"
+    "artifact_id": 18286395698,
+    "zip_bytes": 517451,
+    "zip_sha256": "c2eece1fad26db2f72b32ce9ba12c49d0a2c573e2dc766f998e0a9c476e48f93",
+    "state": "emitted by CI; not promoted or downloaded here; no B freeze because final base will change",
+    "reviewed_B_Host20_24_rehearsal": "not_executed; conditional jobs skipped on source A"
   }
 }
