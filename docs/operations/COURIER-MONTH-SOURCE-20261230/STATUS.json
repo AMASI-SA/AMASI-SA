@@ -137,7 +137,7 @@
   "new_publication_started": false,
   "other_chats_or_agents_contacted": false,
   "blocker": "Exact f969 CI/intent and guarded publication pending. Native review cases plus complete monthly, cross-app balance and PDF acceptance remain open.",
-  "next_safe_action": "Retain immutable A/B. Inspect exact-B CI/rehearsals; diagnose Cloud disk read-only before attempting preservation again, do not overwrite partial evidence. Fresh inactive/origin/cleanliness and a successful private original-file preservation remain mandatory before app FF/actual adapter, prepare/prepublish and publication. Statement ambiguities remain held. No repeat of31+2 already saved authorities.",
+  "next_safe_action": "Resolve only the pending exact temporary dependency cleanup scope if owner authorizes it; do not extend the approved cache path on your own. Check fresh inactive and no running builds before any cleanup. Then fetch/verify compressed helper, run exclusive successful preservation, finish exact-B CI and inspect logs. No app FF/actual adapter/lease or publication before all gates. Existing financial source and native acceptance remain open.",
   "fresh_production_remote_observed": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
   "fresh_production_scope_diff": "Production advanced through stock-only PR2668 and its release intent. No overlap with the courier runtime patch. Current candidate is unfrozen and must be integrated above fresh Production without importing an intent change into its source-only history.",
   "integration_base_sha": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
@@ -348,6 +348,38 @@
     "observed": "Native own Terminal2: failed file archive with OSError28 No space left on device. Subsequent read reports free208338944 bytes on10464022528-byte filesystem. Own failed partial tar49930240 bytes only; no deletion or cleanup performed.",
     "production_publication_started": false,
     "financial_write": false,
-    "next": "Read-only filesystem usage diagnosis; never delete unrelated originals/archives or fabricate preservation success."
+    "next": "Read-only filesystem usage diagnosis; never delete unrelated originals/archives or fabricate preservation success.",
+    "latest_free_bytes": 6713344,
+    "cache_cleanup": {
+      "owner_authorized_exact_path": "/tmp/mezan-release-v5-cache-0",
+      "executed_at": "2026-12-30T18:13:13.844895+00:00",
+      "fresh_guard_inactive": true,
+      "build_users_before_cleanup": [],
+      "free_before": 6742016,
+      "free_after": 6742016,
+      "originals_or_source_deleted": false,
+      "result": "Authorized cache removed; did not release usable space. Cause of non-reclamation not asserted."
+    },
+    "pending_owner_question": "Permission for only two disposable frontend/node_modules directories in separate temporary source/intent clones. No deletion there until answer."
+  },
+  "compressed_preservation_helper": {
+    "operations_commit": "95056277a6897141e47119f8881f6fa82ce2eb14",
+    "path": "ops/release_support/preserve_courier_2676_gzip.py",
+    "sha256": "c65f3a0a32acbbb25e656d981d0136a28b2dc06ce133117813bf4f2174fac987",
+    "exclusive_target": "/app/.release-preserved/courier-source-2676-original-files-20261230-02",
+    "scope": "Private compressed file backup, validates all tar members/content/modes/symlinks and rereads originals; reserves64MiB. No source/DB/lease/publish write.",
+    "local_verification": "Synthetic content/mode roundtrip and refusal to overwrite passed.",
+    "cloud_state": "Fetch failed128 ENOSPC before retrieval; no gzip baseline execution/success."
+  },
+  "exact_b_rehearsals": {
+    "workflow": 52806693251,
+    "conclusion": "success",
+    "host_24_19_0_job": 163463328654,
+    "host_20_20_2_job": 163463328657,
+    "log_review": "Both completed exact source f969/RG537b package-boundary and identity checks; actual shared Cloud adapter remains required.",
+    "stock_workflow": 52806692972,
+    "stock_conclusion": "success",
+    "operational_workflow": 52806692967,
+    "operational_conclusion": "in_progress at durable demand-read contracts"
   }
 }
