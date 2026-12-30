@@ -16,6 +16,36 @@ class ReviewRequired(Exception):
 # and performs the sender's live reference lookup before any provider write.
 REVIEW_SELECTION_GRACE = timedelta(hours=24)
 
+PRELOOKUP_ID_FIELDS = (
+    "manual_qoyod_invoice_id", "manual_qoyod_payment_id", "qoyod_invoice_id",
+    "qoyod_payment_id", "resolved_invoice_id", "resolved_payment_id",
+    "invoice_id", "payment_id",
+)
+
+
+def _utc(value):
+    if not isinstance(value, datetime):
+        raise ReviewRequired()
+    return value.replace(tzinfo=timezone.utc) if value.tzinfo is None else value.astimezone(timezone.utc)
+
+
+def prelookup_lock_snapshot(lock, user_id, number):
+    """Preserve exact CAS values; an elapsed timeout is never this proof."""
+    if not (isinstance(lock, dict) and user_id == "main"
+            and lock.get("user_id") == user_id and lock.get("order_number") == number
+            and lock.get("status") == "in_progress" and lock.get("lock_id")
+            and str(lock.get("actor", "")).startswith("auto-plan-b:qoyod-auto-")
+            and lock.get("last_error") is None
+            and not any(lock.get(key) for key in PRELOOKUP_ID_FIELDS)):
+        raise ReviewRequired()
+    phase = lock.get("reference_phase")
+    if not (isinstance(phase, dict) and set(phase) == {"lock_id", "stage", "at"}
+            and phase.get("lock_id") == lock["lock_id"] and phase.get("stage") == "lookup"
+            and _utc(lock.get("started_at")) <= _utc(phase.get("at"))):
+        raise ReviewRequired()
+    return {"lock_id": lock["lock_id"], "actor": lock["actor"],
+            "started_at": lock["started_at"], "reference_phase": dict(phase)}
+
 
 def reference_failure(error):
     detail = error.get("detail") if isinstance(error, dict) else None
@@ -65,7 +95,13 @@ def interruption_evidence(hold, lock, number):
                     "resolved_invoice_id", "resolved_payment_id", "qoyod_invoice_id", "qoyod_payment_id"))):
             raise ReviewRequired()
     started = detail["provider_outcome_unconfirmed"]
-    if started:
+    prelookup = None
+    if started and lock and lock.get("status") == "in_progress":
+        prelookup = prelookup_lock_snapshot(lock, "main", number)
+        if (prelookup["actor"] != f"auto-plan-b:{run}"
+                or _utc(prelookup["reference_phase"]["at"]) > _utc(hold["last_seen_at"])):
+            raise ReviewRequired()
+    elif started:
         error = (lock or {}).get("last_error") or {}
         provider = error.get("detail") or {}
         if not (lock and lock.get("status") == "failed" and lock.get("lock_id")
@@ -80,7 +116,8 @@ def interruption_evidence(hold, lock, number):
         raise ReviewRequired()
     return {"hold_id": hold["_id"], "run_id": run, "last_seen_at": hold["last_seen_at"],
             "lock_id": lock["lock_id"] if lock else None, "interrupted": True,
-            "provider_started": started}
+            "provider_started": started,
+            **({"prelookup_lock": prelookup} if prelookup is not None else {})}
 
 
 def confirmed_run(audit, proof, number):
@@ -90,6 +127,15 @@ def confirmed_run(audit, proof, number):
             and isinstance(audit.get("finished_at"), datetime)
             and not audit.get("active_order_number") and number in (audit.get("order_numbers") or [])):
         return False
+    if proof.get("prelookup_lock") is not None:
+        previous = proof["prelookup_lock"]
+        try:
+            if not (_utc(audit.get("started_at")) <= _utc(previous["started_at"])
+                    <= _utc(previous["reference_phase"]["at"])
+                    <= _utc(audit["finished_at"])):
+                return False
+        except ReviewRequired:
+            return False
     results = [r for r in audit.get("results", []) if r.get("order_number") == number]
     return (len(results) == 1 and results[0].get("outcome") == "manual_review"
             and results[0].get("code") == "automatic_run_interrupted"
@@ -103,11 +149,11 @@ def interruption_blocker(hold, lock, number, audit, has_job):
         return "prior_job"
     if not hold:
         return "missing_hold"
-    if lock and lock.get("status") == "in_progress":
-        return "open_lock"
     try:
         proof = interruption_evidence(hold, lock, number)
     except ReviewRequired:
+        if lock and lock.get("status") == "in_progress":
+            return "open_lock"
         return "lock_evidence" if lock else "missing_start_evidence"
     if not confirmed_run(audit, proof, number):
         return "run_evidence"
@@ -128,7 +174,7 @@ async def interruption_candidates(db, requested, *, reasons=None):
     locks = {x["order_number"]: x async for x in db.qoyod_manual_send_locks.find(match)}
     runs = {x["run_id"]: x async for x in db.qoyod_manual_auto_runs.find(
         {"run_id": {"$in": [h.get("run_id") for h in holds]}},
-        {"run_id": 1, "actor": 1, "status": 1, "finished_at": 1,
+        {"run_id": 1, "actor": 1, "status": 1, "started_at": 1, "finished_at": 1,
          "active_order_number": 1, "order_numbers": 1, "results": 1})}
     holds_by_number = {h["order_number"]: h for h in holds}
     ready = []
@@ -346,13 +392,17 @@ async def recover(db, row, actor):
         raise ReviewRequired()
     if await inspect_failure(db, number, interrupted=bool(proof.get("interrupted"))) != proof:
         raise ReviewRequired()
+    lock_options = ({"expected_prelookup_lock": proof["prelookup_lock"]}
+                    if proof.get("prelookup_lock") is not None
+                    else {"expected_failed_lock": proof["lock_id"]})
+    if proof.get("interrupted") and not proof["lock_id"]:
+        lock_options = {"require_new_lock": True}
     try:
         result = await manual_send_one(
             db, user_id="main", orders_user_id=owner, order_number=number,
             actor=actor, prepaid_only=True, recovery_expected_total=str(sar),
             reviewed_salla_snapshot=snapshot,
-            expected_failed_lock=proof["lock_id"],
-            **({"require_new_lock": True} if proof.get("interrupted") and not proof["lock_id"] else {}))
+            **lock_options)
     except ManualSendRefused as exc:
         # Even an existing invoice isn't a confirmed paid recovery.
         raise ReviewRequired() from exc

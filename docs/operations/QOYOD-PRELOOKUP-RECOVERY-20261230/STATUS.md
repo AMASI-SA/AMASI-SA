@@ -42,14 +42,14 @@ uses a recent lock, a matching closed run and lookup marker, so elapsed age is
 not authorization. The D task venv unittest run exited 1 with the intended
 failure: `open_lock is not None`. No environment failure or provider call.
 
-## Proposed change contract — not implemented yet
+## Implemented WIP contract — not release ready
 
 Admit only owner-reviewed prepaid interrupted attempts with a matching closed
 run audit, no previous manual job or invoice/payment IDs, and the exact durable
 lookup marker. Preserve complete owner-bound selection generation, current role,
 idle cycle, fresh Salla payment/accounting, exact totals and live Qoyod lookup.
 
-Add a narrow `expected_prelookup_lock` to the internal sender/acquisition seam.
+Added a narrow `expected_prelookup_lock` to the internal sender/acquisition seam.
 One CAS must transfer old in-progress actor/lock/phase to a NEW actor/lock while
 remaining in progress. Do not create an intermediate failed/free state and do
 not manufacture an HTTP failure. Fence the old worker's write-phase transition
@@ -62,7 +62,47 @@ cycle, partial/unknown/COD payment, prior jobs, or ambiguous acknowledgements.
 Do not broaden the failed/no-lock recovery paths in this slice. Only an actual
 saved invoice AND payment may resolve the quarantine.
 
-Next: complete independent read-only safety review, implement the minimal atomic
-transfer and negative/race tests, run focused then isolated-Mongo/CI evidence.
+The read-only design reviewer approved direct atomic transfer and identified
+the earlier payment-only branch as requiring a leaf rejection. The implementation
+adds that rejection, exact old lock/actor/start/phase CAS, new lock identity and
+closed-run timestamp ordering. The focused original reference-review suite now
+passes 28 tests (exit 0); `git diff --check` passes. This does not yet verify the
+new concurrency and negative matrix; no production or provider call was made.
+
+Next: add negative and concurrency cases, obtain independent implementation
+review, then run isolated-Mongo and original CI evidence. The implementation is
+WIP and must not be frozen as a release or deployed from this checkpoint.
 Keep the original production tree untouched. Do not claim financial completion
 from an admitted queue or a saved selection list.
+
+## Owner resume and current release gate, 2026-12-30
+
+The owner explicitly resumed sending after current publication completion, using
+the browser/terminal programmatically without native screen control. The Mezan
+connector still reports read-only and no Qoyod network access. The old Code
+session disconnected; a fresh browser connection eventually loaded and a new,
+isolated terminal was created. Other terminals and clipboard were preserved.
+
+The original guard `status` returned exit 0, active=true, actor
+`stock-review-2665`, prepared `2026-12-30T13:07:22.053704+00:00`, deployment
+`dd4b5aca084ed99187708b92b8839b83a5753ad3`, runtime
+`rg5-e42376adc1f0601e3ac22062ac5690b3cd43725dacde44a21bf8f95cba67a8ed`.
+No verify, abort, lease modification, /app source change or financial send was
+performed. Preserve this foreign lease and wait for its owner's original proof.
+
+A separate read-only public health probe still observed the preceding Source
+`9980e98112836d3e16416ae21b08d0e78581fbb7` / runtime
+`rg5-ffc0172029acf1e5a061115b8398b37c33dc27f7b027c814e338cbcb829ce05a`,
+with verified identity, critical hashes and frontend flags true. Build metadata
+returned JSON and that same source. These reads do not replace original verify.
+
+The automatic cycle was idle/complete, finished 2026-12-30T12:53:03.756Z,
+next due 14:53:03.756Z. The retained paid-method selection still displays 30
+404 review candidates plus three ordinary rows. One candidate's read-only plan
+was prepared, but final send was not invoked and no manual job was admitted.
+Selection, payment completeness and current invoice absence remain distinct.
+
+The next operational action is to read the exact #2665 publication success and
+its original three-check verify/inactive result, then recheck current release,
+cycle and plan before one canary. Confirm its saved invoice AND payment before
+bounded remaining admissions; never resubmit an uncertain acknowledgement.

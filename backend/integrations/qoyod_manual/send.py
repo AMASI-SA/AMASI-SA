@@ -1038,6 +1038,7 @@ def _to_int(v: Any) -> Optional[int]:
 
 async def _acquire_lock(db, *, user_id: str, order_number: str,
                         actor: str, expected_failed_lock: Optional[str] = None,
+                        expected_prelookup_lock: Optional[dict] = None,
                         require_new_lock: bool = False) -> str:
     """G1 — atomic idempotency lock.
 
@@ -1046,6 +1047,8 @@ async def _acquire_lock(db, *, user_id: str, order_number: str,
     `ManualSendRefused` if the order is already locked by another
     in-progress send OR has already completed.
     """
+    if sum((expected_failed_lock is not None, expected_prelookup_lock is not None, require_new_lock)) > 1:
+        raise ManualSendRefused("recovery_live_facts_changed", "تعارض إثبات المحاولة السابقة")
     coll = db.qoyod_manual_send_locks
     # Fire-and-forget: ensure unique index (idempotent).
     try:
@@ -1057,6 +1060,28 @@ async def _acquire_lock(db, *, user_id: str, order_number: str,
     now = datetime.now(timezone.utc)
     existing = await coll.find_one(
         {"order_number": order_number, "user_id": user_id})
+    if expected_prelookup_lock is not None:
+        from .reference_review import prelookup_lock_snapshot, PRELOOKUP_ID_FIELDS, ReviewRequired
+        try:
+            previous = prelookup_lock_snapshot(existing, user_id, order_number)
+            if previous != expected_prelookup_lock:
+                raise ReviewRequired()
+        except ReviewRequired as exc:
+            raise ManualSendRefused("recovery_live_facts_changed", "تغير سياج القراءة السابقة") from exc
+        # One transfer, with no unlocked/failed intermediate state. The new ID
+        # fences both the old worker's write transition and its finalization.
+        acquired = await coll.update_one(
+            {"order_number": order_number, "user_id": user_id, "status": "in_progress",
+             "lock_id": previous["lock_id"], "actor": previous["actor"],
+             "started_at": previous["started_at"], "reference_phase": previous["reference_phase"],
+             "last_error": None, **{key: None for key in PRELOOKUP_ID_FIELDS}},
+            {"$set": {"status": "in_progress", "lock_id": lock_id, "actor": actor,
+                       "started_at": now, "last_error": None,
+                       "prelookup_recovery": previous},
+             "$unset": {"reference_phase": "", "finished_at": ""}})
+        if acquired.matched_count != 1:
+            raise ManualSendRefused("recovery_live_facts_changed", "تغير سياج القراءة السابقة")
+        return lock_id
     if require_new_lock and existing is not None:
         raise ManualSendRefused("recovery_live_facts_changed", "ظهر قفل جديد للطلب")
     if expected_failed_lock is not None and (
@@ -2610,6 +2635,7 @@ async def manual_send_one(
     recovery_expected_total: Optional[str] = None,
     reviewed_salla_snapshot: Optional[dict] = None,
     expected_failed_lock: Optional[str] = None,
+    expected_prelookup_lock: Optional[dict] = None,
     require_new_lock: bool = False,
 ) -> dict:
     """Push a single Salla order to Qoyod using the 4-step manual path.
@@ -2619,6 +2645,11 @@ async def manual_send_one(
     with a business-level reason. Uncaught exceptions bubble up as
     HTTP 500 — the caller records them.
     """
+    if sum((expected_failed_lock is not None, expected_prelookup_lock is not None, require_new_lock)) > 1:
+        raise ManualSendRefused("recovery_live_facts_changed", "تعارض إثبات المحاولة السابقة")
+    if expected_prelookup_lock is not None and (
+            not prepaid_only or recovery_expected_total is None or reviewed_salla_snapshot is None):
+        raise ManualSendRefused("recovery_live_facts_changed", "يلزم إثبات الدفع والمحاسبة الحالية")
     # ── 0) Load inbox row (representative — newest for this order) ──
     inbox_owner_ids = list(dict.fromkeys(
         value for value in (str(user_id), str(orders_user_id or "").strip())
@@ -2709,6 +2740,10 @@ async def manual_send_one(
     # path — they are not "legacy".
     legacy_qid = row.get("qoyod_invoice_id")
     legacy_source = row.get("qoyod_invoice_source")
+    if expected_prelookup_lock is not None:
+        from .reference_review import PRELOOKUP_ID_FIELDS
+        if any(row.get(key) for key in PRELOOKUP_ID_FIELDS):
+            raise ManualSendRefused("recovery_live_facts_changed", "ظهر إثبات فاتورة أو سداد سابق")
     if legacy_qid and _is_real(legacy_qid) \
             and legacy_source != "manual_plan_b":
         raise ManualSendRefused(
@@ -2944,6 +2979,7 @@ async def manual_send_one(
     lock_id = await _acquire_lock(
         db, user_id=user_id, order_number=str(order_number), actor=actor,
         **({"require_new_lock": True} if require_new_lock else {}),
+        **({"expected_prelookup_lock": expected_prelookup_lock} if expected_prelookup_lock is not None else {}),
         **({"expected_failed_lock": expected_failed_lock} if expected_failed_lock is not None else {}))
 
     # ── Payment-only retry branch (2026-07-09) ─────────────────────
