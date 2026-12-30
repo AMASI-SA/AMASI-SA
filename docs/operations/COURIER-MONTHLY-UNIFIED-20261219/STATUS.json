@@ -8,7 +8,7 @@
   "integrated_supplier_commit": "0dc0c9491e",
   "native_repository": "AMASI-SA/amasi-mobile",
   "native_branch": "codex/courier-monthly-unified-20261219",
-  "state": "PR2676_MERGED_CI_GREEN_DURABLE_BACKUP_VERIFIED_READY_FOR_ACTUAL_APP_GATES",
+  "state": "PR2676_MERGED_DURABLE_FULL_AND_SUPPLEMENT_BACKUPS_VERIFIED_READY_FOR_APP_FF",
   "continuation_chat": "01a2940d-3491-7543-a4bf-51a0ae70f814",
   "fresh_production_base": "2cd727749ec1e0f07e192942386af219e1664eca",
   "integrated_production_checkpoint": "5155ab07a10bc8f9d5ae54da773c85e4002b0f30",
@@ -485,7 +485,7 @@
   "private_download_shortcuts": {
     "directory": "/app/.release-preserved/courier-2676-private-download",
     "mode": "0700",
-    "contents": "Owned baseline.tar.gz symlink plus exact verified regular baseline.json copy; original /tmp targets retained. Manifest copy1421241bytes SHA de56757a2f3e3bb55f23d9f6ea1e9921d9bf1edf2688a844166480ae57c8c68c.",
+    "contents": "Only owned regular courier-2676-current-supplement.tar.gz copy remains; original archive/manifest and three chunks retained privately in/tmp and verified durable Windows backup.",
     "before_publication": "After durable hash verification remove only task-created transfer symlinks/copies and empty owned folder; preserve target originals."
   },
   "manual_browser_handoff": {
@@ -519,5 +519,18 @@
       }
     ],
     "native_download_method": "Quick Open absolute transfer file; focus Explorer, Menu key, native Download. Browser event may expose no local path; exact local file size/hash is the completion evidence."
+  },
+  "pre_update_preservation_proof": {
+    "supplement_sha256": "3f731b4c72e9d4434aa71bf3fd5ee6cd6b0132cd1830e6bc39ca806d8f5d9ec3",
+    "supplement_bytes": 6689,
+    "comparison_sha256": "19fe60d28d822d6e5dc13279f5c0f176842ede40a05a08744fdc5bc37ed5347a",
+    "original_count": 5252,
+    "matching_originals": 5251,
+    "env_match": true,
+    "descriptor_same_name_set": true,
+    "descriptor_old_entries": 32317,
+    "descriptor_current_entries": 32422,
+    "supplement_durably_verified": true,
+    "classification": "Only generated name-list descriptor changed: same name set/mode,105additional duplicate lines. Current exact bytes privately supplemented and durably hash verified;5251other originals including2env exact. No financial DB snapshot."
   }
 }
