@@ -3,6 +3,12 @@ from copy import deepcopy
 from datetime import datetime, timedelta, timezone
 
 from .contract import ContractError, timestamp
+from .providers.amazon import SOURCE_VERSION as AMAZON_ORDER_VERSION
+from .reads.noon import SOURCE_VERSION as NOON_ORDER_VERSION
+from .reads.trendyol import SOURCE_VERSION as TRENDYOL_ORDER_VERSION
+
+ORDER_VERSIONS = {"amazon_sa": AMAZON_ORDER_VERSION, "noon_ksa": NOON_ORDER_VERSION,
+                  "trendyol_ksa": TRENDYOL_ORDER_VERSION}
 
 
 def _observed(value, now):
@@ -43,7 +49,7 @@ def project_readiness(row, channel, *, credentials_available, status, eligible, 
             last = {"observed_at": at, "scope": safe_scope, "current": False}
     proved = bool(last and eligible and status == "ready" and row.get("generation")
                   and row.get("last_read_generation") == row["generation"]
-                  and last["scope"]["source_version"] != "unproven"
+                  and last["scope"]["source_version"] == ORDER_VERSIONS.get(channel)
                   and last["scope"]["last_updated_after"] == config.get("last_updated_after")
                   and last["scope"]["last_updated_before"] == config.get("last_updated_before"))
     if last:

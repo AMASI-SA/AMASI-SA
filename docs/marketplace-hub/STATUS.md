@@ -7,6 +7,43 @@ owner approval; it does not activate the committed network or channel switches.
 
 ## Current PM follow-up — impact proof before further integration
 
+### Integrated native-fake-read to shared-piece lab source
+
+Resume parent is pushed WIP `433334045d686cf27a3a9ff4e692d551d360312f`;
+the required impact-only commit remains independently reviewable at 06fa322f.
+The integrated batch adds actual provider classes over fixed MockTransport,
+explicitly labelled synthetic enrichment, exact matching/hold reasons, a shared
+proposal pool, and authenticated fixed-body HTTP/UI lab. It never constructs
+ReadBroker with mocked approval against the account database: official readiness
+is read only for comparison and remains separate from simulation.
+
+Four persisted phases show one shared unit allocated once, exact replay without
+another claim, partial cancellation releasing only the shared item while its
+accessory stays proposed, then another channel's new proposal revision retry.
+Both kit color options and the separate product use one net-available synthetic
+source. Native-only missing evidence is separately visible as held; known initial
+financial estimates and unknown post-cancellation settlement are distinct views.
+The endpoint accepts `{}` only; read grants cannot start it. Repeated full runs
+return the saved result. Step checkpoints and durable proposal receipts permit
+restart after a claim commits but before its phase checkpoint is written.
+
+Fresh focused root HTTP/journey/page-grant verification: **98 passed**, then
+**37 readiness/HTTP cases** after a three-case RED/GREEN correction binding proof
+to each provider's exact orders version. Independent evidence: **79 frontend
+cases /4 suites**, **28 journey cases**, and **4 new actual Mongo recovery cases**.
+Independent review reproduced a stale-runner fence omission; the final source
+checks run ownership before creating the pool too. Four Mongo recovery tests
+are green, including post-apply cancel/retry interruption to exact pool revision
+6 and foreign-token preservation. Combined with prior matrices, **93 actual
+Mongo cases** are required by CI (original84 + shared-pool5 + recovery4).
+
+Full integrated backend/frontend/build/browser and exact-head CI verification
+are the next gate; the focused counts above are not substituted for it. All
+remaining files are now reviewable at this checkpoint. Operational inventory,
+Salla, ERP, Qoyod and financial sentinels remain untouched. Only labelled pool
+and lab-run documents are writable in this path. No real account result or
+secret, provider network activation, release lease, /app, merge or deployment.
+
 ### WIP checkpoint after independent impact commit
 
 First required impact-only source was pushed at

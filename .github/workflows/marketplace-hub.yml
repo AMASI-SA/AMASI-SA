@@ -8,6 +8,7 @@ on:
       - 'backend/tests/test_marketplace_hub*'
       - 'backend/web_page_access.py'
       - 'frontend/src/pages/MarketplaceHub*'
+      - 'frontend/src/pages/MarketplaceProposalLab*'
       - 'scripts/testing/marketplace_hub/**'
       - '.github/workflows/marketplace-hub.yml'
   workflow_dispatch:
@@ -58,7 +59,7 @@ jobs:
           python - <<'PY'
           from xml.etree import ElementTree as ET
           cases = ET.parse('marketplace-results.xml').getroot().findall('.//testcase')
-          assert len(cases) >= 650
+          assert len(cases) >= 800
           channels = ('amazon_sa', 'noon_ksa', 'trendyol_ksa')
           original_names = (
               'test_separate_processes_commit_one_order_receipt_and_line',
@@ -76,6 +77,16 @@ jobs:
           readonly = [row for row in cases if row.get('classname', '').endswith('test_marketplace_hub_readonly_mongo')]
           assert len(readonly) >= 9, 'Native connection stop/restart Mongo matrix did not execute'
           assert all(sum(channel in row.get('name', '') for row in readonly) >= 3 for channel in channels)
+          impact = [row for row in cases if row.get('classname', '').endswith('test_marketplace_hub_impact')]
+          assert len(impact) >= 31, 'Whole-order impact/mapping regressions did not execute'
+          proposals = [row for row in cases if row.get('classname', '').endswith('test_marketplace_hub_proposals_mongo')]
+          assert len(proposals) >= 5, 'Shared last-piece real-Mongo matrix did not execute'
+          races = {row.get('name') for row in proposals if row.get('name', '').startswith('test_real_three_channel_processes_allocate_last_blue_once_then_partial_cancel_and_retry[')}
+          assert races == {f'test_real_three_channel_processes_allocate_last_blue_once_then_partial_cancel_and_retry[{channel}]' for channel in channels}
+          journeys = [row for row in cases if row.get('classname', '').endswith('test_marketplace_hub_journey')]
+          assert len(journeys) >= 28, 'Native fake-read to match/hold journeys did not execute'
+          recovery = [row for row in cases if row.get('classname', '').endswith('test_marketplace_hub_lab_recovery_mongo')]
+          assert len(recovery) >= 4, 'Full lab interruption/restart proof did not execute'
           assert not any(row.find(tag) is not None for row in cases for tag in ('skipped', 'failure', 'error'))
           PY
       - uses: actions/upload-artifact@v4
@@ -106,6 +117,7 @@ jobs:
         run: >-
           yarn test --watchAll=false --runInBand --runTestsByPath
           src/pages/MarketplaceHub.test.jsx src/pages/MarketplaceHub.integration.test.jsx src/pages/MarketplaceHub.connections.test.jsx
+          src/pages/MarketplaceProposalLab.test.jsx
           src/components/MezanV2NavigationShell.test.jsx
           src/components/OwnerOnlyRoute.test.jsx src/App.operationalRoutes.test.jsx
       - name: Compile the complete source without deployment

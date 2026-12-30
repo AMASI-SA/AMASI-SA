@@ -111,3 +111,15 @@ async def test_stopping_one_channel_preserves_other_channels_proof_and_preview(h
             assert await harness.database[CONNECTIONS].find_one({"channel": channel}) == before[channel]
             assert (await harness.broker.connection(OWNER, channel))["readiness"]["orders_read_permission"]["state"] == "proven"
             assert (await harness.preview(channel))["duplicate_records"] == 1
+
+
+@pytest.mark.parametrize("channel", CHANNELS)
+async def test_success_metadata_for_another_provider_version_cannot_prove_this_channel(harness, channel):
+    await harness.preview(channel)
+    row = await harness.database[CONNECTIONS].find_one({"channel": channel})
+    history = deepcopy(row["last_successful_read"])
+    history["scope"]["source_version"] = "synthetic-unrelated-inventory-provider-v1"
+    await harness.database[CONNECTIONS].update_one({"_id": row["_id"]}, {"$set": {"last_successful_read": history}})
+    connection = await harness.broker.connection(OWNER, channel)
+    assert connection["readiness"]["orders_read_permission"]["state"] == "unproven"
+    assert connection["connection_verified"] is False

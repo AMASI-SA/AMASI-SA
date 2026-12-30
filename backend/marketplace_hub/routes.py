@@ -19,6 +19,10 @@ class StrictBody(BaseModel):
     model_config = ConfigDict(extra="forbid", strict=True, str_strip_whitespace=True)
 
 
+class ProposalLabBody(StrictBody):
+    pass
+
+
 class AccountBody(StrictBody):
     channel: Channel
     seller_id: str = Field(min_length=1, max_length=80)
@@ -131,6 +135,22 @@ def make_marketplace_hub_router(db, current_user):
     @router.post("/reviews/resolve")
     async def resolve(body: ReviewBody, actor=Depends(writer), user=Depends(current_user)):
         return await execute(lambda: store.resolve_review(actor[0], body.model_dump(), actor_id=str(user["id"])))
+
+    from .lab import ProposalLab
+    from .providers.base import ProviderReadError
+    lab = ProposalLab(db)
+
+    @router.get("/proposals/overview")
+    async def proposal_overview(actor=Depends(access)):
+        return {"mode": "synthetic_proposal_lab", "result": await execute(lambda: lab.latest(actor[0])), "can_manage": actor[1]}
+
+    @router.post("/proposals/demo")
+    async def proposal_demo(body: ProposalLabBody, actor=Depends(writer)):
+        try:
+            result = await execute(lambda: lab.run(actor[0]))
+            return {**result, "can_manage": actor[1]}
+        except ProviderReadError:
+            raise HTTPException(503, detail={"code": "marketplace_lab_fixture_unavailable"}) from None
 
     from .readonly_routes import make_readonly_router
     router.include_router(make_readonly_router(db, current_user))
