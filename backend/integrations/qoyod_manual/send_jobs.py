@@ -241,6 +241,10 @@ async def _hold_unknown(db, row):
     at = row.get("started_at") or row["created_at"]
     selector = {"_id": f"main:{row['order_number']}"}
     old = await db.qoyod_manual_auto_quarantines.find_one(selector)
+    if old and row.get("operation") == "send_prepaid":
+        # The terminal job itself fences replay. Preserve the original or a
+        # concurrent hold rather than replacing its evidence after a send.
+        return
     if old:
         last = old.get("resolved_at") or old.get("last_seen_at")
         if isinstance(last, datetime):
@@ -343,6 +347,11 @@ async def _run_with_runner(db, token, *, executor=None):
         if row.get("operation") == "review_reference":
             from .reference_review import check_hold
             await check_hold(db, row["reference_failure"])
+        if row.get("operation") == "send_prepaid":
+            from .prepaid_send import check_hold
+            if "_prepaid_hold" not in row:
+                raise RuntimeError("prepaid_hold_proof_missing")
+            await check_hold(db, row["order_number"], row["_prepaid_hold"])
         if not await runner_lease.is_current(db, token):
             raise RuntimeError("manual_runner_lease_lost")
         if not await db.qoyod_manual_send_jobs.find_one(

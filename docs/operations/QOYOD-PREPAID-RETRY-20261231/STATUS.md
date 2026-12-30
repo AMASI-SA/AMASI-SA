@@ -50,11 +50,23 @@ Fresh local checks: Python -B -m pytest tests/test_qoyod_manual_send_jobs.py -q:
 exit0,34 passed in4.18s. The formerly red partial-payment case is green.
 Focused Jest client/page suites: exit0,53 passed in5.378s. git diff --check:
 exit0. Tests isolate provider boundaries; these are not production receipts.
-Dedicated currency/hold/receipt contract coverage and independent Backend
-review are still pending. No release lease, merge, publication or financial
-write was performed by this checkpoint; it is not a ready A/B candidate.
+Independent review identified post-sender error classification, a hold change
+during reference lookup, and legacy retry evidence under an old amount code.
+All three are addressed: exact original read-only phase/error proof is needed
+for a post-sender refusal; every POST composes the unchanged-hold check with
+existing job/runner lease and authority checks; prior legacy retry evidence is
+not admitted. Existing/concurrent holds are preserved on an unknown outcome.
 
-Next: add dedicated contract regressions, complete independent review, run
-affected existing suites, then prepare a reviewed source and intent candidate.
+New dedicated tests exercise real settlement/accounting validators and Mongo
+CAS, with synthetic provider I/O. HTTP-boundary cases prove zero POST after a
+hold changes during lookup and no second POST after a concurrent hold change.
+Affected suites:136 passed plus91 subtests in15.34s, exit0. Missing/partial/
+different receipts remain needs_review and cannot rearm; exact paid success
+and refusal-only explicit retry are covered. Broader sender regression checks
+and final independent review remain pending. No release lease, merge,
+publication or financial write was performed by this checkpoint.
+
+Next: complete final review and affected sender/client regression suites, then
+freeze the reviewed source and intent candidate. This is not ready to publish.
 Any later publication requires its own exact reviewed A/B artifact and approval;
 the owner's completed2678 authorization is not treated as a new-source approval.

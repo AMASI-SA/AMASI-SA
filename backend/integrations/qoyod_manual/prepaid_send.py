@@ -3,7 +3,7 @@ from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation
 
 from .reference_review import (
-    PRELOOKUP_ID_FIELDS, ReviewRequired, settled_facts, verified_accounting,
+    PRELOOKUP_ID_FIELDS, ReviewRequired, _utc, settled_facts, verified_accounting,
 )
 from .send import ManualSendRefused, _check_prepaid_scope
 
@@ -50,11 +50,7 @@ async def _resolve_same_amount_hold(db, hold, actor, result):
     if not hold or hold.get("code") != "qoyod_preflight_total_mismatch":
         return
     # A concurrent hold or changed retry evidence must retain its own history.
-    fields = ("user_id", "order_number", "status", "code", "run_id", "last_seen_at",
-              "attempt_count", "detail", "manual_retry_attempt_count", "last_manual_retry_at",
-              "last_manual_retry_error", "resolved_at", *PRELOOKUP_ID_FIELDS)
-    selector = {"_id": hold["_id"], **{key: {"$eq": hold.get(key)} for key in fields}}
-    await db.qoyod_manual_auto_quarantines.update_one(selector, {"$set": {
+    await db.qoyod_manual_auto_quarantines.update_one(_same_hold(hold), {"$set": {
         "status": "resolved", "resolved_by": actor,
         "resolved_at": datetime.now(timezone.utc), "resolution": "verified_prepaid_amount_retry",
         "resolved_invoice_id": result["invoice_id"], "resolved_payment_id": result["payment_id"],
@@ -68,6 +64,30 @@ def _same_hold(hold):
     return {"_id": hold["_id"], **{key: {"$eq": hold.get(key)} for key in fields}}
 
 
+async def check_hold(db, number, hold):
+    if hold:
+        unchanged = await db.qoyod_manual_auto_quarantines.find_one(_same_hold(hold), {"_id": 1})
+    else:
+        unchanged = not await db.qoyod_manual_auto_quarantines.find_one({
+            "_id": f"main:{number}", "user_id": "main", "status": "open"}, {"_id": 1})
+    if not unchanged:
+        raise ManualSendRefused("recovery_live_facts_changed", "تغير حجز الطلب قبل الإرسال")
+
+
+def _read_only_refusal(lock, error):
+    phase = (lock or {}).get("reference_phase") or {}
+    if (not lock or lock.get("status") != "failed" or not lock.get("lock_id")
+            or lock.get("last_error") != {"code": error.code, "message": error.message, "detail": error.extra}
+            or set(phase) != {"lock_id", "stage", "at"}
+            or phase.get("lock_id") != lock["lock_id"] or phase.get("stage") != "lookup"
+            or any(lock.get(key) for key in PRELOOKUP_ID_FIELDS)):
+        return False
+    try:
+        return _utc(lock.get("started_at")) <= _utc(phase.get("at")) <= _utc(lock.get("finished_at"))
+    except ReviewRequired:
+        return False
+
+
 async def send_settled_prepaid(db, row, actor, *, prewrite_codes):
     from . import auto_send
     from .canary_batch import SAFE_ALREADY_SENT_CODES
@@ -78,7 +98,9 @@ async def send_settled_prepaid(db, row, actor, *, prewrite_codes):
         "_id": f"main:{number}", "user_id": "main", "order_number": number,
         "status": "open"})
     if hold and (hold.get("code") not in prewrite_codes or hold.get("resolved_at")
-                 or any(hold.get(key) for key in PRELOOKUP_ID_FIELDS)):
+                 or any(hold.get(key) for key in PRELOOKUP_ID_FIELDS)
+                 or hold.get("manual_retry_attempt_count") or hold.get("last_manual_retry_at")
+                 or hold.get("last_manual_retry_error")):
         raise ManualSendRefused(
             "prepaid_existing_hold_blocked", "الطلب محجوز؛ يلزم إثبات المحاولة السابقة قبل إعادة الإرسال")
 
@@ -111,16 +133,15 @@ async def send_settled_prepaid(db, row, actor, *, prewrite_codes):
             "prepaid_preflight_unconfirmed", "تعذر إثبات المبلغ والمحاسبة الحالية قبل الإرسال") from exc
     if await _current_settled_facts(db, owner, number) != facts:
         raise ManualSendRefused("recovery_live_facts_changed", "تغيرت حقائق السداد قبل الإرسال")
-    if hold:
-        unchanged = await db.qoyod_manual_auto_quarantines.find_one(_same_hold(hold), {"_id": 1})
-    else:
-        unchanged = not await db.qoyod_manual_auto_quarantines.find_one({
-            "_id": f"main:{number}", "user_id": "main", "status": "open"}, {"_id": 1})
-    if not unchanged:
-        raise ManualSendRefused("recovery_live_facts_changed", "تغير حجز الطلب قبل الإرسال")
+    await check_hold(db, number, hold)
+    # In-memory only, shared with this worker's existing before-every-POST
+    # callback. It composes the hold fence with lease and owner checks.
+    row["_prepaid_hold"] = hold
 
     # The sender repeats its existing snapshot, method, total and lock fences.
-    # Nothing raised after this call may be classified as a pre-write refusal.
+    # A repeated business code is not proof that the sender made no writes:
+    # its final payload check follows customer/product calls. Only its exact
+    # actor-bound read-only phase can establish that fact after an exception.
     try:
         result = await auto_send.manual_send_one(
             db, user_id="main", orders_user_id=owner, order_number=number, actor=actor,
@@ -131,6 +152,12 @@ async def send_settled_prepaid(db, row, actor, *, prewrite_codes):
         if exc.code in SAFE_ALREADY_SENT_CODES:
             raise ManualSendRefused(
                 "prepaid_receipt_unconfirmed", "الفاتورة موجودة؛ يلزم إثبات السداد دون إعادة إرسال") from exc
+        if exc.code in prewrite_codes:
+            lock = await db.qoyod_manual_send_locks.find_one({
+                "user_id": "main", "order_number": number, "actor": actor})
+            if not _read_only_refusal(lock, exc):
+                raise ManualSendRefused(
+                    "prepaid_outcome_unconfirmed", "يلزم فحص نتيجة المحاولة قبل إعادة إرسال الطلب") from exc
         raise
     await _confirmed_receipt(db, number, actor, result)
     await _resolve_same_amount_hold(db, hold, actor, result)
