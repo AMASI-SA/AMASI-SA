@@ -7,10 +7,10 @@
   "source_base_sha": "7c0c0e46357ba5c0394bc149258341460cd7f689",
   "status_branch": "codex/competitor-observatory-2673-ops",
   "status_branch_base_sha": "6b69ea5eaf2af9edce30b305a2a18424ebdaf1c7",
-  "observed_at_utc": "2026-12-30T20:49:05.356547+00:00",
+  "observed_at_utc": "2026-12-30T21:53:04.904962+00:00",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2683",
   "draft": true,
-  "state": "B_intent_frozen_original_Linux_validation_passed_exact_B_CI_and_runtime_provisioning_pending",
+  "state": "frozen_B_preserved_runtime_path_approved_revision_and_verification_in_progress",
   "development_acceptance": {
     "reviewed_source_sha": "42cfebf7b83fbd47bb13cdd8ba64b9ebc3c72fc2",
     "original_delivery_sha": "bc299d8440cfa8abf76c985117eae89cd262942d",
@@ -152,7 +152,67 @@
   "release_guard": "isolated original adapter candidate validation only; no shared /app status, rehearsal, prepare, prepublish, verify or lease by this chat",
   "production_changed": false,
   "continuity_ledger": "Issue1006 is at platform comment limit; current task issue2673, Draft2683 and this separate unmerged Ops status branch hold continuation. Ops commits must not be merged into source A2 or after B.",
-  "next_safe_action": "Finish exact-B CI independently while coordinating actual Production web provisioning and approved owner/database binding; preserve prior release lease until its owner hands it off and fresh original status is inactive. No merge/publication or activation until all applicable gates pass.",
+  "next_safe_action": "Finish and independently review runtime revision, run actual Mongo integration with zero skips, push reviewable source; resolve CI execution budget without skipping mandatory gates; then fresh A/artifact/B from latest valid production base. Preserve frozen B, all existing monitors, and the financial window.",
   "previous_status_checkpoint_sha": "63c6ce805f00ce9e8b441d59a95d73238f5ef4a9",
-  "intent_commit_B": "0954a2e528eeb1d8e8fb09436219162bbad9ca7e"
+  "intent_commit_B": "0954a2e528eeb1d8e8fb09436219162bbad9ca7e",
+  "frozen_B_final_checks": {
+    "sha": "0954a2e528eeb1d8e8fb09436219162bbad9ca7e",
+    "success": 66,
+    "conditional_skipped": 6,
+    "cancelled": 1,
+    "pending": 0,
+    "operational_run": 52836890481,
+    "attempts": [
+      {
+        "job_id": 163560361456,
+        "suite_passed": 9830,
+        "subtests_passed": 173,
+        "suite_seconds": 1468.95,
+        "conclusion": "cancelled_at_25_minute_cap"
+      },
+      {
+        "job_id": 163575977329,
+        "suite_passed": 9830,
+        "subtests_passed": 173,
+        "suite_seconds": 1475.21,
+        "conclusion": "cancelled_at_25_minute_cap",
+        "artifact_id": 18280675632
+      }
+    ],
+    "later_mandatory_gates_executed": false,
+    "A2_equivalent_suite_seconds": 1212.47,
+    "root_cause": "Distributed slowdown; identical test IDs, installed dependency list, Python and runner-image versions. Resource cause remains unproved; intent scans do not explain the difference. No third retry or timeout change."
+  },
+  "runtime_revision": {
+    "branch": "codex/competitor-observatory-2673-runtime-proposal",
+    "checkpoint_sha": "0eef3eb6ddb6dc9a1976d2a68fdfab65e09390dd",
+    "draft_PR": 2684,
+    "supervisor_decision": "https://github.com/AMASI-SA/AMASI-SA/issues/2673#issuecomment-8234776408",
+    "path_adopted": true,
+    "technical_revision_ready": false,
+    "exact_checkpoint_CI": {
+      "readiness": "success",
+      "frontend": "success",
+      "observatory_backend": "failed: Mongo fixture name exceeded63 characters, and one timeout test raced before child entry; cleanup warning followed fixture failure",
+      "run": 52843816251,
+      "job": 163583943583
+    },
+    "in_progress": "Minimal web destination/schedule policy, opaque authoritative worker revision, bounded replay cache with TTL and idempotent request headers, missing-configuration503, actual queue/HTTP worker-process integration. Changes not yet frozen for release.",
+    "latest_local_evidence": {
+      "frontend": {
+        "passed": 98,
+        "suites": 9,
+        "host_node": "24.19.0",
+        "canonical_release_build": false
+      },
+      "HTTP_and_actual_Mongo_base": {
+        "passed": 13,
+        "mongo_version": "7.0.50",
+        "isolated_synthetic_only": true
+      },
+      "acceptance": "In-progress worktree evidence; not exact immutable-source CI."
+    }
+  },
+  "release_coordination": "Existing financial owner still holds its manual operation/window; no explicit release handoff received. Original shared guard status required before any /app operation.",
+  "production_writes_or_activation_by_this_chat": false
 }
