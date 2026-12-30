@@ -57,3 +57,40 @@ test("failure messages never repeat private upstream response bodies", () => {
     expect(service.observatoryError({ response: { status: 500, data: { detail: "private-config-content" } } })).not.toContain("private-config-content");
     expect(service.observatoryError({ response: { status: 403 } })).toContain("الصلاحية");
 });
+
+test("export limit JSON error blob explains how to narrow the export", async () => {
+    const failure = { response: { status: 422, data: new Blob([JSON.stringify({ detail: { code: "export_limit_exceeded" } })], { type: "application/json" }) } };
+    api.get.mockRejectedValue(failure);
+    await expect(service.downloadReport("xlsx", { filter: "all" })).rejects.toBe(failure);
+    expect(failure.response.data.detail?.code).toBe("export_limit_exceeded");
+    expect(service.observatoryError(failure)).toContain("حدد متجرًا أو قسمًا");
+    expect(service.observatoryError(failure)).not.toContain("الرابط");
+});
+
+test("wide report JSON errors request a store or section filter", () => {
+    expect(service.observatoryError({ response: { status: 422, data: { detail: { code: "report_requires_store_or_section_filter" } } } })).toContain("حدد متجرًا أو قسمًا");
+});
+
+test.each([
+    ["text/html", '<img src=x onerror="window.privateExecution=true">'],
+    ["application/json", "{invalid JSON"],
+    ["application/json", JSON.stringify({ detail: { code: "export_limit_exceeded" }, padding: "x".repeat(17000) })],
+])("non-JSON, invalid or oversized export error %s stays generic", async (type, text) => {
+    const blob = new Blob([text], { type });
+    const failure = { response: { status: 422, data: blob } };
+    api.get.mockRejectedValue(failure);
+    await expect(service.downloadReport("pdf", {})).rejects.toBe(failure);
+    expect(failure.response.data).toBe(blob);
+    expect(service.observatoryError(failure)).toBe("تحقق من الرابط والحقول المطلوبة قبل المحاولة مجددًا.");
+    expect(window.privateExecution).toBeUndefined();
+});
+
+test("export blob decoding preserves permission and availability status messages", async () => {
+    for (const status of [403, 409, 503]) {
+        const before = service.observatoryError({ response: { status } });
+        const failure = { response: { status, data: new Blob([JSON.stringify({ detail: { code: "export_limit_exceeded" } })], { type: "application/json" }) } };
+        api.get.mockRejectedValue(failure);
+        await expect(service.downloadReport("pdf", {})).rejects.toBe(failure);
+        expect(service.observatoryError(failure)).toBe(before);
+    }
+});

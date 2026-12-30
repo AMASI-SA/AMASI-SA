@@ -1,6 +1,7 @@
 import api from "../lib/api";
 
 const BASE = "/competitor-observatory";
+const MAX_EXPORT_ERROR_BYTES = 16_384;
 const segment = (value) => encodeURIComponent(String(value));
 const data = (request) => request.then((response) => response.data);
 
@@ -49,9 +50,36 @@ export const setProductFlags = (sourceId, productId, flags) => data(api.patch(
 export const previewArchive = (archive) => data(api.post(`${BASE}/archive/preview`, { archive }));
 export const importArchive = (previewToken) => data(api.post(`${BASE}/archive/import`, { preview_token: previewToken }));
 
+async function decodeExportError(error) {
+    const response = error?.response;
+    const blob = response?.data;
+    if (!(blob instanceof Blob) || blob.size > MAX_EXPORT_ERROR_BYTES) return;
+    const type = (blob.type || response.headers?.get?.("content-type") || response.headers?.["content-type"] || "")
+        .split(";", 1)[0].trim().toLowerCase();
+    if (type !== "application/json" && !type.endsWith("+json")) return;
+    try {
+        const text = typeof blob.text === "function" ? await blob.text() : await new Promise((resolve, reject) => {
+            const reader = new FileReader();
+            reader.onload = () => resolve(String(reader.result || ""));
+            reader.onerror = () => reject(reader.error);
+            reader.readAsText(blob);
+        });
+        const parsed = JSON.parse(text);
+        if (parsed && typeof parsed === "object" && !Array.isArray(parsed)) response.data = parsed;
+    } catch {
+        // Invalid/non-JSON downloads retain the original status and safe message.
+    }
+}
+
 export async function downloadReport(format, values) {
     if (!["xlsx", "pdf"].includes(format)) throw new Error("unsupported_export");
-    const response = await api.get(`${BASE}/export.${format}`, { params: reportParams(values), responseType: "blob" });
+    let response;
+    try {
+        response = await api.get(`${BASE}/export.${format}`, { params: reportParams(values), responseType: "blob" });
+    } catch (error) {
+        await decodeExportError(error);
+        throw error;
+    }
     const url = URL.createObjectURL(response.data);
     const anchor = document.createElement("a");
     anchor.href = url;
@@ -71,7 +99,12 @@ export function riyadhInputTime(value) {
 export function observatoryError(error, fallback = "تعذّر إتمام العملية. حاول مجددًا.") {
     if (error?.response?.status === 403) return "لا تملك الصلاحية اللازمة لهذه العملية.";
     if (error?.response?.status === 409) return "توجد جولة قيد التنفيذ أو أن هذه القائمة محفوظة مسبقًا.";
-    if (error?.response?.status === 422) return "تحقق من الرابط والحقول المطلوبة قبل المحاولة مجددًا.";
+    if (error?.response?.status === 422) {
+        const code = error.response.data?.detail?.code;
+        if (code === "export_limit_exceeded") return "التقرير يتجاوز حد التصدير (٥٬٠٠٠ منتج). حدد متجرًا أو قسمًا ثم أعد التصدير.";
+        if (code === "report_requires_store_or_section_filter") return "التقرير واسع جدًا. حدد متجرًا أو قسمًا لتقليل النتائج ثم أعد المحاولة.";
+        return "تحقق من الرابط والحقول المطلوبة قبل المحاولة مجددًا.";
+    }
     if (error?.response?.status === 503) return "خدمة الرصد غير مهيأة أو غير متاحة حاليًا.";
     return fallback;
 }
