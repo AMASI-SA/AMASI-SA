@@ -602,3 +602,33 @@ async def test_stock_check_reports_source_reason_without_file_or_write(monkeypat
         assert not result.json()["stock_check_passed"]
     assert await db[stock.WORKFLOWS].find_one({}) == before
     assert await db[stock.FILES].count_documents({}) == 0
+
+
+def test_paid_business_source_keeps_customer_intent_and_ignores_tracking():
+    from copy import deepcopy
+
+    o = order()
+    data = {"order_id": "11", "order_number": "12345",
+            "items": [{"order_item_id": "i", "sku": "AMS100", "quantity": 1,
+                       "options_raw": [{"name": "gift", "value": "A"}]}],
+            "shipping": {"company": "AMASI", "address": {"street": "A"}, "status": "pending"},
+            "payment": {"method": "mada", "paid_amount": 105}, "totals": {"total": 105}}
+    o.model_dump = lambda **kw: deepcopy(data)
+    raw = {"id": 11, "items": [{"id": "i"}], "customer": {"id": 1}}
+    source = {"raw_by_source": {"salla_direct": raw}}
+    proof = stock._paid_business_source(source, o)
+    assert proof
+    w = dict(stock_auto=True, paid_stock_intake=True, stock_route="full", stock_carrier="AMASI",
+             paid_business_source_v1=proof)
+    data["shipping"].update(status="creating", tracking_number="123")
+    raw["status"] = "in_progress"
+    assert stock._same_paid_business_source(source, w, o)
+    for change in [{"stock_auto": False}, {"paid_business_source_v1": None}, {"stock_route": "mixed"}]:
+        assert not stock._same_paid_business_source(source, {**w, **change}, o)
+    for obj, field, value in [(data["items"][0], "sku", "AMS101"), (data["items"][0], "quantity", 2),
+                               (data["items"][0], "options_raw", []), (data["payment"], "paid_amount", 0),
+                               (data["shipping"], "address", {"street": "B"}), (raw, "customer", {"id": 2})]:
+        old = obj[field]
+        obj[field] = value
+        assert not stock._same_paid_business_source(source, w, o)
+        obj[field] = old

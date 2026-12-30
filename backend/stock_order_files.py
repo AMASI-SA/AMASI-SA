@@ -64,6 +64,39 @@ async def locations(db, owner, number, line, decision):
     return result
 
 
+def _paid_business_source(source, order):
+    """Versioned preparation evidence, independent of shipment tracking and display metadata."""
+    from order_review_completion import _digest, provider_fingerprint
+
+    if not callable(getattr(order, "model_dump", None)):
+        return None
+    row = order.model_dump(mode="json")
+    raw = (source.get("raw_by_source") or {}).get("salla_direct") or {}
+    shipping = row.get("shipping") or {}
+    if (not raw.get("items") or not row.get("items") or not row.get("order_id")
+            or not shipping.get("address") or not shipping.get("company")
+            or not raw.get("id") or raw.get("address_incomplete")):
+        return None
+    return _digest({
+        "version": 1, "provider": provider_fingerprint(order),
+        "order": {k: row.get(k) for k in ("order_id", "order_number", "customer_notes",
+                                         "staff_notes", "is_gift", "totals", "payment")},
+        "shipping": {k: v for k, v in shipping.items() if k not in (
+            "status", "tracking_number", "tracking_url", "shipment_id")},
+        "source": {k: raw.get(k) for k in ("id", "reference_id", "customer", "notes", "options",
+                                           "payment_method", "payment_status", "amounts")},
+    })
+
+
+def _same_paid_business_source(source, workflow, order):
+    saved = workflow.get("paid_business_source_v1")
+    if (not saved or not workflow.get("stock_auto") or not workflow.get("paid_stock_intake")
+            or workflow.get("stock_route") != "full" or manual_payment(order)
+            or workflow.get("stock_carrier") != order.shipping.company):
+        return False
+    return saved == _paid_business_source(source, order)
+
+
 async def classify(db, owner, order, decision, rows=None, *, intake=None):
     from review_direct_preparation_sync import _direct_identity
     from order_review_completion import source_fingerprint
@@ -152,7 +185,9 @@ async def classify(db, owner, order, decision, rows=None, *, intake=None):
     if not source or not (source.get("raw_by_source") or {}).get("salla_direct", {}).get("items"):
         conflict("stock_source_missing")
     require_gift_address(source)
-    return {"stock_route": "full" if count + services == len(rows) and not any(
+    proof = _paid_business_source(source, order) if automatic and intake is not None else None
+    return {**({"paid_business_source_v1": proof} if proof else {}),
+            "stock_route": "full" if count + services == len(rows) and not any(
                 r.get("supplier_base_leaf") for r in lines) else "mixed",
             "stock_created_at": order.created_at.isoformat(), "stock_carrier": order.shipping.company,
             "stock_source": source_fingerprint(source), "stock_auto": automatic, "items": rows}
@@ -288,9 +323,13 @@ async def verify(db, workflow, order, *, assembled=False, reading_pdf=False):
         reject("payment_ineligible")
     if workflow.get("claim_batch_id"):
         reject("shipping_claimed")
+    if (workflow.get("paid_business_source_v1") and workflow.get("stock_route") == "full"
+            and workflow.get("paid_stock_intake") and not _same_paid_business_source(source, workflow, order)):
+        reject("source_changed")
     if (source_fingerprint(source) != workflow["stock_source"]
             and not ((reading_pdf or (assembled and _confirmed_paid_assembly(workflow, order)))
                      and _same_carrier_reprint(source, workflow))
+            and not _same_paid_business_source(source, workflow, order)
             and not _paid_source_equivalent(source, workflow, order, assembled=assembled, reading_pdf=reading_pdf)):
         reject("source_changed")
     require_gift_address(source)
