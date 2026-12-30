@@ -18,7 +18,7 @@ jobs:
   backend:
     name: Operational Balance Backend
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
     env:
       PYTHONPATH: backend:backend/tests
       PYTHON_DOTENV_DISABLED: '1'

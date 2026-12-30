@@ -2,6 +2,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Receipt } from "@phosphor-icons/react";
 import { useOptionalAuth } from "../context/AuthContext";
 import { getAccountingAccess } from "../services/accountingModule";
+import { observatoryAccess } from "../services/competitorObservatory";
 import LegacyMezanV2NavigationShell, {
     MEZAN_V2_NAV_SECTIONS,
     activeNavigationSection,
@@ -125,6 +126,11 @@ export default function MezanV2NavigationShell(props) {
     const sections = useMemo(
         () => {
             const sections = navigationSectionsForAccountingAccess(effectiveAccess, bankReviewAllowed);
+            if (observatoryAccess(user).read) {
+                sections.push({ id: "competitor-observatory", label: "مرصد المنافسين", Icon: Receipt,
+                    entryTo: "/competitor-observatory", directEntry: true,
+                    items: [{ to: "/competitor-observatory", label: "المنافسون والمنتجات الرابحة", exactSearch: true }] });
+            }
             if (userId) {
                 const items = [{ to: "/operational-balances", pathPrefix: "/operational-balances", label: "الأرصدة التشغيلية" },
                     { to: "/operational-balances/daily-movements", label: "الأرصدة والحركات المالية" }];
@@ -142,7 +148,7 @@ export default function MezanV2NavigationShell(props) {
             }
             return sections;
         },
-        [effectiveAccess, userId, bankReviewAllowed],
+        [effectiveAccess, userId, bankReviewAllowed, user],
     );
     installNavigationSections(sections);
 

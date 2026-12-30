@@ -169,6 +169,7 @@ const MEZAN_V2_PATHS = [
     "/assistant",
     "/customer-intelligence",
     "/ads-manager",
+    "/competitor-observatory",
     "/snapchat-accounts",
 ];
 
