@@ -9,6 +9,7 @@ import {
 import { useEffect, useMemo, useState } from "react";
 import { useAuth } from "../context/AuthContext";
 import { LogoIcon } from "./MezanLogo";
+import { observatoryAccess } from "../services/competitorObservatory";
 import SidebarVisibilityDialog from "./SidebarVisibilityDialog";
 import {
     loadHiddenPages, SIDEBAR_VISIBILITY_EVENT,
@@ -303,6 +304,11 @@ export function sidebarSectionsForUser(user) {
                 || user?.permissions?.includes(section.requiredPermission))
         ),
     );
+    if (observatoryAccess(user).read) {
+        visibleSections.push({ id: "competitor-observatory", label: "مرصد المنافسين", icon: ChartLineUp,
+            items: [{ to: "/competitor-observatory", label: "المنافسون والمنتجات الرابحة", icon: ChartLineUp,
+                testid: "nav-competitor-observatory" }] });
+    }
 
     if (!user?.is_owner) return visibleSections;
 

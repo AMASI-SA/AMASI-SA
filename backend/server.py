@@ -3376,6 +3376,8 @@ from employees_v2_routes import (
 api.include_router(make_employees_v2_router(db, current_user))
 from web_page_access import make_web_page_access_router
 api.include_router(make_web_page_access_router(db, current_user))
+from competitor_observatory.routes import make_observatory_router
+api.include_router(make_observatory_router(db, current_user))
 api.include_router(make_order_review_router(db, current_user))
 api.include_router(make_return_decision_router(db, current_user))
 attach_settlement_cycle_routes(api, db)
