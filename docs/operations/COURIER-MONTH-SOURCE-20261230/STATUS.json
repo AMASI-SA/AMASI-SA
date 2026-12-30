@@ -3,7 +3,7 @@
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/courier-source-evidence-20261230",
   "base_sha": "967ef4556c1cfc1b4679737323a41551076267a4",
-  "state": "SOURCE5DD1_LOCALLY_VERIFIED_EXACT_CI_PENDING_INTENT_AND_PRODUCTION_ACCEPTANCE_OPEN",
+  "state": "SOURCE_F969_INTEGRATED_GREEN_EXACT_CI_INTENT_AND_PRODUCTION_ACCEPTANCE_PENDING",
   "authorization": "Continue the courier-account repair under the existing unified courier contract; user instructed to continue fixing the pictured monthly account error.",
   "contract": "docs/operations/COURIER-MONTH-SOURCE-20261230/CONTRACT.md",
   "prior_authoritative_checkpoint": {
@@ -136,8 +136,8 @@
   "release_lease_created": false,
   "new_publication_started": false,
   "other_chats_or_agents_contacted": false,
-  "blocker": "Exact5dd1 CI and new source/intent release proof pending; latest official other lease inactive. Two original-assignment fees need statement matching, another native executor review remains unproved, and complete monthly/cross-app/PDF acceptance is open.",
-  "next_safe_action": "Keep source5dd1 immutable; inspect exact-source CI and producer52800166957, retain/verify its exact candidate intent, create intent-only B and verify new exact-B CI. Review existing owner statements without guessing unpaid fees. Before any shared app change: fresh inactive guard, exact origin/branch/cleanliness, preserve original files privately, then actual governed adapter and release gates. After verified publication, preview only the owner-confirmed no-attempt case against current sources before its one source-authority save. Never repeat31+2 prior saved authorities.",
+  "blocker": "Exact f969 CI/intent and guarded publication pending. Native review cases plus complete monthly, cross-app balance and PDF acceptance remain open.",
+  "next_safe_action": "Keep A f969 immutable. Verify exact-source producer52804104867 artifact and source manifests; freeze only intent B; inspect exact-B checks/rehearsals. Continue original statements read-only. Before shared app: fresh inactive official status, source/branch/origin/tracked-clean proof, private original-file preservation, actual adapter, prepare/prepublish, single publication and full official verification3/statusinactive. Only then bounded current native source review; never repeat31fee+2cash previously saved authorities.",
   "fresh_production_remote_observed": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
   "fresh_production_scope_diff": "Production advanced through stock-only PR2668 and its release intent. No overlap with the courier runtime patch. Current candidate is unfrozen and must be integrated above fresh Production without importing an intent change into its source-only history.",
   "integration_base_sha": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
@@ -185,7 +185,7 @@
     "fresh_guard_status_active_before_save": false,
     "current_read_matches_source_and_release": true
   },
-  "publication_blocker": "No active lease at last official17:05read. Fresh status/origin/preservation and actual adapter still required before preparation. No governed candidate intent yet.",
+  "publication_blocker": "Latest official historical17:05 status inactive; fresh official status/origin/preservation/actual adapter still required. No governed B or own lease yet.",
   "frozen_release": {
     "base_j": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
     "source_a": "1756dff38f342ddff6aa2d6a0f9ca17a5168101f",
@@ -205,12 +205,12 @@
   },
   "browser_blocker": "Recovered own Chrome Portal766763568 and Code766763580. Own newly-created Terminal2 only; Terminal1 untouched. Editor initially showed bootstrap failure, then loaded normally without protection changes. Official status read succeeded. Original user Mongo filter restored to its initial exact anchored order query; no document mutation.",
   "preservation_helper": {
-    "path": "ops/release_support/preserve_courier_2671_files.py",
-    "sha256": "497ed85761dcdab3a2e4c8f276e2e67c9fb3d3e2a4da8932dbb75541bc04634f",
-    "scope": "Support artifact only; fetch/show this blob after a fresh inactive guard. Never checkout/merge/deploy this operations branch.",
+    "path": "ops/release_support/preserve_courier_2676_files.py",
+    "sha256": "7f5d6d0acbe9152b49b8f75c738cc6cb3680eba8f1133c4596818ecb8eb5cec1",
     "expected_app_head": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
-    "target": "/app/.release-preserved/courier-preview-2671-original-files-20261230-01",
-    "verification": "Compiles; AST identical to the previously reviewed file-preservation helper except its docstring, exact expectedHEAD and new exclusive target. NUL-separated path parsing and JSON newline independently checked.",
+    "target": "/app/.release-preserved/courier-source-2676-original-files-20261230-01",
+    "scope": "File preservation only, not financial DB backup. Fetch/show blob only after fresh inactive status; never deploy this OPS branch.",
+    "verification": "Exact prior reviewed helper bytes except new exclusive target; compile and NUL-path parser checked.",
     "executed_on_production": false
   },
   "account_cash_review_source_fix": {
@@ -226,16 +226,16 @@
   },
   "current_source_wip": {
     "branch": "codex/courier-account-source-20261230",
-    "checkpoint": "5dd1ea5ed7b2979c3caf537168f055ea944e582e",
+    "checkpoint": "f9692b84bb58ff75313a6bef872c5b0fd34efc13",
     "draft_pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2676",
-    "changed_behavior": "Strict independent-account payment review plus explicit owner-only correction for one unassigned cancelled false delivery status witness. Original source/previous registry preserved; original native or financial evidence blocks correction; no zero guessed from a cancellation.",
+    "changed_behavior": "Verified preview root boundary, strict independent-account cash context, bounded explicit owner no-attempt authority, and documented unlinked noncash prior-credit context. Existing money/creation dates/provider/native records remain original.",
     "feature_red": "Public endpoint404 feature gap before implementation.",
     "first_feature_contracts": "30passed54.62s; real Mongo.",
     "integrated_backend": "122passed80.93s on6fca, zero skips/errors/failures; source allowlist, monthly scope, preview/archive integrity and lifecycle included.",
     "ui": "137passed/4suites14.621s, zero skips/failures; actual owner workflow, report integration, scope and retry identity.",
     "ui_json_sha256": "9ec56a1fa63b0f6d0f41e1f598daa5531114b10906076b39c3d676f05fb53a4d",
     "local_host_node": "24.19.0; tests only, no claim of a governed release build on NTFS",
-    "pending_uncommitted": "none; all reviewed source and evidence committed/pushed as5dd1. Do not edit this A while producing its intent; a new material edit requires a new A/B.",
+    "pending_uncommitted": "none on source branch; source A f969 is retained unchanged while reviewing its exact CI producer and new intent-only B.",
     "production_source_correction_saved": false,
     "production_merged": false,
     "publication_started": false,
@@ -261,12 +261,26 @@
     "source_base": "84ca1ddebde82cb04aa2b4f11d9303d18f052953",
     "intent_b": null,
     "ci_runs": {
-      "OperationalBalance": 52800167007,
-      "MezanReleaseReadinessProducer": 52800166957,
-      "Stock": 52800166924
+      "OperationalBalance": 52804104729,
+      "MezanReleaseReadinessProducer": 52804104867,
+      "Stock": 52804104816
     },
     "prior_pr2671": "closed unmerged; immutable A1756/B141d branch and all CI evidence preserved",
-    "ci_superseded": "Old1338/6fca checks are not counted for this head; most were already completed/superseded when cancel was requested. Only old6fca CodeQL52798249336 cancellation was accepted. No Production verifier or foreign run was interrupted."
+    "ci_superseded": "Old1338/6fca checks are not counted for this head; most were already completed/superseded when cancel was requested. Only old6fca CodeQL52798249336 cancellation was accepted. No Production verifier or foreign run was interrupted.",
+    "latest_integrated_checks": {
+      "backend": {
+        "passed": 243,
+        "seconds": "144.718",
+        "sha256": "09f1432a44a314ce2dc57995f10d56437d3b3c46a2614751c7c89fdfb97c6b4a"
+      },
+      "ui": {
+        "passed": 138,
+        "suites": 4,
+        "host_node": "24.19.0",
+        "sha256": "aacbf07a95df850632785b741afaf1d8a69a09ea55ad565d80ce1554d5f903cf"
+      }
+    },
+    "superseded_source": "5dd1ea5ed7b2979c3caf537168f055ea944e582e; private candidate retained, no B ever created from it"
   },
   "latest_official_release_status": {
     "observed_at": "2026-12-30T17:05:20.822325+00:00",
@@ -277,7 +291,7 @@
     "tracked_clean": true,
     "owner_lease_was_not_cleared_by_this_task": true
   },
-  "owner_unresolved_fee_history": "Latest owner answer: cannot confirm prior booking/payment; review statements. Do not attest unpaid/unbooked fees for the two original-assignment cases. Continue read-only statement matching; no additional fee approval saved.",
+  "owner_unresolved_fee_history": "Owner cannot confirm whether either selected historical fee was previously booked/paid; review statements. Latest clarification establishes one separate old company-owed balance from about a year earlier, not a new payment or opening. No additional fee approval saved.",
   "cancelled_order_owner_authority": "Exact private owner clarification confirms no attempt, fee, customer cash or remittance. New bounded authority workflow is tested but no Production correction saved.",
   "latest_running_release_read": {
     "source_git_sha": "7baec633505234cc2f636da4ea0f3de7fdec97f0",
@@ -303,5 +317,14 @@
     "owner_lease_changed_by_this_task": false,
     "other_chat_contacted": false,
     "app_financial_or_source_write_during_this_hold": false
+  },
+  "prior_balance_credit_review": {
+    "finding": "An original native statement and latest owner clarification establish a documented older credit owed by the company, dating about a year before this operating period. Existing credit must not be reposted or replaced with cash.",
+    "source_fix": "Only canonical documented unlinked bank-free SAR outgoing store-driver corrections enter prior-credit review context. Original amount/note/reference/recorded time are included in consent. Candidate fee still needs an explicit independent not-previously-booked review.",
+    "intended_red": "2 public real-Mongo failures on source5dd1, exact previous-payout blocker",
+    "focused_green": "2 passed7.09s",
+    "boundary_green": "57 passed13.15s; zero skips/failures/errors",
+    "native_preservation_case": "Synthetic public save/reconcile preserves prior credit35 and real cash15, adds gross fee20, final credit40; original movements/openings unchanged.",
+    "live_effect": "none; actual complete native row must still satisfy strict predicate after verified deployment"
   }
 }
