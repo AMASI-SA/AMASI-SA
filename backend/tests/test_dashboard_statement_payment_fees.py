@@ -425,3 +425,25 @@ def test_changed_principal_authorization_cannot_supply_actual_dashboard_fees(fau
     actual = project(snapshot)['1001']
     assert actual['available'] is False and 'fee_total' not in actual
     assert snapshot == before
+
+
+
+def test_bounded_issue_work_counts_actual_multi_provider_project_calls(monkeypatch):
+    import dashboard_operational_statement_fees as fees
+    snapshot = calculate(state(), sources([statement("salla", "60.00", "2.00"), statement("tabby", "40.00", "4.00")]))
+    before = deepcopy(snapshot)
+    legacy = project(snapshot)
+    assert legacy["1001"]["available"] is True and legacy["1001"]["fee_total"] == "6.00"
+    calls = []
+    native = fees._project_order
+    def observed(*args, **kwargs):
+        calls.append(args[1])
+        return native(*args, **kwargs)
+    monkeypatch.setattr(fees, "_project_order", observed)
+    limit = len(snapshot["engine"].get("issues", [])) + 1
+    with pytest.raises(fees._IssueWorkCapacity):
+        build_operational_statement_fee_index('owner', snapshot, ['1001'], accepted_as_of=NOW, issue_work_limit=limit)
+    assert calls == ['order-one', 'order-one']  # N=1 but Q=2 providers.
+    calls.clear()
+    actual = build_operational_statement_fee_index('owner', snapshot, ['1001'], accepted_as_of=NOW, issue_work_limit=1000000)
+    assert actual == legacy and calls == ['order-one', 'order-one'] and snapshot == before
