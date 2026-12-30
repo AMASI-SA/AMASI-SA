@@ -17,6 +17,7 @@ on:
       - backend/tests/test_meta_dashboard_hourly_canonical_sync.py
       - backend/tests/test_mezan_mcp_products_price_matrix.py
       - backend/tests/r246_meta_expected_identities.json
+      - backend/tests/test_mezan_budget_catalogue_capacity.py
   pull_request:
     paths:
       - backend/mezan_mcp/**
