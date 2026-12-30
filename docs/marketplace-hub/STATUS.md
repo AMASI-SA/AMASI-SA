@@ -5,6 +5,45 @@ Production changed: **no**. No merge, deployment, synchronization or business wr
 is authorized. Private limited seller-console/read verification has a separate
 owner approval; it does not activate the committed network or channel switches.
 
+## Current PM follow-up — impact proof before further integration
+
+PM [8234161171](https://github.com/AMASI-SA/AMASI-SA/pull/2680#issuecomment-8234161171)
+accepted the prior ordering correction and native-read batch at
+`3cca5d313f0eb2444a66f1acd5c452c271189bf2` within mocked transport only.
+PM [8234724004](https://github.com/AMASI-SA/AMASI-SA/pull/2680#issuecomment-8234724004)
+requires the impact fix in an independent commit first, then parallel per-channel
+readiness and a cross-channel last-shared-piece proposal journey. Receipt of
+both instructions is recorded in PR comment 8234894773.
+
+First batch: `impact.py` now checks full-order state against all cumulative line
+quantities before aggregating any proposed components or settlement. Unknown,
+incomplete or contradictory evidence quarantines only that order; independent
+proved demand remains. `impact_evidence.py` selects one exact SKU/variant/listing/
+option binding. Unknown options are not empty options, and variant ambiguity
+cannot fall back to SKU. Existing positive profit arithmetic is retained using
+an explicitly exact synthetic mapping instead of an incomplete SKU-only fixture.
+
+An independent reviewer reproduced all four PM defects against the original
+3cca source, without changing the checkout, then added 31 passing regressions.
+Coordinator focused verification: **155 passed / 0 skips**, comprising the new
+impact tests, existing read broker/default-provider integration and accepted
+lifecycle contract/ordering tests; compile and diff checks pass. All inputs are
+synthetic. This first commit contains only impact evidence/calculation, its
+tests and this continuity entry. No later readiness/allocator/journey edits are
+included. Full-matrix/exact-head CI remains the gate for the integrated batch.
+
+Next after this remote checkpoint: root owns readiness backend fields and one
+isolated synthetic proposal pool with immutable net-available input; UI agent
+owns Arabic readiness and preserving other channels on one channel's stop;
+Noon/Trendyol agent owns pure native-read-to-match/hold journey with labelled
+synthetic enrichment; Amazon agent owns independent proposal/Mongo regressions.
+Real occupancy and existing active allocations remain inventory authority;
+Salla is a mirror. No operational authority is called or copied as a new balance.
+Readiness, last successful read and its orders-only scope stay separate from
+reference presence and seller registration. Account-specific blockers and next
+owner actions remain private. Production changed: **no**; no live transport,
+business writes, lease, /app, merge or deployment.
+
 ## Current source candidate — symmetric evidence and gated native reads
 
 ### Verified source checkpoint

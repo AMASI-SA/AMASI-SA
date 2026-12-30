@@ -220,7 +220,9 @@ async def test_secret_reference_is_owner_channel_bound_and_never_reads_arbitrary
 
 async def test_impact_calculator_uses_only_approved_context_without_business_effects():
     records = [record()]
-    context = {"approved": True, "component_bindings": {"SYNTHETIC-SKU": [{"component_sku": "SYNTHETIC-COMPONENT", "units": 2}]},
+    records[0]["lines"][0].update(variant_id=None, listing_id=None)
+    context = {"approved": True, "component_bindings": [{"seller_sku": "SYNTHETIC-SKU", "variant_id": None, "listing_id": None,
+               "options": deepcopy(records[0]["lines"][0]["options"]), "components": [{"component_sku": "SYNTHETIC-COMPONENT", "units": 2}]}],
                "shipping_quote": {"amount": "2.00", "currency": "SAR"},
                "settlement_policy": {"commission": "1.00", "tax": "0.50", "other_fees": "0.25", "product_cost": "5.00", "currency": "SAR"}}
     result = preview_impact(records, context)
