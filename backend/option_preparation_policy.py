@@ -288,3 +288,72 @@ def allocation_rows(plan, rows, ids):
         if row.get("preparation_state") == "ready_complete":
             candidates.append(dict(row, specifications=plan["physical"]))
     return candidates
+
+
+def resolve_review(policy, specs, ids, quantity, stock, *, variant_id, order_number,
+                   item, state, tasks):
+    """Keep independently tracked assembly work off a supplier personalization."""
+    from option_preparation_plan import INTERNAL, SUPPLIER, READY, declined_order_option
+    from product_inventory_rules import canonical_specifications
+    from operational_balance_store import digest
+
+    try:
+        return resolve(policy, specs, ids, quantity, stock, variant_id=variant_id)
+    except ValueError as error:
+        if str(error) != "mixed_work" or tasks is None or quantity != 1:
+            raise
+
+    selected = canonical_specifications(specs)
+    internal = {r["name"] for r in policy["options"]
+                if r["route"] == INTERNAL and r["physical"] is False
+                and r["name"] in selected and not declined_order_option(r, selected[r["name"]])}
+    if not internal:
+        raise ValueError("mixed_work")
+    # Re-run the full inventory resolver. Never drop physical dimensions,
+    # select a different variant or turn a partial allocation into a full one.
+    projected = dict(policy, options=[
+        dict(r, route=READY) if r["name"] in internal else r for r in policy["options"]])
+    plan = resolve(projected, specs, ids, quantity, stock, variant_id=variant_id)
+    if plan["route"] != SUPPLIER or plan["direct_prefix"]:
+        raise ValueError("mixed_work")
+
+    key = item.order_item_id
+    linked = set()
+    for task in tasks:
+        if task.get("source_order_item_id") != key:
+            continue
+        for field in task.get("linked_specs") or []:
+            name = normalize_specification_name(field.get("name"))
+            if name not in internal:
+                continue
+            if (not task.get("operational_item_id") or task.get("supplier_export") is not False
+                    or task.get("blocks_order_completion") is not True
+                    or task.get("item_type") != "internal_operational"
+                    or normalize_specification_text(field.get("value")) != selected[name]):
+                raise ValueError("mixed_work")
+            linked.add(name)
+
+    # Use original display values, never manufacture a card from normalized text.
+    pending = []
+    for name, value in (getattr(item, "options_normalized", None) or {}).items():
+        normalized = normalize_specification_name(name)
+        if normalized not in internal - linked:
+            continue
+        if not isinstance(value, str) or normalize_specification_text(value) != selected[normalized]:
+            raise ValueError("mixed_work")
+        pending.append(dict(name=name, key=normalized, value=value))
+    if len(pending) != len(internal - linked) or {p["key"] for p in pending} != internal - linked:
+        raise ValueError("mixed_work")
+    if pending:
+        task_id = "op:" + digest([order_number, key, "internal-options"])[:32]
+        if any(t.get("operational_item_id") == task_id for t in tasks):
+            raise ValueError("mixed_work")
+        tasks.append(dict(operational_item_id=task_id, source_order_item_id=key,
+                          source_product_name=getattr(item, "name", None),
+                          name="إضافات التجهيز الداخلي", quantity=1, linked_specs=pending,
+                          item_type="internal_operational", preparation_status="pending",
+                          blocks_order_completion=True, supplier_export=False,
+                          financial_item=False, salla_product=False, mezan_only=True))
+    state["supplier_export_excluded_spec_keys"] = sorted(
+        set(state.get("supplier_export_excluded_spec_keys") or []) | internal)
+    return plan

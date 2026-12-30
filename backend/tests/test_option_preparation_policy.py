@@ -180,3 +180,55 @@ class DeclinedGiftPreparationTests(unittest.TestCase):
     def test_unknown_negative_option_still_blocks(self):
         with self.assertRaisesRegex(ValueError, "unknown_option"):
             resolve(self.policy, {**self.specs, "خيار غير معروف": "لا"}, self.ids, 1, [])
+
+    def _review(self, specs, tasks, state, stock=(), quantity=1):
+        from option_preparation_policy import resolve_review
+        item = SimpleNamespace(order_item_id="line", options_normalized=specs, name="sample")
+        return resolve_review(self.policy, specs, self.ids, quantity, stock, variant_id=None,
+                              order_number="test", item=item, state=state, tasks=tasks)
+
+    def test_review_keeps_linked_card_and_separates_pending_notes(self):
+        gift, message = "هل تريد اضافه كرت اهداء", "الكتابه على الكرت"
+        specs = {**self.specs, gift: "نعم", message: "Card", "ملاحظات": "Keep Case"}
+        tasks = [dict(item_type="internal_operational", source_order_item_id="line",
+                      operational_item_id="card", supplier_export=False, blocks_order_completion=True,
+                      linked_specs=[dict(name=k, value=specs[k]) for k in (gift, message)])]
+        state = {}
+        plan = self._review(specs, tasks, state)
+        self.assertEqual(plan["route"], SUPPLIER)
+        self.assertEqual(plan["physical"], {"الاسم": "امال", "الون": "ذهبي"})
+        self.assertEqual(set(state["supplier_export_excluded_spec_keys"]), {gift, message, "ملاحظات"})
+        self.assertEqual(len(tasks), 2)
+        self.assertEqual(tasks[1]["linked_specs"][0]["value"], "Keep Case")
+        self.assertTrue(tasks[1]["blocks_order_completion"])
+        self.assertFalse(tasks[1]["supplier_export"])
+        self._review(specs, tasks, state)
+        self.assertEqual(len(tasks), 2)
+
+    def test_review_notes_are_not_declined_gift_or_stock_identity(self):
+        tasks = []
+        specs = {**self.specs, "ملاحظات": "لا"}
+        plan = self._review(specs, tasks, {})
+        self.assertEqual(plan["route"], SUPPLIER)
+        self.assertEqual([s["name"] for s in tasks[0]["linked_specs"]], ["ملاحظات"])
+        self.assertEqual(self._review(specs, [], {}, [self.stock])["route"], INTERNAL)
+
+    def test_review_preserves_mixed_work_guard_without_task_evidence(self):
+        specs = {**self.specs, "ملاحظات": "sample"}
+        for tasks, quantity in [(None, 1), ([], 2), ([dict(source_order_item_id="line",
+                linked_specs=[dict(name="ملاحظات", value="stale")])], 1)]:
+            with self.assertRaisesRegex(ValueError, "mixed_work"):
+                self._review(specs, tasks, {}, quantity=quantity)
+
+    def test_split_keeps_raw_service_and_exact_color(self):
+        from unittest.mock import patch
+        self.policy["_deferred_supplier_ids"] = ["name"]
+        raw = dict(self.stock, supplier_service_ids=["name"], specifications={"الون": "ذهبي"})
+        specs = {**self.specs, "هل تريد اضافه كرت اهداء": "نعم", "الكتابه على الكرت": "Card"}
+        with patch("stock_order_files.enabled", return_value=True):
+            plan = self._review(specs, [], {}, [raw])
+            self.assertEqual(plan["stock_quantity"], 1)
+            self.assertEqual(plan["supplier_service_ids"], ["name"])
+            self.assertEqual(plan["route"], SUPPLIER)
+            with self.assertRaisesRegex(ValueError, "review_stock"):
+                self._review(dict(specs, الون="فضي"), [], {}, [raw])

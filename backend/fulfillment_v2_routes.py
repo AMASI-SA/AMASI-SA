@@ -1152,7 +1152,7 @@ async def build_order_fulfillment_decision(
         inventory_allocations: list[dict[str, Any]] = []
         preparation_satisfied_by_ready_stock = False
         specifications = order_item_specifications(item)
-        from option_preparation_policy import FIELD, allocation_rows, apply_route, current_policy, resolve
+        from option_preparation_policy import FIELD, allocation_rows, apply_route, current_policy, resolve, resolve_review
         from option_preparation_plan import READY, SUPPLIER
         plan = review_state.get("option_plan")
         if (review_state.get("_resolve_options") and product.get(FIELD)
@@ -1163,9 +1163,12 @@ async def build_order_fulfillment_decision(
                                                    or review_state.get("options"))):
                     raise ValueError("incomplete_input")
                 policy = await current_policy(db, user_id, product)
-                plan = resolve(policy, specifications,
+                resolver = resolve if paid_intake else resolve_review
+                plan = resolver(policy, specifications,
                                {"salla_product_id": product_id, "mezan_product_id": product["mezan_product_id"]},
-                               quantity, stock_rows, variant_id=getattr(item, "variant_id", None))
+                               quantity, stock_rows, variant_id=getattr(item, "variant_id", None),
+                               **({} if paid_intake else dict(order_number=order.order_number,
+                                  item=item, state=review_state, tasks=operational_items)))
                 if (review_state.get("supplier_export") is False
                         and review_state.get("route_source") != "product_default"
                         and plan["route"] == SUPPLIER):
