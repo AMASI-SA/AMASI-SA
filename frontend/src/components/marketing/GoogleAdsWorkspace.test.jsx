@@ -209,7 +209,7 @@ test.each([undefined, null, "UNKNOWN", "UNSPECIFIED"])("existing campaign unknow
     expect(budget.textContent).toContain("نوع الميزانية غير معروف");
     expect(budget.textContent).not.toContain("متوسط يومي");
     expect(budget.textContent).not.toContain("999");
-    await act(async () => button("تعديل الحملة").click());
+    await act(async () => button("إدارة الحملة").click());
     const action = container.querySelector('[aria-label="عملية إدارة جوجل"]');
     await act(async () => { Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set.call(action, "set_budget"); action.dispatchEvent(new Event("change", { bubbles: true })); });
     expect(container.querySelector('[aria-label="ميزانية إدارة جوجل"]').disabled).toBe(true);
