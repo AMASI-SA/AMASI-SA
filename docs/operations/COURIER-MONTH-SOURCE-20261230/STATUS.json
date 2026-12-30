@@ -1,8 +1,8 @@
 {
   "task_id": "COURIER-MONTH-SOURCE-20261230",
   "repository": "AMASI-SA/AMASI-SA",
-  "branch": "codex/courier-month-source-20261230",
-  "base_sha": "3af65660a1fa9bc661d9b30ac461675c730c4de5",
+  "branch": "codex/courier-fee-preview-clean-20261230",
+  "base_sha": "967ef4556c1cfc1b4679737323a41551076267a4",
   "state": "WIP_READ_ONLY_FEE_PREVIEW_ARCHIVE_FIX_VERIFIED_MONTHLY_SOURCE_REPAIR_OPEN",
   "authorization": "Continue the courier-account repair under the existing unified courier contract; user instructed to continue fixing the pictured monthly account error.",
   "contract": "docs/operations/COURIER-MONTH-SOURCE-20261230/CONTRACT.md",
@@ -60,7 +60,9 @@
     "external_pricing_hypothesis": "Three extra source/reducer diagnostics pass on unchanged production code. Known external pricing failures already remain scoped away from an unrelated driver in these scenarios. Do not implement the disproved generalized scoping patch.",
     "actual_historical_fee_preview": "Authenticated Chrome owner UI request for one selected native historical fee ended with timeout of 30000ms exceeded. No approval or source refresh was submitted. This timeout does not prove its entire time was spent in audit reading.",
     "bounded_native_adoption_preview": "The current existing-assignment-only preview completed and refused a selected fee source. It showed relevant existing opening/payment context. No new fee, cash or confirmation was saved; the refusal reason still needs exact original-source matching.",
-    "native_collection_review": "The selected historical native assignment has no collection found under either its exact order reference or exact assignment reference. Do not implement a speculative zero-collection exception from this case."
+    "native_collection_review": "The selected historical native assignment has no collection found under either its exact order reference or exact assignment reference. Do not implement a speculative zero-collection exception from this case.",
+    "current_owner_attested_review": "A fresh authenticated missing-driver preview accepts exactly the prior31 eligible deliveries and the two explicitly owner-attested unremitted collections. Final delivery/fee confirmation remains unchecked; no financial save or source refresh. The known refused/cancelled extra order is excluded.",
+    "selected_original_creation": "The selected native historical order has an intact post-cutoff original creation timestamp. Its failed original-assignment review must not be bypassed by changing its date."
   },
   "changes": [
     "backend/tests/test_operational_driver_monthly_source_scope.py: initial three public HTTP source-scope cases plus three original-source/reducer diagnostics for external pricing gaps. No production behavior change.",
@@ -84,7 +86,9 @@
     "preview_archive_adjacent_regression": "48 passed in 26.49s across new public HTTP boundaries, existing historical-fee approval/reconciliation and financial snapshot integrity suites; real Mongo, zero skips/failures/errors.",
     "preview_archive_adjacent_junit_sha256": "cd16e4944177f423fda0f4d2eba67de545c6ddc97085b84d442f8ef8b7bffd7d",
     "paged_preview": "1 passed, 5 deselected in 10.38s. Real paged owner state preserves exact candidate/hash while skipping an unreadable historical audit leaf; full store still rejects that leaf.",
-    "fresh_base_combined": "Pending final combined local run after merging current Production and adding paged coverage; not yet claimed."
+    "fresh_base_combined": "74 passed in 66.29s on isolated real Mongo, zero skips/failures/errors, on preserved50d2; clean c195 checkpoint has an exactly identical complete Git tree.",
+    "fresh_base_combined_junit_sha256": "a04174e3775ebeeaa0612b8bd236294c66e3badb810a86a5fd7ca689b8090253",
+    "candidate_history": "Existing _assert_candidate_source_transition accepts c195d904afd7ed03cd8ab5cf611003c2a4cc53a7 above967ef4556c1cfc1b4679737323a41551076267a4. git diff --exit-code50d2..c195 proves complete tree equivalence; no intent touched in the clean candidate history."
   },
   "production_changed": false,
   "financial_writes": false,
@@ -93,11 +97,17 @@
   "new_publication_started": false,
   "other_chats_or_agents_contacted": false,
   "blocker": "Source gaps remain. Current native original-assignment preview refuses the selected source; no guessed fee/cash/driver or relaxed completeness gate. The generic preview archive fix is not published and still needs fresh-base review/CI/release evidence.",
-  "next_safe_action": "Run final combined targeted real-Mongo suites on the new checkpoint; monitor PR2669 exact-head CI and independently review the source diff. Continue current source matching without adopting fees/cash or loosening completeness.",
+  "next_safe_action": "Create replacement Draft PR from the clean history; preserve/close superseded PR2669 unmerged, record canonical ledger and monitor exact-head CI. Continue original-source review; current source/financial completeness and actual monthly/PDF acceptance remain open.",
   "fresh_production_remote_observed": "967ef4556c1cfc1b4679737323a41551076267a4",
   "fresh_production_scope_diff": "No changes between the task base and the freshly fetched Production head in operational_driver*, operational_balance_sources.py, operational_balance_completeness.py or operational_courier_dispatch.py.",
   "integration_base_sha": "967ef4556c1cfc1b4679737323a41551076267a4",
   "integration_checkpoint": "5c452c822d358b238eee93fd12eb8136a5274110",
-  "draft_pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2669",
-  "ci_state": "RUNNING, not accepted. First exact-head Operational Balance Web run 52770684839 is on integration checkpoint; a final test checkpoint will rerun CI."
+  "draft_pr": null,
+  "ci_state": "The previous merged-history candidate failed the source/intent history gate. Rebuilt the candidate from exact current Production and cherry-picked only owned changes, preserving the old remote branch. Existing guard accepted the clean source transition without a guard change. Replacement exact-head CI pending.",
+  "initial_source_base_sha": "3af65660a1fa9bc661d9b30ac461675c730c4de5",
+  "preserved_wip_branch": "codex/courier-month-source-20261230",
+  "preserved_wip_checkpoint": "50d2e87cd3b0b4196ac2492e25548c6e83eace82",
+  "clean_history_equivalent_checkpoint": "c195d904afd7ed03cd8ab5cf611003c2a4cc53a7",
+  "superseded_draft_pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2669",
+  "replacement_pr": "Create after this clean source checkpoint; exact URL will be in canonical Issue1006."
 }
