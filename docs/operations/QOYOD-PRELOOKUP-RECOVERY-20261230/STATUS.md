@@ -1,5 +1,38 @@
 # Qoyod prelookup recovery — operational handoff
 
+## Approved, merged and prepared — publication not yet invoked
+
+The owner explicitly approved #2667/Bfb42e675 and the scoped alternative
+Deployment finished label conditional on successful logs and original live
+three-check verification. No further publication permission is required for
+this exact frozen version and its unchanged governed source.
+
+Merged without squash/rebase as Production
+`967ef4556c1cfc1b4679737323a41551076267a4` (M). Fresh Git fetch verified M is
+canonical, its tree exactly B's f5230f7b716bd50810d7a7bf6b6cdd11a4e4fc34,
+A is its ancestor, and A..M changes only release intent.
+
+After another original /app status inactive and clean-tracked/production-branch
+checks, /app was fetched and advanced by ff-only to exact M, preserving unrelated
+and untracked files. Original `yarn build` from /app/frontend exited0 at
+2026-12-30T13:59:46.853780Z; it matched frozen A/RGbad39. Original log
+`/app/.release-preserved/QOYOD-PRELOOKUP-2667/app-native-20261230T135831Z.log`,
+SHA256 `330fa0cda6b413b83840c7b04166424260e49d2e5905ae32544f383dfe1f7e96`.
+
+Only after that native success, original prepare exited0 and created OWN v5
+lease, actor `qoyod-prelookup-2667-01a2c2da`, prepared
+`2026-12-30T13:59:49.209521+00:00`, deployment M967ef4556c1cfc1b4679737323a41551076267a4,
+source Ae3ef9ae5aafb9908ff2d17a02d979ad7574b7736, runtime
+`rg5-bad39b0b0666d5ac1c2df2aad168b11888981f7d8acce866649cb47718169dbd`.
+Original prepare stdout/stderr are preserved in the same evidence directory.
+Never abort another actor or change this source under the prepared lease.
+
+Publication has NOT been invoked at this checkpoint. No new financial job or
+provider write. Next: original prepublish immediately before the actual final
+publish action, one publish only, newer native successful log/UI and original
+verify against mezansalla.com with three probes and inactive. Do not send any
+paid order until those pass. Owner approval remains valid; no repeat question.
+
 ## Release candidate ready for separate publication approval, 2026-12-30
 
 Frozen #2667 remains Jdd4b5aca / Ae3ef9ae5 / Bfb42e675 and RGbad39b0b as
