@@ -1,0 +1,57 @@
+{
+  "task_id": "COURIER-MONTH-SOURCE-20261230",
+  "repository": "AMASI-SA/AMASI-SA",
+  "branch": "codex/courier-month-source-20261230",
+  "base_sha": "3af65660a1fa9bc661d9b30ac461675c730c4de5",
+  "state": "WIP_CURRENT_ERROR_REPRODUCED_SOURCE_SCOPE_CHARACTERIZED_NOT_FIXED",
+  "authorization": "Continue the courier-account repair under the existing unified courier contract; user instructed to continue fixing the pictured monthly account error.",
+  "contract": "docs/operations/COURIER-MONTH-SOURCE-20261230/CONTRACT.md",
+  "prior_authoritative_checkpoint": {
+    "branch": "codex/courier-monthly-unified-20261219",
+    "sha": "baeeeffe27810a8928354423c5a88f8c3290e4cb",
+    "creation_retention_pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2592",
+    "creation_retention_published_and_verified": true,
+    "financial_acceptance": "OPEN"
+  },
+  "evidence": {
+    "actual_employee_ui": "Authenticated preserved emulator reproduces the incomplete-financial-source message on the selected December account. No receive/pay, review, cancellation or closing action was taken.",
+    "saved_finance_revision": 19094,
+    "saved_finance_snapshot_current": true,
+    "saved_finance_update_state": "ready",
+    "saved_finance_source_as_of": "2026-12-30T12:47:30.523976+00:00",
+    "saved_finance_data_complete": false,
+    "saved_finance_source_issue_count": 19740,
+    "observed_running_source": "9980e98112836d3e16416ae21b08d0e78581fbb7",
+    "observed_running_release": "rg5-ffc0172029acf1e5a061115b8398b37c33dc27f7b027c814e338cbcb829ce05a",
+    "saved_driver_rows_read": 8,
+    "saved_driver_rows_incomplete": 8,
+    "saved_driver_rows_with_no_assigned_pending_orders": 5,
+    "saved_coverage_limit": "Tenant-scoped aliased saved evidence; not a fresh provider census or identification of an individual driver's exact blocker.",
+    "code_boundary": "operational_driver_monthly_routes._require_complete evaluates selected-driver source coverage before building any open monthly model. Unassigned store-driver exceptions can block every driver's accepted month. Explicitly different driver and external-carrier issues do not block the selected account.",
+    "exact_current_live_blocking_order_proved": false,
+    "normal_canonical_account_503_cause_proved": false,
+    "bilal_cross_app_balance_match_proved": false,
+    "database_review": "Existing cloud Mongo review access is no longer usable. A fresh same-browser viewer reports Session Ended; the project portal shows its sign-in page. No credentials copied, stored, bypassed or changed. Authenticated source details are required before a financial/source correction.",
+    "emulator": "User's preserved device reconnected. Both installed apps and existing sessions retained. This continuation neither stopped nor restarted the emulator."
+  },
+  "changes": [
+    "backend/tests/test_operational_driver_monthly_source_scope.py: three public HTTP characterization cases covering unknown driver ownership, a different known driver and an external carrier; assert canonical state, archives and general ledger remain unchanged.",
+    "Task contract/status and parent continuation record only. No production behavior change yet."
+  ],
+  "verification": {
+    "baseline_mock": "19 passed in 35.40s on the existing monthly pure/public HTTP suites before the new characterization cases.",
+    "real_mongo": "22 passed in 37.39s using an existing loopback-only isolated test replica set and unique workspace databases. JUnit inspected: zero failures/errors/skips.",
+    "command": "python -B -m pytest --noconftest -p no:cacheprovider -q backend/tests/test_operational_driver_monthly.py backend/tests/test_operational_driver_monthly_http.py backend/tests/test_operational_driver_monthly_source_scope.py",
+    "junit_sha256": "6fba8e539e21789ef4f8107c784ce3678ae80fd6ccbef9cca7a953b34dda4802",
+    "source_diff_check": "git diff --check exit 0",
+    "classification": "Characterization, not a failing defect regression or repaired production acceptance. No check or missing source was weakened."
+  },
+  "production_changed": false,
+  "financial_writes": false,
+  "source_refresh_or_recalculation": false,
+  "release_lease_created": false,
+  "new_publication_started": false,
+  "other_chats_or_agents_contacted": false,
+  "blocker": "Read-only access to the exact current unassigned/selected source evidence requires restoring the existing authenticated cloud project/viewer session.",
+  "next_safe_action": "Restore the existing project session, inspect the current driver-table unassigned details and selected-account reasons without refresh/write, match current original sources and existing finite owner attestations, then demonstrate the precise producer/reader defect before changing production behavior. Native account and print acceptance remain open."
+}
