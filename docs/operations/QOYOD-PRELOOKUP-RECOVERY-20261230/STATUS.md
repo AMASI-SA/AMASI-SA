@@ -1,5 +1,67 @@
 # Qoyod prelookup recovery — operational handoff
 
+## FINAL SOURCE CHECKPOINT:22 successful checks; financial window stays closed
+
+At16:43:27UTC exact source1773c09ad309a419bccd38971ca4d4908485f438/Draft#2675
+has28 completed checks:22 success and6 conditional skips,0 failures or running.
+The six skipped jobs are Emergent manual redeploy; Emergent clean-clone adapter
+rehearsal (source-stage intent not yet frozen); Snapchat Frontend settings;
+Backend settings/zero-write; publication Frontend/media; publication Backend/write
+guards. The last four are unrelated scope skips. The first two are still later
+release work, not native proof. There is NO new intentB, native rehearsal,
+current original guard status, publication approval, merge, lease or publish.
+
+The new Linux rounding job passed29. Final Operational Balance Backend job
+163400210286/run52789883157 checks exact1773 and passed its2 linkage cases,
+9721 operational cases plus173 subtests,115 demand-read cases, and16 shipping
+cases plus18 subtests. These groups may overlap other jobs; do not sum them
+into a unique project-wide count. Stock acceptance also succeeded. The slow
+jobs were allowed to finish normally; none was cancelled, bypassed or rerun.
+
+Fresh git fetch after completion still gives canonical Production
+84ca1ddebde82cb04aa2b4f11d9303d18f052953, and the source worktree is clean at
+1773c09ad309a419bccd38971ca4d4908485f438. Candidate artifact/manifests and the
+Windows mode limitation remain exactly as documented below. Source itself is
+immutable; later results are recorded here and in#2563 rather than retagging A.
+
+Read-only native history of the five amount-error cases is now complete:
+4 manual jobs are refused specifically for qoyod_preflight_total_mismatch;
+1 has no manual job; all5 current send-lock reads are never_attempted. These
+are not five completed sends or live Qoyod-absence proof. After a separately
+authorized verified release, each still needs current Salla/payment/accounting
+and live Qoyod-reference checks through the original guarded route. Do not clear
+locks, overwrite job status or treat the five as an automatic retry batch.
+
+An additional read of the retained unsent view still exposes only the same3
+plain non-COD rows without visible failure; all3 have previously verified held
+manual jobs. No extra order was admitted. A separate no-search GET of the live
+manual pending route returned Internal Server Error. No exact-search resync was
+triggered. The retained615 view is not a fresh remaining count after our sends;
+do not subtract totals or claim every pending row is currently paid.
+
+Read-only timestamp tracing found no current writer which drops Asia/Riyadh
+from the source versions used by the full-resync fence. The separate naive-UTC
+TTL parser is not a writer of those compared clocks. No speculative timezone
+patch, component bypass, resync or held-job replay was made. Actual saved
+component/version evidence is still required for the stopped Salla case.
+
+Current outcome remains9 confirmed new manual invoice/payment completions with
+matching succeeded locks,1 stopped Salla-refresh job held,0 active financial
+jobs from this task. Original #2667 publication/verify3/inactive are complete;
+do not repeat them. The native editor now fails to load after normal navigation
+and reload, and the official project route also remains loading. Own failed
+diagnostic tabs were closed; foreign tabs, credentials, security protections,
+server processes and the shared/app workspace were preserved.
+
+Next safe action: restore a legitimate original native terminal, read original
+guard status and proceed only if inactive while honoring any other publisher.
+Then validate the preserved candidate in native Linux, complete intent-onlyB
+and the required native rehearsal, obtain separate exact-version publication
+authorization, and complete the original prepare/prepublish/NEW platform-success
+and verify3 gates before any further financial admission. Current approvals for
+completed#2667 do not authorize this new source's publication. No question or
+premature publication approval was requested while the native gate is blocked.
+
 ## Rounding source1773 verified locally and in Linux; native connection blocked
 
 Draft#2675 current source A is1773c09ad309a419bccd38971ca4d4908485f438,
