@@ -1,5 +1,29 @@
 # Qoyod prelookup recovery — operational handoff
 
+## SEVEN of eight cohort jobs verified; EIGHT manual completions total
+
+Owner-bound progress now has280 succeeded,35 OLD needs_review,1 running,0queued
+(316 total). Seven cohort receipts each have actual invoice AND payment IDs
+and matching succeeded locks. Including the earlier canary, this task has
+EIGHT confirmed new manual completions. The final admitted reference job is
+still running; do not refresh the generation or publish/change /app yet.
+Private identifiers are persisted in the execution ledger, not public GitHub.
+
+Follow-up history checks are complete for all12 Salla-refresh candidates:
+each has no manual job and never_attempted send-lock status. Direct GET-only
+Salla paid amounts match current totals; one original native read-only payment
+and amount check reports ready. These are normal preflight failures, distinct
+from the unknown historical jobs. No new job from this category has yet been
+admitted; finish the current cohort, then make one genuine approved manual
+attempt and follow its receipt before admitting more.
+
+The other5 HTTP rows (latest GET502/504 rather than404) ALL have prior
+needs_review/reference_review_required jobs. Do not retry them: all35 HTTP
+cases now have historical job holds, not just the30 displayed404 candidates.
+Read-only amount diagnosis of one separate blocked case still shows wire
+precision -0.02 while the distribution summary claims exact alignment. It is
+not authorized to bypass the0.01 gate; static review is ongoing, no code edit.
+
 ## Cohort progress: FOUR of eight verified; five manual completions total
 
 Current cohort has4 succeeded with BOTH real invoice/payment IDs and matching
