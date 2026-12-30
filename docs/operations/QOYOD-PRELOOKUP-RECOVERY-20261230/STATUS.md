@@ -1,4 +1,65 @@
-# Qoyod prelookup recovery — WIP
+# Qoyod prelookup recovery — operational handoff
+
+## Latest checkpoint: evidence branch only, 2026-12-30 13:31 UTC
+
+This document is updated on `codex/qoyod-prelookup-status-20261230`, which must
+never be merged or deployed. It preserves the immutable Source A and intent-only
+B on `codex/qoyod-prelookup-release-20261230`, Draft PR #2667:
+
+- J: `dd4b5aca084ed99187708b92b8839b83a5753ad3`.
+- A: `e3ef9ae5aafb9908ff2d17a02d979ad7574b7736`.
+- B: `fb42e67516425b15f52bfcc3848c58852655a692`.
+- B tree: `f5230f7b716bd50810d7a7bf6b6cdd11a4e4fc34`.
+- Intent blob: `fe14d98fdc4eed19c67cf391fdf5f7afd8c8cf00`.
+- Intent SHA256: `10bae1d6c2cdcb0aea9b6ec5b4c9578e5d0e1631501b5e8cb2329da4d9ece733`.
+- RG: `rg5-bad39b0b0666d5ac1c2df2aad168b11888981f7d8acce866649cb47718169dbd`.
+
+The B diff is intent-only and its Git blob is byte-identical to original
+readiness artifact18244531026/run52758438989. Independent review matched all
+1769 backend,1507 frontend and372 release-control records and all six critical
+hashes against exact Git bodies/modes. Derived runtime identity matched. Raw
+generated build/proof bodies were not separately available. Original Windows
+candidate loading failed on frontend .env0666 permissions; no permissions,
+validator or CI markers were altered. Original Linux B/native checks remain.
+
+Original current-source isolated-Mongo run52758439046 succeeded. Original
+tests.xml397 cases and salla-tests.xml113 cases have zero failures/errors/skips;
+all seven new Mongo cases occur once. XML SHA256 respectively
+`24f8dc1824efbb8a0fcf003a63937e6376ce76a64a4f42aa02ae2e562f356d88` and
+`33a3fb315005b89c02265be2b7f65fb51f961d8ee1e60c81f7127c3081a21008`.
+Artifact18243847483 ZIP SHA256:
+`e2967a14c0a068795c2621afb5088c11257ff6b1c3f19660c33f64a7ac4e68e7`.
+Thirty-six focused tests passed afresh on A. At this checkpoint A has eight
+successful workflows and three in progress; first B CI is separate and pending.
+
+The owner resumed sending and explicitly allowed the agent browser/terminal;
+native desktop/clipboard control remains unused. A fresh Code connection works
+in owned tab766763413, owned Terminal2. Other terminals were preserved. Mezan
+review tab766763416 holds a read-only one-candidate plan, no admitted job.
+
+Stock #2665 reached native Deployment finished Dec30 16:21Riyadh, platform
+3030252; native View Logs showed Backend started successfully and application
+startup complete with healthy probes. The owner allowed this label for that
+stock release conditional on successful logs and original live three checks.
+Its guard stock-review-2665 still owns the operation lock while original verify
+runs. A separate original status read waits for that operation; no second
+verify, abort, /app update or own lease has been run.
+
+No manual financial job has been admitted and no invoice/payment write has
+been made by this recovery task. Current source work changed Production: no.
+The previously deployed #2656 verification evidence remains recorded below.
+
+Next operational action: obtain stock2665 original verified=true/checks3 and
+inactive, confirm exact release/cycle/plan, execute one reviewed paid canary,
+and require saved invoice AND payment before bounded remaining admissions.
+Keep uncertain acknowledgements held. Do not refresh the retained comparison
+generation after admission. Finish current jobs before any new release window.
+For #2667 complete Source/B CI and original native rehearsal, obtain any
+required exact-version publication approval, then follow prepare/prepublish,
+one publish and original live verify. Never reuse or clear the stock lease.
+
+The following sections retain earlier historical checkpoints; current frozen
+source/deployment state is the tuple and gate above.
 
 Task: complete the owner's paid-order recovery, using programmatic connections
 and without native screen control. Repository AMASI-SA/AMASI-SA, current source
