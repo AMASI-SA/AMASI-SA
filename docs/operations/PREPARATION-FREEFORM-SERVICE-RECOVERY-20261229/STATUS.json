@@ -9,7 +9,7 @@
     "9daedc63ae8f112c5884a1b3140ab7c031259ce2",
     "37b02fd5abe635136506a219dcca1439600309de"
   ],
-  "state": "R4 merge5833 preserved and host rehearsal passed; App staging failed before fast-forward due disk full. Production advanced independently through2662, so R4 is historical and must not be prepared or published.",
+  "state": "Independent2662 publication in progress carries preparation2659; foreign lease paid-ready-2662 protected. Historical R4 not published. Await original success/verify3/inactive before same-token native acceptance.",
   "scope": "Resolve option-level free-form customization services, confirmed-abort assignment rejection and authoritative empty original snapshots; preserve all2657 stock logic",
   "changed_files": [
     ".github/workflows/review-completion-resumable.yml",
@@ -76,7 +76,7 @@
     "Resolve only owned temporary space, preserve unrelated App files and all pending native request data.",
     "Accept original native309296347 same-token/Nabil only after current deployment has explicit newer platform success and original verify3/inactive. Then deliver finance window."
   ],
-  "updated_at": "2026-12-30T00:43:00+00:00",
+  "updated_at": "2026-12-30 00:53:50 UTC",
   "status_only": true,
   "deployment_forbidden": true,
   "source_branch": "codex/preparation-service-release-r4-20261230",
@@ -168,13 +168,16 @@
   },
   "exact_B_CI_acceptance": true,
   "current_original_guard_status": {
-    "active": false,
-    "observed_at_utc": "2026-12-30T00:05:37.854084+00:00",
-    "head": "8657995ec31d4a88ffa5ecc6c1547c5a2611be5d",
-    "branch": "hotfix/prod-snap-meta-final",
-    "tracked_changes": "",
-    "method": "Fresh original /app guard status plus git HEAD/branch/tracked status in own terminal2 after reconnect",
-    "own_prepare_prepublish_publish_or_verify": false
+    "source": "actual /app original production_release_guard.py status, ownTerminal4 read-only",
+    "active": true,
+    "actor": "paid-ready-2662",
+    "source_git_sha": "9980e98112836d3e16416ae21b08d0e78581fbb7",
+    "deployment_git_sha": "3af65660a1fa9bc661d9b30ac461675c730c4de5",
+    "release_id": "rg5-ffc0172029acf1e5a061115b8398b37c33dc27f7b027c814e338cbcb829ce05a",
+    "prepared_at": "2026-12-30T00:43:14.189433+00:00",
+    "protocol_version": 5,
+    "tracked_clean": true,
+    "free_bytes": 8269824
   },
   "R3_R4_functional_equivalence": {
     "old_PR": 2658,
@@ -250,17 +253,12 @@
     "foreign_lease_protection_unchanged": true
   },
   "current_platform_observation": {
-    "project": "Salla Analytics / salla-analytics",
-    "browser": "Chrome3 profile متجر",
-    "own_project_tab": "766763256",
-    "visible_label": "Deployment finished",
-    "visible_timestamp": "Dec30,12:45AM",
-    "timezone_interpretation": "Asia/Riyadh, consistent with previous recorded platform events",
-    "green_success_visually_confirmed": true,
-    "newer_than2657_started_00_29": true,
-    "previous_visible_success": "Dec29,11:59PM",
-    "official_guard_verification_complete": false,
-    "not_a_proof_of_our2659_deployment": true
+    "observed": "Deployment Started",
+    "time_displayed": "Dec30 03:44AM",
+    "publishing": true,
+    "previous_publish": 100,
+    "previous_build": "71dfca1",
+    "success": false
   },
   "verification_takeover": {
     "state": "Moot: existing owner completed original verification and automatic closure before any Root transfer or repeat verification. User approval was not received and is not assumed.",
@@ -359,7 +357,8 @@
       "free_bytes": 0
     },
     "preserved_outputs": "/app/.release-preserved/PREPARATION-2659-R4-5833fe67",
-    "staging_completed": false
+    "staging_completed": false,
+    "retirement_attempt": "Safety assertion stopped before any cleanup because foreign lease active. Owned clone and all outputs remain preserved."
   },
   "intervening_production2662": {
     "url": "https://github.com/AMASI-SA/AMASI-SA/pull/2662",
