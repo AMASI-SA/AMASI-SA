@@ -1,5 +1,26 @@
 # Qoyod prelookup recovery — operational handoff
 
+## NINE manual completions verified; one normal Salla-follow-up send prepared
+
+The full8-order reference cohort is succeeded, with every invoice/payment pair
+matched to a succeeded lock. Including the original canary there are NINE NEW
+verified manual completions. Reference progress316=281succeeded (272historical
+plus9ours),35OLDneeds_review,0pending/running. Private exact IDs are in D:.
+
+ONE separate Salla-refresh case is now prepared for a genuine normal native
+operator send: fresh direct Salla GET numeric paid equals total, same method
+and currency; current no_manual_job/never_attempted lock; original native
+read-only payment+amount preflight ready. This is not a diagnostic retry and
+does not rearm an unknown earlier job. The normal per-order route retains its
+fresh Salla resync, shared payment, monetary and live-reference gates; it is
+not the strict interrupted-review contract. No send from this class has yet
+been admitted at this exact checkpoint. Follow the one result before any more.
+
+Current public health again matches approved Ae3ef/RGbad39 and verification
+flags; latest native deployment remains17:16Riyadh/platform5f7868c. Original
+verify3/inactive already completed. No new publish, lease or /app/source change.
+Preserve the generation and avoid deployment while this next job is active.
+
 ## SEVEN of eight cohort jobs verified; EIGHT manual completions total
 
 Owner-bound progress now has280 succeeded,35 OLD needs_review,1 running,0queued
