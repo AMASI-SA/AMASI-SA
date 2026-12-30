@@ -82,7 +82,9 @@
     "preview_archive_red": "2 public HTTP cases failed in 9.41s on original source, both specifically because preview materialized write-only archived audit pages.",
     "preview_archive_focused_green": "2 passed in 8.97s after the small read-only reader change.",
     "preview_archive_adjacent_regression": "48 passed in 26.49s across new public HTTP boundaries, existing historical-fee approval/reconciliation and financial snapshot integrity suites; real Mongo, zero skips/failures/errors.",
-    "preview_archive_adjacent_junit_sha256": "cd16e4944177f423fda0f4d2eba67de545c6ddc97085b84d442f8ef8b7bffd7d"
+    "preview_archive_adjacent_junit_sha256": "cd16e4944177f423fda0f4d2eba67de545c6ddc97085b84d442f8ef8b7bffd7d",
+    "paged_preview": "1 passed, 5 deselected in 10.38s. Real paged owner state preserves exact candidate/hash while skipping an unreadable historical audit leaf; full store still rejects that leaf.",
+    "fresh_base_combined": "Pending final combined local run after merging current Production and adding paged coverage; not yet claimed."
   },
   "production_changed": false,
   "financial_writes": false,
@@ -91,7 +93,11 @@
   "new_publication_started": false,
   "other_chats_or_agents_contacted": false,
   "blocker": "Source gaps remain. Current native original-assignment preview refuses the selected source; no guessed fee/cash/driver or relaxed completeness gate. The generic preview archive fix is not published and still needs fresh-base review/CI/release evidence.",
-  "next_safe_action": "Review and checkpoint this narrow preview-read fix, validate against fresh Production and CI, then continue exact original-source diagnosis and current bounded owner-attested review. Preserve the full final-approval store read and every financial/closing/source guard.",
+  "next_safe_action": "Run final combined targeted real-Mongo suites on the new checkpoint; monitor PR2669 exact-head CI and independently review the source diff. Continue current source matching without adopting fees/cash or loosening completeness.",
   "fresh_production_remote_observed": "967ef4556c1cfc1b4679737323a41551076267a4",
-  "fresh_production_scope_diff": "No changes between the task base and the freshly fetched Production head in operational_driver*, operational_balance_sources.py, operational_balance_completeness.py or operational_courier_dispatch.py."
+  "fresh_production_scope_diff": "No changes between the task base and the freshly fetched Production head in operational_driver*, operational_balance_sources.py, operational_balance_completeness.py or operational_courier_dispatch.py.",
+  "integration_base_sha": "967ef4556c1cfc1b4679737323a41551076267a4",
+  "integration_checkpoint": "5c452c822d358b238eee93fd12eb8136a5274110",
+  "draft_pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2669",
+  "ci_state": "RUNNING, not accepted. First exact-head Operational Balance Web run 52770684839 is on integration checkpoint; a final test checkpoint will rerun CI."
 }

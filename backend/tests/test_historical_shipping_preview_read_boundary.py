@@ -3,7 +3,7 @@ from copy import deepcopy
 
 import httpx
 import pytest
-from fastapi import FastAPI
+from fastapi import FastAPI, HTTPException
 
 import operational_balance_archive as archive
 from operational_balance_archive import AUDIT_PAGES, MARKER, content_key, manifest
@@ -82,6 +82,48 @@ def test_public_fee_preview_does_not_expand_archive_or_write_while_preserving_ca
         assert response.json() == expected
         assert await db[STATES].find_one({"_id": "owner"}) == original
         assert await db[AUDIT_PAGES].find_one({"_id": key}) == page
+        assert await db.general_ledger.count_documents({}) == 0
+
+    run(scenario)
+
+
+def test_paged_preview_preserves_fee_evidence_without_expanding_historical_leaves(monkeypatch):
+    import operational_balance_store as store
+    from operational_historical_shipping_service import _preview
+    from operational_state_pages import PAGED
+    from test_operational_balance_overflow_roundtrip import noise
+
+    monkeypatch.setattr("operational_historical_shipping_service.now", lambda: NOW)
+    monkeypatch.setattr(store, "MAX_STATE_BYTES", 8_000)
+    monkeypatch.setenv("OPERATIONAL_STATE_PAGES_WRITE_ENABLED", "true")
+
+    async def scenario(db):
+        await prepare(db, "store_driver")
+
+        async def retain_history(state):
+            state["engine"]["audit"] = [{"action": "old-refresh", "proof": "".join(noise(24))}]
+            state["requests"]["old-receipt"] = {"result": {"proof": "".join(noise(24))}}
+
+        await store.mutate(db, "owner", retain_history)
+        head = await db[STATES].find_one({"_id": "owner"})
+        assert {"engine.audit", "requests"} <= set(head[PAGED]["fields"])
+        _, expected = await _preview(db, "owner", "owner", "10", NOW)
+        assert expected["can_approve"] is True
+        leaf = await db[AUDIT_PAGES].find_one({"owner_id": "owner", "path": "engine.audit",
+                                               "kind": "state_leaf_v1"})
+        assert leaf and leaf["_id"] != head[PAGED]["fields"]["engine.audit"]["id"]
+        await db[AUDIT_PAGES].update_one({"_id": leaf["_id"]}, {"$set": {"data": b"unreadable history leaf"}})
+        pages = await db[AUDIT_PAGES].find({"owner_id": "owner"}).to_list(None)
+
+        response = await fee_preview(db)
+
+        assert response.status_code == 200, response.text
+        assert response.json() == expected
+        assert await db[STATES].find_one({"_id": "owner"}) == head
+        assert await db[AUDIT_PAGES].find({"owner_id": "owner"}).to_list(None) == pages
+        with pytest.raises(HTTPException) as rejected:
+            await store.read(db, "owner")
+        assert rejected.value.status_code == 503
         assert await db.general_ledger.count_documents({}) == 0
 
     run(scenario)
