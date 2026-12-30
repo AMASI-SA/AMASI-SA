@@ -1,5 +1,46 @@
 # Qoyod prelookup recovery — operational handoff
 
+## CURRENT exactB34294; sourceA required4/4 passed; nativeB next
+
+Frozen intent-only B=34294eed805530bfb05244820fb753560d5edc6b, direct parent
+A=c3db67b1939a184a15f46f97b6ef35de9d3a137b, baseJ=d80b525496f3aa34f2ac17969e793df43538080e.
+Intent1800870B/SHA25602ebaf8a70e477a26127805a015abdaeb2a0fc081aecede049b5f325679b6354;
+RG=rg5-0022186892a7d15d0baca2435a7dd618a4e36b09bfa07380d27d02ae6e460ed6.
+ExactB is pushed in Draft2692; no post-A source changes. Independent data review
+verified intent-only/direct-parent, all1773 Backend/373 control/1509 Frontend
+records and Git modes, six critical files, original canonical RG and embedded
+two-pass contract. It did not execute nativeB or inspect build-output bodies.
+
+SourceA CI required4/4 succeeded. Original Linux SecurityGate52861113477/job
+163642587934:518 suites/6051 tests passed, glob15.0.5 compatibility passed,
+404 production dependencies/all severities0/Blocking0/ExceptionsNONE. Original
+log SHA2564558235b56d9ad5ef0bd5500f3a7751e331c93a362e1d31829600422690aa313.
+Readiness52861113367/job163642587198 produced artifact18286047943 after original
+Linux loader/manifest validation and ended clean; original log SHA256
+172e32e6acdf01cc5581e3307114d190f3ad7e6aa2ca6baeb3de0b316ac35e05.
+Full source CI acceptance is separate from B's fresh CI: readiness52863203914,
+SecurityGate52863203911, OperationalBalance52863203869 are now in progress.
+
+Windows supplemental full attempt:514/518 suites,6020 passed/6 failed/6026
+discovered; missing tracked Backend inputs caused three suite failures. After
+copying all7746 tracked files, those three suites passed on rerun; Warehouse
+retains four fixed25ms/FileReader timing assertion failures. No assertion or
+timeout changed. All6051 passed on the governed Linux/Node22 CI. Old-glob local
+baseline could not start because existing shared installation lacks glob;
+no baseline install or dependency mutation was performed. Strict Windows
+candidate loader rejected .env0666 versus Git100644; it was not weakened.
+Original Linux CI validation and portable Git-source matching remain distinct.
+
+Next native exactB helper is privately durable outside Emergent:
+native_2692_B_rehearsal.py, SHA256
+4833b40f174c9c5a0805c7d3b36f420e8c965b603b475022332544d34ffc3445.
+Before launching it, re-run original shared status and require inactive. Helper
+uses a new isolated clone, original unmodified adapter build with no parent
+timeout, records exactB/intent/RG/clean tree and original post-status. It creates
+no lease, changes no shared tracked files, and performs no production writes.
+No current2692 merge/publish approval exists; all financial sending still waits
+for qualified exactB and separately approved publish/original verify3/inactive.
+
 ## CURRENT2692 sourcec3db; glob approved/audit0;2688 guard INACTIVE; no new sends
 
 Latest source A=c3db67b1939a184a15f46f97b6ef35de9d3a137b on reviewed base
