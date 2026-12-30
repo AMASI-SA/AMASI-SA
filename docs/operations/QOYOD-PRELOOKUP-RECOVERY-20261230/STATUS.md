@@ -1,5 +1,27 @@
 # Qoyod prelookup recovery — operational handoff
 
+## Cohort progress: FOUR of eight verified; five manual completions total
+
+Current cohort has4 succeeded with BOTH real invoice/payment IDs and matching
+succeeded-lock receipts,1 running,3 reference-queued. Together with the earlier
+canary there are FIVE confirmed new manual invoice/payment completions. Private
+IDs and exact lock receipts are retained in the D: ledger. Historical272 and
+the independent automatic-cycle sent_count are not counted as ours. No new
+failures or unknown outcomes from this admitted cohort have appeared.
+
+Keep the current generation fixed and do not deploy/change /app while the
+four remaining jobs run. Follow saved receipts only; do not resubmit. No new
+financial job beyond the9 already admitted has been created.
+
+Read-only follow-up: direct connector GETs to Salla confirmed paid_amount equals
+total_amount for all12 Salla-refresh candidates, current method/currency/status
+matching local records. These detail responses omit remaining_amount/items;
+do not fabricate either. One candidate has no manual job, never_attempted lock
+status and passed the NATIVE read-only payment+amount preflight as ready.
+Those checks did not send a Qoyod request or persist changes. Complete history
+checks and use a genuine operator-authorized attempt only after the current
+cohort, never use generic retry as a read-only diagnostic or rearm unknown jobs.
+
 ## EIGHT new reference jobs ADMITTED ONCE — financial window active
 
 Fresh new-generation preview permits8 of265 interruptions, with unchanged
