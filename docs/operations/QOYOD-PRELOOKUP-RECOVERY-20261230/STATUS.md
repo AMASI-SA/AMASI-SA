@@ -1,5 +1,36 @@
 # Qoyod prelookup recovery — operational handoff
 
+## CURRENT connection recovered; original lease identity reconfirmed; completion still UNPROVEN
+
+Observed 2026-12-30 20:39:35 UTC. Restored authenticated own Code Server connection
+on the same f5e6 environment, using NEW owned Terminal4. Original status saved at
+/app/.release-preserved/QOYOD-2678-PUBLISH-8hxiujsw/status-after-reconnect.original.json:
+ACTIVE actor qoyod-wire-2678-root, deployment7c0c0e46357ba5c0394bc149258341460cd7f689,
+sourcefa6bf890def54a8153855aa21a448586f6805b90, RGfa6b3279; HEAD matches7c0c0e4.
+Original prepublish passed again before opening the native status/confirmation
+panel for inspection; original stdout/stderr saved as
+prepublish-before-status-modal.original.json and matching stderr.log. This did
+NOT trigger another Publish changes. Inspected native confirmation explicitly
+says Free republishes, offers Publish changes, and exposes no pending/failure
+record for the original attempt. Closed the confirmation without submitting.
+Fresh native Overview still100th/77472a7; last platform completion still older2668.
+Fresh public health at20:35UTC remains source7ba/RGf54 with all identity flags true.
+No new completion/failure/success log has been observed. Original verify NOT run;
+financial writes remain stopped, and the exact owned lease is retained.
+
+New owned browser connections are working; earlier owned tabs closed, without
+proof of source environment loss. No installed Emergent CLI was found, and the
+plugin directory returned no Emergent connector. Native supervisor log inventory
+contains preview service logs, not a publish-pipeline result. Do not confuse them.
+No source change, second publish, guard abort, autoscale/top-up, or production
+financial write. Existing separate read-only reviewer is locating the smallest
+preview/CAS recovery seam for the five independently proved prewrite GET502/504
+attempts. This is preparation only; it does not admit held jobs for replay.
+
+Next: resolve the original platform attempt; accepted newer completion plus
+success log precedes original verify3 and inactive status. Continue independent
+read-only contract work while respecting the shared/app and existing lease.
+
 ## CURRENT #2678 publish triggered ONCE; completion NOT yet proved; lease retained
 
 Original prepublish exited0 with ready_to_publish=true and exact M7c/Afa6/RGfa6b.
