@@ -30,7 +30,7 @@ jobs:
         image: mongo:7.0
         ports: ['27017:27017']
         options: >-
-          --health-cmd 'mongosh --quiet --eval "db.runCommand({ping:1}).ok"'
+          --health-cmd "mongosh --quiet --eval 'db.runCommand({ping:1}).ok'"
           --health-interval 5s --health-timeout 5s --health-retries 12
     steps:
       - uses: actions/checkout@v4
