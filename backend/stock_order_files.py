@@ -201,6 +201,13 @@ def _same_carrier_reprint(source, workflow):
     return source_fingerprint(candidate) == workflow["stock_source"]
 
 
+def _confirmed_paid_assembly(workflow, order):
+    if not workflow.get("paid_stock_intake") or manual_payment(order):
+        return False
+    confirmed = (workflow.get("stock_file") or {}).get("units")
+    return bool(confirmed) and confirmed == units(workflow)
+
+
 async def verify(db, workflow, order, *, assembled=False, reading_pdf=False):
     from order_review_completion import source_fingerprint
     from review_local_policy import (
@@ -223,7 +230,8 @@ async def verify(db, workflow, order, *, assembled=False, reading_pdf=False):
     if workflow.get("claim_batch_id"):
         reject("shipping_claimed")
     if (source_fingerprint(source) != workflow["stock_source"]
-            and not (reading_pdf and _same_carrier_reprint(source, workflow))):
+            and not ((reading_pdf or (assembled and _confirmed_paid_assembly(workflow, order)))
+                     and _same_carrier_reprint(source, workflow))):
         reject("source_changed")
     require_gift_address(source)
     if not execution_status_allowed(order.status, getattr(order, "status_native", None)):
