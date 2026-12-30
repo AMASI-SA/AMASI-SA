@@ -2,15 +2,15 @@
   "task_id": "2673",
   "scope": "Competitor observatory phases 1 and 2: separately authorized v5 release and eight-source activation",
   "repository": "AMASI-SA/AMASI-SA",
-  "branch": "codex/competitor-observatory-2673-runtime-proposal",
-  "source_sha": "d7b66f8ffe5ffb2f6f1887025254408086233e3c",
-  "source_base_sha": "7c0c0e46357ba5c0394bc149258341460cd7f689",
+  "branch": "codex/competitor-observatory-2673-runtime-clean-a",
+  "source_sha": "4d40c57172ebfe43fa430d2eef43d08e757f86ba",
+  "source_base_sha": "d80b525496f3aa34f2ac17969e793df43538080e",
   "status_branch": "codex/competitor-observatory-2673-ops",
   "status_branch_base_sha": "6b69ea5eaf2af9edce30b305a2a18424ebdaf1c7",
-  "observed_at_utc": "2026-12-30T22:41:47.693007+00:00",
-  "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2684",
+  "observed_at_utc": "2026-12-30T23:10:58.797316+00:00",
+  "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2690",
   "draft": true,
-  "state": "source_d7_runtime_image_and_lifetime_verified_one_CI_diagnostic_retry_private_binding_pending",
+  "state": "clean_A_4d_on_d80_fresh_CI_and_final_worker_verified_operator_binding_and_window_pending",
   "development_acceptance": {
     "reviewed_source_sha": "42cfebf7b83fbd47bb13cdd8ba64b9ebc3c72fc2",
     "original_delivery_sha": "bc299d8440cfa8abf76c985117eae89cd262942d",
@@ -152,7 +152,7 @@
   "release_guard": "isolated original adapter candidate validation only; no shared /app status, rehearsal, prepare, prepublish, verify or lease by this chat",
   "production_changed": false,
   "continuity_ledger": "Issue1006 is at platform comment limit; current task issue2673, Draft2683 and this separate unmerged Ops status branch hold continuation. Ops commits must not be merged into source A2 or after B.",
-  "next_safe_action": "Observe the single StoreDelivery retry; preserve both attempts. If final checks pass and J remains valid, prepare fresh intent-only B from the exact new CI artifact and run all exact-B/host20+24 gates. Continue authorized private-binding readiness; no merge/publication/live activation until binding and shared-window/v5 conditions hold. Any new source/base requires a fresh candidate, never old frozen B reuse.",
+  "next_safe_action": "Complete fresh4d CI/readiness and new artifact; fresh origin check before B freeze and merge. Continue approved-private-path/operator binding readiness. Once conditions pass, exact new B/Host20+24 and original v5 gates. Preserve all older A/B/artifacts and current production paths; no production action before explicit handoff/status and verified binding.",
   "previous_status_checkpoint_sha": "63c6ce805f00ce9e8b441d59a95d73238f5ef4a9",
   "intent_commit_B": "0954a2e528eeb1d8e8fb09436219162bbad9ca7e",
   "frozen_B_final_checks": {
@@ -185,12 +185,37 @@
   },
   "runtime_revision": {
     "branch": "codex/competitor-observatory-2673-runtime-proposal",
-    "checkpoint_sha": "d7b66f8ffe5ffb2f6f1887025254408086233e3c",
-    "draft_PR": 2684,
+    "checkpoint_sha": "4d40c57172ebfe43fa430d2eef43d08e757f86ba",
+    "draft_PR": 2690,
     "supervisor_decision": "https://github.com/AMASI-SA/AMASI-SA/issues/2673#issuecomment-8234776408",
     "path_adopted": true,
     "technical_revision_ready": true,
-    "exact_checkpoint_CI": {
+    "in_progress": "Minimal web destination/schedule policy, opaque authoritative worker revision, bounded replay cache with TTL and idempotent request headers, missing-configuration503, actual queue/HTTP worker-process integration. Changes not yet frozen for release.",
+    "latest_local_evidence": {
+      "immutable_source_backend": {
+        "passed": 337,
+        "failure": 0,
+        "error": 0,
+        "skipped": 0,
+        "seconds": 34.01,
+        "source_archive_sha256": "61827326cc79933dac23944dd78da1e3204dd77eccfacf8303d73c70b4cc9706",
+        "Git_blobs_exact": true
+      },
+      "frontend": {
+        "passed": 98,
+        "suites": 9,
+        "local_host_node": "24.19.0",
+        "CI_governed_build": "success"
+      },
+      "independent_reviews": "Routes/client, strict no-file web factory, combined ACK-loss/replay/deadline/nonce/stale-policy invariants reviewed without open finding."
+    },
+    "supervisor_review": "https://github.com/AMASI-SA/AMASI-SA/issues/2673#issuecomment-8236232137",
+    "source_classification": "candidate_A_directly_on_d80",
+    "delta_from_A2_files": 19,
+    "total_changed_paths_from_J": 50,
+    "full_history_intent_unchanged": true,
+    "private_source_scan_passed": true,
+    "historical_d7_exact_CI": {
       "observatory": {
         "run": 52850236424,
         "backend_job": 163605761038,
@@ -237,47 +262,41 @@
         "retry_state": "queued; no additional retry authorized by this checkpoint"
       }
     },
-    "in_progress": "Minimal web destination/schedule policy, opaque authoritative worker revision, bounded replay cache with TTL and idempotent request headers, missing-configuration503, actual queue/HTTP worker-process integration. Changes not yet frozen for release.",
-    "latest_local_evidence": {
-      "immutable_source_backend": {
-        "passed": 337,
-        "failure": 0,
-        "error": 0,
-        "skipped": 0,
-        "seconds": 34.01,
-        "source_archive_sha256": "61827326cc79933dac23944dd78da1e3204dd77eccfacf8303d73c70b4cc9706",
-        "Git_blobs_exact": true
+    "total_changed_paths_from_base": 50,
+    "code_reference": "d7b66f8ffe5ffb2f6f1887025254408086233e3c",
+    "exact_checkpoint_CI": {
+      "observatory_run": 52857176771,
+      "backend": "337PASS/57.07s; actualMongo/zero skips gate passed",
+      "frontend": "98PASS/9suites and complete build6.77s",
+      "store_delivery_run": 52857176555,
+      "store_delivery": "451PASS/63.04s on first attempt",
+      "readiness_run": 52857177054,
+      "readiness": "queued; no new candidate artifact yet",
+      "operational_run": 52857176856,
+      "operational": "running",
+      "latest_workflow_counts": {
+        "success": 34,
+        "pending_or_running": 5,
+        "failure": 0
       },
-      "frontend": {
-        "passed": 98,
-        "suites": 9,
-        "local_host_node": "24.19.0",
-        "CI_governed_build": "success"
-      },
-      "independent_reviews": "Routes/client, strict no-file web factory, combined ACK-loss/replay/deadline/nonce/stale-policy invariants reviewed without open finding."
-    },
-    "supervisor_review": "https://github.com/AMASI-SA/AMASI-SA/issues/2673#issuecomment-8236232137",
-    "source_classification": "candidate_A_on_J",
-    "delta_from_A2_files": 19,
-    "total_changed_paths_from_J": 50,
-    "full_history_intent_unchanged": true,
-    "private_source_scan_passed": true
+      "acceptance": "Full fresh source checks still required; historical d7 green does not substitute."
+    }
   },
-  "release_coordination": "No explicit window handoff received. Supervisor confirmed prior2678 verify3/inactive and no manual work at one observation, while financial2687 prepares another B. Fresh original status, current manual-work check, explicit handoff and fresh production base remain required.",
+  "release_coordination": "Supervisor8237227424 ordered2688completion→observatory→2687coordination. Shared role handoff unproved; last original observation elsewhere found active newer release lease. No /app or lease action by this chat; never infer inactive from live identity.",
   "production_writes_or_activation_by_this_chat": false,
   "runtime_worker_image": {
-    "source_git_sha": "d7b66f8ffe5ffb2f6f1887025254408086233e3c",
-    "image_id": "sha256:f4f272d81b16f86ddd3ee402723555d407c792214c6c7ffe538ce337ec077227",
+    "source_git_sha": "4d40c57172ebfe43fa430d2eef43d08e757f86ba",
+    "image_id": "sha256:00df642df98172ae489718eb03545b1d650231af756b722e5eebed036b78ffbe",
     "module_Git_blobs": 17,
     "context_members": 20,
-    "context_archive_sha256": "e2610024a838acbb30cfed0d7df312f05ba6b7d3a1cb805251cfd1a9c091dd1f",
-    "receipt_sha256": "93b2abecc23a70b32388e7519c51d56ab792859471ed2873c3b4db830f88a351",
-    "offline_validation": "Original module bytes, non-writable code,UID10001 and pinned dependencies/imports verified; Chromium161.0.8219.4 launched with networknone and no public page or DB.",
+    "context_archive_sha256": "565beab0038b1986da56439d8250091a770272d99eb3b0c61f96becc462c9133",
+    "receipt_sha256": "b6c82df800bf3c901c4e665b5609ed3024e7c2ba250f62345e13a8e9e501b481",
+    "offline_validation": "PASS on actual4d image:17exact Git blobs/read-only code/UID10001/pinned deps/imports; Chromium161.0.8219.4 launchednetworknone. Owned bounded builder stopped afterwards.",
     "owned_builder_stopped": true,
     "production_worker_active": false
   },
   "synthetic_role_lifetime_proof": {
-    "source_git_sha": "d7b66f8ffe5ffb2f6f1887025254408086233e3c",
+    "source_git_sha": "4d40c57172ebfe43fa430d2eef43d08e757f86ba",
     "passed": true,
     "method": "Separate Docker-supervised preview-serve and daily serve, synthetic allowlisted config and empty synthetic sources, Mongo in networknone. Both kept original PIDs/start times after original SSH ended and a later independent SSH confirmed them.",
     "restart_policy": "unless-stopped",
@@ -285,20 +304,8 @@
     "live_collection": false,
     "temporary_role_and_Mongo_containers_cleaned": true,
     "existing_four_monitor_states_and_PIDs_unchanged": true,
-    "production_lifetime_claim": false
-  },
-  "new_candidate_artifact": {
-    "run": 52850236261,
-    "artifact_id": 18282173343,
-    "source_git_sha": "d7b66f8ffe5ffb2f6f1887025254408086233e3c",
-    "source_base_git_sha": "7c0c0e46357ba5c0394bc149258341460cd7f689",
-    "zip_bytes": 517489,
-    "zip_sha256": "482a85d756d8045564fda792777c1fef96563ca93c886dbb43a96a036717f8c2",
-    "intent_bytes": 1813926,
-    "intent_sha256": "fe292eb7705169168e203305226c2b3f9c51fb090fe2827c01db0ae8d9049e54",
-    "original_Linux_candidate_loader": "passed on clean d7; manifests1789backend/375control/1514frontend",
-    "materialized_runtime_identity": false,
-    "promoted_to_B": false
+    "production_lifetime_claim": false,
+    "image_id": "sha256:00df642df98172ae489718eb03545b1d650231af756b722e5eebed036b78ffbe"
   },
   "production_binding_readiness": {
     "verified": false,
@@ -311,6 +318,47 @@
     "owner_and_actual_production_storage_connectivity": "not yet established",
     "request": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8236675078",
     "secrets_or_values_disclosed": false,
-    "public_DB_access_opened": false
+    "public_DB_access_opened": false,
+    "worker_environment": "not_prepared",
+    "approved_owner_binding": "not_prepared",
+    "worker_to_production_connectivity": "not_tested",
+    "same_store_and_owner": "not_verified",
+    "platform_operator_action_required": true,
+    "status_comment": "https://github.com/AMASI-SA/AMASI-SA/issues/2673#issuecomment-8237375404",
+    "private_checker_preparation": "Standalone read-only operator/worker matching helper being prepared outside public repo; does not obtain credentials or create access."
+  },
+  "base_transition": {
+    "previous_source": "d7b66f8ffe5ffb2f6f1887025254408086233e3c",
+    "previous_base": "7c0c0e46357ba5c0394bc149258341460cd7f689",
+    "new_base": "d80b525496f3aa34f2ac17969e793df43538080e",
+    "cause": "Merge2688 observed by fresh check immediately before B commit; no B commit/push occurred.",
+    "implementation_changed": false,
+    "same50_feature_paths": true,
+    "code_blobs_equal_reference": 48,
+    "metadata_refreshed_paths": 2,
+    "latest_four_upstream_paths_preserved": true,
+    "intent_unchanged_full_history_after_new_base": true,
+    "independent_review": "PASS; exact Git blobs, parent, resolver, privacy and tree cleanliness verified.",
+    "old_artifact18282173343": "Historical evidence only; never reuse for4d/d80."
+  },
+  "historical_d7_candidate_artifact": {
+    "run": 52850236261,
+    "artifact_id": 18282173343,
+    "source_git_sha": "d7b66f8ffe5ffb2f6f1887025254408086233e3c",
+    "source_base_git_sha": "7c0c0e46357ba5c0394bc149258341460cd7f689",
+    "zip_bytes": 517489,
+    "zip_sha256": "482a85d756d8045564fda792777c1fef96563ca93c886dbb43a96a036717f8c2",
+    "intent_bytes": 1813926,
+    "intent_sha256": "fe292eb7705169168e203305226c2b3f9c51fb090fe2827c01db0ae8d9049e54",
+    "original_Linux_candidate_loader": "passed on clean d7; manifests1789backend/375control/1514frontend",
+    "materialized_runtime_identity": false,
+    "promoted_to_B": false,
+    "invalidated_for_new_base": true
+  },
+  "new_candidate_artifact": {
+    "source_git_sha": "4d40c57172ebfe43fa430d2eef43d08e757f86ba",
+    "source_base_git_sha": "d80b525496f3aa34f2ac17969e793df43538080e",
+    "readiness_run": 52857177054,
+    "state": "not yet available; do not promote historical artifact"
   }
 }
