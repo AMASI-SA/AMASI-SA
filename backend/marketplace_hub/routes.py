@@ -164,6 +164,16 @@ def make_marketplace_hub_router(db, current_user):
         except ContractError:
             raise HTTPException(503, detail={"code": "marketplace_fulfillment_preview_unavailable"}) from None
 
+    @router.get("/catalog/preview")
+    async def catalog_preview(request: Request, actor=Depends(access)):
+        if request.query_params or await request.body():
+            raise HTTPException(422, detail={"code": "marketplace_fixed_preview_has_no_inputs"})
+        from .catalog_batch import build_catalog_demo
+        try:
+            return {**build_catalog_demo(), "can_manage": actor[1]}
+        except ContractError:
+            raise HTTPException(503, detail={"code": "marketplace_catalog_preview_unavailable"}) from None
+
     from .readonly_routes import make_readonly_router
     router.include_router(make_readonly_router(db, current_user))
     return router

@@ -213,7 +213,7 @@ def enforce_web_catalog_access(user: dict[str, Any], path: str, method: str, que
     enforce_web_employee_tool_boundary(user, path, method)
     normalized = path.rstrip("/")
     if normalized.startswith("/api/marketplace-hub"):
-        if method == "GET" and normalized in {"/api/marketplace-hub/overview", "/api/marketplace-hub/orders", "/api/marketplace-hub/proposals/overview", "/api/marketplace-hub/fulfillment/preview"}:
+        if method == "GET" and normalized in {"/api/marketplace-hub/overview", "/api/marketplace-hub/orders", "/api/marketplace-hub/proposals/overview", "/api/marketplace-hub/fulfillment/preview", "/api/marketplace-hub/catalog/preview"}:
             return require_page_mode(modes, "marketplace.hub")
         if method == "POST" and normalized in {"/api/marketplace-hub/accounts", "/api/marketplace-hub/mappings", "/api/marketplace-hub/demo", "/api/marketplace-hub/reviews/resolve", "/api/marketplace-hub/proposals/demo"}:
             return require_page_mode(modes, "marketplace.hub", write=True)

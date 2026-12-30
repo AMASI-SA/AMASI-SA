@@ -13,6 +13,7 @@ on:
       - 'frontend/src/pages/MarketplaceHub*'
       - 'frontend/src/pages/MarketplaceProposalLab*'
       - 'frontend/src/pages/MarketplaceFulfillmentPreview*'
+      - 'frontend/src/pages/MarketplaceCatalogPreview*'
       - 'scripts/testing/marketplace_hub/**'
       - '.github/workflows/marketplace-hub.yml'
   workflow_dispatch:
@@ -115,6 +116,25 @@ jobs:
               ) for channel in channels
           } | {'test_real_same_order_number_keeps_channel_seller_and_package_claims_separate'}
           assert required_page_cases <= page_cases, 'Each overlapping-page, claim-hold and restart Mongo identity must execute'
+          catalog_cases = {row.get('name') for row in cases if row.get('classname', '').endswith('test_marketplace_hub_catalog_batch')}
+          required_catalog_cases = {
+              'test_all_catalog_cases_and_replays_read_the_same_already_net_source_once',
+              'test_standalone_and_bundle_share_nine_net_component_units_without_subtracting_safety_twice',
+              'test_last_shared_unit_cannot_be_promised_to_both_single_and_bundle_or_other_channels',
+          } | {
+              f'{name}[{channel}]' for name in (
+                  'test_native_sku_collision_does_not_create_two_listings_for_different_internal_products',
+                  'test_ordinary_planner_failure_after_one_product_does_not_hide_independent_channels',
+                  'test_failure_after_first_product_rolls_back_only_that_channel_and_preserves_the_other_two',
+              ) for channel in channels
+          }
+          assert required_catalog_cases <= catalog_cases, 'Catalog source-once, native identity and independent-channel cases must execute'
+          handover = {row.get('name') for row in cases if row.get('classname', '').endswith('test_marketplace_hub_noon_handover')}
+          assert {
+              'test_default_change_cannot_rewrite_an_existing_method_snapshot',
+              'test_one_dropoff_trip_is_separate_from_two_parcel_fees_and_replays_once',
+              'test_missing_trip_record_does_not_manufacture_a_zero_transport_fee',
+          } <= handover, 'Noon default-snapshot and batch-cost cases must execute'
           journeys = [row for row in cases if row.get('classname', '').endswith('test_marketplace_hub_journey')]
           assert len(journeys) >= 28, 'Native fake-read to match/hold journeys did not execute'
           recovery = [row for row in cases if row.get('classname', '').endswith('test_marketplace_hub_lab_recovery_mongo')]
@@ -151,6 +171,7 @@ jobs:
           src/pages/MarketplaceHub.test.jsx src/pages/MarketplaceHub.integration.test.jsx src/pages/MarketplaceHub.connections.test.jsx
           src/pages/MarketplaceProposalLab.test.jsx
           src/pages/MarketplaceFulfillmentPreview.test.jsx
+          src/pages/MarketplaceCatalogPreview.test.jsx
           src/components/MezanV2NavigationShell.test.jsx
           src/components/OwnerOnlyRoute.test.jsx src/App.operationalRoutes.test.jsx
       - name: Compile the complete source without deployment

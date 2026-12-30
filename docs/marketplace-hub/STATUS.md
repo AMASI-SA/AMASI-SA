@@ -15,6 +15,54 @@ next requested slice is a synthetic single-product/bundle catalog preview for
 the three Saudi channels, with one shared net-after-safety source and no send.
 Receipt and scopes: PR comment8236908452. This is not production acceptance.
 
+### Integrated catalog and Noon acceptance source checkpoint
+
+Resume parent is the independent recovered-bundle commit
+`55f30fcf9cb783bd15facebca8877bcc6f3abb56`, already pushed and reported in
+PR8237082173. The following WIP source adds the requested canonical catalog
+comparison only; all sources, tests and UI scopes are frozen before the full
+coordinator run. [CATALOG-PREVIEW](CATALOG-PREVIEW.md),
+[CATALOG-CONTRACTS](CATALOG-CONTRACTS.md) and
+[NOON-HANDOVER-PREVIEW](NOON-HANDOVER-PREVIEW.md) record the seams and limits.
+
+The fixed page-read GET shows create/update/unchanged/held/channel-failure
+comparisons for a standalone product and shared-component kit across the three
+Saudi channels. It shows category, images as text only, scoped identifiers or
+exemption evidence, price, requirements, diffs and public official sources.
+Native schemas, actual identifier assignment and seller grants remain unproven;
+every plan is synthetic, not sendable and without operational effects.
+
+One source read supplies the already-net-after-safety snapshot for all five
+comparisons/replays. Channel scratch projections do not allocate stock or write
+listings. Native channel/seller/SKU identity prevents two internal products
+silently creating duplicate native drafts. An independent review reproduced
+that collision and an ordinary planner failure escaping its channel; root
+added seven RED/GREEN regressions, changed the native key, isolated ordinary
+exceptions and made the two physical product fixtures use distinct synthetic
+GTINs. Root focused integrated result: **164 passed /0 failures/errors/skips**
+for planner/batch/HTTP/Noon handover and the eight original page-access checks.
+
+Noon handover has four independent stages, an immutable old-shipment snapshot,
+and one trip cost per batch separate from parcel fees. No missing cost becomes
+zero. The recovered20 originals remain unchanged and CI protects their names
+and hashes, as well as all earlier106 Mongo cases and new source-once/native
+SKU/failure/default-snapshot/trip-cost identities. Current public Noon guidance
+explicitly permits Content API creation; its Saudi pricing/stock/QC and actual
+seller/category permissions remain separate unproved qualifications.
+
+The UI owner reports **121 passed /6 affected suites /0 skips**: the prior98
+and23 new catalog/Noon cases, with actual fixture comparison and only import/
+mount changes in the existing Hub. Three early Windows cache-path tests timed
+out once; the cause was not established, timeouts were not raised, and the
+failure did not recur in subsequent focused/combined runs. The coordinator's
+fresh broad run and Linux CI remain required; earlier/local focused successes
+are not substituted for those checks. Full backend, frontend, source build,
+browser and exact-head CI verification follow this remote checkpoint.
+
+No account report or identifiers were transferred. No live provider client,
+API activation, grant/key change, operational/financial/ad write, `/app`, intent,
+lease, rehearsal, merge or deployment. **Production changed:no.**
+
 The first required action, resolving
 [8236305628](https://github.com/AMASI-SA/AMASI-SA/pull/2680#issuecomment-8236305628),
 found the reported local package and its20 tests. Its three library files and
