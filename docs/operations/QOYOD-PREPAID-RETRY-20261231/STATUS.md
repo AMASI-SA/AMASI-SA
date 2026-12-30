@@ -1,6 +1,6 @@
-# Prepaid retry — source work in progress
+# Prepaid retry — source qualification
 
-## Approved dependency upgrade in progress; not a release candidate
+## Approved dependency upgrade; fresh CI and native qualification required
 
 Required Security Gate on source9f39062 reported six moderate findings for
 glob14.0.6 through two ExcelJS/archiver production paths (three distinct
@@ -10,12 +10,28 @@ fresh verification. Official advisory GHSA-ph72-6qx5-m2gq lists15.0.5 patched;
 registry Node20||>=22 matches the governed/observed hosts. Existing minimatch
 11.0.25 remains pinned. No repository dependency cooldown was found.
 
-WIP updates the resolution and existing exact-version compatibility expectation.
-Lock generation and all post-upgrade checks remain pending. A disposable copy
-in managed temporary security storage will install dependencies; existing
-linked user node_modules stays untouched. No audit exception or policy change.
-The security assessment/baseline are retained through Codex Security storage.
-This WIP must not be frozen, merged, deployed or used for financial writes.
+The approved resolution and exact-version compatibility expectation now use
+glob15.0.5. Yarn1.22.22/Node24.19.0 regenerated the lock in a disposable copy in
+managed temporary security storage; existing linked user node_modules was not
+modified. The lock changes only glob and its dependency closure: path-scurry
+4.1.8 replaces3.0.0, minimatch remains11.0.25, obsolete minipass7/lru-cache11
+entries disappear. Both updated packages declare Node20||>=22. No audit
+exception or policy change was made.
+
+Fresh legitimate compatibility proof passed (exit0): exact versions, source
+glob180 matches, ExcelJS XLSX round-trip and archiver ZIP. The strict production
+audit and unchanged repository checker both passed (exit0):404 dependencies,
+zero findings at every severity, zero blocking advisories, exceptions NONE.
+Full Frontend regression is running locally against the isolated dependency
+graph; fresh source CI, reviewed intent B, host checks and native rehearsal are
+still required. No new publication approval is claimed for this source.
+
+Original assessment, baseline and post-upgrade logs are retained in the managed
+Codex Security standalone artifact collection for this checkout. Audit SHA256:
+46de96f77ba20c36505f905dbbcc36b4da0050ede18d1633d6f8ec319e572056;
+compatibility SHA256:
+c42344b64b41a1fc9cbdd1ca717aec7aff5e15aac6453159cdfe65d726d690c8.
+This checkpoint is not authorization to merge, publish or perform live writes.
 
 Base: productiond80b525496f3aa34f2ac17969e793df43538080e, freshly fetched.
 Branch: codex/qoyod-prepaid-on-d80-20261231. Root owns source writes.
