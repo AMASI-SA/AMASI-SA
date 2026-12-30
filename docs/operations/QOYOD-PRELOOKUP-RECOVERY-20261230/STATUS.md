@@ -1,5 +1,33 @@
 # Qoyod prelookup recovery — operational handoff
 
+## Publication invoked ONCE — wait for new native success before verify
+
+The actual final `Publish changes` action was clicked ONCE for approved #2667.
+Native UI now reports Deployment Started Dec30 17:03Riyadh and Publishing.
+This is NOT deployment success. Do not click Publish/Republish again on resume.
+The previous completed platform build was3030252 at16:21Riyadh (stock2665).
+
+Original prepublish was run before opening the confirmation and again
+immediately before the final actual action. Both exited0/ready_to_publish=true
+with exact M967ef4556c1cfc1b4679737323a41551076267a4,
+Ae3ef9ae5aafb9908ff2d17a02d979ad7574b7736 and RGbad39b0b. Original files:
+
+- prepare.stdout:793640 bytes,
+  SHA256 `5097cb59e1ce35171041237c336706601836e58fa362530e60100a53a4dd57a6`.
+- prepublish-20261230T140207Z.stdout and prepublish-20261230T140301Z.stdout:
+  each333 bytes, SHA256
+  `401a6fe4bb7016298d21b099724e61bcff35a3c51d76f859f7f8d747b72ab4e2`.
+
+All are under `/app/.release-preserved/QOYOD-PRELOOKUP-2667/`. The OWN lease
+remains actorqoyod-prelookup-2667-01a2c2da, prepared13:59:49.209521Z, same M/A/RG.
+No financial job or provider send is underway. No original #2667 verify has
+been launched yet. Next: observe a NEW native successful UI and same-version
+successful log (owner's label exception applies), then run original verify once
+from /app against https://mezansalla.com, preserve stdout/stderr and require its
+three checks/exact identity plus original status inactive. Reuse neither an old
+receipt nor the stock proof as #2667 proof. Only then load production's new
+interruption preview and a genuinely new, reviewed prepaid canary.
+
 ## Approved, merged and prepared — publication not yet invoked
 
 The owner explicitly approved #2667/Bfb42e675 and the scoped alternative
