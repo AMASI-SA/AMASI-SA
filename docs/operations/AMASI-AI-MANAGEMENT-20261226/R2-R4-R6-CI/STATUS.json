@@ -1,5 +1,5 @@
 {
-  "state": "FINANCIAL_A306_DRAFT2682_PUSHED_STREAM_BOUNDARIES_ADOPTED_NEXT_HUNKS_PREPARING",
+  "state": "A306_FIRST_CI_FAILED_MAIN7C_RECONCILIATION_AND_DEADLINE_FIXTURE_PREPARATION_NEXT_HUNKS_PRESERVED",
   "source": {
     "source_A": "134f9b798d861d8b1b46245e901e91e5333c777d",
     "source_tree": "b319e9a447143b2856cda45ed8d908c1659a73ae",
@@ -37,8 +37,8 @@
     },
     "Root_read": "Complete original and peer terminal reports,03/04 reports/independent review, all three drivers/workflow, complete six functional patch including missing middle, actual04delta/source dependency pins and reuse contract."
   },
-  "next_safe_action": "Collect first exact A306 current-source workflows/checks/logs/XML and candidate; retain conditional skips, first failures and literal vs merge-equivalent checkout. New Gateway capture must expose actual current case identities, not native21. Independently review candidate source bodies/critical hashes/canonical identity and original loader provenance before a new intent-onlyB. Keep Draft2682 unmerged and old2672 unchanged. Review the parallel sources/marketing hunk proposals plus AMI/scope contracts against final current Main, preserve financial20/current stock/Qoyod and inert next27 originals. Actual Code rehearsal needs fresh original inactive guard; publication needs exact-version owner approval and original deployment proof. If Main advances, reconcile before freeze/release; never retag or import oldB ancestry.",
-  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-63.json",
+  "next_safe_action": "Independently review the exact singleton fixture and preserve every assertion/50ms/cleanup/context check. Root prepares isolated exact Main7c+financial20 data copies and a guarded offline controlled-admission RED then focused GREEN with existing concurrency/deadline/drain contracts; no live DB/provider or production action. Preserve first A306 failure and Source/intent/candidate identities. Compose and review a new actual Source only after the repair evidence and fresh Main gate; new Source CI/candidate/B are required. Review remaining next-stream AMI/Golden marketing hash binding/scope-profile contract before materializing any integrated candidate. Actual shared /app/rehearsal still requires freshly observed inactive original guard; exact-version publication approval is separate.",
+  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-64.json",
   "publication_authority": false,
   "phase1_scope": "Not included in55aaf44 financial phase1. Preserve original134 success unchanged for next release.",
   "next_literal_source_CI_preparation": "Three-path existing-workflow extension prepared/static-reviewed NOT_RUN; public patch preserved in checkpoint53; no change to financial Source12/B.",
@@ -255,5 +255,33 @@
     "teams_may_propose_hunks": true
   },
   "next_parallel_preparation": "Author proposals for combined sources lifecycle+crossbatch identity and marketing campaign precision+R2 cursor are being prepared/reviewed privately. No Source/test/CI result or activation. Inert next27 envelopes remain remotely recoverable at Root62; nonauthor CI successor review qualified static pass, not actual execution.",
-  "next_CI_review": "QUALIFIED_STATIC_PASS_NOT_RUN"
+  "next_CI_review": "QUALIFIED_STATIC_PASS_NOT_RUN",
+  "next_stream_hunks": {
+    "Root_read_complete_deltas": true,
+    "sources_body_blob": "ccbbbea43a560d456e9fa21173b15f74698b1d52",
+    "marketing_body_blob": "ba0beb3b50ff97bbacdda66fac75791a9e9d591d",
+    "independent_review": "QUALIFIED_STATIC_COMPOSITION_DATA_PASS_NOT_RUN",
+    "independence_limit": "Reviewer authored R2; no independent semantic self-acceptance or execution transfer.",
+    "remaining_CI_contracts": [
+      "Explicit new marketing SHA binding while Golden325/17 bodies/oracles remain exact.",
+      "Campaign exact15-path branch profile does not authorize the new integration branch; explicit scoped contract needs review, no grant invented."
+    ],
+    "remote_inert_envelopes": [
+      {
+        "repo_path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/NEXT-STREAM-INTEGRATION/SOURCES-MERGE-01.patch.json",
+        "decoded_patch_bytes": 4463,
+        "decoded_patch_sha256": "e7c187ee0822485dbfa78687d2b36e4f446fef873181fe9d5aee2f9b470a407b"
+      },
+      {
+        "repo_path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/NEXT-STREAM-INTEGRATION/MARKETING-MERGE-01.patch.json",
+        "decoded_patch_bytes": 10820,
+        "decoded_patch_sha256": "d28c0dde44ad881aa1ab6432232d02e0b3c535a2943b185fa2773f7fea4a1fa0"
+      },
+      {
+        "repo_path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/FINANCIAL-RECONCILIATION/NEXT7C-DEADLINE-FIXTURE-01.patch.json",
+        "decoded_patch_bytes": 642,
+        "decoded_patch_sha256": "4867ec91668f08637b0ad3fbdfb3645c60db244636bf6ed88c83b4552497dddd"
+      }
+    ]
+  }
 }

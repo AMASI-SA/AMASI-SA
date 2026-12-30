@@ -1,0 +1,171 @@
+{
+  "state": "A306_FIRST_CI_FAILED_MAIN7C_RECONCILIATION_AND_DEADLINE_FIXTURE_PREPARATION_NEXT_HUNKS_PRESERVED",
+  "recorded_utc": "2026-12-30T20:46:33.569904+00:00",
+  "parent_Root_checkpoint": "40378db1c5e9104f01a69bddc54f1f3f1ab029c0",
+  "fresh_production_origin": "7c0c0e46357ba5c0394bc149258341460cd7f689",
+  "financial_release": {
+    "Source_A": "a306381caf39d9734948a8c4c49343c5e25c5ebb",
+    "base_Main": "b3a5442b1bd5c7b1804ec22ac197799713f613d9",
+    "tree": "84586263115241cc49bbafbd1286193742504f17",
+    "backend": "0b6509b1588349252beef911ab740756294976a4",
+    "branch": "codex/amasi-finance-release-b3a-20261230",
+    "pushed": true,
+    "Draft_PR": 2682,
+    "PR_url": "https://github.com/AMASI-SA/AMASI-SA/pull/2682",
+    "draft": true,
+    "merged": false,
+    "changed_Source_paths": 20,
+    "whole_records": 7742,
+    "other_current_Main_records_exact": 7722,
+    "current_inherited_intent_record": [
+      "100644",
+      "blob",
+      "905f3f4f6b2c947cfeeb15c5e997dbebdb967439"
+    ],
+    "inherited_intent_describes_A306": false,
+    "new_B": null,
+    "new_candidate": "ORIGINAL_A306_DATA_REVIEWED_NOT_USABLE_FOR_CURRENT_MAIN_OR_B",
+    "new_release_identity": null,
+    "first_current_Source_CI": "FAILED_STOCK_ONE_ASSERTION_NO_RELEASE_ACCEPTANCE",
+    "current_base_matches_checkpoint_Main": false,
+    "actual_shared_Code_rehearsal": false,
+    "publication_authority": false,
+    "observed_latest_Main": "7c0c0e46357ba5c0394bc149258341460cd7f689"
+  },
+  "A306_terminal": {
+    "workflows": {
+      "success": 24,
+      "failure": 1
+    },
+    "jobs": {
+      "success": 48,
+      "failure": 1,
+      "conditional_skipped": 6
+    },
+    "checks": {
+      "success": 49,
+      "failure": 1,
+      "conditional_skipped": 6
+    },
+    "Source_base": "b3a5442b1bd5c7b1804ec22ac197799713f613d9",
+    "logs": {
+      "literal_A": 31,
+      "tree_equal_original_merge": 18
+    },
+    "artifacts": 24,
+    "XML_files": 26,
+    "annotations": {
+      "warning": 51,
+      "failure": 2
+    },
+    "global_unique_test_total": "NOT_CLAIMED"
+  },
+  "first_stock_failure": {
+    "run": 52826263129,
+    "job": 163524303604,
+    "case": "tests.test_operational_balance_cost_source_diagnostics::test_actual_read_deadline_and_cleanup_are_preserved",
+    "expected_collection": "unified_orders",
+    "actual_collection": "mezan_product_cost_profiles_v2",
+    "code_matched": "operational_source_read_timeout",
+    "original_XML_sha256": "191333203565c49147fa6942cbe755f931b4876ec761a709462f4e4293ded3cc",
+    "original_log_sha256": "d63035e0a5961cdd5b5087527d96cce4f833008f3d82cb6c8eed38d059f6fad2",
+    "original_summary": "1failed/7890passed/97subtests/9warnings; header7988 vs7891raw nodes remains distinct",
+    "no_skip_waiver_or_rerun": true
+  },
+  "candidate": {
+    "Source": "a306381caf39d9734948a8c4c49343c5e25c5ebb",
+    "base": "b3a5442b1bd5c7b1804ec22ac197799713f613d9",
+    "JSON_sha256": "69ee3c42f7767f0d4fd9657efab9b8baeb56633187b3b0c7784bc47f6f147ec3",
+    "JSON_bytes": 1801121,
+    "release_id": "rg5-a2dfd4985016d234b7107afaf5bd1583a4d26a10714a05b7d82d95ba57e8b9fb",
+    "current_source_rows_independently_rehashed": 3655,
+    "critical_hashes": 6,
+    "original_Linux_loader_equality_upload_clean_success": true,
+    "Source_CI_acceptance": false,
+    "raw_generated_or_package_or_Host_or_current_Main_proof": false
+  },
+  "Main7c_qualification": "Normal2678 adds Qoyod workflow/rounding helper/test/status/current intent, five paths. Preserve these exact changes and all current inventory/courier/frontend work. A306 CI/candidate cannot be retagged or transferred. No new Source or B has been made for7c.",
+  "fixture_proposal": {
+    "path": "backend/tests/test_operational_balance_cost_source_diagnostics.py",
+    "candidate_blob": "dd92471c068dc8c252d1c5e7b83a5a4eaabeb9a5",
+    "candidate_sha256": "5909b4f4838b54d31ec0a33f063ed31969d682a3052d24a22f281227a877fb3f",
+    "only_change": "One READS singleton monkeypatch and two comments inside the actual deadline test. All assertions,50ms budget,CSOT/notes/cleanup/context reset and other definitions exact.",
+    "reason_limit": "Concurrent source admission can expire under one shared deadline; first-error ordering is not contractual. Exact CI scheduling cause is not proved and no flaky/environment waiver is declared.",
+    "local_controlled_RED_GREEN": "NOT_RUN",
+    "independent_static_review": "IN_PROGRESS",
+    "production_runtime_modified": false
+  },
+  "next_stream_hunks": {
+    "Root_read_complete_deltas": true,
+    "sources_body_blob": "ccbbbea43a560d456e9fa21173b15f74698b1d52",
+    "marketing_body_blob": "ba0beb3b50ff97bbacdda66fac75791a9e9d591d",
+    "independent_review": "QUALIFIED_STATIC_COMPOSITION_DATA_PASS_NOT_RUN",
+    "independence_limit": "Reviewer authored R2; no independent semantic self-acceptance or execution transfer.",
+    "remaining_CI_contracts": [
+      "Explicit new marketing SHA binding while Golden325/17 bodies/oracles remain exact.",
+      "Campaign exact15-path branch profile does not authorize the new integration branch; explicit scoped contract needs review, no grant invented."
+    ],
+    "remote_inert_envelopes": [
+      {
+        "repo_path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/NEXT-STREAM-INTEGRATION/SOURCES-MERGE-01.patch.json",
+        "decoded_patch_bytes": 4463,
+        "decoded_patch_sha256": "e7c187ee0822485dbfa78687d2b36e4f446fef873181fe9d5aee2f9b470a407b"
+      },
+      {
+        "repo_path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/NEXT-STREAM-INTEGRATION/MARKETING-MERGE-01.patch.json",
+        "decoded_patch_bytes": 10820,
+        "decoded_patch_sha256": "d28c0dde44ad881aa1ab6432232d02e0b3c535a2943b185fa2773f7fea4a1fa0"
+      },
+      {
+        "repo_path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/FINANCIAL-RECONCILIATION/NEXT7C-DEADLINE-FIXTURE-01.patch.json",
+        "decoded_patch_bytes": 642,
+        "decoded_patch_sha256": "4867ec91668f08637b0ad3fbdfb3645c60db244636bf6ed88c83b4552497dddd"
+      }
+    ]
+  },
+  "browser_and_guard": "Fresh Chrome Code URL rendered editor. Root created its own Terminal3 and sent original python-B guard status; output tail returned rg5-fa6b... and shell prompt, but active/actor/current exit were not fully captured. Compact follow-up failed before verified completion and Terminal3 became environment-stale. Root closed temporary tab. No trusted fresh inactive status, shared rehearsal or workspace update is inferred. No manual takeover pending.",
+  "release_coordination": {
+    "ledger_notice": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8233102571",
+    "Root_created_lease_rehearsal_merge_publish_worker_or_business_write": false,
+    "other_owner_lease_not_cleared": true,
+    "other_chats_direct_messages": 0,
+    "incoming_monitor_requests": "Read as coordination context only; no monitor/worker/source/approval action taken on its behalf."
+  },
+  "reports": {
+    "A306_first_terminal_failure": {
+      "D_relative_path": "FINANCE_A306_FIRST_ORIGINAL_CI_20261230/r11_port_after_guard/final/REPORT-01.json",
+      "sha256": "8a7cfe439b6bf40d4439cebd033905cea3923edfbd9e920ebc1b682021d14c01",
+      "raw": "PRIVATE_D_ONLY"
+    },
+    "A306_candidate_independent": {
+      "D_relative_path": "FINANCE_A306_CANDIDATE_INDEPENDENT_REVIEW_20261230/metadata_capture_ff/REPORT-01.json",
+      "sha256": "83fd89dd81fe30f85b28d4383731d1881e0f77566085a4beb7047b7e409b0e74",
+      "raw": "PRIVATE_D_ONLY"
+    },
+    "next_sources_proposal": {
+      "D_relative_path": "NEXT_PROFIT_CAMPAIGN_SOURCE_RECONCILIATION_20261230/r11_port_after_guard/REPORT-01.json",
+      "sha256": "a334cfa5f45bb33128cd9313210a2c29ca8c0add3a09f2aa252b2d9efbcce081",
+      "raw": "PRIVATE_D_ONLY"
+    },
+    "next_marketing_proposal": {
+      "D_relative_path": "NEXT_PROFIT_CAMPAIGN_MARKETING_RECONCILIATION_20261230/shared_memory/REPORT-01.json",
+      "sha256": "71e44a8b4ec41580090b786156f55cd555ae7f5e442227380151c1c7fe7285e7",
+      "raw": "PRIVATE_D_ONLY"
+    },
+    "next_hunk_independent_data_review": {
+      "D_relative_path": "NEXT_PROFIT_CAMPAIGN_HUNK_REVIEW_20261230/metadata_capture_ff/REPORT-01.json",
+      "sha256": "6ca025915a6397430b8dbc66501d499683be3ebbf78074b53abedda32cccb2e3",
+      "raw": "PRIVATE_D_ONLY"
+    }
+  },
+  "previous63": {
+    "HEAD": "40378db1c5e9104f01a69bddc54f1f3f1ab029c0",
+    "record_sha256": "c7450c8a796dba05d4d0306bc645c396205b2c0e9536eb164ecf5159006e4b5c",
+    "ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8232902167",
+    "record_and_three_boundary_files_body_hash_blob_exact": true,
+    "ledger_body_exact": true
+  },
+  "production_changed_by_Root": false,
+  "Root_Main_Host_lease_publish_business_write": false,
+  "next_safe_action": "Independently review the exact singleton fixture and preserve every assertion/50ms/cleanup/context check. Root prepares isolated exact Main7c+financial20 data copies and a guarded offline controlled-admission RED then focused GREEN with existing concurrency/deadline/drain contracts; no live DB/provider or production action. Preserve first A306 failure and Source/intent/candidate identities. Compose and review a new actual Source only after the repair evidence and fresh Main gate; new Source CI/candidate/B are required. Review remaining next-stream AMI/Golden marketing hash binding/scope-profile contract before materializing any integrated candidate. Actual shared /app/rehearsal still requires freshly observed inactive original guard; exact-version publication approval is separate."
+}

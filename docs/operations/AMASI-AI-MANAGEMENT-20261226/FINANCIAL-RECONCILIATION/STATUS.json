@@ -1,5 +1,5 @@
 {
-  "state": "FINANCIAL_A306_DRAFT2682_PUSHED_STREAM_BOUNDARIES_ADOPTED_NEXT_HUNKS_PREPARING",
+  "state": "A306_FIRST_CI_FAILED_MAIN7C_RECONCILIATION_AND_DEADLINE_FIXTURE_PREPARATION_NEXT_HUNKS_PRESERVED",
   "checkpoint_record": "CHECKPOINT-43.json",
   "historical_financial_source": "e738f0fed439050f85750f76e559ddfb2b699ee1",
   "historical_source_base": "b9bfa7fe59b3aef714523aa34c76eb2811aac19a",
@@ -35,10 +35,10 @@
     "source": "f166a1adb13d8ae2c99cf3ce4be5342a8fe95266",
     "no_release_authority": true
   },
-  "next_safe_action": "Collect first exact A306 current-source workflows/checks/logs/XML and candidate; retain conditional skips, first failures and literal vs merge-equivalent checkout. New Gateway capture must expose actual current case identities, not native21. Independently review candidate source bodies/critical hashes/canonical identity and original loader provenance before a new intent-onlyB. Keep Draft2682 unmerged and old2672 unchanged. Review the parallel sources/marketing hunk proposals plus AMI/scope contracts against final current Main, preserve financial20/current stock/Qoyod and inert next27 originals. Actual Code rehearsal needs fresh original inactive guard; publication needs exact-version owner approval and original deployment proof. If Main advances, reconcile before freeze/release; never retag or import oldB ancestry.",
+  "next_safe_action": "Independently review the exact singleton fixture and preserve every assertion/50ms/cleanup/context check. Root prepares isolated exact Main7c+financial20 data copies and a guarded offline controlled-admission RED then focused GREEN with existing concurrency/deadline/drain contracts; no live DB/provider or production action. Preserve first A306 failure and Source/intent/candidate identities. Compose and review a new actual Source only after the repair evidence and fresh Main gate; new Source CI/candidate/B are required. Review remaining next-stream AMI/Golden marketing hash binding/scope-profile contract before materializing any integrated candidate. Actual shared /app/rehearsal still requires freshly observed inactive original guard; exact-version publication approval is separate.",
   "production_changed": false,
   "pinned_J6_static_input_acceptance": "FINANCIAL-RECONCILIATION/J6-INPUT-ACCEPTANCE-01.json",
-  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-63.json",
+  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-64.json",
   "current_financial_Source": {
     "source_A": "12a27ff828a1a18f807b3543d8f7135409ae1182",
     "source_tree": "677f6afc4d9292456e4abcb1b2da17b6bdc57233",
@@ -945,12 +945,13 @@
     ],
     "inherited_intent_describes_A306": false,
     "new_B": null,
-    "new_candidate": null,
+    "new_candidate": "ORIGINAL_A306_DATA_REVIEWED_NOT_USABLE_FOR_CURRENT_MAIN_OR_B",
     "new_release_identity": null,
-    "first_current_Source_CI": "PR_CREATED_COLLECTION_PENDING_NOT_ACCEPTED",
-    "current_base_matches_checkpoint_Main": true,
+    "first_current_Source_CI": "FAILED_STOCK_ONE_ASSERTION_NO_RELEASE_ACCEPTANCE",
+    "current_base_matches_checkpoint_Main": false,
     "actual_shared_Code_rehearsal": false,
-    "publication_authority": false
+    "publication_authority": false,
+    "observed_latest_Main": "7c0c0e46357ba5c0394bc149258341460cd7f689"
   },
   "Source88_acceptance": {
     "workflow_success": 25,
@@ -1022,5 +1023,55 @@
     "Host_limits": "Actual Emergent snapshot order/runtime/native/production unproved; no full isolated-package body archive or independently serialized raw HTTP for every probe. Local NTFS0666 refusal stays separate from original Linux loader success.",
     "release_context": "Main advanced via2676; old CI merge tree belongs to84ca, not b3a or A306. OldA/B refs/intent remain immutable; no merge/release approval transferred."
   },
-  "current_financial_PR": 2682
+  "current_financial_PR": 2682,
+  "A306_first_CI": {
+    "workflows": {
+      "success": 24,
+      "failure": 1
+    },
+    "jobs": {
+      "success": 48,
+      "failure": 1,
+      "conditional_skipped": 6
+    },
+    "checks": {
+      "success": 49,
+      "failure": 1,
+      "conditional_skipped": 6
+    },
+    "Source_base": "b3a5442b1bd5c7b1804ec22ac197799713f613d9",
+    "logs": {
+      "literal_A": 31,
+      "tree_equal_original_merge": 18
+    },
+    "artifacts": 24,
+    "XML_files": 26,
+    "annotations": {
+      "warning": 51,
+      "failure": 2
+    },
+    "global_unique_test_total": "NOT_CLAIMED"
+  },
+  "first_stock_failure": {
+    "run": 52826263129,
+    "job": 163524303604,
+    "case": "tests.test_operational_balance_cost_source_diagnostics::test_actual_read_deadline_and_cleanup_are_preserved",
+    "expected_collection": "unified_orders",
+    "actual_collection": "mezan_product_cost_profiles_v2",
+    "code_matched": "operational_source_read_timeout",
+    "original_XML_sha256": "191333203565c49147fa6942cbe755f931b4876ec761a709462f4e4293ded3cc",
+    "original_log_sha256": "d63035e0a5961cdd5b5087527d96cce4f833008f3d82cb6c8eed38d059f6fad2",
+    "original_summary": "1failed/7890passed/97subtests/9warnings; header7988 vs7891raw nodes remains distinct",
+    "no_skip_waiver_or_rerun": true
+  },
+  "planned_fixture_proposal": {
+    "path": "backend/tests/test_operational_balance_cost_source_diagnostics.py",
+    "candidate_blob": "dd92471c068dc8c252d1c5e7b83a5a4eaabeb9a5",
+    "candidate_sha256": "5909b4f4838b54d31ec0a33f063ed31969d682a3052d24a22f281227a877fb3f",
+    "only_change": "One READS singleton monkeypatch and two comments inside the actual deadline test. All assertions,50ms budget,CSOT/notes/cleanup/context reset and other definitions exact.",
+    "reason_limit": "Concurrent source admission can expire under one shared deadline; first-error ordering is not contractual. Exact CI scheduling cause is not proved and no flaky/environment waiver is declared.",
+    "local_controlled_RED_GREEN": "NOT_RUN",
+    "independent_static_review": "IN_PROGRESS",
+    "production_runtime_modified": false
+  }
 }

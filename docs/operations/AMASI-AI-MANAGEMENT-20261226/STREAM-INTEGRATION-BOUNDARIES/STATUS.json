@@ -1,6 +1,6 @@
 {
   "schema": "stream_integration_boundaries_status_v1",
-  "state": "ROOT_ADOPTED_FILE_BOUNDARIES_NEW_FINANCIAL_SOURCE_PUSHED_NEXT_HUNKS_PREPARING",
+  "state": "A306_FIRST_CI_FAILED_MAIN7C_RECONCILIATION_AND_DEADLINE_FIXTURE_PREPARATION_NEXT_HUNKS_PRESERVED",
   "prepared_at_utc": "2026-12-30T19:29:20.332803+00:00",
   "fixed_profit_sha": "5c2ec7fd7918ed730e5cb944c79fbedfce56f9ee",
   "fixed_campaign_sha": "c288da91fe167846db4ed5813863cb401840fc72",
@@ -40,12 +40,42 @@
   "evidence_policy": "لاZIPbody أوauthorSTATUS كقبول؛ لاcustomer/token/private refs.",
   "adopted_utc": "2026-12-30T19:51:08.588500+00:00",
   "current_financial_PR": 2682,
-  "current_financial_CI": "FIRST_CURRENT_CI_NOT_ACCEPTED",
+  "current_financial_CI": "A306_FAILED_STOCK_ONE_ASSERTION_NOT_CURRENT_MAIN_ACCEPTANCE",
   "execution_scope": "execution fields describe the author D-only document-preparation stage; Root adoption and source Git writes are recorded separately below.",
   "Root_adoption": {
     "document_Git_commit_and_push": true,
     "Source_A306_ordinary_push": true,
     "Source_tests_or_CI_acceptance": false,
     "Code_lease_merge_publish_business_write": false
-  }
+  },
+  "observed_latest_Main": "7c0c0e46357ba5c0394bc149258341460cd7f689",
+  "next_stream_hunks": {
+    "Root_read_complete_deltas": true,
+    "sources_body_blob": "ccbbbea43a560d456e9fa21173b15f74698b1d52",
+    "marketing_body_blob": "ba0beb3b50ff97bbacdda66fac75791a9e9d591d",
+    "independent_review": "QUALIFIED_STATIC_COMPOSITION_DATA_PASS_NOT_RUN",
+    "independence_limit": "Reviewer authored R2; no independent semantic self-acceptance or execution transfer.",
+    "remaining_CI_contracts": [
+      "Explicit new marketing SHA binding while Golden325/17 bodies/oracles remain exact.",
+      "Campaign exact15-path branch profile does not authorize the new integration branch; explicit scoped contract needs review, no grant invented."
+    ],
+    "remote_inert_envelopes": [
+      {
+        "repo_path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/NEXT-STREAM-INTEGRATION/SOURCES-MERGE-01.patch.json",
+        "decoded_patch_bytes": 4463,
+        "decoded_patch_sha256": "e7c187ee0822485dbfa78687d2b36e4f446fef873181fe9d5aee2f9b470a407b"
+      },
+      {
+        "repo_path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/NEXT-STREAM-INTEGRATION/MARKETING-MERGE-01.patch.json",
+        "decoded_patch_bytes": 10820,
+        "decoded_patch_sha256": "d28c0dde44ad881aa1ab6432232d02e0b3c535a2943b185fa2773f7fea4a1fa0"
+      },
+      {
+        "repo_path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/FINANCIAL-RECONCILIATION/NEXT7C-DEADLINE-FIXTURE-01.patch.json",
+        "decoded_patch_bytes": 642,
+        "decoded_patch_sha256": "4867ec91668f08637b0ad3fbdfb3645c60db244636bf6ed88c83b4552497dddd"
+      }
+    ]
+  },
+  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-64.json"
 }

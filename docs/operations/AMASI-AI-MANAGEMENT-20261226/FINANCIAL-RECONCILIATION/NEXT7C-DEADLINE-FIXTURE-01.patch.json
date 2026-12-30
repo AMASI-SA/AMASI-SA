@@ -1,0 +1,10 @@
+{
+  "kind": "inert_utf8_patch_envelope_v1",
+  "state": "WIP_NOT_APPLIED_NOT_RUN_NOT_RELEASE_CANDIDATE",
+  "comparison_Main": "7c0c0e46357ba5c0394bc149258341460cd7f689",
+  "final_production_base": "REQUIRES_FRESH_ROOT_RECONCILIATION",
+  "patch_bytes": 642,
+  "patch_sha256": "4867ec91668f08637b0ad3fbdfb3645c60db244636bf6ed88c83b4552497dddd",
+  "patch_utf8": "--- a/backend/tests/test_operational_balance_cost_source_diagnostics.py\n+++ b/backend/tests/test_operational_balance_cost_source_diagnostics.py\n@@ -165,6 +165,9 @@\n             stopped.set()\n \n     monkeypatch.setattr(exposure, \"rows\", reader)\n+    # This case measures one real timed read. Other source admissions\n+    # must not race it for the first error under the shared deadline.\n+    monkeypatch.setattr(exposure, \"READS\", (\"unified_orders\",))\n     with runtime.source_read_budget(.05):\n         with pytest.raises(runtime.SourceReadError) as caught:\n             await exposure._project(object(), OWNER, operating_state(), as_of=NOW)\n",
+  "scope_and_limits": "Proposed singleton READS fixture only; all assertions/50ms/runtime remain exact. Controlled reproduction and actual Green NOT_RUN."
+}
