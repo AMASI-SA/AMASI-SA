@@ -1,6 +1,35 @@
 # Qoyod prelookup recovery — operational handoff
 
-## CURRENT2692 VERIFIED3 PASS/inactive; paid manual sending starts next
+## CURRENT paid phase: 3 held attempts; fresh22 paid candidates ready next
+
+2692 publication proof remains COMPLETE, original verify3/inactive; full original
+44081B JSON was successfully downloaded, hash-verified and durably stored as
+candidate-2692-Ac3db/QOYOD-2692-VERIFIED-ORIGINAL.json (ae2a0d56...e98f60).
+Do not repeat completed release verification. Latest original status remains inactive.
+
+One original paid-only batch3 was submitted once after payment checks. All3 UI
+ACK checks returned manual_job_scope_mismatch. Separate original per-order
+read-only payment/attempt views report all3 needs_review/salla_status_refresh_failed.
+No new positive receipt is confirmed; don't clear keys, rearm, replay or switch
+them to a generic send. Source coalesces the stable order slot; native job/lock
+proof is still needed to explain/recover these holds safely. Preserve evidence.
+
+Fresh full reconciliation completed Dec31 03:27:34UTC overJul1-Dec31: global632
+unsent INCLUDING COD/holds,14896matched. Qoyod fetch15610/in_scope15491/created43/
+updated15448/skipped119. These global counts are not a paid-unsent count. The
+paid view was refreshed:25 ordinary rows,3 above held,22 additional candidates;
+all25 native provider-only payment checks returnedready. UI batch selection22
+excludes the3 current review results. The old5 amount-retry rows are no longer
+displayed after this fresh match; no new attempt was made on them, and stored
+receipt/classification readback remains required.30 reference-review candidates
+remain separate. Private worksheet MANUAL-PAID-SENDS-20261231.json records scope.
+
+NEXT: submit the original selected22 paid-only/manual batch ONCE, observe its
+existing jobs and exact invoice/payment outcomes, preserve unknowns. No new
+confirmation request is needed. Do not treat cache changes or queued jobs as
+paid receipts. Publication handoff stays pending until financial jobs are idle.
+
+## PRIOR2692 VERIFIED3 PASS/inactive; paid manual sending starts next
 
 Original verify1 PASSED exit0, verifiedtrue/checks3, finished2026-12-31T03:01:32.640980UTC
 (start02:48:29.837334,PID4804). Exact sourceAc3db67b1939a184a15f46f97b6ef35de9d3a137b,
