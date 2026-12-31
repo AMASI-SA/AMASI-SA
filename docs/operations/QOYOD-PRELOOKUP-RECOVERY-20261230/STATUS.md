@@ -1,5 +1,38 @@
 # Qoyod prelookup recovery — operational handoff
 
+## CURRENT122invoice balances adjudicated locally; no zero-balance clearance
+
+Original UI ExportExcel succeeded after the direct-navigation download attempt
+did not produce a file/event. No blind repeat or provider sync was triggered.
+Unchanged native workbook privately preserved:1074500B SHA256
+5b6e12652b6a1afa3a3040787629637322c85bf8fe39f55aa060f99f6b58f6a3.
+Typed read-only parser checked all15504export rows against the source summary,
+matched each of122native paired records to one exact invoice-ID/reference row,
+and retained source row/timestamps without exporting customer names into JSON.
+Workbook itself remains unchanged/private, not a GitHub artifact.
+
+104matched invoices are SAR with0.01remaining; all arithmetic is consistent.
+96cached Salla totals equal recorded paid;8cached totals differ and need separate
+current evidence. Other18rows omit currency:17show0.01,1shows0.02in unspecified
+units; all18amount differences are arithmetically consistent. Do not infer SAR.
+All122remain partially paid in this local mirror; zero zero-balance matches.
+This is NOT a fresh Qoyod API proof. Export-wide latest sync08:22:05.083UTC does
+not make every row fresh; each row's original last_sync_at is retained privately.
+
+No new send, topup, credit note, amount/currency override, hold resolution or
+counter credit. Counted41native pairs and prior8penny/current-total conflicts
+stay separate. MANUAL-PAID-SENDS worksheet now links complete428native census,
+122balance adjudication and immutable2696readiness without changing old times.
+Private NATIVE-CONFLICTS122-INVOICE-EXPORT-RECONCILIATION-20261231.json stores
+only scoped matching fields and exact sheet rows. No workbook authoring/editing.
+
+2696B518/A2b201 remains ready and awaits its separately submitted owner approval.
+Next: owner decision; publication requires current coordination/base/guard/jobs/
+cycle checks and the full authorized release protocol. Existing balance/unknown
+cases remain held pending authoritative evidence and reviewed resolution; they
+must not be replaced by duplicate invoices or fictitious payment adjustments.
+Production changed:no; no2696merge/lease/publish or financial/scheduler write.
+
 ## CURRENT expanded428of428 census saved;122paired/report conflicts need balances
 
 Completed all428new native per-order status reads:185in_progress/no_phase,
