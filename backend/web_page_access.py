@@ -17,6 +17,7 @@ from web_legacy_page_policy import LEGACY_WEB_PAGES, enforce_legacy_web_pages, m
 from web_detail_pages import DETAIL_WEB_PAGES, enforce_web_detail_pages, make_web_detail_router
 from web_extra_pages import EXTRA_WEB_PAGES, make_extra_web_router
 from web_employee_page_policy import enforce_web_employee_tool_boundary, make_web_employee_tools_router
+from competitor_observatory.permissions import WEB_PAGE as OBSERVATORY_WEB_PAGE, enforce_observatory_web_access
 
 FIELD = "web_page_access"
 PRODUCTS_PAGE = "products.catalog"
@@ -30,6 +31,7 @@ ORDERS_PAGE = "orders.list"
 BANK_REVIEW_PAGE = "intelligence.bank_review"
 
 PAGES = (
+    OBSERVATORY_WEB_PAGE,
     {"id": PRODUCTS_PAGE, "section": "products", "label": "إدارة المنتجات",
      "to": "/products-v2", "write_label": "حفظ مسودات تعديل بيانات المنتج"},
     {"id": INVENTORY_PAGE, "section": "products", "label": "المخزون", "to": "/inventory-v2", "aliases": ["/inventory-v2?tab=stock"]},
@@ -201,6 +203,8 @@ _SELF_SERVICE_ROUTES = {
 def enforce_web_catalog_access(user: dict[str, Any], path: str, method: str, query=None) -> None:
     modes = configured_page_modes(user)
     if modes is None:
+        return
+    if enforce_observatory_web_access(modes, path, method):
         return
     enforce_workspace_read(modes, path, method, query)
     enforce_operational_web_pages(modes, path, method, query)

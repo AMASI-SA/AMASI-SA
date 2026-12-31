@@ -3376,6 +3376,33 @@ from employees_v2_routes import (
 api.include_router(make_employees_v2_router(db, current_user))
 from web_page_access import make_web_page_access_router
 api.include_router(make_web_page_access_router(db, current_user))
+from competitor_observatory.routes import make_observatory_router
+api.include_router(make_observatory_router(db, current_user))
+
+# Dedicated service identities do not become application users. Browser owner
+# approval is required; absent private policy/bindings leave service access off.
+from competitor_observatory.remote_control import RemoteControl
+from competitor_observatory.policy_routes import create_policy_router
+from competitor_observatory.identity_routes import create_identity_router
+from competitor_observatory.service_routes import create_worker_router
+
+_observatory_remote_control = RemoteControl(db)
+
+
+async def _observatory_owner_is_active(owner_id):
+    owner = await db.users.find_one({"id": owner_id, "role": "owner"}, {
+        "_id": 0, "id": 1, "role": 1, "disabled": 1, "is_active": 1, "deleted_at": 1,
+    })
+    return bool(owner and not account_is_disabled(owner) and not owner.get("deleted_at"))
+
+
+api.include_router(create_policy_router(db, current_user))
+api.include_router(create_identity_router(db, current_user,
+    load_owner_policy=_observatory_remote_control.load_owner_policy,
+    owner_is_active=_observatory_owner_is_active))
+api.include_router(create_worker_router(db,
+    load_owner_policy=_observatory_remote_control.load_owner_policy,
+    owner_is_active=_observatory_owner_is_active))
 api.include_router(make_order_review_router(db, current_user))
 api.include_router(make_return_decision_router(db, current_user))
 attach_settlement_cycle_routes(api, db)

@@ -1,0 +1,115 @@
+name: Competitor observatory phases 1 and 2
+on:
+  push:
+    branches: [codex/competitor-observatory-2673]
+  pull_request:
+    branches: [hotfix/prod-snap-meta-final]
+    paths:
+      - 'backend/competitor_observatory/**'
+      - 'backend/tests/test_competitor_observatory*'
+      - 'backend/server.py'
+      - 'backend/web_page_access.py'
+      - 'frontend/src/pages/CompetitorObservatory*'
+      - 'frontend/src/services/competitorObservatory*'
+      - 'frontend/src/components/ObservatoryWorkerLink*'
+      - 'frontend/src/App.js'
+      - 'frontend/src/components/MezanV2NavigationShell*'
+      - 'frontend/src/components/Sidebar.jsx'
+      - '.github/workflows/competitor-observatory.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: competitor-observatory-${{ github.head_ref || github.ref_name }}
+  cancel-in-progress: true
+jobs:
+  backend:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 15
+    env:
+      OBSERVATORY_TEST_MONGO_NAME: obs2673-synthetic-${{ github.run_id }}-${{ github.run_attempt }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install isolated synthetic test dependencies
+        run: python -m pip install -r backend/competitor_observatory/test-requirements.txt
+      - name: Start isolated loopback Mongo replica set for transactional publication
+        run: |
+          set -euo pipefail
+          docker run -d --name "$OBSERVATORY_TEST_MONGO_NAME" --label amasi.task=2673 \
+            --cpus=2 --memory=1536m --ulimit nofile=65536:65536 --tmpfs /data/db:rw,size=1024m \
+            -p 127.0.0.1:27017:27017 mongo:7.0 \
+            --replSet observatorytest --bind_ip_all --wiredTigerCacheSizeGB 0.25 \
+            --setParameter transactionLifetimeLimitSeconds=5
+          for attempt in $(seq 1 45); do
+            if docker exec "$OBSERVATORY_TEST_MONGO_NAME" mongosh --quiet \
+              --eval 'quit(db.adminCommand({ping:1}).ok ? 0 : 1)'; then break; fi
+            sleep 1
+          done
+          docker exec "$OBSERVATORY_TEST_MONGO_NAME" mongosh --quiet \
+            --eval 'rs.initiate({_id:"observatorytest",members:[{_id:0,host:"127.0.0.1:27017"}]})'
+          for attempt in $(seq 1 45); do
+            if docker exec "$OBSERVATORY_TEST_MONGO_NAME" mongosh --quiet \
+              --eval 'quit(db.hello().isWritablePrimary ? 0 : 1)'; then exit 0; fi
+            sleep 1
+          done
+          exit 1
+      - name: Verify collection, HTTP workflow, accounting isolation and real Mongo claims
+        env:
+          PYTHONPATH: backend:backend/tests
+          COMPETITOR_OBSERVATORY_TEST_MONGO_URL: mongodb://127.0.0.1:27017/?replicaSet=observatorytest&directConnection=true
+        run: |
+          python -m pytest --noconftest -q -Werror --junitxml=observatory-backend.xml backend/tests/test_competitor_observatory*.py
+          python - <<'PY'
+          import xml.etree.ElementTree as ET
+          cases = ET.parse('observatory-backend.xml').getroot().findall('.//testcase')
+          assert cases and not any(case.find(kind) is not None for case in cases for kind in ('failure', 'error', 'skipped'))
+          print(f'Verified {len(cases)} synthetic cases, including actual Mongo; zero skips')
+          PY
+      - name: Check source whitespace
+        run: git diff --check
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: observatory-synthetic-backend
+          path: observatory-backend.xml
+      - name: Remove only this job's disposable synthetic Mongo
+        if: always()
+        run: |
+          if docker container inspect "$OBSERVATORY_TEST_MONGO_NAME" >/dev/null 2>&1; then
+            docker rm -f "$OBSERVATORY_TEST_MONGO_NAME"
+          fi
+  frontend:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Prepare governed frontend toolchain
+        run: python scripts/frontend_release_toolchain.py ensure
+      - name: Install frozen frontend dependencies
+        run: python scripts/frontend_release_toolchain.py exec -- yarn --cwd frontend install --frozen-lockfile --non-interactive
+      - name: Verify actual observatory UI and HTTP client contracts
+        env:
+          CI: 'true'
+        run: >-
+          python scripts/frontend_release_toolchain.py exec -- yarn --cwd frontend test
+          --watchAll=false --runInBand --runTestsByPath
+          src/pages/CompetitorObservatory.test.jsx src/services/competitorObservatory.test.js
+          src/components/ObservatoryWorkerLink.test.jsx
+          src/App.operationalRoutes.test.jsx
+          src/components/MezanV2NavigationShell.accountingFirstRun.test.jsx
+          src/components/MezanV2NavigationShell.test.jsx
+          src/components/MezanV2NavigationShell.fulfillment.test.jsx
+          src/components/MezanV2NavigationShell.employees.test.jsx
+          src/components/MezanV2NavigationShell.adCosts.test.jsx
+          src/components/Sidebar.customerIntelligencePermission.test.js
+      - name: Build complete current source for review
+        env:
+          CI: 'false'
+          REACT_APP_BACKEND_URL: https://mezansalla.com
+        run: python scripts/frontend_release_toolchain.py exec -- yarn --cwd frontend build
