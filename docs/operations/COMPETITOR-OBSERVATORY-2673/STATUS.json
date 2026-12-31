@@ -7,7 +7,7 @@
   "source_base_sha": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
   "status_branch": "codex/competitor-observatory-2673-ops",
   "status_branch_base_sha": "6b69ea5eaf2af9edce30b305a2a18424ebdaf1c7",
-  "observed_at_utc": "2026-12-31T17:02:42.188747+00:00",
+  "observed_at_utc": "2026-12-31T17:20:19.624472+00:00",
   "activation_checkpoint_update": {
     "configuration_epoch": 2,
     "equivalent_native_binding_active": true,
@@ -49,7 +49,7 @@
   },
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2694",
   "draft": false,
-  "state": "Current replacement Draft2702 uses clean sourceea3 directly aboveJ0e42. Original source classifier exits0 and fresh179local tests pass. Governed CI pending; no results transferred from74d/e7. Destination-write follow-up implemented, awaiting independent review. Live8-list acceptance still partial; no A/B or shared release action.",
+  "state": "current_fix_2702_source_CI_in_progress_and_explicit_release_role_pending",
   "development_acceptance": {
     "reviewed_source_sha": "42cfebf7b83fbd47bb13cdd8ba64b9ebc3c72fc2",
     "original_delivery_sha": "bc299d8440cfa8abf76c985117eae89cd262942d",
@@ -205,8 +205,8 @@
   },
   "production_changed": true,
   "continuity_ledger": "Issue1006 is at platform comment limit; current task issue2673, Draft2683 and this separate unmerged Ops status branch hold continuation. Ops commits must not be merged into source A2 or after B.",
-  "next_safe_action": "Observe Draft2702 automatic CI on exact cleanea3, retain original failures/old results, and send fresh rollup for review. Do not generate intent/A-B or touchApp/guard duringQoyod role. Preserve scheduled observations and all monitors; no manual compensation.",
-  "previous_status_checkpoint_sha": "4a24db74495a385c9380af1267b6eb42a7afb489",
+  "next_safe_action": "Finish and preserve the remaining current-head original CI and artifact transfer; await actual Qoyod return and explicit financial coordinator allocation/Root ACK. Recheck current base and native operational gates. Only then complete authorized v5 A/B, clean rehearsal and one publication with original verify3/status inactive/explicit return. Keep all real-data acceptance separate, retain quarantines, no manual compensation.",
+  "previous_status_checkpoint_sha": "806a5a10ad2b2227b98e08f74ed282e742a9b3a0",
   "historical_frozen_B_sha": "0954a2e528eeb1d8e8fb09436219162bbad9ca7e",
   "intent_commit_B": "094d15a5acd10cc5f7c46eba69de98cec9ac1f2b",
   "frozen_B_final_checks": {
@@ -1658,7 +1658,72 @@
     "losing_PATCH_returns_conflict_without_record_change": true,
     "legacy32_and64_ID_compatibility_proved": true,
     "worker_image_schema_and_transport_unchanged": true,
-    "A_B_or_shared_release_work_started": false
+    "A_B_or_shared_release_work_started": false,
+    "supervisor_current_source_acceptance": "https://github.com/AMASI-SA/AMASI-SA/pull/2702#issuecomment-8260484782",
+    "original_current_head_CI": {
+      "head": "ea3ab03d78db3de101f03bee7bec928263678a1e",
+      "workflow_total": 10,
+      "workflow_success": 8,
+      "workflow_in_progress": 2,
+      "checks_success": 19,
+      "checks_conditional_skip": 6,
+      "checks_in_progress": 2,
+      "checks_failed": 0,
+      "observatory_run": 53004286411,
+      "backend_cases": 641,
+      "frontend_cases": 127,
+      "frontend_suites": 10,
+      "backend_XML_failures_errors_skips": 0,
+      "readiness_run": 53004286145,
+      "original_classification": "success",
+      "no_rerun_or_cancel": true,
+      "preserved_full_connector_decoded_logs": 18,
+      "independent_normalized_length_and_FNV_match": true,
+      "artifact_download_timeout_preserved": 18346156590,
+      "remaining_workflows": [
+        "Operational Stock Eligibility",
+        "Operational Balance Web"
+      ],
+      "binary_artifacts_fully_verified": 13
+    },
+    "isolated_candidate_review": {
+      "artifact_id": 18346226362,
+      "workflow_run_id": 53004286145,
+      "zip_bytes": 519517,
+      "zip_sha256": "6bee9f30e9fcbfd644733eb941a9393953b446be045d5381f6ce80e433c0248b",
+      "CRC_valid": true,
+      "JSON_bytes": 1821983,
+      "JSON_sha256": "83ace86dd59058daee96d37f6d39877554bb68ffb2c175af6cec19ab6413c15a",
+      "source": "ea3ab03d78db3de101f03bee7bec928263678a1e",
+      "base": "0e42e04bd29ebad2734d4fc8abedffa865045391",
+      "expires_at": "2027-01-02T17:01:48Z",
+      "independent_Git_records": {
+        "frontend": 1516,
+        "backend": 1801,
+        "control": 375,
+        "unique_blobs": 3681,
+        "critical_files": 6
+      },
+      "all_modes_OIDs_sizes_and_SHA256_match": true,
+      "official_Linux_candidate_loader_job": 164117987607,
+      "official_Linux_candidate_loader_step": 11,
+      "official_Linux_candidate_loader_conclusion": "success",
+      "local_Windows_loader_exit": 1,
+      "local_Windows_limit": "Original loader rejects filesystem permission mode 0666; original rejection retained and not credited as PASS. No guard changes or repeat.",
+      "runtime_release_id": "rg5-c57857f0814a1e4159d3c54ad7107de26ca80dce5a959a7c6c5df90e7645bab3",
+      "frontend_reproducibility_passes": 2,
+      "backend_modified_count": 3,
+      "control_modified_count": 0,
+      "review_only_no_adoption_or_manual_A_B": true,
+      "public_review": "https://github.com/AMASI-SA/AMASI-SA/pull/2702#issuecomment-8260743829"
+    },
+    "release_role": {
+      "current_owner": "Qoyod PR2701 per allocation8259302986 and ACK8259340918",
+      "Root_allocation_received": false,
+      "supervisor_already_requested_next_order": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8260474528",
+      "no_repeat_request": true,
+      "next_shared_action_requires_explicit_allocation_and_Root_ACK": true
+    }
   },
   "current_real_UI_and_report_verification": {
     "accepted_sources": 5,
