@@ -1,5 +1,30 @@
 # Qoyod prelookup recovery — operational handoff
 
+## CURRENT approval-wait boundary08:46UTC; no active Root operation or lease
+
+Original /app status08:46:51.493677UTC exited0/activefalse; App remains clean on
+production6f37b4b3328ced92c1c1654beacb3f3694894d15. Fresh GitHub production ref
+also6f37; frozen source branch remoteB51840657aeb42c48f8e9c6af51305c3082de7706.
+Original automatic-cycle GET08:46:50.851UTC is idle/complete/noerror, ran
+08:19:20.786–08:22:09.591UTC, sent0/already_sent1/review621, next10:22:09.591UTC,
+triggerautomatic/manual_requestedfalse. No Root credit for that automatic result.
+The next time is not a guarantee of future quiescence. No scheduler change.
+
+All native rehearsal/inspection/export work from this turn is finished and
+preserved; no Root financial job created or process still running, no owned
+lease, no2696approval/merge/publish. Existing uncertain locks/jobs remain held.
+The explicit finance temporary return8246692451 remains the coordination origin;
+this approval-wait checkpoint is not permission for another task to publish or
+clear any hold. A new publisher still needs agreed sequencing and fresh gates.
+
+Ready2696B518/A2b201:26successful CI+6conditional skips, original exact-B native
+adapterpassedonce, full source/intent/package proofs preserved. Owner decision
+is the next dependent step; do not rerun builds or completed2692verification.
+Independent completed428status census and122local balance adjudication below
+are not all-backlog settlement or permission to duplicate invoices. Counted41
+native pairs remain17Root new+24existing; additional130paired/report conflicts
+(8prior+122new) remain separately held. Production changed by this turn:no.
+
 ## CURRENT122invoice balances adjudicated locally; no zero-balance clearance
 
 Original UI ExportExcel succeeded after the direct-navigation download attempt
