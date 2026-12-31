@@ -7,10 +7,10 @@
   "source_base_sha": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
   "status_branch": "codex/competitor-observatory-2673-ops",
   "status_branch_base_sha": "6b69ea5eaf2af9edce30b305a2a18424ebdaf1c7",
-  "observed_at_utc": "2026-12-31T13:01:52.202436+00:00",
+  "observed_at_utc": "2026-12-31T13:15:30.548726+00:00",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2694",
   "draft": false,
-  "state": "OnepublicationfinishedinUIwithcurrentlabelDeploymentfinishedDec31,03:55PM; newlivehealthmatchesA66/RG5bace/allidentityflags. LiterallabelSucceedednotseen; supervisorUIsemanticsreviewpendingbeforeoriginalverify. Ownedleaseactive, no operationalactivation.",
+  "state": "Supervisor8254715499 accepted the actual newer green Deployment finished label specifically for M765; same private publish identity and exact owned active lease reobserved. Original verify dispatched once and still running; success not claimed.",
   "development_acceptance": {
     "reviewed_source_sha": "42cfebf7b83fbd47bb13cdd8ba64b9ebc3c72fc2",
     "original_delivery_sha": "bc299d8440cfa8abf76c985117eae89cd262942d",
@@ -123,13 +123,13 @@
       "reference_truncated": false,
       "scope": "Nativeownerautomaticcycleandreview_referencejobs only; sequentialboundedreads,notglobal/futurequiescence.",
       "existing_work_stopped_or_modified": false
-    }
+    },
+    "current_owner": "Root observatory; no financial role return before original verify succeeds and guard is inactive and shared work ends."
   },
   "remaining": [
-    "Originalprepare/prepublish andoneauthorizedpublish followingfreshwindow; nonehasrunyet.",
-    "ExplicitnewerDeploymentSucceeded plusoriginalverify3 exactidentity/source/critical/frontendJSON andinactiveguard.",
-    "Explicitreturnsharedrelease roletofinancialcoordinator afterverifiedguardclosure/sharedworkend.",
-    "Afterreleaseverifyonly: nativeintendedowner/private8sources/scopedworkerpairing andpersistentroles,firstcompleterealround/images/rank/history/reports/livepage."
+    "Complete the single running original verify with exit0/verifiedtrue/checks3, exact identity/source/hash/frontend and both JSON request forms; preserve original status inactive. If failure, preserve and report without automatic repeat.",
+    "After verified closure and shared work complete, explicitly return the release role to financial coordination in #2563.",
+    "Then native intended-owner private eight-source policy and scoped worker pairing; separate persistent roles; first complete real round; image/rank/history/reports/live-page proof."
   ],
   "merge": {
     "performed": true,
@@ -146,12 +146,12 @@
     "only_diff_after_A": "release/release-intent-v5.json",
     "root_receipt_SHA256": "84f08bb837da115e5bd9dfc1af8b43951720ae88819a7d8e0377ae03cd47b094"
   },
-  "deployment": "Newliveidentityseenafteronepublication; completionnotacceptedwhileUIevidencegate/originalverify3pending.",
-  "release_guard": "OwnedRootleaseM765/sourceA66/RG5bace active. Originalpreparepassed, finalprepublishpassed12:42:24.733819UTC, finalPublishchangesonce. Originalverify notrun; matchinglease mustnotbecleared byothers.",
+  "deployment": "One publication completed in actual platform UI and the live identity matches. Specific UI label accepted; original verify3 still running.",
+  "release_guard": "Original owned Root lease M765/A66/RG5bace remains active before verification. Original prepare and final prepublish passed; original verify running once. Do not publish again or clear lease.",
   "production_changed": true,
   "continuity_ledger": "Issue1006 is at platform comment limit; current task issue2673, Draft2683 and this separate unmerged Ops status branch hold continuation. Ops commits must not be merged into source A2 or after B.",
-  "next_safe_action": "ResolveactualcurrentUIlabelsemanticswithsupervisorwithoutinventingliteralSucceeded; completeoriginalverify3andstatusinactiveonlyaftervisibleplatformsuccessgate. No secondpublish/sourceedit/financialwrite/workerbindingyet.",
-  "previous_status_checkpoint_sha": "7c30046b5170941465c2f337505bdc27a57a69a9",
+  "next_safe_action": "Wait for the currently running original verify result without a second invocation. Preserve and independently review original output/status before role return or worker activation.",
+  "previous_status_checkpoint_sha": "9ca1c80d2411f5126d257b13ae29149491179f67",
   "historical_frozen_B_sha": "0954a2e528eeb1d8e8fb09436219162bbad9ca7e",
   "intent_commit_B": "094d15a5acd10cc5f7c46eba69de98cec9ac1f2b",
   "frozen_B_final_checks": {
@@ -1429,14 +1429,16 @@
     "UI_state": "Deployment finished",
     "UI_progress": 37,
     "explicit_newer_Deployment_Succeeded_observed": false,
-    "original_verify_not_run": true,
+    "original_verify_not_run": false,
     "lease_state": "Owned active Root; do not clear or publish again.",
     "initial_Republish_control_timeout": "Readback screenshot/AX confirmed it only opened Publish changes popover; no final publish before finalgate. Final publish clicked once.",
     "UI_visible_finished_label": "Deployment finished Dec 31, 03:55 PM",
     "explicit_literal_Deployment_Succeeded_observed": false,
     "new_published_version": 100,
     "postpublish_health_expected_identity_seen": true,
-    "postpublish_boot_started_at": "2026-12-31T12:55:07.184148+00:00"
+    "postpublish_boot_started_at": "2026-12-31T12:55:07.184148+00:00",
+    "platform_success_gate_accepted_by_supervisor": "https://github.com/AMASI-SA/AMASI-SA/issues/2673#issuecomment-8254715499",
+    "original_verify_state": "RUNNING: one original invocation, no result yet"
   },
   "current_postpublish_health": {
     "source_git_sha": "66a1f7993e9bfa8f98018420977fb2879ad24f3d",
@@ -1450,5 +1452,19 @@
     "frontend_build_verified": true,
     "scope": "One diagnostic GET afterUIcompletion; doesnotreplaceoriginalthreeprobeverification."
   },
-  "production_accepted": false
+  "production_accepted": false,
+  "current_original_verify": {
+    "dispatches": 1,
+    "state": "running",
+    "argv": [
+      "python",
+      "scripts/production_release_guard.py",
+      "verify",
+      "--url",
+      "https://mezansalla.com"
+    ],
+    "original_status_before": "active true; exact Root actor/A66/M765/RG5bace",
+    "wrapper_compile_error_before_dispatch": "One pre-dispatch wrapper SyntaxError called no guard. Fixed before the single actual original invocation.",
+    "result_not_claimed": true
+  }
 }
