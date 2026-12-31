@@ -7,7 +7,7 @@
   "source_base_sha": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
   "status_branch": "codex/competitor-observatory-2673-ops",
   "status_branch_base_sha": "6b69ea5eaf2af9edce30b305a2a18424ebdaf1c7",
-  "observed_at_utc": "2026-12-31T17:20:19.624472+00:00",
+  "observed_at_utc": "2026-12-31T17:48:35.859143+00:00",
   "activation_checkpoint_update": {
     "configuration_epoch": 2,
     "equivalent_native_binding_active": true,
@@ -206,7 +206,7 @@
   "production_changed": true,
   "continuity_ledger": "Issue1006 is at platform comment limit; current task issue2673, Draft2683 and this separate unmerged Ops status branch hold continuation. Ops commits must not be merged into source A2 or after B.",
   "next_safe_action": "Finish and preserve the remaining current-head original CI and artifact transfer; await actual Qoyod return and explicit financial coordinator allocation/Root ACK. Recheck current base and native operational gates. Only then complete authorized v5 A/B, clean rehearsal and one publication with original verify3/status inactive/explicit return. Keep all real-data acceptance separate, retain quarantines, no manual compensation.",
-  "previous_status_checkpoint_sha": "806a5a10ad2b2227b98e08f74ed282e742a9b3a0",
+  "previous_status_checkpoint_sha": "13881aef62f9ae8ea37d9a77e3e339fa8d4fcf1c",
   "historical_frozen_B_sha": "0954a2e528eeb1d8e8fb09436219162bbad9ca7e",
   "intent_commit_B": "094d15a5acd10cc5f7c46eba69de98cec9ac1f2b",
   "frozen_B_final_checks": {
@@ -1663,11 +1663,11 @@
     "original_current_head_CI": {
       "head": "ea3ab03d78db3de101f03bee7bec928263678a1e",
       "workflow_total": 10,
-      "workflow_success": 8,
-      "workflow_in_progress": 2,
-      "checks_success": 19,
+      "workflow_success": 9,
+      "workflow_in_progress": 1,
+      "checks_success": 20,
       "checks_conditional_skip": 6,
-      "checks_in_progress": 2,
+      "checks_in_progress": 1,
       "checks_failed": 0,
       "observatory_run": 53004286411,
       "backend_cases": 641,
@@ -1677,14 +1677,20 @@
       "readiness_run": 53004286145,
       "original_classification": "success",
       "no_rerun_or_cancel": true,
-      "preserved_full_connector_decoded_logs": 18,
+      "preserved_full_connector_decoded_logs": 19,
       "independent_normalized_length_and_FNV_match": true,
       "artifact_download_timeout_preserved": 18346156590,
       "remaining_workflows": [
-        "Operational Stock Eligibility",
         "Operational Balance Web"
       ],
-      "binary_artifacts_fully_verified": 13
+      "binary_artifacts_fully_verified": 15,
+      "stock_passed": 7891,
+      "stock_subtests": 97,
+      "stock_artifact_id": 18345988878,
+      "stock_XML_failure_error_skip": 0,
+      "artifact_download_timeout_preserved_and_separate_retry_succeeded": 18346156590,
+      "broader_security_disclosure": "Original existing groups include 104 skipped and 1 deselected; dependency audit reports one unique LOW advisory across two paths, NONE exceptions, zero blocking. Not global zero skips/advisories.",
+      "last_pending_step": "Run durable demand-read store, child, HTTP and builder contracts; previous operational contracts step completed."
     },
     "isolated_candidate_review": {
       "artifact_id": 18346226362,
@@ -1723,6 +1729,15 @@
       "supervisor_already_requested_next_order": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8260474528",
       "no_repeat_request": true,
       "next_shared_action_requires_explicit_allocation_and_Root_ACK": true
+    },
+    "browser_source_manifest_review": {
+      "current_A_file_matches": [
+        23,
+        67,
+        40
+      ],
+      "synthetic_only": true,
+      "browser_errors": 0
     }
   },
   "current_real_UI_and_report_verification": {
