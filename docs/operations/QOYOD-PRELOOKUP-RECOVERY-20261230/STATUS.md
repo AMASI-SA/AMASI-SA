@@ -1,5 +1,35 @@
 # Qoyod prelookup recovery — operational handoff
 
+## CURRENT fresh full scan succeeded; ready-to-send0; own native read-only audit running
+
+Full scan completed19:35:18.133398UTC, last_errornull/runningfalse/stalefalse
+in original report. Provider GET sync finished19:34:56UTC, fetched15639,
+in_scope15520, created16local mirror records/updated15504/row_errors0.
+No provider invoice/payment was created by this read/sync. Exact-set eligible15647,
+sent_exact15042/needsPlanB605/provideronly478. UI counts matched14922/difference120/
+repairmarker0. Backlog632->605 is refreshed evidence, NOT27new sends.
+
+Current backlog GET605:287COD and318nonCOD-method candidates (method alone is not
+current fully-settled payment proof). Native ready_to_send0, retryable_sync9,
+quarantined596. NonCOD reasons:260automatic_run_interrupted,11manual_job_outcome_unknown,
+35QoyodHTTP,9Salla-refresh holds,3display-no-code but existing needs_review manual
+Salla-refresh jobs. Backlog independently reports staletrue although same last-success
+stamp; preserve that limitation, do not repeat completed full scan without new need.
+
+Started built-in cohort audit ONCE around19:33UTC through its enabled original UI.
+It is GET/provider-proof/local-state audit only, NOT activation or financial send.
+IMPORTANT: initial operation_in_progress message is the OWN new audit in progress,
+not rejection. Confirmed new lease and19:38heartbeat extending to19:48; can_auditfalse
+while running. Do NOT submit another audit, clear its lease or stop its worker.
+Previous50/199complete counts (43sent/5audit/2excluded) have not changed yet.
+Source audit_pending already uses CAS expiry takeover and per-operation heartbeat;
+no code fix/deploy required to start audit, no source changes made.
+
+Next: await original audit completion; preserve known pairs and all blocked/unknown
+outcomes. No safe financial admission exists from current ready0/blocked9. User's
+no-coordination rule remains; no messages/delegation/new publish or financial writes.
+Private detailed evidence and corrected continuation saved.
+
 ## CURRENT post2701 paid-send continuation; no new send yet, fresh scan running
 
 Owner explicitly requested all remaining paid orders without duplicates/minimum
