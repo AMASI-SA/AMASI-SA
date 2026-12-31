@@ -1,5 +1,34 @@
 # Qoyod prelookup recovery — operational handoff
 
+## CURRENT2696 native exact-B rehearsal launched ONCE; result pending
+
+The earlier prepared-only state below is superseded by the observed original
+launch. Original guard gate immediately before launch exited0 with active=false.
+Native helper PID105185 started at2026-12-31T07:59:05.990132+00:00; audit directory
+/app/.release-preserved/QOYOD-2696-PREFLIGHT-0uismuhm. Its4910B script SHA256 is
+be66ec249d06c2bc156075acb8d2b50a2d897ff9d4a0e7d1b85d612553163c6f.
+Original state currently reports phase reviewed-B-adapter, not completion.
+DO NOT launch it again. Read its state.json and native-reviewed-B.original.log.
+
+SourceA2 b2019e8cedef9002f5e55b848b239601aaec1663; B51840657aeb42c48f8e9c6af51305c3082de7706;
+RG rg5-473611f59258c7de65a3369e9953e08980acf9f10caf0cb2dd6688744d2a11b7.
+Isolated clone /tmp/qoyod-2696-B-clean-xj3juwrn/repo; original shared head before
+6f37b4b3328ced92c1c1654beacb3f3694894d15, production branch, tracked clean.
+No shared tracked source, lease, publication or financial write by the helper.
+Fresh GitHub origin still6f37. Exact-B Host20.20.2 and Host24.19.0 adapter jobs
+now BOTH succeeded in52926215731; two unrelated backend checks still running.
+No failure observed, no full CI aggregate success claimed. No owner approval
+for2696 exists. Production remains the already verified2692; do not repeat it.
+
+Ops checkpoint predecessor479d31ebd4ff75d1c9b696d0885f6c88b63f926f is remotely
+verified. Finance is idle and its explicit temporary return8246692451 still
+stands; no finance2695approval or lease was reported. Financial outcomes stay
+41native paired receipts (17Root new +24existing), with8penny/current-total
+conflicts separate. Expanded audit is30of428new targets;398remain unread.
+Next: follow this original native process to a terminal result, preserve its
+original outputs, require final exact-B CI and unchanged base before preparing
+the concrete final approval request. Production changed by this checkpoint:no.
+
 ## CURRENT2696 B518 frozen; native exact-B rehearsal prepared, not run
 
 SourceA2 b2019e8cedef9002f5e55b848b239601aaec1663; intent-only B
