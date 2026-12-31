@@ -1211,9 +1211,9 @@
       "6db63cb57d3f787f8f4e55f48cd8c1b9b1889568"
     ],
     "inherited_intent_describes_new_A": false,
-    "new_B": null,
-    "new_release_identity": null,
-    "first_current_Source_CI": "ALL25_FIRST_WORKFLOWS_SUCCESS_FINAL_ORIGINAL_REPORT_REVIEW_CLOSING",
+    "new_B": "a81f7f903761092414c473402637d8787cd1d1cf",
+    "new_release_identity": "rg5-0a13d1075ee444ffb7284419aba89cfbe187df69c4b1c5aaa2c5fdb757562223",
+    "first_current_Source_CI": "ALL25_FIRST_SOURCE_CI_AND_ORIGINAL_CANDIDATE_ROOT_ACCEPTED",
     "current_base_matches_checkpoint_Main": true,
     "actual_shared_Code_rehearsal": false,
     "publication_authority": false,
@@ -1387,7 +1387,15 @@
         "sha256": "5909b4f4838b54d31ec0a33f063ed31969d682a3052d24a22f281227a877fb3f",
         "primary_editor": "Root"
       }
-    ]
+    ],
+    "B_tree": "6e2d63ae1b161f58d0381ab6ecaf49847e617060",
+    "B_backend": "53b476fc6ac3c7a9894b33e2e94a8cb279482a26",
+    "whole_B_records": 7748,
+    "other_A_records_exact": 7747,
+    "B_ordinary_pushed": true,
+    "current_PR_changed_paths": 22,
+    "current_PR_commits": 2,
+    "first_B_CI": "RUNNING_ORIGINAL_COLLECTION_NOT_ACCEPTED"
   },
   "next_CI_scope_preparation": {
     "state": "BB9_FULL40_HYPOTHETICAL_MODEL_INDEPENDENT_DATA_PASS_NOT_RUN",
@@ -1404,7 +1412,8 @@
     "financial21_in_actual_Main_precondition": false,
     "C01_C02_Golden_unchanged": true,
     "C03_final_Source_base_tests": null,
-    "feature_source_or_CI_profile_activated": false
+    "feature_source_or_CI_profile_activated": false,
+    "final_actual_Main_and_new_B_intent_binding": "Still required. Existing Full40 model is over SourceA BB9 with inherited intent6db; it is not a final composition over the new B intent0b2. No results/identity transfer."
   },
   "approved_glob_upgrade_three_paths": {
     "state": "EXACT_GLOB15_CURRENT_BB9_ORIGINAL_COMPAT_AUDIT_FULL_FRONTEND_BUILD_VERIFIED_NOT_DEPLOYED",
@@ -1458,6 +1467,38 @@
       "relative_path": "artifacts/glob1505/current-source-BB9/SCOPED-VERIFICATION-CONCLUSION-01.json",
       "sha256": "2e7391e99fe296891e3a4c79be49d8e113d523bb19d141cab89fe4a13e652bcf"
     },
-    "limits": "Scoped current compatibility/audit/build proof only. Original Jest log summaries are not per-case XML. Zero advisories at this audit time covers404 production dependencies only. No global runtime/security or deployed claim."
+    "limits": "Scoped current compatibility/audit/build proof only. Original Jest log summaries are not per-case XML. Zero advisories at this audit time covers404 production dependencies only. No global runtime/security or deployed claim.",
+    "current_B": "a81f7f903761092414c473402637d8787cd1d1cf",
+    "first_B_security_result": "RUNNING_NOT_ACCEPTED"
+  },
+  "current_financial_B": {
+    "sole_parent": "bb9f5de64203896e9e51be8259f6d9f5a33a834e",
+    "B": "a81f7f903761092414c473402637d8787cd1d1cf",
+    "tree": "6e2d63ae1b161f58d0381ab6ecaf49847e617060",
+    "intent_only_delta": [
+      "release/release-intent-v5.json"
+    ],
+    "intent_original_JSON_bytes": 1801964,
+    "intent_SHA256": "d5cc2901dec418f46f7ad9597c0a2c8ad13dc7cea32c406328950af6b377c468",
+    "intent_blob": "0b2b8ff5d5138dc93eddb00101e7e1383eaae777",
+    "RG": "rg5-0a13d1075ee444ffb7284419aba89cfbe187df69c4b1c5aaa2c5fdb757562223",
+    "all7747_other_A_records_and_source_subtrees_exact": true,
+    "complete_post_A_history": [
+      "a81f7f903761092414c473402637d8787cd1d1cf"
+    ],
+    "retag_squash_rebase": false,
+    "first_ordinary_remote_push_verified": true,
+    "PR": {
+      "number": 2695,
+      "url": "https://github.com/AMASI-SA/AMASI-SA/pull/2695",
+      "head": "a81f7f903761092414c473402637d8787cd1d1cf",
+      "base": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
+      "draft": true,
+      "merged": false,
+      "commits": 2,
+      "changed_files": 22,
+      "body_exact": true,
+      "merge": "d8d58b8a9debd8136bd0367ea4432041db182099"
+    }
   }
 }

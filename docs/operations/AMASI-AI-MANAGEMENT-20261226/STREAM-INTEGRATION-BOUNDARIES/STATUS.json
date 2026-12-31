@@ -1,6 +1,6 @@
 {
   "schema": "stream_integration_boundaries_status_v1",
-  "state": "BB9_FIRST25_WORKFLOWS_SUCCESS_ORIGINAL_DATA_CHECKED_FINAL_SOURCE_REVIEW_CLOSING_B_NOT_CREATED",
+  "state": "SOURCE_BB9_ACCEPTED_REVIEWED_BA81_PUSHED_FIRST_B_CI_AND_HOST_PROOFS_RUNNING",
   "prepared_at_utc": "2026-12-30T19:29:20.332803+00:00",
   "fixed_profit_sha": "5c2ec7fd7918ed730e5cb944c79fbedfce56f9ee",
   "fixed_campaign_sha": "c288da91fe167846db4ed5813863cb401840fc72",
@@ -40,7 +40,7 @@
   "evidence_policy": "لاZIPbody أوauthorSTATUS كقبول؛ لاcustomer/token/private refs.",
   "adopted_utc": "2026-12-30T19:51:08.588500+00:00",
   "current_financial_PR": 2695,
-  "current_financial_CI": "ALL25_FIRST_SOURCE_SUCCESS_FULL_REPORT_REVIEW_CLOSING",
+  "current_financial_CI": "SOURCE_ACCEPTED_FIRST_B_CI_RUNNING",
   "execution_scope": "execution fields describe the author D-only document-preparation stage; Root adoption and source Git writes are recorded separately below.",
   "Root_adoption": {
     "document_Git_commit_and_push": true,
@@ -77,7 +77,7 @@
       }
     ]
   },
-  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-69.json",
+  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-70.json",
   "next_parallel_preparation": {
     "state": "BB9_FULL40_HYPOTHETICAL_MODEL_INDEPENDENT_DATA_PASS_NOT_RUN",
     "component_base": "bb9f5de64203896e9e51be8259f6d9f5a33a834e",
@@ -93,7 +93,8 @@
     "financial21_in_actual_Main_precondition": false,
     "C01_C02_Golden_unchanged": true,
     "C03_final_Source_base_tests": null,
-    "feature_source_or_CI_profile_activated": false
+    "feature_source_or_CI_profile_activated": false,
+    "final_actual_Main_and_new_B_intent_binding": "Still required. Existing Full40 model is over SourceA BB9 with inherited intent6db; it is not a final composition over the new B intent0b2. No results/identity transfer."
   },
   "approved_dependency_upgrade": {
     "state": "EXACT_GLOB15_CURRENT_BB9_ORIGINAL_COMPAT_AUDIT_FULL_FRONTEND_BUILD_VERIFIED_NOT_DEPLOYED",
@@ -147,6 +148,9 @@
       "relative_path": "artifacts/glob1505/current-source-BB9/SCOPED-VERIFICATION-CONCLUSION-01.json",
       "sha256": "2e7391e99fe296891e3a4c79be49d8e113d523bb19d141cab89fe4a13e652bcf"
     },
-    "limits": "Scoped current compatibility/audit/build proof only. Original Jest log summaries are not per-case XML. Zero advisories at this audit time covers404 production dependencies only. No global runtime/security or deployed claim."
-  }
+    "limits": "Scoped current compatibility/audit/build proof only. Original Jest log summaries are not per-case XML. Zero advisories at this audit time covers404 production dependencies only. No global runtime/security or deployed claim.",
+    "current_B": "a81f7f903761092414c473402637d8787cd1d1cf",
+    "first_B_security_result": "RUNNING_NOT_ACCEPTED"
+  },
+  "current_financial_B": "a81f7f903761092414c473402637d8787cd1d1cf"
 }

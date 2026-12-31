@@ -54,7 +54,7 @@
   },
   "fixed_or_deployed_claim": false,
   "retained_earlier_7555_failure": "Unwaived exact first SecurityFAIL on14.0.6 remains historical; no retry or artifact transfer.",
-  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-69.json",
+  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-70.json",
   "original_verification": {
     "runtime_glob": "15.0.5",
     "full_frontend_log_summary": {
@@ -69,5 +69,7 @@
     "relative_path": "artifacts/glob1505/current-source-BB9/SCOPED-VERIFICATION-CONCLUSION-01.json",
     "sha256": "2e7391e99fe296891e3a4c79be49d8e113d523bb19d141cab89fe4a13e652bcf"
   },
-  "limits": "Scoped current compatibility/audit/build proof only. Original Jest log summaries are not per-case XML. Zero advisories at this audit time covers404 production dependencies only. No global runtime/security or deployed claim."
+  "limits": "Scoped current compatibility/audit/build proof only. Original Jest log summaries are not per-case XML. Zero advisories at this audit time covers404 production dependencies only. No global runtime/security or deployed claim.",
+  "current_B": "a81f7f903761092414c473402637d8787cd1d1cf",
+  "first_B_security_result": "RUNNING_NOT_ACCEPTED"
 }

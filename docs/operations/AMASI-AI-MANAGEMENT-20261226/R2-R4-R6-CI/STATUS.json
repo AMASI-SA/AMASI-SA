@@ -1,5 +1,5 @@
 {
-  "state": "BB9_FIRST25_WORKFLOWS_SUCCESS_ORIGINAL_DATA_CHECKED_FINAL_SOURCE_REVIEW_CLOSING_B_NOT_CREATED",
+  "state": "SOURCE_BB9_ACCEPTED_REVIEWED_BA81_PUSHED_FIRST_B_CI_AND_HOST_PROOFS_RUNNING",
   "source": {
     "source_A": "134f9b798d861d8b1b46245e901e91e5333c777d",
     "source_tree": "b319e9a447143b2856cda45ed8d908c1659a73ae",
@@ -37,8 +37,8 @@
     },
     "Root_read": "Complete original and peer terminal reports,03/04 reports/independent review, all three drivers/workflow, complete six functional patch including missing middle, actual04delta/source dependency pins and reuse contract."
   },
-  "next_safe_action": "Finish the complete first-run original BB9 report and explicit Root Source acceptance. Freeze the same original candidate as a new intent-only B only after fresh Main6f37 check; independently review the actual B object, then ordinary same-PR advance and first reviewed-B Host/package/route proofs. No publication without exact new version approval. Keep Full40 hypothetical until financial21 is actually on Main and C03 is bound.",
-  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-69.json",
+  "next_safe_action": "Collect and review the first actual26 B workflows, preserving the TikTok skipped condition and all original outcomes. Independently rederive current raw Host20.20.2/24.19.0 generated/package/route proofs before release readiness. Complete actual isolated Code rehearsal on separate /tmp only after another fresh inactive original status; no /app materialization, lease or production merge without applicable conditions and no publish without exact B approval. Refresh actual Main/C03 before Full40 activation.",
+  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-70.json",
   "publication_authority": false,
   "phase1_scope": "Not included in55aaf44 financial phase1. Preserve original134 success unchanged for next release.",
   "next_literal_source_CI_preparation": "Three-path existing-workflow extension prepared/static-reviewed NOT_RUN; public patch preserved in checkpoint53; no change to financial Source12/B.",
@@ -269,7 +269,8 @@
     "financial21_in_actual_Main_precondition": false,
     "C01_C02_Golden_unchanged": true,
     "C03_final_Source_base_tests": null,
-    "feature_source_or_CI_profile_activated": false
+    "feature_source_or_CI_profile_activated": false,
+    "final_actual_Main_and_new_B_intent_binding": "Still required. Existing Full40 model is over SourceA BB9 with inherited intent6db; it is not a final composition over the new B intent0b2. No results/identity transfer."
   },
   "next_CI_review": "QUALIFIED_STATIC_PASS_NOT_RUN",
   "next_stream_hunks": {
