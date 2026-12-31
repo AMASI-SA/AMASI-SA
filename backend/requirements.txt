@@ -133,3 +133,7 @@ yarl==1.25.1
 zipp==4.1.0
 respx==0.23.1
 pywebpush==2.5.0
+cbor2==6.4.0
+http-ece==1.2.3
+pyOpenSSL==26.5.1
+py-vapid==1.9.6
