@@ -6,12 +6,13 @@
   "supervisor_direction": "https://github.com/AMASI-SA/AMASI-SA/issues/2673#issuecomment-8258074571",
   "additional_review": "https://github.com/AMASI-SA/AMASI-SA/pull/2700#issuecomment-8258482955",
   "CI_diagnosis_review": "https://github.com/AMASI-SA/AMASI-SA/pull/2700#issuecomment-8258589339",
-  "state": "Draft PR2700 for independent review; final governed CI pending, not ready for merge or release",
+  "state": "Draft PR2700: bounded destination uniqueness follow-up implemented;179affected local tests pass. Fresh governed CI and independent review required on the new source; no release authorization inferred.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2700",
   "changes": [
     "Permit one terminal slash alias only for an alphanumeric category path explicitly allowed both ways by the same profile; preserve every other URL component and full scope/order evidence.",
     "Retain requested source identity and actual document URL separately; preserve registered URL, definition and history on alias resave and duplicate creation.",
-    "Read a bounded qualified proof summary from the same owner/run/source/definition observation, including pre-fix rounds. Duplicate content pointers never borrow an older round proof. No retroactive writes or collection."
+    "Read a bounded qualified proof summary from the same owner/run/source/definition observation, including pre-fix rounds. Duplicate content pointers never borrow an older round proof. No retroactive writes or collection.",
+    "Keep source IDs independent from destination identity. Every destination write sets a separately unique approved-equivalence key; a partial Mongo unique index enforces it for creates and edits. No legacy-row backfill or normalization change. A losing PATCH raises409 and never returns another source as its own success."
   ],
   "focused_before_change": {
     "failed": 9,
@@ -19,7 +20,7 @@
     "causes": "remote_source_changed for intended one-slash aliases and missing run evidence summary"
   },
   "affected_local_final": {
-    "passed": 171,
+    "passed": 179,
     "failed": 0,
     "skipped": 0,
     "environment": "Existing isolated Windows Python3.13.15 / pytest9.1.1; secondary evidence, not governed Linux CI",
@@ -33,7 +34,9 @@
     "synthetic_UI_proof_test_added": "Rendered round table distinguishes one verified bounded summary from missing, duplicate-missing and quarantined rows; governed frontend execution pending.",
     "independent_list_new_product_report": "A product already seen in one list can first appear later in another. Only the latter becomes new; both missing previous ranks/deltas stay unknown without a matching list baseline.",
     "actual_HTTPS_environment": "Disposable loopback-only Mongo8.0.12 replica set, actual verified TLS and two route apps, existing Windows Python3.13.15 environment; owned test Mongo stopped after execution",
-    "governed_CI_pending": true
+    "governed_CI_pending": true,
+    "additional_actual_native_Mongo_storage_cases_passed": 8,
+    "destination_write_followup": "Both moved-URL recreation directions and four serialized PATCH/create or PATCH/PATCH races pass; loser record/history unchanged and one destination. Legacy32/64character IDs without destination_key survive initialization and duplicate reuse with no backfill; normal resave retains identity/history."
   },
   "first_governed_CI": {
     "source_sha": "7ab4187ca4221cb2da65d37fa0eed5d501fbd70f",
@@ -43,16 +46,17 @@
     "backend_skipped": 0,
     "frontend": "success",
     "classification": "New TLS fixture requested a third fresh preview within 8s while both fixed global permits retain receipts for 60s. No server/runtime failure or assertion was waived. Fixture now reuses each verified logical preview key for its same-URL save, as the existing harness source helper does; all preview, resave, duplicate and collection assertions remain.",
-    "production_code_changed_after_first_CI": false,
+    "production_code_changed_after_first_CI": true,
     "deadlines_retention_or_security_controls_changed": false,
-    "automatic_rerun_of_same_commit": false
+    "automatic_rerun_of_same_commit": false,
+    "scope_note": "7ab production code was unchanged through accepted74d; the subsequent supervisor8259874172 follow-up changes service.py and requires fresh source CI."
   },
   "additional_regression": "A deterministic simultaneous first-save test found a same-URL timestamp overwrite; insert queries now require no existing revision, so both same and opposite spellings recover the winner without changing its history boundary.",
   "worker_compatibility": "Collector, child bridge, HTTPS client, worker command, configuration schema and HTTP contract unchanged. Only server qualification/registration/read projection change. Current reviewed worker remains on its existing image and private configuration; actual HTTPS/Mongo cases cover the old result shape. No worker rebuild or binding expansion.",
   "remaining": [
-    "Fresh governed CI for the added review proofs and synthetic UI test on the final source commit; no same-commit rerun.",
-    "Independent source review and final evidence qualification, including worker compatibility and private-data scan.",
-    "Supervisor review and financial coordination before any additional v5 release path."
+    "Fresh governed CI for the exact updated source, including eight native Mongo storage cases and existing actual HTTPS/Mongo/negative scope tests.",
+    "Supervisor review of write-time destination uniqueness and legacy compatibility; source-only diff and primary evidence.",
+    "Refresh current production reference and preserve any newer source; explicit financial handoff before any A/B or shared release action."
   ],
   "production_source_changed_by_this_fix": false,
   "shared_workspace_or_guard_touched": false,
@@ -60,5 +64,27 @@
   "existing_permanent_collection_continues": true,
   "source_configuration_or_product_data_in_public_repository": false,
   "latest_production_base_rechecked": "7960688b4a1796f235784000483286596aa9e25c",
-  "next_safe_action": "Push review proof tests and continuity record, observe the final automatic CI and current scheduled collection, and send the same-head rollup to the supervisor. No A/B or shared release action before full evidence and explicit financial handoff."
+  "next_safe_action": "Push the new source and observe its automatic original CI; retain74d evidence as historical only. Continue current scheduled worker without compensation. No A/B or shared release action until both follow-up points and explicit role handoff are closed.",
+  "destination_uniqueness_review": "https://github.com/AMASI-SA/AMASI-SA/pull/2700#issuecomment-8259874172",
+  "accepted_historical_source_74d": {
+    "head": "74d578d1c0af8ff836897589bea9a9a4c662f844",
+    "workflows_success": 10,
+    "checks_success": 21,
+    "conditional_checks_skipped": 6,
+    "backend": 633,
+    "frontend": 127,
+    "review_accepts_that_head_only": true,
+    "current_source_evidence": false
+  },
+  "destination_followup_before_fix": {
+    "runtime_head": "74d578d1c0af8ff836897589bea9a9a4c662f844",
+    "test_checkpoint": "b185f78b7432cb914bf59ac40f5a079a84e12778",
+    "test_branch": "codex/competitor-observatory-2673-alias-write-repro",
+    "actual_Mongo_failures": 6,
+    "recreate_both_spellings_HTTP": 500,
+    "patch_create_and_patch_patch_serialized_both_orders_destination_rows": 2,
+    "active_native_policy_epoch": 1,
+    "original_policy_acquire_and_release_untouched": true,
+    "preview_producer": "Synthetic and passed through original result validator; native auth/routes/TLS/Mongo and archive history publication are real. Full worker preview transport is covered separately."
+  }
 }

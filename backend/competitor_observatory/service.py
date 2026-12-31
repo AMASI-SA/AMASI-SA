@@ -98,6 +98,10 @@ class ObservatoryService:
             return
         await self.db[SOURCES].create_index([("user_id", 1), ("url", 1), ("sort", 1)], unique=True)
         await self.db[SOURCES].create_index([("user_id", 1), ("id", 1)], unique=True)
+        # Legacy rows need no backfill. Every new destination write participates
+        # in this atomic constraint, including edits whose IDs stay fixed.
+        await self.db[SOURCES].create_index([("user_id", 1), ("destination_key", 1)], unique=True,
+            partialFilterExpression={"destination_key": {"$type": "string"}})
         await self.db[RUNS].create_index([("status", 1), ("lease_until", 1), ("created_at", 1)])
         await self.db[RUNS].create_index([("user_id", 1), ("source_id", 1), ("definition_key", 1), ("status", 1)])
         await self.db[SNAPSHOTS].create_index([("user_id", 1), ("source_id", 1), ("captured_at", 1)])
@@ -244,13 +248,12 @@ class ObservatoryService:
                           _identity(definition_signature, uuid4().hex) if old else definition_signature)
         if old is None and await self.db[SOURCES].count_documents({"user_id": user_id}) >= MAX_SOURCES:
             raise ObservatoryError("source_limit_reached", 422)
-        # Opposite spellings racing their first insert share an opaque ID. The
-        # insertion query also pins the chosen URL, so a loser cannot overwrite
-        # the winner's URL/definition before recovering the existing source.
-        source_id = old["id"] if old else (_identity("category-source", user_id, min(variants), "best_selling")
-                                          if len(variants) == 2 else uuid4().hex)
+        # A record keeps its identity when its URL changes. Destination uniqueness
+        # is a separate write-time constraint, so an old URL can be added anew.
+        source_id = old["id"] if old else uuid4().hex
         stamp = _stamp()
         fields = {"id": source_id, "user_id": user_id, "url": url,
+                  "destination_key": _identity("source-destination", min(variants), "best_selling"),
                   "store_name": str(preview.get("store_name") or "")[:200],
                   "scope": str(preview.get("scope") or "")[:200],
                   "sort": "best_selling", "profile_id": preview.get("profile_id"),
@@ -281,6 +284,8 @@ class ObservatoryService:
             duplicate = await self.db[SOURCES].find_one({"user_id": user_id, "url": {"$in": variants}, "sort": "best_selling"})
             if duplicate is None:
                 raise
+            if old and duplicate["id"] != old["id"]:
+                raise ObservatoryError("duplicate_source", 409)
             if duplicate["url"] != url and any(duplicate.get(field) != value for field, value in definition.items() if field != "url"):
                 raise ObservatoryError("source_scope_changed", 409)
             return _clean(duplicate)

@@ -171,3 +171,42 @@ async def test_actual_mongo_edit_destination_races_after_both_reads_keep_one_des
         assert winner['remote_config_epoch'] == 1
         report = await browser.get(BASE + '/report', headers=h.native(), params={'source_id': winner['id']})
         assert report.status_code == 200 and report.json()['products'] == [], report.text
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('legacy_id_length', [32, 64])
+async def test_actual_mongo_legacy_destination_rows_need_no_backfill_and_keep_identity(
+        https_cluster, monkeypatch, legacy_id_length):
+    h = https_cluster
+    async with h.browser() as browser:
+        await configure(h, browser, monkeypatch)
+        response = await save(h, browser, URLS['one'])
+        assert response.status_code == 201, response.text
+        source = response.json()
+        # Disposable fixture for both previously used ID formats, with the old
+        # schema that has no destination key. No runtime migration is invoked.
+        row = await h.db[SOURCES].find_one({'id': source['id']})
+        await h.db[SOURCES].delete_one({'_id': row['_id']})
+        row['_id'] = row['id'] = '9' * legacy_id_length
+        row.pop('destination_key', None)
+        await h.db[SOURCES].insert_one(row)
+        source['id'] = row['id']
+        await seed_original_archive(h, browser, source)
+        before = await h.db[SOURCES].find_one({'_id': row['_id']})
+        configured = await load_runtime_configuration(h.db, 'owner-a')
+        await ObservatoryService(h.db, config=configured).initialize()
+        assert await h.db[SOURCES].find_one({'_id': row['_id']}) == before
+        duplicate = await save(h, browser, opposite(URLS['one']))
+        assert duplicate.status_code == 201 and duplicate.json()['id'] == source['id'], duplicate.text
+        assert await h.db[SOURCES].find_one({'_id': row['_id']}) == before
+        updated = await save(h, browser, opposite(URLS['one']), source)
+        assert updated.status_code == 200 and updated.json()['id'] == source['id'], updated.text
+        after = await h.db[SOURCES].find_one({'_id': row['_id']})
+        for field in ('url', 'definition_key', 'definition_started_at', 'created_at',
+                      'accepted_snapshots', 'accepted_contents', 'last_success_snapshot_id'):
+            assert after.get(field) == before.get(field)
+        assert isinstance(after['destination_key'], str)
+        assert await h.db[SOURCES].count_documents({'user_id': 'owner-a'}) == 1
+        report = await browser.get(BASE + '/report', headers=h.native(), params={'source_id': source['id']})
+        assert report.status_code == 200 and report.json()['comparison']['baseline_only'] is True, report.text
+        assert len(report.json()['products']) == 35
