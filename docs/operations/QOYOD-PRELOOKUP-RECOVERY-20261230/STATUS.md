@@ -1,6 +1,45 @@
 # Qoyod prelookup recovery — operational handoff
 
-## CURRENT existing Code and deployment UI readable; helper did not publish
+## CURRENT owner instructed merge/publish; fresh source2701 qualifies on Main796
+
+Latest direct user instruction: continue, merge and publish. Continue Qoyod
+paid-order recovery within its existing admission and financial safety scope.
+Fresh GitHub fetch found production7960688b4a1796f235784000483286596aa9e25c
+after observatory2694 and inventory reader2698. Preserved immutable2696
+A2b2019e8cedef9002f5e55b848b239601aaec1663 / B51840657aeb42c48f8e9c6af51305c3082de7706;
+do not publish stale B or transfer old CI/rehearsal results to a new source.
+
+Created isolated branch codex/qoyod-initial-refresh-on-796-20261231 and Draft
+PR2701. New source A2e81f3886a3b8907dd44027e60a3c2599ad4a24d imports the two
+old source commits, excluding their intent. Exactly five Qoyod source/test
+paths differ from796. All five Git blobs match the reviewed2696source exactly;
+every other Main path and its current tracked intent are preserved unchanged.
+Private source-import manifest preserves the exact blob comparison.
+
+Fresh local verification on A:184backend tests passed, including settlement,
+jobs, client fail-closed, failed retry and post-invoice recovery;72frontend
+tests in3suites passed. Commands/logs/results/JUnit retained privately. Backend
+used isolated explicit environment and no conftest environment bootstrap;
+provider boundaries are synthetic. Frontend used unchanged read-only linked
+dependencies, private Jest cache and explicit Windows discovery glob. No
+dependency or CI configuration was changed. Git diff --check passed.
+
+Exact-source CI is running, including source candidate/intent qualification.
+New intent-only B, its exact-B CI and original Emergent adapter rehearsal are
+still required. The user instruction authorizes this work; it does not waive
+the production protocol, unknown-job holds or UI-success evidence requirement.
+No /app/source/lease/prepare/publish/send action has started.
+
+Coordination: observatory confirmed its prior window was returned at13:43UTC;
+2698 later returned its window explicitly to financial coordination in
+2563/8258063117 after original verify3 and statusinactive. Those are historical
+owner proofs, not a new current guard result from this chat. Sent the new owner
+instruction and PR2701 scope to the financial coordinator for next-window
+allocation and2695ordering. No allocation to this chat is assumed.
+Production changed:no. Next: finish source CI, freeze a new reviewed intent B,
+and obtain the explicit assigned window before native rehearsal/shared work.
+
+## Historical existing Code and deployment UI observation; helper did not publish
 
 Receiver requested an existing-session/UI check only within its allocated
 observatory window. At2026-12-31T11:30:54.469UTC the existing Chrome Code tab
