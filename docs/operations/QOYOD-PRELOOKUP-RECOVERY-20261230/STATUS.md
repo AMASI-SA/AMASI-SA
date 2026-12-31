@@ -1,6 +1,37 @@
 # Qoyod prelookup recovery — operational handoff
 
-## CURRENT2701 original entry gates passed; isolated native rehearsal next
+## CURRENT2701 original native B rehearsal passed and originals preserved
+
+Original isolated B adapter launched ONCE, PID146786, at
+2026-12-31T16:43:49.625417UTC and passed16:44:49.623247UTC, exit0/
+reviewed-B-adapter-passed. Exact source2e81, B7cd06, runtime6283940e and intent
+b175cbdd matched. Actual original configured adapter built and verified both
+isolated package boundaries. Shared production branch/head remained796 and
+trackedclean before; original status before/after inactive. No lease created.
+
+Downloaded the original native audit archive through Code's ordinary Download
+UI, then independently verified76039B/SHA256
+9021d9b8740c6274dff31e11b26e0c52f4aa9df9adaa64c01ab1391903c4b40a.
+All11safe-named members preserved privately, including original state, log,
+helper, launch, before/after status and authenticated API entry evidence.
+Original log224917B SHA256
+e91214c0ff1839bbce7d794d4571732d444ceec2627ab595e6acd75616c58c1c;
+original state SHA2563790c515ff9f3f7bbe3d316c0285dc09c4800278151cbf6b3938db18ff30c73c.
+Downloaded helper bytes equal the reviewed local helper. Full sanitized API
+projection33941B/SHA256b8c348f38208160157bacd48afaf64c066b958cb77f4a918b6e75e1cb818c33a
+is NOW also preserved and independently verified; earlier local-transfer issue
+was resolved through the native file archive, without repeating the GETs.
+
+Exact-B26SUCCESS/6conditionalSKIPPED, source manifest comparison, Git graph and
+original native qualification all pass. No completed2692/2696check repeated.
+Owner authorization to merge/publish is current; no further cross-thread
+coordination is being performed. Main/App source unchanged, no prepare/lease/
+publication/financial send yet. Next: mark2701ready and merge exact B with
+normal merge ancestry; require actual merge tree to equal B, then original
+guarded /app materialization/build and prepare/prepublish/one publication.
+Production changed:no.
+
+## Historical2701 entry-gate observation before original B rehearsal
 
 Original /app read2026-12-31T16:37:44.648169UTC: guard status exit0/activefalse,
 production branch, HEAD7960688b4a1796f235784000483286596aa9e25c, trackedclean.
