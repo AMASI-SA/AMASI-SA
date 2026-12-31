@@ -1,0 +1,80 @@
+{
+  "state": "FINANCIAL_SOURCE_E28_ON_M765_FIRST_CI_PENDING_OBSERVATORY_WINDOW_ACTIVE",
+  "recorded_utc": "2026-12-31T12:25:06.922941+00:00",
+  "parent_checkpoint": "44a7fbd9100aed450eb41e3447446ae9507ce884",
+  "previous75_assignment_record": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8251764797",
+  "fresh_GitHub_Main": "765c09d4d60007d1870ae3814643636a36629345",
+  "merge2694": {
+    "merged": true,
+    "commit": "765c09d4d60007d1870ae3814643636a36629345",
+    "parents": [
+      "6f37b4b3328ced92c1c1654beacb3f3694894d15",
+      "094d15a5acd10cc5f7c46eba69de98cec9ac1f2b"
+    ],
+    "tree": "9d94e016c3c7a88c3dc13d42651c1fb6574551a3",
+    "exact_B_tree": true,
+    "not_a_live_deployment_proof_by_Root": true
+  },
+  "operational_window": {
+    "state": "OBSERVATORY_RELEASE_ROLE_ACTIVE_NOT_RETURNED",
+    "assignment": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8251764797",
+    "receiver_ack": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8251861883",
+    "latest_owner_update": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8253527902",
+    "current_GitHub_Main": "765c09d4d60007d1870ae3814643636a36629345",
+    "App_and_live_deployment_current_state_not_reexecuted_by_Root": true,
+    "historical_original_guard_snapshot_is_not_current_M_status": true,
+    "Root_App_source_lease_prepare_prepublish_publish": false,
+    "return_required": "Explicit return to financial coordinator after approved observatory newer DeploymentSucceeded, original verify three probes, matching lease closure/status inactive and end of shared source/publication work. Preserve authorized monitors.",
+    "2697_has_no_independent_shared_release_role": true
+  },
+  "current_financial_source": {
+    "state": "FROZEN_NEW_FINANCIAL_SOURCE_FIRST_ORIGINAL_CI_PENDING",
+    "Source_A": "e28dc236a93f17bac79203cb22c1fec8a37131c5",
+    "sole_parent": "765c09d4d60007d1870ae3814643636a36629345",
+    "tree": "4b75fda4c348b2ffc58a55946e37e795fd9e8032",
+    "backend": "a6caf98d8378e837912efe0abd696ba2bef213fa",
+    "frontend": "c54ade92da44ed238bc53aab6f38e57d7a8adbbe",
+    "branch": "codex/amasi-finance-release-765c-20261231",
+    "PR": 2699,
+    "URL": "https://github.com/AMASI-SA/AMASI-SA/pull/2699",
+    "draft": true,
+    "merged": false,
+    "records": 7820,
+    "delta_paths": 21,
+    "modified": 19,
+    "added": 2,
+    "outside21_preserved": 7799,
+    "all21_mode_bodies_equal_previous_BB9": true,
+    "upstream_observatory_requirements_mirror_glob_permissions_AGENTS_preserved": true,
+    "current_inherited_intent": "e84c050248daec9cf086287389c60e3e1956d537 describes66a only; not this financial Source",
+    "new_candidate_or_B": null,
+    "new_CI_acceptance": false,
+    "native_Code_rehearsal_for_current_Source": "NOT_RUN",
+    "financial_merge_publication_approval_for_new_B": false,
+    "old_Ba81_and_all_old_proofs_preserved_as_history_only": true
+  },
+  "model_review": {
+    "report_SHA256": "a485e9cc11f8e1b6c56375f210700ee352c019449e462c5b90ea35dfe957237c",
+    "scope": "Mechanical full Git/body/ancestry data; prior authorship disclosed, not semantic runtime or release acceptance",
+    "actual_object_report_SHA256": "5443465ce1286c84452e75291d21d525b58ec276f41db8bf314a46a7f0429d21",
+    "Root_actual_write_tree_and_full7820_model_equal": true,
+    "Root_reader_first_refusal": "143 looked for absent root requirements.txt; stopped before Source/commit. PreservedHOLD; successor143-02 uses observed scripts/release_backend_requirements.lock. No Source/CI retry."
+  },
+  "historical_release2695": {
+    "A": "bb9f5de64203896e9e51be8259f6d9f5a33a834e",
+    "B": "a81f7f903761092414c473402637d8787cd1d1cf",
+    "base": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
+    "publishable_on_current_Main": false,
+    "old_pending_approval_not_transferred": true,
+    "CI_Host_native_archives_and_security_qualification_preserved": true
+  },
+  "historical_Qoyod2696": {
+    "B": "51840657aeb42c48f8e9c6af51305c3082de7706",
+    "base": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
+    "separate_owner_decision_pending_and_new_base_requires_requalification": true
+  },
+  "parallel_next40": "Root-owned shared files; separate read-only preparation compares oldFull40 with currente28/M; no Source/test/runtime acceptance transferred",
+  "new_Source_PR_input_SHA256": "35e058fb35b53bb9330d08f3f113be9e23d514714074cf5134b0e34a81f76a44",
+  "Root_production_branch_merge_or_App_lease_publication_business_write": false,
+  "next_safe_action": "Collect first original CI for exacte28/currentM, retain all original failures/skips/logs/artifacts and review results/candidate independently. No retry-to-green or transfer of previous PASS/intent/native proof. Only after acceptance freeze new intent-onlyB and its tests; exact version owner approval and explicit verified window return remain required before any shared/App publication action. Reconcile afresh if Main advances."
+}

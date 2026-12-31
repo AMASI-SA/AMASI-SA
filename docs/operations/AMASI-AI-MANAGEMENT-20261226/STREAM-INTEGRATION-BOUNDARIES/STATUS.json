@@ -1,6 +1,6 @@
 {
   "schema": "stream_integration_boundaries_status_v1",
-  "state": "OBSERVATORY_NEXT_ROLE_ASSIGNED_FINANCIAL_PUBLICATION_APPROVALS_PENDING",
+  "state": "FINANCIAL_SOURCE_E28_ON_M765_FIRST_CI_PENDING_OBSERVATORY_WINDOW_ACTIVE",
   "prepared_at_utc": "2026-12-30T19:29:20.332803+00:00",
   "fixed_profit_sha": "5c2ec7fd7918ed730e5cb944c79fbedfce56f9ee",
   "fixed_campaign_sha": "c288da91fe167846db4ed5813863cb401840fc72",
@@ -77,7 +77,7 @@
       }
     ]
   },
-  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-75.json",
+  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-76.json",
   "next_parallel_preparation": {
     "state": "BA81_FULL40_HYPOTHETICAL_MODEL_INDEPENDENT_DATA_PASS_NOT_RUN",
     "component_base": "a81f7f903761092414c473402637d8787cd1d1cf",
@@ -167,7 +167,7 @@
     "first_B_security_result": "RUNNING_NOT_ACCEPTED"
   },
   "current_financial_B": "a81f7f903761092414c473402637d8787cd1d1cf",
-  "next_safe_action": "Publish and read back the explicit #2563 role assignment tied to current named Qoyod return; receiver acknowledges and freshly checks original guard/origin/jobs/scheduler before proceeding under its existing authority. Root prepares compatibility independently, claims no /app/lease/publication during that role, and reacquires only through explicit verified return after observatory closure. If Main advances, requalify financial Sources/intents; no stale B deployment.",
+  "next_safe_action": "Collect first original CI for exacte28/currentM, retain all original failures/skips/logs/artifacts and review results/candidate independently. No retry-to-green or transfer of previous PASS/intent/native proof. Only after acceptance freeze new intent-onlyB and its tests; exact version owner approval and explicit verified window return remain required before any shared/App publication action. Reconcile afresh if Main advances.",
   "current_B_security_qualification": {
     "state": "CURRENT_B_SECURITY_PASS_WITH_ONE_DISTINCT_LOW_GLOB_ADVISORY_IN_TWO_ROWS_DISCLOSED",
     "B": "a81f7f903761092414c473402637d8787cd1d1cf",
@@ -213,60 +213,41 @@
     "publication_authority": false
   },
   "operational_window": {
-    "state": "NEXT_RELEASE_ROLE_TO_OBSERVATORY_THEN_RETURN_TO_FINANCIAL_COORDINATION",
-    "from": "Financial integration and release coordinator for #2695/#2696",
-    "to": "Sole owner-authorized observatory publisher #2673/#2694",
-    "Qoyod_named_return": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8251500522",
-    "current_source_Main": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
-    "observatory_prepared_A_subject": "66a1f7993e9bfa8f98018420977fb2879ad24f3d",
-    "financial2695_B": "a81f7f903761092414c473402637d8787cd1d1cf",
-    "financial2696_B": "51840657aeb42c48f8e9c6af51305c3082de7706",
-    "both_financial_publication_approvals_pending": true,
-    "no_earlier_approved_financial_slot_in_progress": true,
-    "Root_will_not_claim_App_source_lease_prepare_or_publish_during_observatory_role": true,
-    "current_gate_source": "Fresh original guard and operational reads by Qoyod owner, independently read from its named GitHub handoff; not a new guard command by this Root.",
-    "guard_observation": {
-      "observed_utc": "2026-12-31T10:29:41.351922+00:00",
-      "observed_Riyadh": "2026-12-31T13:29:41.351922+03:00",
-      "read_by": "Qoyod release owner using original guard from /app; independently read from its explicit named handoff",
-      "exit": 0,
-      "active": false,
-      "app_HEAD": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
-      "app_branch": "hotfix/prod-snap-meta-final",
-      "app_tracked_clean": true,
-      "Root_reexecuted_guard": false
-    },
-    "reference_jobs": {
-      "scope": "Owner-scoped reference-review registry only; not a census of all manual jobs",
-      "observed_utc": "2026-12-31T10:26:02.229+00:00",
-      "queued": 0,
-      "running": 0,
-      "reference_queued": 0,
-      "total_records": 318,
-      "truncated": false,
-      "unknown_holds_preserved": true
-    },
-    "cycle": {
-      "scope": "Original Qoyod automatic-cycle GET only; not a global writer exclusion proof",
-      "observed_utc": "2026-12-31T10:29:09.387+00:00",
-      "running": false,
-      "state": "idle",
-      "phase": "complete",
-      "last_error": null,
-      "last_completed_utc": "2026-12-31T10:24:51.472+00:00",
-      "no_cycle_or_scheduler_change_by_Qoyod": true,
-      "next_due_time_is_future_quiescence_proof": false
-    },
-    "receiver_must_acknowledge_named_handoff_and_recheck_original_guard_origin_jobs_scheduler_before_work": true,
-    "not_a_lease_or_persistent_quiescence_guarantee": true,
-    "not_Source_A_B_CI_or_publication_approval_by_Root": true,
-    "existing_observatory_authority_and_conditions": [
-      "https://github.com/AMASI-SA/AMASI-SA/issues/2673#issuecomment-8232861828",
-      "https://github.com/AMASI-SA/AMASI-SA/issues/2673#issuecomment-8245062881"
-    ],
-    "allocation_request": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8249737618",
-    "return_required": "Explicit handoff back to financial coordination after observatory exact approved publication, newer Deployment Succeeded, original three successful verify probes, closure of its exact lease and current status inactive, plus no unfinished shared-source/publication work. Preserve existing and authorized monitors; no blanket worker shutdown.",
-    "financial_requalification_on_Main_advance": "Preserve existing reviewed originals, then reconcile financial and Qoyod changes onto actual new Main and produce new Source/CI/candidate/intent where required. No retag, old artifact/approval transfer, squash or stale-B publication.",
-    "public_assignment_record": "Must be issued explicitly in #2563 and linked by receiver before it treats this as received."
+    "state": "OBSERVATORY_RELEASE_ROLE_ACTIVE_NOT_RETURNED",
+    "assignment": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8251764797",
+    "receiver_ack": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8251861883",
+    "latest_owner_update": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8253527902",
+    "current_GitHub_Main": "765c09d4d60007d1870ae3814643636a36629345",
+    "App_and_live_deployment_current_state_not_reexecuted_by_Root": true,
+    "historical_original_guard_snapshot_is_not_current_M_status": true,
+    "Root_App_source_lease_prepare_prepublish_publish": false,
+    "return_required": "Explicit return to financial coordinator after approved observatory newer DeploymentSucceeded, original verify three probes, matching lease closure/status inactive and end of shared source/publication work. Preserve authorized monitors.",
+    "2697_has_no_independent_shared_release_role": true
+  },
+  "current_financial_source": {
+    "state": "FROZEN_NEW_FINANCIAL_SOURCE_FIRST_ORIGINAL_CI_PENDING",
+    "Source_A": "e28dc236a93f17bac79203cb22c1fec8a37131c5",
+    "sole_parent": "765c09d4d60007d1870ae3814643636a36629345",
+    "tree": "4b75fda4c348b2ffc58a55946e37e795fd9e8032",
+    "backend": "a6caf98d8378e837912efe0abd696ba2bef213fa",
+    "frontend": "c54ade92da44ed238bc53aab6f38e57d7a8adbbe",
+    "branch": "codex/amasi-finance-release-765c-20261231",
+    "PR": 2699,
+    "URL": "https://github.com/AMASI-SA/AMASI-SA/pull/2699",
+    "draft": true,
+    "merged": false,
+    "records": 7820,
+    "delta_paths": 21,
+    "modified": 19,
+    "added": 2,
+    "outside21_preserved": 7799,
+    "all21_mode_bodies_equal_previous_BB9": true,
+    "upstream_observatory_requirements_mirror_glob_permissions_AGENTS_preserved": true,
+    "current_inherited_intent": "e84c050248daec9cf086287389c60e3e1956d537 describes66a only; not this financial Source",
+    "new_candidate_or_B": null,
+    "new_CI_acceptance": false,
+    "native_Code_rehearsal_for_current_Source": "NOT_RUN",
+    "financial_merge_publication_approval_for_new_B": false,
+    "old_Ba81_and_all_old_proofs_preserved_as_history_only": true
   }
 }
