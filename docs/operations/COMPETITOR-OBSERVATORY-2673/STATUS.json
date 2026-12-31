@@ -3,14 +3,14 @@
   "scope": "Competitor observatory phases 1 and 2: separately authorized v5 release and eight-source activation",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/competitor-observatory-2673-https-service",
-  "source_sha": "9792d09bc4656416f11b10f46a3c5dd36127f836",
+  "source_sha": "66a1f7993e9bfa8f98018420977fb2879ad24f3d",
   "source_base_sha": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
   "status_branch": "codex/competitor-observatory-2673-ops",
   "status_branch_base_sha": "6b69ea5eaf2af9edce30b305a2a18424ebdaf1c7",
-  "observed_at_utc": "2026-12-31T04:48:31.589444+00:00",
+  "observed_at_utc": "2026-12-31T05:01:26.092206+00:00",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2694",
   "draft": true,
-  "state": "Approved requirements4 fix committed and pushed; fresh9792 CI and clean source recipe/Main verification running;5c proof and failures historical only",
+  "state": "Reviewed requirements mirror synchronized in independent commit; fresh66a CI running; actual Main9792 fresh recipe passed with exact application/dependency bridge; no final A/B",
   "development_acceptance": {
     "reviewed_source_sha": "42cfebf7b83fbd47bb13cdd8ba64b9ebc3c72fc2",
     "original_delivery_sha": "bc299d8440cfa8abf76c985117eae89cd262942d",
@@ -35,15 +35,15 @@
     ]
   },
   "source_transition": {
-    "commits_after_base": 6,
+    "commits_after_base": 7,
     "intent_changed": false,
     "intent_history_empty": true,
     "resolve_candidate_source_base": "passed",
-    "independent_review": "5c code/runtime proof retained;9792 one-file4-line patch independently matched approved Git blob; new CI/Main pending",
+    "independent_review": "66a sole control-lock change and139-line equal8a blobs/modes verified;9792 full fresh Main proof independently reviewed;66a CI pending",
     "source_worktree_clean": true,
-    "classification": "49-path comparison preserved; subsequent49-path integration including one approved requirements fix",
+    "classification": "49-path comparison preserved;50-path subsequent integration; two approved manifest data fixes",
     "comparison_sha": "fa1bbd0345f071cfd029e35d7f701ac0b961d2b7",
-    "integration_commits_after_comparison": 5,
+    "integration_commits_after_comparison": 6,
     "comparison_sole_parent": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
     "comparison_commits_after_base": 1,
     "pending_source_delta": null
@@ -107,21 +107,20 @@
     "prior_release_window": "2692 completion is now documented; current financial work and upcoming2695 must be coordinated without interference"
   },
   "remaining": [
-    "Finish exact9792 first CI and clean source recipe installation/Main proof, without manual supplement; compare inventory and preserve all5c original failures and conditional proof separately.",
-    "Seal new artifact/loader/source evidence only for9792 and actual final base;5c artifact18300675426 cannot be frozen intoB.",
-    "Recheck production Main and financial2695 handoff; if base changes create/requalify the correct source instead of carrying stale A results.",
-    "Retain accepted partial immutable image proof without repeated CLI run or attributing synthetic HTTP positive data to browser capture; verify worker component byte equivalence separately.",
-    "Preserve old financial409 inconclusive diagnosis and original failure; no financial source changes by this task.",
-    "After explicit supervisor/window acceptance, complete exact B/Host tests and original v5 prepare/prepublish/publication; verify newer Deployment Succeeded and exact three-probe runtime identity.",
-    "Only after successful publication bind the private owner/eight lists and persistent roles, perform first actual round and verify live image/rank/history/report results and page URL."
+    "Seal all fresh66a first-attempt workflows and source/base-linked Readiness candidate, including original adapter Git/noGit proof; no old candidate orCI success transfer.",
+    "Keep Main proof on actual9792 with independently verified exact application/dependency bridge to66a; no fabricated66a startup or repeatedCLI.",
+    "Re-fetch actual production base and coordinate both financial owners; finalA/artifact andB remain held until review and finalbase/window resolution.",
+    "Preserve original5c dependency/SMTP failures,9792 mirror failure/cancellations, and unresolved historic financial409 diagnosis.",
+    "After explicit acceptance and handoff, complete exact B/Host rehearsal and original v5 prepare/prepublish/publication; require newer Deployment Succeeded plus exact original three-probe verification.",
+    "Only then bind private approved owner/eight lists and persistent roles, perform actual complete round, and verify live photos/ranks/history/reports and page URL."
   ],
   "merge": "authorized by owner, gated; not performed",
   "deployment": "authorized by owner, gated; not performed",
   "release_guard": "isolated original adapter candidate validation only; no shared /app status, rehearsal, prepare, prepublish, verify or lease by this chat",
   "production_changed": false,
   "continuity_ledger": "Issue1006 is at platform comment limit; current task issue2673, Draft2683 and this separate unmerged Ops status branch hold continuation. Ops commits must not be merged into source A2 or after B.",
-  "next_safe_action": "Complete fresh9792 CI and clean documented recipe/Main proof; independently review all results and newly emitted artifact. Re-fetch actual Main and coordinate financial2695/window before any final A/B; do not promote5c artifact.",
-  "previous_status_checkpoint_sha": "cb4ce287717d90f49fa8722e213f4867f4801d54",
+  "next_safe_action": "Complete all fresh66a workflows, verify original adapter Git/noGit suite and new Readiness source/base artifact. Keep actual Main proof on9792 plus exact bridge, preserve old failures and CLI partial bounds. Re-fetch Main and confirm financial handoff before qualifying A/B.",
+  "previous_status_checkpoint_sha": "12e41c9af28c67d1da86fcb3934ae78fc6d0422e",
   "historical_frozen_B_sha": "0954a2e528eeb1d8e8fb09436219162bbad9ca7e",
   "intent_commit_B": null,
   "frozen_B_final_checks": {
@@ -349,7 +348,7 @@
     "invalidated_for_new_base": true
   },
   "current_HTTPS_service_revision": {
-    "supervisor_direction": "https://github.com/AMASI-SA/AMASI-SA/issues/2673#issuecomment-8244470376",
+    "supervisor_direction": "https://github.com/AMASI-SA/AMASI-SA/issues/2673#issuecomment-8244673663",
     "comparison_commit": "fa1bbd0345f071cfd029e35d7f701ac0b961d2b7",
     "base_sha": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
     "draft_PR": 2694,
@@ -372,31 +371,56 @@
     "core_checkpoint": "5c4bf065ee84c4b9d7e9d7858a8f5bb6e935e558",
     "local_regression": "568pass/3embeddedMongo skips before final fix;58 targeted final regressions passed",
     "fresh_CI": {
-      "source_sha": "9792d09bc4656416f11b10f46a3c5dd36127f836",
-      "state": "fresh first run pending; no5c pass transferred",
-      "observatory_run": 52903563920,
-      "readiness_run": 52903563946,
-      "security_run": 52903563999,
-      "MZ2_run": 52903563882,
-      "operational_balance_run": 52903563923
+      "source_sha": "66a1f7993e9bfa8f98018420977fb2879ad24f3d",
+      "state": "Fresh source checks running; no9792/5c success transferred",
+      "readiness_run": 52904853535,
+      "readiness_backend_preflight": {
+        "job": 163788097540,
+        "original_full_suite_passed": 163,
+        "skipped": 0,
+        "compile_and_adapter_Git_noGit_contracts": "Original preflight passed; whole readiness remains pending"
+      }
     },
     "pending_CI_fixes": [],
     "private_web_runtime_compatibility": {
-      "source_sha": "9792d09bc4656416f11b10f46a3c5dd36127f836",
-      "state": "Clean recipe installation from empty environment and actual Main functional proof in progress",
-      "supervisor_authorization": 8244470376,
-      "verified_publisher_files_reused_without_refetch": true,
-      "manual_post_install_supplement_allowed": false,
-      "original_requirements_filtered_only_as_documented_by_publisher": true,
-      "expected_direct4_requirements_blob": "8a4e175ed5c4c2e18bf505f4ed9ac9d41de2a634",
-      "full_Main_proved_for_this_source": false,
-      "no5c_runtime_pass_transferred": true,
-      "test_only_SMTP_placeholders_and_native_local_cost_flag": true,
-      "OTP_STARTTLS_unchanged": true,
-      "historical_production_package_identity_claim": false,
-      "public_same_name_SDK_or_mixed_index": false,
-      "private_environment_and_support_reference_values_public": false,
-      "production_settings_changed": false
+      "current_source_sha": "66a1f7993e9bfa8f98018420977fb2879ad24f3d",
+      "actual_tested_Main_source_sha": "9792d09bc4656416f11b10f46a3c5dd36127f836",
+      "state": "Fresh9792 recipe and actual Main passed; exact Backend/Frontend/dependency bridge to66a independently proved",
+      "source_requirements_direct4_blob": "8a4e175ed5c4c2e18bf505f4ed9ac9d41de2a634",
+      "empty_venv_without_old142_copy_or_mount": true,
+      "manual_supplement": false,
+      "publisher_files_fully_reverified_without_refetch": true,
+      "pip_check_exit": 0,
+      "installed_distributions": 142,
+      "versions_match_successful_diagnostic": true,
+      "comparable_package_payload_differences": 0,
+      "documented_installation_metadata_differences": 8,
+      "Main_ready_status": 200,
+      "native_auth_CSRF_owner_approval_enrollment": true,
+      "default_disabled_verified": true,
+      "preview_sample": 6,
+      "accepted_synthetic_products": 35,
+      "qualified_baseline_snapshots": 1,
+      "no_previous_rank_deltas": true,
+      "actual_native_background_child_heartbeat_jobs": 19,
+      "local_cost_native_setting_verified_in_actual_web_child": true,
+      "source_records_before_after": 7818,
+      "installed_files_before_after": 18250,
+      "all_source_environment_bytes_unchanged_during_Main": true,
+      "Root_raw_evidence_files_hash_verified": 26,
+      "direct_Main_execution_on66a_claim": false,
+      "bridge_only_difference": "scripts/release_backend_requirements.lock; all other7817records and entire Backend/Frontend trees exact",
+      "backend_tree": "57a669c326f011f3662702217e6ac82a80a6920a",
+      "frontend_tree": "c54ade92da44ed238bc53aab6f38e57d7a8adbbe",
+      "native_OTP_STARTTLS_disabled": false,
+      "synthetic_SMTP_placeholders_only": true,
+      "SMTP_delivery_tested": false,
+      "literal_manifest_or_historical_production_identity_claim": false,
+      "original5c_failures_preserved": true,
+      "9792_readiness_failure_preserved": true,
+      "own_new_containers_or_UUID_databases_remaining": 0,
+      "browser_CLI_capture_claim": false,
+      "production_settings_or_shared_environment_changed": false
     },
     "target_interpreter_independent_integration": {
       "source_sha": "5c4bf065ee84c4b9d7e9d7858a8f5bb6e935e558",
@@ -417,7 +441,7 @@
       "raw_difference_count": 0,
       "tests_rerun_for_provenance_review": false
     },
-    "integration_delta_paths_from_comparison": 49,
+    "integration_delta_paths_from_comparison": 50,
     "inherited_intent_exact_and_history_empty": true,
     "worker_image_preparation": {
       "source_sha": "5c4bf065ee84c4b9d7e9d7858a8f5bb6e935e558",
@@ -476,8 +500,7 @@
     },
     "dependency_closure_checkpoint": "9792d09bc4656416f11b10f46a3c5dd36127f836",
     "comparison_all_other_base_paths_preserved": 7740,
-    "current_other_base_paths_preserved": 7739,
-    "approved_extra_base_change": "backend/requirements.txt only; four direct dependencies appended; no existing pin, SDK source, CI, guard or intent change",
+    "current_other_base_paths_preserved": 7738,
     "requirements_fix": {
       "source_sha": "9792d09bc4656416f11b10f46a3c5dd36127f836",
       "parent": "5c4bf065ee84c4b9d7e9d7858a8f5bb6e935e558",
@@ -492,6 +515,24 @@
       "approved_proposal_applied": true,
       "actual_source_files_changed_in_commit": 1,
       "previous_failures_waived": false
+    },
+    "reviewed_requirements_mirror_checkpoint": "66a1f7993e9bfa8f98018420977fb2879ad24f3d",
+    "approved_extra_base_changes": [
+      "backend/requirements.txt",
+      "scripts/release_backend_requirements.lock"
+    ],
+    "reviewed_lock_fix": {
+      "source_sha": "66a1f7993e9bfa8f98018420977fb2879ad24f3d",
+      "parent": "9792d09bc4656416f11b10f46a3c5dd36127f836",
+      "authorization": 8244673663,
+      "only_file": "scripts/release_backend_requirements.lock",
+      "added": 4,
+      "removed": 0,
+      "both_requirements_lines": 139,
+      "both_Git_blobs": "8a4e175ed5c4c2e18bf505f4ed9ac9d41de2a634",
+      "both_modes": "100644",
+      "guard_tests_CI_intent_changed": false,
+      "old_failure_recolored": false
     }
   },
   "platform_support_inquiry": {
@@ -568,11 +609,11 @@
     "limitation": "Final landed production base and fresh exact candidate/B checks remain required. Pending2692 SecurityGate52861113477 success is evidence for2692 only"
   },
   "new_candidate_artifact": {
-    "source_git_sha": "9792d09bc4656416f11b10f46a3c5dd36127f836",
+    "source_git_sha": "66a1f7993e9bfa8f98018420977fb2879ad24f3d",
     "source_base_git_sha": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
-    "readiness_run": 52903563946,
-    "state": "fresh candidate pending;5c artifact18300675426 explicitly historical and never promoted",
-    "B_created": false
+    "readiness_run": 52904853535,
+    "state": "Fresh66a candidate pending;5c andfailed9792 candidates historical only; noB",
+    "final_A_accepted": false
   },
   "comparison_MZ2_failure": {
     "run": 52877988117,
@@ -606,21 +647,21 @@
     "accounting_owner_informed": true
   },
   "current_full_source_workflows": {
-    "source_sha": "9792d09bc4656416f11b10f46a3c5dd36127f836",
+    "source_sha": "66a1f7993e9bfa8f98018420977fb2879ad24f3d",
     "total": 39,
-    "success": 21,
-    "in_progress": 18,
+    "success": 30,
+    "in_progress": 9,
     "failure": 0,
     "special": {
-      "observatory": 52903563920,
-      "readiness": 52903563946,
-      "MZ2": 52903563882,
-      "security": 52903563999,
-      "operational": 52903563923
+      "MZ2 Accounting Module": 52904853554,
+      "Operational Balance Web": 52904853557,
+      "Competitor observatory phases 1 and 2": 52904853881,
+      "Mezan Release Readiness": 52904853535,
+      "Security Gate": 52904853577
     },
     "complete_CI": false,
     "complete_acceptance": false,
-    "previous_head_results_reused": false
+    "older_head_results_reused": false
   },
   "private_test_resource_cleanup": {
     "financial_UUID_databases_absent": true,
@@ -628,13 +669,14 @@
     "financial_Mongo8_containers_removed": 2,
     "financial_SSH_tunnel_closed": true,
     "existing_services_touched": false,
-    "compatibility_Mongo7": "Exclusively assigned back to frontend for approved fresh9792 recipe/Main test; no other active test owner",
+    "compatibility_Mongo7": "Root-owned, running with no non-system databases; frontend window explicitly released after9792; no further active app/worker tests",
     "new_HTTPS_worker_image": "Corrected raw-Git image built and read back; temporary builder and QA containers stopped/removed; no live identity or activation",
-    "current_second_environment": "5c trials completed and cleaned;9792 empty-environment verification in progress",
+    "current_second_environment": "No manual supplement on9792; cold install and functional test completed and cleaned",
     "primary_and_supplement_containers_removed": 5,
     "original_CLI_containers_removed": 4,
     "all_own_UUID_databases_remaining": 0,
-    "conditional_full_Main_window_released": true
+    "conditional_full_Main_window_released": true,
+    "fresh9792_builder_and_Main_removed": 2
   },
   "future_financial_preflight_2695": {
     "kind": "private temporary index hypothetical model only",
@@ -881,16 +923,39 @@
   ],
   "fresh_verification": [
     {
-      "scope": "9792 source patch",
-      "result": "one file+4/-0, sole parent5c, expected blob8a4e175..., clean pushed head and intent history unchanged"
+      "scope": "66a source mirror fix",
+      "result": "one file+4/-0;139line manifests byte/mode equal8a; entire application/dependency bridge to tested9792"
     },
     {
-      "scope": "9792 CI",
-      "result": "fresh39 started; see current counts, no old success transferred"
+      "scope": "66a original Readiness backend preflight",
+      "result": "163PASS/zero skips on original job; Git and noGit contracts retained"
     },
     {
-      "scope": "9792 clean documented recipe/Main",
-      "result": "started from empty target environment; no manual supplement; result pending"
+      "scope": "9792 actual clean source recipe/Main",
+      "result": "empty venv,142/pipcheck0, ready200 and full native observatory functional proof; actualSHAkept9792"
+    },
+    {
+      "scope": "66a whole workflows",
+      "result": "stillrunning; nooldresulttransfer"
     }
-  ]
+  ],
+  "historical_9792_CI": {
+    "source_sha": "9792d09bc4656416f11b10f46a3c5dd36127f836",
+    "final_workflows": {
+      "total": 39,
+      "success": 35,
+      "failure": 1,
+      "cancelled": 3
+    },
+    "readiness": {
+      "run": 52903563946,
+      "job": 163783869147,
+      "tests": 163,
+      "passed": 162,
+      "errors": 1,
+      "cause": "Reviewed requirements mirror differs from runtime requirements; original failure retained without rerun"
+    },
+    "cancelled": "Existing workflow concurrency after approved new source push; no manual cancellation by this task",
+    "old_candidate_qualification": false
+  }
 }
