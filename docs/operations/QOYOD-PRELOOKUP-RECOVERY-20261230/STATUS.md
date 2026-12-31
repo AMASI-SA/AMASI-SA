@@ -1,6 +1,31 @@
 # Qoyod prelookup recovery — operational handoff
 
-## CURRENT2692 own PREPARED lease ACTIVE; publish next; no financial writes
+## CURRENT2692 Publishing registered; own lease ACTIVE; no financial writes
+
+Original prepublish1 PASSED exit0 at01:37:19.096343UTC. Clicking Republish only
+opened a Free republishes popover with final Publish changes. Original fresh
+prepublish2 PASSED exit0 at01:45:01.061477UTC with exact M/A/RG, then Root clicked
+that final Publish changes once. UI subsequently showed a NEW Deployment Started,
+Publishing, Building your website, elapsed2m8s and disabled Publishing button.
+The deployment attempt is registered, not an unconfirmed click; do not repeat it.
+No newer finished/success proof or original deployed verify exists yet.
+
+M6f37b4b3328ced92c1c1654beacb3f3694894d15 / Ac3db67b1939a184a15f46f97b6ef35de9d3a137b /
+RG rg5-0022186892a7d15d0baca2435a7dd618a4e36b09bfa07380d27d02ae6e460ed6
+remain the owned prepared lease, actor qoyod-prepaid-2692-root. Audit
+/app/.release-preserved/QOYOD-2692-PUBLISH-brkrj81y holds prepublish1/2 original
+JSON/stderr/state separately; original prepublish2 PID94841. Do not abort/clear
+or publish again while this attempt is running. Keep other publication windows
+behind this one. No Root financial write/new receipt beyond prior10 pairs.
+
+Live workflow is Chrome3 tab766764027, project salla-analytics, Manage; Code
+tab766763866 owns Terminal2 only. No manual takeover is pending. Continue via
+the existing browser/terminal connection, not Windows screen input. Observe
+newer Deployment finished and original success log, then run guard-action.py
+verify verify1 once with no parent timeout (its original command probes3), and
+require exact success plus original inactive status before any paid sending.
+
+## PRIOR2692 prepared lease before registered publish
 
 Original configured App build attempt2 PASSED exit0 at01:07:24.530761UTC after
 preserving the two old untracked bytecode files outside Backend, unchanged by
