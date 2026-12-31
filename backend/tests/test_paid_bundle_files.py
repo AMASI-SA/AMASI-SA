@@ -586,3 +586,153 @@ class PaidBundle(unittest.IsolatedAsyncioTestCase):
             user_id="owner", product_key="product:root", preparation_route="supplier_file"))
         await self.check_review()
         await self.assert_no_reservations()
+
+
+    async def test_aborted_transient_commit_retries_paid_bundle_stock_once(self):
+        from motor.motor_asyncio import AsyncIOMotorClientSession
+        from pymongo.errors import OperationFailure
+        from accounting_ledger_v2 import (
+            GROUPS_COLLECTION, GENERAL_LEDGER_COLLECTION, AUDIT_COLLECTION, SEQUENCES_COLLECTION,
+        )
+        import preparation_piece_operations as pieces
+
+        # Reuse the real two-child-hold paid bundle and its separate internal card.
+        await self.legacy()
+        await self.with_box()
+        await paid.PaidIntake.add_card(self, INTERNAL)
+        self.assertTrue(self.db.name.startswith("g47_integration_"))
+        finance = (
+            "general_ledger", GROUPS_COLLECTION, GENERAL_LEDGER_COLLECTION,
+            AUDIT_COLLECTION, SEQUENCES_COLLECTION, "liabilities", "mz2_recognition_events",
+            "purchase_invoices", "mz2_opening_balance_drafts", "mezan_inventory_cost_events_v1",
+            "mz2_inventory_cost_states", "mz2_purchase_receiving_operations",
+        )
+        before_finance = {
+            name: await self.db[name].find({}).sort("_id", 1).to_list(None) for name in finance
+        }
+        owner_before = await self.db.mz2_atomic_owners.find_one({"_id": "owner"})
+        occupancy_before = (await self.db[f.LOCATIONS].find_one({"id": "loc"}))["occupancy"]
+        event_query = {**self.selector, "event_type": "instant_order_auto_routed"}
+        self.assertEqual(await self.db[f.INVENTORY_RESERVATIONS].count_documents(self.selector), 0)
+        self.assertEqual(await self.db[f.WORKFLOWS].count_documents(self.selector), 0)
+        self.assertEqual(await self.db[f.EVENTS].count_documents(event_query), 0)
+        original_commit = AsyncIOMotorClientSession.commit_transaction
+        target_session = None
+        target_commits = 0
+        successful_target_commits = 0
+        task_witnesses = []
+
+        async def commit(session):
+            nonlocal target_session, target_commits, successful_target_commits
+            # Registration/other transactions retain their original native commit.
+            if target_session is not None and session is not target_session:
+                return await original_commit(session)
+            workflow = await self.db[f.WORKFLOWS].find_one(self.selector, session=session)
+            if target_session is None and (not workflow or workflow.get("stage") != "ready_to_ship"
+                                           or workflow.get("stock_route") != "full"):
+                return await original_commit(session)
+            target_session = session
+            target_commits += 1
+            self.assertIs(session.client, self.mongo)
+            self.assertTrue(session.in_transaction)
+            self.assertEqual((workflow["stage"], workflow["stock_route"]), ("ready_to_ship", "full"))
+            self.assertTrue(workflow["paid_stock_intake"])
+            holds = await self.db[f.INVENTORY_RESERVATIONS].find(
+                self.selector, session=session).to_list(3)
+            self.assertEqual(len(holds), 2)
+            self.assertTrue(all(row["status"] == "active" for row in holds))
+            self.assertCountEqual([row["product_id"] for row in holds], ["necklace", "bracelet"])
+            self.assertEqual([row["quantity"] for row in holds], [1, 1])
+            hold_ids = [row["id"] for row in holds]
+            self.assertEqual(len(set(hold_ids)), 2)
+            self.assertCountEqual(workflow["fulfillment_decision"]["inventory_reservation_ids"], hold_ids)
+            task_ids = [piece_id for item in workflow["items"]
+                        for piece_id in item.get("direct_assembly_piece_ids", [])]
+            self.assertEqual(len(task_ids), 2)
+            self.assertEqual(len(set(task_ids)), 2)
+            task_witnesses.append(sorted(task_ids))
+            self.assertEqual(await self.db[f.EVENTS].count_documents(event_query, session=session), 1)
+            if target_commits == 1:
+                # Prove these rows are uncommitted, then abort the real server transaction.
+                self.assertEqual(await self.db[f.INVENTORY_RESERVATIONS].count_documents(self.selector), 0)
+                outside_workflow_before_abort = await self.db[f.WORKFLOWS].find_one(self.selector)
+                outside_owner_before_abort = await self.db.mz2_atomic_owners.find_one({"_id": "owner"})
+                self.assertNotEqual((outside_workflow_before_abort or {}).get("stage"), "ready_to_ship")
+                self.assertEqual(await self.db[f.EVENTS].count_documents(event_query), 0)
+                await session.abort_transaction()
+                self.assertFalse(session.in_transaction)
+                self.assertEqual(await self.db[f.WORKFLOWS].find_one(self.selector),
+                                 outside_workflow_before_abort)
+                self.assertEqual(await self.db.mz2_atomic_owners.find_one({"_id": "owner"}),
+                                 outside_owner_before_abort)
+                self.assertEqual(await self.db[f.INVENTORY_RESERVATIONS].count_documents(self.selector), 0)
+                self.assertEqual(await self.db[f.EVENTS].count_documents(event_query), 0)
+                raise OperationFailure("synthetic aborted paid bundle commit conflict", 112,
+                    {"errorLabels": ["TransientTransactionError"]})
+            result = await original_commit(session)
+            successful_target_commits += 1
+            return result
+
+        with patch.object(AsyncIOMotorClientSession, "commit_transaction", commit):
+            workflow = await self.check_waiting(2)
+        # These are targeted commit boundaries, not counts of driver callback invocations.
+        self.assertEqual(target_commits, 2)
+        self.assertEqual(successful_target_commits, 1)
+        self.assertEqual(task_witnesses[0], task_witnesses[1])
+        self.assertEqual(await self.db[f.WORKFLOWS].count_documents(self.selector), 1)
+        holds = await self.db[f.INVENTORY_RESERVATIONS].find(self.selector).to_list(3)
+        self.assertEqual(len(holds), 2)
+        self.assertTrue(all(row["status"] == "active" for row in holds))
+        self.assertCountEqual([row["product_id"] for row in holds], ["necklace", "bracelet"])
+        self.assertEqual([row["quantity"] for row in holds], [1, 1])
+        self.assertCountEqual(workflow["fulfillment_decision"]["inventory_reservation_ids"],
+                              [row["id"] for row in holds])
+        self.assertEqual(len({row["id"] for row in holds}), 2)
+        self.assertEqual(await self.db[f.EVENTS].count_documents(event_query), 1)
+        tasks = pieces._workflow_assembly_pieces(workflow, order_number="paid-test")
+        self.assertEqual(len(tasks), 2)
+        self.assertCountEqual([row["piece_id"] for row in tasks], task_witnesses[-1])
+        self.assertTrue(all(row["assembly_status"] == "pending" for row in tasks))
+        # These are the existing workflow's virtual tasks, not supplier/physical piece rows.
+        self.assertEqual(await self.db[pieces.PIECES].count_documents(self.selector), 0)
+        self.assertEqual((await self.db[f.LOCATIONS].find_one({"id": "loc"}))["occupancy"], occupancy_before)
+        await self.assert_queue("full")
+        # One public webhook replay after native success must retain the committed set.
+        committed_hold_ids = sorted(row["id"] for row in holds)
+        committed_events = await self.db[f.EVENTS].find(event_query).to_list(2)
+        self.assertEqual(len(committed_events), 1)
+        replay_envelope = await self.webhook(self.payload, "order.updated")
+        self.assertIs(replay_envelope.get("synced"), True, str(replay_envelope)[:700])
+        replay = replay_envelope["auto_fulfillment"]
+        self.assertFalse(replay.get("retry_required"), str(replay)[:700])
+        self.assertNotIn("error_code", replay, str(replay)[:700])
+        self.assertIsNot(replay.get("accepted"), False, str(replay)[:700])
+        self.assertEqual(replay.get("reason"), "workflow_locked", str(replay)[:700])
+        self.assertFalse(replay.get("promoted"), str(replay)[:700])
+        replay_workflow = await self.db[f.WORKFLOWS].find_one(self.selector)
+        self.assertEqual(replay_workflow, workflow)
+        self.assertEqual(await self.db[f.WORKFLOWS].count_documents(self.selector), 1)
+        replay_holds = await self.db[f.INVENTORY_RESERVATIONS].find(self.selector).to_list(3)
+        self.assertEqual(len(replay_holds), 2)
+        self.assertEqual(sorted(row["id"] for row in replay_holds), committed_hold_ids)
+        self.assertTrue(all(row["status"] == "active" for row in replay_holds))
+        self.assertCountEqual([row["product_id"] for row in replay_holds], ["necklace", "bracelet"])
+        self.assertEqual([row["quantity"] for row in replay_holds], [1, 1])
+        self.assertCountEqual(replay_workflow["fulfillment_decision"]["inventory_reservation_ids"],
+                              committed_hold_ids)
+        replay_events = await self.db[f.EVENTS].find(event_query).to_list(2)
+        self.assertEqual(len(replay_events), 1)
+        self.assertEqual([row["id"] for row in replay_events], [row["id"] for row in committed_events])
+        replay_tasks = pieces._workflow_assembly_pieces(replay_workflow, order_number="paid-test")
+        self.assertEqual(len(replay_tasks), 2)
+        self.assertCountEqual([row["piece_id"] for row in replay_tasks], task_witnesses[-1])
+        self.assertTrue(all(row["assembly_status"] == "pending" for row in replay_tasks))
+        self.assertEqual(await self.db[pieces.PIECES].count_documents(self.selector), 0)
+        self.assertEqual((await self.db[f.LOCATIONS].find_one({"id": "loc"}))["occupancy"], occupancy_before)
+        await self.assert_queue("full")
+        for name in finance:
+            self.assertEqual(await self.db[name].find({}).sort("_id", 1).to_list(None),
+                             before_finance[name], name)
+        owner_after = await self.db.mz2_atomic_owners.find_one({"_id": "owner"})
+        self.assertEqual({key: value for key, value in owner_after.items() if key != "revision"},
+                         {key: value for key, value in owner_before.items() if key != "revision"})

@@ -13,10 +13,11 @@ from pymongo import ReadPreference
 from pymongo.read_concern import ReadConcern
 from pymongo.write_concern import WriteConcern
 from pymongo.errors import DuplicateKeyError, OperationFailure
-
-
-_TRANSACTION_ATTEMPTS = 3
-_TRANSACTION_RETRY_ADMISSION_SECONDS = 120
+from mongo_transaction_retry import (
+    TRANSACTION_ATTEMPTS as _TRANSACTION_ATTEMPTS,
+    TRANSACTION_RETRY_ADMISSION_SECONDS as _TRANSACTION_RETRY_ADMISSION_SECONDS,
+    retry_transaction_call,
+)
 
 
 class SessionCollection:
@@ -140,24 +141,12 @@ async def _owner_transaction(db, owner, callback, *, control=False):
                 if len(rows) < 2 or debit <= 0 or debit != credit or any(r["status"] != "posted" for r in rows):
                     raise HTTPException(409, "atomic_journal_unbalanced")
             return result
-        retry_deadline = monotonic() + _TRANSACTION_RETRY_ADMISSION_SECONDS
-        for attempt in range(_TRANSACTION_ATTEMPTS):
-            try:
-                return await session.with_transaction(
-                    commit_work, read_concern=ReadConcern("snapshot"),
-                    write_concern=WriteConcern("majority", j=True),
-                    read_preference=ReadPreference.PRIMARY,
-                )
-            except OperationFailure as exc:
-                # Motor can commit from its transaction-context exit, outside
-                # its callback retry handler. Only a labelled aborted server
-                # transaction may replay the work; an unknown commit must not.
-                # Each attempt reacquires the owner lock and all fresh guards.
-                # This bounds retry admission, not an in-flight driver's time.
-                if (
-                    not exc.has_error_label("TransientTransactionError")
-                    or exc.has_error_label("UnknownTransactionCommitResult")
-                    or attempt + 1 >= _TRANSACTION_ATTEMPTS
-                    or monotonic() >= retry_deadline
-                ):
-                    raise
+        return await retry_transaction_call(
+            lambda: session.with_transaction(
+                commit_work, read_concern=ReadConcern("snapshot"),
+                write_concern=WriteConcern("majority", j=True),
+                read_preference=ReadPreference.PRIMARY,
+            ),
+            clock=monotonic, attempts=_TRANSACTION_ATTEMPTS,
+            admission_seconds=_TRANSACTION_RETRY_ADMISSION_SECONDS,
+        )
