@@ -1,5 +1,28 @@
 # Qoyod prelookup recovery — operational handoff
 
+## CURRENT individual UI actions12all blocked; no new queue/provider write
+
+Owner explicitly requested manual one-by-one processing, with previous no-duplicate
+and no-coordination constraints. Refreshed paid-only UI:3ordinary rows and9separate
+initial-refresh rows. Exercised each of those12original UI actions individually,
+waiting for and reading each result before the next. NO bulk action.
+
+9initial-refresh actions all stopped before scheduling with
+prepaid_existing_hold_blocked, individually confirmed on each saved UI result.
+3paid-only ordinary actions returned manual_job_scope_mismatch. Read each original
+owner-scoped job by its exact identifier: existing operation send/statusneeds_review,
+Salla-refresh error, immutable created/finished timestamps Nov17/22. No job rearmed
+or changed operation; no invoice/payment created. These are12available UI actions,
+NOT all318held candidates physically attempted or sent.
+
+Live source/RG still exact2701; completed original verify3 not repeated. Code
+connection unavailable after legitimate existing reconnect/reload/Wake; no native
+command/source/lease change executed. Only read-only previews and unchanged existing
+job returns occurred. Private12-row JSON/CSV saved with exact per-order disposition
+at20:20:52UTC. No new jobs queued/provider invoices/provider payments, no other-chat
+contact. Goal remains BLOCKED by original holds, not completed. Do not use generic
+sender/operation substitution or clear unknown job/lock state to force recovery.
+
 ## CURRENT paid-send goal BLOCKED by admission; scans/audit complete,0new sends
 
 Final native backlog read19:47:01UTC is untruncated:605total,287COD,318nonCOD-method
