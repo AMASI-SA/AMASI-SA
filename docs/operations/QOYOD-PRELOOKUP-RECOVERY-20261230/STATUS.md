@@ -1,5 +1,33 @@
 # Qoyod prelookup recovery — operational handoff
 
+## CURRENT post2701 paid-send continuation; no new send yet, fresh scan running
+
+Owner explicitly requested all remaining paid orders without duplicates/minimum
+credits and no cross-thread coordination. Fresh original status19:08UTC exit0
+inactive; AppM0e42 and trackedclean. Existing original verify3 is retained, not rerun.
+Current cycle idle/complete (last18:39:25UTC, next20:39:25UTC). Reference-job scope
+318rows/283succeeded/35needs_review, no active states; scope not all manual jobs.
+
+Read full untruncated unsent632rows, including288COD; do not call them all paid.
+Of25ordinary UI paid rows:5already succeeded were explicitly excluded,16need
+receipt review,1definite preflight refusal,3Salla-refresh needs_review. Audited
+9initial-refresh previews ALL eligiblefalse/prepaid_existing_hold_blocked;
+all9have no manual job. Do not submit them through a generic path. Source2701
+qualification never guaranteed these actual candidates would be admissible.
+Native interruption preview:0admitted/262, with183running locks,51not-proven
+prewrite,26attempts not proven unstarted,2missing/changed. No locks cleared.
+The30reference UI candidates already have needs_review jobs; no requeue.
+One current existing auto lock independently has succeeded/invoice/payment,
+while its manual job still needs receipt review. Stale backlog is not no-invoice proof.
+
+Executed native invoice-review update (read/local mirror only), then explicit
+fresh full-scan refresh. UI now running and retains old03:27UTC last-success
+snapshot until complete. No new send, invoice, payment or other financial write;
+no provider outcomes replayed. Private detailed observation record preserved.
+Next: wait fresh scan, inspect provider/current mirror exact refs and outcomes,
+use only original safe reconciliation/individual sender after eligibility.
+No other-conversation contact, coordination, source change or publication.
+
 ## CURRENT2701 published and original verification PASSED3; own lease closed
 
 Native version2826a2f completed with explicit new Deployment successful toast,
