@@ -561,6 +561,76 @@ async def reject_result(worker, task, result=None, *, allow_invalid_evidence=Fal
     return receipt
 
 
+@pytest.mark.asyncio
+@pytest.mark.parametrize('slash', ['', '/'])
+async def test_actual_https_category_alias_lifecycle_and_same_round_historical_proof(https_cluster, slash):
+    h = https_cluster
+    first_url = f'https://shop.example/category/one{slash}?sort=bestSell'
+    alternate = f'https://shop.example/category/one{"" if slash else "/"}?sort=bestSell'
+    config = worker_config()
+    config['profiles'][0]['list_paths'].append('/category/[A-Za-z0-9]+/?')
+    config['profiles'][0]['sources'] = [{'url': first_url, 'scope': 'Synthetic category', 'sort': 'best_selling'}]
+
+    def category_result(url, *, preview=False, count=35):
+        result = capture(category=True, count=count)
+        result.update(url=url, profile_id='fixture', scope='Synthetic category', scope_kind='category',
+                      source_values=['101'], sort='best_selling', suggested_sources=[])
+        if preview:
+            result['sample'] = result.pop('products')[:6]
+            result['evidence']['observation_facts']['end_reason'] = 'preview_only'
+        return result
+
+    async with h.browser() as browser:
+        await h.approve(browser, config=config)
+        worker, _ = await h.worker(browser, config=config)
+
+        async def native_preview_action(method, path, requested, actual):
+            waiter = asyncio.create_task(browser.request(method, BASE + path,
+                headers=h.native(key=uuid4().hex), json={'url': requested}))
+            h.requests.append(waiter)
+            task = await h.claim(worker, 'preview')
+            assert task['url'] == requested
+            assert (await worker.submit(task, result=category_result(actual, preview=True)))['status'] == 'accepted'
+            response = await asyncio.wait_for(waiter, 10)
+            assert response.status_code in {200, 201}, response.text
+            return response.json()
+
+        preview = await native_preview_action('POST', '/sources/preview', first_url, alternate)
+        assert preview['url'] == first_url and preview['evidence']['document_url'] == alternate
+        source = await native_preview_action('POST', '/sources', first_url, alternate)
+        first = await h.queue(browser, source)
+        task = await h.claim(worker, 'collection')
+        assert (await worker.submit(task, result=category_result(alternate)))['status'] == 'accepted'
+        initial = await h.db[RUNS].find_one({'_id': first['id']})
+        assert 'evidence' not in initial  # Exercise the already-persisted old shape.
+
+        updated = await native_preview_action('PATCH', f'/sources/{source["id"]}', alternate, first_url)
+        duplicate = await native_preview_action('POST', '/sources', alternate, first_url)
+        for value in (updated, duplicate):
+            assert (value['id'], value['url'], value['definition_key']) == (source['id'], first_url, source['definition_key'])
+        assert await h.db[SOURCES].count_documents({'user_id': 'owner-a'}) == 1
+        second = await h.queue(browser, source)
+        task = await h.claim(worker, 'collection')
+        assert task['source']['url'] == first_url
+        assert (await worker.submit(task, result=category_result(alternate, count=45)))['status'] == 'accepted'
+        report = await browser.get(BASE + '/report', headers=h.native(), params={'source_id': source['id']})
+        assert report.status_code == 200 and report.json()['comparison']['baseline_only'] is False
+
+        async def own_round():
+            response = await browser.get(BASE + '/runs', headers=h.native())
+            assert response.status_code == 200
+            return next(row for row in response.json()['runs'] if row['id'] == second['id'])
+
+        assert (await own_round())['evidence']['batches'] == 3
+        # Model an imported-content duplicate pointer in this disposable fixture.
+        # Its three-page own observation must not borrow the older two-page proof.
+        await h.db[RUNS].update_one({'_id': second['id']}, {'$set': {
+            'duplicate_observation': True, 'snapshot_id': initial['snapshot_id']}})
+        assert (await own_round())['evidence']['batches'] == 3
+        await h.db[SNAPSHOTS].delete_many({'run_id': second['id'], 'user_id': 'owner-a'})
+        assert 'evidence' not in await own_round()
+
+
 async def assert_unpublished(h, source):
     assert await h.db[SNAPSHOTS].count_documents({"user_id": "owner-a", "qualified": True}) == 0
     row = await h.db[SOURCES].find_one({"_id": source["id"]})
