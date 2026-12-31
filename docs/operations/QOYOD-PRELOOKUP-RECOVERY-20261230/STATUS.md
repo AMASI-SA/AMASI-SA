@@ -1,5 +1,24 @@
 # Qoyod prelookup recovery — operational handoff
 
+## CURRENT2701 new explicit UI success; original verification running
+
+Same single publish attempt advanced Packaging -> Building -> Publishing to cloud.
+After one portal refresh yielded an empty page, restored the same project through
+its existing Salla Analytics card, without publishing again. New version2826a2f
+shown; new Deployment finished Dec31 09:36PM Riyadh. Crucially actual rendered DOM
+also explicitly showed NEW toast `Deployment successful` at18:36:19.967UTC;
+not completion inferred from the publish number/finished event alone. Toast expired
+by18:36:36 reread. This record quotes observed wording, not a literal Succeeded label.
+
+Original unmodified guard verify launched ONCE as verify2701, PID76867,
+18:36:43.455967UTC. Latest read still running, original output0B and stderr empty;
+no result or completion claim yet. Local JSON-read diagnostic against pending empty
+stdout failed harmlessly; it did not rerun the guard. Verification performs all
+canonical/cache-busted public files for each of3observations, not only health.
+Do not kill, repeat, abort the lease or start financial writes while result unknown.
+Next: read original verify state/result, confirm3 and status inactive, preserve
+complete native audit archive privately. No coordination with other conversations.
+
 ## CURRENT2701 native publication submitted once; completion pending
 
 Attempt2 failed ENOSPC during original install after ff-only source update;
