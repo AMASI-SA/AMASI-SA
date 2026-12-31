@@ -1,6 +1,47 @@
 # Qoyod prelookup recovery — operational handoff
 
-## CURRENT Root total15; first reference3 need record review,27 unattempted
+## CURRENT37 distinct receipts verified:15 Root NEW +22 existing;2 reviews prepared
+
+Original authenticated Production GET reads work in the existing Chrome session
+without extracting any cookie/token. The exact Root job anchor matches its
+invoice/payment pair and native slot derivation matches the known prior job.
+Do not use the App-config DB as Production: helper2 found both fresh anchors
+unmatched and stopped without additional dataset reads;328B original report
+SHA2560ff2be75baf7e6313f268d3d7ff9e68c4f9b71344e48aa8d10e6b1ab548ba971.
+No guessed DB/credential export/config change followed. No new API access scope.
+
+Live original status reads prove22 ADDITIONAL existing succeeded locks with
+positive invoice AND payment IDs: old5 amount rows,16 receipt-unconfirmed batch
+rows,and the bank preflight-refused row which completed independently afterward.
+These are not new Root sends. Root NEW credit remains15;37 distinct orders now
+have positive pair evidence. Native job states/holds are preserved, not edited.
+Private NATIVE-PRODUCTION-EXISTING-22-RECEIPTS-20261231.json and worksheet retain
+exact IDs and unchanged native timestamps; no sensitive actor/claim token saved.
+The bank row needs no further send/diagnosis. The old3 generic jobs are genuine
+Nov17/22 needs_review/salla_status_refresh_failed, with no main send lock. Do not
+force them. First reference3 readbacks are old Dec22/26 review_reference jobs,
+needs_review/manual_job_interrupted or reference_review_required; no new success.
+The other27 lookup candidates still require individual audit; do not infer that
+all30 are admissible or all blocked from the first3.
+
+Separate original READ-ONLY interruption preview selected exactly2 additional
+orders; both lock phases are lookup, no receipt IDs. Plan is prepared in owned
+Mezan tab766764072, exact confirm button 'تأكيد جدولة فحص 2 طلبًا وإرسال المؤهل فقط'.
+Final confirmation NOT pressed at checkpoint. Next: fresh original statusinactive,
+submit this exact native plan ONCE, then observe both owner-scoped original jobs
+through the same authenticated GET connection. No generic resend or cleared keys.
+Job IDs and exact order numbers are private in NATIVE-PAID-JOB-IDS-20261231.json.
+Keep publication handoff pending while those jobs can run; no Root lease exists.
+
+Coordination: auto status is working; last cycle04:13UTC, next06:13UTC(09:13Riyadh).
+The displayed25ready/598quarantined/15016existing are cached cycle summaries, not
+current paid-unsent totals. No cycle/monitor was stopped or newly triggered.
+Next safe handoff point is after the2 review jobs become terminal and an original
+inactive status is recorded. No firm ETA until their actual accepted state; a
+window estimate is not permission to publish. Root read-only audits can continue
+independently, but no explicit handoff has yet been issued.
+
+## PRIOR Root total15; first reference3 need record review,27 unattempted
 
 The exact first reference3 final confirmation was pressed ONCE. Native UI now
 says all3 require record review before another action; it exposed no positive
