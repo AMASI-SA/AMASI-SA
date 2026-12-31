@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "SOURCE_BB9_ACCEPTED_REVIEWED_BA81_PUSHED_FIRST_B_CI_AND_HOST_PROOFS_RUNNING",
+  "status": "BA81_FIRST_CI_ACCEPTED_NATIVE_CODE_REHEARSAL_PREPARED_NOT_RUN_HOST_PEER_REVIEW_CLOSING",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
@@ -100,7 +100,7 @@
       ]
     },
     "release": {
-      "state": "SOURCE_BB9_ACCEPTED_REVIEWED_BA81_PUSHED_FIRST_B_CI_AND_HOST_PROOFS_RUNNING",
+      "state": "BA81_FIRST_CI_ACCEPTED_NATIVE_CODE_REHEARSAL_PREPARED_NOT_RUN_HOST_PEER_REVIEW_CLOSING",
       "open": [
         "Financial2660 original first CI running; priority G47 success reported, full original acceptance pending. Shared production window awaits official2657 inactive then2659/Qoyod handoff; no new financial publication authorization.",
         "Future separate R2/R4/R6 recipe02 held for explicit R6 optimize refusal; all six functional candidates remain frozen. Source/SDK/native NOT_RUN for that future subject.",
@@ -143,7 +143,7 @@
     "Current2662 publishing under paid-ready-2662; wait original explicitSucceeded/verify3/inactive and Nabil native assignment/Qoyod handoff before Root Host window.",
     "23 inventory values remain financially_pending and actual budget/financial completeness unproved. Preserve R246 and independent Meta fixes; no estimate-to-cost promotion or ad/worker activation."
   ],
-  "next_safe_action": "Collect and review the first actual26 B workflows, preserving the TikTok skipped condition and all original outcomes. Independently rederive current raw Host20.20.2/24.19.0 generated/package/route proofs before release readiness. Complete actual isolated Code rehearsal on separate /tmp only after another fresh inactive original status; no /app materialization, lease or production merge without applicable conditions and no publish without exact B approval. Refresh actual Main/C03 before Full40 activation.",
+  "next_safe_action": "Close independent current Host producer/package review. Root may then authorize one reviewed driver02 isolated /tmp Code attempt after fresh original inactive status and technical review; preserve originals and every failure without retries/normalization, export originals to private D, rederive current generated identity/package tuple. No /app checkout/update/lease/merge/publish now; later exact B approval and fresh Main/original publish gates remain mandatory.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2607",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "98d7bfc2f300619d0a0b743f4ac3f769f0694ae5",
@@ -306,7 +306,7 @@
     "v5_release_readiness": "BLOCKED WIP lineage contains inherited intent merge; final source A requires a clean reviewed lineage from current production with task delta excluding inherited intent",
     "dashboard_runtime_gate": "FAILURE historical JSON metadata mismatch; baseline under independent verification; no golden update or gate waiver"
   },
-  "current_checkpoint": "SOURCE_BB9_ACCEPTED_REVIEWED_BA81_PUSHED_FIRST_B_CI_AND_HOST_PROOFS_RUNNING",
+  "current_checkpoint": "BA81_FIRST_CI_ACCEPTED_NATIVE_CODE_REHEARSAL_PREPARED_NOT_RUN_HOST_PEER_REVIEW_CLOSING",
   "production_git_update_observed": {
     "head": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
     "preserve_changes": [
@@ -9812,7 +9812,7 @@
     "independent_actual_peer_sha256": "e5f1f668b234df63dc1a51c0ac58fe6938c0cde99ab20f34fe35e09be3040ff7",
     "actual_acceptance": "CURRENT-B3B593-RELEASE/MAIN-STAGING/COLD-RELOCATION-INPUTS/RELOCATION-ACTUAL-ACCEPTANCE-01.json"
   },
-  "state": "SOURCE_BB9_ACCEPTED_REVIEWED_BA81_PUSHED_FIRST_B_CI_AND_HOST_PROOFS_RUNNING",
+  "state": "BA81_FIRST_CI_ACCEPTED_NATIVE_CODE_REHEARSAL_PREPARED_NOT_RUN_HOST_PEER_REVIEW_CLOSING",
   "current_production_baseline": {
     "observed_Git_head": "3af65660a1fa9bc661d9b30ac461675c730c4de5",
     "financial_source_base": "8657995ec31d4a88ffa5ecc6c1547c5a2611be5d",
@@ -9841,7 +9841,7 @@
     "inherited_Main_intent_describes_A": false,
     "old_Draft2664_preserved": true
   },
-  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-70.json",
+  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-71.json",
   "pinned_J6_static_input_acceptance": "FINANCIAL-RECONCILIATION/J6-INPUT-ACCEPTANCE-01.json",
   "historical_current_checkpoint_before_f166_success": "QUALIFIED_CURRENT_B_NATIVE_REHEARSAL_ACCEPTED_OWNER_PUBLICATION_APPROVAL_PENDING",
   "current_followups_source": {
@@ -10309,7 +10309,15 @@
     "B_ordinary_pushed": true,
     "current_PR_changed_paths": 22,
     "current_PR_commits": 2,
-    "first_B_CI": "RUNNING_ORIGINAL_COLLECTION_NOT_ACCEPTED"
+    "first_B_CI": "ALL_FIRST26_TERMINAL_ACCEPTED_25SUCCESS_1EXPECTED_TIKTOK_SKIP",
+    "first_B_jobs": {
+      "success": 51,
+      "skipped": 6
+    },
+    "first_B_checks": {
+      "success": 52,
+      "skipped": 6
+    }
   },
   "next_native_Google_WIP": {
     "comparison_A": "88ea6d54a2b1596f84823145027c92ca2d1f6043",
@@ -10392,7 +10400,16 @@
     "C01_C02_Golden_unchanged": true,
     "C03_final_Source_base_tests": null,
     "feature_source_or_CI_profile_activated": false,
-    "final_actual_Main_and_new_B_intent_binding": "Still required. Existing Full40 model is over SourceA BB9 with inherited intent6db; it is not a final composition over the new B intent0b2. No results/identity transfer."
+    "final_actual_Main_and_new_B_intent_binding": "Still required. Existing Full40 model is over SourceA BB9 with inherited intent6db; it is not a final composition over the new B intent0b2. No results/identity transfer.",
+    "fresh_stream_metadata": {
+      "profit_head": "5c2ec7fd7918ed730e5cb944c79fbedfce56f9ee",
+      "campaign_PR": 2679,
+      "campaign_head": "c288da91fe167846db4ed5813863cb401840fc72",
+      "campaign_draft_unmerged": true,
+      "Main": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
+      "heads_unchanged": true,
+      "source_or_CI_activation": false
+    }
   },
   "dependency_upgrade": {
     "state": "EXACT_GLOB15_CURRENT_BB9_ORIGINAL_COMPAT_AUDIT_FULL_FRONTEND_BUILD_VERIFIED_NOT_DEPLOYED",
@@ -10448,6 +10465,6 @@
     },
     "limits": "Scoped current compatibility/audit/build proof only. Original Jest log summaries are not per-case XML. Zero advisories at this audit time covers404 production dependencies only. No global runtime/security or deployed claim.",
     "current_B": "a81f7f903761092414c473402637d8787cd1d1cf",
-    "first_B_security_result": "RUNNING_NOT_ACCEPTED"
+    "first_B_security_result": "CURRENT_B_ORIGINAL_SECURITY_GATE_SUCCESS_NO_SOURCE_RESULT_TRANSFER"
   }
 }

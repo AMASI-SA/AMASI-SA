@@ -1,5 +1,5 @@
 {
-  "state": "SOURCE_BB9_ACCEPTED_REVIEWED_BA81_PUSHED_FIRST_B_CI_AND_HOST_PROOFS_RUNNING",
+  "state": "BA81_FIRST_CI_ACCEPTED_NATIVE_CODE_REHEARSAL_PREPARED_NOT_RUN_HOST_PEER_REVIEW_CLOSING",
   "checkpoint_record": "CHECKPOINT-43.json",
   "historical_financial_source": "e738f0fed439050f85750f76e559ddfb2b699ee1",
   "historical_source_base": "b9bfa7fe59b3aef714523aa34c76eb2811aac19a",
@@ -35,10 +35,10 @@
     "source": "f166a1adb13d8ae2c99cf3ce4be5342a8fe95266",
     "no_release_authority": true
   },
-  "next_safe_action": "Collect and review the first actual26 B workflows, preserving the TikTok skipped condition and all original outcomes. Independently rederive current raw Host20.20.2/24.19.0 generated/package/route proofs before release readiness. Complete actual isolated Code rehearsal on separate /tmp only after another fresh inactive original status; no /app materialization, lease or production merge without applicable conditions and no publish without exact B approval. Refresh actual Main/C03 before Full40 activation.",
+  "next_safe_action": "Close independent current Host producer/package review. Root may then authorize one reviewed driver02 isolated /tmp Code attempt after fresh original inactive status and technical review; preserve originals and every failure without retries/normalization, export originals to private D, rederive current generated identity/package tuple. No /app checkout/update/lease/merge/publish now; later exact B approval and fresh Main/original publish gates remain mandatory.",
   "production_changed": false,
   "pinned_J6_static_input_acceptance": "FINANCIAL-RECONCILIATION/J6-INPUT-ACCEPTANCE-01.json",
-  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-70.json",
+  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-71.json",
   "current_financial_Source": {
     "source_A": "12a27ff828a1a18f807b3543d8f7135409ae1182",
     "source_tree": "677f6afc4d9292456e4abcb1b2da17b6bdc57233",
@@ -957,7 +957,15 @@
     "B_ordinary_pushed": true,
     "current_PR_changed_paths": 22,
     "current_PR_commits": 2,
-    "first_B_CI": "RUNNING_ORIGINAL_COLLECTION_NOT_ACCEPTED"
+    "first_B_CI": "ALL_FIRST26_TERMINAL_ACCEPTED_25SUCCESS_1EXPECTED_TIKTOK_SKIP",
+    "first_B_jobs": {
+      "success": 51,
+      "skipped": 6
+    },
+    "first_B_checks": {
+      "success": 52,
+      "skipped": 6
+    }
   },
   "Source88_acceptance": {
     "workflow_success": 25,
@@ -1204,280 +1212,44 @@
     },
     "limits": "Scoped current compatibility/audit/build proof only. Original Jest log summaries are not per-case XML. Zero advisories at this audit time covers404 production dependencies only. No global runtime/security or deployed claim.",
     "current_B": "a81f7f903761092414c473402637d8787cd1d1cf",
-    "first_B_security_result": "RUNNING_NOT_ACCEPTED"
+    "first_B_security_result": "CURRENT_B_ORIGINAL_SECURITY_GATE_SUCCESS_NO_SOURCE_RESULT_TRANSFER"
   },
   "current_BB9_CI": "ACCEPTED_EXACT_SOURCE_ONLY",
   "current_BA81_CI": {
-    "observed_utc": "2026-12-31T03:28:34.627Z",
-    "workflow_count": 26,
-    "counts": {
-      "skipped": 1,
-      "in_progress": 11,
-      "success": 14
+    "workflows": 26,
+    "conclusions": {
+      "success": 25,
+      "skipped": 1
     },
-    "rows": [
-      {
-        "id": 52893497159,
-        "name": "TikTok Creator Release Candidate",
-        "head": "a81f7f903761092414c473402637d8787cd1d1cf",
-        "attempt": 1,
-        "event": "pull_request",
-        "status": "completed",
-        "conclusion": "skipped",
-        "path": ".github/workflows/tiktok-content-release-candidate.yml"
-      },
-      {
-        "id": 52893496962,
-        "name": "AMASI AI management contracts",
-        "head": "a81f7f903761092414c473402637d8787cd1d1cf",
-        "attempt": 1,
-        "event": "pull_request",
-        "status": "in_progress",
-        "conclusion": null,
-        "path": ".github/workflows/amasi-ai-management.yml"
-      },
-      {
-        "id": 52893496949,
-        "name": "Operational Stock Eligibility",
-        "head": "a81f7f903761092414c473402637d8787cd1d1cf",
-        "attempt": 1,
-        "event": "pull_request",
-        "status": "in_progress",
-        "conclusion": null,
-        "path": ".github/workflows/operational-stock-eligibility.yml"
-      },
-      {
-        "id": 52893496936,
-        "name": "Snapchat Settings Management V2",
-        "head": "a81f7f903761092414c473402637d8787cd1d1cf",
-        "attempt": 1,
-        "event": "pull_request",
-        "status": "completed",
-        "conclusion": "success",
-        "path": ".github/workflows/snapchat-settings-management-v2.yml"
-      },
-      {
-        "id": 52893497030,
-        "name": "MZ2 Track F native shipping",
-        "head": "a81f7f903761092414c473402637d8787cd1d1cf",
-        "attempt": 1,
-        "event": "pull_request",
-        "status": "in_progress",
-        "conclusion": null,
-        "path": ".github/workflows/mz2-track-f-contract.yml"
-      },
-      {
-        "id": 52893497407,
-        "name": "Operational Balance Web",
-        "head": "a81f7f903761092414c473402637d8787cd1d1cf",
-        "attempt": 1,
-        "event": "pull_request",
-        "status": "in_progress",
-        "conclusion": null,
-        "path": ".github/workflows/operational-balance-web.yml"
-      },
-      {
-        "id": 52893496963,
-        "name": "Warehouse Cabinet Archive",
-        "head": "a81f7f903761092414c473402637d8787cd1d1cf",
-        "attempt": 1,
-        "event": "pull_request",
-        "status": "completed",
-        "conclusion": "success",
-        "path": ".github/workflows/warehouse-cabinet-archive.yml"
-      },
-      {
-        "id": 52893496970,
-        "name": "Salla durable ingress and daily refresh",
-        "head": "a81f7f903761092414c473402637d8787cd1d1cf",
-        "attempt": 1,
-        "event": "pull_request",
-        "status": "completed",
-        "conclusion": "success",
-        "path": ".github/workflows/salla-webhook-recovery.yml"
-      },
-      {
-        "id": 52893496975,
-        "name": "Mobile Order Tracking",
-        "head": "a81f7f903761092414c473402637d8787cd1d1cf",
-        "attempt": 1,
-        "event": "pull_request",
-        "status": "completed",
-        "conclusion": "success",
-        "path": ".github/workflows/mobile-order-tracking.yml"
-      },
-      {
-        "id": 52893497019,
-        "name": "MZ2 Accounting Module",
-        "head": "a81f7f903761092414c473402637d8787cd1d1cf",
-        "attempt": 1,
-        "event": "pull_request",
-        "status": "in_progress",
-        "conclusion": null,
-        "path": ".github/workflows/mz2-accounting-module.yml"
-      },
-      {
-        "id": 52893496929,
-        "name": "WhatsApp product commercial facts offline",
-        "head": "a81f7f903761092414c473402637d8787cd1d1cf",
-        "attempt": 1,
-        "event": "pull_request",
-        "status": "completed",
-        "conclusion": "success",
-        "path": ".github/workflows/whatsapp-product-commercial-facts.yml"
-      },
-      {
-        "id": 52893496994,
-        "name": "Review Completion Resumable",
-        "head": "a81f7f903761092414c473402637d8787cd1d1cf",
-        "attempt": 1,
-        "event": "pull_request",
-        "status": "in_progress",
-        "conclusion": null,
-        "path": ".github/workflows/review-completion-resumable.yml"
-      },
-      {
-        "id": 52893496965,
-        "name": "Mezan MCP Gateway security tests",
-        "head": "a81f7f903761092414c473402637d8787cd1d1cf",
-        "attempt": 1,
-        "event": "pull_request",
-        "status": "completed",
-        "conclusion": "success",
-        "path": ".github/workflows/mezan-mcp-gateway-tests.yml"
-      },
-      {
-        "id": 52893496939,
-        "name": "MZ2 Track G SSOT contracts",
-        "head": "a81f7f903761092414c473402637d8787cd1d1cf",
-        "attempt": 1,
-        "event": "pull_request",
-        "status": "completed",
-        "conclusion": "success",
-        "path": ".github/workflows/mz2-track-g-ssot.yml"
-      },
-      {
-        "id": 52893496926,
-        "name": "Production Dashboard V2 Ad FX And Payment Fees",
-        "head": "a81f7f903761092414c473402637d8787cd1d1cf",
-        "attempt": 1,
-        "event": "pull_request",
-        "status": "completed",
-        "conclusion": "success",
-        "path": ".github/workflows/prod-dashboard-v2-ad-fx-payment-fees.yml"
-      },
-      {
-        "id": 52893497107,
-        "name": "CodeQL",
-        "head": "a81f7f903761092414c473402637d8787cd1d1cf",
-        "attempt": 1,
-        "event": "pull_request",
-        "status": "in_progress",
-        "conclusion": null,
-        "path": ".github/workflows/codeql.yml"
-      },
-      {
-        "id": 52893496937,
-        "name": "Snapchat MCP native management",
-        "head": "a81f7f903761092414c473402637d8787cd1d1cf",
-        "attempt": 1,
-        "event": "pull_request",
-        "status": "completed",
-        "conclusion": "success",
-        "path": ".github/workflows/snapchat-mcp-management.yml"
-      },
-      {
-        "id": 52893497021,
-        "name": "Qoyod Payment Freshness",
-        "head": "a81f7f903761092414c473402637d8787cd1d1cf",
-        "attempt": 1,
-        "event": "pull_request",
-        "status": "completed",
-        "conclusion": "success",
-        "path": ".github/workflows/qoyod-payment-freshness.yml"
-      },
-      {
-        "id": 52893496998,
-        "name": "Snapchat Direct Active Publication",
-        "head": "a81f7f903761092414c473402637d8787cd1d1cf",
-        "attempt": 1,
-        "event": "pull_request",
-        "status": "completed",
-        "conclusion": "success",
-        "path": ".github/workflows/snapchat-campaign-publication.yml"
-      },
-      {
-        "id": 52893497006,
-        "name": "G47 Focused Integration",
-        "head": "a81f7f903761092414c473402637d8787cd1d1cf",
-        "attempt": 1,
-        "event": "pull_request",
-        "status": "in_progress",
-        "conclusion": null,
-        "path": ".github/workflows/g47-focused-integration.yml"
-      },
-      {
-        "id": 52893497017,
-        "name": "MZ2 A+B source integration",
-        "head": "a81f7f903761092414c473402637d8787cd1d1cf",
-        "attempt": 1,
-        "event": "pull_request",
-        "status": "in_progress",
-        "conclusion": null,
-        "path": ".github/workflows/mz2-onboarding-integration.yml"
-      },
-      {
-        "id": 52893497057,
-        "name": "MZ2 Employee Salary and Password",
-        "head": "a81f7f903761092414c473402637d8787cd1d1cf",
-        "attempt": 1,
-        "event": "pull_request",
-        "status": "completed",
-        "conclusion": "success",
-        "path": ".github/workflows/mz2-employee-salary-password.yml"
-      },
-      {
-        "id": 52893497183,
-        "name": "Security Gate",
-        "head": "a81f7f903761092414c473402637d8787cd1d1cf",
-        "attempt": 1,
-        "event": "pull_request",
-        "status": "in_progress",
-        "conclusion": null,
-        "path": ".github/workflows/security-gate.yml"
-      },
-      {
-        "id": 52893497013,
-        "name": "Mezan Release Readiness",
-        "head": "a81f7f903761092414c473402637d8787cd1d1cf",
-        "attempt": 1,
-        "event": "pull_request",
-        "status": "in_progress",
-        "conclusion": null,
-        "path": ".github/workflows/mezan-production-release.yml"
-      },
-      {
-        "id": 52893496988,
-        "name": "Store Delivery V1",
-        "head": "a81f7f903761092414c473402637d8787cd1d1cf",
-        "attempt": 1,
-        "event": "pull_request",
-        "status": "completed",
-        "conclusion": "success",
-        "path": ".github/workflows/store-delivery-v1.yml"
-      },
-      {
-        "id": 52893496935,
-        "name": "Shipping Print Boundary",
-        "head": "a81f7f903761092414c473402637d8787cd1d1cf",
-        "attempt": 1,
-        "event": "pull_request",
-        "status": "completed",
-        "conclusion": "success",
-        "path": ".github/workflows/shipping-print-boundary.yml"
-      }
-    ],
-    "acceptance": false,
-    "additional_TikTok_skip_condition": "Original workflow condition must be retained; no blanket26SUCCESS claim."
+    "jobs": {
+      "success": 51,
+      "skipped": 6
+    },
+    "checks": {
+      "success": 52,
+      "skipped": 6
+    },
+    "original_logs": 51,
+    "original_ZIPs": 27,
+    "original_XML": 26,
+    "actual_XML_FES": 0,
+    "original_warning_annotations": 53,
+    "Root_full_report_read": true,
+    "Root_sealed_corpus_CRC": 834,
+    "all833_original_members_physically_hashed_and_byte_equal": true,
+    "Root_direct_selected_current24_G47_deadline_cases": true,
+    "deadline_once_each": "0.052s in original Stock and Balance;22 current module cases each",
+    "TikTok_skip": {
+      "workflow_SHA256": "4049f7e5eda908d1c7579b126bd3a97a4c74ec18bbf5895d0d433e77c75f9cc1",
+      "literal_condition": "if: github.head_ref == 'codex/tiktok-content-ci-20261011' && github.event.pull_request.head.repo.full_name == github.repository",
+      "actual_PR_head_branch": "codex/amasi-finance-release-6f37-20261231",
+      "condition_false_for_financial_head": true,
+      "skipped_is_not_PASS": true
+    },
+    "Host_20_24_raw_generated": "Both full395 untracked generated maps match, complete392 build records excluding metadata canonically rehashed; original393 build files/390 public351assets/currentd5cc/RG0a13 match. Original package proofs and logs are current; full independent producer/package review closing.",
+    "limits": [
+      "No cross-subject result transfer. Exact original SourceA/B roles, synthetic native/fake-session controls, log-only Qoyod/Jest and original testsuite/raw testcase distinctions retained.",
+      "No Source/helper/test/build/import execution, provider/business writes, shared Code change, lease or publication by this reader. All raw data remains private D."
+    ]
   }
 }

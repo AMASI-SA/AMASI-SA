@@ -1,0 +1,227 @@
+{
+  "state": "BA81_FIRST_CI_ACCEPTED_NATIVE_CODE_REHEARSAL_PREPARED_NOT_RUN_HOST_PEER_REVIEW_CLOSING",
+  "recorded_utc": "2026-12-31T04:25:01.728861+00:00",
+  "parent_Root_checkpoint": "4136b7340049855c709f750b4c5171dc65b42f3a",
+  "fresh_production_origin": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
+  "financial_release": {
+    "Source_A": "bb9f5de64203896e9e51be8259f6d9f5a33a834e",
+    "base_Main": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
+    "tree": "3c4eb954581c78de5415db0480155766900138ca",
+    "backend": "53b476fc6ac3c7a9894b33e2e94a8cb279482a26",
+    "branch": "codex/amasi-finance-release-6f37-20261231",
+    "pushed": true,
+    "Draft_PR": 2695,
+    "PR_url": "https://github.com/AMASI-SA/AMASI-SA/pull/2695",
+    "draft": true,
+    "merged": false,
+    "changed_Source_paths": 21,
+    "whole_records": 7748,
+    "other_current_Main_records_exact": 7727,
+    "current_inherited_intent_record": [
+      "100644",
+      "blob",
+      "6db63cb57d3f787f8f4e55f48cd8c1b9b1889568"
+    ],
+    "inherited_intent_describes_new_A": false,
+    "new_B": "a81f7f903761092414c473402637d8787cd1d1cf",
+    "new_release_identity": "rg5-0a13d1075ee444ffb7284419aba89cfbe187df69c4b1c5aaa2c5fdb757562223",
+    "first_current_Source_CI": "ALL25_FIRST_SOURCE_CI_AND_ORIGINAL_CANDIDATE_ROOT_ACCEPTED",
+    "current_base_matches_checkpoint_Main": true,
+    "actual_shared_Code_rehearsal": false,
+    "publication_authority": false,
+    "B_tree": "6e2d63ae1b161f58d0381ab6ecaf49847e617060",
+    "B_backend": "53b476fc6ac3c7a9894b33e2e94a8cb279482a26",
+    "whole_B_records": 7748,
+    "other_A_records_exact": 7747,
+    "B_ordinary_pushed": true,
+    "current_PR_changed_paths": 22,
+    "current_PR_commits": 2,
+    "first_B_CI": "ALL_FIRST26_TERMINAL_ACCEPTED_25SUCCESS_1EXPECTED_TIKTOK_SKIP",
+    "first_B_jobs": {
+      "success": 51,
+      "skipped": 6
+    },
+    "first_B_checks": {
+      "success": 52,
+      "skipped": 6
+    }
+  },
+  "first_B_CI": {
+    "workflows": 26,
+    "conclusions": {
+      "success": 25,
+      "skipped": 1
+    },
+    "jobs": {
+      "success": 51,
+      "skipped": 6
+    },
+    "checks": {
+      "success": 52,
+      "skipped": 6
+    },
+    "original_logs": 51,
+    "original_ZIPs": 27,
+    "original_XML": 26,
+    "actual_XML_FES": 0,
+    "original_warning_annotations": 53,
+    "Root_full_report_read": true,
+    "Root_sealed_corpus_CRC": 834,
+    "all833_original_members_physically_hashed_and_byte_equal": true,
+    "Root_direct_selected_current24_G47_deadline_cases": true,
+    "deadline_once_each": "0.052s in original Stock and Balance;22 current module cases each",
+    "TikTok_skip": {
+      "workflow_SHA256": "4049f7e5eda908d1c7579b126bd3a97a4c74ec18bbf5895d0d433e77c75f9cc1",
+      "literal_condition": "if: github.head_ref == 'codex/tiktok-content-ci-20261011' && github.event.pull_request.head.repo.full_name == github.repository",
+      "actual_PR_head_branch": "codex/amasi-finance-release-6f37-20261231",
+      "condition_false_for_financial_head": true,
+      "skipped_is_not_PASS": true
+    },
+    "Host_20_24_raw_generated": "Both full395 untracked generated maps match, complete392 build records excluding metadata canonically rehashed; original393 build files/390 public351assets/currentd5cc/RG0a13 match. Original package proofs and logs are current; full independent producer/package review closing.",
+    "limits": [
+      "No cross-subject result transfer. Exact original SourceA/B roles, synthetic native/fake-session controls, log-only Qoyod/Jest and original testsuite/raw testcase distinctions retained.",
+      "No Source/helper/test/build/import execution, provider/business writes, shared Code change, lease or publication by this reader. All raw data remains private D."
+    ]
+  },
+  "native_Code_preparation": {
+    "state": "PREPARED_REVIEWED_NOT_RUN",
+    "driver_sha256": "f9942e6459764eff8fa1264ad4219ce6750b397bc6788f764e07ba4152c0bfea",
+    "driver_bytes": 19449,
+    "inert_remote_recovery": "docs/operations/AMASI-AI-MANAGEMENT-20261226/BA81-NATIVE-REHEARSAL/DRIVER-02.patch.json",
+    "requires_fresh_original_status_before_carrier_and_inside_driver": true,
+    "private_tmp_capacity_previously_observed": 277782360064,
+    "shared_app_writes_or_lease": false,
+    "Root_flag_meaning": "Root authorizes only this isolated task attempt under existing project delegation; no new human publish approval or global exclusive window inferred.",
+    "HOME": "Inherited HOME passed unchanged or omitted; task TMPDIR/XDG caches. Original Source adapter neutral temporary HOME behavior is unchanged.",
+    "proof_scope": "Build/package only with original commands and strict captures; no server/HTTP/nativeDB/provider/live Cloud handoff/deployed proof.",
+    "every_original_failure_is_retained_no_silent_retry": true,
+    "original01_preserved": true
+  },
+  "current_dependency_upgrade": {
+    "state": "EXACT_GLOB15_CURRENT_BB9_ORIGINAL_COMPAT_AUDIT_FULL_FRONTEND_BUILD_VERIFIED_NOT_DEPLOYED",
+    "human_request": "نفّذ ترقية glob المحددة",
+    "approved_paths": [
+      "frontend/package.json",
+      "frontend/yarn.lock",
+      "frontend/scripts/verify-operational-dependency-compat.cjs"
+    ],
+    "upstream_Main": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
+    "current_Source": "bb9f5de64203896e9e51be8259f6d9f5a33a834e",
+    "version": "15.0.5",
+    "path_scurry": "4.1.8",
+    "reuse": "Current Main incorporated exact approved manifest/expected-literal changes and required lock closure; Root retained the existing Main subtree in BB9. Root two-literal worktree WIP remains preserved; duplicate materialization was held before install.",
+    "Root_duplicate_install_lock_node_modules": {
+      "install": 0,
+      "lock_writes": 0,
+      "node_modules_creation": 0
+    },
+    "data_proof": "1464 raw stanzas unchanged; glob15/path-scurry4.1.8 versions, minimatch11.0.25 selector update and unreferenced minipass7/lru11 removals only. Current mode/OID/SHA and all9parents/7globselectors/closed graph verified. Source/profile/audit/vendor/oracle controls unchanged.",
+    "new_transitive_metadata": {
+      "path_scurry_published_utc": "2026-12-28T20:57:59.638Z",
+      "engines": "20 || >=22",
+      "dependencies_not_declared": true,
+      "Root_managed_RESULT_sha256": "3df3791958fe9b44bab389cc216018af557aa992538e1e5550d02c84fb2de3aa",
+      "missing_fields_or_future_runtime_proof_not_invented": true
+    },
+    "verification_mode": "fix-finding standard with original strict audit trigger, legitimate consumers/full package tests and fresh original current Source evidence; no exploit reproduction",
+    "current_security_API_observation": {
+      "run": 52883198311,
+      "attempt": 1,
+      "job": 163716707637,
+      "conclusion": "success",
+      "literal_Source": "bb9f5de64203896e9e51be8259f6d9f5a33a834e",
+      "steps5through12": "success"
+    },
+    "fixed_or_deployed_claim": false,
+    "publication_authority": false,
+    "retained_earlier_7555_failure": "Unwaived exact first SecurityFAIL on14.0.6 remains historical; no retry or artifact transfer.",
+    "original_verification": {
+      "runtime_glob": "15.0.5",
+      "full_frontend_log_summary": {
+        "suites": 518,
+        "tests": 6051
+      },
+      "production_audit_dependencies": 404,
+      "production_audit_observed_advisories": 0,
+      "production_build_and_security_manifests": "success"
+    },
+    "managed_persistent_conclusion": {
+      "relative_path": "artifacts/glob1505/current-source-BB9/SCOPED-VERIFICATION-CONCLUSION-01.json",
+      "sha256": "2e7391e99fe296891e3a4c79be49d8e113d523bb19d141cab89fe4a13e652bcf"
+    },
+    "limits": "Scoped current compatibility/audit/build proof only. Original Jest log summaries are not per-case XML. Zero advisories at this audit time covers404 production dependencies only. No global runtime/security or deployed claim.",
+    "current_B": "a81f7f903761092414c473402637d8787cd1d1cf",
+    "first_B_security_result": "CURRENT_B_ORIGINAL_SECURITY_GATE_SUCCESS_NO_SOURCE_RESULT_TRANSFER"
+  },
+  "next_parallel_preparation": {
+    "state": "BB9_FULL40_HYPOTHETICAL_MODEL_INDEPENDENT_DATA_PASS_NOT_RUN",
+    "component_base": "bb9f5de64203896e9e51be8259f6d9f5a33a834e",
+    "actual_Main": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
+    "root_tree": "3fb23b16d42b8a662ce65b68131e9c2ca0b53b49",
+    "backend_tree": "0d050a063d1f6c2f8b9a78ce7728fbc15dbbb4b0",
+    "leaf_records": 7755,
+    "changed_paths": 40,
+    "modified": 33,
+    "added": 7,
+    "outside40_existing_records_exact": 7715,
+    "patch_sha256": "53d19cf60b65cc9bacc6b2d29b5ac917a3ebc84fec6c3c5d4fe17c19d022f349",
+    "financial21_in_actual_Main_precondition": false,
+    "C01_C02_Golden_unchanged": true,
+    "C03_final_Source_base_tests": null,
+    "feature_source_or_CI_profile_activated": false,
+    "final_actual_Main_and_new_B_intent_binding": "Still required. Existing Full40 model is over SourceA BB9 with inherited intent6db; it is not a final composition over the new B intent0b2. No results/identity transfer.",
+    "fresh_stream_metadata": {
+      "profit_head": "5c2ec7fd7918ed730e5cb944c79fbedfce56f9ee",
+      "campaign_PR": 2679,
+      "campaign_head": "c288da91fe167846db4ed5813863cb401840fc72",
+      "campaign_draft_unmerged": true,
+      "Main": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
+      "heads_unchanged": true,
+      "source_or_CI_activation": false
+    }
+  },
+  "reports": {
+    "Root_first_B_CI_data_acceptance": {
+      "D_relative_path": "CONTINUOUS_RELEASE_COORDINATION_20261229/root/BA81-ROOT-FIRST-CI-ACCEPTANCE-128.json",
+      "sha256": "ff6d2d232aa396be2838e58246d28f2ff260958cb0865067aa168c57763c8e59",
+      "raw": "PRIVATE_D_ONLY"
+    },
+    "original_first_B_CI_report": {
+      "D_relative_path": "FINANCE_BA81_FIRST_ORIGINAL_CI_20261231/r11_port_after_guard/final/REPORT-01.json",
+      "sha256": "b83e1d7c80333e1dcb48be44c858fc1aa35d4b2b8c69547f3cb99dd7322204c7",
+      "raw": "PRIVATE_D_ONLY"
+    },
+    "Root_raw_Host_readback": {
+      "D_relative_path": "CONTINUOUS_RELEASE_COORDINATION_20261229/root/BA81-ROOT-ORIGINAL-HOST-READBACK-126.json",
+      "sha256": "d61a520553f94993ca763048b3f82d9570d73d642f5f0b5d00d88a3c2edd1d48",
+      "raw": "PRIVATE_D_ONLY"
+    },
+    "Driver02": {
+      "D_relative_path": "FINANCE_BB9_HOST_REHEARSAL_PREPARATION_20261231/metadata_capture_ff/SUCCESSOR-02/REHEARSE-BB9-ISOLATED-02.py",
+      "sha256": "f9942e6459764eff8fa1264ad4219ce6750b397bc6788f764e07ba4152c0bfea",
+      "raw": "PRIVATE_D_ONLY"
+    },
+    "Driver02_contract": {
+      "D_relative_path": "FINANCE_BB9_HOST_REHEARSAL_PREPARATION_20261231/metadata_capture_ff/SUCCESSOR-02/CONTRACT-02.json",
+      "sha256": "e62e482834fc8934d9788c9d93032e4a81e97dcafc7686af10dc12340cd1c092",
+      "raw": "PRIVATE_D_ONLY"
+    },
+    "Driver02_delta_provenance": {
+      "D_relative_path": "FINANCE_BB9_HOST_REHEARSAL_PREPARATION_20261231/metadata_capture_ff/SUCCESSOR-02/PROVENANCE-ADDENDUM-02.json",
+      "sha256": "448dbc97fc7c147e2b9d9fb781909544fa253cab2e0f55914ddb16bfbabb585b",
+      "raw": "PRIVATE_D_ONLY"
+    }
+  },
+  "incoming_observatory_context": "Unsolicited data-only preflight reports no overlap78 paths with current financial22 and no commits/branch/CI/app/production change. Root neither approves its final base nor acts/messages on its behalf; no actual branch or source acceptance transfer.",
+  "previous70": {
+    "HEAD": "4136b7340049855c709f750b4c5171dc65b42f3a",
+    "record_sha256": "87293c3ac4430c90bf639dfa5d5a3aa6a1c2fccbb02372fbc7cbff90fc7cd940",
+    "ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8243273865",
+    "all10_full_remote_bodies_and_ledger_exact": true
+  },
+  "publication_authority": false,
+  "actual_Code_rehearsal": false,
+  "production_changed_by_Root": false,
+  "Root_Main_Host_lease_publish_business_write": false,
+  "next_safe_action": "Close independent current Host producer/package review. Root may then authorize one reviewed driver02 isolated /tmp Code attempt after fresh original inactive status and technical review; preserve originals and every failure without retries/normalization, export originals to private D, rederive current generated identity/package tuple. No /app checkout/update/lease/merge/publish now; later exact B approval and fresh Main/original publish gates remain mandatory."
+}

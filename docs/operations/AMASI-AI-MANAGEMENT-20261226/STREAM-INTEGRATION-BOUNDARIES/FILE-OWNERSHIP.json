@@ -1395,7 +1395,15 @@
     "B_ordinary_pushed": true,
     "current_PR_changed_paths": 22,
     "current_PR_commits": 2,
-    "first_B_CI": "RUNNING_ORIGINAL_COLLECTION_NOT_ACCEPTED"
+    "first_B_CI": "ALL_FIRST26_TERMINAL_ACCEPTED_25SUCCESS_1EXPECTED_TIKTOK_SKIP",
+    "first_B_jobs": {
+      "success": 51,
+      "skipped": 6
+    },
+    "first_B_checks": {
+      "success": 52,
+      "skipped": 6
+    }
   },
   "next_CI_scope_preparation": {
     "state": "BB9_FULL40_HYPOTHETICAL_MODEL_INDEPENDENT_DATA_PASS_NOT_RUN",
@@ -1413,7 +1421,16 @@
     "C01_C02_Golden_unchanged": true,
     "C03_final_Source_base_tests": null,
     "feature_source_or_CI_profile_activated": false,
-    "final_actual_Main_and_new_B_intent_binding": "Still required. Existing Full40 model is over SourceA BB9 with inherited intent6db; it is not a final composition over the new B intent0b2. No results/identity transfer."
+    "final_actual_Main_and_new_B_intent_binding": "Still required. Existing Full40 model is over SourceA BB9 with inherited intent6db; it is not a final composition over the new B intent0b2. No results/identity transfer.",
+    "fresh_stream_metadata": {
+      "profit_head": "5c2ec7fd7918ed730e5cb944c79fbedfce56f9ee",
+      "campaign_PR": 2679,
+      "campaign_head": "c288da91fe167846db4ed5813863cb401840fc72",
+      "campaign_draft_unmerged": true,
+      "Main": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
+      "heads_unchanged": true,
+      "source_or_CI_activation": false
+    }
   },
   "approved_glob_upgrade_three_paths": {
     "state": "EXACT_GLOB15_CURRENT_BB9_ORIGINAL_COMPAT_AUDIT_FULL_FRONTEND_BUILD_VERIFIED_NOT_DEPLOYED",
@@ -1499,6 +1516,43 @@
       "changed_files": 22,
       "body_exact": true,
       "merge": "d8d58b8a9debd8136bd0367ea4432041db182099"
+    },
+    "first_B_CI": {
+      "workflows": 26,
+      "conclusions": {
+        "success": 25,
+        "skipped": 1
+      },
+      "jobs": {
+        "success": 51,
+        "skipped": 6
+      },
+      "checks": {
+        "success": 52,
+        "skipped": 6
+      },
+      "original_logs": 51,
+      "original_ZIPs": 27,
+      "original_XML": 26,
+      "actual_XML_FES": 0,
+      "original_warning_annotations": 53,
+      "Root_full_report_read": true,
+      "Root_sealed_corpus_CRC": 834,
+      "all833_original_members_physically_hashed_and_byte_equal": true,
+      "Root_direct_selected_current24_G47_deadline_cases": true,
+      "deadline_once_each": "0.052s in original Stock and Balance;22 current module cases each",
+      "TikTok_skip": {
+        "workflow_SHA256": "4049f7e5eda908d1c7579b126bd3a97a4c74ec18bbf5895d0d433e77c75f9cc1",
+        "literal_condition": "if: github.head_ref == 'codex/tiktok-content-ci-20261011' && github.event.pull_request.head.repo.full_name == github.repository",
+        "actual_PR_head_branch": "codex/amasi-finance-release-6f37-20261231",
+        "condition_false_for_financial_head": true,
+        "skipped_is_not_PASS": true
+      },
+      "Host_20_24_raw_generated": "Both full395 untracked generated maps match, complete392 build records excluding metadata canonically rehashed; original393 build files/390 public351assets/currentd5cc/RG0a13 match. Original package proofs and logs are current; full independent producer/package review closing.",
+      "limits": [
+        "No cross-subject result transfer. Exact original SourceA/B roles, synthetic native/fake-session controls, log-only Qoyod/Jest and original testsuite/raw testcase distinctions retained.",
+        "No Source/helper/test/build/import execution, provider/business writes, shared Code change, lease or publication by this reader. All raw data remains private D."
+      ]
     }
   }
 }
