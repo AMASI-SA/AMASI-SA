@@ -1,5 +1,5 @@
 {
-  "state": "BA81_CURRENT_SOURCE_B_CI_AND_ACTUAL_CODE_ACCEPTED_READY_FOR_EXACT_OWNER_APPROVAL",
+  "state": "BA81_READY_FOR_EXACT_OWNER_APPROVAL_WITH_CURRENT_LOW_GLOB_ADVISORY_DISCLOSED",
   "financial_release": {
     "Source_A": "bb9f5de64203896e9e51be8259f6d9f5a33a834e",
     "base_Main": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
@@ -81,7 +81,51 @@
     "limits": [
       "No cross-subject result transfer. Exact original SourceA/B roles, synthetic native/fake-session controls, log-only Qoyod/Jest and original testsuite/raw testcase distinctions retained.",
       "No Source/helper/test/build/import execution, provider/business writes, shared Code change, lease or publication by this reader. All raw data remains private D."
-    ]
+    ],
+    "current_B_security_qualification": {
+      "state": "CURRENT_B_SECURITY_PASS_WITH_ONE_DISTINCT_LOW_GLOB_ADVISORY_IN_TWO_ROWS_DISCLOSED",
+      "B": "a81f7f903761092414c473402637d8787cd1d1cf",
+      "run": 52893497183,
+      "job": 163750972768,
+      "original_log_sha256": "e87f0b0ee989f26c8839e73a4e9dc42b5f7a60131359e453c2f2a98178b84ee7",
+      "production_dependencies": 404,
+      "advisory_counts": {
+        "info": 0,
+        "low": 2,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0
+      },
+      "distinct_advisory_count": 1,
+      "advisory": {
+        "id": "GHSA-w4g8-mp59-hhc3",
+        "package": "glob",
+        "reviewed_version": "15.0.5",
+        "severity": "low",
+        "affected_versions": ">=9.2.0 <15.0.14",
+        "patched_version": "15.0.14",
+        "official_URL": "https://github.com/advisories/GHSA-w4g8-mp59-hhc3",
+        "official_published": "2026-12-25",
+        "official_updated": "2026-12-31"
+      },
+      "unchanged_blocking_severities": [
+        "moderate",
+        "high",
+        "critical"
+      ],
+      "audit_exceptions": "NONE",
+      "blocking_advisory_rows": 0,
+      "original_policy_and_workflow_exact_Main_A_B": true,
+      "Source_A_zero_count_transferred": false,
+      "additional_upgrade_authority": false,
+      "current_human_upgrade_authority": "Specified glob15.0.5 only",
+      "independent_report": {
+        "D_relative_path": "SECURITY-BA81-LOW-AUDIT-QUALIFICATION/r11_port_after_guard/SECURITY-BA81-LOW-AUDIT-QUALIFICATION-01.json",
+        "sha256": "9b18d46af9ebf6fd4371f927c9805eb2a14fea966e8ebe7c4ff80dde412e7d8a"
+      },
+      "assessment_scope": "Original current audit metadata and policy only; no exploitability/production exposure/reproduction claim or new Source/CI/upgrade/waiver.",
+      "publication_authority": false
+    }
   },
   "actual_Code": {
     "state": "ACTUAL_ISOLATED_CODE_BUILD_AND_PACKAGE_ORIGINAL_DATA_ACCEPTED_ROOT_AND_INDEPENDENT",
@@ -186,6 +230,51 @@
       "raw": "PRIVATE_D_ONLY"
     }
   },
-  "next_safe_action": "Obtain owner approval for exact ordinary merge and publication of #2695/Ba81 from SourceBB9 on Main6f37. While waiting, preserve the independent next40 preparation. After approval, freshly verify origin and original inactive guard; preserve foreign /app files and safely materialize only reviewed tree-equivalent production merge. Use original v5 prepare/prepublish, one publish, explicit new Deployment Succeeded and three successful original verification probes/inactive status, then actual financial/inventory ChatGPT tool reads. Any source/base/tree advance requires fresh reconciliation/candidate; no old approval or artifacts transfer.",
-  "publication_authority": false
+  "next_safe_action": "Obtain exact owner approval of ordinary merge/publication #2695/Ba81 with disclosed current low glob advisory, successful unchanged blocking policy and stated Code/HTTP/CloudBuild limits. No15.0.14 upgrade is authorized. Fresh origin/inactive original gates, safe source materialization preserving foreign files, original prepare/prepublish, one publication, explicit Deployment Succeeded, original three probes/inactive status and actual ChatGPT financial/inventory reads remain required after approval. Continue independent Full40 preparation without final Source/CI activation until actual financial Main is established.",
+  "publication_authority": false,
+  "current_security_qualification": {
+    "state": "CURRENT_B_SECURITY_PASS_WITH_ONE_DISTINCT_LOW_GLOB_ADVISORY_IN_TWO_ROWS_DISCLOSED",
+    "B": "a81f7f903761092414c473402637d8787cd1d1cf",
+    "run": 52893497183,
+    "job": 163750972768,
+    "original_log_sha256": "e87f0b0ee989f26c8839e73a4e9dc42b5f7a60131359e453c2f2a98178b84ee7",
+    "production_dependencies": 404,
+    "advisory_counts": {
+      "info": 0,
+      "low": 2,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0
+    },
+    "distinct_advisory_count": 1,
+    "advisory": {
+      "id": "GHSA-w4g8-mp59-hhc3",
+      "package": "glob",
+      "reviewed_version": "15.0.5",
+      "severity": "low",
+      "affected_versions": ">=9.2.0 <15.0.14",
+      "patched_version": "15.0.14",
+      "official_URL": "https://github.com/advisories/GHSA-w4g8-mp59-hhc3",
+      "official_published": "2026-12-25",
+      "official_updated": "2026-12-31"
+    },
+    "unchanged_blocking_severities": [
+      "moderate",
+      "high",
+      "critical"
+    ],
+    "audit_exceptions": "NONE",
+    "blocking_advisory_rows": 0,
+    "original_policy_and_workflow_exact_Main_A_B": true,
+    "Source_A_zero_count_transferred": false,
+    "additional_upgrade_authority": false,
+    "current_human_upgrade_authority": "Specified glob15.0.5 only",
+    "independent_report": {
+      "D_relative_path": "SECURITY-BA81-LOW-AUDIT-QUALIFICATION/r11_port_after_guard/SECURITY-BA81-LOW-AUDIT-QUALIFICATION-01.json",
+      "sha256": "9b18d46af9ebf6fd4371f927c9805eb2a14fea966e8ebe7c4ff80dde412e7d8a"
+    },
+    "assessment_scope": "Original current audit metadata and policy only; no exploitability/production exposure/reproduction claim or new Source/CI/upgrade/waiver.",
+    "publication_authority": false
+  },
+  "latest_checkpoint": "CONTINUOUS-COORDINATION/CHECKPOINT-73.json"
 }
