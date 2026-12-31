@@ -1,5 +1,23 @@
 # Qoyod prelookup recovery — operational handoff
 
+## CURRENT expanded293of428:22additional paired/report conflicts; not new sends
+
+Further130original native GETs08:22:35.904–08:26:29.506UTC:52in_progress/no_phase,
+25never_attempted,31failed/no_phase,22succeeded with positive invoice/payment IDs.
+All22positive rows are saved-report invoice_found_payment_incomplete, so preserve
+them as NEW CONFLICTS pending original invoice-balance adjudication. They are NOT
+Root new sends, not credited to41counted outcomes, and not yet established as
+penny differences. Existing8adjudicated penny/current-total conflicts remain
+separate. No duplicate send, topup, amount edit, hold resolution or provider write.
+
+Expanded audit cumulative293of428,135remain. Private chunk130 file preserves all
+130grouped IDs and22exact paired IDs/start/finish/observation timestamps; prior
+first30+remainder133 files remain intact. Approved2692 remains live;2696B518/A2b201
+is fully prepared but still awaits separate owner approval. No lease or publish.
+Next: finish135independent GETs and adjudicate positive/report conflicts via the
+original read-only invoice view. Publication, if approved, needs fresh gates.
+Production changed:no.
+
 ## CURRENT2696 approval pending; expanded read-only audit163of428
 
 Exact B518/A2b201 readiness and native original proof below remain unchanged.
