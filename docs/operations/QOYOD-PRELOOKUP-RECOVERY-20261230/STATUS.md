@@ -1,6 +1,47 @@
 # Qoyod prelookup recovery — operational handoff
 
-## CURRENT2692 new source is public; platform completion proof still pending
+## CURRENT2692 platform finished; launch original deployed verify1 next
+
+The platform UI recovered and now explicitly shows NEW Deployment finished,
+Dec31 05:04AM Riyadh (02:04UTC), event container e94b7faf-56a2-5e66-9289-a1d3ed7067fc.
+Overview's current published deployment ID prefix is e084961, with the prior
+2e97997 now second. These are PLATFORM deployment IDs, not Git SHAs. The current
+View Logs was opened once (the click timed out but subsequent state proved it
+opened). Its actual Production runtime view shows All logs100, Error logs0,
+Warning logs0 and repeated /health HTTP200 through02:41:50UTC. This is current
+runtime evidence, not a full Cloud Build transcript. The exact owner approval
+already accepts Deployment finished for2692 subject to the original verify3.
+
+After a transient Code Server disconnect, Reload Window restored the server.
+Root created its own new Terminal2; Terminal1 was preserved. Read-only native
+inspection proved verify1-state.json absent and helper SHA256 exactly
+8d4e3452ab4d565beaac228281095ca7fc9ae04d0a71117bd0bf71e190261330.
+Original status is still ACTIVE for qoyod-prepaid-2692-root with exact
+M6f37b4b3328ced92c1c1654beacb3f3694894d15 / Ac3db67b1939a184a15f46f97b6ef35de9d3a137b /
+rg5-0022186892a7d15d0baca2435a7dd618a4e36b09bfa07380d27d02ae6e460ed6.
+No original deployed verify launched yet and no financial writes/new receipts.
+
+Before disconnect, native audit was archived without changing source or lease:
+/app/.release-preserved/QOYOD-2692-PREFLIGHT-ORIGINAL.zip,370819B,28 files,
+SHA256b5e746db173c4c1c18b7da6ce202252667f1687f0cdddea23449281082f1989c.
+It has NOT yet been downloaded; the exact archive is open in Code editor.
+Existing originals remain in QOYOD-2692-PUBLISH-brkrj81y. Preserve all evidence.
+
+A new owned Mezan tab766764054 is open read-only on exceptions, prepaid filter
+checked. It shows3 ordinary candidates plus5 separate amount-refusal candidates
+and30 reference-review candidates from saved matching. No payment check/send
+has been clicked in it. Saved global607 still includes COD/holds and has old
+Jul1-Dec30 scope; this is not the current paid-unsent count. Refresh scope and
+provider evidence after the publication gate, before sending.
+
+NEXT SAFE ACTION: launch original guard-action.py verify verify1 detached with
+no parent timeout. It calls unmodified production_release_guard.py verify and
+probes3 internally. Preserve its exact original JSON/stderr/state; require exit0,
+exact A/M/RG/three checks and original inactive status before paid sends. Do
+not repeat publish, prepare or completed builds. Current tabs Chrome3 Code766763866
+(new owned Terminal2), platform766764027 (current Logs), Mezan766764054.
+
+## PRIOR2692 new source is public; platform completion proof still pending
 
 At02:10:14UTC the public /build-meta.json returned application/json and exact
 approved source Ac3db67b1939a184a15f46f97b6ef35de9d3a137b. This is partial live
