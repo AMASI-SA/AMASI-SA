@@ -1,0 +1,30 @@
+{
+  "state": "OWNER_REQUESTED_GLOB1505_UPGRADE_TWO_LITERALS_APPLIED_LOCK_PENDING",
+  "human_request": "نفّذ ترقية glob المحددة",
+  "approved_paths": [
+    "frontend/package.json",
+    "frontend/yarn.lock",
+    "frontend/scripts/verify-operational-dependency-compat.cjs"
+  ],
+  "version": "15.0.5",
+  "existing_parent_Source": "7555beb75b0c02089b16bb2ad104a459b1afd556",
+  "worktree": "C:\\Users\\amasi\\.codex\\worktrees\\amasi-glob-1505-20261231\\AMASI-SA",
+  "branch": "codex/amasi-finance-release-glob-20261231",
+  "source_or_lock_commit": null,
+  "implementation": "Root owns manifest and expected-literal changes; child will own only lock materialization plus ignored node_modules in this isolated worktree, after Root67 durable gate. No shared files or Git writes delegated.",
+  "verification_mode": "fix-finding standard: unchanged dependency audit as focused trigger plus legitimate consumers and full owning-package checks; no exploit/vulnerability reproduction",
+  "baseline": "Exact7555 original SecurityGate step9 fullJest success/step10audit exit1;3GHSA on6resolution paths. Current original control does not prove upgrade compatibility.",
+  "managed_evidence_contract": {
+    "relativePath": "artifacts/glob1505/baseline-and-contract.json",
+    "sha256": "21050ae010792e5c0f8e395a7983e1b8e664895e33835b72de270651134bc747",
+    "target_worktree": "C:\\Users\\amasi\\.codex\\worktrees\\amasi-glob-1505-20261231\\AMASI-SA",
+    "storage": "persistent Codex Security artifact collection; new helper/test logs use managed temporary then persistent import"
+  },
+  "local_toolchain": "Existing Node24.19.0/Yarn1.22.22; later current original governedNode22.23.2 CI still required",
+  "old_PIN_or_GHSA_waiver": false,
+  "audit_profile_release_AGENTS_edits": false,
+  "tests": "NOT_RUN",
+  "inert_recovery": "docs/operations/AMASI-AI-MANAGEMENT-20261226/SECURITY-GLOB-1505/APPROVED-LITERALS-WIP-01.patch.json",
+  "source_mutation_scope": "Three files only; no direct dependency/parent migration or unrelated version changes",
+  "publication_authority": false
+}

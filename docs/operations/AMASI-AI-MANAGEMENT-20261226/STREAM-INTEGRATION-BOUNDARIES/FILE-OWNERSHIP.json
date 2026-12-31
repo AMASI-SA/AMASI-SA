@@ -1213,7 +1213,7 @@
     "inherited_intent_describes_new_A": false,
     "new_B": null,
     "new_release_identity": null,
-    "first_current_Source_CI": "RUNNING_NOT_ACCEPTED",
+    "first_current_Source_CI": "HOLD_SECURITY_GATE_FAILED",
     "current_base_matches_checkpoint_Main": true,
     "actual_shared_Code_rehearsal": false,
     "publication_authority": false,
@@ -1387,23 +1387,79 @@
         "sha256": "5909b4f4838b54d31ec0a33f063ed31969d682a3052d24a22f281227a877fb3f",
         "primary_editor": "Root"
       }
-    ]
+    ],
+    "candidate_data_RG": "rg5-76fac6e117b901adf65c3ab52350f49904c3044f2730139c537a827b5cd5dd50",
+    "candidate_data_only": true
   },
   "next_CI_scope_preparation": {
-    "state": "EXACT40_COMPONENT_ASSEMBLY_WIP_NOT_SOURCE_OR_CI_ACCEPTED",
-    "actual_changed_paths": 40,
+    "state": "FULL40_COMPONENT_DATA_REVIEWED_NOT_RUN",
+    "base_Source": "7555beb75b0c02089b16bb2ad104a459b1afd556",
+    "component_tree": "cec41ec5bf3bdd113df3c8735ccea1c0bd1849d3",
+    "component_backend": "8caa8a095ecf6b7dfa836444f73f6c9adef91d65",
+    "records": 7752,
+    "changed_paths": 40,
     "modified": 33,
     "added": 7,
-    "component_base": "C25 historical only",
-    "component_tree": "5df8c3f350cf0890372eb01e84cf36e21589638c",
-    "current7555_component_refresh": "RUNNING_DATA_ONLY",
-    "independent_full40_review": "RUNNING",
-    "scope": "Exact same-repo pull_request head codex/amasi-profit-campaign-integration-20261231;40literalpaths, no push/dispatch grant. All C01 script/test/Snapchat bodies required.",
+    "all40_origins_bodies_modes_hashes_verified": true,
+    "C01_triple_and_C02_Golden325_17_preserved": true,
     "financial21_in_actual_Main_precondition": false,
-    "financial20_outside_AMI_must_remain_exact": true,
-    "C02": "Literal marketingee6f override once; Golden e845/325/17 oracles unchanged; final binding pending",
-    "C03": "Final actual Source/base/tree/body identities/tests remain null until financial21 is present in actual future base",
-    "inert_remote_inputs": "Root62/64/65 envelopes and fixed upstream branch bodies remain recoverable; final full40 model is WIP and not installed",
+    "C03_final_Source_base_identity_tests": null,
+    "fresh_streams_metadata": {
+      "observed_at": "2026-12-30T23:56:13.926Z",
+      "kind": "fresh stream-ref metadata only; no automatic model retarget",
+      "profit": {
+        "ref": "refs/heads/codex/amasi-profit-accuracy-20261230",
+        "sha": "5c2ec7fd7918ed730e5cb944c79fbedfce56f9ee"
+      },
+      "campaign": {
+        "ref": "refs/heads/codex/amasi-ads-intelligence-20261230",
+        "sha": "c288da91fe167846db4ed5813863cb401840fc72"
+      },
+      "campaignPR": {
+        "number": 2679,
+        "head": "c288da91fe167846db4ed5813863cb401840fc72",
+        "base": "b3a5442b1bd5c7b1804ec22ac197799713f613d9",
+        "branch": "codex/amasi-ads-intelligence-20261230",
+        "draft": true,
+        "merged": false,
+        "updated_at": "2026-12-30T19:08:43Z"
+      },
+      "Main": {
+        "ref": "refs/heads/hotfix/prod-snap-meta-final",
+        "sha": "d80b525496f3aa34f2ac17969e793df43538080e"
+      }
+    },
+    "recoverable_inert_patch": "docs/operations/AMASI-AI-MANAGEMENT-20261226/NEXT-STREAM-INTEGRATION/FULL40-SOURCE7555-01.patch.json",
     "activation_or_live_authority": false
+  },
+  "approved_glob_upgrade_three_paths": {
+    "state": "OWNER_REQUESTED_GLOB1505_UPGRADE_TWO_LITERALS_APPLIED_LOCK_PENDING",
+    "human_request": "نفّذ ترقية glob المحددة",
+    "approved_paths": [
+      "frontend/package.json",
+      "frontend/yarn.lock",
+      "frontend/scripts/verify-operational-dependency-compat.cjs"
+    ],
+    "version": "15.0.5",
+    "existing_parent_Source": "7555beb75b0c02089b16bb2ad104a459b1afd556",
+    "worktree": "C:\\Users\\amasi\\.codex\\worktrees\\amasi-glob-1505-20261231\\AMASI-SA",
+    "branch": "codex/amasi-finance-release-glob-20261231",
+    "source_or_lock_commit": null,
+    "implementation": "Root owns manifest and expected-literal changes; child will own only lock materialization plus ignored node_modules in this isolated worktree, after Root67 durable gate. No shared files or Git writes delegated.",
+    "verification_mode": "fix-finding standard: unchanged dependency audit as focused trigger plus legitimate consumers and full owning-package checks; no exploit/vulnerability reproduction",
+    "baseline": "Exact7555 original SecurityGate step9 fullJest success/step10audit exit1;3GHSA on6resolution paths. Current original control does not prove upgrade compatibility.",
+    "managed_evidence_contract": {
+      "relativePath": "artifacts/glob1505/baseline-and-contract.json",
+      "sha256": "21050ae010792e5c0f8e395a7983e1b8e664895e33835b72de270651134bc747",
+      "target_worktree": "C:\\Users\\amasi\\.codex\\worktrees\\amasi-glob-1505-20261231\\AMASI-SA",
+      "storage": "persistent Codex Security artifact collection; new helper/test logs use managed temporary then persistent import"
+    },
+    "local_toolchain": "Existing Node24.19.0/Yarn1.22.22; later current original governedNode22.23.2 CI still required",
+    "old_PIN_or_GHSA_waiver": false,
+    "audit_profile_release_AGENTS_edits": false,
+    "tests": "NOT_RUN",
+    "inert_recovery": "docs/operations/AMASI-AI-MANAGEMENT-20261226/SECURITY-GLOB-1505/APPROVED-LITERALS-WIP-01.patch.json",
+    "source_mutation_scope": "Three files only; no direct dependency/parent migration or unrelated version changes",
+    "publication_authority": false
   }
 }

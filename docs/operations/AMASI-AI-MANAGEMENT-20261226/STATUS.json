@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "FINANCIAL_7555_DRAFT2693_PUSHED_FIRST_CI_RUNNING_C25_HISTORICAL_CLOSED_NO_INTENT_B",
+  "status": "FINANCIAL7555_SECURITY_HOLD_GLOB1505_OWNER_REQUESTED_FULL40_DATA_REVIEWED_CODE_INACTIVE",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
@@ -100,7 +100,7 @@
       ]
     },
     "release": {
-      "state": "FINANCIAL_7555_DRAFT2693_PUSHED_FIRST_CI_RUNNING_C25_HISTORICAL_CLOSED_NO_INTENT_B",
+      "state": "FINANCIAL7555_SECURITY_HOLD_GLOB1505_OWNER_REQUESTED_FULL40_DATA_REVIEWED_CODE_INACTIVE",
       "open": [
         "Financial2660 original first CI running; priority G47 success reported, full original acceptance pending. Shared production window awaits official2657 inactive then2659/Qoyod handoff; no new financial publication authorization.",
         "Future separate R2/R4/R6 recipe02 held for explicit R6 optimize refusal; all six functional candidates remain frozen. Source/SDK/native NOT_RUN for that future subject.",
@@ -143,7 +143,7 @@
     "Current2662 publishing under paid-ready-2662; wait original explicitSucceeded/verify3/inactive and Nabil native assignment/Qoyod handoff before Root Host window.",
     "23 inventory values remain financially_pending and actual budget/financial completeness unproved. Preserve R246 and independent Meta fixes; no estimate-to-cost promotion or ad/worker activation."
   ],
-  "next_safe_action": "Finish first original literal7555 Source CI and current Stock/Balance/AMI/G47/Gateway identities; preserve original skips/failures and actual merge/Source checkout proof. Independently audit the new7555 candidate and original Linux loader/equality/upload/clean chain. Recheck fresh Main; only then prepare intent-onlyB with independent actual-object review and first reviewed-B Host/package proofs. Actual Code rehearsal requires fresh original inactive guard and separate exact-version approval before publication. Continue full40 data review/7555 hypothetical-base refresh without asserting financial21 exists in actualMainD80 or transferring old outcomes. Root is sole shared-file/Git writer.",
+  "next_safe_action": "Complete isolated exact3-file glob15.0.5 lock materialization and inspect all closure/version/provenance/engine/publication changes. Preserve original7555 SecurityFAIL/first-CI originals and immutable candidate; never waive/retry/retag it into B. After compatibility, unchanged strict audit/backport/full frontend checks and independent diff review, Root prepares a new actual Source and collects its own applicable workflow set/first candidate from fresh Main. Full40 remains component data only until financial21 is present in actualMain. Actual /app change/rehearsal still requires a new original inactive status and sufficient safe disk space; separate exact-version publish approval is required.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2607",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "98d7bfc2f300619d0a0b743f4ac3f769f0694ae5",
@@ -306,7 +306,7 @@
     "v5_release_readiness": "BLOCKED WIP lineage contains inherited intent merge; final source A requires a clean reviewed lineage from current production with task delta excluding inherited intent",
     "dashboard_runtime_gate": "FAILURE historical JSON metadata mismatch; baseline under independent verification; no golden update or gate waiver"
   },
-  "current_checkpoint": "FINANCIAL_7555_DRAFT2693_PUSHED_FIRST_CI_RUNNING_C25_HISTORICAL_CLOSED_NO_INTENT_B",
+  "current_checkpoint": "FINANCIAL7555_SECURITY_HOLD_GLOB1505_OWNER_REQUESTED_FULL40_DATA_REVIEWED_CODE_INACTIVE",
   "production_git_update_observed": {
     "head": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
     "preserve_changes": [
@@ -9812,7 +9812,7 @@
     "independent_actual_peer_sha256": "e5f1f668b234df63dc1a51c0ac58fe6938c0cde99ab20f34fe35e09be3040ff7",
     "actual_acceptance": "CURRENT-B3B593-RELEASE/MAIN-STAGING/COLD-RELOCATION-INPUTS/RELOCATION-ACTUAL-ACCEPTANCE-01.json"
   },
-  "state": "FINANCIAL_7555_DRAFT2693_PUSHED_FIRST_CI_RUNNING_C25_HISTORICAL_CLOSED_NO_INTENT_B",
+  "state": "FINANCIAL7555_SECURITY_HOLD_GLOB1505_OWNER_REQUESTED_FULL40_DATA_REVIEWED_CODE_INACTIVE",
   "current_production_baseline": {
     "observed_Git_head": "3af65660a1fa9bc661d9b30ac461675c730c4de5",
     "financial_source_base": "8657995ec31d4a88ffa5ecc6c1547c5a2611be5d",
@@ -9841,7 +9841,7 @@
     "inherited_Main_intent_describes_A": false,
     "old_Draft2664_preserved": true
   },
-  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-66.json",
+  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-67.json",
   "pinned_J6_static_input_acceptance": "FINANCIAL-RECONCILIATION/J6-INPUT-ACCEPTANCE-01.json",
   "historical_current_checkpoint_before_f166_success": "QUALIFIED_CURRENT_B_NATIVE_REHEARSAL_ACCEPTED_OWNER_PUBLICATION_APPROVAL_PENDING",
   "current_followups_source": {
@@ -10298,10 +10298,12 @@
     "inherited_intent_describes_new_A": false,
     "new_B": null,
     "new_release_identity": null,
-    "first_current_Source_CI": "RUNNING_NOT_ACCEPTED",
+    "first_current_Source_CI": "HOLD_SECURITY_GATE_FAILED",
     "current_base_matches_checkpoint_Main": true,
     "actual_shared_Code_rehearsal": false,
-    "publication_authority": false
+    "publication_authority": false,
+    "candidate_data_RG": "rg5-76fac6e117b901adf65c3ab52350f49904c3044f2730139c537a827b5cd5dd50",
+    "candidate_data_only": true
   },
   "next_native_Google_WIP": {
     "comparison_A": "88ea6d54a2b1596f84823145027c92ca2d1f6043",
@@ -10369,20 +10371,74 @@
     "global_unique_test_total": "NOT_CLAIMED"
   },
   "next_parallel_preparation": {
-    "state": "EXACT40_COMPONENT_ASSEMBLY_WIP_NOT_SOURCE_OR_CI_ACCEPTED",
-    "actual_changed_paths": 40,
+    "state": "FULL40_COMPONENT_DATA_REVIEWED_NOT_RUN",
+    "base_Source": "7555beb75b0c02089b16bb2ad104a459b1afd556",
+    "component_tree": "cec41ec5bf3bdd113df3c8735ccea1c0bd1849d3",
+    "component_backend": "8caa8a095ecf6b7dfa836444f73f6c9adef91d65",
+    "records": 7752,
+    "changed_paths": 40,
     "modified": 33,
     "added": 7,
-    "component_base": "C25 historical only",
-    "component_tree": "5df8c3f350cf0890372eb01e84cf36e21589638c",
-    "current7555_component_refresh": "RUNNING_DATA_ONLY",
-    "independent_full40_review": "RUNNING",
-    "scope": "Exact same-repo pull_request head codex/amasi-profit-campaign-integration-20261231;40literalpaths, no push/dispatch grant. All C01 script/test/Snapchat bodies required.",
+    "all40_origins_bodies_modes_hashes_verified": true,
+    "C01_triple_and_C02_Golden325_17_preserved": true,
     "financial21_in_actual_Main_precondition": false,
-    "financial20_outside_AMI_must_remain_exact": true,
-    "C02": "Literal marketingee6f override once; Golden e845/325/17 oracles unchanged; final binding pending",
-    "C03": "Final actual Source/base/tree/body identities/tests remain null until financial21 is present in actual future base",
-    "inert_remote_inputs": "Root62/64/65 envelopes and fixed upstream branch bodies remain recoverable; final full40 model is WIP and not installed",
+    "C03_final_Source_base_identity_tests": null,
+    "fresh_streams_metadata": {
+      "observed_at": "2026-12-30T23:56:13.926Z",
+      "kind": "fresh stream-ref metadata only; no automatic model retarget",
+      "profit": {
+        "ref": "refs/heads/codex/amasi-profit-accuracy-20261230",
+        "sha": "5c2ec7fd7918ed730e5cb944c79fbedfce56f9ee"
+      },
+      "campaign": {
+        "ref": "refs/heads/codex/amasi-ads-intelligence-20261230",
+        "sha": "c288da91fe167846db4ed5813863cb401840fc72"
+      },
+      "campaignPR": {
+        "number": 2679,
+        "head": "c288da91fe167846db4ed5813863cb401840fc72",
+        "base": "b3a5442b1bd5c7b1804ec22ac197799713f613d9",
+        "branch": "codex/amasi-ads-intelligence-20261230",
+        "draft": true,
+        "merged": false,
+        "updated_at": "2026-12-30T19:08:43Z"
+      },
+      "Main": {
+        "ref": "refs/heads/hotfix/prod-snap-meta-final",
+        "sha": "d80b525496f3aa34f2ac17969e793df43538080e"
+      }
+    },
+    "recoverable_inert_patch": "docs/operations/AMASI-AI-MANAGEMENT-20261226/NEXT-STREAM-INTEGRATION/FULL40-SOURCE7555-01.patch.json",
     "activation_or_live_authority": false
+  },
+  "dependency_upgrade": {
+    "state": "OWNER_REQUESTED_GLOB1505_UPGRADE_TWO_LITERALS_APPLIED_LOCK_PENDING",
+    "human_request": "نفّذ ترقية glob المحددة",
+    "approved_paths": [
+      "frontend/package.json",
+      "frontend/yarn.lock",
+      "frontend/scripts/verify-operational-dependency-compat.cjs"
+    ],
+    "version": "15.0.5",
+    "existing_parent_Source": "7555beb75b0c02089b16bb2ad104a459b1afd556",
+    "worktree": "C:\\Users\\amasi\\.codex\\worktrees\\amasi-glob-1505-20261231\\AMASI-SA",
+    "branch": "codex/amasi-finance-release-glob-20261231",
+    "source_or_lock_commit": null,
+    "implementation": "Root owns manifest and expected-literal changes; child will own only lock materialization plus ignored node_modules in this isolated worktree, after Root67 durable gate. No shared files or Git writes delegated.",
+    "verification_mode": "fix-finding standard: unchanged dependency audit as focused trigger plus legitimate consumers and full owning-package checks; no exploit/vulnerability reproduction",
+    "baseline": "Exact7555 original SecurityGate step9 fullJest success/step10audit exit1;3GHSA on6resolution paths. Current original control does not prove upgrade compatibility.",
+    "managed_evidence_contract": {
+      "relativePath": "artifacts/glob1505/baseline-and-contract.json",
+      "sha256": "21050ae010792e5c0f8e395a7983e1b8e664895e33835b72de270651134bc747",
+      "target_worktree": "C:\\Users\\amasi\\.codex\\worktrees\\amasi-glob-1505-20261231\\AMASI-SA",
+      "storage": "persistent Codex Security artifact collection; new helper/test logs use managed temporary then persistent import"
+    },
+    "local_toolchain": "Existing Node24.19.0/Yarn1.22.22; later current original governedNode22.23.2 CI still required",
+    "old_PIN_or_GHSA_waiver": false,
+    "audit_profile_release_AGENTS_edits": false,
+    "tests": "NOT_RUN",
+    "inert_recovery": "docs/operations/AMASI-AI-MANAGEMENT-20261226/SECURITY-GLOB-1505/APPROVED-LITERALS-WIP-01.patch.json",
+    "source_mutation_scope": "Three files only; no direct dependency/parent migration or unrelated version changes",
+    "publication_authority": false
   }
 }

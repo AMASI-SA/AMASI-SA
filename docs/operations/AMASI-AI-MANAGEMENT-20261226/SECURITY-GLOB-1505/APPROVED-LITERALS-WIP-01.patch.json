@@ -1,0 +1,9 @@
+{
+  "kind": "inert_utf8_patch_envelope_v1",
+  "state": "OWNER_REQUESTED_UPGRADE_WIP_LOCK_NOT_MATERIALIZED_TESTS_NOT_RUN",
+  "base_Source": "7555beb75b0c02089b16bb2ad104a459b1afd556",
+  "patch_bytes": 1232,
+  "patch_sha256": "ff14539a7c2d2f258c121cc3668dec75f1b537df13cc7e3d8ef56fc9c845e968",
+  "patch_utf8": "diff --git a/frontend/package.json b/frontend/package.json\nindex 73aa1b6501..3af37e8040 100644\n--- a/frontend/package.json\n+++ b/frontend/package.json\n@@ -116,7 +116,7 @@\n     \"source-map-js\": \"1.2.2\",\n     \"follow-redirects\": \"1.16.2\",\n     \"minimatch\": \"11.0.25\",\n-    \"glob\": \"14.0.6\",\n+    \"glob\": \"15.0.5\",\n     \"exceljs/unzipper\": \"0.12.5\"\n   }\n }\ndiff --git a/frontend/scripts/verify-operational-dependency-compat.cjs b/frontend/scripts/verify-operational-dependency-compat.cjs\nindex 61c7e3898c..abb93a4995 100644\n--- a/frontend/scripts/verify-operational-dependency-compat.cjs\n+++ b/frontend/scripts/verify-operational-dependency-compat.cjs\n@@ -17,7 +17,7 @@ const { version: redirectVersion } = require(\"follow-redirects/package.json\");\n \n async function main() {\n   assert.equal(minimatchVersion, \"11.0.25\", \"unexpected minimatch version\");\n-  assert.equal(globVersion, \"14.0.6\", \"unexpected glob version\");\n+  assert.equal(globVersion, \"15.0.5\", \"unexpected glob version\");\n   assert.equal(routerVersion, \"7.18.5\", \"unexpected React Router version\");\n   assert.equal(routerDomVersion, routerVersion, \"React Router DOM version mismatch\");\n   assert.equal(redirectVersion, \"1.16.2\", \"unexpected follow-redirects version\");\n",
+  "remaining": "Materialize only the authorized Yarn closure; inspect all new transitive metadata/lock delta, then compatibility/audit/full regression/fresh Source CI. No bypass or B from failed7555."
+}
