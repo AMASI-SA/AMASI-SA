@@ -55,11 +55,11 @@ def make_inventory_stocktake_router(db, current_user):
 
     @router.get("/movements")
     async def movements(response: Response, user=Depends(current_user),
-                        handoff: Literal["pilot13"] | None = None):
+                        handoff: Literal["pilot13"] | None = None, originals: bool = False):
         if handoff == "pilot13":
             from inventory_pilot_handoff import read_handoff
             response.headers["Cache-Control"] = "private, no-store"
-            return await read_handoff(db, user)
+            return await read_handoff(db, user, originals=originals)
         return await service.movements(db, user)
 
     @router.get("")
