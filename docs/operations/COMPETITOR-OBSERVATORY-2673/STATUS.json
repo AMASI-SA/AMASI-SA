@@ -7,7 +7,7 @@
   "source_base_sha": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
   "status_branch": "codex/competitor-observatory-2673-ops",
   "status_branch_base_sha": "6b69ea5eaf2af9edce30b305a2a18424ebdaf1c7",
-  "observed_at_utc": "2026-12-31T16:18:41.828853+00:00",
+  "observed_at_utc": "2026-12-31T16:35:34.365514+00:00",
   "activation_checkpoint_update": {
     "configuration_epoch": 2,
     "equivalent_native_binding_active": true,
@@ -34,7 +34,7 @@
     "public_source_or_image_changed": false,
     "latest_operating_instruction": "https://github.com/AMASI-SA/AMASI-SA/issues/2673#issuecomment-8255655552",
     "latest_progress": "https://github.com/AMASI-SA/AMASI-SA/issues/2673#issuecomment-8259246016",
-    "next_action": "Finish same-head CI evidence and independent review, report completed native run facts privately, continue permanent roles and coordinate through supervisor/financial owner. No shared /app, guard, A/B or publication without explicit handoff.",
+    "next_action": "Send final source-only rollup and exact fresh production comparison to supervisor. ObserveQoyod2701 role without interference. Preserve all first-period results and permanent workers. No A/B or shared release action until supervisor acceptance and explicit financial handoff; any changed source requires fresh CI and intent.",
     "first_due_scheduled_runs": 7,
     "first_due_succeeded": 5,
     "first_due_quarantined": 2,
@@ -49,7 +49,7 @@
   },
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2694",
   "draft": false,
-  "state": "Verified initial release and financial role returned. Permanent isolated collection finished seven scheduled sources: five accepted, two quarantined; eighth registration awaits Draft2700. All-eight operation remains incomplete. Final source74d CI still has pending shared workflows; no new A/B or release window.",
+  "state": "Final observatory fix source74d passed all10 original governed workflows, with21successful and6conditional skipped checks. Draft2700 remains under supervisor review; shared role belongs toQoyod2701. Initial live operation is partial: seven registered, five accepted, two quarantined and eighth unsaved. No new A/B, merge, App or guard work.",
   "development_acceptance": {
     "reviewed_source_sha": "42cfebf7b83fbd47bb13cdd8ba64b9ebc3c72fc2",
     "original_delivery_sha": "bc299d8440cfa8abf76c985117eae89cd262942d",
@@ -170,7 +170,7 @@
     "latest_shared_production_reference": "7960688b4a1796f235784000483286596aa9e25c; financial2698, not a new Root deployment."
   },
   "remaining": [
-    "Complete all ten final-source governed workflows and independent evidence rollup, obtain supervisor acceptance and explicit financial handoff before any new release path.",
+    "Supervisor review of final same-head10-workflow evidence; fresh latest-production source qualification if changed; explicit financial handoff before any new release path.",
     "After an approved and fully verified new server release, register the eighth list through the original native owner workflow without expanding its existing policy or worker grant.",
     "Let the permanent worker claim each due slot once; preserve first-period quarantines and avoid manual compensation, replay or fabricated historical captures.",
     "Verify a genuine complete eight-list scheduled round, bounded historical proof in UI, images, independent ranks and final report downloads; return the verified page."
@@ -205,8 +205,8 @@
   },
   "production_changed": true,
   "continuity_ledger": "Issue1006 is at platform comment limit; current task issue2673, Draft2683 and this separate unmerged Ops status branch hold continuation. Ops commits must not be merged into source A2 or after B.",
-  "next_safe_action": "Finish same-head CI evidence and independent review, report completed native run facts privately, continue permanent roles and coordinate through supervisor/financial owner. No shared /app, guard, A/B or publication without explicit handoff.",
-  "previous_status_checkpoint_sha": "3f897388db5837c8f477b6744db031eb03a58a63",
+  "next_safe_action": "Send final source-only rollup and exact fresh production comparison to supervisor. ObserveQoyod2701 role without interference. Preserve all first-period results and permanent workers. No A/B or shared release action until supervisor acceptance and explicit financial handoff; any changed source requires fresh CI and intent.",
+  "previous_status_checkpoint_sha": "63955beb52fd2eb6b785b05e1abcb546d67701a4",
   "historical_frozen_B_sha": "0954a2e528eeb1d8e8fb09436219162bbad9ca7e",
   "intent_commit_B": "094d15a5acd10cc5f7c46eba69de98cec9ac1f2b",
   "frozen_B_final_checks": {
@@ -1648,10 +1648,30 @@
     "complete_build_success": true,
     "original_ZIP_CRC_XML_reviewed": true,
     "original_ZIP_SHA256": "4ae6168637e8ec2e6ec28fb5c0e43ccf32464cc142b334e768e981a37928dbda",
-    "remaining_shared_CI_workflows_pending": true,
+    "remaining_shared_CI_workflows_pending": false,
     "known_private_values_absent_from_diff": true,
     "worker_contract_image_and_schema_unchanged": true,
-    "A_B_or_shared_release_work_started": false
+    "A_B_or_shared_release_work_started": false,
+    "original_workflows_success": 10,
+    "workflows_failed_cancelled_pending": 0,
+    "successful_checks": 21,
+    "conditional_checks_skipped": 6,
+    "successful_job_full_logs": 20,
+    "original_ZIPs_digest_and_CRC_verified": 15,
+    "original_evidence_index_SHA256": "8dec829e7563f8b89569a5fbaa7f6b54c893fca7861f64f9267fa850e9c850e1",
+    "observatory_native_TLS_Mongo_added_cases_passed_without_skip": 6,
+    "operational_backend_passed": 9834,
+    "operational_demand_read_passed": 115,
+    "shipping_contracts_passed": 16,
+    "stock_eligibility_passed": 7891,
+    "operational_artifact_committed_source_and_tree_match": true,
+    "original_first_CI_failed_ZIP_also_downloaded_verified_and_preserved": true,
+    "original_first_CI_backend_passed": 627,
+    "original_first_CI_backend_failed": 2,
+    "CI_rerun_or_gate_timeout_policy_change": false,
+    "security_suite_skip_disclosure": "Existing Security groups104skipped/1deselected; no overall zero-skip claim. Observatory633case XML has zero skips/errors/failures.",
+    "audit_disclosure": "LOWunique1/path2, exceptionsNONE, blocking0 under unchanged policy; not zero advisories.",
+    "source_acceptance": "Awaiting independent supervisor review, fresh latest-base requalification if Main advances and explicit financial handoff; green CI is not release authorization."
   },
   "current_real_UI_and_report_verification": {
     "accepted_sources": 5,
@@ -1666,6 +1686,20 @@
     "original_small_list_PDF_pages": 5,
     "original_small_list_PDF_embedded_Arabic_font": true,
     "all_eight_complete": false,
-    "private_source_data_in_repository": false
+    "private_source_data_in_repository": false,
+    "first_product_one_point_real_history_verified_for_accepted_lists": 5,
+    "displayed_history_times_match_actual_capture_minute": true,
+    "all_export_product_hosts_match_registered_source_host": true,
+    "small_list_PDF_all5_pages_visually_reviewed": true
+  },
+  "current_live_quarantine_boundary_review": {
+    "review_comment": "https://github.com/AMASI-SA/AMASI-SA/pull/2700#issuecomment-8259481374",
+    "two_current_ordinary_browser_destinations_with_selected_best_selling_match_only_approved_single_slash_alias": true,
+    "same_private_approved_profile_and_registered_identity_preserved_offline": true,
+    "original_rejected_payload_complete_URL_and_facts_available": false,
+    "original_failed_payload_reconstructed_or_credited": false,
+    "original_quarantines_unchanged": true,
+    "full_future_capture_success_claim": false,
+    "future_genuine_scheduled_round_required": true
   }
 }
