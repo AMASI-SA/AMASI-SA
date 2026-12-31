@@ -88,6 +88,25 @@ def test_committed_native_event_exactly_once_at_pinned_point(monkeypatch):
             pinned = await pilot.read_handoff(db, OWNER)
         assert pinned["actual_restock"] is None
         event, = committed
+        from bson import json_util
+        import json
+        wire = await pilot.read_handoff(db, OWNER, originals=True)
+        private = json_util.loads(json.dumps(wire))["payload"]
+        assert pilot.sha256(pilot._canonical(private)).hexdigest() == wire["payload_sha256"]
+        assert len(private["helper_projection"]["source_lines"]) == 13
+        assert any(q["collection"] == ENTRIES and not q["original_reread"] for q in private["metadata"]["queries"])
+        assert private["helper_projection"]["actual_restock"] == [event]
+        bindings = private["derived_source_issue_bindings"]
+        binding, = bindings
+        assert binding["source_issue_id"] == event["original_issue_id"]
+        assert binding["consumed_batch_id"] == event["consumed_batch_id"]
+        assert binding["proof_id"] == event["proof_id"] and binding["occurred_at"]
+        assert binding["reservation_id"] == event["reservation_id"] and not binding["stored_mongo_event"]
+        cases, = private["originals"]["return_cases"]
+        assert cases["shape"] == "original_source_projection" and cases["count"] == 1
+        assert "employee_note" not in cases["documents"][0]
+        movements, = private["originals"]["warehouse_location_events"]
+        assert sum(d["id"] == event["id"] for d in movements["documents"]) == 1
         await db.warehouse_location_events.update_one({"id": event["id"]}, {"$set": {"employee_note": "PRIVATE"}})
         async with httpx.AsyncClient(transport=app(db, OWNER), base_url="http://test") as reader:
             for _ in range(2):
