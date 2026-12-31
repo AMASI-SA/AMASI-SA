@@ -1,6 +1,32 @@
 # Qoyod prelookup recovery — operational handoff
 
-## CURRENT37 distinct receipts verified:15 Root NEW +22 existing;2 reviews prepared
+## CURRENT39 distinct receipts:17 Root NEW +22 existing; tracked jobs terminal
+
+The exact interrupted-review2 plan was confirmed ONCE after fresh original
+statusinactive. Native ACK saved2of2. Original Production job/lock GETs now prove
+both SUCCEEDED with exact positive invoice/payment pairs and matching lock owner.
+Jobs created05:38:49.967/50.079UTC,finished05:41:31.265/05:44:27.100UTC; lock finish
+05:41:31.120/05:44:26.948UTC. Private NATIVE-INTERRUPTED-REVIEW2-SUCCEEDED-20261231.json
+and worksheet retain unchanged exact values and IDs. No new pair from a queued
+ACK or marker-only record. Root NEW total17, existing22,distinct verified39.
+No tracked Root submission remains queued/running; this is NOT a global worker
+idle claim or publication handoff. Keep all legacy unknown job/lock holds intact.
+
+Next bounded step is original authenticated GET /manual/attempt reads for the27
+remaining displayed lookup candidates. Existing needs_review jobs are read/audited,
+not resubmitted. Any no-job/admissible cases must still use the original paid-only
+review flow and provider/absence/write fences, with fresh inactive publication
+status before new submission. No unconditional retry, key clearing or DB write.
+The old3 initial Salla failures also remain held; source proof must precede any
+proposed recovery. Read-only source/audit work is independent of publication.
+
+Coordination update: current Root jobs terminal at05:44:27UTC; no current manual
+loop is submitting. I am checking remaining candidate admissibility before an
+explicit handoff decision; no firm end time until this bounded read completes.
+Next auto cycle is06:13UTC per original status. No cycle/monitor was stopped or
+newly triggered; original2692 verify remains complete and is not repeated.
+
+## PRIOR37 distinct receipts verified:15 Root NEW +22 existing;2 reviews prepared
 
 Original authenticated Production GET reads work in the existing Chrome session
 without extracting any cookie/token. The exact Root job anchor matches its
