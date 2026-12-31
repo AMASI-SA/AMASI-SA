@@ -1,5 +1,44 @@
 # Qoyod prelookup recovery — operational handoff
 
+## CURRENT2696 B518 frozen; native exact-B rehearsal prepared, not run
+
+SourceA2 b2019e8cedef9002f5e55b848b239601aaec1663; intent-only B
+51840657aeb42c48f8e9c6af51305c3082de7706 is pushed in Draft2696.
+BaseJ6f37b4b3328ced92c1c1654beacb3f3694894d15; tree22fc76e7d33a496fdfe7d228c163266cc6e98b9d;
+RG rg5-473611f59258c7de65a3369e9953e08980acf9f10caf0cb2dd6688744d2a11b7.
+Original SourceA2 build52922694890 succeeded. Artifact18312945235 is513624B,
+ZIP SHA2562455953fa5d870e0c173322a83b7e763b356237e1e350b79c44c276c08ec4677,
+downloaded and exactly verified. Original intent1800872B SHA256
+6a0a270fa768ee1bd4766cc2a4393d4645818abfc533ce286a87866c64782981.
+GitB contains the exact bytes, A2 ancestor, and A2-to-B diff is intent only.
+
+Independent committed-Git checks match1509Frontend,1773Backend and373control
+records, all6critical hashes and unchanged client binding. This is NOT a full
+Windows filesystem validation: the original loader rejected Windows mode0666,
+and the tracked-source helper rejected Windows checkout.env content/mode.
+No permissions/checks were weakened or values rewritten. Original Linux CI
+artifact and required unmodified Linux exact-B adapter rehearsal remain the
+release authority. B's actual Host20/24 clean-clone CI is running automatically;
+no duplicate workflow dispatch was started. New exact-version publish approval
+does not exist; no merge, App source change, lease or financial write.
+
+Native rehearsal helper prepared privately:4910B SHA256
+be66ec249d06c2bc156075acb8d2b50a2d897ff9d4a0e7d1b85d612553163c6f.
+It checks original guardinactive/AppM6f37/productionbranch/trackedclean, clones
+to isolated tmp, fetchesB and calls the original adapter once; no lease/publish.
+The script/launcher are PREPARED only; do not claim they ran until native PID,
+state and original log evidence exist. Private candidate-2696-b201 holds all
+immutable provenance and limitations. Next: launch once in own Terminal2 after
+current surface/readiness check, then follow original state without relaunch.
+
+Expanded native receipt audit is30of428new targets, saved privately. Three
+lookup-phase locks have no manual job and pass saved display selection, but
+the ORIGINAL read-only interruption preview at07:39:50UTC admitted0of262.
+Complete hold/run evidence is still missing/unproven; none was queued/rearmed.
+The3old generic jobs and35reference jobs remain held. No new Root count credit;
+41native pairs remain17RootNEW+24existing, with8penny/current-total conflicts
+kept separate. Continue the remaining398 GET reads independently while CI runs.
+
 ## CURRENT2696 SourceA2 b201:readonly admission preview; actual release build queued
 
 Pushed b2019e8cedef9002f5e55b848b239601aaec1663 on the isolated initial-refresh
