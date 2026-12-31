@@ -7,10 +7,10 @@
   "source_base_sha": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
   "status_branch": "codex/competitor-observatory-2673-ops",
   "status_branch_base_sha": "6b69ea5eaf2af9edce30b305a2a18424ebdaf1c7",
-  "observed_at_utc": "2026-12-31T11:52:05.272674+00:00",
+  "observed_at_utc": "2026-12-31T12:00:51.840746+00:00",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2694",
-  "draft": true,
-  "state": "Frozen B094 all original first-attempt CI qualified and independently reviewed; current native receiving gates read; ready for fresh coordinated normal merge and actual v5 rehearsal. No merge/Appsource/lease/publication yet.",
+  "draft": false,
+  "state": "B094 originalCI independently sealed; PR2694 made ready11:58:24UTC. Three automatically triggered ready_for_review workflows are separately checked, no source/App/lease/merge/publish change.",
   "development_acceptance": {
     "reviewed_source_sha": "42cfebf7b83fbd47bb13cdd8ba64b9ebc3c72fc2",
     "original_delivery_sha": "bc299d8440cfa8abf76c985117eae89cd262942d",
@@ -108,7 +108,9 @@
     "prior_release_window": "2692 completion is now documented; current financial work and upcoming2695 must be coordinated without interference",
     "handoff_acknowledgement": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8251861883",
     "current_cycle_activity": "Root authenticated nativeGET11:44:57UTC idle/complete; latest finish unchanged; nextdue is not future quiescence.",
-    "current_reference_job_activity": "Root authenticated nativeGET11:45:21UTC:318 untruncated review_reference jobs,283succeeded35needs_review, queued/running/reference_queued0; does not establish all manual jobs or locks."
+    "current_reference_job_activity": "Root authenticated nativeGET11:45:21UTC:318 untruncated review_reference jobs,283succeeded35needs_review, queued/running/reference_queued0; does not establish all manual jobs or locks.",
+    "latest_Root_window_update": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8253260629",
+    "latest_native_premerge_gate": "Root original read11:56:42.690765-11:56:43.968690UTC:inactive/prod6f/clean/freshfetch6f,sourcebranchB094/tree9d94 exact,81incoming paths,zero untrackedcollisions. No App source change."
   },
   "remaining": [
     "Refresh current role/origin/guard/conflict boundary and normal merge2694 preserving A/B and exactBtree; never mergeOps.",
@@ -122,8 +124,8 @@
   "release_guard": "OriginalRoot /app status executed11:42:36UTC:inactive/prod6f/clean/freshfetch6f. No lease/prepare/prepublish/verify by observatory. Refresh before any App source update or rehearsal and before prepare/prepublish.",
   "production_changed": false,
   "continuity_ledger": "Issue1006 is at platform comment limit; current task issue2673, Draft2683 and this separate unmerged Ops status branch hold continuation. Ops commits must not be merged into source A2 or after B.",
-  "next_safe_action": "Fresh GitHub role/origin read, normalmerge exactB094 only after confirming no intervening source/window change. Then originalinactiveguard before Appff/rehearsal. SourceB stays frozen; no Appbuild/lease/publish has happened.",
-  "previous_status_checkpoint_sha": "4ed7f00aa4ab62ba60f9f631d9188bb1f9a59452",
+  "next_safe_action": "Review three automatic ready_for_review original runs on sameB094 until completion, preserve original40run seal separately; then fresh window/origin and normalmerge preserving Btree before guarded nativeAppff/rehearsal.",
+  "previous_status_checkpoint_sha": "672c7f11f198ec87946deb4061a0069e63406459",
   "historical_frozen_B_sha": "0954a2e528eeb1d8e8fb09436219162bbad9ca7e",
   "intent_commit_B": "094d15a5acd10cc5f7c46eba69de98cec9ac1f2b",
   "frozen_B_final_checks": {
@@ -1266,5 +1268,22 @@
       "original_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52955042527",
       "run_id": 52955042527
     }
+  },
+  "current_B_ready_event_verification": {
+    "ready_at_utc": "2026-12-31T11:58:24Z",
+    "source_head_unchanged": "094d15a5acd10cc5f7c46eba69de98cec9ac1f2b",
+    "trigger": "ready_for_review automatic, not a manually rerun workflow",
+    "new_original_attempts": {
+      "MZ2AccountingModule": 52960455383,
+      "SnapchatPublication": 52960455421,
+      "SnapchatSettings": 52960455385
+    },
+    "last_results": {
+      "MZ2AccountingModule": "running; backend pass, frontend tests done, realMongo running",
+      "SnapchatPublication": "success; scope succeeded,backend/frontend conditional skipped",
+      "SnapchatSettings": "success; guard succeeded,backend/frontend conditional skipped"
+    },
+    "SnapchatReporting": "No run created: reviewed pull_request.paths do not intersect J..B. This is not a SKIPPED run.",
+    "new_private_evidence_separate_from_sealed_originals": true
   }
 }
