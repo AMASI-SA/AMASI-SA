@@ -165,6 +165,9 @@ async def test_actual_read_deadline_and_cleanup_are_preserved(monkeypatch, caplo
             stopped.set()
 
     monkeypatch.setattr(exposure, "rows", reader)
+    # This case measures one real timed read. Other source admissions
+    # must not race it for the first error under the shared deadline.
+    monkeypatch.setattr(exposure, "READS", ("unified_orders",))
     with runtime.source_read_budget(.05):
         with pytest.raises(runtime.SourceReadError) as caught:
             await exposure._project(object(), OWNER, operating_state(), as_of=NOW)
