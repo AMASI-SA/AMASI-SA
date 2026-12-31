@@ -1,5 +1,37 @@
 # Qoyod prelookup recovery — operational handoff
 
+## CURRENT2696 SourceA2 b201:readonly admission preview; actual release build queued
+
+Pushed b2019e8cedef9002f5e55b848b239601aaec1663 on the isolated initial-refresh
+branch/Draft2696. Five files only, adding manual/routes.py to the prior4.
+Owner-bound GET /manual/prepaid-initial-refresh/{order_number} returns a scoped
+metadata eligibility result with no provider call, job creation or DB mutation.
+The individual UI action requires an exact read-only preview before enqueue;
+the worker independently repeats proof, current settlement/accounting and lock
+gates. Preview eligibility is not fresh payment proof or durable permission.
+Actual9 legacy candidates remain unverified; existing unknowns stay held.
+
+Fresh local167backend+91subtests and72Frontend tests pass. API baseline2HTTP404
+and4unproven-preview UI failures demonstrate the gap before this slice. Earlier
+test import and BSON preinsert-vs-stored timestamp assertion issues are recorded
+as test setup/correctness issues, not product reproduction. Stored dates are
+compared before/after; no Production time/value was rewritten. Cancellation,
+owner binding and no-state-change cases pass. Root3old generic jobs stay held.
+
+SourceA1 CI snapshot saved privately:23success/6conditional skip/1running at the
+observation; not a final aggregate. SourceA2 receives fresh CI. Separately,
+original mezan-production-release source-candidate build dispatched ONCE at
+07:20:58UTC,run52922694890,headb201,base6f37b4b3328ced92c1c1654beacb3f3694894d15
+after fresh remote Main proof. That workflow explicitly does not publish or
+create a lease. No B intent is frozen and no native rehearsal/publish approval
+exists yet. Do not retrigger an accepted build or rerun completed2692 verify.
+
+MongoViewer ordinary reload/reconnect still leaves its hidden connection dialog
+unusable; no raw URI/credential read, new connection, DB query or state edit.
+Use original authenticated native GETs for independent current receipt audits
+while CI runs. No extra Root financial submission/App/lease occurred; temporary
+window return8246692451 remains operative subject to fresh pre-write checks.
+
 ## CURRENT2696 isolated source candidate; temporary operating window returned
 
 Finance explicitly returned the temporary operating window in2563comment8246692451:
