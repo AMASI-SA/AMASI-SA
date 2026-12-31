@@ -4,6 +4,8 @@
   "branch": "codex/competitor-observatory-2673-live-qualification-fix",
   "base": "7960688b4a1796f235784000483286596aa9e25c",
   "supervisor_direction": "https://github.com/AMASI-SA/AMASI-SA/issues/2673#issuecomment-8258074571",
+  "additional_review": "https://github.com/AMASI-SA/AMASI-SA/pull/2700#issuecomment-8258482955",
+  "CI_diagnosis_review": "https://github.com/AMASI-SA/AMASI-SA/pull/2700#issuecomment-8258589339",
   "state": "Draft PR2700 for independent review; final governed CI pending, not ready for merge or release",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2700",
   "changes": [
@@ -17,13 +19,19 @@
     "causes": "remote_source_changed for intended one-slash aliases and missing run evidence summary"
   },
   "affected_local_final": {
-    "passed": 165,
+    "passed": 171,
     "failed": 0,
     "skipped": 0,
     "environment": "Existing isolated Windows Python3.13.15 / pytest9.1.1; secondary evidence, not governed Linux CI",
-    "command": "python -m pytest --noconftest -q -Werror --junitxml=<private artifact> <nine affected observatory modules>",
+    "command": "python -m pytest --noconftest -q -Werror --junitxml=<private artifact> <nine affected modules and six actual HTTPS/Mongo cases>",
     "actual_HTTPS_alias_cases_executed_locally": 2,
     "actual_HTTPS_alias_cases_passed": 2,
+    "additional_actual_HTTPS_cases_passed": 4,
+    "actual_first_save_race": "Active epoch1 policy and original Mongo-backed authority: unforced HTTP201/201; occupied native mutation slot with controlled timing HTTP409/201, then same-key retries converge on one original source and unchanged definition boundary.",
+    "original_failed_PATCH_diagnosis_proved": "Actual PATCH pending, matching queued URL/approved epoch/digest, two ready unexpired global receipts and new claim null. No timeouts or retention were changed.",
+    "original_duplicate_path_proved": "Original archive preview/import wins before original HTTPS collection commit at its durable staged server timestamp. Native duplicate_observation true, own proof shown, missing own proof never borrows older pointer, report remains one baseline. No deduplication rule changed.",
+    "synthetic_UI_proof_test_added": "Rendered round table distinguishes one verified bounded summary from missing, duplicate-missing and quarantined rows; governed frontend execution pending.",
+    "independent_list_new_product_report": "A product already seen in one list can first appear later in another. Only the latter becomes new; both missing previous ranks/deltas stay unknown without a matching list baseline.",
     "actual_HTTPS_environment": "Disposable loopback-only Mongo8.0.12 replica set, actual verified TLS and two route apps, existing Windows Python3.13.15 environment; owned test Mongo stopped after execution",
     "governed_CI_pending": true
   },
@@ -34,7 +42,7 @@
     "backend_failed": 2,
     "backend_skipped": 0,
     "frontend": "success",
-    "classification": "New TLS fixture requested a third fresh preview within8s while both fixed global permits retain receipts for60s. No server/runtime failure or assertion was waived. Fixture now reuses each verified logical preview key for its same-URL save, as the existing harness source helper does; all preview, resave, duplicate and collection assertions remain.",
+    "classification": "New TLS fixture requested a third fresh preview within 8s while both fixed global permits retain receipts for 60s. No server/runtime failure or assertion was waived. Fixture now reuses each verified logical preview key for its same-URL save, as the existing harness source helper does; all preview, resave, duplicate and collection assertions remain.",
     "production_code_changed_after_first_CI": false,
     "deadlines_retention_or_security_controls_changed": false,
     "automatic_rerun_of_same_commit": false
@@ -42,7 +50,7 @@
   "additional_regression": "A deterministic simultaneous first-save test found a same-URL timestamp overwrite; insert queries now require no existing revision, so both same and opposite spellings recover the winner without changing its history boundary.",
   "worker_compatibility": "Collector, child bridge, HTTPS client, worker command, configuration schema and HTTP contract unchanged. Only server qualification/registration/read projection change. Current reviewed worker remains on its existing image and private configuration; actual HTTPS/Mongo cases cover the old result shape. No worker rebuild or binding expansion.",
   "remaining": [
-    "Governed CI for the corrected TLS fixture on the next source commit; no same-commit rerun.",
+    "Fresh governed CI for the added review proofs and synthetic UI test on the final source commit; no same-commit rerun.",
     "Independent source review and final evidence qualification, including worker compatibility and private-data scan.",
     "Supervisor review and financial coordination before any additional v5 release path."
   ],
@@ -51,5 +59,6 @@
   "prior_verified_release_or_frozen_B_modified": false,
   "existing_permanent_collection_continues": true,
   "source_configuration_or_product_data_in_public_repository": false,
-  "next_safe_action": "Push the corrected test fixture and continuity record, preserve first CI failure, observe new automatic CI and current scheduled collection, and request supervisor review before any additional release."
+  "latest_production_base_rechecked": "7960688b4a1796f235784000483286596aa9e25c",
+  "next_safe_action": "Push review proof tests and continuity record, observe the final automatic CI and current scheduled collection, and send the same-head rollup to the supervisor. No A/B or shared release action before full evidence and explicit financial handoff."
 }

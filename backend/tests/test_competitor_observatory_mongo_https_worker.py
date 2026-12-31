@@ -45,6 +45,8 @@ from competitor_observatory.identity_routes import create_identity_router
 from competitor_observatory.permissions import PAGE_ID
 from competitor_observatory.policy_routes import create_policy_router
 from competitor_observatory.remote_control import CONTROL, RemoteControl, control_id
+from competitor_observatory.remote_jobs import RemoteJobs
+from competitor_observatory.preview_queue import SLOTS as PREVIEW_SLOTS, WORKERS as PREVIEW_PERMITS
 from competitor_observatory.routes import make_observatory_router
 from competitor_observatory.service import ALERTS, RUNS, SNAPSHOTS, SOURCES
 from competitor_observatory.service_auth import IDENTITIES
@@ -108,6 +110,16 @@ def observation(kind="collection", *, changed=False):
         for state in facts["states"]:
             state.update(count=20, more=True, terminal=False, has_more=True)
         facts["end_reason"] = "preview_only"
+    return result
+
+
+def category_observation(url, *, preview=False, count=35):
+    result = capture(category=True, count=count)
+    result.update(url=url, profile_id='fixture', scope='Synthetic category', scope_kind='category',
+                  source_values=['101'], sort='best_selling', suggested_sources=[])
+    if preview:
+        result['sample'] = result.pop('products')[:6]
+        result['evidence']['observation_facts']['end_reason'] = 'preview_only'
     return result
 
 
@@ -571,15 +583,6 @@ async def test_actual_https_category_alias_lifecycle_and_same_round_historical_p
     config['profiles'][0]['list_paths'].append('/category/[A-Za-z0-9]+/?')
     config['profiles'][0]['sources'] = [{'url': first_url, 'scope': 'Synthetic category', 'sort': 'best_selling'}]
 
-    def category_result(url, *, preview=False, count=35):
-        result = capture(category=True, count=count)
-        result.update(url=url, profile_id='fixture', scope='Synthetic category', scope_kind='category',
-                      source_values=['101'], sort='best_selling', suggested_sources=[])
-        if preview:
-            result['sample'] = result.pop('products')[:6]
-            result['evidence']['observation_facts']['end_reason'] = 'preview_only'
-        return result
-
     async with h.browser() as browser:
         await h.approve(browser, config=config)
         worker, _ = await h.worker(browser, config=config)
@@ -597,7 +600,7 @@ async def test_actual_https_category_alias_lifecycle_and_same_round_historical_p
                         pytest.fail(f'native {method} {path} returned before preview: {response.status_code} {response.text}')
                     raise
                 assert task['url'] == requested
-                assert (await worker.submit(task, result=category_result(actual, preview=True)))['status'] == 'accepted'
+                assert (await worker.submit(task, result=category_observation(actual, preview=True)))['status'] == 'accepted'
             response = await asyncio.wait_for(waiter, 10)
             assert response.status_code in {200, 201}, response.text
             return response.json()
@@ -611,7 +614,7 @@ async def test_actual_https_category_alias_lifecycle_and_same_round_historical_p
         source = await native_preview_action('POST', '/sources', first_url, alternate, key=first_key, consume=False)
         first = await h.queue(browser, source)
         task = await h.claim(worker, 'collection')
-        assert (await worker.submit(task, result=category_result(alternate)))['status'] == 'accepted'
+        assert (await worker.submit(task, result=category_observation(alternate)))['status'] == 'accepted'
         initial = await h.db[RUNS].find_one({'_id': first['id']})
         assert 'evidence' not in initial  # Exercise the already-persisted old shape.
 
@@ -623,7 +626,7 @@ async def test_actual_https_category_alias_lifecycle_and_same_round_historical_p
         second = await h.queue(browser, source)
         task = await h.claim(worker, 'collection')
         assert task['source']['url'] == first_url
-        assert (await worker.submit(task, result=category_result(alternate, count=45)))['status'] == 'accepted'
+        assert (await worker.submit(task, result=category_observation(alternate, count=45)))['status'] == 'accepted'
         report = await browser.get(BASE + '/report', headers=h.native(), params={'source_id': source['id']})
         assert report.status_code == 200 and report.json()['comparison']['baseline_only'] is False
 
@@ -640,6 +643,179 @@ async def test_actual_https_category_alias_lifecycle_and_same_round_historical_p
         assert (await own_round())['evidence']['batches'] == 3
         await h.db[SNAPSHOTS].delete_many({'run_id': second['id'], 'user_id': 'owner-a'})
         assert 'evidence' not in await own_round()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize('hold_policy_lease', [False, True])
+async def test_actual_https_active_policy_first_source_race_keeps_winner(https_cluster, monkeypatch, record_testsuite_property, hold_policy_lease):
+    h = https_cluster
+    urls = ['https://shop.example/category/one?sort=bestSell', 'https://shop.example/category/one/?sort=bestSell']
+    config = worker_config()
+    config['profiles'][0]['list_paths'].append('/category/[A-Za-z0-9]+/?')
+    config['profiles'][0]['sources'] = [{'url': urls[0], 'scope': 'Synthetic category', 'sort': 'best_selling'}]
+    from competitor_observatory.service import ObservatoryService
+    original = ObservatoryService._write_source
+    arrived, both = 0, asyncio.Event()
+    acquire = RemoteControl.acquire
+    denied = asyncio.Event()
+    holding = False
+
+    async def hold_first_real_mutation(self, owner, **kwargs):
+        nonlocal holding
+        ticket = await acquire(self, owner, **kwargs)
+        if hold_policy_lease and owner == 'owner-a' and kwargs.get('kind') == 'mutation':
+            if ticket is None:
+                denied.set()
+            elif not holding:
+                holding = True
+                # The actual Mongo-backed lease remains active. Let the other
+                # original acquire return its legitimate busy result first.
+                await asyncio.wait_for(denied.wait(), 5)
+        return ticket
+
+    async def concurrent_insert(self, owner, query, mutation, *, upsert=False):
+        nonlocal arrived
+        if upsert and mutation.get('$set', {}).get('url') in urls:
+            arrived += 1
+            if arrived == 2:
+                both.set()
+            await asyncio.wait_for(both.wait(), 5)
+        return await original(self, owner, query, mutation, upsert=upsert)
+
+    monkeypatch.setattr(ObservatoryService, '_write_source', concurrent_insert)
+    monkeypatch.setattr(RemoteControl, 'acquire', hold_first_real_mutation)
+    async with h.browser() as browser:
+        await h.approve(browser, config=config)
+        worker, _ = await h.worker(browser, config=config)
+        spare = None
+        if hold_policy_lease:
+            server_now = (await h.db.command('hello'))['localTime'].replace(tzinfo=timezone.utc)
+            identity = uuid4().hex
+            # One unrelated original native mutation occupies the other of the
+            # two real mutation slots. The racing inserts contend for the last.
+            spare = await acquire(RemoteControl(h.db), 'owner-a', credential_id='native-owner', kind='mutation',
+                request_key=identity, candidate={'task_id': identity, 'nonce': uuid4().hex, 'attempt': 1,
+                    'deadline': server_now + timedelta(seconds=15)},
+                config_epoch=worker.approval.config_epoch, configuration_sha256=worker.approval.configuration_sha256)
+            assert spare is not None
+        keys = [uuid4().hex, uuid4().hex]
+        requests = [asyncio.create_task(browser.post(BASE + '/sources', headers=h.native(key=key), json={'url': url}))
+                    for key, url in zip(keys, urls)]
+        h.requests.extend(requests)
+        for _ in range(2):
+            task = await h.claim(worker, 'preview')
+            assert (await worker.submit(task, result=category_observation(task['url'], preview=True)))['status'] == 'accepted'
+        responses = await asyncio.wait_for(asyncio.gather(*requests), 10)
+        assert arrived == 2 and any(response.status_code == 201 for response in responses)
+        for response in responses:
+            assert response.status_code in {201, 409}, response.text
+            if response.status_code == 409:
+                assert response.json()['detail']['code'] == 'observatory_worker_policy_busy_or_changed'
+        if hold_policy_lease:
+            assert denied.is_set() and sorted(response.status_code for response in responses) == [201, 409]
+            assert await RemoteControl(h.db).release('owner-a', spare)
+        winner = next(response.json() for response in responses if response.status_code == 201)
+        before = await h.db[SOURCES].find_one({'user_id': 'owner-a', 'id': winner['id']})
+        assert before['remote_config_epoch'] == 1
+        for key, url in zip(keys, urls):
+            retried = await browser.post(BASE + '/sources', headers=h.native(key=key), json={'url': url})
+            assert retried.status_code == 201, retried.text
+            value = retried.json()
+            assert (value['id'], value['url'], value['definition_key'], value['definition_started_at']) == (
+                winner['id'], winner['url'], winner['definition_key'], winner['definition_started_at'])
+        assert await h.db[SOURCES].count_documents({'user_id': 'owner-a'}) == 1
+        assert await h.db[SOURCES].find_one({'_id': before['_id']}) == before
+        record_testsuite_property('observatory_actual_first_save_race_' + ('busy' if hold_policy_lease else 'unforced'), json.dumps({
+            'initial_statuses': [response.status_code for response in responses], 'both_previews_before_insert': arrived == 2,
+            'active_policy_epoch': before['remote_config_epoch'], 'sources': 1, 'winner_boundary_preserved': True}))
+
+
+@pytest.mark.asyncio
+async def test_actual_https_native_patch_waits_for_retained_preview_receipts(https_cluster, record_testsuite_property):
+    h = https_cluster
+    async with h.browser() as browser:
+        await h.approve(browser)
+        worker, _ = await h.worker(browser)
+        source = await h.source(browser, worker)
+        second = asyncio.create_task(browser.post(BASE + '/sources/preview', headers=h.native(key=uuid4().hex), json={'url': URL}))
+        h.requests.append(second)
+        task = await h.claim(worker, 'preview')
+        assert (await worker.submit(task, result=observation('preview')))['status'] == 'accepted'
+        assert (await second).status_code == 200
+        patch = asyncio.create_task(browser.patch(BASE + f'/sources/{source["id"]}', headers=h.native(key=uuid4().hex), json={'url': URL}))
+        h.requests.append(patch)
+        deadline = asyncio.get_running_loop().time() + 3
+        while True:
+            queued = await h.db[PREVIEW_SLOTS].find_one({'user_id': 'owner-a', 'state': 'queued'})
+            if queued is not None:
+                break
+            assert not patch.done(), (await patch).text if patch.done() else ''
+            assert asyncio.get_running_loop().time() < deadline
+            await asyncio.sleep(.01)
+        now = (await h.db.command('hello'))['localTime']
+        permits = await h.db[PREVIEW_PERMITS].find({'state': 'ready', 'lease_until': {'$gt': now}}).to_list(3)
+        assert len(permits) == 2 and not patch.done()
+        assert queued['url'] == URL and queued['remote_config_epoch'] == worker.approval.config_epoch
+        assert queued['config_sha256'] == worker.approval.configuration_sha256
+        assert await worker.claim('preview', uuid4().hex) is None
+        assert not patch.done()
+        record_testsuite_property('observatory_native_patch_backpressure', json.dumps({
+            'native_patch_pending': not patch.done(), 'queued_URL_matches': queued['url'] == URL,
+            'approved_epoch_matches': queued['remote_config_epoch'] == worker.approval.config_epoch,
+            'ready_unexpired_global_receipts': len(permits), 'new_claim': None}))
+        patch.cancel()
+        await asyncio.gather(patch, return_exceptions=True)
+
+
+@pytest.mark.asyncio
+async def test_actual_https_archive_wins_live_duplicate_with_own_round_proof(https_cluster, monkeypatch, record_testsuite_property):
+    h = https_cluster
+    original = RemoteJobs._commit_collection
+    entered, release = asyncio.Event(), asyncio.Event()
+    staged_capture = {}
+
+    async def after_durable_submission(self, service, owner, ticket, staged, result, code, receipt, session):
+        stamp = staged['remote_submission_at'].replace(tzinfo=timezone.utc).isoformat()
+        staged_capture.update(captured_at=stamp, products=deepcopy(result['products']), evidence=deepcopy(result['evidence']))
+        entered.set()
+        await asyncio.wait_for(release.wait(), 3)
+        return await original(self, service, owner, ticket, staged, result, code, receipt, session)
+
+    monkeypatch.setattr(RemoteJobs, '_commit_collection', after_durable_submission)
+    async with h.browser() as browser:
+        await h.approve(browser)
+        worker, _ = await h.worker(browser)
+        source = await h.source(browser, worker)
+        queued = await h.queue(browser, source)
+        task = await h.claim(worker, 'collection')
+        submission = asyncio.create_task(worker.submit(task, result=observation()))
+        h.requests.append(submission)
+        await asyncio.wait_for(entered.wait(), 3)
+        archived = {'schema_version': 1, 'snapshots': [{**staged_capture, 'source_id': source['id'],
+            'definition_key': source['definition_key'], 'sort': 'best_selling', 'complete': True, 'sort_verified': True}]}
+        preview = await browser.post(BASE + '/archive/preview', headers=h.native(), json={'archive': archived})
+        assert preview.status_code == 200 and preview.json()['snapshot_count'] == 1, preview.text
+        imported = await browser.post(BASE + '/archive/import', headers=h.native(), json={'preview_token': preview.json()['preview_token']})
+        assert imported.status_code == 200 and imported.json()['imported_count'] == 1, imported.text
+        release.set()
+        assert (await asyncio.wait_for(submission, 10))['status'] == 'accepted'
+        run = await h.db[RUNS].find_one({'_id': queued['id']})
+        own = await h.db[SNAPSHOTS].find_one({'run_id': queued['id'], 'user_id': 'owner-a'})
+        assert run['duplicate_observation'] is True and own['id'] != run['snapshot_id']
+        assert own['captured_at'] == staged_capture['captured_at']
+        native = await browser.get(BASE + '/runs', headers=h.native())
+        visible = next(row for row in native.json()['runs'] if row['id'] == queued['id'])
+        assert visible['evidence']['exhausted'] is True and visible['evidence']['batches'] == 2
+        report = await browser.get(BASE + '/report', headers=h.native(), params={'source_id': source['id']})
+        assert report.status_code == 200 and report.json()['comparison']['baseline_only'] is True
+        assert all(row['previous_rank'] is None and row['delta_rank'] is None for row in report.json()['products'])
+        await h.db[SNAPSHOTS].delete_one({'_id': own['_id'], 'run_id': queued['id']})
+        missing = await browser.get(BASE + '/runs', headers=h.native())
+        assert 'evidence' not in next(row for row in missing.json()['runs'] if row['id'] == queued['id'])
+        record_testsuite_property('observatory_actual_archive_live_duplicate', json.dumps({
+            'original_import_count': imported.json()['imported_count'], 'native_duplicate_observation': run['duplicate_observation'],
+            'own_proof_shown': True, 'missing_own_proof_not_borrowed': True, 'report_baseline_only': True,
+            'capture_time_from_original_durable_submission': True}))
 
 
 async def assert_unpublished(h, source):
