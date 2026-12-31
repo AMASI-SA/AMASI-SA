@@ -1,6 +1,33 @@
 # Qoyod prelookup recovery — operational handoff
 
-## CURRENT2692 Publishing registered; own lease ACTIVE; no financial writes
+## CURRENT2692 new source is public; platform completion proof still pending
+
+At02:10:14UTC the public /build-meta.json returned application/json and exact
+approved source Ac3db67b1939a184a15f46f97b6ef35de9d3a137b. This is partial live
+evidence only. The registered single attempt has not been repeated. The last
+project state before refresh showed enabled Republish and old100th/2e97997,
+with NEW Deployment Started Dec31 04:50 Riyadh and no newer finished event.
+Refreshing the owned project tab left Emergent at Loading; the two other open
+project tabs also show Loading on read-only inspection. No finish/success log
+or original deployed verify has yet been observed. Do not infer completion.
+
+Fresh original guard status still ACTIVE for actor qoyod-prepaid-2692-root,
+M6f37b4b3328ced92c1c1654beacb3f3694894d15, sourceAc3db above, release
+rg5-0022186892a7d15d0baca2435a7dd618a4e36b09bfa07380d27d02ae6e460ed6,
+prepared_at2026-12-31T01:24:56.514881UTC,protocol5. Original verify1 has NOT
+been launched and financial writes remain held. No new receipts beyond10.
+Private audit/helper paths in PRIOR entries remain current. Git origin remains
+M6f37 and the dedicated status branch was verified clean atd4a692b18f681b568caec1fce4122fbea9498634.
+
+Read the existing historical support reply only; no new mail was sent. Its
+13-16 minute timing and platform-ID clarification apply to the earlier2678
+attempt, not proof about2692. Do not repost or treat that old run as current.
+Next: recover the existing project UI and observe actual newer finished plus
+success log, then launch original verify1 detached without parent timeout;
+require exact success/3 probes and original inactive status before paid sends.
+Do not repeat publish or abort the active attempt on the basis of stale UI.
+
+## PRIOR2692 Publishing registered; own lease ACTIVE; no financial writes
 
 Original prepublish1 PASSED exit0 at01:37:19.096343UTC. Clicking Republish only
 opened a Free republishes popover with final Publish changes. Original fresh
