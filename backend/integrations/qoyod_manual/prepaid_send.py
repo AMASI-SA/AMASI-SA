@@ -97,6 +97,11 @@ async def _initial_refresh_recovery(db, row, hold):
         detail = hold.get("detail") or {}
         if not (hold.get("_id") == f"main:{number}" and hold.get("user_id") == "main"
                 and hold.get("order_number") == number and hold.get("status") == "open"
+                and hold.get("code") == "salla_status_refresh_failed"
+                and not hold.get("resolved_at")
+                and not any(hold.get(key) for key in PRELOOKUP_ID_FIELDS)
+                and not hold.get("manual_retry_attempt_count") and not hold.get("last_manual_retry_at")
+                and not hold.get("last_manual_retry_error")
                 and isinstance(run, str) and run.startswith("qoyod-auto-")
                 and type(hold.get("attempt_count")) is int and hold["attempt_count"] == 1
                 and isinstance(detail, dict) and detail.get("order_number") == number
@@ -132,6 +137,28 @@ async def _initial_refresh_recovery(db, row, hold):
         raise ManualSendRefused("prepaid_existing_hold_blocked",
             "لم يثبت توقف المحاولة الأولى قبل الكتابة؛ يلزم فحص سجلها") from exc
     return True
+
+
+async def inspect_initial_refresh(db, *, user, order_number):
+    """Owner-only metadata preview. Execution must independently recheck it."""
+    from fastapi import HTTPException
+    from security_sensitive_routes import require_qoyod_security_owner
+
+    owner = await require_qoyod_security_owner(db, user)
+    number = str(order_number).strip()
+    if not number or len(number) > 80 or not number.isascii() or not number.isdigit():
+        raise HTTPException(422, "invalid_order_number")
+    result = {"ok": True, "read_only": True, "order_number": number,
+              "eligible": False, "code": "prepaid_existing_hold_blocked"}
+    hold = await db.qoyod_manual_auto_quarantines.find_one({
+        "_id": f"main:{number}", "user_id": "main", "order_number": number, "status": "open"})
+    if hold is None:
+        return result
+    try:
+        await _initial_refresh_recovery(db, {"order_number": number, "orders_user_id": owner["id"]}, hold)
+    except ManualSendRefused:
+        return result
+    return {**result, "eligible": True, "code": "initial_refresh_retry_proven"}
 
 
 async def send_settled_prepaid(db, row, actor, *, prewrite_codes):

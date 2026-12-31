@@ -19,6 +19,16 @@ from integrations.qoyod_manual.send import ManualSendRefused
 OWNER = {"id": "owner", "role": "owner"}
 
 
+def preview_app(db, user=OWNER):
+    from fastapi import FastAPI
+    from integrations.qoyod_manual.routes import make_qoyod_manual_router
+    async def current_user():
+        return user
+    app = FastAPI()
+    app.include_router(make_qoyod_manual_router(db, current_user), prefix="/api")
+    return app
+
+
 @pytest_asyncio.fixture
 async def case(monkeypatch):
     db = AsyncMongoMockClient().db
@@ -133,6 +143,51 @@ async def test_initial_refresh_recovery_uses_the_durable_prepaid_job_and_never_r
                                operation="send_prepaid", request_id="two"))["job"]["status"] == "succeeded"
     assert await jobs.run_once(case.db) is False
     case.sender.assert_awaited_once()
+
+
+@pytest.mark.asyncio
+async def test_initial_refresh_preview_is_owner_scoped_read_only_and_does_not_queue(case):
+    from httpx import ASGITransport, AsyncClient
+
+    await initial_refresh_hold(case)
+    original = await case.db.qoyod_manual_auto_quarantines.find_one({})
+    audit_before = await case.db.qoyod_manual_auto_runs.find_one({})
+    async with AsyncClient(transport=ASGITransport(app=preview_app(case.db)), base_url="http://test") as client:
+        for _ in range(2):
+            response = await client.get("/api/integrations/qoyod/manual/prepaid-initial-refresh/123")
+            assert response.status_code == 200
+            assert response.json() == {"ok": True, "read_only": True, "order_number": "123",
+                                       "eligible": True, "code": "initial_refresh_retry_proven"}
+    assert await case.db.qoyod_manual_auto_quarantines.find_one({}) == original
+    assert await case.db.qoyod_manual_auto_runs.find_one({}) == audit_before
+    assert await case.db.qoyod_manual_send_jobs.count_documents({}) == 0
+    assert await case.db.qoyod_manual_send_locks.count_documents({}) == 0
+    case.read.assert_not_awaited()
+    case.refresh.assert_not_awaited()
+    case.sender.assert_not_awaited()
+
+
+@pytest.mark.asyncio
+async def test_initial_refresh_preview_preserves_unknowns_and_denies_another_user(case):
+    from httpx import ASGITransport, AsyncClient
+
+    await initial_refresh_hold(case)
+    original = await case.db.qoyod_manual_auto_quarantines.find_one({})
+    await case.db.users.insert_one({"id": "other", "role": "owner"})
+    async with AsyncClient(transport=ASGITransport(app=preview_app(case.db, {"id": "other", "role": "owner"})), base_url="http://test") as client:
+        assert (await client.get("/api/integrations/qoyod/manual/prepaid-initial-refresh/123")).status_code == 403
+    unknown = {"_id": "old-job", "user_id": "main", "order_number": "123",
+               "orders_user_id": "owner", "status": "needs_review", "operation": "send"}
+    await case.db.qoyod_manual_send_jobs.insert_one(deepcopy(unknown))
+    async with AsyncClient(transport=ASGITransport(app=preview_app(case.db)), base_url="http://test") as client:
+        response = await client.get("/api/integrations/qoyod/manual/prepaid-initial-refresh/123")
+        assert response.status_code == 200
+        assert response.json()["eligible"] is False
+        assert response.json()["read_only"] is True
+    assert await case.db.qoyod_manual_auto_quarantines.find_one({}) == original
+    assert await case.db.qoyod_manual_send_jobs.find_one({}) == unknown
+    assert await case.db.qoyod_manual_send_locks.count_documents({}) == 0
+    case.sender.assert_not_awaited()
 
 
 @pytest.mark.asyncio

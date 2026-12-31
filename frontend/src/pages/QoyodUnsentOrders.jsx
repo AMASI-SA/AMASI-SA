@@ -316,13 +316,26 @@ export default function QoyodUnsentOrders() {
     }
   };
 
-  const sendOrder = async (orderNumber, { retry = false } = {}) => {
+  const sendOrder = async (orderNumber, { retry = false, initialRefresh = false } = {}) => {
     const controller = beginSendFlow();
     if (!controller) return;
     setRetryingOrder(orderNumber);
     setRetryNotice(null);
     setError(null);
     try {
+      if (initialRefresh) {
+        const { data: proof } = await api.get(
+          `${QOYOD_BASE}/manual/prepaid-initial-refresh/${encodeURIComponent(orderNumber)}`,
+          { signal: controller.signal },
+        );
+        if (controller.signal.aborted) return;
+        if (!prepaidOnly || proof?.ok !== true || proof.read_only !== true
+            || proof.eligible !== true || String(proof.order_number) !== String(orderNumber)) {
+          const detail = { code: "prepaid_existing_hold_blocked",
+            message: "يلزم التحقق من سجل المحاولة السابقة قبل جدولة الإرسال" };
+          throw Object.assign(new Error(detail.message), { response: { data: { detail } } });
+        }
+      }
       const result = await sendQoyodManualJob(orderNumber, {
         prepaidOnly, retry, signal: controller.signal, onProgress: showSendProgress,
       });
@@ -574,7 +587,8 @@ export default function QoyodUnsentOrders() {
             <button type="button" onClick={() => {
               if (sendFlowRef.current || result) return;
               prepaidAmountAttemptsRef.current.set(number, order);
-              sendOrder(order.order_number, { retry: true });
+              sendOrder(order.order_number, { retry: true,
+                initialRefresh: order.failure_code === INITIAL_REFRESH_FAILURE });
             }}
               disabled={sendFlowBusy || Boolean(result)}
               data-testid={`qoyod-prepaid-retry-${number}`}
