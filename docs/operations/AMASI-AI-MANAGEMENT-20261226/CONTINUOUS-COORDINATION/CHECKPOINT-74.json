@@ -1,0 +1,53 @@
+{
+  "state": "FINANCIAL_OWNER_APPROVAL_PENDING_QOYOD_TEMPORARY_OPERATIONAL_WINDOW_RETURNED",
+  "recorded_utc": "2026-12-31T06:44:46.600183+00:00",
+  "parent_Root_checkpoint": "adb6db5328fcbdfab45c1c3cd3c8e9ad1b368e68",
+  "financial_PR": 2695,
+  "B": "a81f7f903761092414c473402637d8787cd1d1cf",
+  "fresh_production_origin": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
+  "operational_window": {
+    "state": "TEMPORARILY_RETURNED_TO_QOYOD_UNDER_EXISTING_OWNER_AUTHORITY",
+    "recipient": "Qoyod operational chat already explicitly authorized by human owner",
+    "handoff_ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8246692451",
+    "previous_Qoyod_handoff": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8246205682",
+    "coordination_message_sent": true,
+    "current_guard_observation": {
+      "observed_utc": "2026-12-31T06:37:19.307488+00:00",
+      "observed_Riyadh": "2026-12-31T09:37:19.307488+03:00",
+      "original_status_exit": 0,
+      "active": false,
+      "app_HEAD": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
+      "app_branch": "hotfix/prod-snap-meta-final",
+      "app_tracked_clean": true,
+      "scope": "Original command UI stdout/exit only; not downloaded raw stdout or persistent lease"
+    },
+    "receiving_owner_must_refetch_current_guard_and_scheduler_jobs": true,
+    "Root_publish_owner_approval_received": false,
+    "Root_no_source_app_changes_lease_prepare_prepublish_publish": true,
+    "not_new_financial_or_provider_authority": true,
+    "unknown_or_needs_review_operations_not_authorized_by_handoff": true,
+    "Root_will_reacquire_only_after_exact_owner_approval_and_new_explicit_Qoyod_quiescence_handoff": true,
+    "due_scheduler_time_alone_not_quiescence_proof": true,
+    "current_financial_B": "a81f7f903761092414c473402637d8787cd1d1cf",
+    "financial_evidence_and_low_advisory_qualifications_unchanged": true
+  },
+  "previous73": {
+    "HEAD": "adb6db5328fcbdfab45c1c3cd3c8e9ad1b368e68",
+    "record_sha256": "b29381e58f51bebbf03b9baf56af0b7af881302120b49ec7b7d9a79c37f0459f",
+    "ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8245975893",
+    "all11_remote_full_bodies_and_ledger_PR_body_exact": true
+  },
+  "private_receipts": {
+    "guard_UI_observation": {
+      "file": "QOYOD-TEMPORARY-OPERATIONAL-HANDOFF-137.json",
+      "sha256": "a2ef797f5daba866ae4d1d2c086a7042f5aab273c5fe87a54d3da0b5d9ce6f3e"
+    },
+    "ledger_readback": {
+      "file": "QOYOD-TEMPORARY-HANDOFF-LEDGER-READBACK-137.json",
+      "sha256": "f4669bfee4a039ac02e686b273c320135686af7954098ebb790498fa86ff5042"
+    }
+  },
+  "Root_business_provider_financial_ad_write": false,
+  "publication_authority": false,
+  "next_safe_action": "Continue independent preparation. Before any financial /app source change, lease, prepare or publication, receive exact B owner approval and a new explicit Qoyod handoff with current scheduler/job/write quiescence and fresh original inactive guard. Recheck origin and all original release gates; temporary handoff is not new financial/provider/unknown replay authority."
+}

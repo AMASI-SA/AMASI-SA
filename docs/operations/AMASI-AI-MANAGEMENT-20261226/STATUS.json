@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "BA81_READY_FOR_EXACT_OWNER_APPROVAL_WITH_CURRENT_LOW_GLOB_ADVISORY_DISCLOSED",
+  "status": "FINANCIAL_OWNER_APPROVAL_PENDING_QOYOD_TEMPORARY_OPERATIONAL_WINDOW_RETURNED",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
@@ -100,7 +100,7 @@
       ]
     },
     "release": {
-      "state": "BA81_READY_FOR_EXACT_OWNER_APPROVAL_WITH_CURRENT_LOW_GLOB_ADVISORY_DISCLOSED",
+      "state": "FINANCIAL_OWNER_APPROVAL_PENDING_QOYOD_TEMPORARY_OPERATIONAL_WINDOW_RETURNED",
       "open": [
         "Financial2660 original first CI running; priority G47 success reported, full original acceptance pending. Shared production window awaits official2657 inactive then2659/Qoyod handoff; no new financial publication authorization.",
         "Future separate R2/R4/R6 recipe02 held for explicit R6 optimize refusal; all six functional candidates remain frozen. Source/SDK/native NOT_RUN for that future subject.",
@@ -143,7 +143,7 @@
     "Current2662 publishing under paid-ready-2662; wait original explicitSucceeded/verify3/inactive and Nabil native assignment/Qoyod handoff before Root Host window.",
     "23 inventory values remain financially_pending and actual budget/financial completeness unproved. Preserve R246 and independent Meta fixes; no estimate-to-cost promotion or ad/worker activation."
   ],
-  "next_safe_action": "Obtain exact owner approval of ordinary merge/publication #2695/Ba81 with disclosed current low glob advisory, successful unchanged blocking policy and stated Code/HTTP/CloudBuild limits. No15.0.14 upgrade is authorized. Fresh origin/inactive original gates, safe source materialization preserving foreign files, original prepare/prepublish, one publication, explicit Deployment Succeeded, original three probes/inactive status and actual ChatGPT financial/inventory reads remain required after approval. Continue independent Full40 preparation without final Source/CI activation until actual financial Main is established.",
+  "next_safe_action": "Continue independent preparation. Before any financial /app source change, lease, prepare or publication, receive exact B owner approval and a new explicit Qoyod handoff with current scheduler/job/write quiescence and fresh original inactive guard. Recheck origin and all original release gates; temporary handoff is not new financial/provider/unknown replay authority.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2607",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "98d7bfc2f300619d0a0b743f4ac3f769f0694ae5",
@@ -306,7 +306,7 @@
     "v5_release_readiness": "BLOCKED WIP lineage contains inherited intent merge; final source A requires a clean reviewed lineage from current production with task delta excluding inherited intent",
     "dashboard_runtime_gate": "FAILURE historical JSON metadata mismatch; baseline under independent verification; no golden update or gate waiver"
   },
-  "current_checkpoint": "BA81_READY_FOR_EXACT_OWNER_APPROVAL_WITH_CURRENT_LOW_GLOB_ADVISORY_DISCLOSED",
+  "current_checkpoint": "FINANCIAL_OWNER_APPROVAL_PENDING_QOYOD_TEMPORARY_OPERATIONAL_WINDOW_RETURNED",
   "production_git_update_observed": {
     "head": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
     "preserve_changes": [
@@ -9812,7 +9812,7 @@
     "independent_actual_peer_sha256": "e5f1f668b234df63dc1a51c0ac58fe6938c0cde99ab20f34fe35e09be3040ff7",
     "actual_acceptance": "CURRENT-B3B593-RELEASE/MAIN-STAGING/COLD-RELOCATION-INPUTS/RELOCATION-ACTUAL-ACCEPTANCE-01.json"
   },
-  "state": "BA81_READY_FOR_EXACT_OWNER_APPROVAL_WITH_CURRENT_LOW_GLOB_ADVISORY_DISCLOSED",
+  "state": "FINANCIAL_OWNER_APPROVAL_PENDING_QOYOD_TEMPORARY_OPERATIONAL_WINDOW_RETURNED",
   "current_production_baseline": {
     "observed_Git_head": "3af65660a1fa9bc661d9b30ac461675c730c4de5",
     "financial_source_base": "8657995ec31d4a88ffa5ecc6c1547c5a2611be5d",
@@ -9841,7 +9841,7 @@
     "inherited_Main_intent_describes_A": false,
     "old_Draft2664_preserved": true
   },
-  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-73.json",
+  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-74.json",
   "pinned_J6_static_input_acceptance": "FINANCIAL-RECONCILIATION/J6-INPUT-ACCEPTANCE-01.json",
   "historical_current_checkpoint_before_f166_success": "QUALIFIED_CURRENT_B_NATIVE_REHEARSAL_ACCEPTED_OWNER_PUBLICATION_APPROVAL_PENDING",
   "current_followups_source": {
@@ -10629,5 +10629,31 @@
     },
     "assessment_scope": "Original current audit metadata and policy only; no exploitability/production exposure/reproduction claim or new Source/CI/upgrade/waiver.",
     "publication_authority": false
+  },
+  "operational_window": {
+    "state": "TEMPORARILY_RETURNED_TO_QOYOD_UNDER_EXISTING_OWNER_AUTHORITY",
+    "recipient": "Qoyod operational chat already explicitly authorized by human owner",
+    "handoff_ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8246692451",
+    "previous_Qoyod_handoff": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8246205682",
+    "coordination_message_sent": true,
+    "current_guard_observation": {
+      "observed_utc": "2026-12-31T06:37:19.307488+00:00",
+      "observed_Riyadh": "2026-12-31T09:37:19.307488+03:00",
+      "original_status_exit": 0,
+      "active": false,
+      "app_HEAD": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
+      "app_branch": "hotfix/prod-snap-meta-final",
+      "app_tracked_clean": true,
+      "scope": "Original command UI stdout/exit only; not downloaded raw stdout or persistent lease"
+    },
+    "receiving_owner_must_refetch_current_guard_and_scheduler_jobs": true,
+    "Root_publish_owner_approval_received": false,
+    "Root_no_source_app_changes_lease_prepare_prepublish_publish": true,
+    "not_new_financial_or_provider_authority": true,
+    "unknown_or_needs_review_operations_not_authorized_by_handoff": true,
+    "Root_will_reacquire_only_after_exact_owner_approval_and_new_explicit_Qoyod_quiescence_handoff": true,
+    "due_scheduler_time_alone_not_quiescence_proof": true,
+    "current_financial_B": "a81f7f903761092414c473402637d8787cd1d1cf",
+    "financial_evidence_and_low_advisory_qualifications_unchanged": true
   }
 }

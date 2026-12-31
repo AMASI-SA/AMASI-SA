@@ -1,6 +1,6 @@
 {
-  "state": "BA81_READY_FOR_EXACT_OWNER_APPROVAL_WITH_CURRENT_LOW_GLOB_ADVISORY_DISCLOSED",
-  "checkpoint_record": "CHECKPOINT-73.json",
+  "state": "FINANCIAL_OWNER_APPROVAL_PENDING_QOYOD_TEMPORARY_OPERATIONAL_WINDOW_RETURNED",
+  "checkpoint_record": "CHECKPOINT-74.json",
   "financial_Source": "12a27ff828a1a18f807b3543d8f7135409ae1182",
   "Draft_PR": 2660,
   "Source_CI": "30_ORIGINAL_WORKFLOW_SUCCESS_QUALIFIED",
@@ -9,8 +9,8 @@
   "intent_B": null,
   "publication_authority": false,
   "production_changed": false,
-  "next_safe_action": "Obtain exact owner approval of ordinary merge/publication #2695/Ba81 with disclosed current low glob advisory, successful unchanged blocking policy and stated Code/HTTP/CloudBuild limits. No15.0.14 upgrade is authorized. Fresh origin/inactive original gates, safe source materialization preserving foreign files, original prepare/prepublish, one publication, explicit Deployment Succeeded, original three probes/inactive status and actual ChatGPT financial/inventory reads remain required after approval. Continue independent Full40 preparation without final Source/CI activation until actual financial Main is established.",
-  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-73.json",
+  "next_safe_action": "Continue independent preparation. Before any financial /app source change, lease, prepare or publication, receive exact B owner approval and a new explicit Qoyod handoff with current scheduler/job/write quiescence and fresh original inactive guard. Recheck origin and all original release gates; temporary handoff is not new financial/provider/unknown replay authority.",
+  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-74.json",
   "followups_run": 52634608959,
   "financial_source_CI_started": true,
   "financial_Draft_PR": 2664,
@@ -67,5 +67,31 @@
     },
     "assessment_scope": "Original current audit metadata and policy only; no exploitability/production exposure/reproduction claim or new Source/CI/upgrade/waiver.",
     "publication_authority": false
+  },
+  "operational_window": {
+    "state": "TEMPORARILY_RETURNED_TO_QOYOD_UNDER_EXISTING_OWNER_AUTHORITY",
+    "recipient": "Qoyod operational chat already explicitly authorized by human owner",
+    "handoff_ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8246692451",
+    "previous_Qoyod_handoff": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8246205682",
+    "coordination_message_sent": true,
+    "current_guard_observation": {
+      "observed_utc": "2026-12-31T06:37:19.307488+00:00",
+      "observed_Riyadh": "2026-12-31T09:37:19.307488+03:00",
+      "original_status_exit": 0,
+      "active": false,
+      "app_HEAD": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
+      "app_branch": "hotfix/prod-snap-meta-final",
+      "app_tracked_clean": true,
+      "scope": "Original command UI stdout/exit only; not downloaded raw stdout or persistent lease"
+    },
+    "receiving_owner_must_refetch_current_guard_and_scheduler_jobs": true,
+    "Root_publish_owner_approval_received": false,
+    "Root_no_source_app_changes_lease_prepare_prepublish_publish": true,
+    "not_new_financial_or_provider_authority": true,
+    "unknown_or_needs_review_operations_not_authorized_by_handoff": true,
+    "Root_will_reacquire_only_after_exact_owner_approval_and_new_explicit_Qoyod_quiescence_handoff": true,
+    "due_scheduler_time_alone_not_quiescence_proof": true,
+    "current_financial_B": "a81f7f903761092414c473402637d8787cd1d1cf",
+    "financial_evidence_and_low_advisory_qualifications_unchanged": true
   }
 }
