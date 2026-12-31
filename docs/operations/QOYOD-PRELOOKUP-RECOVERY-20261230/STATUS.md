@@ -1,6 +1,21 @@
 # Qoyod prelookup recovery — operational handoff
 
-## CURRENT Root total15; reference group1 prepared,20 outcomes held
+## CURRENT Root total15; first reference3 need record review,27 unattempted
+
+The exact first reference3 final confirmation was pressed ONCE. Native UI now
+says all3 require record review before another action; it exposed no positive
+pair and no original HTTP error/job ID. Preserve them without requeue.27 other
+reference candidates remain unattempted. Update the private group status; total
+Root NEW pairs remains15.20 earlier outcomes remain held separately.
+
+Existing Backend process metadata showed interpreter/root/.venv/bin/python but
+its cwd is an unrelated pinned supplier Preview checkout. Do NOT read that
+process ENV/config, restart it or infer Production state from it. The existing
+interpreter alone may run our unchanged bounded App-file-config/anchor-check
+read helper2 (different output, adds the3 reference IDs). No dependency install,
+SDK import, other-database search or Production write. Match fresh receipt
+anchors before any additional dataset read; stop if unmatched. Helper1's module
+failure and its original output remain preserved and are not absence proof.
 
 Reference-review phase: all30 exact currently displayed candidate numbers were
 saved privately in MANUAL-PAID-SENDS-20261231.json. First3 were entered and the
