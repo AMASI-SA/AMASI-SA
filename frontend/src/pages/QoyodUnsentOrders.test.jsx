@@ -114,9 +114,11 @@ test("initial Salla refresh failures have only a prepaid individual recovery act
     { order_number: "990081004", payment_method: "mada", failure_code: "automatic_run_interrupted" },
     { order_number: "990081005", payment_method: "mada", failure_code: "qoyod_http_error" },
   ].map((row) => ({ status: "لم يُرسل", retry_allowed: true, ...row }));
-  api.get.mockResolvedValue({ data: { source_authority: "unified_orders", counts: {},
+  const view = { source_authority: "unified_orders", counts: {},
     salla_status_counts: {}, orders: [{ order_number: order, status: "لم يُرسل", payment_method: "mada",
-      failure_code: "salla_status_refresh_failed", retry_allowed: true }, ...excluded] } });
+      failure_code: "salla_status_refresh_failed", retry_allowed: true }, ...excluded] };
+  api.get.mockImplementation((url) => Promise.resolve({ data: url.includes("/prepaid-initial-refresh/")
+    ? { ok: true, read_only: true, order_number: order, eligible: true } : view }));
   api.post.mockResolvedValue({ data: { job: { id: "initial-refresh-held", order_number: order,
     operation: "send_prepaid", status: "refused", error: { code: "prepaid_existing_hold_blocked" } } } });
   const { container, root } = await renderRecoveryPage();
@@ -132,13 +134,65 @@ test("initial Salla refresh failures have only a prepaid individual recovery act
     await act(async () => container.querySelector('[data-testid="qoyod-recovery-toggle"]').click());
     expect(container.querySelector('[data-testid="qoyod-recovery-selection-count"]').textContent)
       .toContain("سيتم إرسال 0 طلب");
-    await act(async () => action.click());
+    await act(async () => { action.click(); action.click(); });
+    expect(api.get.mock.calls.filter((call) => call[0].includes("/prepaid-initial-refresh/")))
+      .toHaveLength(1);
     expect(api.post.mock.calls.map((call) => call[0])).toEqual([
       `/integrations/qoyod/manual/send-prepaid/${order}`,
     ]);
     expect(container.querySelector(`[data-testid="qoyod-send-result-${order}"]`).textContent)
       .toContain("prepaid_existing_hold_blocked");
   } finally { await cleanup(container, root); }
+});
+
+test.each([
+  { ok: true, read_only: true, order_number: "990081010", eligible: false },
+  { ok: true, read_only: false, order_number: "990081010", eligible: true },
+  { ok: true, read_only: true, order_number: "990081011", eligible: true },
+  { ok: false, read_only: true, order_number: "990081010", eligible: true },
+])("an unproven initial refresh preview never creates a send job: %j", async (proof) => {
+  const order = "990081010";
+  const view = { counts: {}, salla_status_counts: {}, orders: [{ order_number: order,
+    status: "لم يُرسل", payment_method: "mada", retry_allowed: true,
+    failure_code: "salla_status_refresh_failed" }] };
+  api.get.mockImplementation((url) => Promise.resolve({ data:
+    url.includes("/prepaid-initial-refresh/") ? proof : view }));
+  api.post.mockResolvedValue({ data: { job: { id: "must-not-exist", order_number: order,
+    operation: "send_prepaid", status: "refused", error: { code: "prepaid_existing_hold_blocked" } } } });
+  const { container, root } = await renderRecoveryPage();
+  try {
+    await enablePrepaid(container);
+    await act(async () => container.querySelector(`[data-testid="qoyod-prepaid-retry-${order}"]`).click());
+    expect(api.post).not.toHaveBeenCalled();
+    expect(container.querySelector(`[data-testid="qoyod-send-result-${order}"]`).textContent)
+      .toContain("prepaid_existing_hold_blocked");
+  } finally { await cleanup(container, root); }
+});
+
+test("unmount during an initial refresh preview cannot queue a late send", async () => {
+  const order = "990081020";
+  const view = { counts: {}, salla_status_counts: {}, orders: [{ order_number: order,
+    status: "لم يُرسل", payment_method: "mada", retry_allowed: true,
+    failure_code: "salla_status_refresh_failed" }] };
+  let resolveProof;
+  let proofSignal;
+  api.get.mockImplementation((url, options) => url.includes("/prepaid-initial-refresh/")
+    ? new Promise((resolve) => { resolveProof = resolve; proofSignal = options.signal; })
+    : Promise.resolve({ data: view }));
+  const { container, root } = await renderRecoveryPage();
+  let unmounted = false;
+  try {
+    await enablePrepaid(container);
+    await act(async () => container.querySelector(`[data-testid="qoyod-prepaid-retry-${order}"]`).click());
+    expect(proofSignal.aborted).toBe(false);
+    await cleanup(container, root);
+    unmounted = true;
+    expect(proofSignal.aborted).toBe(true);
+    resolveProof({ data: { ok: true, read_only: true, order_number: order, eligible: true } });
+    await Promise.resolve();
+    await Promise.resolve();
+    expect(api.post).not.toHaveBeenCalled();
+  } finally { if (!unmounted) await cleanup(container, root); }
 });
 
 test("a needs-review prepaid result stays held after the explicit amount retry", async () => {
