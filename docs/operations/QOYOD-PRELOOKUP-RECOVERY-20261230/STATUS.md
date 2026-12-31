@@ -1,6 +1,47 @@
 # Qoyod prelookup recovery — operational handoff
 
-## CURRENT receiver-requested fresh two-GET gate; no shared or financial write
+## CURRENT receiver-requested original guard/Git read completed; no release action
+
+Within the observatory publisher's assigned window, restored the EXISTING
+project's Code connection through its visible Code > Open in VS Code > Open in
+Browser controls. The first existing Wake link led to Preview not available;
+that result was not accepted as recovery. The original project flow then loaded
+the same /app workspace in a new helper tab,766764149. Created a new Terminal 2
+in that tab and confirmed its empty prompt. The receiver's original pending
+Terminal 2 was neither cleared nor submitted.
+
+Executed the requested reads ONCE in /app,2026-12-31T11:10:16.346082 through
+11:10:16.465599UTC. All five commands returned0 with empty stderr. Original
+guard status stdout was {"active":false}; native UTC was
+2026-12-31T11:10:16.451293+00:00. Branch hotfix/prod-snap-meta-final, HEAD
+6f37b4b3328ced92c1c1654beacb3f3694894d15; tracked porcelain output was empty.
+No fresh origin fetch was requested or performed by this native helper.
+PYTHONDONTWRITEBYTECODE=1 and GIT_OPTIONAL_LOCKS=0 were used; actual argv and
+each command's timestamps/returncode/stdout/stderr are preserved verbatim.
+
+Private original OBSERVATORY-RECEIVE-NATIVE-STATUS-GIT-20261231T111016346082Z.original.json
+is2470B, SHA256 a350046a97de0555e113978a766b55e8892a497408bed955305bc736ce41ddb5.
+The native output was transported through the visible terminal as compressed
+JSON, then byte length and SHA256 were independently verified before saving.
+A separate private manifest records session provenance, scope, paths and hash;
+the earlier two-GET manifest and private worksheet link this later observation.
+No credentials or environment values were read or exported.
+
+The cycle/reference snapshots remain the original10:54:17.368/10:54:55.964UTC
+observations below: cycle idle/complete; reference queued/running/reference_queued
+all0 in bound-owner review_reference scope ONLY. These separate times and the
+11:10 native read are not an atomic global-quiescence proof or a future guarantee.
+
+No /app source change, prepare/prepublish/verify/build/publish, lease creation,
+financial write, scheduler change or repeat of completed2692/2696work. Financial
+counts and held cases are unchanged.2696still awaits the owner's exact-version
+decision AND an explicitly returned financial operating window; no approval is
+inferred from this helper. Production changed:no.
+Next: deliver original private paths to the receiver here and in the canonical
+ledger, then remain outside its source/lease/publication work. The assigned
+publisher applies its own current remaining release/jobs/coordination gates.
+
+## Historical receiver-requested two-GET observations; no shared or financial write
 
 After the observatory receiver accepted its assigned role, it requested fresh
 native cycle/reference-job GETs. Read these from the original authenticated
