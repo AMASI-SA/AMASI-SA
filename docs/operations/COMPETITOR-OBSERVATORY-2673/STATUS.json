@@ -7,10 +7,10 @@
   "source_base_sha": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
   "status_branch": "codex/competitor-observatory-2673-ops",
   "status_branch_base_sha": "6b69ea5eaf2af9edce30b305a2a18424ebdaf1c7",
-  "observed_at_utc": "2026-12-31T10:16:42.610886+00:00",
+  "observed_at_utc": "2026-12-31T11:05:27.805065+00:00",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2694",
   "draft": true,
-  "state": "All39 source66a workflows passed; low dependency advisory explicitly disclosed under unchanged policy; supervisor conditionalA valid; financial-to2694 handoff requested by supervisor but not received.",
+  "state": "Explicit financial-to2694 role received and acknowledged; immutable candidate revalidation passed; original receiving guard/jobs/cycle proof pending before A/B.",
   "development_acceptance": {
     "reviewed_source_sha": "42cfebf7b83fbd47bb13cdd8ba64b9ebc3c72fc2",
     "original_delivery_sha": "bc299d8440cfa8abf76c985117eae89cd262942d",
@@ -99,15 +99,16 @@
     "existing_monitors": "no start/stop/configuration actions taken against existing monitors"
   },
   "coordination": {
-    "next_release_turn": "Supervisor requests2695 coordinator agree explicit financial-to2694 handoff then return to financial coordination after observatory guard closes. Request delivered to coordinator; no handoff received.",
-    "shared_window_reference": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8249737618",
+    "next_release_turn": "Observatory2694 explicitly allocated by financial coordinator; return explicitly to financial coordination only after newer success, originalverify3, matching guardinactive and shared work complete.",
+    "shared_window_reference": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8251764797",
     "active_other_lease": "Last Qoyod owner08:46UTC originalinactive only historical; current recipient fresh guard/jobs/cycle read pending explicit handoff.",
     "source_extension_decision_requested": "https://github.com/AMASI-SA/AMASI-SA/issues/2673#issuecomment-8233698550",
-    "gui_access": "Updated ComputerUse runtime successfully returned inventory; previous kernel-asset failure no longer current. Target project binding and original guard proof not yet read.",
-    "prior_release_window": "2692 completion is now documented; current financial work and upcoming2695 must be coordinated without interference"
+    "gui_access": "Original Code UI bound through documented DOM interface; own clean terminal opened. Command entry unreliable and no Enter executed; authorized owner-assisted original read-only gate receipt requested.",
+    "prior_release_window": "2692 completion is now documented; current financial work and upcoming2695 must be coordinated without interference",
+    "handoff_acknowledgement": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8251861883"
   },
   "remaining": [
-    "Confirm explicit2694/2695 ordering and financial owner handoff, original guard/conflicting-work boundary and fresh origin. No automatic reservation.",
+    "Obtain and independently review original current /app guard/Git metadata plus current native financial task/cycle receiving evidence; preserve its explicit scope. Role is already allocated, no repeated order request.",
     "If6f/66a remain exact, reverify expiry/digest/content of only18305461775 and adoptA under8245062881. Ifbase changes first, transfer exact reviewed delta, prove later changes preserved and requalify A/CI/artifact/runtime as affected.",
     "Create intent-onlyB only after those conditions, run all originalB gates and actual clean-version Host/rehearsal; preserve Ops separately.",
     "After explicit publication approval/window, use sole original v5 executor and require newer DeploymentSucceeded plus exact original three-probe verify.",
@@ -118,8 +119,8 @@
   "release_guard": "isolated original adapter candidate validation only; no shared /app status, rehearsal, prepare, prepublish, verify or lease by this chat",
   "production_changed": false,
   "continuity_ledger": "Issue1006 is at platform comment limit; current task issue2673, Draft2683 and this separate unmerged Ops status branch hold continuation. Ops commits must not be merged into source A2 or after B.",
-  "next_safe_action": "Receive coordinator's explicit2694 allocation per8249737618, then acknowledge and freshly inspect origin/originalguard/jobs/cycle. Adopt unchanged6f/66a A only after conditions and reverify18305461775; then intent-onlyB and originalB gates. No repeated order request or source/policy change.",
-  "previous_status_checkpoint_sha": "39236f463d00e81993661037b5ad7bc5f7f8f5bb",
+  "next_safe_action": "Review fresh original receiving proof, refetchorigin; then adopt unchanged66a/6f with exact18305461775 and create intent-onlyB. Push and run originalB/Host20_24 gates; no sourceApp or lease/publish before required gates.",
+  "previous_status_checkpoint_sha": "deb33ea48bb346fc6915cc78655aca14d294bfd4",
   "historical_frozen_B_sha": "0954a2e528eeb1d8e8fb09436219162bbad9ca7e",
   "intent_commit_B": null,
   "frozen_B_final_checks": {
@@ -586,10 +587,10 @@
     "observatory_current_B_exists": false,
     "final_base_still_pending": true,
     "active_lease_owner": null,
-    "state": "2695 and2696 independently ready and awaiting their exact-version owner decisions. Qoyod final read-only handoff names no recipient; supervisor8249737618 asks2695 coordinator to allocate next turn explicitly. No assignment inferred.",
+    "state": "Financial coordinator8251764797 allocated2694 next;2695/2696 remain separate approval waits. Role ack8251861883 verified unique. Receiving original current guard/jobs/cycle still required.",
     "reference": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8242747959",
     "original_2692_verify": "owner-reported original exit0/verified true/three probes and original status inactive",
-    "explicit_shared_window_handoff": false,
+    "explicit_shared_window_handoff": true,
     "upcoming_financial_PR": 2695,
     "upcoming_financial_A": "bb9f5de64203896e9e51be8259f6d9f5a33a834e",
     "upcoming_financial_B": "a81f7f903761092414c473402637d8787cd1d1cf",
@@ -627,7 +628,7 @@
     "source_git_sha": "66a1f7993e9bfa8f98018420977fb2879ad24f3d",
     "source_base_git_sha": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
     "readiness_run": 52904853535,
-    "state": "Current66a/6f candidate reviewed and all39 CI sealed; conditionally designated by8245062881 for unchangedbase/head only; finalA held pending explicit handoff and fresh validity/digest/content.",
+    "state": "Fresh immutable reviewPASS3692rawGit/6critical, ZIP/JSON/CRC/currentmetadata; role received. FinalA held only pending original fresh guard/conflicting-work/currentcycle receiving proof and origin.",
     "final_A_accepted": false,
     "artifact_id": 18305461775,
     "zip_bytes": 519696,
@@ -1011,8 +1012,8 @@
     "worker_CLI_scope": "PARTIAL retained; not repeated",
     "conditions": {
       "all39_success": true,
-      "explicit_financial_window_handoff": false,
-      "fresh_original_guard_and_conflicting_work_boundary": "not checked by this chat; no shared action",
+      "explicit_financial_window_handoff": true,
+      "fresh_original_guard_and_conflicting_work_boundary": "Fresh native receipt requested from authorized existing operator; Root has not completed guard command. No A/B adoption yet.",
       "final_base_confirmed": false
     },
     "unchanged_base_only": {
@@ -1112,5 +1113,21 @@
     "pins_policy_changed": false,
     "CI_rerun_for_advisory": false,
     "next_B_or_changed_base": "Review actual new original audit under same existing policy; do not transfer old clean-audit claims."
+  },
+  "candidate_revalidation_at_role": {
+    "artifact": 18305461775,
+    "run": 52904853535,
+    "source": "66a1f7993e9bfa8f98018420977fb2879ad24f3d",
+    "base": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
+    "receipt_sha256": "bfd98d95fca3c0e7779abedd6de9189eb32ee6bfecadbd4be12b934d7103d11c",
+    "raw_Git_rows": 3692,
+    "critical": 6,
+    "zip_json_CRC_match": true,
+    "metadata_observed_utc": "2026-12-31T10:45:34Z",
+    "artifact_expired": false,
+    "artifact_expires_at": "2027-01-02T04:57:56Z",
+    "JSON_has_expiry": false,
+    "A_adopted": false,
+    "B_created": false
   }
 }
