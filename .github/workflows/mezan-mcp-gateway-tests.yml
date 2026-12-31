@@ -148,6 +148,7 @@ jobs:
         env:
           PYTHONPATH: backend
           GOOGLE_ADS_TEST_MONGO_URI: mongodb://127.0.0.1:27017
+        shell: bash --noprofile --norc -e -o pipefail {0}
         run: >-
           python -m pytest --noconftest -q
           backend/tests/test_mezan_mcp_google_ads.py
@@ -159,3 +160,15 @@ jobs:
           backend/tests/test_google_ads_management.py
           backend/tests/test_mezan_mcp_gateway.py
           backend/tests/test_inherited_security_mcp.py
+          --junitxml=mezan-mcp-finance-inventory.xml
+          2>&1 | tee mezan-mcp-finance-inventory.log
+      - name: Retain MCP finance and inventory read identities
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: mezan-mcp-finance-inventory-read-${{ github.run_id }}-${{ github.run_attempt }}
+          retention-days: 14
+          if-no-files-found: warn
+          path: |
+            mezan-mcp-finance-inventory.xml
+            mezan-mcp-finance-inventory.log
