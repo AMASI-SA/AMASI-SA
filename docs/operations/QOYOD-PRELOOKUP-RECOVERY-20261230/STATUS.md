@@ -1,6 +1,44 @@
 # Qoyod prelookup recovery — operational handoff
 
-## CURRENT2692 original verify1 RUNNING, platform finished, no financial writes
+## CURRENT2692 VERIFIED3 PASS/inactive; paid manual sending starts next
+
+Original verify1 PASSED exit0, verifiedtrue/checks3, finished2026-12-31T03:01:32.640980UTC
+(start02:48:29.837334,PID4804). Exact sourceAc3db67b1939a184a15f46f97b6ef35de9d3a137b,
+deploymentM6f37b4b3328ced92c1c1654beacb3f3694894d15 and
+rg5-0022186892a7d15d0baca2435a7dd618a4e36b09bfa07380d27d02ae6e460ed6
+match approved B/source. Original status after verify returned ACTIVE FALSE,
+saved status-after-verify1.original.json. No manual lease clear or abort.
+Boot observation2026-12-31T02:03:52.486167+00:00;788 Frontend requests per probe
+(three probes), exact artifact344bea5ae54f813aeda40712c4965bb8d4f52c3d0fe524f34c9a929817ba39c5.
+Original full result44081B/SHA256ae2a0d5610251234047022bdfa8e835dc143345964433a51489f4dada0e98f60,
+original stderr empty. Newer platform Finished/e084961 plus runtime proof already
+recorded below, satisfying exact owner2692 approval. Do NOT repeat verification.
+
+Native originals remain in /app/.release-preserved/QOYOD-2692-PUBLISH-brkrj81y.
+Exact passive JSON copy is /app/.release-preserved/QOYOD-2692-VERIFIED-ORIGINAL.json;
+normal Download was triggered once. Durable local observed-result record is
+candidate-2692-Ac3db/original-verify1-PASS-20261231.json; its boolean records whether
+the exact full original was found and hash-verified locally. Do not infer a
+successful full export from a null download path.
+
+Financial phase: owner approval persists for all eligible paid orders. Root now
+starts original paid-only/manual flows in owned Mezan tab766764054, after fresh
+provider checks, and counts only NEW invoice/payment pairs. Unknown/reference
+outcomes remain held. No additional receipt beyond prior10 at this checkpoint.
+Inactive guard is NOT a publication handoff: please leave /app/prepare/publish
+unchanged until financial jobs are idle and Root records explicit handoff.
+Refresh inclusive date scope throughDec31 and full reconciliation; old607
+includesCOD/holds, not a current paid-unsent count. Preserve other monitors.
+
+## Observatory SDK provenance (separate read-only coordination request)
+
+The current actual Production View Logs exposed runtime logs, not a Cloud Build
+transcript. Our original configured Frontend adapter log does not establish the
+Backend SDK download recipe/host/digest. Trusted platform SDK provenance is
+therefore UNCONFIRMED from this evidence. No secret/ENV read, import, SDK install,
+workspace change or additional platform inspection was performed for this request.
+
+## PRIOR2692 original verify1 RUNNING, platform finished, no financial writes
 
 Original verify1 was launched ONCE, detached without parent timeout, PID4804,
 started2026-12-31T02:48:29.837334UTC. Latest original state has no exit code,
