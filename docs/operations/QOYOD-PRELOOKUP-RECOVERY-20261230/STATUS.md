@@ -1,6 +1,25 @@
 # Qoyod prelookup recovery — operational handoff
 
-## CURRENT2701 original native B rehearsal passed and originals preserved
+## CURRENT2701 merged; actual merge tree equals the tested B
+
+Marked2701ready and merged with normal merge ancestry under the user's direct
+instruction. GitHub returned mergedtrue, M0e42e04bd29ebad2734d4fc8abedffa865045391.
+Fresh fetch confirmed origin at that exact M. M tree
+10fd92319365e4c6011e6fb3f90bc4e316ef0a2a equals B7cd06 exactly; no content diff.
+The original Git verifier passed sourceA2e81/base796/deploymentM graph and
+both source manifests. No squash, rebase, extra source or force push.
+Actual merge proof preserved privately. No /app materialization or lease yet;
+the live site has not been republished by this chat.
+
+Original M materializer and guard-action helper are prepared locally with
+this exact M/tree/A/B/RG/intent identity; no original loader/build/guard logic
+was changed. Next: refresh native cycle/reference scope, original inactive
+guard and clean production workspace, then ff-only M plus configured original
+yarn build. Only after original materialization passes: prepare/prepublish and
+one native publish submission, followed by required completion proof.
+GitHub production branch changed:yes; Production runtime changed:no.
+
+## Historical2701 native B qualification before the approved merge
 
 Original isolated B adapter launched ONCE, PID146786, at
 2026-12-31T16:43:49.625417UTC and passed16:44:49.623247UTC, exit0/
