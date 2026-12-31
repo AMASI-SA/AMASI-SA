@@ -1215,7 +1215,7 @@
     "new_release_identity": "rg5-0a13d1075ee444ffb7284419aba89cfbe187df69c4b1c5aaa2c5fdb757562223",
     "first_current_Source_CI": "ALL25_FIRST_SOURCE_CI_AND_ORIGINAL_CANDIDATE_ROOT_ACCEPTED",
     "current_base_matches_checkpoint_Main": true,
-    "actual_shared_Code_rehearsal": false,
+    "actual_shared_Code_rehearsal": true,
     "publication_authority": false,
     "definition": "19 financial paths +Gateway original capture +singleton deadline fixture",
     "rows": [
@@ -1403,13 +1403,16 @@
     "first_B_checks": {
       "success": 52,
       "skipped": 6
-    }
+    },
+    "Code_rehearsal_scope": "Task-private clean clone inside actual Code; no /app source materialization or Cloud snapshot observation",
+    "B_intent_blob": "0b2b8ff5d5138dc93eddb00101e7e1383eaae777",
+    "B_intent_sha256": "d5cc2901dec418f46f7ad9597c0a2c8ad13dc7cea32c406328950af6b377c468"
   },
   "next_CI_scope_preparation": {
-    "state": "BB9_FULL40_HYPOTHETICAL_MODEL_INDEPENDENT_DATA_PASS_NOT_RUN",
-    "component_base": "bb9f5de64203896e9e51be8259f6d9f5a33a834e",
+    "state": "BA81_FULL40_HYPOTHETICAL_MODEL_INDEPENDENT_DATA_PASS_NOT_RUN",
+    "component_base": "a81f7f903761092414c473402637d8787cd1d1cf",
     "actual_Main": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
-    "root_tree": "3fb23b16d42b8a662ce65b68131e9c2ca0b53b49",
+    "root_tree": "ee41292e7f1a193fe99a1db49a0498a756c7768f",
     "backend_tree": "0d050a063d1f6c2f8b9a78ce7728fbc15dbbb4b0",
     "leaf_records": 7755,
     "changed_paths": 40,
@@ -1421,7 +1424,7 @@
     "C01_C02_Golden_unchanged": true,
     "C03_final_Source_base_tests": null,
     "feature_source_or_CI_profile_activated": false,
-    "final_actual_Main_and_new_B_intent_binding": "Still required. Existing Full40 model is over SourceA BB9 with inherited intent6db; it is not a final composition over the new B intent0b2. No results/identity transfer.",
+    "final_actual_Main_and_new_B_intent_binding": "The hypothetical model now preserves currentB intent exactly. It is not actual final Main or a final Full40 Source. Actual financial Main and new Source/CI/candidate/intent remain required; inherited intent describes SourceBB9 only.",
     "fresh_stream_metadata": {
       "profit_head": "5c2ec7fd7918ed730e5cb944c79fbedfce56f9ee",
       "campaign_PR": 2679,
@@ -1430,7 +1433,12 @@
       "Main": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
       "heads_unchanged": true,
       "source_or_CI_activation": false
-    }
+    },
+    "frontend_tree": "ad824d6dcf6d155aa450bdbd5948eb433a74aa57",
+    "inherited_intent_blob": "0b2b8ff5d5138dc93eddb00101e7e1383eaae777",
+    "only_difference_from_previous_BB9_model": [
+      "release/release-intent-v5.json"
+    ]
   },
   "approved_glob_upgrade_three_paths": {
     "state": "EXACT_GLOB15_CURRENT_BB9_ORIGINAL_COMPAT_AUDIT_FULL_FRONTEND_BUILD_VERIFIED_NOT_DEPLOYED",
@@ -1548,11 +1556,77 @@
         "condition_false_for_financial_head": true,
         "skipped_is_not_PASS": true
       },
-      "Host_20_24_raw_generated": "Both full395 untracked generated maps match, complete392 build records excluding metadata canonically rehashed; original393 build files/390 public351assets/currentd5cc/RG0a13 match. Original package proofs and logs are current; full independent producer/package review closing.",
+      "Host_20_24_raw_generated": "Root raw readback plus independent full producer/package review closed. Both current generated logical maps and canonical1902/1776 package projections match the actual isolated Code originals.",
       "limits": [
         "No cross-subject result transfer. Exact original SourceA/B roles, synthetic native/fake-session controls, log-only Qoyod/Jest and original testsuite/raw testcase distinctions retained.",
         "No Source/helper/test/build/import execution, provider/business writes, shared Code change, lease or publication by this reader. All raw data remains private D."
       ]
+    },
+    "actual_Code": {
+      "state": "ACTUAL_ISOLATED_CODE_BUILD_AND_PACKAGE_ORIGINAL_DATA_ACCEPTED_ROOT_AND_INDEPENDENT",
+      "B": "a81f7f903761092414c473402637d8787cd1d1cf",
+      "Source_A": "bb9f5de64203896e9e51be8259f6d9f5a33a834e",
+      "base": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
+      "release_id": "rg5-0a13d1075ee444ffb7284419aba89cfbe187df69c4b1c5aaa2c5fdb757562223",
+      "completed_utc": "2026-12-31T04:46:59.925672+00:00",
+      "original_archive": {
+        "bytes": 4410119,
+        "sha256": "6e3fe7b83fa3d94e07adc89ea3897851090d77712c4ba243be6afb3c1c4795de",
+        "raw": "PRIVATE_D_ONLY",
+        "ZIP_members": 137,
+        "original_files": 136
+      },
+      "driver_sha256": "f9942e6459764eff8fa1264ad4219ce6750b397bc6788f764e07ba4152c0bfea",
+      "all31_commands_exit0": true,
+      "timeouts": 0,
+      "one_outer_yarn_build": true,
+      "two_internal_deterministic_build_passes": true,
+      "actual_host": {
+        "Node": "24.19.0",
+        "Yarn": "1.22.22",
+        "architecture": "aarch64"
+      },
+      "governed_toolchain": {
+        "Node": "22.23.2",
+        "Yarn": "1.22.22",
+        "Vite": "8.2.6"
+      },
+      "generated_TAR": {
+        "bytes": 4110810,
+        "sha256": "eb3426e311428a297902dae315d11457e76c528cda59057b14fa7cc8f8c3570e",
+        "logical_members": 402,
+        "regular": 396,
+        "directories": 6,
+        "build_files": 393,
+        "canonical_build_records": 392,
+        "public": 390,
+        "assets": 351
+      },
+      "all_generated_bytes_and_logical_maps_match_current_CI_Host20_Host24": true,
+      "build_artifact_sha256": "344bea5ae54f813aeda40712c4965bb8d4f52c3d0fe524f34c9a929817ba39c5",
+      "package_projections": {
+        "frontend_records": 1902,
+        "frontend_sha256": "6d21b34aee9395b84e143d2d12cdeea459e845f33b664fde9e2a6ef91111a4ab",
+        "backend_records": 1776,
+        "backend_sha256": "e221d8f41027e703434f451b9395f14caca74145feae0193487cd83638834792"
+      },
+      "original_before_after_status_inactive": true,
+      "app_head_branch_tracked_and_untracked_status_metadata_preserved": true,
+      "original_stderr_precomplete_identity_diagnostics": 2,
+      "caller_stderr_bytes": 0,
+      "bootstrap_refusal": "Preserved Root UI receipt130 before any Source/driver execution; corrected3330-byte wrapper locally syntax checked. Partial unsubmitted UI transport was cleared, then full command matched and Return sent once. Refusal is outside the137 native raw members; no raw refusal stderr or global invocation proof invented.",
+      "limits": [
+        "Data-only review of originals; no Source/driver/helper/test/SDK/Git/network/Code/service/lease/provider rerun or mutation by reviewer.",
+        "Reviewer did not author this driver02, but authored earlier financial retry/CI/capture components and reviewed02statically. This is independent actual-data/custody comparison, not new semantic self-approval of financial Source.",
+        "Root original LAUNCH is launch-only; CUSTODY later PID_ABSENT is not a parent-wait exit-code or global descendant/writer-settlement receipt.31directcommands have actual0exits and exact completion/final stdout is retained; no independent driver-process wait status is invented.",
+        "App head/branch/tracked state and entire untracked-status bytes match pre/post; untracked file contents/global concurrent writers are not proved unchanged.",
+        "Actual private native clone preserves .git; previous Gitless CI and local HTTP/MIME routes remain separate. This packet has no realHTTP, CloudBuild handoff, deploymentUI/replica or publication proof.",
+        "Canonical fullpackage records derive from reviewed tracked-source manifests plus actual generated bytes and match original23andbothCIproofs. No full raw isolated Frontend/Backend package archive is retained.",
+        "Bootstrap/status/driver provenance and original warning/error text are retained, including pre-materialization FileNotFound diagnostics; none are erased or promoted to Source failure.",
+        "Original /tmp roots can be lost; this D rawZIP closes the reviewed bytes only. No later /app materialization, lease, publication, live monetary/DB/provider write or release acceptance is authorized."
+      ],
+      "HTTP_CloudBuild_snapshot_handoff_deployed_proof": false,
+      "publication_authority": false
     }
   }
 }

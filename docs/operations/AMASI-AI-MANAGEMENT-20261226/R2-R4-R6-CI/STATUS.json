@@ -1,5 +1,5 @@
 {
-  "state": "BA81_FIRST_CI_ACCEPTED_NATIVE_CODE_REHEARSAL_PREPARED_NOT_RUN_HOST_PEER_REVIEW_CLOSING",
+  "state": "BA81_CURRENT_SOURCE_B_CI_AND_ACTUAL_CODE_ACCEPTED_READY_FOR_EXACT_OWNER_APPROVAL",
   "source": {
     "source_A": "134f9b798d861d8b1b46245e901e91e5333c777d",
     "source_tree": "b319e9a447143b2856cda45ed8d908c1659a73ae",
@@ -37,8 +37,8 @@
     },
     "Root_read": "Complete original and peer terminal reports,03/04 reports/independent review, all three drivers/workflow, complete six functional patch including missing middle, actual04delta/source dependency pins and reuse contract."
   },
-  "next_safe_action": "Close independent current Host producer/package review. Root may then authorize one reviewed driver02 isolated /tmp Code attempt after fresh original inactive status and technical review; preserve originals and every failure without retries/normalization, export originals to private D, rederive current generated identity/package tuple. No /app checkout/update/lease/merge/publish now; later exact B approval and fresh Main/original publish gates remain mandatory.",
-  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-71.json",
+  "next_safe_action": "Obtain owner approval for exact ordinary merge and publication of #2695/Ba81 from SourceBB9 on Main6f37. While waiting, preserve the independent next40 preparation. After approval, freshly verify origin and original inactive guard; preserve foreign /app files and safely materialize only reviewed tree-equivalent production merge. Use original v5 prepare/prepublish, one publish, explicit new Deployment Succeeded and three successful original verification probes/inactive status, then actual financial/inventory ChatGPT tool reads. Any source/base/tree advance requires fresh reconciliation/candidate; no old approval or artifacts transfer.",
+  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-72.json",
   "publication_authority": false,
   "phase1_scope": "Not included in55aaf44 financial phase1. Preserve original134 success unchanged for next release.",
   "next_literal_source_CI_preparation": "Three-path existing-workflow extension prepared/static-reviewed NOT_RUN; public patch preserved in checkpoint53; no change to financial Source12/B.",
@@ -255,10 +255,10 @@
     "teams_may_propose_hunks": true
   },
   "next_parallel_preparation": {
-    "state": "BB9_FULL40_HYPOTHETICAL_MODEL_INDEPENDENT_DATA_PASS_NOT_RUN",
-    "component_base": "bb9f5de64203896e9e51be8259f6d9f5a33a834e",
+    "state": "BA81_FULL40_HYPOTHETICAL_MODEL_INDEPENDENT_DATA_PASS_NOT_RUN",
+    "component_base": "a81f7f903761092414c473402637d8787cd1d1cf",
     "actual_Main": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
-    "root_tree": "3fb23b16d42b8a662ce65b68131e9c2ca0b53b49",
+    "root_tree": "ee41292e7f1a193fe99a1db49a0498a756c7768f",
     "backend_tree": "0d050a063d1f6c2f8b9a78ce7728fbc15dbbb4b0",
     "leaf_records": 7755,
     "changed_paths": 40,
@@ -270,7 +270,7 @@
     "C01_C02_Golden_unchanged": true,
     "C03_final_Source_base_tests": null,
     "feature_source_or_CI_profile_activated": false,
-    "final_actual_Main_and_new_B_intent_binding": "Still required. Existing Full40 model is over SourceA BB9 with inherited intent6db; it is not a final composition over the new B intent0b2. No results/identity transfer.",
+    "final_actual_Main_and_new_B_intent_binding": "The hypothetical model now preserves currentB intent exactly. It is not actual final Main or a final Full40 Source. Actual financial Main and new Source/CI/candidate/intent remain required; inherited intent describes SourceBB9 only.",
     "fresh_stream_metadata": {
       "profit_head": "5c2ec7fd7918ed730e5cb944c79fbedfce56f9ee",
       "campaign_PR": 2679,
@@ -279,7 +279,12 @@
       "Main": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
       "heads_unchanged": true,
       "source_or_CI_activation": false
-    }
+    },
+    "frontend_tree": "ad824d6dcf6d155aa450bdbd5948eb433a74aa57",
+    "inherited_intent_blob": "0b2b8ff5d5138dc93eddb00101e7e1383eaae777",
+    "only_difference_from_previous_BB9_model": [
+      "release/release-intent-v5.json"
+    ]
   },
   "next_CI_review": "QUALIFIED_STATIC_PASS_NOT_RUN",
   "next_stream_hunks": {
@@ -310,5 +315,5 @@
       }
     ]
   },
-  "current_financial_CI": "FIRST_SOURCE_AND_B_CI_ACCEPTED_NATIVE_CODE_PREPARED"
+  "current_financial_CI": "CURRENT_SOURCE_B_CI_AND_ACTUAL_CODE_ACCEPTED_READY_FOR_OWNER_APPROVAL"
 }
