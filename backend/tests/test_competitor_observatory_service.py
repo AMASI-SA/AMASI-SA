@@ -194,6 +194,8 @@ async def test_two_lists_same_product_have_independent_rank_and_flags(db):
     first = products(3)
     second = [first[2], first[0], first[1]]
     second = [dict(row, rank=i + 1) for i, row in enumerate(second)]
+    already_in_second = {**products(1, prefix="later")[0], "rank": 4}
+    second.append(already_in_second)
     service, collector, one = await setup(db, [complete(first), complete(second)])
     two = await service.save_source("owner-one", {"url": "https://shop.test/category/two?sort=bestSell"})
     await capture(service, one)
@@ -204,6 +206,17 @@ async def test_two_lists_same_product_have_independent_rank_and_flags(db):
     assert sorted((row["rank"], row["favorite"]) for row in shared) == [(1, False), (3, True)]
     assert report["comparison"]["independent_lists"] is True
     assert collector.calls == 2
+    collector.results.append(complete(first + [already_in_second]))
+    await capture(service, one, hour=20)
+    later = await service.report("owner-one")
+    occurrences = [row for row in later["products"] if row["product_id"] == already_in_second["product_id"]]
+    added = next(row for row in occurrences if row["source_id"] == one["id"])
+    baseline = next(row for row in occurrences if row["source_id"] == two["id"])
+    assert added["status"] == "new" and added["first_observed_in_list"] is True
+    assert baseline["status"] == "baseline" and baseline["first_observed_in_list"] is False
+    assert all(row["previous_rank"] is None and row["delta_rank"] is None for row in occurrences)
+    assert later["comparison"]["independent_lists"] is True and later["summary"]["new"] == 1
+    assert collector.calls == 3
 
 
 @pytest.mark.asyncio
