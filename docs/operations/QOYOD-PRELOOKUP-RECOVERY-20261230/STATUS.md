@@ -1,5 +1,34 @@
 # Qoyod prelookup recovery — operational handoff
 
+## CURRENT receiver-requested fresh two-GET gate; no shared or financial write
+
+After the observatory receiver accepted its assigned role, it requested fresh
+native cycle/reference-job GETs. Read these from the original authenticated
+Chrome session only; no /app access, guard run, prepare/build/publish or send.
+Cycle observed2026-12-31T10:54:17.368Z:idle/complete, automatic/manualfalse,
+lastfinished10:24:51.472UTC, next12:24:51.472UTC, no current error.
+Reference progress observed10:54:55.964Z:read_onlytrue/truncatedfalse,318rows,
+283succeeded/35needs_review,queued0/running0/reference_queued0. This endpoint
+covers bound-owner review_reference jobs only, not every manual job or lock.
+Snapshots are sequential observations, not an atomic global-quiescence proof.
+
+Private sanitized rendered-JSON responses and manifest preserved under gateID
+20261231T105417368Z. Cycle1269B SHA256
+be3e9643e05b43923f26945e84829156dec658d4f3c9b0a7df30bbf768804c75;
+reference30233B SHA256
+5bd74da76f99037efbc6781ea9856714e19df45d42f918e74cc9fbdfc800fe6e.
+Exact serialized file bytes were transported and independently verified locally.
+Reference result payloads were omitted and only error.code retained; original
+status/order fields and timestamps were preserved. These are sanitized actual
+native responses, not claimed raw HTTP-wire exports. No credentials/storage read.
+
+Worksheet links the private files; no counter credit or hold/receipt mutation.
+Receiver performs its own current original guard and full applicable gates.
+No completed2692/2696check repeated.2696still awaits owner decision and a returned
+financial window; no new authorization is inferred from these reads.
+Production changed:no. Next: deliver private file paths and scope to the receiver,
+then remain outside its source/lease/publication work.
+
 ## CURRENT financial coordinator acknowledged receipt; observatory is next
 
 Read the complete original2563comment8251764797, created2026-12-31T10:45:47Z.
