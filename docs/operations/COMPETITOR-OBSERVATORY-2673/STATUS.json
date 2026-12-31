@@ -7,10 +7,10 @@
   "source_base_sha": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
   "status_branch": "codex/competitor-observatory-2673-ops",
   "status_branch_base_sha": "6b69ea5eaf2af9edce30b305a2a18424ebdaf1c7",
-  "observed_at_utc": "2026-12-31T12:28:02.145774+00:00",
+  "observed_at_utc": "2026-12-31T12:29:51.976937+00:00",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2694",
   "draft": false,
-  "state": "Nativev5 rehearsal andallMCIqualified; publication heldwithoutlease afterfreshnativeGET observedexistingautomaticfinancialcycle running. Do notstopcurrentwork.",
+  "state": "Originalprepare successful12:29:10 after nativecurrentcyclecompleted andscopedjobsidle; Root owns activev5lease forM765/sourceA66/RG5bace. Prepublish/publication next; no publishyet.",
   "development_acceptance": {
     "reviewed_source_sha": "42cfebf7b83fbd47bb13cdd8ba64b9ebc3c72fc2",
     "original_delivery_sha": "bc299d8440cfa8abf76c985117eae89cd262942d",
@@ -112,12 +112,17 @@
     "latest_Root_window_update": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8253260629",
     "latest_native_premerge_gate": "Root original12:05:00.211193UTC:inactive/prod6f/clean/freshfetch6f before authorized normalmerge. No /app source update yet.",
     "latest_publication_activity_gate": {
-      "observed_at_utc": "2026-12-31T12:26:54.819Z",
-      "scope": "Boundownernativeautomaticcycleonly",
-      "status": "running",
-      "phase": "sending",
-      "last_error": null,
-      "action": "Hold ownlease/prepare/publish untilcurrentcyclecompletes; no scheduler/monitor/service changes."
+      "cycle_observed_at_utc": "2026-12-31T12:28:22.234Z",
+      "cycle_status": "idle",
+      "cycle_phase": "complete",
+      "cycle_finished_at": "2026-12-31T12:27:39.077000+00:00",
+      "reference_observed_at_utc": "2026-12-31T12:28:34.582Z",
+      "reference_rows": 318,
+      "reference_queued_running": 0,
+      "reference_read_only": true,
+      "reference_truncated": false,
+      "scope": "Nativeownerautomaticcycleandreview_referencejobs only; sequentialboundedreads,notglobal/futurequiescence.",
+      "existing_work_stopped_or_modified": false
     }
   },
   "remaining": [
@@ -142,11 +147,11 @@
     "root_receipt_SHA256": "84f08bb837da115e5bd9dfc1af8b43951720ae88819a7d8e0377ae03cd47b094"
   },
   "deployment": "Authorized/gated; native source updated but actual governed rehearsal and publication notperformed; productionruntimeprevious.",
-  "release_guard": "Noobservatorylease/prepare/prepublish/verify. Lastnativeinactiveafterrehearsal; freshscopefoundautomaticcycleactive,soownpublicationheldwithoutlease.",
+  "release_guard": "ACTIVE lease ownedbyRoot exactM765/sourceA66/RG5bace prepared12:29:10.492394UTC; do notstartanotherrelease orclearthislease. No prepublish orpublishyet.",
   "production_changed": false,
   "continuity_ledger": "Issue1006 is at platform comment limit; current task issue2673, Draft2683 and this separate unmerged Ops status branch hold continuation. Ops commits must not be merged into source A2 or after B.",
-  "next_safe_action": "Refreshnativeautomaticcycle andlimitedreferencejobs untilcurrentworkcompleted,thenoriginalguardstatus/currentcleanM/origin andoriginalprepare. No stop/pause ofexistingwork; nov5lease whilewaiting. Rehearsalalreadyqualifiedandmustnotberepeated.",
-  "previous_status_checkpoint_sha": "80d1568601354a8a1d842d9bd079b89fce2e23ec",
+  "next_safe_action": "Run originalprepublish fromsame/app andinspectready_to_publish/sourceA66/deploymentM765/RG5bace; immediately oneauthorizedRe-publishchanges inoriginalproject. RequireexplicitnewerDeploymentSucceeded thenoriginalverify3 andinactive. No source edits/rehearsal/reprepare.",
+  "previous_status_checkpoint_sha": "bf6eae191c6a665baec4daa2ea9fe57951c7980e",
   "historical_frozen_B_sha": "0954a2e528eeb1d8e8fb09436219162bbad9ca7e",
   "intent_commit_B": "094d15a5acd10cc5f7c46eba69de98cec9ac1f2b",
   "frozen_B_final_checks": {
@@ -1384,5 +1389,26 @@
     "security_actual_test_skip_disclosure": "104skipped and1deselected inoriginalSecurity groups; no zero-skip claim.",
     "audit": "ActualM LOWunique1/path2/NONE/blocking0 underunchangedpolicy.",
     "native_or_production_proof": false
+  },
+  "current_original_prepare": {
+    "actor": "observatory-2673-root-01a2c7b6-7ff4-7782-a281-83e796dd7b95",
+    "prepared_at": "2026-12-31T12:29:10.492394+00:00",
+    "protocol_version": 5,
+    "deployment_git_sha": "765c09d4d60007d1870ae3814643636a36629345",
+    "source_git_sha": "66a1f7993e9bfa8f98018420977fb2879ad24f3d",
+    "source_base_git_sha": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
+    "release_id": "rg5-bace29958ae9764584f93a72353cee981886f021f8303dfa71b0203df145a187",
+    "critical_file_hashes": {
+      "frontend_build_identity.py": "7896dfa2c9b4fea8c426b47c5b75e331380c0a4a3f947028aa4f5afa101f9d87",
+      "integrations/qoyod_manual/routes.py": "f53f94aa3ae1cc980db4efde6431d10e2e8a3341dedef0de840d69db78610232",
+      "integrations/qoyod_manual/send.py": "1fe0771957350f8ac46eed79d8ad02dfcc741e0da5c8fb35a9d4de656c6bb91d",
+      "release_identity.py": "ee4c098266722c10f6d973927f25de3602081c4923f9992f1de85d71775fca4d",
+      "release_protocol_v5.py": "54ace456e6b04f825e5d0582962d754c115d6c8cd0d00e65c87e76a32b9cbd69",
+      "server.py": "0adc7677985deee9c77f9ecf5f613d9bf483b834bcd14158400eb7903defc3dd"
+    },
+    "returncode": 0,
+    "stdout_bytes": 805831,
+    "stdout_sha256": "fcbc774ac459ec8e75cc53c65c6ed5f05eea9dc9cc95042658c0b1184e29e8e6",
+    "summary_SHA256": "76f9f1a21169d6ec5b682ed8edc3b256230abaabdb5eae1c935a4b84b82eb552"
   }
 }
