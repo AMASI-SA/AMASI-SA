@@ -19,6 +19,16 @@ from integrations.qoyod_manual.send import ManualSendRefused
 OWNER = {"id": "owner", "role": "owner"}
 
 
+def preview_app(db, user=OWNER):
+    from fastapi import FastAPI
+    from integrations.qoyod_manual.routes import make_qoyod_manual_router
+    async def current_user():
+        return user
+    app = FastAPI()
+    app.include_router(make_qoyod_manual_router(db, current_user), prefix="/api")
+    return app
+
+
 @pytest_asyncio.fixture
 async def case(monkeypatch):
     db = AsyncMongoMockClient().db
@@ -86,6 +96,175 @@ async def test_settled_snapshot_and_sar_are_bound_to_original_sender(case):
     assert saved["status"] == "resolved"
     assert (saved["resolved_invoice_id"], saved["resolved_payment_id"]) == (101, 201)
     assert saved["detail"] == {"difference": "0.01"}
+
+
+async def initial_refresh_hold(case):
+    now = datetime.now(timezone.utc)
+    saved = await hold(case, code="salla_status_refresh_failed",
+        run_id="qoyod-auto-synthetic-initial", last_seen_at=now - timedelta(minutes=3),
+        first_seen_at=now - timedelta(minutes=3),
+        detail={"order_number": "123", "stage": "fetch_order_details",
+                "error": "synthetic_unavailable", "needs_reauth": False})
+    await case.db.qoyod_manual_auto_runs.insert_one({
+        "run_id": saved["run_id"], "actor": "auto-plan-b", "status": "succeeded",
+        "candidate_snapshot": {"orders_user_id": "owner"},
+        "order_numbers": ["123"], "active_order_number": None,
+        "started_at": now - timedelta(minutes=4), "finished_at": now - timedelta(minutes=2),
+        "results": [{"order_number": "123", "outcome": "retry_later",
+                     "code": "salla_status_refresh_failed", "detail": deepcopy(saved["detail"])}],
+    })
+    return saved
+
+
+@pytest.mark.asyncio
+async def test_proven_initial_salla_failure_requires_a_new_lock_and_resolves_only_after_receipt(case):
+    original = await initial_refresh_hold(case)
+    assert (await execute(case))["payment_id"] == 201
+    assert case.sender.await_args.kwargs["require_new_lock"] is True
+    assert case.sender.await_args.kwargs["prepaid_only"] is True
+    saved = await case.db.qoyod_manual_auto_quarantines.find_one({"_id": original["_id"]})
+    assert saved["status"] == "resolved"
+    assert saved["resolution"] == "verified_prepaid_initial_refresh_retry"
+    assert saved["detail"] == original["detail"]
+    assert (saved["resolved_invoice_id"], saved["resolved_payment_id"]) == (101, 201)
+
+
+@pytest.mark.asyncio
+async def test_initial_refresh_recovery_uses_the_durable_prepaid_job_and_never_replays_success(case):
+    await initial_refresh_hold(case)
+    ack = await jobs.enqueue(case.db, user=OWNER, order_number="123", operation="send_prepaid", request_id="one")
+    assert ack["job"]["status"] == "queued"
+    assert await jobs.run_once(case.db) is True
+    result = (await jobs.read_job(case.db, user=OWNER, job_id=ack["job"]["id"]))["job"]
+    assert result["status"] == "succeeded"
+    assert (result["result"]["invoice_id"], result["result"]["payment_id"]) == (101, 201)
+    assert case.sender.await_args.kwargs["require_new_lock"] is True
+    assert (await jobs.enqueue(case.db, user=OWNER, order_number="123",
+                               operation="send_prepaid", request_id="two"))["job"]["status"] == "succeeded"
+    assert await jobs.run_once(case.db) is False
+    case.sender.assert_awaited_once()
+
+
+@pytest.mark.asyncio
+async def test_initial_refresh_preview_is_owner_scoped_read_only_and_does_not_queue(case):
+    from httpx import ASGITransport, AsyncClient
+
+    await initial_refresh_hold(case)
+    original = await case.db.qoyod_manual_auto_quarantines.find_one({})
+    audit_before = await case.db.qoyod_manual_auto_runs.find_one({})
+    async with AsyncClient(transport=ASGITransport(app=preview_app(case.db)), base_url="http://test") as client:
+        for _ in range(2):
+            response = await client.get("/api/integrations/qoyod/manual/prepaid-initial-refresh/123")
+            assert response.status_code == 200
+            assert response.json() == {"ok": True, "read_only": True, "order_number": "123",
+                                       "eligible": True, "code": "initial_refresh_retry_proven"}
+    assert await case.db.qoyod_manual_auto_quarantines.find_one({}) == original
+    assert await case.db.qoyod_manual_auto_runs.find_one({}) == audit_before
+    assert await case.db.qoyod_manual_send_jobs.count_documents({}) == 0
+    assert await case.db.qoyod_manual_send_locks.count_documents({}) == 0
+    case.read.assert_not_awaited()
+    case.refresh.assert_not_awaited()
+    case.sender.assert_not_awaited()
+
+
+@pytest.mark.asyncio
+async def test_initial_refresh_preview_preserves_unknowns_and_denies_another_user(case):
+    from httpx import ASGITransport, AsyncClient
+
+    await initial_refresh_hold(case)
+    original = await case.db.qoyod_manual_auto_quarantines.find_one({})
+    await case.db.users.insert_one({"id": "other", "role": "owner"})
+    async with AsyncClient(transport=ASGITransport(app=preview_app(case.db, {"id": "other", "role": "owner"})), base_url="http://test") as client:
+        assert (await client.get("/api/integrations/qoyod/manual/prepaid-initial-refresh/123")).status_code == 403
+    unknown = {"_id": "old-job", "user_id": "main", "order_number": "123",
+               "orders_user_id": "owner", "status": "needs_review", "operation": "send"}
+    await case.db.qoyod_manual_send_jobs.insert_one(deepcopy(unknown))
+    async with AsyncClient(transport=ASGITransport(app=preview_app(case.db)), base_url="http://test") as client:
+        response = await client.get("/api/integrations/qoyod/manual/prepaid-initial-refresh/123")
+        assert response.status_code == 200
+        assert response.json()["eligible"] is False
+        assert response.json()["read_only"] is True
+    assert await case.db.qoyod_manual_auto_quarantines.find_one({}) == original
+    assert await case.db.qoyod_manual_send_jobs.find_one({}) == unknown
+    assert await case.db.qoyod_manual_send_locks.count_documents({}) == 0
+    case.sender.assert_not_awaited()
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("defect", [
+    "audit_missing", "owner", "running", "active_order", "missing_result", "duplicate_result",
+    "outcome", "code", "invoice", "unrelated_order", "time", "hold_time", "future_finish",
+    "lock_failed", "lock_running", "lock_succeeded", "unknown_job", "hold_written",
+    "manual_retry", "unpaid", "cod", "multiple_attempts", "first_seen", "stage", "detail",
+    "competing_running", "competing_queued", "competing_reference_queued",
+])
+async def test_unproven_initial_refresh_recovery_never_reaches_sender(case, defect):
+    original = await initial_refresh_hold(case)
+    audits = case.db.qoyod_manual_auto_runs
+    if defect == "audit_missing":
+        await audits.delete_many({})
+    elif defect in {"owner", "running", "active_order", "unrelated_order", "time", "future_finish"}:
+        patch = {
+            "owner": {"candidate_snapshot.orders_user_id": "other"},
+            "running": {"status": "in_progress"},
+            "active_order": {"active_order_number": "123"},
+            "unrelated_order": {"order_numbers": ["124"]},
+            "time": {"finished_at": original["last_seen_at"] - timedelta(seconds=1)},
+            "future_finish": {"finished_at": datetime.now(timezone.utc) + timedelta(minutes=5)},
+        }[defect]
+        await audits.update_one({}, {"$set": patch})
+    elif defect == "hold_time":
+        await case.db.qoyod_manual_auto_quarantines.update_one({}, {"$set": {"last_seen_at": None}})
+    elif defect in {"missing_result", "duplicate_result", "outcome", "code", "invoice", "detail"}:
+        result = {"order_number": "123", "outcome": "retry_later", "code": "salla_status_refresh_failed",
+                  "detail": deepcopy(original["detail"])}
+        if defect == "outcome": result["outcome"] = "manual_review"
+        if defect == "code": result["code"] = "qoyod_http_error"
+        if defect == "invoice": result["invoice_id"] = 101
+        if defect == "detail": result["detail"]["stage"] = "after_provider_write"
+        rows = [] if defect == "missing_result" else [result, result] if defect == "duplicate_result" else [result]
+        await audits.update_one({}, {"$set": {"results": rows}})
+    elif defect.startswith("lock_"):
+        await case.db.qoyod_manual_send_locks.insert_one({"user_id": "main", "order_number": "123",
+            "status": defect.removeprefix("lock_")})
+    elif defect == "unknown_job" or defect.startswith("competing_"):
+        await case.db.qoyod_manual_send_jobs.insert_one({"user_id": "main", "order_number": "123",
+            "status": "needs_review" if defect == "unknown_job" else defect.removeprefix("competing_"),
+            "operation": "send", "orders_user_id": "owner"})
+    elif defect in {"hold_written", "manual_retry", "multiple_attempts", "first_seen", "stage"}:
+        patch = {
+            "hold_written": {"payment_id": 201}, "manual_retry": {"manual_retry_attempt_count": 1},
+            "multiple_attempts": {"attempt_count": 2}, "first_seen": {"first_seen_at": None},
+            "stage": {"detail.stage": "after_provider_write"},
+        }[defect]
+        await case.db.qoyod_manual_auto_quarantines.update_one({}, {"$set": patch})
+    elif defect == "unpaid":
+        case.payment.update(paid_amount="40", remaining_amount="60")
+    elif defect == "cod":
+        case.payment["payment_method"] = "cod"
+    before = await case.db.qoyod_manual_auto_quarantines.find_one({})
+    with pytest.raises(ManualSendRefused):
+        await execute(case)
+    assert await case.db.qoyod_manual_auto_quarantines.find_one({}) == before
+    case.sender.assert_not_awaited()
+
+
+@pytest.mark.asyncio
+async def test_initial_refresh_new_lock_gate_refuses_a_concurrent_lock_without_overwriting_it(case):
+    await initial_refresh_hold(case)
+    async def raced(db, **kwargs):
+        await db.qoyod_manual_send_locks.insert_one({"user_id": "main", "order_number": "123",
+            "status": "in_progress", "lock_id": "other-lock", "actor": "other"})
+        return await send._acquire_lock(db, user_id="main", order_number="123", actor=kwargs["actor"],
+                                       require_new_lock=kwargs.get("require_new_lock", False))
+    case.sender.side_effect = raced
+    with pytest.raises(ManualSendRefused) as exc:
+        await execute(case)
+    # An exception after entering the sender cannot certify an unwritten
+    # outcome. The durable worker must hold it rather than rearm it.
+    assert exc.value.code == "prepaid_outcome_unconfirmed"
+    assert (await case.db.qoyod_manual_send_locks.find_one({}))["lock_id"] == "other-lock"
+    assert (await case.db.qoyod_manual_auto_quarantines.find_one({}))["status"] == "open"
 
 
 @pytest.mark.asyncio
