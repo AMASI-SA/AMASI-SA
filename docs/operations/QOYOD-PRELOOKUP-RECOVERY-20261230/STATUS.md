@@ -1,6 +1,32 @@
 # Qoyod prelookup recovery — operational handoff
 
-## CURRENT2701 operating window assigned and acknowledged; final CI pending
+## CURRENT2701 exact-B CI complete; original operational/native gates next
+
+Exact B7cd06c42641904efa83f9ae6106463f0f7ef8fe4 finished at the read-only watcher
+observation2026-12-31T16:33:44.949547UTC:32checks,26SUCCESS/6conditionalSKIPPED,
+zero failed/pending. Full original check-run response and watcher state retained
+privately. The six skipped jobs are the manual redeploy notice and unrelated
+conditional Snapchat/publication/candidate branches; required Qoyod, real Mongo,
+stock, balance, security, CodeQL and release/package jobs completed successfully.
+No CI job was rerun, cancelled, excluded or changed by this chat.
+
+After completion, fetched origin again: Main remains7960688b4a1796f235784000483286596aa9e25c;
+remote/local candidate B still7cd06c42641904efa83f9ae6106463f0f7ef8fe4 and
+tracked files clean. Exact expected32head-bound check records were independently
+validated. Native helper code is privately preserved/syntax checked only;
+no native command, source change, merge, prepare, lease, publication or financial
+write yet. Existing Code/project UI connection is available; receiver terminal
+text was not entered or submitted and no publish control was clicked.
+
+Next within allocated role8259302986/ACK8259340918: original current guard/Git,
+authenticated cycle/reference-job reads with correct scope, then isolated
+exact-B adapter rehearsal and durable original outputs. Only after those pass,
+merge the exact B without squash/rebase, materialize/qualify the actual merge
+in /app without resetting unrelated files, and use prepare/prepublish/one
+publication plus required newer UI success/original verify3/statusinactive.
+No new-release UI wording waiver is inferred. Production changed:no.
+
+## Historical2701 assigned window and pending CI observation
 
 Read the complete financial allocation2563/8259302986, created
 2026-12-31T16:15:48Z, and acknowledged it ONCE in8259340918. Original allocation
