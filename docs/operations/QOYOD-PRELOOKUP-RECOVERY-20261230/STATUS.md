@@ -1,6 +1,32 @@
 # Qoyod prelookup recovery — operational handoff
 
-## CURRENT2692 QUALIFIED; exactB publication approval pending
+## CURRENT2692 APPROVED/MERGED; materialization next; runtime not published
+
+Owner explicitly approved: "نعم، ادمج وانشر #2692 وأكمل الإرسال" in reply to
+the exactB34294eed/sourcec3db question, including conditional acceptance of
+Deployment finished with success log/original verify3. Do not request that
+approval again for this exact artifact. It does not approve another source.
+
+Merged M=6f37b4b3328ced92c1c1654beacb3f3694894d15 at2026-12-31T00:07:48UTC;
+originProduction matches. Exact tree637c00a187b142983252e30c53a81470775683a0 equals
+approved B34294eed805530bfb05244820fb753560d5edc6b and sourceA remains ancestor.
+No squash/rebase or governed-source addition after A. Source branch and all
+original qualification evidence are preserved. Premerge original status was
+inactive. Runtime still shows prior2688; Root has not clicked publish or sent
+financial writes for2692. Git Production branch changed=yes; runtime=no.
+
+Next private durable helper native_2692_M_materialize.py SHA256
+7357f63e462449001de2182732f289be0b744f49525d81b5588e624affa7dd05
+will require fresh inactive status/production branch/tracked clean, freshly
+fetch exactM, fast-forward only and run configured cdfrontend/yarnbuild through
+the unmodified original adapter. It performs no prepare, publish or financial
+write; no lease is created during this build. It preserves unrelated/untracked
+files, with only original governed output cleanup. After actual exit0 and
+identity/hash proof: original prepare actor qoyod-prepaid-2692-root, prepublish
+immediately before the UI action, then the approved publish/visible completion
+and original verify3. Sending waits for both checks and inactive status.
+
+## PRIOR2692 fully qualified before exact-version publication approval
 
 Candidate B34294eed805530bfb05244820fb753560d5edc6b / Ac3db67b1939a184a15f46f97b6ef35de9d3a137b
 on Jd80b525496f3aa34f2ac17969e793df43538080e is fully qualified for a separate
