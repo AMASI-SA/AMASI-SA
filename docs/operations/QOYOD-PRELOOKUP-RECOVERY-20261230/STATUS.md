@@ -1,5 +1,29 @@
 # Qoyod prelookup recovery — operational handoff
 
+## CURRENT2701 native materialization in progress after storage recovery
+
+Owner explicitly requested storage/terminal recovery and publication with minimum
+credit use, without cross-thread coordination. Existing Chrome Code connection
+restored. Original first materializer PID155238 had failed before source change;
+its files remain preserved. Own temporary dependency cleanup reached an absent
+/tmp clone; its record write failed ENOSPC. The separately retried launcher also
+failed ENOSPC at attempt2 mkdir and did not launch or change source.
+
+Original status inactive was checked before removing ONLY untracked, regenerable
+/app/frontend/node_modules, the same inherited output removed by the configured
+adapter. Exact path, non-symlink and no tracked members checked. It reported
+free space 0 -> 591101952 bytes. No foreign cache, source, lease or process removed.
+At18:12UTC authenticated cycle was idle and bound-owner reference jobs scope
+untruncated:283succeeded/35needs_review/0queued/running; not an atomic all-jobs proof.
+
+After space recovery, the exact original materializer SHA256 c2594b3a2012e41e326394d11b3441c0492b17d949bdf121c2e7a00ef32cb0ed
+was copied unchanged to /app/.release-preserved/QOYOD-2701-PUBLISH-s1cptu53/materialize-attempt2.
+Launch returned PID63167. Result pending: inspect original state/log before any
+retry. No prepare, prepublish, native publish or financial write executed.
+Next: original materialization pass, fresh gates, prepare/prepublish, one publish,
+required newer UI completion and original verify3/inactive. Do not repeat CI/B
+qualification or contact other conversations. Preserve all first-failure evidence.
+
 ## CURRENT2701 merged; actual merge tree equals the tested B
 
 Marked2701ready and merged with normal merge ancestry under the user's direct
