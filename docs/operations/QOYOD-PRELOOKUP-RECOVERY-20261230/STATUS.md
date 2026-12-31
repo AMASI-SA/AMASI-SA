@@ -1,5 +1,30 @@
 # Qoyod prelookup recovery — operational handoff
 
+## CURRENT financial coordinator acknowledged receipt; observatory is next
+
+Read the complete original2563comment8251764797, created2026-12-31T10:45:47Z.
+The financial coordinator explicitly accepted this chat's named handoff8251500522
+and allocated the next role to the sole authorized observatory publisher2673/2694.
+Return is explicitly to financial coordination after that authorized publication,
+original verify3 for its identity, matching lease closure/statusinactive, and
+completion of shared source/publish work. Receiver must establish fresh original
+GitHub/guard/jobs/scheduler state. Root did not run another guard/build/verification.
+
+2695and2696still await owner decisions; no financial publication or new writing
+window.2696A2b201/B518 remains preserved, not merged or newly approved. Root stays
+read-only while preserving successful receipts, held unknowns and monitoring.
+If Main advances, requalify on the actual new base before any new financial
+release; no staleB, reused identity or transferred approval/results. This records
+the coordinator's allocation, not an allocation or publication by this chat.
+
+Coordinator's docs-only Root75 checkpoint44a7fbd9100aed450eb41e3447446ae9507ce884
+and canonical allocationhttps://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8251764797
+are the current coordination authority. Its6f37Main reference is an observation
+at that record, not a new live guard result from this chat. Existing evidence
+and counts are unchanged. No /app/source/lease/send/publish/scheduler operation.
+Production changed:no. Next dependent action: actual owner decision plus explicit
+financial return of the operating window and current gates; no unsolicited retry.
+
 ## CURRENT explicit temporary-window return to financial coordinator2695
 
 Coordination-only follow-up to8249737618 and the financial coordinator's direct
