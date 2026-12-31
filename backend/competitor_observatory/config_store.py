@@ -158,6 +158,10 @@ async def publish_runtime_configuration(db, owner_id, config):
     accounts = config.get("user_ids") if isinstance(config, dict) else None
     if not isinstance(accounts, list) or any(not isinstance(v, str) or not v.strip() or len(v) > 200 for v in accounts) or owner not in accounts:
         raise ValueError("observatory_runtime_owner_not_allowed")
+    control_key = "https-v1:" + hashlib.sha256(owner.encode()).hexdigest()
+    if await db["competitor_observatory_service_control"].find_one({
+            "_id": control_key, "owner_id": owner}, {"_id": 1}) is not None:
+        raise ValueError("observatory_configuration_requires_owner_workflow")
     runtime = _runtime_configuration(config)
     canonical, digest = _web_policy(config), runtime["_runtime_config_sha256"]
     document = {"_id": _settings_id(owner), "user_id": owner, "version": 1,
@@ -169,19 +173,58 @@ async def publish_runtime_configuration(db, owner_id, config):
     return {"version": 1, "configuration_sha256": digest}
 
 
+async def publish_projected_configuration(db, owner_id, policy, worker_digest, *,
+                                          config_epoch, control_update_id):
+    """Monotonic publication used only by the owner-policy coordinator."""
+    from pymongo.errors import DuplicateKeyError
+
+    owner = _owner(owner_id)
+    if (type(config_epoch) is not int or config_epoch < 1
+            or not isinstance(control_update_id, str)
+            or re.fullmatch(r"[a-f0-9]{32}", control_update_id) is None
+            or not isinstance(worker_digest, str)
+            or re.fullmatch(r"[a-f0-9]{64}", worker_digest) is None):
+        raise ValueError(_INVALID)
+    canonical = _web_policy(policy)
+    if canonical != policy:
+        raise ValueError(_INVALID)
+    web_digest = hashlib.sha256(_json_bytes(canonical)).hexdigest()
+    digest = _combined_revision(web_digest, worker_digest)
+    document = {"_id": _settings_id(owner), "user_id": owner, "version": 1,
+        "config": canonical, "configuration_sha256": digest,
+        "web_policy_sha256": web_digest, "worker_config_sha256": worker_digest,
+        "updated_at": datetime.now(timezone.utc).isoformat(),
+        "config_epoch": config_epoch, "control_update_id": control_update_id}
+    query = {"_id": document["_id"], "user_id": owner, "$or": [
+        {"config_epoch": {"$exists": False}}, {"config_epoch": {"$lt": config_epoch}},
+        {"config_epoch": config_epoch, "control_update_id": control_update_id}]}
+    try:
+        await db[SETTINGS].replace_one(query, document, upsert=True)
+    except DuplicateKeyError:
+        raise ValueError("observatory_configuration_publication_superseded") from None
+    return {"version": 1, "configuration_sha256": digest, "config_epoch": config_epoch}
+
+
 async def load_runtime_configuration(db, owner_id):
     owner = _owner(owner_id)
     row = await db[SETTINGS].find_one({"_id": _settings_id(owner), "user_id": owner})
     if row is None:
         return None
     try:
-        if set(row) != {"_id", "user_id", "version", "config", "configuration_sha256", "updated_at",
-                        "web_policy_sha256", "worker_config_sha256"}:
+        fields = {"_id", "user_id", "version", "config", "configuration_sha256", "updated_at",
+                  "web_policy_sha256", "worker_config_sha256"}
+        if set(row) not in (fields, fields | {"config_epoch", "control_update_id"}):
+            raise ValueError(_INVALID)
+        if "config_epoch" in row and (type(row["config_epoch"]) is not int or row["config_epoch"] < 1
+                or not isinstance(row["control_update_id"], str)
+                or re.fullmatch(r"[a-f0-9]{32}", row["control_update_id"]) is None):
             raise ValueError(_INVALID)
         canonical = _web_policy(row["config"])
         runtime = {**canonical, "preview_transport": "mongo_queue", "_runtime_config_sha256": row["configuration_sha256"],
                    "_web_policy_sha256": row["web_policy_sha256"], "_worker_config_sha256": row["worker_config_sha256"]}
         digest = _runtime_revision(runtime)
+        if "config_epoch" in row:
+            runtime["_remote_config_epoch"] = row["config_epoch"]
         if (type(row.get("version")) is not int or row["version"] != 1
                 or row.get("configuration_sha256") != digest or row["config"] != canonical):
             raise ValueError(_INVALID)

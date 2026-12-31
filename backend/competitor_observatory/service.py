@@ -53,7 +53,8 @@ def _clean(document):
     if document is None:
         return None
     result = {key: value for key, value in document.items() if key not in (
-        "_id", "lease_token", "lock", "accepted_snapshots", "accepted_contents")}
+        "_id", "lease_token", "lock", "accepted_snapshots", "accepted_contents", "creation_write_token")
+        and not key.startswith("remote_")}
     if "active" in result:
         result["enabled"] = result["active"]
     return result
@@ -141,6 +142,51 @@ class ObservatoryService:
             previewer = preview_in_worker
         return await previewer(url, self.config)
 
+    async def _write_source(self, owner, query, mutation, *, upsert=False):
+        """Short native writes share the policy cutover's owner authority.
+
+        The potentially long preview finishes before taking this lease. A
+        delayed creator cannot acknowledge or leave an eligible source behind
+        after its epoch has been replaced. Existing updates additionally CAS
+        their revision, definition and epoch, so they cannot downgrade a fence.
+        """
+        from .remote_control import RemoteControl
+        control = RemoteControl(self.db)
+        state = await control.state(owner)
+        if state is None:
+            return await self.db[SOURCES].update_one(query, mutation, upsert=upsert)
+        epoch, digest = self.config.get("_remote_config_epoch"), self.config.get("_runtime_config_sha256")
+        identity = uuid4().hex
+        ticket = await control.acquire(owner, credential_id="native-owner", kind="mutation",
+            request_key=identity, candidate={"task_id": identity, "nonce": uuid4().hex,
+                "attempt": 1, "deadline": _now() + timedelta(seconds=15)},
+            config_epoch=epoch, configuration_sha256=digest)
+        if ticket is None:
+            raise ObservatoryError("observatory_worker_policy_busy_or_changed", 409)
+        try:
+            fields = mutation.setdefault("$set", {})
+            fields.update({"remote_config_epoch": epoch, "remote_configuration_sha256": digest})
+            if upsert:
+                fields["creation_write_token"] = ticket["lease_token"]
+            else:
+                query = {**query, "remote_config_epoch": epoch, "remote_configuration_sha256": digest}
+            updated = await self.db[SOURCES].update_one(query, mutation, upsert=upsert)
+            proof = {key: ticket[key] for key in ("nonce", "attempt", "lease_token", "credential_id",
+                                                    "config_epoch", "configuration_sha256")}
+            current = await control.get_ticket(owner, ticket["task_id"], proof)
+            if current is None or current["live"] is not True:
+                if upsert:
+                    # Delete only our unpublished insertion, never a corrected
+                    # successor, accepted content or historical observation.
+                    await self.db[SOURCES].delete_one({"user_id": owner, "id": fields["id"],
+                        "creation_write_token": ticket["lease_token"], "remote_config_epoch": epoch,
+                        "revision": fields["revision"], "accepted_snapshots": {"$exists": False},
+                        "accepted_contents": {"$exists": False}})
+                raise ObservatoryError("observatory_worker_policy_changed", 409)
+            return updated
+        finally:
+            await control.release(owner, ticket)
+
     async def save_source(self, user_id, payload, source_id=None, *, preview_request_key=None):
         await self.initialize()
         _tenant(user_id)
@@ -152,9 +198,13 @@ class ObservatoryService:
             raise ObservatoryError("invalid_source_enabled")
         requested_url = payload.get("url", (old or {}).get("url"))
         # A pause/resume does not require public network access or change identity.
-        if old and requested_url == old["url"] and set(payload) <= {"enabled", "active", "url"}:
-            await self.db[SOURCES].update_one({"_id": old["_id"], "user_id": user_id},
+        if (old and requested_url == old["url"] and set(payload) & {"enabled", "active"}
+                and set(payload) <= {"enabled", "active", "url"}):
+            changed = await self._write_source(user_id, {"_id": old["_id"], "user_id": user_id,
+                "revision": old.get("revision", 0), "definition_key": old["definition_key"]},
                 {"$set": {"active": active, "updated_at": _stamp()}, "$inc": {"revision": 1}})
+            if not changed.matched_count:
+                raise ObservatoryError("source_changed_refresh_required", 409)
             return _clean(await self._source(user_id, source_id))
         preview = (await self.preview(user_id, requested_url) if preview_request_key is None else
                    await self.preview(user_id, requested_url, request_key=preview_request_key))
@@ -166,6 +216,13 @@ class ObservatoryService:
         url = canonicalize_url(preview.get("url") or requested_url)
         definition = {field: preview.get(field) for field in ("profile_id", "scope", "sort")}
         definition["url"] = url
+        if "scope_kind" in preview or "source_values" in preview:
+            scope_kind, source_values = preview.get("scope_kind"), preview.get("source_values")
+            if (scope_kind not in {"global", "category"} or not isinstance(source_values, list)
+                    or (scope_kind == "category" and not source_values) or len(source_values) > 20
+                    or any(not isinstance(value, str) or not value or len(value) > 250 for value in source_values)):
+                raise ObservatoryError("source_scope_unverified", 422)
+            definition.update({"scope_kind": scope_kind, "source_values": source_values})
         definition_signature = fingerprint(definition)
         definition_changed = old is None or old.get("definition_signature", old.get("definition_key")) != definition_signature
         definition_key = (old["definition_key"] if old and not definition_changed else
@@ -186,6 +243,9 @@ class ObservatoryService:
                   "definition_key": definition_key, "definition_signature": definition_signature,
                   "active": active, "updated_at": stamp,
                   "revision": (old or {}).get("revision", 0) + 1}
+        for field in ("scope_kind", "source_values"):
+            if field in definition:
+                fields[field] = definition[field]
         fields["definition_started_at"] = ((old or {}).get("definition_started_at", stamp)
             if old and old.get("definition_key") == definition_key else stamp)
         mutation = {"$set": fields}
@@ -199,7 +259,7 @@ class ObservatoryService:
         else:
             mutation["$setOnInsert"] = {"_id": source_id, "created_at": stamp}
         try:
-            updated = await self.db[SOURCES].update_one(query, mutation, upsert=old is None)
+            updated = await self._write_source(user_id, query, mutation, upsert=old is None)
             if old and not updated.matched_count:
                 raise ObservatoryError("source_changed_refresh_required", 409)
         except DuplicateKeyError:
@@ -217,11 +277,20 @@ class ObservatoryService:
             raise ObservatoryError("invalid_idempotency_key")
         if slot is not None:
             slot = parse_time(slot).isoformat()
-        run_id = _identity(user_id, source_id, source["definition_key"], slot or key)
+        identity = [user_id, source_id, source["definition_key"]]
+        if "remote_config_epoch" in source:
+            identity.extend(["https-policy", source["remote_config_epoch"], source.get("remote_configuration_sha256")])
+        run_id = _identity(*identity, slot or key)
         record = {"_id": run_id, "id": run_id, "user_id": user_id, "source_id": source_id,
                   "definition_key": source["definition_key"], "sort": source["sort"],
+                  "source_revision": source.get("revision", 0),
                   "slot": slot, "trigger": "scheduled" if slot else "manual", "status": "queued",
                   "created_at": _stamp(now), "attempts": 0}
+        if "remote_config_epoch" in source:
+            record["remote_config_epoch"] = source["remote_config_epoch"]
+            record["remote_configuration_sha256"] = source.get("remote_configuration_sha256")
+            record["remote_source_metadata"] = {key: source[key] for key in (
+                "id", "url", "scope", "store_name", "profile_id", "sort", "definition_key") if key in source}
         try:
             await self.db[RUNS].update_one({"_id": run_id}, {"$setOnInsert": record}, upsert=True)
         except DuplicateKeyError:
@@ -271,6 +340,9 @@ class ObservatoryService:
     async def process_run(self, user_id, run_id, now=None):
         await self.initialize()
         _tenant(user_id)
+        from .remote_control import RemoteControl
+        if await RemoteControl(self.db).state(user_id) is not None:
+            raise ObservatoryError("observatory_https_worker_required", 409)
         current = parse_time(now if now is not None else _now())
         stamp = _stamp(current)
         token = uuid4().hex
@@ -436,7 +508,8 @@ class ObservatoryService:
         if status != "succeeded":
             categories = [{"type": "collection_failure", "error_code": code}]
         else:
-            data = await self.report(user_id, source_id=source["id"], limit=MAX_REPORT_ROWS)
+            data = await self.report(user_id, source_id=source["id"], limit=MAX_REPORT_ROWS,
+                                     current_at=(snapshot or {}).get("captured_at"))
             categories = [{"type": kind, "count": data["summary"][key]} for kind, key in (
                 ("strong_risers", "strong_risers"), ("new_observations", "new"),
                 ("returned_products", "returning"), ("price_changes", "price_changes"),
@@ -460,7 +533,7 @@ class ObservatoryService:
             query.update({"definition_key": definition_key or source["definition_key"], "sort": source["sort"]})
         return await self.db[SNAPSHOTS].find(query, {"products": 0}).sort("captured_at", 1).to_list(MAX_HISTORY_SNAPSHOTS)
 
-    async def _accept_content(self, query, run_id, snapshot, updates=None):
+    async def _accept_content(self, query, run_id, snapshot, updates=None, *, session=None):
         """One source-document CAS covers observation content and its run pointer.
 
         An archive importer and a lease-owning collector may finish concurrently.
@@ -468,9 +541,10 @@ class ObservatoryService:
         other links to that accepted snapshot without producing another report.
         """
         content_key = snapshot["content_fingerprint"]
+        options = {"session": session} if session is not None else {}
         path = "accepted_contents." + content_key
         for _ in range(2):
-            state = await self.db[SOURCES].find_one(query)
+            state = await self.db[SOURCES].find_one(query, **options)
             if state is None:
                 return None, False
             existing = state.get("accepted_contents", {}).get(content_key)
@@ -483,7 +557,7 @@ class ObservatoryService:
                 fields["last_success_snapshot_id"] = chosen
             cas = {**query, path: existing if existing else {"$exists": False},
                    "accepted_snapshots." + run_id: {"$exists": False}}
-            accepted = await self.db[SOURCES].update_one(cas, {"$set": fields})
+            accepted = await self.db[SOURCES].update_one(cas, {"$set": fields}, **options)
             if accepted.modified_count:
                 return chosen, existing is None
         return None, False

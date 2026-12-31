@@ -1,11 +1,12 @@
 # Competitor observatory — phases 1 and 2
 
-Tracking: #2673. Approved runtime path under technical review:
-`codex/competitor-observatory-2673-runtime-clean-a`, based on current production
-`d80b525496f3aa34f2ac17969e793df43538080e`. It preserves the approved implementation
-from `d7b66f8ffe5ffb2f6f1887025254408086233e3c`. Frozen release checkpoints and
-current adoption/release decisions are recorded in the task issue and separate
-Ops status branch.
+Tracking: #2673; isolated HTTPS integration review: #2694. The reviewed
+49-path comparison is preserved at `fa1bbd0345f071cfd029e35d7f701ac0b961d2b7`
+on production base `6f37b4b3328ced92c1c1654beacb3f3694894d15`. Subsequent
+integration changes require final source/artifact qualification. Frozen release
+decisions are recorded in the task and separate Ops branch. See
+[HTTPS worker operation](COMPETITOR-OBSERVATORY-HTTPS.md) for current pairing,
+authority and recovery boundaries.
 
 ## Change contract
 
@@ -26,8 +27,9 @@ Real store identities, URLs, selectors, schedules, downloaded observations,
 screenshots, and private acceptance evidence belong in an external configuration
 directory. Public fixtures and CI use synthetic catalogues only. Configuration
 is selected with `COMPETITOR_OBSERVATORY_CONFIG`; no real sources ship in code.
-An explicitly launched operator command can publish its validated runtime
-subset into private account-scoped observatory settings for the web service.
+An explicit native-owner workflow approves only the minimal account-scoped
+destination/schedule policy and enrolls a dedicated service verifier. The worker
+keeps its private execution configuration and raw credential on its own host.
 
 ## Delivery sequence
 
@@ -111,11 +113,9 @@ Sampling after retirement uses independent public product and original-image
 audits against the captured ranks; source identities and audit payloads stay
 outside this repository.
 
-The external `user_ids` allowlist contains approved owner IDs. The worker needs
-explicit `COMPETITOR_OBSERVATORY_MONGO_URL` and
-`COMPETITOR_OBSERVATORY_DB_NAME`; it does not infer production credentials.
-These identify the application database containing the dedicated
-`competitor_observatory_*` namespace. Staff access comes from the existing
+The HTTPS identity is bound by the server to one native owner and approved
+policy epoch. The external worker has no application database connection or
+owner-selection argument. Staff access comes from the existing
 `intelligence.competitor_observatory` browser-page grant: `read` permits reports
 and exports, `write` permits source management, flags, internal acknowledgments
 and archive import. A staff member remains bound to their server-stored owner;
@@ -124,50 +124,50 @@ review identities do not gain observatory authority.
 
 ## Separate worker
 
-Use a dedicated virtual environment for the worker. Existing web dependencies
-already provide the persistence and export libraries; browser dependencies are
+Use a dedicated virtual environment for the worker. Browser and HTTPS dependencies are
 listed separately in `backend/competitor_observatory/worker-requirements.txt`.
 Install a Playwright Chromium browser into that worker environment, or explicitly
 configure a supported system-browser channel. Set `PYTHONPATH=backend`.
 
 ```bash
 python -m competitor_observatory.worker check-config
-python -m competitor_observatory.worker seed --user-id <approved-owner-id>
-python -m competitor_observatory.worker once --user-id <approved-owner-id>
+python -m competitor_observatory.worker configure > /private/policy-descriptor.json
+python -m competitor_observatory.worker once
 python -m competitor_observatory.worker serve
+python -m competitor_observatory.worker preview-serve
 ```
 
-`check-config` performs no database writes or browser work. `seed` is explicit
-and only saves the private configured lists for one approved account. `once`
-enqueues the latest due private slot and consumes queued work; `--manual-only`
-consumes only previously queued work. `serve` is the long-running separate
-worker. None is launched by `server.py`, module import or an existing scheduler.
-Source previews use a separate bounded child process rather than importing a
-browser into web workers. Set `COMPETITOR_OBSERVATORY_WORKER_PYTHON` to the
-absolute Python executable of the isolated browser environment. The child gets
-only the selected private profile via stdin and a minimal OS environment, with
-no operational Mongo, JWT or advertising credentials. At most two preview
-children run per web process, with a hard timeout and process-tree cleanup.
+`check-config` performs no writes, network or browser work. `configure` exports
+a minimal descriptor to a private file without database access or identity
+issuance. `seed`, `--user-id` and `--manual-only` are rejected: the native owner
+manages sources, and the server governs account scope and scheduling. `once`
+consumes at most one server-selected collection task. `serve` and
+`preview-serve` are independently supervised HTTPS consumers. None is launched
+by `server.py`, module import or an existing scheduler. Both use a bounded
+child with only the selected private profile and a minimal OS environment.
+Neither the HTTPS service credential nor application/database/advertising
+secrets enter the child. Cleanup is awaited on cancellation or lease loss.
 Missing worker configuration returns an observatory-only 503. Invalid private
 configuration also fails only the observatory namespace; application startup
 and other pages remain available.
 Operator commands run only after the selected release has passed the repository
-release gates and the approved account/database binding has been established.
+release gates and the approved owner/service binding has been established.
 
 ### Separate-host configuration and preview queue
 
-The runtime integration proposal supports a web package whose filesystem and
-browser dependencies are separate from the collection host. The operator uses
-the external private file and explicit observatory database variables on that
-host, then explicitly publishes configuration for one approved owner:
+The web package retains the managed storage. The separate host uses its private
+execution file, a downloaded approval descriptor and its own credential file.
+The native owner uploads the minimal policy descriptor, explicitly approves
+its revision and enrolls the worker-generated verifier descriptor:
 
 ```bash
-python -m competitor_observatory.worker configure --user-id <approved-owner-id>
+python -m competitor_observatory.worker configure > /private/policy-descriptor.json
 python -m competitor_observatory.worker preview-serve
 ```
 
-`configure` writes only that owner's validated destination and schedule policy
-in `competitor_observatory_settings`. It verifies the external account allowlist.
+Owner approval writes only that owner's validated destination/schedule policy
+in `competitor_observatory_settings`. A worker cannot approve or enroll itself
+and receives no native owner or staff authority.
 Selectors, browser/execution limits, account allowlists, connection credentials
 and diagnostic/interpreter paths remain private to the worker. The document
 binds the minimal web-policy digest to an opaque full worker-configuration
@@ -176,7 +176,7 @@ without exposing the setting. A worker derives authority from its private
 configuration, rather than trusting a revision supplied by a web request.
 The web router loads settings after
 the existing owner/staff permission check and uses an immutable service instance
-for the owner and configuration digest. A bounded cache cannot substitute one
+for the owner, digest and monotonic epoch. A bounded cache cannot substitute one
 owner's configuration for another's. The default HTTP router never reads the
 worker's private file. Missing, invalid or incompatible published settings
 return an observatory-only 503.
@@ -205,24 +205,24 @@ releases only its own request. TTL indexes remove expired temporary results
 even while web and worker processes are stopped; Mongo's TTL deletion is
 eventual. Neither this cache nor preview mailboxes are observation snapshots.
 
-`preview-serve` is a separate explicit process. It consumes preview slots for
-the configured approved accounts and invokes the existing bounded browser-child
+`preview-serve` is a separate explicit HTTPS consumer. It requests tasks selected
+for its authenticated owner and invokes the existing bounded browser-child
 bridge. Its child environment excludes Mongo, application JWT and advertising
 credentials. The command supplies its own Python interpreter only when that
 worker role is launched. The web process starts no browser or background
-consumer in this mode, and no new public network endpoint is needed.
+consumer. The authenticated service endpoints remain confined to the observatory.
 
 The preview consumer and daily `serve` process have independent supervision.
 Neither `configure` nor `preview-serve` seeds sources, enqueues daily rounds or
 starts the daily collector. After configuration and runtime checks, explicitly
-seed the approved lists and supervise the daily worker with the private slots.
+add the approved lists through the native owner workflow and supervise the daily consumer.
 No additional cron process is required. A launch before the first slot on a
 Riyadh date requires an explicit idempotent initial round; missed previous dates
 remain gaps. Restart policies and resource limits belong to the separate worker
 deployment and must preserve all existing monitor services.
 
-Direct service, injected test and operator callers retain the local-child
-compatibility seam. The default HTTP router requires stored queue settings so
+Injected tests without an HTTPS owner-control policy retain the local-child
+compatibility seam. Controlled owners cannot use that fallback. The default HTTP router requires stored queue settings so
 the UI receives bounded idempotent previews or an explicit failure. Existing
 report, history and permission contracts are preserved. The approved runtime path still
 requires technical review and a fresh source A, reviewed artifact and intent-only

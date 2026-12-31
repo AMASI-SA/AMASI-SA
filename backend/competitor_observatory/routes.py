@@ -102,7 +102,7 @@ def make_observatory_router(db, current_user, *, service=None, config=None):
             configured = await load_runtime_configuration(db, owner)
             if configured is None:
                 raise ValueError("observatory_configuration_unavailable")
-            key = (owner, configured["_runtime_config_sha256"])
+            key = (owner, configured["_runtime_config_sha256"], configured.get("_remote_config_epoch", 0))
             selected = scoped_services.get(key)
             if selected is None:
                 selected = ObservatoryService(db, config=configured)

@@ -26,13 +26,8 @@ jobs:
   backend:
     runs-on: ubuntu-22.04
     timeout-minutes: 15
-    services:
-      mongo:
-        image: mongo:7.0
-        ports: ['27017:27017']
-        options: >-
-          --health-cmd "mongosh --quiet --eval 'db.runCommand({ping:1}).ok'"
-          --health-interval 5s --health-timeout 5s --health-retries 12
+    env:
+      OBSERVATORY_TEST_MONGO_NAME: obs2673-synthetic-${{ github.run_id }}-${{ github.run_attempt }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -40,10 +35,31 @@ jobs:
           python-version: '3.12'
       - name: Install isolated synthetic test dependencies
         run: python -m pip install -r backend/competitor_observatory/test-requirements.txt
+      - name: Start isolated loopback Mongo replica set for transactional publication
+        run: |
+          set -euo pipefail
+          docker run -d --name "$OBSERVATORY_TEST_MONGO_NAME" --label amasi.task=2673 \
+            --cpus=2 --memory=1536m --ulimit nofile=65536:65536 --tmpfs /data/db:rw,size=1024m \
+            -p 127.0.0.1:27017:27017 mongo:7.0 \
+            --replSet observatorytest --bind_ip_all --wiredTigerCacheSizeGB 0.25 \
+            --setParameter transactionLifetimeLimitSeconds=5
+          for attempt in $(seq 1 45); do
+            if docker exec "$OBSERVATORY_TEST_MONGO_NAME" mongosh --quiet \
+              --eval 'quit(db.adminCommand({ping:1}).ok ? 0 : 1)'; then break; fi
+            sleep 1
+          done
+          docker exec "$OBSERVATORY_TEST_MONGO_NAME" mongosh --quiet \
+            --eval 'rs.initiate({_id:"observatorytest",members:[{_id:0,host:"127.0.0.1:27017"}]})'
+          for attempt in $(seq 1 45); do
+            if docker exec "$OBSERVATORY_TEST_MONGO_NAME" mongosh --quiet \
+              --eval 'quit(db.hello().isWritablePrimary ? 0 : 1)'; then exit 0; fi
+            sleep 1
+          done
+          exit 1
       - name: Verify collection, HTTP workflow, accounting isolation and real Mongo claims
         env:
-          PYTHONPATH: backend
-          COMPETITOR_OBSERVATORY_TEST_MONGO_URL: mongodb://127.0.0.1:27017
+          PYTHONPATH: backend:backend/tests
+          COMPETITOR_OBSERVATORY_TEST_MONGO_URL: mongodb://127.0.0.1:27017/?replicaSet=observatorytest&directConnection=true
         run: |
           python -m pytest --noconftest -q -Werror --junitxml=observatory-backend.xml backend/tests/test_competitor_observatory*.py
           python - <<'PY'
@@ -59,6 +75,12 @@ jobs:
         with:
           name: observatory-synthetic-backend
           path: observatory-backend.xml
+      - name: Remove only this job's disposable synthetic Mongo
+        if: always()
+        run: |
+          if docker container inspect "$OBSERVATORY_TEST_MONGO_NAME" >/dev/null 2>&1; then
+            docker rm -f "$OBSERVATORY_TEST_MONGO_NAME"
+          fi
   frontend:
     runs-on: ubuntu-22.04
     timeout-minutes: 20

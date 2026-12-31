@@ -14,6 +14,7 @@ import asyncio
 from datetime import datetime, timedelta, timezone
 import hashlib
 import json
+import re
 from urllib.parse import parse_qsl, urlsplit
 from uuid import uuid4
 
@@ -36,6 +37,9 @@ MAX_RESPONSE_BYTES = 2_000_000
 POLL_SECONDS = .05
 MAX_POLL_SECONDS = .5
 WORKER_POLL_SECONDS = 1
+_REMOTE_FIELDS = ("remote_config_epoch", "remote_task_id", "remote_attempt", "remote_lease_token",
+                  "remote_result_sha256", "remote_receipt")
+_HASH = re.compile(r"[a-f0-9]{64}\Z", re.ASCII)
 _PRIVATE_EXECUTION_FIELDS = frozenset({
     "selectors", "browser_channel", "max_retained_cards", "dom_retention_limit", "max_seconds",
     "batch_timeout_seconds", "max_batches", "max_products", "max_requests", "load_images",
@@ -95,6 +99,23 @@ def _private_revision(config):
     return _runtime_configuration(config)["_runtime_config_sha256"]
 
 
+def _epoch(config):
+    value = config.get("_remote_config_epoch")
+    if value is not None and (type(value) is not int or value < 1):
+        raise PreviewWorkerError("preview_configuration_changed")
+    return value
+
+
+def _aware_row(row):
+    if row is None:
+        return None
+    result = dict(row)
+    for key in ("created_at", "deadline", "lease_until", "expires_at", "completed_at"):
+        if isinstance(result.get(key), datetime):
+            result[key] = _utc(result[key])
+    return result
+
+
 def _unsupported():
     return {"supported": False, "sort_verified": False, "sample": [], "suggested_sources": [],
             "error_code": "unsupported_source"}
@@ -149,12 +170,25 @@ class PreviewQueue:
             await self.db[REPLAYS].create_index("expires_at", expireAfterSeconds=0)
             self.initialized = True
 
-    async def _configuration_matches(self, owner, digest):
+    async def _configuration_matches(self, owner, digest, *, config_epoch=None):
         try:
             config = await load_runtime_configuration(self.db, owner)
-            return config is not None and config["_runtime_config_sha256"] == digest
+            if config is None or config["_runtime_config_sha256"] != digest or _epoch(config) != config_epoch:
+                return False
+            if config_epoch is not None:
+                from .remote_control import CONTROL, control_id
+                row = await self.db[CONTROL].find_one({"_id": control_id(owner), "owner_id": owner,
+                    "state": "ready", "enabled": True, "config_epoch": config_epoch,
+                    "configuration_sha256": digest}, {"_id": 1})
+                return row is not None
+            return True
         except ValueError:
             return False
+
+    async def _epoch_matches(self, owner, digest, epoch):
+        if epoch is None:
+            return await self._configuration_matches(owner, digest)
+        return await self._configuration_matches(owner, digest, config_epoch=epoch)
 
     async def _ensure_slots(self, owner):
         for index in range(SLOT_COUNT):
@@ -187,8 +221,8 @@ class PreviewQueue:
             raise PreviewWorkerError("preview_worker_unavailable") from None
 
     async def _request(self, owner, url, config):
-        digest = _revision(config)
-        if config.get("_runtime_config_sha256", digest) != digest or not await self._configuration_matches(owner, digest):
+        digest, epoch = _revision(config), _epoch(config)
+        if config.get("_runtime_config_sha256", digest) != digest or not await self._epoch_matches(owner, digest, epoch):
             raise PreviewWorkerError("preview_configuration_changed")
         await self.initialize()
         await self._ensure_slots(owner)
@@ -201,8 +235,10 @@ class PreviewQueue:
                     "user_id": owner, "$or": [{"state": "idle"}, {"deadline": {"$lte": now}}]}, {
                     "$set": {"state": "queued", "request_nonce": nonce, "url": url,
                              "config_sha256": digest, "created_at": now, "deadline": deadline,
-                             "expires_at": deadline + timedelta(seconds=REPLAY_RETENTION_SECONDS)},
-                    "$unset": {key: "" for key in ("worker_token", "lease_until", "permit_id", "permit_token", "replay_id")}},
+                             "expires_at": deadline + timedelta(seconds=REPLAY_RETENTION_SECONDS),
+                             **({"remote_config_epoch": epoch, "remote_attempt": 0} if epoch is not None else {})},
+                    "$unset": {key: "" for key in ("worker_token", "lease_until", "permit_id", "permit_token", "replay_id", *_REMOTE_FIELDS)
+                               if not (epoch is not None and key in {"remote_config_epoch", "remote_attempt"})}},
                     return_document=ReturnDocument.AFTER)
                 if claimed is not None:
                     break
@@ -211,13 +247,14 @@ class PreviewQueue:
             delay = POLL_SECONDS
             while _now() < deadline:
                 row = await self.db[SLOTS].find_one({"_id": claimed["_id"], "user_id": owner, "request_nonce": nonce})
-                if row is None or row.get("config_sha256") != digest:
+                if row is None or row.get("config_sha256") != digest or row.get("remote_config_epoch") != epoch:
                     raise PreviewWorkerError("preview_request_expired")
                 if row.get("permit_id") and row.get("permit_token"):
                     permit = await self.db[WORKERS].find_one({"_id": row["permit_id"], "user_id": owner,
-                        "request_nonce": nonce, "lease_token": row["permit_token"]})
+                        "request_nonce": nonce, "lease_token": row["permit_token"],
+                        **({"remote_config_epoch": epoch} if epoch is not None else {})})
                     if permit and permit.get("state") in {"ready", "failed"}:
-                        if not await self._configuration_matches(owner, digest):
+                        if not await self._epoch_matches(owner, digest, epoch):
                             raise PreviewWorkerError("preview_configuration_changed")
                         if _utc(permit["deadline"]) <= _now() or permit.get("config_sha256") != digest:
                             raise PreviewWorkerError("preview_request_expired")
@@ -244,7 +281,7 @@ class PreviewQueue:
         previous = await self.db[SLOTS].find_one_and_update(
             {"_id": slot_id, "user_id": owner, "request_nonce": nonce},
             {"$set": {"state": "idle", "deadline": _now(), "request_nonce": "idle:" + slot_id}, "$unset": {key: "" for key in (
-                "url", "config_sha256", "created_at", "worker_token", "lease_until", "permit_id", "permit_token", "replay_id")}},
+                "url", "config_sha256", "created_at", "worker_token", "lease_until", "permit_id", "permit_token", "replay_id", *_REMOTE_FIELDS)}},
             return_document=ReturnDocument.BEFORE)
         if previous and previous.get("permit_id"):
             await self._release_permit(previous["permit_id"], owner, nonce, previous.get("permit_token"))
@@ -261,12 +298,14 @@ class PreviewQueue:
 
     async def _release_permit(self, permit_id, owner, nonce, token, *, running_only=False):
         await self.db[WORKERS].update_one({"_id": permit_id, "user_id": owner,
-            "request_nonce": nonce, "lease_token": token, **({"state": "running"} if running_only else {})},
+            "request_nonce": nonce, "lease_token": token, **({"state": "running"} if running_only else {
+                "$or": [{"remote_config_epoch": {"$exists": False}}, {"remote_config_epoch": None},
+                         {"state": {"$nin": ["ready", "failed"]}}]})},
             {"$set": {"state": "idle", "lease_until": _now()},
             "$unset": {key: "" for key in ("user_id", "request_nonce", "lease_token", "slot_id", "deadline",
-                "config_sha256", "response_json", "error_code", "completed_at", "expires_at")}})
+                "config_sha256", "response_json", "error_code", "completed_at", "expires_at", *_REMOTE_FIELDS)}})
 
-    async def _reserve_replay(self, owner, key_hash, url, digest):
+    async def _reserve_replay(self, owner, key_hash, url, digest, epoch=None):
         ids = _replay_ids(owner)
         lookup = {"_id": {"$in": ids}, "user_id": owner, "request_key_hash": key_hash}
         now = _now()
@@ -276,7 +315,7 @@ class PreviewQueue:
                 return None
             if row.get("url") != url:
                 raise PreviewWorkerError("preview_request_key_conflict", 409)
-            if row.get("config_sha256") != digest:
+            if row.get("config_sha256") != digest or row.get("remote_config_epoch") != epoch:
                 raise PreviewWorkerError("preview_configuration_changed")
             return row
 
@@ -291,8 +330,10 @@ class PreviewQueue:
                     {"_id": key, "user_id": owner, "expires_at": {"$lte": now}}, {"$set": {
                         "request_key_hash": key_hash, "request_nonce": nonce, "url": url,
                         "config_sha256": digest, "state": "pending", "created_at": now, "deadline": deadline,
-                        "expires_at": deadline + timedelta(seconds=REPLAY_RETENTION_SECONDS)},
-                        "$unset": {"response_json": "", "error_code": "", "completed_at": ""}},
+                        "expires_at": deadline + timedelta(seconds=REPLAY_RETENTION_SECONDS),
+                        **({"remote_config_epoch": epoch} if epoch is not None else {})},
+                        "$unset": {key: "" for key in ("response_json", "error_code", "completed_at", *_REMOTE_FIELDS)
+                                   if not (epoch is not None and key == "remote_config_epoch")}},
                     upsert=True, return_document=ReturnDocument.AFTER)
             except DuplicateKeyError:
                 found = existing(await self.db[REPLAYS].find_one(lookup))
@@ -301,13 +342,18 @@ class PreviewQueue:
         raise PreviewWorkerError("preview_worker_busy")
 
     def _replay_query(self, owner, replay):
-        return {"_id": replay["_id"], "user_id": owner, "request_nonce": replay["request_nonce"]}
+        return {"_id": replay["_id"], "user_id": owner, "request_nonce": replay["request_nonce"],
+                **({"remote_config_epoch": replay["remote_config_epoch"]} if replay.get("remote_config_epoch") is not None else {})}
 
     async def _cache_outcome(self, owner, replay, outcome):
         state = outcome["state"]
         completed = min(_utc(outcome.get("completed_at", _now())), _utc(replay["deadline"]))
         fields = {"state": state, "completed_at": completed,
                   "expires_at": completed + timedelta(seconds=REPLAY_RETENTION_SECONDS)}
+        if replay.get("remote_config_epoch") is not None:
+            if outcome.get("remote_config_epoch", replay["remote_config_epoch"]) != replay["remote_config_epoch"]:
+                raise PreviewWorkerError("preview_configuration_changed")
+            fields.update({key: outcome[key] for key in _REMOTE_FIELDS if key in outcome})
         if state == "ready":
             raw = outcome.get("response_json")
             if not isinstance(raw, str) or len(raw.encode()) > MAX_RESPONSE_BYTES:
@@ -331,6 +377,8 @@ class PreviewQueue:
         lookup = {"_id": {"$in": ids}, "user_id": owner, "request_nonce": replay["request_nonce"]}
         found = await self.db[SLOTS].find_one(lookup)
         if found:
+            if found.get("remote_config_epoch") != replay.get("remote_config_epoch"):
+                raise PreviewWorkerError("preview_configuration_changed")
             return found
         if _utc(replay["deadline"]) <= _now():
             return None
@@ -344,8 +392,11 @@ class PreviewQueue:
                     "$or": [{"state": "idle"}, {"deadline": {"$lte": now}}]}, {"$set": {
                         "state": "queued", "request_nonce": replay["request_nonce"], "url": replay["url"],
                         "config_sha256": replay["config_sha256"], "created_at": replay["created_at"],
-                        "deadline": replay["deadline"], "expires_at": replay["expires_at"], "replay_id": replay["_id"]},
-                    "$unset": {key: "" for key in ("worker_token", "lease_until", "permit_id", "permit_token")}},
+                        "deadline": replay["deadline"], "expires_at": replay["expires_at"], "replay_id": replay["_id"],
+                        **({"remote_config_epoch": replay["remote_config_epoch"], "remote_attempt": 0}
+                           if replay.get("remote_config_epoch") is not None else {})},
+                    "$unset": {key: "" for key in ("worker_token", "lease_until", "permit_id", "permit_token", *_REMOTE_FIELDS)
+                               if not (replay.get("remote_config_epoch") is not None and key in {"remote_config_epoch", "remote_attempt"})}},
                     return_document=ReturnDocument.AFTER)
                 if found:
                     return found
@@ -363,10 +414,13 @@ class PreviewQueue:
                                                 "request_nonce": row["request_nonce"]})
         if replay is None:
             return None
+        if replay.get("remote_config_epoch") != row.get("remote_config_epoch"):
+            return None
         if replay.get("state") == "pending" and row.get("permit_id"):
             outcome = await self.db[WORKERS].find_one({"_id": row["permit_id"], "user_id": owner,
                 "request_nonce": row["request_nonce"], "lease_token": row["permit_token"],
-                "config_sha256": row["config_sha256"], "state": {"$in": ["ready", "failed"]}})
+                "config_sha256": row["config_sha256"], "state": {"$in": ["ready", "failed"]},
+                **({"remote_config_epoch": row["remote_config_epoch"]} if row.get("remote_config_epoch") is not None else {})})
             if outcome:
                 replay = await self._cache_outcome(owner, replay, outcome)
         if replay and replay.get("state") in {"ready", "failed"}:
@@ -374,19 +428,21 @@ class PreviewQueue:
         return replay
 
     async def _keyed_request(self, owner, url, config, key_hash):
-        digest = _revision(config)
-        if not await self._configuration_matches(owner, digest):
+        digest, epoch = _revision(config), _epoch(config)
+        if not await self._epoch_matches(owner, digest, epoch):
             raise PreviewWorkerError("preview_configuration_changed")
         await self.initialize()
-        replay = await self._reserve_replay(owner, key_hash, url, digest)
+        replay = await self._reserve_replay(owner, key_hash, url, digest, epoch)
         await self._ensure_slots(owner)
         delay = POLL_SECONDS
         while True:
+            if epoch is not None and not await self._epoch_matches(owner, digest, epoch):
+                raise PreviewWorkerError("preview_configuration_changed")
             row = await self.db[REPLAYS].find_one(self._replay_query(owner, replay))
             if row is None or _utc(row["expires_at"]) <= _now():
                 raise PreviewWorkerError("preview_request_expired")
             if row.get("state") in {"ready", "failed"}:
-                if not await self._configuration_matches(owner, digest):
+                if not await self._epoch_matches(owner, digest, epoch):
                     raise PreviewWorkerError("preview_configuration_changed")
                 # Durable replay output outlives/replaces the active slot. A
                 # cancelled HTTP waiter never cancels this keyed logical job.
@@ -428,6 +484,9 @@ class PreviewQueue:
 
     async def _claim_pending(self, accounts):
         for owner in accounts:
+            from .remote_control import CONTROL, control_id
+            if await self.db[CONTROL].find_one({"_id": control_id(owner), "owner_id": owner}, {"_id": 1}):
+                continue
             for index in range(SLOT_COUNT):
                 now = _now()
                 available = {"$or": [{"state": "queued"}, {"state": "running", "lease_until": {"$lte": now}}],
@@ -462,7 +521,7 @@ class PreviewQueue:
                             "lease_token": permit_token, "slot_id": row["_id"], "lease_until": lease,
                             "deadline": deadline, "expires_at": deadline + timedelta(seconds=REPLAY_RETENTION_SECONDS),
                             "config_sha256": row["config_sha256"]},
-                        "$unset": {"response_json": "", "error_code": "", "completed_at": ""}}, return_document=ReturnDocument.AFTER)
+                        "$unset": {key: "" for key in ("response_json", "error_code", "completed_at", *_REMOTE_FIELDS)}}, return_document=ReturnDocument.AFTER)
                     if permit is None:
                         continue
                     worker_token = uuid4().hex
@@ -587,6 +646,243 @@ class PreviewQueue:
                 except Exception:
                     pass
 
+    @staticmethod
+    def _remote_marks(ticket):
+        return {"remote_task_id": ticket["task_id"], "remote_attempt": ticket["attempt"],
+                "remote_lease_token": ticket["lease_token"], "remote_config_epoch": ticket["config_epoch"]}
+
+    @staticmethod
+    def _remote_ticket_valid(ticket):
+        return (isinstance(ticket, dict) and ticket.get("kind") == "preview"
+            and ticket.get("slot") in {"preview0", "preview1"}
+            and all(isinstance(ticket.get(key), str) and ticket[key] for key in (
+                "task_id", "nonce", "lease_token", "credential_id", "backend_id"))
+            and type(ticket.get("attempt")) is int and ticket["attempt"] > 0
+            and type(ticket.get("config_epoch")) is int and ticket["config_epoch"] > 0
+            and isinstance(ticket.get("configuration_sha256"), str) and _HASH.fullmatch(ticket["configuration_sha256"])
+            and all(isinstance(ticket.get(key), datetime) and ticket[key].tzinfo is not None
+                    for key in ("lease_until", "deadline")))
+
+    @staticmethod
+    def _remote_time(ticket):
+        return [{"$gt": [{"$literal": _utc(ticket["lease_until"])}, "$$NOW"]},
+                {"$gt": [{"$literal": _utc(ticket["deadline"])}, "$$NOW"]}]
+
+    async def _remote_binding(self, owner, ticket, *, session=None):
+        if not self._remote_ticket_valid(ticket):
+            return False
+        from .config_store import SETTINGS, _settings_id
+        from .remote_control import CONTROL, RemoteControl, control_id
+        fields = RemoteControl._slot_query(ticket)
+        if fields is None:
+            return False
+        control = await self.db[CONTROL].find_one({"_id": control_id(owner), "owner_id": owner, **fields,
+            "state": "ready", "enabled": True, "config_epoch": ticket["config_epoch"],
+            "configuration_sha256": ticket["configuration_sha256"], f"slots.{ticket['slot']}.state": "leased",
+            "$expr": {"$and": [*self._remote_time(ticket),
+                {"$gt": [f"$slots.{ticket['slot']}.lease_until", "$$NOW"]}]}},
+            {"last_update_id": 1}, session=session)
+        if control is None:
+            return False
+        return await self.db[SETTINGS].find_one({"_id": _settings_id(owner), "user_id": owner,
+            "config_epoch": ticket["config_epoch"], "configuration_sha256": ticket["configuration_sha256"],
+            "control_update_id": control.get("last_update_id")}, {"_id": 1}, session=session) is not None
+
+    @staticmethod
+    def _remote_available():
+        return {"$or": [{"state": "queued"}, {"state": "running", "$expr": {"$and": [
+            {"$eq": [{"$type": "$lease_until"}, "date"]}, {"$lte": ["$lease_until", "$$NOW"]}]}}]}
+
+    def _remote_query(self, row, permit, ticket, *, for_permit=False):
+        query = {"user_id": row["user_id"], "request_nonce": ticket["nonce"], **self._remote_marks(ticket),
+            "config_sha256": ticket["configuration_sha256"], "state": "running",
+            "$expr": {"$and": [*self._remote_time(ticket), {"$gt": ["$lease_until", "$$NOW"]},
+                {"$gt": ["$deadline", "$$NOW"]}, {"$eq": ["$deadline", {"$literal": _utc(ticket["deadline"])}]}]}}
+        if for_permit:
+            query.update({"_id": permit["_id"], "lease_token": permit["lease_token"], "slot_id": ticket["backend_id"]})
+        else:
+            query.update({"_id": ticket["backend_id"], "worker_token": row["worker_token"],
+                          "permit_id": permit["_id"], "permit_token": permit["lease_token"]})
+        return query
+
+    async def peek_remote(self, owner, config):
+        owner, epoch, digest = _owner(owner), _epoch(config), _revision(config)
+        if epoch is None or not await self._epoch_matches(owner, digest, epoch):
+            return None
+        permit_ids = ["preview-worker:" + str(index) for index in range(SLOT_COUNT)]
+        available = await self.db[WORKERS].find_one({"_id": {"$in": permit_ids}, "$or": [
+            {"state": "idle"}, {"$expr": {"$lte": ["$lease_until", "$$NOW"]}}]}, {"_id": 1})
+        if available is None and await self.db[WORKERS].count_documents({"_id": {"$in": permit_ids}}) == SLOT_COUNT:
+            return None
+        for index in range(SLOT_COUNT):
+            row = await self.db[SLOTS].find_one({"_id": _slot_id(owner, index), "user_id": owner,
+                "remote_config_epoch": epoch, "config_sha256": digest, **self._remote_available(),
+                "$expr": {"$and": [{"$gt": ["$deadline", "$$NOW"]},
+                    {"$lte": [{"$subtract": ["$deadline", "$created_at"]}, 210000]}]}})
+            if row is None or _approved_url(row.get("url"), config) != row.get("url"):
+                continue
+            if row.get("permit_id") and row.get("permit_token"):
+                committed = await self.db[WORKERS].find_one({"_id": row["permit_id"], "user_id": owner,
+                    "request_nonce": row["request_nonce"], "lease_token": row["permit_token"],
+                    "state": {"$in": ["ready", "failed"]}}, {"_id": 1})
+                if committed is not None:
+                    continue
+            return _aware_row(row)
+        return None
+
+    async def claim_remote(self, owner, row, ticket):
+        owner = _owner(owner)
+        if (not await self._remote_binding(owner, ticket) or not isinstance(row, dict)
+                or row.get("user_id") != owner or row.get("_id") != ticket["backend_id"]
+                or row.get("request_nonce") != ticket["nonce"]):
+            return None
+        base = {"_id": ticket["backend_id"], "user_id": owner, "request_nonce": ticket["nonce"],
+                "remote_config_epoch": ticket["config_epoch"], "config_sha256": ticket["configuration_sha256"]}
+        current = await self.db[SLOTS].find_one(base)
+        if current is None or _utc(current["deadline"]) != _utc(ticket["deadline"]):
+            return None
+        owned = all(current.get(key) == value for key, value in self._remote_marks(ticket).items())
+        if owned:
+            if not current.get("permit_id") or not current.get("permit_token") or not current.get("worker_token"):
+                return None
+            permit = await self.db[WORKERS].find_one({"_id": current["permit_id"], "lease_token": current["permit_token"]})
+            if (permit and await self.db[SLOTS].find_one(self._remote_query(current, permit, ticket), {"_id": 1})
+                    and await self.db[WORKERS].find_one(self._remote_query(current, permit, ticket, for_permit=True), {"_id": 1})):
+                return _aware_row(current), _aware_row(permit)
+            return None
+        attempt = current.get("remote_attempt", 0)
+        if type(attempt) is not int or ticket["attempt"] != attempt + 1:
+            return None
+        await self._ensure_permits()
+        existing = await self.db[WORKERS].find_one({"user_id": owner, "slot_id": ticket["backend_id"],
+            "request_nonce": ticket["nonce"], **self._remote_marks(ticket)})
+        if existing is not None:
+            if (existing.get("state") != "running" or await self.db[WORKERS].find_one({"_id": existing["_id"],
+                    "$expr": {"$gt": ["$lease_until", "$$NOW"]}}, {"_id": 1}) is None):
+                return None
+            permits = [existing]
+        else:
+            permits = []
+            for index in range(SLOT_COUNT):
+                token = uuid4().hex
+                fields = {"state": "running", "user_id": owner, "slot_id": ticket["backend_id"],
+                    "request_nonce": ticket["nonce"], "lease_token": token,
+                    "config_sha256": ticket["configuration_sha256"], "deadline": _utc(ticket["deadline"]),
+                    **self._remote_marks(ticket)}
+                permit = await self.db[WORKERS].find_one_and_update({"_id": "preview-worker:" + str(index),
+                    "$or": [{"state": "idle"}, {"$expr": {"$lte": ["$lease_until", "$$NOW"]}}],
+                    "$expr": {"$and": self._remote_time(ticket)}}, [{"$set": {
+                        **{key: {"$literal": value} for key, value in fields.items()},
+                        "lease_until": {"$min": [{"$add": ["$$NOW", WORKER_LEASE_SECONDS * 1000]},
+                            {"$literal": _utc(ticket["lease_until"])}, {"$literal": _utc(ticket["deadline"])}]},
+                        "expires_at": {"$add": [{"$literal": _utc(ticket["deadline"])}, REPLAY_RETENTION_SECONDS * 1000]},
+                        "response_json": None, "error_code": None, "remote_result_sha256": None, "remote_receipt": None}}],
+                    return_document=ReturnDocument.AFTER)
+                if permit is not None:
+                    permits = [permit]
+                    break
+        if not permits:
+            return None
+        permit = permits[0]
+        changed = await self.db[SLOTS].find_one_and_update({**base, "remote_attempt": attempt, **self._remote_available(),
+            "$expr": {"$and": [*self._remote_time(ticket), {"$gt": ["$deadline", "$$NOW"]}]}}, [{"$set": {
+                "state": "running", "worker_token": uuid4().hex, "permit_id": permit["_id"],
+                "permit_token": permit["lease_token"], **self._remote_marks(ticket),
+                "lease_until": {"$literal": _utc(permit["lease_until"])}}}], return_document=ReturnDocument.AFTER)
+        if changed is not None:
+            return _aware_row(changed), _aware_row(permit)
+        # A concurrent identical attach may have won. Only its exact live pair is reusable.
+        winning = await self.db[SLOTS].find_one({**base, **self._remote_marks(ticket), "state": "running"})
+        if winning and winning.get("permit_id") == permit["_id"] and winning.get("permit_token") == permit["lease_token"]:
+            return await self.claim_remote(owner, winning, ticket)
+        await self.db[WORKERS].update_one({"_id": permit["_id"], "lease_token": permit["lease_token"],
+            **self._remote_marks(ticket), "state": "running"}, [{"$set": {"state": "idle", "lease_until": "$$NOW"}}])
+        if winning is not None:
+            return await self.claim_remote(owner, winning, ticket)
+        return None
+
+    async def renew_remote(self, row, permit, ticket):
+        if not await self._remote_binding(row["user_id"], ticket):
+            return False
+        expiry = {"$max": ["$lease_until", {"$min": [{"$add": ["$$NOW", WORKER_LEASE_SECONDS * 1000]},
+            {"$literal": _utc(ticket["lease_until"])}, "$deadline"]}]}
+        updated = await self.db[WORKERS].find_one_and_update(self._remote_query(row, permit, ticket, for_permit=True),
+            [{"$set": {"lease_until": expiry}}], return_document=ReturnDocument.AFTER)
+        if updated is None:
+            return False
+        changed = await self.db[SLOTS].update_one(self._remote_query(row, permit, ticket),
+            [{"$set": {"lease_until": {"$literal": _utc(updated["lease_until"])}}}])
+        return bool(changed.matched_count)
+
+    async def publish_remote(self, row, permit, ticket, result=None, code=None, result_sha256=None,
+                             receipt=None, *, session=None):
+        if not isinstance(result_sha256, str) or _HASH.fullmatch(result_sha256) is None:
+            raise PreviewWorkerError("preview_worker_invalid_response")
+        receipt = receipt if receipt is not None else {"result_sha256": result_sha256}
+        try:
+            encoded_receipt = json.dumps(receipt, allow_nan=False, separators=(",", ":"))
+            if (not isinstance(receipt, dict) or receipt.get("result_sha256") != result_sha256
+                    or len(encoded_receipt.encode()) > 2048):
+                raise ValueError
+        except (ValueError, TypeError, OverflowError, RecursionError):
+            raise PreviewWorkerError("preview_worker_invalid_response") from None
+        if (not await self._remote_binding(row["user_id"], ticket, session=session)
+                or await self.db[SLOTS].find_one(self._remote_query(row, permit, ticket), session=session) is None):
+            return False
+        if code is not None:
+            code = code if isinstance(code, str) and code in _ERROR_CODES else "preview_worker_unavailable"
+        fields = {"state": "failed" if code else "ready", "completed_at": "$$NOW",
+            "lease_until": {"$add": ["$$NOW", REPLAY_RETENTION_SECONDS * 1000]},
+            "expires_at": {"$add": ["$$NOW", REPLAY_RETENTION_SECONDS * 1000]},
+            "remote_result_sha256": {"$literal": result_sha256}, "remote_receipt": {"$literal": json.loads(encoded_receipt)}}
+        fields.update({"error_code": {"$literal": code}} if code else {"response_json": {"$literal": _response_json(result)}})
+        current = await self.db[WORKERS].update_one(self._remote_query(row, permit, ticket, for_permit=True),
+            [{"$set": fields}], session=session)
+        if not current.matched_count:
+            return False
+        try:
+            await self.db[SLOTS].update_one(self._remote_query(row, permit, ticket),
+                {"$set": {"state": "failed" if code else "ready"}}, session=session)
+        except Exception:
+            if session is not None:
+                raise
+            # Outside a transaction only, the atomic permit is already authoritative.
+        return True
+
+    async def read_committed_remote(self, owner, ticket, *, session=None):
+        owner = _owner(owner)
+        if not self._remote_ticket_valid(ticket):
+            return None
+        query = {"user_id": owner, "request_nonce": ticket["nonce"], **self._remote_marks(ticket),
+            "config_sha256": ticket["configuration_sha256"], "state": {"$in": ["ready", "failed"]},
+            "$expr": {"$gt": ["$expires_at", "$$NOW"]}}
+        found = await self.db[WORKERS].find_one({**query, "slot_id": ticket["backend_id"]}, session=session)
+        if found is None:
+            found = await self.db[REPLAYS].find_one({**query, "_id": {"$in": _replay_ids(owner)}}, session=session)
+        if found is None:
+            return None
+        digest, receipt = found.get("remote_result_sha256"), found.get("remote_receipt")
+        if (not isinstance(digest, str) or _HASH.fullmatch(digest) is None or not isinstance(receipt, dict)
+                or receipt.get("result_sha256") != digest):
+            return None
+        return {"receipt": json.loads(json.dumps(receipt)), "result_sha256": digest}
+
+    async def finish_remote_execution(self, owner, ticket):
+        owner = _owner(owner)
+        if not self._remote_ticket_valid(ticket):
+            return False
+        common = {"user_id": owner, "request_nonce": ticket["nonce"], **self._remote_marks(ticket),
+                  "config_sha256": ticket["configuration_sha256"]}
+        # Fence running permits first. A publication which won this CAS stays reserved.
+        await self.db[WORKERS].update_many({**common, "slot_id": ticket["backend_id"], "state": "running"},
+            [{"$set": {"state": "idle", "lease_until": "$$NOW"}}])
+        finished = await self.db[WORKERS].find_one({**common, "slot_id": ticket["backend_id"], "state": {"$in": ["ready", "failed"]}})
+        fields = {"state": finished["state"] if finished else "queued", "lease_until": "$$NOW"}
+        if finished is None:
+            fields.update({"permit_id": None, "permit_token": None, "worker_token": None})
+        await self.db[SLOTS].update_one({**common, "_id": ticket["backend_id"], "state": "running"}, [{"$set": fields}])
+        return True
+
     async def run_pending(self, accounts, config, limit=2):
         claims, tasks = [], []
         try:
@@ -594,6 +890,10 @@ class PreviewQueue:
             if (not isinstance(accounts, list) or len(accounts) > 200 or not isinstance(allowed, list)
                     or any(_owner(owner) not in allowed for owner in accounts)):
                 raise PreviewWorkerError("preview_account_not_allowed")
+            from .remote_control import CONTROL, control_id
+            for owner in accounts:
+                if await self.db[CONTROL].find_one({"_id": control_id(owner), "owner_id": owner}, {"_id": 1}):
+                    raise PreviewWorkerError("preview_account_not_allowed")
             digest = _private_revision(config)
             limit = min(SLOT_COUNT, max(0, int(limit)))
             if not accounts or not limit:
