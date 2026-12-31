@@ -7,10 +7,10 @@
   "source_base_sha": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
   "status_branch": "codex/competitor-observatory-2673-ops",
   "status_branch_base_sha": "6b69ea5eaf2af9edce30b305a2a18424ebdaf1c7",
-  "observed_at_utc": "2026-12-31T11:23:18.040486+00:00",
+  "observed_at_utc": "2026-12-31T11:52:05.272674+00:00",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2694",
   "draft": true,
-  "state": "A66a qualified under8245062881 after reviewed original receiving proof; exact intent-onlyB094 frozen/pushed/readback; new B40 workflows running, no merge/Appsource/lease/publication.",
+  "state": "Frozen B094 all original first-attempt CI qualified and independently reviewed; current native receiving gates read; ready for fresh coordinated normal merge and actual v5 rehearsal. No merge/Appsource/lease/publication yet.",
   "development_acceptance": {
     "reviewed_source_sha": "42cfebf7b83fbd47bb13cdd8ba64b9ebc3c72fc2",
     "original_delivery_sha": "bc299d8440cfa8abf76c985117eae89cd262942d",
@@ -39,14 +39,15 @@
     "intent_changed": false,
     "intent_history_empty": true,
     "resolve_candidate_source_base": "passed",
-    "independent_review": "Supervisor8245062881 accepted source/runtime bridge. Root independently verified all39 original source/attempts,70jobs/71checks,25logs/15ZIPs and Operational/Mongo gates. FinalA still gated by handoff and finalbase.",
+    "independent_review": "A66a qualified under8245062881 after39/39, financialhandoff and currentoriginalreceivinggates; actualB094 now independently qualified by its own originalCI.",
     "source_worktree_clean": true,
     "classification": "49-path comparison preserved;50-path subsequent integration; two approved manifest data fixes",
     "comparison_sha": "fa1bbd0345f071cfd029e35d7f701ac0b961d2b7",
     "integration_commits_after_comparison": 6,
     "comparison_sole_parent": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
     "comparison_commits_after_base": 1,
-    "pending_source_delta": null
+    "pending_source_delta": null,
+    "scope": "Historical sourceA transition before intent-onlyB; current qualification and frozenB have explicit separate records."
   },
   "historical_A2_candidate": {
     "run_id": 52831909141,
@@ -101,26 +102,28 @@
   "coordination": {
     "next_release_turn": "Observatory2694 explicitly allocated by financial coordinator; return explicitly to financial coordination only after newer success, originalverify3, matching guardinactive and shared work complete.",
     "shared_window_reference": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8251764797",
-    "active_other_lease": "Last Qoyod owner08:46UTC originalinactive only historical; current recipient fresh guard/jobs/cycle read pending explicit handoff.",
+    "active_other_lease": "Root original /app guard11:42:36UTC inactive; prod6f/clean/freshfetch6f. Sequential scoped reads, not a future/global lock.",
     "source_extension_decision_requested": "https://github.com/AMASI-SA/AMASI-SA/issues/2673#issuecomment-8233698550",
-    "gui_access": "Original Code UI bound through documented DOM interface; own clean terminal opened. Command entry unreliable and no Enter executed; authorized owner-assisted original read-only gate receipt requested.",
+    "gui_access": "Original authenticated project and Code available to Root through current browser; separate Root Terminal4; original guard and Git actually executed/read. No shared source edit or lease.",
     "prior_release_window": "2692 completion is now documented; current financial work and upcoming2695 must be coordinated without interference",
-    "handoff_acknowledgement": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8251861883"
+    "handoff_acknowledgement": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8251861883",
+    "current_cycle_activity": "Root authenticated nativeGET11:44:57UTC idle/complete; latest finish unchanged; nextdue is not future quiescence.",
+    "current_reference_job_activity": "Root authenticated nativeGET11:45:21UTC:318 untruncated review_reference jobs,283succeeded35needs_review, queued/running/reference_queued0; does not establish all manual jobs or locks."
   },
   "remaining": [
-    "Finish all actual first-attemptB workflows and independently review original logs/XML/artifacts, B-only Host20/24 clean-clone rehearsals and actual new dependency audit; no rerun/cancellation or A-success transfer.",
-    "Before shared work, refresh original guard/window/currenttasks/cycle/origin. Complete exact native governed rehearsal and all required B review; preserve unrelated App files.",
-    "After gates, normal merge preserving A/B, exact productionorigin tree, originalv5 prepare/prepublish, soleauthorizedpublish, newerDeploymentSucceeded, originalverify3 and inactive.",
-    "Return explicit financial role after matching guard closes and shared source/publication work ends.",
-    "After release verification, bind approved private owner/eight lists and persistent isolated roles, first complete real round, images/rank/history/reports/livepage verification."
+    "Refresh current role/origin/guard/conflict boundary and normal merge2694 preserving A/B and exactBtree; never mergeOps.",
+    "Fast-forward native /app preserving unrelated files only after inactiveguard; actual governed package rehearsal must exactly match trackedintent and packageboundary beforelease.",
+    "Originalv5 prepare/prepublish, one authorizedpublish, explicit newerDeploymentSucceeded, originalverify3 and inactive; retain Cloud/runtime evidence.",
+    "Return role explicitly to financial coordinator after guard closes and all shared source/publication work ends.",
+    "After successful release verification only, bind private intendedowner/eightlists and independently supervised roles; first complete realround, image/rank/history/report/livepage proof, preserve monitors."
   ],
   "merge": "authorized by owner, gated; not performed",
   "deployment": "authorized by owner, gated; not performed",
-  "release_guard": "Original receiving status actually executed/read via native operator and independently reviewed. No prepare/prepublish/verify, lease or shared source change by observatory. Refresh mandatory original gates before shared actions.",
+  "release_guard": "OriginalRoot /app status executed11:42:36UTC:inactive/prod6f/clean/freshfetch6f. No lease/prepare/prepublish/verify by observatory. Refresh before any App source update or rehearsal and before prepare/prepublish.",
   "production_changed": false,
   "continuity_ledger": "Issue1006 is at platform comment limit; current task issue2673, Draft2683 and this separate unmerged Ops status branch hold continuation. Ops commits must not be merged into source A2 or after B.",
-  "next_safe_action": "Collect actual B40 workflow results and Host20/24 original proofs. Establish reliable current native execution path; refresh original gates before any shared/App action. No code edits after frozenB; failures requiring change need freshA/B.",
-  "previous_status_checkpoint_sha": "af1eafaa7c8088b7c6d4938a350b665182823a58",
+  "next_safe_action": "Fresh GitHub role/origin read, normalmerge exactB094 only after confirming no intervening source/window change. Then originalinactiveguard before Appff/rehearsal. SourceB stays frozen; no Appbuild/lease/publish has happened.",
+  "previous_status_checkpoint_sha": "4ed7f00aa4ab62ba60f9f631d9188bb1f9a59452",
   "historical_frozen_B_sha": "0954a2e528eeb1d8e8fb09436219162bbad9ca7e",
   "intent_commit_B": "094d15a5acd10cc5f7c46eba69de98cec9ac1f2b",
   "frozen_B_final_checks": {
@@ -149,7 +152,9 @@
     ],
     "later_mandatory_gates_executed": false,
     "A2_equivalent_suite_seconds": 1212.47,
-    "root_cause": "Distributed slowdown; identical test IDs, installed dependency list, Python and runner-image versions. Resource cause remains unproved; intent scans do not explain the difference. No third retry or timeout change."
+    "root_cause": "Distributed slowdown; identical test IDs, installed dependency list, Python and runner-image versions. Resource cause remains unproved; intent scans do not explain the difference. No third retry or timeout change.",
+    "historical_record_only": true,
+    "current_B": false
   },
   "runtime_revision": {
     "historical_pre_HTTPS_evidence_only": true,
@@ -254,7 +259,7 @@
       "acceptance": "Historical only. Final upstream2692 and fresh exact A/B qualification required; no green result substitutes for the security failure."
     }
   },
-  "release_coordination": "Supervisor8245062881 accepts source/runtime bridge and conditionally authorizes nextA only after39/39, explicit financial handoff, fresh original guard/conflict boundary and updated origin.2694/2695 order unresolved. No /app, B, merge or publication by this chat.",
+  "release_coordination": "ObservatoryRoot holds sole current publication role per8251764797 and8251861883. A66a and intent-onlyB094 qualified under8245062881; current nativegates refreshed. Financial2695/2696 remain separate/unmerged; return role explicitly after verified deployment, closed matching guard and sharedworkend.",
   "production_writes_or_activation_by_this_chat": false,
   "runtime_worker_image": {
     "source_git_sha": "4d40c57172ebfe43fa430d2eef43d08e757f86ba",
@@ -561,14 +566,11 @@
     "production_capability_or_binding_proved_by_email_send": false
   },
   "current_monitor_readback": {
-    "observed_at_utc": "2026-12-31T05:06:54.898090+00:00",
-    "method": "read-only systemctl show",
+    "observed_at_utc": "2026-12-31T11:31:38.845816+00:00",
     "accounting_monitors_active": 3,
-    "original_process_ids_preserved": true,
-    "other_managed_service": "inactive; its owning chat reported a planned transition in progress; ownership/expected stop and restoration handoff requested privately",
-    "this_chat_started_stopped_or_reconfigured_services": false,
-    "private_full_readback_saved": true,
-    "worker_destination_handoff": "Reconfirm actual approved worker host/runtime after other operator transition; no active observatory worker or binding exists"
+    "CSA_active": true,
+    "observatory_or_existing_service_changes": false,
+    "scope": "Read-only current baseline; no claim that older PIDs remain identical."
   },
   "latest_dependency_window": {
     "observed_at_utc": "2026-12-31T03:48:56.831186+00:00",
@@ -1166,11 +1168,12 @@
     "worktree_clean": true,
     "qualification_record_SHA256": "7a0690e604f654a1d7db6b9fc9071cfad9931bcd12cf7d50c5aa859883159d57",
     "freeze_after_B_squash_or_rebase_allowed": false,
-    "Main_run_attributed_to_B": false
+    "Main_run_attributed_to_B": false,
+    "all_required_original_B_CI_qualified": true
   },
   "current_B_CI": {
     "head": "094d15a5acd10cc5f7c46eba69de98cec9ac1f2b",
-    "state": "RUNNING; new actual B checks only; sourceA39 successes not substituted",
+    "state": "COMPLETE:39SUCCESS+1 conditional workflowSKIP; originals independently reviewed, no reruns",
     "actual_workflows": 40,
     "initial_reported_snapshot": {
       "success": 15,
@@ -1193,6 +1196,75 @@
       "Host20.20.2": 163954814794,
       "Host24.19.0": 163954814811
     },
-    "current_B_complete": false
+    "current_B_complete": true,
+    "workflow_runs": {
+      "cancelled": 0,
+      "failed": 0,
+      "skipped": 1,
+      "success": 39,
+      "total": 40
+    },
+    "jobs": {
+      "skipped": 6,
+      "success": 66,
+      "total": 72
+    },
+    "commit_checks": {
+      "skipped": 6,
+      "success": 67,
+      "total": 73
+    },
+    "original_seal_SHA256": "4f2942cbbe71887b15efdbb5cfa429361dc63d13e4f80cc906433eed777fe9a0",
+    "original_index_SHA256": "1478c4f0719fd440d5e50123efa4a8a35e6b2eb7f9a5aaf6cb1dd17b819d8faf",
+    "root_acceptance_seal_SHA256": "519d791a149fb60f4b6258ba090ceb3b467eda8cda6f5de68f946aeca0e13da1",
+    "preserved_ZIPs": 22,
+    "preserved_XMLs": 19,
+    "preserved_logs": 33,
+    "all_XML_zero_fail_error_skip": true,
+    "operational_main_suite": {
+      "junit_cases": 10007,
+      "passed": 9834,
+      "seconds": 1240.75,
+      "subtests_passed": 173,
+      "warnings": 13
+    },
+    "operational_demand_read": {
+      "junit_cases": 115,
+      "passed": 115,
+      "seconds": 66.31,
+      "warnings": 5
+    },
+    "stock": {
+      "job_id": 163953798372,
+      "junit_cases": 7988,
+      "passed": 7891,
+      "receipt": {
+        "file": "STOCK_ORIGINAL_RECEIPT_B.json",
+        "sha256": "4421be330bf4512711c34a75858af58daf60a30a0cf77176c55b168d74f012a2"
+      },
+      "run_id": 52955042187,
+      "seconds": 1046.96,
+      "subtests_passed": 97,
+      "warnings": 9
+    },
+    "observatory": {
+      "backend_job_id": 163953799339,
+      "backend_original_junit": {
+        "errors": 0,
+        "failures": 0,
+        "skipped": 0,
+        "tests": 588
+      },
+      "backend_original_pytest": {
+        "passed": 588,
+        "seconds": 79.5
+      },
+      "frontend_build_seconds": 8.02,
+      "frontend_job_id": 163953798992,
+      "frontend_passed": 126,
+      "frontend_suites": 10,
+      "original_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/52955042527",
+      "run_id": 52955042527
+    }
   }
 }
