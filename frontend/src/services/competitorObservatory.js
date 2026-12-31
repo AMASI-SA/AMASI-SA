@@ -32,6 +32,18 @@ export function observatoryAccess(user) {
     return { read: manage || permissions.includes("competitor_observatory.read"), manage };
 }
 
+export function observatoryOwnerLinkAccess(user) {
+    const id = user?.id;
+    return !!user && typeof user === "object" && !Array.isArray(user) && typeof id === "string" && !!id.trim() && id.length <= 200
+        && String(user.role || "").trim().toLowerCase() === "owner"
+        && [undefined, null, false].includes(user.disabled)
+        && [undefined, null, true].includes(user.is_active)
+        && !user.deleted_at && user._session_client !== "amasi_mobile"
+        && !user._mobile_actor_id && !user._delegated_actor_id && !user.delegated
+        && !user._mcp_subject && !user._service_principal
+        && [undefined, null, "", id].includes(user.created_by);
+}
+
 export function publicLink(value) {
     try {
         const url = new URL(value);
@@ -65,6 +77,52 @@ export const setProductFlags = (sourceId, productId, flags) => data(api.patch(
 ));
 export const previewArchive = (archive) => data(api.post(`${BASE}/archive/preview`, { archive }));
 export const importArchive = (previewToken) => data(api.post(`${BASE}/archive/import`, { preview_token: previewToken }));
+
+export const getWorkerPolicy = (signal) => data(api.get(`${BASE}/service-policy`, { signal }));
+export const approveWorkerPolicy = (descriptor, expectedEpoch) => data(api.put(`${BASE}/service-policy`, {
+    descriptor, expected_epoch: expectedEpoch, confirmation: "APPROVE_OBSERVATORY_POLICY",
+}));
+export const getWorkerIdentities = (signal) => data(api.get(`${BASE}/service-identities`, { signal }));
+export const enrollWorker = (descriptor) => data(api.post(`${BASE}/service-identities/enroll`, {
+    descriptor, confirmation: "ENROLL_OBSERVATORY_WORKER",
+}));
+export const revokeWorker = (id) => data(api.post(`${BASE}/service-identities/${segment(id)}/revoke`, {
+    confirmation: "REVOKE_OBSERVATORY_WORKER",
+}));
+
+export async function downloadWorkerApproval() {
+    const descriptor = await data(api.get(`${BASE}/service-policy/descriptor`));
+    const keys = ["version", "api_origin", "policy_ref", "configuration_sha256", "config_epoch"];
+    let origin;
+    try { origin = new URL(descriptor?.api_origin); } catch { /* Validated below. */ }
+    if (!descriptor || typeof descriptor !== "object" || Array.isArray(descriptor)
+        || Object.keys(descriptor).length !== keys.length || !keys.every((key) => Object.prototype.hasOwnProperty.call(descriptor, key))
+        || descriptor.version !== 1 || !Number.isSafeInteger(descriptor.config_epoch) || descriptor.config_epoch < 1
+        || typeof descriptor.policy_ref !== "string" || typeof descriptor.configuration_sha256 !== "string"
+        || descriptor.policy_ref.length !== 64 || descriptor.configuration_sha256.length !== 64
+        || !/^[a-f0-9]{64}$/.test(descriptor.policy_ref) || !/^[a-f0-9]{64}$/.test(descriptor.configuration_sha256)
+        || !origin || origin.protocol !== "https:" || origin.username || origin.password
+        || origin.search || origin.hash || origin.pathname !== "/") throw new Error("invalid_worker_approval");
+    const url = URL.createObjectURL(new Blob([JSON.stringify(descriptor, null, 2)], { type: "application/json" }));
+    const anchor = document.createElement("a");
+    anchor.href = url;
+    anchor.download = "mezan-observatory-approval.json";
+    document.body.appendChild(anchor);
+    anchor.click();
+    anchor.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+
+export function workerLinkError(error, fallback = "تعذّر تحديث الربط. أعد المحاولة.") {
+    const status = error?.response?.status;
+    const code = error?.response?.data?.detail?.code;
+    if (status === 401 || status === 403) return "يتطلب الربط جلسة ويب فعّالة للمالك.";
+    if (status === 409 && code === "observatory_worker_policy_update_pending") return "اعتماد إعدادات سابقة لم يكتمل. استكمله بالملف نفسه ثم حدّث الحالة.";
+    if (status === 409) return "تغيّرت إعدادات الربط أو توجد عملية قيد التنفيذ. حدّث حالة الربط ثم حاول مجددًا.";
+    if (status === 422) return "ملف الربط غير متوافق. اختر الملف المختصر المخصّص لهذه الخطوة.";
+    if (status === 503) return "خدمة الربط غير متاحة حاليًا. احتُفظ باختيارك لاستكمال العملية.";
+    return fallback;
+}
 
 async function decodeExportError(error) {
     const response = error?.response;

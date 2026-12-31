@@ -11,6 +11,7 @@ on:
       - 'backend/web_page_access.py'
       - 'frontend/src/pages/CompetitorObservatory*'
       - 'frontend/src/services/competitorObservatory*'
+      - 'frontend/src/components/ObservatoryWorkerLink*'
       - 'frontend/src/App.js'
       - 'frontend/src/components/MezanV2NavigationShell*'
       - 'frontend/src/components/Sidebar.jsx'
@@ -77,6 +78,7 @@ jobs:
           python scripts/frontend_release_toolchain.py exec -- yarn --cwd frontend test
           --watchAll=false --runInBand --runTestsByPath
           src/pages/CompetitorObservatory.test.jsx src/services/competitorObservatory.test.js
+          src/components/ObservatoryWorkerLink.test.jsx
           src/App.operationalRoutes.test.jsx
           src/components/MezanV2NavigationShell.accountingFirstRun.test.jsx
           src/components/MezanV2NavigationShell.test.jsx

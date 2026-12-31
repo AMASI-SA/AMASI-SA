@@ -17,7 +17,9 @@ from .safety import canonicalize_url, profile_for_url
 
 MAX_REQUEST_BYTES = 300_000
 MAX_RESPONSE_BYTES = 2_000_000
+MAX_COLLECTION_RESPONSE_BYTES = 12_000_000
 PREVIEW_TIMEOUT_SECONDS = 210
+COLLECTION_TIMEOUT_SECONDS = 1150
 _PREVIEW_SLOTS = asyncio.Semaphore(2)
 
 
@@ -47,7 +49,8 @@ def _worker_environment():
             "PROGRAMFILES", "PROGRAMFILES(X86)", "PROGRAMW6432", "PLAYWRIGHT_BROWSERS_PATH"}
     result = {key: value for key, value in os.environ.items() if key.upper() in keys}
     result.update({"PYTHONPATH": str(Path(__file__).resolve().parents[1]),
-                   "PYTHONIOENCODING": "utf-8", "PYTHONUNBUFFERED": "1"})
+                   "PYTHONIOENCODING": "utf-8", "PYTHONUNBUFFERED": "1",
+                   "PYTHONDONTWRITEBYTECODE": "1"})
     return result
 
 
@@ -72,7 +75,7 @@ async def _terminate(process):
     await asyncio.wait_for(process.wait(), timeout=5)
 
 
-async def _exchange(process, payload):
+async def _exchange(process, payload, *, maximum=None):
     process.stdin.write(payload)
     await process.stdin.drain()
     process.stdin.close()
@@ -82,7 +85,7 @@ async def _exchange(process, payload):
         if not chunk:
             break
         size += len(chunk)
-        if size > MAX_RESPONSE_BYTES:
+        if size > (MAX_RESPONSE_BYTES if maximum is None else maximum):
             raise PreviewWorkerError("preview_worker_response_too_large")
         chunks.append(chunk)
     await process.wait()
@@ -111,14 +114,47 @@ async def _run_preview_in_worker(url, config):
     if profile is None:
         return {"supported": False, "sort_verified": False, "sample": [], "suggested_sources": [],
                 "error_code": "unsupported_source"}
+    request = {"url": canonical, "config": _child_configuration(profile)}
+    return await _run_browser_child(request, preview=True)
+
+
+def _child_configuration(profile):
+    # A private profile may contain local probe paths or unrelated fields. The
+    # browser receives only the same canonical collector policy used for its hash.
+    from .config_store import _canonical_configuration
+    return _canonical_configuration({"version": 1, "profiles": [profile],
+                                     "timezone": "Asia/Riyadh", "schedule_times": []})
+
+
+async def collection_in_worker(source, config):
+    """A collection browser has the same filtered environment as a preview."""
+    if not isinstance(source, dict):
+        raise PreviewWorkerError("collection_worker_invalid_source")
+    canonical = canonicalize_url(source.get("url", ""))
+    profile = profile_for_url(canonical, config)
+    if profile is None or source.get("profile_id", profile["id"]) != profile["id"] or source.get("sort") != "best_selling":
+        return {"products": [], "complete": False, "sort_verified": False,
+                "evidence": {"reason": "unsupported_source"}, "error_code": "unsupported_source"}
+    try:
+        await asyncio.wait_for(_PREVIEW_SLOTS.acquire(), timeout=1)
+    except asyncio.TimeoutError as exc:
+        raise PreviewWorkerError("collection_worker_busy") from exc
+    try:
+        public_source = {k: source[k] for k in ("id", "url", "store_name", "scope", "sort", "profile_id") if k in source}
+        public_source["url"] = canonical
+        request = {"kind": "collection", "source": public_source, "config": _child_configuration(profile)}
+        return await _run_browser_child(request, preview=False)
+    finally:
+        _PREVIEW_SLOTS.release()
+
+
+async def _run_browser_child(request, *, preview):
     selected = os.environ.get("COMPETITOR_OBSERVATORY_WORKER_PYTHON")
     interpreter = Path(selected).expanduser() if selected else None
     if interpreter is None or not interpreter.is_absolute() or not interpreter.is_file():
         raise PreviewWorkerError("preview_worker_not_configured")
     # Preserve the venv path rather than resolving its Python symlink to the
     # system interpreter. The path comes from server configuration, never input.
-    request = {"url": canonical, "config": {"version": 1, "profiles": [profile],
-                                           "timezone": "Asia/Riyadh", "schedule_times": []}}
     payload = json.dumps(request, ensure_ascii=True, allow_nan=False).encode("utf-8")
     if len(payload) > MAX_REQUEST_BYTES:
         raise PreviewWorkerError("preview_worker_configuration_too_large")
@@ -130,11 +166,15 @@ async def _run_preview_in_worker(url, config):
             cwd=str(Path(__file__).resolve().parents[1]), env=_worker_environment(),
             **({"creationflags": 0x08000000} if os.name == "nt" else {"start_new_session": True}),
         )
-        output = await asyncio.wait_for(_exchange(process, payload), timeout=PREVIEW_TIMEOUT_SECONDS)
+        exchange = (_exchange(process, payload) if preview else
+                    _exchange(process, payload, maximum=MAX_COLLECTION_RESPONSE_BYTES))
+        output = await asyncio.wait_for(exchange,
+            timeout=PREVIEW_TIMEOUT_SECONDS if preview else COLLECTION_TIMEOUT_SECONDS)
         if process.returncode != 0:
             raise PreviewWorkerError("preview_worker_unavailable")
         result = json.loads(output)
-        if not isinstance(result, dict) or not isinstance(result.get("supported"), bool):
+        if (not isinstance(result, dict) or preview and not isinstance(result.get("supported"), bool)
+                or not preview and (not isinstance(result.get("complete"), bool) or not isinstance(result.get("products"), list))):
             raise PreviewWorkerError("preview_worker_invalid_response")
         return result
     except asyncio.TimeoutError as exc:
@@ -147,16 +187,24 @@ async def _run_preview_in_worker(url, config):
 
 
 async def _worker():
-    from .collector import preview_source
+    from .collector import collect_source, preview_source
 
     raw = sys.stdin.buffer.read(MAX_REQUEST_BYTES + 1)
     if len(raw) > MAX_REQUEST_BYTES:
         return 2
     try:
         request = json.loads(raw)
-        result = await asyncio.wait_for(preview_source(request["url"], request["config"]), timeout=180)
+        kind = request.get("kind", "preview")
+        if kind == "preview" and set(request) <= {"kind", "url", "config"}:
+            result = await asyncio.wait_for(preview_source(request["url"], request["config"]), timeout=180)
+            maximum = MAX_RESPONSE_BYTES
+        elif kind == "collection" and set(request) == {"kind", "source", "config"}:
+            result = await asyncio.wait_for(collect_source(request["source"], request["config"]), timeout=1000)
+            maximum = MAX_COLLECTION_RESPONSE_BYTES
+        else:
+            return 2
         raw_response = json.dumps(result, ensure_ascii=True, allow_nan=False).encode("utf-8")
-        if len(raw_response) > MAX_RESPONSE_BYTES:
+        if len(raw_response) > maximum:
             return 2
         sys.stdout.buffer.write(raw_response)
         sys.stdout.buffer.flush()

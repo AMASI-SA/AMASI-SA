@@ -7,6 +7,7 @@ import {
 } from "@phosphor-icons/react";
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { useAuth } from "../context/AuthContext";
+import ObservatoryWorkerLink from "../components/ObservatoryWorkerLink";
 import * as service from "../services/competitorObservatory";
 import "./CompetitorObservatory.css";
 
@@ -117,11 +118,11 @@ function HistoryPanel({ product, onClose }) {
 export default function CompetitorObservatory() {
     const { user } = useAuth();
     const access = service.observatoryAccess(user);
-    return access.read ? <ObservatoryWorkspace key={user?.id || "session"} canManage={access.manage} />
+    return access.read ? <ObservatoryWorkspace key={user?.id || "session"} canManage={access.manage} showOwnerLink={service.observatoryOwnerLinkAccess(user)} />
         : <section dir="rtl" className="co-workspace co-denied"><ShieldCheck size={40} /><h1>لا تملك صلاحية فتح مرصد المنافسين</h1><p>اطلب من مدير ميزان منحك صلاحية قراءة المرصد.</p></section>;
 }
 
-export function ObservatoryWorkspace({ canManage = false }) {
+export function ObservatoryWorkspace({ canManage = false, showOwnerLink = false }) {
     const [tab, setTab] = useState("products");
     const [sources, setSources] = useState([]);
     const [schedule, setSchedule] = useState(null);
@@ -265,6 +266,7 @@ export function ObservatoryWorkspace({ canManage = false }) {
         <div className="co-schedule"><span className="co-status-dot" /><strong>{schedule?.enabled ? "الرصد المجدول مفعّل" : "الرصد المجدول غير مفعّل"}</strong><span>{schedules.length ? schedules.map((slot) => typeof slot === "string" ? slot : slot.time).join(" · ") : "لم يضبط جدول الرصد بعد"}</span><span className="co-schedule-zone">بتوقيت الرياض</span></div>
         {error && <div role="alert" className="co-error"><WarningCircle size={18} /><span>{error}</span><button onClick={() => setError("")} aria-label="إغلاق رسالة الخطأ"><X size={16} /></button></div>}
         {notice && <div role="status" className="co-notice"><CheckCircle size={18} />{notice}</div>}
+        {showOwnerLink && <ObservatoryWorkerLink onChanged={() => setRevision((value) => value + 1)} />}
 
         {showAdd && canManage && <section className="co-panel co-source-form" aria-label={editId ? "تعديل القائمة" : "إضافة قائمة جديدة"}>
             <div className="co-panel-heading"><div><h2>{editId ? "تعديل القائمة المرصودة" : "ابدأ برابط واحد"}</h2><p>سنراجع المتجر ونطاق القائمة وفرز الأكثر مبيعًا قبل الحفظ.</p></div><button className="co-icon-button" onClick={() => { setShowAdd(false); resetPreview(""); }} aria-label="إغلاق إضافة المتجر"><X size={20} /></button></div>

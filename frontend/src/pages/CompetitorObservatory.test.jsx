@@ -62,6 +62,19 @@ test("ungranted user performs no requests and sees permission denial", async () 
     await render(); expect(api.get).not.toHaveBeenCalled(); expect(container.textContent).toContain("لا تملك صلاحية");
 });
 
+test("native owner can configure worker linking while reports remain unavailable before setup", async () => {
+    useAuth.mockReturnValue({ user: { id: "native-owner", role: "owner" } });
+    api.get.mockImplementation(async (url) => {
+        if (url.endsWith("/service-policy")) return { data: { configured: false, enabled: false, config_epoch: 0, approved_sources: [] } };
+        if (url.endsWith("/service-identities")) return { data: { identities: [] } };
+        throw { response: { status: 503 } };
+    });
+    await render();
+    expect(container.textContent).toContain("خدمة الرصد غير مهيأة");
+    expect(container.textContent).toContain("ربط عامل الرصد");
+    expect(container.querySelector('[aria-label="ملف إعدادات المتاجر المختصر"]').disabled).toBe(false);
+});
+
 test("read-only page grant opens reports and withholds write controls", async () => {
     useAuth.mockReturnValue({ user: { id: "employee", web_page_access: { pages: [{ id: "intelligence.competitor_observatory", mode: "read" }] } } });
     await render(); expect(container.textContent).toContain("+799"); expect(button("إضافة متجر بالرابط")).toBeUndefined();

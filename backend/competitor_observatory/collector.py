@@ -249,7 +249,8 @@ class NetworkEvidence:
             self.sort_request_seen = True
         if source in {"sales", "product.index.sales"} or "/products/sales" in parts.path:
             self.native_sales_seen = True
-        self.responses.append({"page": page, "last_page": last, "total": total, "count": len(data),
+        self.responses.append({"http_status": response.status,
+                               "page": page, "last_page": last, "total": total, "count": len(data),
                                "terminal": bool((page is not None and last is not None and page == last)
                                                 or (next_known and not has_next)),
                                "sort": sort, "source": source, "scope_key": scope_key,
@@ -418,17 +419,30 @@ def sort_is_verified(state: dict, network: NetworkEvidence) -> bool:
                 and network.sort_request_seen and responses and not network.failed)
 
 
+def _observation_state(state, count, ordinal):
+    """Typed observations only: remote qualification never consumes private selectors."""
+    return {"ordinal": ordinal, "count": count,
+            "exists": state.get("exists"), "loading": state.get("loading"),
+            "more": state.get("more"), "terminal": state.get("terminal"),
+            "has_more": state.get("hasMore"), "error": state.get("error"),
+            "source": state.get("source"),
+            "source_values": _component_scope_values(state.get("sourceValue")) or [],
+            "sort": state.get("sort"), "selected_sort": state.get("selectedSort")}
+
+
 async def collect_loaded_page(page, profile: dict, network: NetworkEvidence, *, preview=False, clock=None) -> dict:
     """Collect one loaded page through explicit terminal evidence, with no sleeps-only success."""
     selectors = _selectors(profile)
     now = clock or time.monotonic
-    deadline = now() + min(max(int(profile.get("max_seconds", 600)), 30), 900)
+    observed_started = now()
+    deadline = observed_started + min(max(int(profile.get("max_seconds", 600)), 30), 900)
     batch_timeout = min(max(int(profile.get("batch_timeout_seconds", 45)), 2), 90)
     max_batches = min(max(int(profile.get("max_batches", 400)), 1), 750)
     max_products = min(max(int(profile.get("max_products", 5000)), 1), 10000)
     retention_limit = min(max(int(profile["max_retained_cards"]), 30), 500) if profile.get("max_retained_cards") else None
     captured_products, captured_node_keys, captured_ids = {}, set(), set()
     raw_card_count, duplicate_card_count, retired_card_count, max_live_cards = 0, 0, 0, 0
+    observation_index, final_observations, retired_ids = 0, [], []
     state = await page.evaluate(_STATE, selectors)
     verify_order = bool(retention_limit or state.get("source") != "product.index.sales")
     network.allowed_sources = ({"sales", "product.index.sales"} if state.get("source") == "product.index.sales"
@@ -506,6 +520,9 @@ async def collect_loaded_page(page, profile: dict, network: NetworkEvidence, *, 
             else:
                 products = observed_products
             order_pending = verify_order and (prefix_order is None or [product["product_id"] for product in products] != prefix_order)
+            observation_index += 1
+            final_observations.append(_observation_state(state, len(products), observation_index))
+            final_observations[:] = final_observations[-2:]
             if state.get("error") or network.failed:
                 reason = "batch_failed"
                 break
@@ -550,6 +567,9 @@ async def collect_loaded_page(page, profile: dict, network: NetworkEvidence, *, 
                 action_timeout_stage, reason = "retire_cards", "browser_action_timeout"
                 break
             retired_card_count += int(removed)
+            # This is the exact displayed prefix removed by the existing DOM
+            # retirement operation. Keep duplicates to prove first-seen order.
+            retired_ids.extend(str(card.get("product_id")) for card in latest.get("cards", [])[:int(removed)])
         if preview and products:
             reason = "preview_only"
             break
@@ -603,6 +623,23 @@ async def collect_loaded_page(page, profile: dict, network: NetworkEvidence, *, 
         if reason in {"terminal_confirmed", "preview_only"}:
             reason = "sort_not_verified"
     fingerprint = hashlib.sha256(json.dumps([(p["product_id"], p["rank"]) for p in products]).encode()).hexdigest()
+    final_cards = await page.evaluate(_EXTRACT, selectors)
+    _, _, final_invalid = normalize_products(final_cards.get("cards", []), profile)
+    observed_state = await page.evaluate(_STATE, selectors)
+    observation_index += 1
+    binding = _observation_state(observed_state, len(products), observation_index)
+    final_observations.append(binding)
+    final_observations[:] = final_observations[-2:]
+    facts = {"version": 1,
+             "binding": {k: binding[k] for k in ("source", "source_values", "sort", "selected_sort")},
+             "dom_ids": [p["product_id"] for p in products], "retired_ids": retired_ids,
+             "live_dom_ids": [str(card.get("product_id")) for card in final_cards.get("cards", [])],
+             "states": final_observations, "pages": list(network.active_responses()),
+             "errors": list(network.errors), "pending_requests": len(network.pending),
+             "malformed_cards": final_cards.get("malformed", 0) + final_invalid,
+             "budgets": {"duration_seconds": max(0, now() - observed_started),
+                         "batch_count": len(batches), "request_count": len(network.responses)},
+             "end_reason": reason}
     return {"products": products, "complete": complete and verified, "sort_verified": verified,
             "evidence": {"reason": reason, "observed_at": datetime.now(timezone.utc).isoformat(),
                          "terminal_confirmed": complete,
@@ -621,6 +658,7 @@ async def collect_loaded_page(page, profile: dict, network: NetworkEvidence, *, 
                          "errors": network.errors,
                          **({"action_timeout_stage": action_timeout_stage} if action_timeout_stage else {}),
                          "rank_fingerprint": fingerprint,
+                         "observation_facts": facts,
                          "sort_request_seen": network.sort_request_seen, "native_sales_request_seen": network.native_sales_seen},
             **({"error_code": reason} if not complete and not preview else {})}
 
@@ -712,6 +750,8 @@ async def _browser_collect(url: str, profile: dict, *, preview=False) -> dict:
                                          "blocked_requests": blocked_count,
                                          "dns_pinned": True, "http_status": response.status,
                                          "navigation_attempts": navigation_attempts})
+            if isinstance(result["evidence"].get("observation_facts"), dict):
+                result["evidence"]["observation_facts"]["budgets"]["request_count"] = request_count
             if preview:
                 # Main-content category tabs describe children. Whole-page
                 # navigation would incorrectly propose unrelated departments.

@@ -1,3 +1,4 @@
 # Install in the isolated observatory worker only, then playwright install chromium.
 # Verified against the official PyPI package metadata during implementation.
 playwright==1.66.1
+httpx==0.28.1

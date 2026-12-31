@@ -1,8 +1,47 @@
 import api from "../lib/api";
 import * as service from "./competitorObservatory";
 
-jest.mock("../lib/api", () => ({ __esModule: true, default: { get: jest.fn(), post: jest.fn(), patch: jest.fn() } }));
-beforeEach(() => { for (const method of [api.get, api.post, api.patch]) { method.mockReset(); method.mockResolvedValue({ data: { ok: true } }); } });
+jest.mock("../lib/api", () => ({ __esModule: true, default: { get: jest.fn(), post: jest.fn(), patch: jest.fn(), put: jest.fn() } }));
+beforeEach(() => { for (const method of [api.get, api.post, api.patch, api.put]) { method.mockReset(); method.mockResolvedValue({ data: { ok: true } }); } });
+
+test("worker linking requires an active native owner rather than a page grant", () => {
+    const owner = { id: "native-owner", role: "owner" };
+    expect(service.observatoryOwnerLinkAccess(owner)).toBe(true);
+    expect(service.observatoryOwnerLinkAccess({ ...owner, is_active: true, disabled: false })).toBe(true);
+    expect(service.observatoryOwnerLinkAccess({ ...owner, is_active: null, disabled: null })).toBe(true);
+    for (const user of [null, { is_owner: true }, { ...owner, id: "" }, { ...owner, role: "staff", is_owner: true },
+        { ...owner, disabled: true }, { ...owner, disabled: 0 }, { ...owner, disabled: 1 },
+        { ...owner, disabled: "false" }, { ...owner, is_active: false }, { ...owner, is_active: 0 },
+        { ...owner, is_active: 1 }, { ...owner, is_active: "true" }, { ...owner, deleted_at: "2026-01-01" },
+        { ...owner, _session_client: "amasi_mobile" }, { ...owner, _mobile_actor_id: "mobile" },
+        { ...owner, _delegated_actor_id: "staff" }, { ...owner, delegated: true },
+        { ...owner, _mcp_subject: "client" }, { ...owner, _service_principal: "worker" },
+        { ...owner, created_by: "different-owner" },
+        { id: "staff", web_page_access: { pages: [{ id: "intelligence.competitor_observatory", mode: "write" }] } },
+    ]) expect(service.observatoryOwnerLinkAccess(user)).toBe(false);
+});
+
+test("owner policy and identity operations use native scoped request semantics", async () => {
+    const signal = new AbortController().signal;
+    const descriptor = { version: 1, web_policy: { version: 1, profiles: [], timezone: "Asia/Riyadh", schedule_times: [] }, worker_config_sha256: "a".repeat(64) };
+    const pairing = { version: 1, credential_id: "b".repeat(32), verifier: "c".repeat(64), policy_ref: "d".repeat(64) };
+    await service.getWorkerPolicy(signal);
+    await service.approveWorkerPolicy(descriptor, 0);
+    await service.getWorkerIdentities(signal);
+    await service.enrollWorker(pairing);
+    await service.revokeWorker("worker/one");
+    expect(api.get).toHaveBeenCalledWith("/competitor-observatory/service-policy", { signal });
+    expect(api.put).toHaveBeenCalledWith("/competitor-observatory/service-policy", {
+        descriptor, expected_epoch: 0, confirmation: "APPROVE_OBSERVATORY_POLICY",
+    });
+    expect(api.get).toHaveBeenCalledWith("/competitor-observatory/service-identities", { signal });
+    expect(api.post).toHaveBeenCalledWith("/competitor-observatory/service-identities/enroll", {
+        descriptor: pairing, confirmation: "ENROLL_OBSERVATORY_WORKER",
+    });
+    expect(api.post).toHaveBeenCalledWith("/competitor-observatory/service-identities/worker%2Fone/revoke", {
+        confirmation: "REVOKE_OBSERVATORY_WORKER",
+    });
+});
 
 test("owner and independent read/write page grants control the observatory", () => {
     expect(service.observatoryAccess(null)).toEqual({ read: false, manage: false });
