@@ -1,6 +1,37 @@
 # Qoyod prelookup recovery — operational handoff
 
-## CURRENT2692 APPROVED/MERGED; materialization next; runtime not published
+## CURRENT2692 App atM; original build refused old bytecode; no lease/publish
+
+Approved M6f37b4b3328ced92c1c1654beacb3f3694894d15 is now materialized by
+fast-forward in /app. The initial CUA connection timed out before sending any
+launcher: read-only discovery proved no PUBLISH audit, HEADd80,guardinactive.
+Only then a controlled launch created audit
+/app/.release-preserved/QOYOD-2692-PUBLISH-brkrj81y,PID69523,at00:30:28.196955UTC.
+It fast-forwarded exactlyM and invoked configured original cdfrontend/yarnbuild.
+That original command exited1 (adapter2), refusing prepackaged Backend bytecode.
+No prepare or UI publish has run; original post-status inactive,HEADM.
+
+Original3196B materialize log/state/launcher are preserved in that audit. The
+cause is one untracked backend/__pycache__ directory with two old files,
+120900B total:release_protocol_v5.cpython-311.pyc81278B and
+frontend_build_identity.cpython-311.pyc39622B, both dated22:15:23UTC Dec30.
+No standalone bytecode was found. Original strict loader rejects these even
+under excluded paths; do not weaken it or delete unrelated work.
+
+Private durable native_2692_preserve_cache_build.py SHA256
+77e2cb8815a5c445e511a201c8ab3985d4a3bed19c110b26471968e85da0ac7d
+will first require original inactive/M/production branch/tracked clean, verify
+the two exact observed regular untracked files and path boundaries, record
+their hashes/modes, and atomically preserve the complete directory under this
+owned audit's preserved-bytecode/backend/__pycache__. It does not delete them
+or touch other files. A separate attempt2 log/state then reruns the original
+configured build with bytecode writes disabled for the child environment.
+No code/guard/intent change, persistent environment edit, worker stop or lease.
+Proceed to prepare only after original exit0, exact identity and clean source.
+Existing exact-version publication approval remains valid; do not request it
+again. Runtime and financial sending remain unchanged.
+
+## PRIOR2692 approved/merged checkpoint before actual App build
 
 Owner explicitly approved: "نعم، ادمج وانشر #2692 وأكمل الإرسال" in reply to
 the exactB34294eed/sourcec3db question, including conditional acceptance of
