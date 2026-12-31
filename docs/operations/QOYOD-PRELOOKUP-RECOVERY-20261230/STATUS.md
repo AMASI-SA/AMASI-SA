@@ -1,5 +1,36 @@
 # Qoyod prelookup recovery — operational handoff
 
+## CURRENT expanded428of428 census saved;122paired/report conflicts need balances
+
+Completed all428new native per-order status reads:185in_progress/no_phase,
+3in_progress/lookup,33never_attempted,82failed/no_phase,122succeeded with both
+positive invoice/payment IDs,3already_present. The additional398reads were
+08:15:07.871–08:32:50.510UTC. This is a sequential native status census against
+the old03:27:34.773567UTC report generation, NOT a fresh paid-unsent total.
+Known prepaid-method scope509 still requires current Salla settlement evidence.
+
+The122positive/report conflicts split104invoice_found_payment_incomplete,
+3automatic_run_interrupted,4qoyod_http_error,10legacy_sender_inbox_row_missing,
+1invoice_sent_receipt_failed. No new send or counter credit. Counted41pairs
+and8previously adjudicated penny/current-total conflicts remain separate.
+Next: original read-only invoice-view balances for the122, prioritizing the18
+outside invoice_found_payment_incomplete; do not resubmit any positive pair.
+
+Full safe398-record projection normally downloaded/byte-verified privately:
+NATIVE-PAID-STATUS-CENSUS398-20261231.json,186568B SHA256
+e5ff0cd48f4903b8dc39bffc0886bba0df403ae85d9b1217ceddeb569c65769e.
+It retains exact paired IDs/timestamps and report classification, without raw
+actors/customer/env data. Native copy paid-status-census398.projected.json in
+own2696audit directory was written only after original guard returned inactive.
+Private summary428 and conflicts122 projections are preserved. Earlier partial
+chunks remain historical; do not add overlapping chunks as separate records.
+First103error-code projection limitation remains disclosed and immaterial to
+status/phase/positive-ID counts. No original server document is claimed exported;
+the JSON is explicitly a safe projection of actual authenticated GET responses.
+
+2696B518/A2b201 still awaits owner approval; exact-B CI/native proof complete.
+No source/merge/lease/publish/financial or scheduler change. Production changed:no.
+
 ## CURRENT expanded293of428:22additional paired/report conflicts; not new sends
 
 Further130original native GETs08:22:35.904–08:26:29.506UTC:52in_progress/no_phase,
