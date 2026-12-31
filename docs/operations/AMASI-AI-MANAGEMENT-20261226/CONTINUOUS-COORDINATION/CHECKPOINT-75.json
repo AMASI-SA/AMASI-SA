@@ -1,0 +1,104 @@
+{
+  "state": "OBSERVATORY_NEXT_ROLE_ASSIGNED_FINANCIAL_PUBLICATION_APPROVALS_PENDING",
+  "recorded_utc": "2026-12-31T10:40:55.812221+00:00",
+  "parent_Root_checkpoint": "2f0117a511402bbf7ea96d942554a6f9583aa96f",
+  "fresh_production_origin": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
+  "operational_window": {
+    "state": "NEXT_RELEASE_ROLE_TO_OBSERVATORY_THEN_RETURN_TO_FINANCIAL_COORDINATION",
+    "from": "Financial integration and release coordinator for #2695/#2696",
+    "to": "Sole owner-authorized observatory publisher #2673/#2694",
+    "Qoyod_named_return": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8251500522",
+    "current_source_Main": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
+    "observatory_prepared_A_subject": "66a1f7993e9bfa8f98018420977fb2879ad24f3d",
+    "financial2695_B": "a81f7f903761092414c473402637d8787cd1d1cf",
+    "financial2696_B": "51840657aeb42c48f8e9c6af51305c3082de7706",
+    "both_financial_publication_approvals_pending": true,
+    "no_earlier_approved_financial_slot_in_progress": true,
+    "Root_will_not_claim_App_source_lease_prepare_or_publish_during_observatory_role": true,
+    "current_gate_source": "Fresh original guard and operational reads by Qoyod owner, independently read from its named GitHub handoff; not a new guard command by this Root.",
+    "guard_observation": {
+      "observed_utc": "2026-12-31T10:29:41.351922+00:00",
+      "observed_Riyadh": "2026-12-31T13:29:41.351922+03:00",
+      "read_by": "Qoyod release owner using original guard from /app; independently read from its explicit named handoff",
+      "exit": 0,
+      "active": false,
+      "app_HEAD": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
+      "app_branch": "hotfix/prod-snap-meta-final",
+      "app_tracked_clean": true,
+      "Root_reexecuted_guard": false
+    },
+    "reference_jobs": {
+      "scope": "Owner-scoped reference-review registry only; not a census of all manual jobs",
+      "observed_utc": "2026-12-31T10:26:02.229+00:00",
+      "queued": 0,
+      "running": 0,
+      "reference_queued": 0,
+      "total_records": 318,
+      "truncated": false,
+      "unknown_holds_preserved": true
+    },
+    "cycle": {
+      "scope": "Original Qoyod automatic-cycle GET only; not a global writer exclusion proof",
+      "observed_utc": "2026-12-31T10:29:09.387+00:00",
+      "running": false,
+      "state": "idle",
+      "phase": "complete",
+      "last_error": null,
+      "last_completed_utc": "2026-12-31T10:24:51.472+00:00",
+      "no_cycle_or_scheduler_change_by_Qoyod": true,
+      "next_due_time_is_future_quiescence_proof": false
+    },
+    "receiver_must_acknowledge_named_handoff_and_recheck_original_guard_origin_jobs_scheduler_before_work": true,
+    "not_a_lease_or_persistent_quiescence_guarantee": true,
+    "not_Source_A_B_CI_or_publication_approval_by_Root": true,
+    "existing_observatory_authority_and_conditions": [
+      "https://github.com/AMASI-SA/AMASI-SA/issues/2673#issuecomment-8232861828",
+      "https://github.com/AMASI-SA/AMASI-SA/issues/2673#issuecomment-8245062881"
+    ],
+    "allocation_request": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8249737618",
+    "return_required": "Explicit handoff back to financial coordination after observatory exact approved publication, newer Deployment Succeeded, original three successful verify probes, closure of its exact lease and current status inactive, plus no unfinished shared-source/publication work. Preserve existing and authorized monitors; no blanket worker shutdown.",
+    "financial_requalification_on_Main_advance": "Preserve existing reviewed originals, then reconcile financial and Qoyod changes onto actual new Main and produce new Source/CI/candidate/intent where required. No retag, old artifact/approval transfer, squash or stale-B publication.",
+    "public_assignment_record": "Must be issued explicitly in #2563 and linked by receiver before it treats this as received."
+  },
+  "previous74": {
+    "HEAD": "2f0117a511402bbf7ea96d942554a6f9583aa96f",
+    "record_sha256": "6459eed33c7ad371ab804f703afb13cbd0cf5b5b614a3152da4f5b465b7c4440",
+    "ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8246692451",
+    "all4_remote_bodies_and_final_ledger_exact": true
+  },
+  "confirmed_input": {
+    "private_file": "OBSERVATORY-WINDOW-CONFIRMED-INPUT-140.json",
+    "sha256": "082b8ccb00fd85c87ee485c97a9fbf70634b180689315fae92a1fa4a2ce995c8"
+  },
+  "Root_browser_limitation": "Current direct Code reconnection failed; Root did not relabel old status as fresh. Current guard/operational proof is the named Qoyod owner's original return, and publisher must obtain new gates itself.",
+  "Root_App_source_merge_lease_prepare_prepublish_publish_business_write": false,
+  "publication_authority_for_financial_B_received": false,
+  "Root_does_not_execute_or_approve_observatory_release": true,
+  "next_safe_action": "Publish and read back the explicit #2563 role assignment tied to current named Qoyod return; receiver acknowledges and freshly checks original guard/origin/jobs/scheduler before proceeding under its existing authority. Root prepares compatibility independently, claims no /app/lease/publication during that role, and reacquires only through explicit verified return after observatory closure. If Main advances, requalify financial Sources/intents; no stale B deployment.",
+  "next_financial_preflight": {
+    "state": "HYPOTHETICAL_DATA_MODEL_NOT_RUN_NOT_FINAL_MAIN_SOURCE_OR_INTENT",
+    "observatory_source": "66a1f7993e9bfa8f98018420977fb2879ad24f3d",
+    "financial_source_A": "bb9f5de64203896e9e51be8259f6d9f5a33a834e",
+    "literal_overlap": [],
+    "financial_delta_paths": 21,
+    "modified": 19,
+    "added": 2,
+    "model_records": 7820,
+    "preserved_existing_outside_financial21": 7799,
+    "model_tree": "2ff37216329d50c974432057c35cb31cf09b4b75",
+    "model_backend": "a6caf98d8378e837912efe0abd696ba2bef213fa",
+    "requirements_and_mirror_worker_permissions_frontend_AGENTS_preserved": true,
+    "inherited_intent": "6db63cb57d3f787f8f4e55f48cd8c1b9b1889568 describesc3db67 only, not final66a; no financialB intent transferred",
+    "report_SHA256": "1f21b1e0cbfb26df2defe78ee4df1db6040deb0516a29d16ae79c02d9db5fcc8",
+    "raw": "PRIVATE_D_ONLY",
+    "runtime_CI_acceptance_or_publication": false
+  },
+  "checkpoint_transport_failure": {
+    "first_private_attempt": "CHECKPOINT-75/commands/003.stderr",
+    "exit": 128,
+    "message": "Could not resolve host: github.com",
+    "first_attempt_stopped_before_any_docs_edit_stage_commit_or_push": true,
+    "original_attempt_preserved": true,
+    "new_attempt_basis": "DNS resolution succeeded and connected GitHub fresh task ref still matchedRoot74. Original source, CI, build and release steps were not repeated."
+  }
+}
