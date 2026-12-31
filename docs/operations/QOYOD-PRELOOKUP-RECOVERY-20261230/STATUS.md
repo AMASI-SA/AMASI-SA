@@ -1,6 +1,35 @@
 # Qoyod prelookup recovery — operational handoff
 
-## CURRENT2701 exact-B CI complete; original operational/native gates next
+## CURRENT2701 original entry gates passed; isolated native rehearsal next
+
+Original /app read2026-12-31T16:37:44.648169UTC: guard status exit0/activefalse,
+production branch, HEAD7960688b4a1796f235784000483286596aa9e25c, trackedclean.
+All five requested read commands exited0/stderrempty. Original2110B transcript
+preserved byte-for-byte, SHA256
+ad50a8a8be125b7dbe5b5d1236225f7ccf6bfe527275c2b9ec8362bcda8294b6.
+
+Authenticated cycle read16:36:49.664UTC:idle/complete, finished16:35:18.794UTC,
+next18:35:18.794UTC,621processed/review,0sent/manual_requestedfalse. Reference
+progress read16:37:05.147UTC:read_onlytrue/truncatedfalse,318rows,
+283succeeded/35needs_review and0queued/running/reference_queued. This covers
+bound-owner review_reference jobs ONLY, not all manual jobs or locks. These
+are sequential observations, not an atomic global/future-quiescence guarantee.
+Private manifest preserves the exact observation times and limits. Full API
+projection remains captured in the browser transcript; local full-row export
+failed and is not claimed as a byte-preserved API file. Native CLI preservation
+was independently verified successfully. No business state or scheduler changed.
+
+Exact-B26SUCCESS/6conditionalSKIPPED and fresh origin796 remain the prior
+qualification. Existing worker processes, held unknowns and receiver terminal
+were left unchanged. This chat's new terminal is separate. No rehearsal,
+source change, merge, prepare, lease, publication or financial send yet.
+Owner has now directed continuation without coordinating other conversations;
+continue the authorized release directly, with no further cross-thread requests.
+Next: isolated exact-B original adapter, preserving stdout/state and exit code,
+then exact merge/materialization and the mandatory publication gates.
+Production changed:no.
+
+## Historical2701 completed exact-B CI before entry gates
 
 Exact B7cd06c42641904efa83f9ae6106463f0f7ef8fe4 finished at the read-only watcher
 observation2026-12-31T16:33:44.949547UTC:32checks,26SUCCESS/6conditionalSKIPPED,
