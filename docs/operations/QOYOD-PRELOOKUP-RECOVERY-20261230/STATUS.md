@@ -1,6 +1,55 @@
 # Qoyod prelookup recovery — operational handoff
 
-## CURRENT nativeB PASS/exported; B required4/4 and Host20/24 PASS
+## CURRENT2692 QUALIFIED; exactB publication approval pending
+
+Candidate B34294eed805530bfb05244820fb753560d5edc6b / Ac3db67b1939a184a15f46f97b6ef35de9d3a137b
+on Jd80b525496f3aa34f2ac17969e793df43538080e is fully qualified for a separate
+publication decision. All current CI is complete:30 SUCCESS checks and six
+conditional SKIPPED jobs;14 successful workflows and one conditional skipped
+workflow. REQUIRED4/4, real clean-clone Host20/24 and original nativeB passed.
+No failed, cancelled, timed-out, queued or running check was accepted as green.
+
+Original OperationalBalance52863203869/job163649832802 completed under its40min
+budget:9834 tests+173subtests passed1042.92s (13warnings retained); shipping16
+tests+18subtests passed; demand-read115 cases passed. Both actual JUnit reports
+have zero failures/errors/skips and exact B/source-tree637c00a187b142983252e30c53a81470775683a0.
+Private original files are retained in candidate-2692-Ac3db/B-ops-original:
+main XML SHA25672d5b688956b6d33c3f2067dcb7e882b90629927971e1ab01007b26856d19cbc;
+demand XML cf60cbc5603136a4c34cca93e0a39cb6cc3cbe3d89da2e06f3b48779079b5f43;
+original log a7baf6c155b255d3901c0db14be1787de48b04baf02158878c285106b5028988.
+Stock/G47/CodeQL finished successfully. No original case/assertion/timeout/skip
+rule or audit policy was relaxed. Windows supplemental limits remain below.
+
+Final independent runtime-data review found no blocker: ZIP/six members/hashes,
+exactB/A/RG,63.69s native exit0, original before/after inactive and d80, derived
+package trees/Backend identity and two-pass contract all matched. Its limit:
+the full runtime file bodies were not separately archived/rehashed; this is
+candidate evidence, not deployed Production verification.
+
+Latest original shared status at2026-12-31T00:00:38.079443UTC:active=false,
+branch hotfix/prod-snap-meta-final,HEAD d80,tracked_clean=true. Fresh origin
+remains d80; PR2692 head exactB, Draft, MERGEABLE/CLEAN. Root has no lease or
+financial task running. Existing Production UI shows platform2e97997; public
+build-meta maps to prior2688 source07062cec, not this new candidate.
+
+Five previously identified amount-refusal orders were compared with direct
+GET-only Salla diagnostics: paid==total in native currency, but typed item and
+remaining evidence is incomplete. Private sanitized file SHA256
+d4186d5362878096ca11f9c66e2c9c5ca4baa938d5c5b116da933c8bd94db3b2.
+These reads grant no admission; existing native payment/accounting/hold/receipt
+fences will recheck at sending. No customer/order details were published.
+
+No merge/publish approval for2692 exists yet. User approved glob upgrade/checks,
+while older2678 publish permission remains exact-version historical authority.
+Next safe action: ask owner once to approve merging/publishing exactB and accept
+its visible Deployment finished only with success log/original verify3/inactive.
+After approval: recheck source/head/guard, merge without squash or rebase,
+prove resulting tree equalsB, preserve unrelated App files, materialize current
+production source and run original adapter, prepare/prepublish, publish and
+prove the new live identity before paid sending. Do not create a lease while
+waiting. Ten new confirmed invoice/payment pairs remain the manual total.
+
+## PRIOR nativeB PASS/exported; B required4/4 and Host20/24 PASS
 
 Exact B=34294eed805530bfb05244820fb753560d5edc6b, A=c3db67b1939a184a15f46f97b6ef35de9d3a137b,
 J=d80b525496f3aa34f2ac17969e793df43538080e; RG0022186892a7d15d0baca2435a7dd618a4e36b09bfa07380d27d02ae6e460ed6.
