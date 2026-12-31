@@ -7,10 +7,10 @@
   "source_base_sha": "d80b525496f3aa34f2ac17969e793df43538080e",
   "status_branch": "codex/competitor-observatory-2673-ops",
   "status_branch_base_sha": "6b69ea5eaf2af9edce30b305a2a18424ebdaf1c7",
-  "observed_at_utc": "2026-12-30T23:44:30+00:00",
+  "observed_at_utc": "2026-12-30T23:59:41+00:00",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2690",
   "draft": true,
-  "state": "historical_4d_CI_38_success_one_inherited_glob_security_failure; awaiting2692_final_base_and_platform_binding",
+  "state": "blocked_pending_actual_platform_operator_capability_and_binding_confirmation; awaiting2692_final_production_base",
   "development_acceptance": {
     "reviewed_source_sha": "42cfebf7b83fbd47bb13cdd8ba64b9ebc3c72fc2",
     "original_delivery_sha": "bc299d8440cfa8abf76c985117eae89cd262942d",
@@ -152,8 +152,8 @@
   "release_guard": "isolated original adapter candidate validation only; no shared /app status, rehearsal, prepare, prepublish, verify or lease by this chat",
   "production_changed": false,
   "continuity_ledger": "Issue1006 is at platform comment limit; current task issue2673, Draft2683 and this separate unmerged Ops status branch hold continuation. Ops commits must not be merged into source A2 or after B.",
-  "next_safe_action": "Resolve supported platform binding through authorized operator and monitor2692; diagnose historical security failure without retry. Do not freeze B on d80 or use an old artifact after final upstream changes.",
-  "previous_status_checkpoint_sha": "f3e578117a443dc6039e773d603df4b565472011",
+  "next_safe_action": "Obtain actual platform operator capability/control attestation via the existing private channel; no secret values or resource/access changes. After approved binding and2692 final handoff/base, create fresh A/artifact/B and run every exact v5 gate. All currently independent source/image/preflight/monitor-preservation work is saved; do not freeze on the known-changing d80 base.",
+  "previous_status_checkpoint_sha": "bf5a1156061a889f9565a2a6d5ee721872bf718f",
   "historical_frozen_B_sha": "0954a2e528eeb1d8e8fb09436219162bbad9ca7e",
   "intent_commit_B": null,
   "frozen_B_final_checks": {
@@ -332,9 +332,9 @@
     "platform_operator_action_required": true,
     "status_comment": "https://github.com/AMASI-SA/AMASI-SA/issues/2673#issuecomment-8237375404",
     "private_checker_preparation": "Standalone33-synthetic-test helper only. Updated operator documentation passed8 policy/Markdown/whitespace checks with unchanged code/test hashes. Existing scoped permission failure is not_ready, never a request for broader access; optional witness is subordinate evidence. No live check",
-    "actual_production_storage_kind": "not_yet_verified",
+    "actual_production_storage_kind": "unconfirmed_after_actual_Production_UI_read; not explicitly shown",
     "managed_production_external_client_support": "Official platform policy rejects direct external clients; actual project storage kind still requires trusted operator confirmation",
-    "native_managed_worker_support": "not_yet_verified; generic worker glossary is not deployment support evidence",
+    "native_managed_worker_support": "unconfirmed_after_actual_Production_UI_read; visible speed/memory controls do not prove independent process lifecycle or scoped references",
     "official_database_document": "https://help.emergent.sh/database-mongodb",
     "official_secrets_document": "https://emergent.sh/docs/keep-it-safe",
     "application_secrets_extracted_or_transferred": false,
@@ -342,7 +342,11 @@
     "paid_resources_created": false,
     "capability_status_comment": "https://github.com/AMASI-SA/AMASI-SA/issues/2673#issuecomment-8237795960",
     "latest_supervisor_capability_direction": "https://github.com/AMASI-SA/AMASI-SA/issues/2673#issuecomment-8238077244",
-    "single_operator_check": "Existing Production project: verify approved scoped managed reference or separate platform-supervised process, including restart after redeploy, runtime/permission isolation and replica fencing. UI uncertainty remains unconfirmed. No parallel capability request or web-process integration",
+    "single_operator_check": "Actual platform operator must identify and attest the supported existing control/reference for independent persistent preview-serve/serve and approved production owner/store with observatory-only scope, restart across republish, Python/browser runtime and replica fencing. Return only capability/control provenance privately; no secret values, paid resource, plan change or access expansion",
+    "actual_Production_settings_read": true,
+    "actual_operator_result": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8238566857",
+    "scoped_managed_reference_after_UI_read": "unconfirmed",
+    "actual_binding_or_connection_attempted": false,
     "direct_platform_plugin_search": "No Emergent plugin found in the directory; no plugin installed or permission changed"
   },
   "base_transition": {
@@ -382,6 +386,17 @@
     "this_chat_started_stopped_or_reconfigured_services": false,
     "private_full_readback_saved": true,
     "worker_destination_handoff": "Reconfirm actual approved worker host/runtime after other operator transition; no active observatory worker or binding exists"
+  },
+  "latest_dependency_window": {
+    "PR": 2692,
+    "source_A": "c3db67b1939a184a15f46f97b6ef35de9d3a137b",
+    "intent_B": "34294eed805530bfb05244820fb753560d5edc6b",
+    "observed_B_workflow_counts": {"success":14,"conditional_skipped":1,"pending":0,"failure":0},
+    "original_native_rehearsal": "Owner reported PASS; a2692 candidate proof, not production worker capability or publication proof",
+    "production_branch_after_fresh_fetch": "d80b525496f3aa34f2ac17969e793df43538080e",
+    "PR_open_draft_unmerged": true,
+    "observatory_current_B_exists": false,
+    "final_base_still_pending": true
   },
   "future_base_preflight": {
     "kind": "private_index_transfer_preflight_only",
