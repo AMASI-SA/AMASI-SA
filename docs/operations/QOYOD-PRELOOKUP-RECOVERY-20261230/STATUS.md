@@ -1,6 +1,34 @@
 # Qoyod prelookup recovery — operational handoff
 
-## CURRENT receiver-requested original guard/Git read completed; no release action
+## CURRENT existing Code and deployment UI readable; helper did not publish
+
+Receiver requested an existing-session/UI check only within its allocated
+observatory window. At2026-12-31T11:30:54.469UTC the existing Chrome Code tab
+rendered the /app editor and Explorer, with no reconnect/error dialog visible.
+No terminal command or pending receiver text was entered, cleared or submitted;
+this proves the observed UI state, not a new backend execution/health check.
+
+The original authenticated project UI was also readable. Closed its existing
+VS Code Link modal without revealing/copying values, inspected Code, then
+selected Manage. At11:31:48.243UTC the original Republish control was visibly
+present and enabled. It was NOT clicked. No new project, Preview, resource,
+permission, source, build, lease, publication or financial operation occurred.
+
+Private original UI metadata is3203B, SHA256
+6a72a86b15b3fd52570a7ab3945f39dea05dc156fa1442fd22aa7dd7a0568dde.
+Current URLs, profile/session locators, titles, observed controls and the
+existing Code opening path are preserved only in the private evidence file;
+no cookies/credentials/storage values or private UI identifiers are published.
+Association with a particular native Chrome window remains unconfirmed.
+Transported file length/hash verified independently after local preservation.
+
+No guard/Main/jobs/CLI/rehearsal/verification repeated. Financial outcomes and
+holds are unchanged;2696still awaits its applicable owner decision and explicit
+financial-window return. Receiver remains sole publisher under its own gates.
+Production changed:no. Next: give the private connection file path here and
+remain outside the receiver's terminal/source/lease/publication work.
+
+## Historical receiver-requested original guard/Git read; no release action
 
 Within the observatory publisher's assigned window, restored the EXISTING
 project's Code connection through its visible Code > Open in VS Code > Open in
