@@ -1,5 +1,41 @@
 # Qoyod prelookup recovery — operational handoff
 
+## CURRENT2696 exact B ready for separate publication approval; not deployed
+
+Draft2696 B51840657aeb42c48f8e9c6af51305c3082de7706 is immutable, clean and
+mergeable on fresh J6f37b4b3328ced92c1c1654beacb3f3694894d15. SourceA2 remains
+b2019e8cedef9002f5e55b848b239601aaec1663; A2..B changes intent only. Scope is
+five source/test files plus intent: owner-bound read-only initial-Salla-refusal
+preview and individual paid recovery, with current payment/accounting, fresh
+lock, per-write fences and paired receipt confirmation. Existing unknowns remain
+held. Actual9candidate admission is unverified; this is not all-backlog recovery.
+
+ALL exact-B CI completed:26SUCCESS,6conditional SKIPPED, no failed/pending.
+Actual Host20.20.2 and Host24.19.0 clean-clone adapter jobs passed in52926215731.
+Native original PID105185 completed ONCE at2026-12-31T08:00:32.494424+00:00,
+exit0/phase reviewed-B-adapter-passed, matching source/RG/intent. Backend isolated
+package health/identity and Frontend runtime artifact checks passed. Original
+222682B log SHA256552b946b104ba09a2b29f2392e4f3a9fe60588177725cc8b2888314bdc24a0b9
+and942B original state were normally downloaded and byte-verified privately.
+Native audit /app/.release-preserved/QOYOD-2696-PREFLIGHT-0uismuhm retains originals.
+Private candidate-2696-b201 also retains final exact-head CI and artifact proofs.
+Windows filesystem loader limitations remain disclosed; unmodified Linux native
+adapter passed without relaxing the loader, permissions or package proof.
+
+Fresh original status at2026-12-31T08:11:22.956094+00:00 exited0/activefalse;
+App6f37 productionbranch/trackedclean. Original automatic-cycle GET is idle,
+phasecomplete,finished06:19:04.096UTC,next08:19:04.096UTC; a scheduled time does
+not prove future quiescence. No scheduler stop/run or financial submission.
+41native paired receipts remain17Root NEW+24existing;8penny/total conflicts
+stay separate. Original interruption preview0of262 is preserved. Expanded audit
+30of428new targets,398unread. Do not repeat completed2692 or accepted2696 builds.
+
+Next: owner decision on this EXACT2696 B, including alternative platform status
+wording if desired. After approval, require current coordination/window, fresh
+base, actual guard/jobs/cycle check, A/B-preserving merge, safe shared fast-forward,
+required adapter/prepare/prepublish/single publish/new approved status/verify3.
+No2696approval yet, no merge/Appsource/lease/publish. Production changed:no.
+
 ## CURRENT2696 native exact-B rehearsal launched ONCE; result pending
 
 The earlier prepared-only state below is superseded by the observed original
