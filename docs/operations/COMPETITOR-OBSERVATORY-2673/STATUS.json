@@ -7,10 +7,10 @@
   "source_base_sha": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
   "status_branch": "codex/competitor-observatory-2673-ops",
   "status_branch_base_sha": "6b69ea5eaf2af9edce30b305a2a18424ebdaf1c7",
-  "observed_at_utc": "2026-12-31T12:25:34.208049+00:00",
+  "observed_at_utc": "2026-12-31T12:28:02.145774+00:00",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2694",
   "draft": false,
-  "state": "Actual native adapter rehearsal passed oncleanM765c09d4 with exactintent/runtime/artifact/proof and isolatedpackages; fulloriginal224282B logdownloaded/hashverified. MpushCI3/3alsoSUCCESS. Nolease/publicationyet.",
+  "state": "Nativev5 rehearsal andallMCIqualified; publication heldwithoutlease afterfreshnativeGET observedexistingautomaticfinancialcycle running. Do notstopcurrentwork.",
   "development_acceptance": {
     "reviewed_source_sha": "42cfebf7b83fbd47bb13cdd8ba64b9ebc3c72fc2",
     "original_delivery_sha": "bc299d8440cfa8abf76c985117eae89cd262942d",
@@ -110,7 +110,15 @@
     "current_cycle_activity": "Root authenticated nativeGET11:44:57UTC idle/complete; latest finish unchanged; nextdue is not future quiescence.",
     "current_reference_job_activity": "Root authenticated nativeGET11:45:21UTC:318 untruncated review_reference jobs,283succeeded35needs_review, queued/running/reference_queued0; does not establish all manual jobs or locks.",
     "latest_Root_window_update": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8253260629",
-    "latest_native_premerge_gate": "Root original12:05:00.211193UTC:inactive/prod6f/clean/freshfetch6f before authorized normalmerge. No /app source update yet."
+    "latest_native_premerge_gate": "Root original12:05:00.211193UTC:inactive/prod6f/clean/freshfetch6f before authorized normalmerge. No /app source update yet.",
+    "latest_publication_activity_gate": {
+      "observed_at_utc": "2026-12-31T12:26:54.819Z",
+      "scope": "Boundownernativeautomaticcycleonly",
+      "status": "running",
+      "phase": "sending",
+      "last_error": null,
+      "action": "Hold ownlease/prepare/publish untilcurrentcyclecompletes; no scheduler/monitor/service changes."
+    }
   },
   "remaining": [
     "Originalprepare/prepublish andoneauthorizedpublish followingfreshwindow; nonehasrunyet.",
@@ -134,11 +142,11 @@
     "root_receipt_SHA256": "84f08bb837da115e5bd9dfc1af8b43951720ae88819a7d8e0377ae03cd47b094"
   },
   "deployment": "Authorized/gated; native source updated but actual governed rehearsal and publication notperformed; productionruntimeprevious.",
-  "release_guard": "Originalnativebefore/afterrehearsal inactive; noobservatorylease/prepare/prepublish/verifyyet. Actualrehearsal succeeded, eligible for originalprepare afterfreshwindow/currentorigin/gates.",
+  "release_guard": "Noobservatorylease/prepare/prepublish/verify. Lastnativeinactiveafterrehearsal; freshscopefoundautomaticcycleactive,soownpublicationheldwithoutlease.",
   "production_changed": false,
   "continuity_ledger": "Issue1006 is at platform comment limit; current task issue2673, Draft2683 and this separate unmerged Ops status branch hold continuation. Ops commits must not be merged into source A2 or after B.",
-  "next_safe_action": "Refreshscope/currentwindow/origin; originalprepare actorRoot onM765 only afterexactNativepass, thenoriginalprepublish immediatelybeforeonesoleauthorizedpublish. RequireexplicitnewerDeploymentSucceeded andoriginalverify3/inactive; preserveCloud/runtimeevidence.",
-  "previous_status_checkpoint_sha": "8eafa061fda3356f84b8780e9980ef4ed328fd78",
+  "next_safe_action": "Refreshnativeautomaticcycle andlimitedreferencejobs untilcurrentworkcompleted,thenoriginalguardstatus/currentcleanM/origin andoriginalprepare. No stop/pause ofexistingwork; nov5lease whilewaiting. Rehearsalalreadyqualifiedandmustnotberepeated.",
+  "previous_status_checkpoint_sha": "80d1568601354a8a1d842d9bd079b89fce2e23ec",
   "historical_frozen_B_sha": "0954a2e528eeb1d8e8fb09436219162bbad9ca7e",
   "intent_commit_B": "094d15a5acd10cc5f7c46eba69de98cec9ac1f2b",
   "frozen_B_final_checks": {
