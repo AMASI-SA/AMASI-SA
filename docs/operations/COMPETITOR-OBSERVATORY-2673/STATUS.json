@@ -3,14 +3,14 @@
   "scope": "Competitor observatory phases 1 and 2: separately authorized v5 release and eight-source activation",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/competitor-observatory-2673-https-service",
-  "source_sha": "fa1bbd0345f071cfd029e35d7f701ac0b961d2b7",
+  "source_sha": "c718955c3c67758151947a71b61b1a59624591af",
   "source_base_sha": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
   "status_branch": "codex/competitor-observatory-2673-ops",
   "status_branch_base_sha": "6b69ea5eaf2af9edce30b305a2a18424ebdaf1c7",
-  "observed_at_utc": "2026-12-31T01:27:20+00:00",
+  "observed_at_utc": "2026-12-31T02:19:45.140891+00:00",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2694",
   "draft": true,
-  "state": "reviewed49_comparison_saved_on6f37; isolated_HTTPS_identity_proof_and_integration_in_progress_not_final_A",
+  "state": "isolated_HTTPS_integration_in_progress; identity_and_worker_UI_checkpoints_pushed; not_final_A_or_B",
   "development_acceptance": {
     "reviewed_source_sha": "42cfebf7b83fbd47bb13cdd8ba64b9ebc3c72fc2",
     "original_delivery_sha": "bc299d8440cfa8abf76c985117eae89cd262942d",
@@ -41,8 +41,10 @@
     "intent_history_empty": true,
     "resolve_candidate_source_base": "passed",
     "independent_review": "historical4d review passed; current49 comparison Git blobs/modes and all7740 other base paths freshly verified",
-    "source_worktree_clean": true,
-    "classification": "comparison_checkpoint_only_not_final_A"
+    "source_worktree_clean": false,
+    "classification": "historical49_comparison_preserved; subsequent_integration_delta_in_progress",
+    "comparison_sha": "fa1bbd0345f071cfd029e35d7f701ac0b961d2b7",
+    "integration_commits_after_comparison": 2
   },
   "fresh_verification": [
     {
@@ -125,8 +127,8 @@
     }
   },
   "runtime_boundaries": {
-    "daily_collection": "explicit standalone serve process; once processes only one source per account",
-    "web_preview": "HTTP router consumes minimal per-owner Mongo policy and queue only; private browser execution is confined to the separate preview-serve role",
+    "daily_collection": "Independent explicitly supervised HTTPS worker; server selects owner jobs and schedule; no direct worker Mongo access",
+    "web_preview": "Owner web queue consumed through dedicated bounded authenticated HTTPS tasks; browser execution stays in external child",
     "production_configuration": "Approved platform-managed scoped binding or genuinely supported native persistent roles required; no shared app-secret extraction, Preview fallback, privilege/network expansion or paid resource",
     "first_snapshot": "actual first accepted capture is baseline only; no fabricated earlier history",
     "existing_monitors": "no start/stop/configuration actions taken against existing monitors"
@@ -140,9 +142,9 @@
     "prior_release_window": "Wait for actual2688 handoff and2692 completion; live2688 identity does not prove an inactive lease; do not freeze on a base already known to change"
   },
   "remaining": [
-    "Complete the private limited service-identity assignment proof without values in chat/logs or production setting changes; actual production binding remains unprovisioned.",
-    "Implement the approved observatory-only authenticated HTTPS interface and independent worker transport, disabled by default, with server-side task ownership/completion/fencing checks; keep its diff/tests separate from the49-path comparison.",
-    "Pass synthetic full preview/collection isolation, late/incomplete/replayed result, disconnect/restart and two-worker no-duplicate-publication tests. Then qualify fresh final A/artifact; B and exact Host20/24 wait for approved binding, window handoff and fresh base.",
+    "Complete durable HTTPS job admission/heartbeat/result integration and transactional identity/control/source publication fences; compare separate integration delta.",
+    "Pass actual local HTTPS plus isolated real-Mongo two-app end-to-end preview/collection, owner isolation/revocation/policy, late/incomplete/replay/lost-ACK/restart tests.",
+    "Deliver off-CI paired MZ2 diagnosis without changing financial scope or waiving original failure; then requalify exact final A/artifact. B/release/activation still require supervisor binding/window/base gates.",
     "Preserve all older source, intent and artifact checkpoints; none substitutes for qualification on the final base.",
     "After actual handoff, obtain fresh /app status inactive, perform authorized normal merge, governed rehearsal and own v5 prepare/prepublish/publication.",
     "Require newer Deployment Succeeded plus original guard three-pass verification and matching source/runtime identity; close own lease.",
@@ -380,7 +382,7 @@
     "invalidated_for_new_base": true
   },
   "current_HTTPS_service_revision": {
-    "supervisor_direction": "https://github.com/AMASI-SA/AMASI-SA/issues/2673#issuecomment-8240232843",
+    "supervisor_direction": "https://github.com/AMASI-SA/AMASI-SA/issues/2673#issuecomment-8240859274",
     "comparison_commit": "fa1bbd0345f071cfd029e35d7f701ac0b961d2b7",
     "base_sha": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
     "draft_PR": 2694,
@@ -388,12 +390,19 @@
     "all_other_base_paths_preserved": 7740,
     "inherited_intent_timeout40_glob15_lock_compat_preserved": true,
     "private_49_transfer_proof_saved": true,
-    "limited_identity_proof": "in_progress privately; no actual production issuance or settings change",
+    "limited_identity_proof": "32 synthetic private cases passed; supervisor accepted isolated proof for implementation; actual production issuance/settings unchanged",
     "approved_development_path": "Observatory-only authenticated HTTPS service, disabled by default, current storage retained and worker independent",
-    "integration_delta_from_comparison": "not implemented yet; must be separately reviewed/tested before final A qualification",
+    "integration_delta_from_comparison": "Identity lifecycle and HTTPS worker/native pairing UI pushed; durable job/router/transaction publication and real HTTPS two-app tests in progress",
     "final_A_or_B": false,
     "prior_artifact_promoted": false,
-    "private_support_text_or_identifiers_published": false
+    "private_support_text_or_identifiers_published": false,
+    "identity_checkpoint": "1fadd22b50951dcf580d01e72a131c2fcaddd28b",
+    "worker_and_UI_checkpoint": "c718955c3c67758151947a71b61b1a59624591af",
+    "actual_Mongo_authority": "Passed on isolated loopback Mongo8 replica set;12 concurrent same-request claims, server clock leases, live-execution cutover barrier and receipt recovery",
+    "native_auth_and_CSRF": "31 synthetic actual JWT/session/middleware/router cases passed;111 with policy+identity; no Main/TLS proof from this subset",
+    "worker_validation": "190 focused worker/collector/qualification cases passed with-Werror",
+    "frontend": "126 cases before narrow nullable-flag correction;50 targeted client/widget cases after correction",
+    "remaining_core_smoke": "92 service/policy/native/session/runtime-route cases passed after root source fencing edits"
   },
   "platform_support_inquiry": {
     "state": "technical_reply_reviewed_privately; approved_development_direction8240232843",
@@ -424,19 +433,29 @@
     "PR": 2692,
     "source_A": "c3db67b1939a184a15f46f97b6ef35de9d3a137b",
     "intent_B": "34294eed805530bfb05244820fb753560d5edc6b",
-    "observed_B_workflow_counts": {"success":14,"conditional_skipped":1,"pending":0,"failure":0},
+    "observed_B_workflow_counts": {
+      "success": 14,
+      "conditional_skipped": 1,
+      "pending": 0,
+      "failure": 0
+    },
     "original_native_rehearsal": "Owner reported PASS; a2692 candidate proof, not production worker capability or publication proof",
-    "production_branch_after_fresh_fetch": "d80b525496f3aa34f2ac17969e793df43538080e",
-    "PR_open_draft_unmerged": true,
+    "production_branch_after_fresh_fetch": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
+    "PR_open_draft_unmerged": false,
     "observatory_current_B_exists": false,
-    "final_base_still_pending": true
+    "final_base_still_pending": true,
+    "active_lease_owner": "Qoyod2692",
+    "state": "Owner reported publish registered after prepublish; newer success/original verify3/inactive and handoff not yet confirmed here",
+    "reference": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8241173643"
   },
   "future_base_preflight": {
     "kind": "private_index_transfer_preflight_only",
     "pending_upstream_source_sha": "c3db67b1939a184a15f46f97b6ef35de9d3a137b",
     "feature_paths": 50,
     "upstream_paths": 14,
-    "overlap": [".github/workflows/operational-balance-web.yml"],
+    "overlap": [
+      ".github/workflows/operational-balance-web.yml"
+    ],
     "historical_overlap_delta": "25 to35 only; excluded from transfer patch",
     "retained_feature_blobs_exact": 49,
     "all14_upstream_changed_blobs_exact": true,
@@ -460,5 +479,15 @@
     "zip_sha256": "c2eece1fad26db2f72b32ce9ba12c49d0a2c573e2dc766f998e0a9c476e48f93",
     "state": "emitted by CI; not promoted or downloaded here; no B freeze because final base will change",
     "reviewed_B_Host20_24_rehearsal": "not_executed; conditional jobs skipped on source A"
+  },
+  "comparison_MZ2_failure": {
+    "run": 52877988117,
+    "job": 163699454399,
+    "test": "test_capture_cancel_partial_refunds_duplicate_and_no_tax_or_sales",
+    "observed": "Concurrent capture expected200 but one409; seven relevant blobs match base and historical source",
+    "diagnosis": "Unknown; supervisor-authorized off-CI base6f37/comparisonfa1 paired single/sequential/concurrent investigation in separate synthetic databases in progress",
+    "waived": false,
+    "CI_rerun_to_recolor": false,
+    "financial_source_modified": false
   }
 }
