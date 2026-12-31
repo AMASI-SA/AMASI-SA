@@ -1,5 +1,30 @@
 # Qoyod prelookup recovery — operational handoff
 
+## CURRENT2701 native publication submitted once; completion pending
+
+Attempt2 failed ENOSPC during original install after ff-only source update;
+state/log preserved. Unused duplicate /root/.cache/mezan-release-toolchains was
+removed after exact non-symlink path, inactive guard, completed own PID and no
+executable-user checks; recovered246423552B. Downloaded current Yarn cache and
+active governed toolchain retained. No unrelated source/audit/worker removed.
+
+Attempt3 PID70375 used identical original materializer c2594b3a and PASSED exit0
+18:20:19.243806UTC, trackedclean, exact M/A/RG/intent matched, status inactive.
+Original build log SHA2560189dee6feffe01ab8e27cdc0f636f94b4d2bd05c7f2a3fb17b387f5248b1813.
+Original prepare PID71383 exit0; prepared_at18:21:14.453869UTC, actor
+qoyod-initial-refresh-2701-root. Original prepublish PID71941 exit0, finished
+18:22:34.512226UTC. Both exact M0e42/A2e81/RG6283940e/protocol5.
+Authenticated auto-send cycle observed idle at18:21:43UTC; next_due18:35:18UTC.
+This sequential observation does not guarantee future idle or all lock scopes.
+
+Clicked Publish changes ONCE after prepublish, existing project/site; UI explicitly
+Free republishes, no resource/plan change or credit purchase. UI Deployment Started
+Dec31 09:22PM Riyadh, attempt7d899955-4479-58ea-8708-24c6ef6f2924, Packaging stage.
+NOT completed or verified. Keep own lease; do not resubmit/abort unknown outcome.
+Next: newer UI completion + original verify internally3 + inactive. Owner has not
+waived Deployment Succeeded wording for this new2701; prior waivers do not transfer.
+No financial write; no contact or coordination with other conversations.
+
 ## CURRENT2701 native materialization in progress after storage recovery
 
 Owner explicitly requested storage/terminal recovery and publication with minimum
