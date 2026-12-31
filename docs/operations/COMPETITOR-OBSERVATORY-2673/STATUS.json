@@ -7,7 +7,7 @@
   "source_base_sha": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
   "status_branch": "codex/competitor-observatory-2673-ops",
   "status_branch_base_sha": "6b69ea5eaf2af9edce30b305a2a18424ebdaf1c7",
-  "observed_at_utc": "2026-12-31T15:18:35+00:00",
+  "observed_at_utc": "2026-12-31T16:18:41.828853+00:00",
   "activation_checkpoint_update": {
     "configuration_epoch": 2,
     "equivalent_native_binding_active": true,
@@ -18,7 +18,7 @@
     "third_source_save_pending": false,
     "first_source_rebound_to_current_policy": true,
     "native_run_ledger_before_collection": "No recorded rounds; observed through authenticated native UI.",
-    "one_source_registration_pending": "Store changes trailing slash between sort selection and reload; exact destination validation retained. Current native preview pending for observed reload URL.",
+    "one_source_registration_pending": "One terminal-slash category identity mismatch; no repeated live URL cycling. Bounded server fix under Draft2700 review.",
     "persistent_preview_restarts_observed": 9,
     "preview_last_started_at_utc": "2026-12-31T15:10:10.24341423Z",
     "preview_OOM_killed": false,
@@ -30,15 +30,26 @@
     "current_due_slot_only_no_manual_queue": true,
     "first_native_run_succeeded": true,
     "all_eight_accepted_captures_verified": false,
-    "complete_real_capture_credited": false,
+    "complete_real_capture_credited": true,
     "public_source_or_image_changed": false,
     "latest_operating_instruction": "https://github.com/AMASI-SA/AMASI-SA/issues/2673#issuecomment-8255655552",
-    "latest_progress": "https://github.com/AMASI-SA/AMASI-SA/issues/2673#issuecomment-8257458294",
-    "next_action": "Start one persistent collection consumer for the seven registered sources and current due slot, without manual queue; finish eighth native registration independently so its own due run can enqueue once."
+    "latest_progress": "https://github.com/AMASI-SA/AMASI-SA/issues/2673#issuecomment-8259246016",
+    "next_action": "Finish same-head CI evidence and independent review, report completed native run facts privately, continue permanent roles and coordinate through supervisor/financial owner. No shared /app, guard, A/B or publication without explicit handoff.",
+    "first_due_scheduled_runs": 7,
+    "first_due_succeeded": 5,
+    "first_due_quarantined": 2,
+    "first_due_accepted_products": 2329,
+    "scheduled_slot_utc": "2026-12-31T12:00:00+00:00",
+    "actual_collection_started_at_utc": "2026-12-31T15:23:38.193157+00:00",
+    "actual_collection_finished_at_utc": "2026-12-31T15:37:20.565000+00:00",
+    "next_due_riyadh": "2026-12-31T23:00:00+03:00",
+    "no_manual_requeue_backfill_or_compensation": true,
+    "later_native_read_at_utc": "2026-12-31T16:17:01.399Z",
+    "same_raw_native_runs_and_one_attempt_per_source_slot": true
   },
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2694",
   "draft": false,
-  "state": "Release verified and shared role returned. Seven native sources registered under epoch2; persistent preview and collection running. Native scheduled collection started15:23:36UTC after empty run ledger, without manual queue. First succeeded result observed; full eight-source acceptance pending. Native eighth registration and run evidence display defects being prepared in isolated clean fix branch.",
+  "state": "Verified initial release and financial role returned. Permanent isolated collection finished seven scheduled sources: five accepted, two quarantined; eighth registration awaits Draft2700. All-eight operation remains incomplete. Final source74d CI still has pending shared workflows; no new A/B or release window.",
   "development_acceptance": {
     "reviewed_source_sha": "42cfebf7b83fbd47bb13cdd8ba64b9ebc3c72fc2",
     "original_delivery_sha": "bc299d8440cfa8abf76c985117eae89cd262942d",
@@ -152,15 +163,17 @@
       "scope": "Nativeownerautomaticcycleandreview_referencejobs only; sequentialboundedreads,notglobal/futurequiescence.",
       "existing_work_stopped_or_modified": false
     },
-    "current_owner": "Root returned shared release role in2563#8255619311. Subsequent role owner and order are managed by the coordinator in2563; Root performs only isolated observatory operation.",
+    "current_owner": "Financial coordinator manages shared release role after Root return2563#8255619311. Supervisor2700#8258482955 requires complete evidence and explicit handoff before A/B, merge, prepare or publication.",
     "shared_release_work_complete": true,
     "shared_role_return": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8255619311",
-    "root_shared_role_ended": true
+    "root_shared_role_ended": true,
+    "latest_shared_production_reference": "7960688b4a1796f235784000483286596aa9e25c; financial2698, not a new Root deployment."
   },
   "remaining": [
-    "Resolve remaining approved source preview rendering/order proof without weakening qualification; register exactly all eight sources through native owner workflow.",
-    "Start persistent collection role and observe one current due scheduled round, avoiding duplicate manual runs.",
-    "Verify all eight complete/end-of-list/sorted captures, real images, independent rankings, baseline history, and report downloads; return verified live page."
+    "Complete all ten final-source governed workflows and independent evidence rollup, obtain supervisor acceptance and explicit financial handoff before any new release path.",
+    "After an approved and fully verified new server release, register the eighth list through the original native owner workflow without expanding its existing policy or worker grant.",
+    "Let the permanent worker claim each due slot once; preserve first-period quarantines and avoid manual compensation, replay or fabricated historical captures.",
+    "Verify a genuine complete eight-list scheduled round, bounded historical proof in UI, images, independent ranks and final report downloads; return the verified page."
   ],
   "merge": {
     "performed": true,
@@ -187,12 +200,13 @@
     "verify_finished_at_utc": "2026-12-31T13:39:19.374287+00:00",
     "fresh_postverify_check_at_utc": "2026-12-31T13:40:31.426047+00:00",
     "postverify_original_status_inactive": true,
-    "postverify_fresh_origin_M_and_clean": true
+    "postverify_fresh_origin_M_and_clean": true,
+    "scope": "Historical Root release2694 only; does not establish current financial lease state."
   },
   "production_changed": true,
   "continuity_ledger": "Issue1006 is at platform comment limit; current task issue2673, Draft2683 and this separate unmerged Ops status branch hold continuation. Ops commits must not be merged into source A2 or after B.",
-  "next_safe_action": "Observe current seven scheduled runs without repeating them; prepare narrowly scoped qualification and run evidence display fixes in a new isolated source branch for supervisor review, while preserving frozen B and shared financial role.",
-  "previous_status_checkpoint_sha": "957ef1afdfff181d9bad22b50df8f5372d88d6ce",
+  "next_safe_action": "Finish same-head CI evidence and independent review, report completed native run facts privately, continue permanent roles and coordinate through supervisor/financial owner. No shared /app, guard, A/B or publication without explicit handoff.",
+  "previous_status_checkpoint_sha": "3f897388db5837c8f477b6744db031eb03a58a63",
   "historical_frozen_B_sha": "0954a2e528eeb1d8e8fb09436219162bbad9ca7e",
   "intent_commit_B": "094d15a5acd10cc5f7c46eba69de98cec9ac1f2b",
   "frozen_B_final_checks": {
@@ -639,7 +653,9 @@
     "accounting_monitors_active": 3,
     "CSA_active": true,
     "observatory_or_existing_service_changes": false,
-    "scope": "Read-only current baseline; no claim that older PIDs remain identical."
+    "scope": "Read-only current baseline; no claim that older PIDs remain identical.",
+    "historical_only": true,
+    "fresh_host_read_blocked": "SSH connect port22 Permission denied before authentication; Tailscale self and target online. Financial coordinator informed, no network or service changes."
   },
   "latest_dependency_window": {
     "observed_at_utc": "2026-12-31T03:48:56.831186+00:00",
@@ -1595,15 +1611,61 @@
     "first_source_live_sort_proof": true,
     "first_source_five_sample_images_loaded": true,
     "first_complete_real_round_proved": false,
-    "other_existing_monitors_modified": false
+    "other_existing_monitors_modified": false,
+    "accepted_complete_sources": 5,
+    "quarantined_sources": 2,
+    "accepted_products": 2329,
+    "partial_current_due_round_proved": true,
+    "host_status_fresh_read_blocked": true
   },
   "current_source_rendering_diagnostic": {
     "native_remaining_preview_failed": true,
-    "persistent_preview_container_healthy_restart_count": 0,
+    "persistent_preview_container_healthy_restart_count": null,
     "separate_provider_readonly_probe": "HTTP200 andbestSell proof, but displayed order remained default and no qualified product ledger was accepted. Facts preserved privately.",
     "reason": "display_order_unverified",
     "diagnostic_results_submitted_or_credited": false,
     "second_readonly_variant": "Images enabled only in memory, no actual config or source code change, no app/API/DB/credential mounts; awaiting same diagnostic process.",
-    "shared_source_guard_or_publication_changed": false
+    "shared_source_guard_or_publication_changed": false,
+    "historical_diagnostic_only": true,
+    "current_preview_restart_observation": "Last direct15:29UTC read: restart9, started15:10:10.24341423Z, OOMfalse. Fresh SSH read now blocked; no current zero-restart/host-health claim."
+  },
+  "current_live_qualification_fix": {
+    "draft_PR": 2700,
+    "branch": "codex/competitor-observatory-2673-live-qualification-fix",
+    "final_source_head": "74d578d1c0af8ff836897589bea9a9a4c662f844",
+    "fresh_production_base": "7960688b4a1796f235784000483286596aa9e25c",
+    "files_changed": 9,
+    "runtime_files_changed": 3,
+    "production_code_unchanged_after": "7ab4187ca4221cb2da65d37fa0eed5d501fbd70f",
+    "local_affected_passed": 171,
+    "local_affected_skipped": 0,
+    "actual_TLS_Mongo_cases_added": 6,
+    "governed_observatory_run": 52996268543,
+    "governed_backend_passed": 633,
+    "governed_backend_failed_or_skipped": 0,
+    "governed_frontend_passed": 127,
+    "governed_frontend_suites": 10,
+    "complete_build_success": true,
+    "original_ZIP_CRC_XML_reviewed": true,
+    "original_ZIP_SHA256": "4ae6168637e8ec2e6ec28fb5c0e43ccf32464cc142b334e768e981a37928dbda",
+    "remaining_shared_CI_workflows_pending": true,
+    "known_private_values_absent_from_diff": true,
+    "worker_contract_image_and_schema_unchanged": true,
+    "A_B_or_shared_release_work_started": false
+  },
+  "current_real_UI_and_report_verification": {
+    "accepted_sources": 5,
+    "first_small_list_all_images": 38,
+    "first_small_list_all_ranks_and_real_one_point_history": true,
+    "other_accepted_lists_first_page_loaded_images_each": 24,
+    "other_accepted_lists_all_stored_images_rendered_claim": false,
+    "original_XLSX_all_accepted_products": 2329,
+    "independent_list_contiguous_ranks": 5,
+    "all_previous_ranks_and_deltas_null": true,
+    "source_capture_times_match_native_runs": true,
+    "original_small_list_PDF_pages": 5,
+    "original_small_list_PDF_embedded_Arabic_font": true,
+    "all_eight_complete": false,
+    "private_source_data_in_repository": false
   }
 }
