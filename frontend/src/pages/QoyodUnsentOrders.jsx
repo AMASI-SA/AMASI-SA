@@ -14,6 +14,7 @@ import {
 const QOYOD_BASE = "/integrations/qoyod";
 const PAYMENT_RECHECK_CHUNK_SIZE = 10;
 const AMOUNT_FAILURE = "qoyod_preflight_total_mismatch";
+const INITIAL_REFRESH_FAILURE = "salla_status_refresh_failed";
 const knownPrepaidMethod = (order) => /^(mada|credit_card|bank|bank_transfer|tamara_installment|tabby_installment|stc_pay|apple_pay|emkan_installment|paypal)$/.test(String(order.payment_method || "").trim().toLowerCase());
 
 const STATUS_STYLE = {
@@ -108,7 +109,7 @@ export default function QoyodUnsentOrders() {
     (o.status === "لم يُرسل" && !o.retry_allowed && o.failure_code !== AMOUNT_FAILURE && knownPrepaidMethod(o)));
   const prepaidAmountRetryOrders = prepaidOnly ? (data?.orders || []).filter((order) =>
     ["لم يُرسل", "فشل"].includes(order.status)
-    && order.failure_code === AMOUNT_FAILURE && order.retry_allowed === true
+    && [AMOUNT_FAILURE, INITIAL_REFRESH_FAILURE].includes(order.failure_code) && order.retry_allowed === true
     && knownPrepaidMethod(order) && /^\d+$/.test(String(order.order_number || ""))
     && !/^\s*POST(?:\s|\/)/i.test(String(order.provider_failure?.endpoint || ""))) : [];
   // Keep an explicitly attempted row's result visible after the refreshed
@@ -559,7 +560,7 @@ export default function QoyodUnsentOrders() {
       {prepaidAmountDisplayedOrders.length > 0 && <section
         className="rounded-xl border border-amber-300 bg-amber-50 p-4 space-y-3"
         data-testid="qoyod-prepaid-amount-retries">
-        <h2 className="font-bold text-amber-950">إعادة فحص طلبات فرق المبلغ ({prepaidAmountDisplayedOrders.length})</h2>
+        <h2 className="font-bold text-amber-950">إعادة فحص الطلبات المتوقفة قبل الإرسال ({prepaidAmountDisplayedOrders.length})</h2>
         <p className="text-sm text-amber-900">
           تتطلب هذه الطلبات إجراءً منفصلًا لكل طلب. يعيد الخادم فحص المبلغ والسداد الكامل من سلة قبل الإرسال إلى قيود.
           لا تدخل هذه الطلبات في الإرسال الجماعي.
