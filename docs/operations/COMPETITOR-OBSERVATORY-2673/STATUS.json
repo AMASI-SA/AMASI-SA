@@ -7,10 +7,10 @@
   "source_base_sha": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
   "status_branch": "codex/competitor-observatory-2673-ops",
   "status_branch_base_sha": "6b69ea5eaf2af9edce30b305a2a18424ebdaf1c7",
-  "observed_at_utc": "2026-12-31T13:28:42.613802+00:00",
+  "observed_at_utc": "2026-12-31T13:42:44.389252+00:00",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2694",
   "draft": false,
-  "state": "Second original verify actually running under explicitly directed persistent detached runner, no external kill timeout; exact current owned lease and M/clean/fresh origin/intent/critical files passed preflight. Outputs opened before launch; no success or role return claimed.",
+  "state": "Production release accepted: one actual publication, specific platform Finished gate accepted, second original verify exit0/verifiedtrue/checks3, exact identity/source/critical/frontend requests, original inactive status and independent byte review. Shared release work complete; explicit financial role return is immediate next action. Observatory operation not yet active.",
   "development_acceptance": {
     "reviewed_source_sha": "42cfebf7b83fbd47bb13cdd8ba64b9ebc3c72fc2",
     "original_delivery_sha": "bc299d8440cfa8abf76c985117eae89cd262942d",
@@ -100,7 +100,7 @@
     "existing_monitors": "no start/stop/configuration actions taken against existing monitors"
   },
   "coordination": {
-    "next_release_turn": "Observatory2694 explicitly allocated by financial coordinator; return explicitly to financial coordination only after newer success, originalverify3, matching guardinactive and shared work complete.",
+    "next_release_turn": "Financial coordinator resumes after explicit Root handoff; coordinator determines subsequent requested reader ordering.",
     "shared_window_reference": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8251764797",
     "active_other_lease": "Root original /app guard11:42:36UTC inactive; prod6f/clean/freshfetch6f. Sequential scoped reads, not a future/global lock.",
     "source_extension_decision_requested": "https://github.com/AMASI-SA/AMASI-SA/issues/2673#issuecomment-8233698550",
@@ -124,12 +124,14 @@
       "scope": "Nativeownerautomaticcycleandreview_referencejobs only; sequentialboundedreads,notglobal/futurequiescence.",
       "existing_work_stopped_or_modified": false
     },
-    "current_owner": "Root observatory; no financial role return before original verify succeeds and guard is inactive and shared work ends."
+    "current_owner": "Root verification complete; explicit role return to financial coordinator in #2563 is immediate next action.",
+    "shared_release_work_complete": true
   },
   "remaining": [
-    "Finish the current second original invocation only; preserve stdout/stderr/exit0/verifiedtrue/checks3/full frontend JSON and original inactive status. If display disconnects recover same process; no automatic retry.",
-    "After verified closure and shared work complete, explicitly return the release role to financial coordination in #2563.",
-    "Then native intended-owner private eight-source policy and scoped worker pairing; separate persistent roles; first complete real round; image/rank/history/reports/live-page proof."
+    "Post explicit completed-release and financial-role return in #2563 now.",
+    "Native intended-owner private eight-source policy, private approval and scoped worker enrollment with required access confirmation.",
+    "Start independently supervised persistent preview and collection roles, register exactly eight approved source definitions, allow one current due scheduled first round.",
+    "Verify actual eight complete captures/end-of-list/sort/images/ranks/baseline history and report downloads; return verified live page."
   ],
   "merge": {
     "performed": true,
@@ -146,12 +148,22 @@
     "only_diff_after_A": "release/release-intent-v5.json",
     "root_receipt_SHA256": "84f08bb837da115e5bd9dfc1af8b43951720ae88819a7d8e0377ae03cd47b094"
   },
-  "deployment": "One publication completed in actual platform UI and the live identity matches. Specific UI label accepted; original verify3 still running.",
-  "release_guard": "Owned exact Root/A66/M765/RG5bace lease active at original preflight13:25:56UTC. Original verify now running under detached runner; await that same process and do not clear, publish, prepare or launch another.",
+  "deployment": "VERIFIED AND ACCEPTED: actual newer platform Deployment finished specifically accepted by supervisor8254715499; original full verify3 completed successfully under8255133925; no literal Succeeded claim and no Cloud Build transcript claim.",
+  "release_guard": {
+    "active": false,
+    "closed_by": "Original successful verify only; no manual close/abort",
+    "source_A": "66a1f7993e9bfa8f98018420977fb2879ad24f3d",
+    "deployment_M": "765c09d4d60007d1870ae3814643636a36629345",
+    "release_id": "rg5-bace29958ae9764584f93a72353cee981886f021f8303dfa71b0203df145a187",
+    "verify_finished_at_utc": "2026-12-31T13:39:19.374287+00:00",
+    "fresh_postverify_check_at_utc": "2026-12-31T13:40:31.426047+00:00",
+    "postverify_original_status_inactive": true,
+    "postverify_fresh_origin_M_and_clean": true
+  },
   "production_changed": true,
   "continuity_ledger": "Issue1006 is at platform comment limit; current task issue2673, Draft2683 and this separate unmerged Ops status branch hold continuation. Ops commits must not be merged into source A2 or after B.",
-  "next_safe_action": "Inspect the existing detached process and its private completion file without launching another verifier or reading blocking guard status while it runs. Review final originals before role handoff and worker activation.",
-  "previous_status_checkpoint_sha": "70bd113122286d6220b0cc4220e8c6ed36150a3e",
+  "next_safe_action": "Explicit financial role return now; after that continue only the isolated observatory owner policy/worker workflow. No further shared source, lease or publication work in this role.",
+  "previous_status_checkpoint_sha": "66ed9e278f0aa45a5ce25fee70d3466e2b8c94c9",
   "historical_frozen_B_sha": "0954a2e528eeb1d8e8fb09436219162bbad9ca7e",
   "intent_commit_B": "094d15a5acd10cc5f7c46eba69de98cec9ac1f2b",
   "frozen_B_final_checks": {
@@ -1430,7 +1442,7 @@
     "UI_progress": 37,
     "explicit_newer_Deployment_Succeeded_observed": false,
     "original_verify_not_run": false,
-    "lease_state": "Owned active Root; do not clear or publish again.",
+    "lease_state": "Closed by successful original verify; subsequent original status inactive.",
     "initial_Republish_control_timeout": "Readback screenshot/AX confirmed it only opened Publish changes popover; no final publish before finalgate. Final publish clicked once.",
     "UI_visible_finished_label": "Deployment finished Dec 31, 03:55 PM",
     "explicit_literal_Deployment_Succeeded_observed": false,
@@ -1438,7 +1450,8 @@
     "postpublish_health_expected_identity_seen": true,
     "postpublish_boot_started_at": "2026-12-31T12:55:07.184148+00:00",
     "platform_success_gate_accepted_by_supervisor": "https://github.com/AMASI-SA/AMASI-SA/issues/2673#issuecomment-8254715499",
-    "original_verify_state": "Second original invocation RUNNING under explicit supervisor8255133925; first interrupted by outer600s timeout, no success credit."
+    "original_verify_state": "PASSED: original exit0/verifiedtrue/checks3, independently reviewed raw bytes; status inactive",
+    "specific_platform_success_gate_accepted": true
   },
   "current_postpublish_health": {
     "source_git_sha": "66a1f7993e9bfa8f98018420977fb2879ad24f3d",
@@ -1452,9 +1465,9 @@
     "frontend_build_verified": true,
     "scope": "One diagnostic GET afterUIcompletion; doesnotreplaceoriginalthreeprobeverification."
   },
-  "production_accepted": false,
+  "production_accepted": true,
   "current_original_verify": {
-    "state": "SECOND_ORIGINAL_RUNNING",
+    "state": "SUCCESS",
     "total_original_invocations": 2,
     "first_invocation": {
       "dispatches": 1,
@@ -1508,7 +1521,27 @@
       "detached_from_terminal": true,
       "new_publish_or_prepare_or_manual_lease_close": false,
       "first_attempt_preserved_and_no_success_credit": true,
-      "worker_or_financial_activation": false
+      "worker_or_financial_activation": false,
+      "completed_at_utc": "2026-12-31T13:39:19.374287+00:00",
+      "original_exitcode": 0,
+      "verified": true,
+      "checks": 3,
+      "frontend_requests_per_probe": 796,
+      "original_stdout_bytes": 44536,
+      "original_stdout_SHA256": "c17c8d8bc27dd2c511d63c4ffaeaf12b7785794fca5ba2161f0d1cdcdef59d4c",
+      "original_stderr_bytes": 0,
+      "status_after": {
+        "active": false
+      },
+      "boot_started_at_observations": [
+        "2026-12-31T13:10:55.973320+00:00",
+        "2026-12-31T13:25:59.242690+00:00"
+      ],
+      "Root_independent_all43_files_CRC_index_review_passed": true,
+      "Root_independent_seal_SHA256": "d8e80b672ed1a6734f7d33901752aafb2f49f389bb6da010d66e69b81b54c409",
+      "all_expected796_public_request_labels_exact": true,
+      "both_JSON_Accept_forms_and_cachebust_forms": true,
+      "shell_cache_and_retirement_workers_verified": true
     },
     "new_automatic_retry": false
   }
