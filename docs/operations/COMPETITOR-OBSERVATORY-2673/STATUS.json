@@ -7,7 +7,7 @@
   "source_base_sha": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
   "status_branch": "codex/competitor-observatory-2673-ops",
   "status_branch_base_sha": "6b69ea5eaf2af9edce30b305a2a18424ebdaf1c7",
-  "observed_at_utc": "2026-12-31T18:38:06.001041+00:00",
+  "observed_at_utc": "2026-12-31T19:20:17Z",
   "activation_checkpoint_update": {
     "configuration_epoch": 2,
     "equivalent_native_binding_active": true,
@@ -49,7 +49,7 @@
   },
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2694",
   "draft": false,
-  "state": "current_fix_2702_source_CI_in_progress_and_explicit_release_role_pending",
+  "state": "twelve_new_private_stores_registered_and_epoch4_active_source2702_release_and_full_live_acceptance_pending",
   "development_acceptance": {
     "reviewed_source_sha": "42cfebf7b83fbd47bb13cdd8ba64b9ebc3c72fc2",
     "original_delivery_sha": "bc299d8440cfa8abf76c985117eae89cd262942d",
@@ -205,8 +205,8 @@
   },
   "production_changed": true,
   "continuity_ledger": "Issue1006 is at platform comment limit; current task issue2673, Draft2683 and this separate unmerged Ops status branch hold continuation. Ops commits must not be merged into source A2 or after B.",
-  "next_safe_action": "Finish and preserve the remaining current-head original CI and artifact transfer; await actual Qoyod return and explicit financial coordinator allocation/Root ACK. Recheck current base and native operational gates. Only then complete authorized v5 A/B, clean rehearsal and one publication with original verify3/status inactive/explicit return. Keep all real-data acceptance separate, retain quarantines, no manual compensation.",
-  "previous_status_checkpoint_sha": "92f75915b47a56f47cd2e54411f2aa87ead9c823",
+  "next_safe_action": "Keep native v4 monitoring and all four existing monitors running. Observe genuine scheduled collections and preserve each incomplete/quarantined outcome; registration is not full live acceptance. Continue separately with current source2702 review, actual release-role allocation, fresh original operational gates and stable base before any A/B adoption or shared release work. Implement custom storefront compatibility in a separate reviewed path; no repeated grant/launch/save for the12 completed registrations.",
+  "previous_status_checkpoint_sha": "1ca83a97a219140e276e0a5a367c000619b1d6a2",
   "historical_frozen_B_sha": "0954a2e528eeb1d8e8fb09436219162bbad9ca7e",
   "intent_commit_B": "094d15a5acd10cc5f7c46eba69de98cec9ac1f2b",
   "frozen_B_final_checks": {
@@ -1876,6 +1876,67 @@
     "native_policy_update_attempt": "blocked by native busy/changed guard; readback ready/epoch3 remains enabled",
     "no_running_task_interrupted": true,
     "active_worker_and_four_monitors_preserved": true,
-    "running_and_queued_native_jobs": 2
+    "running_and_queued_native_jobs": 2,
+    "superseded_by": "latest_active_private_batch_12"
+  },
+  "latest_active_private_batch_12": {
+    "owner_action_time_confirmation_for_all12_received": true,
+    "one_supplied_best_selling_list_per_new_store": true,
+    "configuration_epoch": 4,
+    "profile_count": 17,
+    "distinct_approved_stores": 16,
+    "approved_lists": 23,
+    "registered_lists": 21,
+    "new_lists_saved": 12,
+    "all12_native_previews_sort_verified": true,
+    "all12_present_once_in_native_sources_GET": true,
+    "all12_enabled": true,
+    "all12_sort_best_selling": true,
+    "old9_registrations_retained": true,
+    "timezone": "Asia/Riyadh",
+    "schedule_times": [
+      "15:00",
+      "23:00"
+    ],
+    "native_UI_schedule_enabled": true,
+    "worker_identity4_active": true,
+    "worker_expires_at_utc": "2027-03-31T18:59:23.029000+00:00",
+    "preview_and_collection_v4_started_at_utc": "2026-12-31T19:00:26Z",
+    "post_registration_both_roles_running": true,
+    "post_registration_restart_counts": [
+      0,
+      0
+    ],
+    "post_registration_OOM": [
+      false,
+      false
+    ],
+    "old_four_monitors_active_same_PIDs": true,
+    "old_containers_stopped_or_removed": false,
+    "immutable_image_unchanged": "sha256:d7bf469580e55fe026dc4029c0139bdf498270bd15db0b7142411df0d6e52a11",
+    "first_pre_cutover_global_run": {
+      "status": "quarantined",
+      "reason": "remote_capture_incomplete",
+      "finished_at_utc": "2026-12-31T18:44:14.656000+00:00"
+    },
+    "second_pre_cutover_global_run": {
+      "status": "succeeded",
+      "finished_at_utc": "2026-12-31T18:51:57.369000+00:00"
+    },
+    "pre_cutover_native_total_runs": 16,
+    "pre_cutover_native_success": 13,
+    "pre_cutover_native_quarantined": 3,
+    "all_current_native_jobs_finished_before_cutover": true,
+    "manual_requeue_backfill_import": false,
+    "new_full_collection_acceptance_claimed": false,
+    "remaining_unregistered_policy_lists": 2,
+    "remaining_unregistered_reasons": [
+      "Custom storefront template needs generic collector/evidence support",
+      "Original remaining category registration awaits reviewed server fix"
+    ],
+    "private_names_urls_products_credentials_outside_public_repository": true,
+    "source2702_changed": false,
+    "App_lease_merge_publication_changed": false,
+    "canonical_continuation": "This current Ops checkpoint and latest issue comments supersede older private note headers which may still describe epoch3 or pending seven-store staging."
   }
 }
