@@ -13,6 +13,8 @@ import {
 
 const QOYOD_BASE = "/integrations/qoyod";
 const PAYMENT_RECHECK_CHUNK_SIZE = 10;
+const AMOUNT_FAILURE = "qoyod_preflight_total_mismatch";
+const knownPrepaidMethod = (order) => /^(mada|credit_card|bank|bank_transfer|tamara_installment|tabby_installment|stc_pay|apple_pay|emkan_installment|paypal)$/.test(String(order.payment_method || "").trim().toLowerCase());
 
 const STATUS_STYLE = {
   "أُرسل":    "bg-emerald-100 text-emerald-800 border-emerald-300",
@@ -58,6 +60,7 @@ export default function QoyodUnsentOrders() {
   const [retryingOrder, setRetryingOrder] = useState(null);
   const [retryNotice, setRetryNotice] = useState(null);
   const [orderSendResults, setOrderSendResults] = useState({});
+  const prepaidAmountAttemptsRef = useRef(new Map());
   const sendControllersRef = useRef(new Set());
   const sendFlowRef = useRef(null);
   useEffect(() => () => {
@@ -102,7 +105,20 @@ export default function QoyodUnsentOrders() {
   const [paymentCheckResults, setPaymentCheckResults] = useState([]);
   const unifiedReadModel = data?.source_authority === "unified_orders";
   const scopedOrders = (data?.orders || []).filter((o) => !prepaidOnly ||
-    (o.status === "لم يُرسل" && !o.retry_allowed && /^(mada|credit_card|bank|bank_transfer|tamara_installment|tabby_installment|stc_pay|apple_pay|emkan_installment|paypal)$/.test(String(o.payment_method || "").trim().toLowerCase())));
+    (o.status === "لم يُرسل" && !o.retry_allowed && o.failure_code !== AMOUNT_FAILURE && knownPrepaidMethod(o)));
+  const prepaidAmountRetryOrders = prepaidOnly ? (data?.orders || []).filter((order) =>
+    ["لم يُرسل", "فشل"].includes(order.status)
+    && order.failure_code === AMOUNT_FAILURE && order.retry_allowed === true
+    && knownPrepaidMethod(order) && /^\d+$/.test(String(order.order_number || ""))
+    && !/^\s*POST(?:\s|\/)/i.test(String(order.provider_failure?.endpoint || ""))) : [];
+  // Keep an explicitly attempted row's result visible after the refreshed
+  // backlog removes it. Historical rows never become new send candidates.
+  const prepaidAmountOrderNumbers = new Set(prepaidAmountRetryOrders.map((order) => String(order.order_number)));
+  const prepaidAmountDisplayedOrders = prepaidOnly ? [...prepaidAmountRetryOrders,
+    ...Array.from(prepaidAmountAttemptsRef.current.values()).filter((order) =>
+      !prepaidAmountOrderNumbers.has(String(order.order_number))
+      && (orderSendResults[String(order.order_number)] || retryingOrder === order.order_number)),
+  ] : [];
   const allUnsentOrderNumbers = Array.from(new Set(
     scopedOrders
       .filter((order) => order.status === "لم يُرسل"
@@ -540,6 +556,41 @@ export default function QoyodUnsentOrders() {
         الطلبات المعروضة بعد استبعاد الدفع عند الاستلام وطرق الدفع غير المعروفة والمحاولات التي تتطلب إعادة منفصلة {scopedOrders.length}
         {data.truncated && " · الفحص المعروض جزئي"}
       </div>}
+      {prepaidAmountDisplayedOrders.length > 0 && <section
+        className="rounded-xl border border-amber-300 bg-amber-50 p-4 space-y-3"
+        data-testid="qoyod-prepaid-amount-retries">
+        <h2 className="font-bold text-amber-950">إعادة فحص طلبات فرق المبلغ ({prepaidAmountDisplayedOrders.length})</h2>
+        <p className="text-sm text-amber-900">
+          تتطلب هذه الطلبات إجراءً منفصلًا لكل طلب. يعيد الخادم فحص المبلغ والسداد الكامل من سلة قبل الإرسال إلى قيود.
+          لا تدخل هذه الطلبات في الإرسال الجماعي.
+        </p>
+        {prepaidAmountDisplayedOrders.map((order) => {
+          const number = String(order.order_number);
+          const result = orderSendResults[number];
+          return <div key={number} className="rounded-lg border border-amber-200 bg-white p-3 space-y-2">
+            <p><bdi dir="ltr">{number}</bdi> · {order.status} · {order.payment_method}
+              {order.total_amount != null && ` · ${order.total_amount} ر.س`}</p>
+            <button type="button" onClick={() => {
+              if (sendFlowRef.current || result) return;
+              prepaidAmountAttemptsRef.current.set(number, order);
+              sendOrder(order.order_number, { retry: true });
+            }}
+              disabled={sendFlowBusy || Boolean(result)}
+              data-testid={`qoyod-prepaid-retry-${number}`}
+              className="rounded-lg bg-emerald-700 px-3 py-1.5 text-sm font-bold text-white disabled:opacity-50">
+              {result?.outcome === "sent" ? "تم الإرسال"
+                : retryingOrder === order.order_number ? "جاري فحص السداد والإرسال…"
+                  : result ? "نتيجة المحاولة محفوظة" : "فحص السداد الكامل وإعادة الإرسال"}
+            </button>
+            {result && <div role="status" data-testid={`qoyod-send-result-${number}`}
+              className={`text-sm ${result.outcome === "sent" ? "text-emerald-800" : "text-amber-800"}`}>
+              {result.message}
+              {result.code && <span dir="ltr"> · {result.code}</span>}
+              {result.invoiceId && ` — فاتورة ${result.invoiceId}`}
+            </div>}
+          </div>;
+        })}
+      </section>}
       {bulkRecoveryAvailable && recoveryOpen && (
         <div id="qoyod-recovery-panel"
              className="rounded-xl border border-rose-300 bg-rose-50 p-4 space-y-3"
@@ -701,6 +752,8 @@ export default function QoyodUnsentOrders() {
           <div className="p-6 text-sm text-slate-500" data-testid="unsent-empty">
             {!snapshotAvailable || error || data?.counts_complete === false
               ? "لا يمكن تأكيد خلو الفترة من الطلبات؛ يلزم فحص مكتمل وناجح."
+              : prepaidAmountDisplayedOrders.length > 0
+              ? "طلبات فرق المبلغ معروضة في قسم إعادة الفحص أعلاه."
               : tab === "لم يُرسل"
               ? "✅ لا توجد طلبات بانتظار الإرسال في هذه الفترة."
               : "لا توجد طلبات بهذه الحالة في الفترة المحددة."}

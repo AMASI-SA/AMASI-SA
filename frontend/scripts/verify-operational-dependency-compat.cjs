@@ -17,7 +17,7 @@ const { version: redirectVersion } = require("follow-redirects/package.json");
 
 async function main() {
   assert.equal(minimatchVersion, "11.0.25", "unexpected minimatch version");
-  assert.equal(globVersion, "14.0.6", "unexpected glob version");
+  assert.equal(globVersion, "15.0.5", "unexpected glob version");
   assert.equal(routerVersion, "7.18.5", "unexpected React Router version");
   assert.equal(routerDomVersion, routerVersion, "React Router DOM version mismatch");
   assert.equal(redirectVersion, "1.16.2", "unexpected follow-redirects version");

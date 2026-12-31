@@ -46,6 +46,8 @@ PRE_WRITE_REFUSALS = frozenset({
     "customer_name_missing", "authoritative_customer_identity_missing",
     "authoritative_payment_not_eligible", "authoritative_payment_needs_verification",
     "authoritative_payment_refresh_failed", "unified_sender_row_upsert_failed",
+    "prepaid_preflight_unconfirmed",
+    "prepaid_existing_hold_blocked",
 })
 
 
@@ -211,6 +213,9 @@ async def execute_send(db, row):
         return await retry_failed_order(db, orders_user_id=row["orders_user_id"],
             order_number=row["order_number"], actor=actor,
             send_fn=auto_send.manual_send_one)
+    if row["operation"] == "send_prepaid":
+        from .prepaid_send import send_settled_prepaid
+        return await send_settled_prepaid(db, row, actor, prewrite_codes=PRE_WRITE_REFUSALS)
     try:
         eligible, refresh = await auto_send._refresh_and_verify_salla_status(
             db, orders_user_id=row["orders_user_id"], order_number=row["order_number"])
@@ -224,8 +229,7 @@ async def execute_send(db, row):
             "حالة الطلب الحالية في سلة ليست ضمن حالات الإرسال المسموحة")
     return await auto_send.manual_send_one(db, user_id="main", orders_user_id=row["orders_user_id"],
         order_number=row["order_number"], actor=actor,
-        allow_missing_salla_order_date=True, allow_historical_positive_total=True,
-        **({"prepaid_only": True} if row["operation"] == "send_prepaid" else {}))
+        allow_missing_salla_order_date=True, allow_historical_positive_total=True)
 
 
 async def _hold_unknown(db, row):
@@ -237,6 +241,10 @@ async def _hold_unknown(db, row):
     at = row.get("started_at") or row["created_at"]
     selector = {"_id": f"main:{row['order_number']}"}
     old = await db.qoyod_manual_auto_quarantines.find_one(selector)
+    if old and row.get("operation") == "send_prepaid":
+        # The terminal job itself fences replay. Preserve the original or a
+        # concurrent hold rather than replacing its evidence after a send.
+        return
     if old:
         last = old.get("resolved_at") or old.get("last_seen_at")
         if isinstance(last, datetime):
@@ -339,6 +347,11 @@ async def _run_with_runner(db, token, *, executor=None):
         if row.get("operation") == "review_reference":
             from .reference_review import check_hold
             await check_hold(db, row["reference_failure"])
+        if row.get("operation") == "send_prepaid":
+            from .prepaid_send import check_hold
+            if "_prepaid_hold" not in row:
+                raise RuntimeError("prepaid_hold_proof_missing")
+            await check_hold(db, row["order_number"], row["_prepaid_hold"])
         if not await runner_lease.is_current(db, token):
             raise RuntimeError("manual_runner_lease_lost")
         if not await db.qoyod_manual_send_jobs.find_one(
