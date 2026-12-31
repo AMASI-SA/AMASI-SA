@@ -7,10 +7,10 @@
   "source_base_sha": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
   "status_branch": "codex/competitor-observatory-2673-ops",
   "status_branch_base_sha": "6b69ea5eaf2af9edce30b305a2a18424ebdaf1c7",
-  "observed_at_utc": "2026-12-31T05:18:51.457088+00:00",
+  "observed_at_utc": "2026-12-31T05:29:28.483620+00:00",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2694",
   "draft": true,
-  "state": "Supervisor accepts source and actual9792 runtime bridge; nextA conditionally authorized after39/39 and explicit financial handoff; current38/39; no finalA/B",
+  "state": "All39 first-attempt source66a workflows SUCCESS, original results independently sealed; supervisor accepts source/runtime bridge and conditionally authorizes nextA after explicit financial handoff/finalbase; no finalA/B",
   "development_acceptance": {
     "reviewed_source_sha": "42cfebf7b83fbd47bb13cdd8ba64b9ebc3c72fc2",
     "original_delivery_sha": "bc299d8440cfa8abf76c985117eae89cd262942d",
@@ -39,7 +39,7 @@
     "intent_changed": false,
     "intent_history_empty": true,
     "resolve_candidate_source_base": "passed",
-    "independent_review": "Accepted by supervisor8245062881: mirror-only66a and exact application/dependency bridge from actual9792; no reattributed Main or repeatedCLI.",
+    "independent_review": "Supervisor8245062881 accepted source/runtime bridge. Root independently verified all39 original source/attempts,70jobs/71checks,25logs/15ZIPs and Operational/Mongo gates. FinalA still gated by handoff and finalbase.",
     "source_worktree_clean": true,
     "classification": "49-path comparison preserved;50-path subsequent integration; two approved manifest data fixes",
     "comparison_sha": "fa1bbd0345f071cfd029e35d7f701ac0b961d2b7",
@@ -107,20 +107,19 @@
     "prior_release_window": "2692 completion is now documented; current financial work and upcoming2695 must be coordinated without interference"
   },
   "remaining": [
-    "Seal all fresh66a first-attempt workflows and source/base-linked Readiness candidate, including original adapter Git/noGit proof; no old candidate orCI success transfer.",
-    "Keep Main proof on actual9792 with independently verified exact application/dependency bridge to66a; no fabricated66a startup or repeatedCLI.",
-    "Re-fetch actual production base and coordinate both financial owners; finalA/artifact andB remain held until review and finalbase/window resolution.",
-    "Preserve original5c dependency/SMTP failures,9792 mirror failure/cancellations, and unresolved historic financial409 diagnosis.",
-    "After explicit acceptance and handoff, complete exact B/Host rehearsal and original v5 prepare/prepublish/publication; require newer Deployment Succeeded plus exact original three-probe verification.",
-    "Only then bind private approved owner/eight lists and persistent roles, perform actual complete round, and verify live photos/ranks/history/reports and page URL."
+    "Confirm explicit2694/2695 ordering and financial owner handoff, original guard/conflicting-work boundary and fresh origin. No automatic reservation.",
+    "If6f/66a remain exact, reverify expiry/digest/content of only18305461775 and adoptA under8245062881. Ifbase changes first, transfer exact reviewed delta, prove later changes preserved and requalify A/CI/artifact/runtime as affected.",
+    "Create intent-onlyB only after those conditions, run all originalB gates and actual clean-version Host/rehearsal; preserve Ops separately.",
+    "After explicit publication approval/window, use sole original v5 executor and require newer DeploymentSucceeded plus exact original three-probe verify.",
+    "Only then bind approved private owner/eight sources, start persistent roles at15/23Riyadh, perform first complete live round and verify photos/ranks/history/reports and page URL."
   ],
   "merge": "authorized by owner, gated; not performed",
   "deployment": "authorized by owner, gated; not performed",
   "release_guard": "isolated original adapter candidate validation only; no shared /app status, rehearsal, prepare, prepublish, verify or lease by this chat",
   "production_changed": false,
   "continuity_ledger": "Issue1006 is at platform comment limit; current task issue2673, Draft2683 and this separate unmerged Ops status branch hold continuation. Ops commits must not be merged into source A2 or after B.",
-  "next_safe_action": "Seal original OperationalBalance and all39 CI. Follow explicit2694/2695 ordering/handoff; refetchMain. If unchanged6f/66a, reverify only18305461775 and adoptA after conditions. If base changes first, transfer exact reviewed delta and requalify. No automatic lease or Ops merge.",
-  "previous_status_checkpoint_sha": "daa82a024b3c59bf8bc3a10a221b0a166e12e185",
+  "next_safe_action": "Follow explicit financial2694/2695 order/handoff and refetch actualMain. All39 sourceCI done. AdoptA only under8245062881 conditions; no B or shared/app action before window/base resolution.",
+  "previous_status_checkpoint_sha": "1aee250853538f7a803fe3bff565e036ee7bcf50",
   "historical_frozen_B_sha": "0954a2e528eeb1d8e8fb09436219162bbad9ca7e",
   "intent_commit_B": null,
   "frozen_B_final_checks": {
@@ -372,7 +371,7 @@
     "local_regression": "568pass/3embeddedMongo skips before final fix;58 targeted final regressions passed",
     "fresh_CI": {
       "source_sha": "66a1f7993e9bfa8f98018420977fb2879ad24f3d",
-      "state": "Fresh source checks running; no9792/5c success transferred",
+      "state": "ALL39_SUCCESS; first attempts; original results independently verified, not transferred from9792/5c",
       "readiness_run": 52904853535,
       "readiness_backend_preflight": {
         "job": 163788097540,
@@ -389,7 +388,8 @@
       "readiness_conclusion": "success",
       "original_loader_and_manifest_equality": true,
       "original_governed_double_build": true,
-      "postbuild_worktree_clean": true
+      "postbuild_worktree_clean": true,
+      "full_workflows": 39
     },
     "pending_CI_fixes": [],
     "private_web_runtime_compatibility": {
@@ -622,7 +622,7 @@
     "source_git_sha": "66a1f7993e9bfa8f98018420977fb2879ad24f3d",
     "source_base_git_sha": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
     "readiness_run": 52904853535,
-    "state": "Source/base-linked candidate independently reviewed and conditionally designated by supervisor8245062881 for unchanged6f/66a only; finalA held pending all39, handoff and fresh validity/content.",
+    "state": "Current66a/6f candidate reviewed and all39 CI sealed; conditionally designated by8245062881 for unchangedbase/head only; finalA held pending explicit handoff and fresh validity/digest/content.",
     "final_A_accepted": false,
     "artifact_id": 18305461775,
     "zip_bytes": 519696,
@@ -667,8 +667,8 @@
   "current_full_source_workflows": {
     "source_sha": "66a1f7993e9bfa8f98018420977fb2879ad24f3d",
     "total": 39,
-    "success": 38,
-    "in_progress": 1,
+    "success": 39,
+    "in_progress": 0,
     "failure": 0,
     "special": {
       "MZ2 Accounting Module": 52904853554,
@@ -677,10 +677,22 @@
       "Mezan Release Readiness": 52904853535,
       "Security Gate": 52904853577
     },
-    "complete_CI": false,
+    "complete_CI": true,
     "complete_acceptance": false,
     "older_head_results_reused": false,
-    "cancelled": 0
+    "cancelled": 0,
+    "first_attempt_only": true,
+    "all_original_run_heads_verified": true,
+    "checks": {
+      "success": 65,
+      "conditional_skipped": 6,
+      "pending": 0
+    },
+    "workflow_jobs": {
+      "success": 64,
+      "conditional_skipped": 6,
+      "pending": 0
+    }
   },
   "private_test_resource_cleanup": {
     "financial_UUID_databases_absent": true,
@@ -945,19 +957,27 @@
   "fresh_verification": [
     {
       "scope": "66a source mirror fix",
-      "result": "one file+4/-0;139line manifests byte/mode equal8a; entire application/dependency bridge to tested9792"
+      "result": "Only reviewed lock+4/-0;139line8a manifests equal; all other7817 records and app/deps exact to tested9792."
     },
     {
-      "scope": "66a original Readiness backend preflight",
-      "result": "163PASS/zero skips on original job; Git and noGit contracts retained"
+      "scope": "66a original Readiness",
+      "result": "163PASS/0skip, original Git/noGit, loader and governed doublebuild/retainedpass2; candidate18305461775 saved only."
     },
     {
-      "scope": "9792 actual clean source recipe/Main",
-      "result": "empty venv,142/pipcheck0, ready200 and full native observatory functional proof; actualSHAkept9792"
+      "scope": "9792 actual clean Main",
+      "result": "ActualSHA9792: emptyenv142/pipcheck0, ready200, native auth/CSRF/identity/worker and syntheticfunctional proof; no66a execution claim."
     },
     {
-      "scope": "66a whole workflows",
-      "result": "stillrunning; nooldresulttransfer"
+      "scope": "66a full source workflows",
+      "result": "39/39SUCCESS, allfirstattempt;64jobSUCCESS+6conditionalSKIP and extraCodeQLSUCCESS;65checkSUCCESS+6conditionalSKIP."
+    },
+    {
+      "scope": "66a Operational and Stock originals",
+      "result": "Operational9834PASS+173subtests/115demandread, XML10007/115zeroerrors/fail/skips; Stock7988PASS/0skip; latergates/cleanupSUCCESS; warningspreserved."
+    },
+    {
+      "scope": "Root independent original evidence",
+      "result": "All39original heads/attempts,70jobs bound originalrun/checkIDs,25logs hashes/15ZIPdigestCRC, candidate3692rawGit rows/6critical and Main/sourcebridge reviewed."
     }
   ],
   "historical_9792_CI": {
@@ -985,7 +1005,7 @@
     "actual_Main_executed_source": "9792d09bc4656416f11b10f46a3c5dd36127f836",
     "worker_CLI_scope": "PARTIAL retained; not repeated",
     "conditions": {
-      "all39_success": false,
+      "all39_success": true,
       "explicit_financial_window_handoff": false,
       "fresh_original_guard_and_conflicting_work_boundary": "not checked by this chat; no shared action",
       "final_base_confirmed": false
@@ -1003,5 +1023,55 @@
     "final_A_adopted": false,
     "B_created": false,
     "merge_or_publication_authorized_by_A_success_alone": false
+  },
+  "current_ci_original_seal": {
+    "source": "66a1f7993e9bfa8f98018420977fb2879ad24f3d",
+    "all39_first_attempts_SUCCESS": true,
+    "check_runs": {
+      "success": 65,
+      "conditional_skipped": 6
+    },
+    "jobs": {
+      "success": 64,
+      "conditional_skipped": 6
+    },
+    "originals_saved_and_Root_hash_verified": {
+      "decoded_logs": 25,
+      "artifact_ZIPs_CRC": 15
+    },
+    "Operational": {
+      "run": 52904853557,
+      "job": 163788198882,
+      "seconds": 1497,
+      "pytest_passed": 9834,
+      "subtests_passed": 173,
+      "demand_read_passed": 115,
+      "XML_operational_cases": 10007,
+      "XML_demand_read_cases": 115,
+      "failures_errors_skipped": 0,
+      "all_later_gates_and_cleanup": "SUCCESS",
+      "artifact": 18305458252,
+      "ZIP_sha256": "0f7e518c140882a6db485a6aa63b9c7cb936a90e439c49eb2e39e55f2989d887",
+      "actual_recorded_head": "66a1f7993e9bfa8f98018420977fb2879ad24f3d",
+      "actual_recorded_tree": "d21eee5961b6c9cf86c82613c01a6c22a75e4f8e"
+    },
+    "Stock": {
+      "run": 52904853565,
+      "passed": 7988,
+      "skipped": 0,
+      "artifact": 18305828850
+    },
+    "original_deprecation_warnings": {
+      "pytest": 18,
+      "classes": [
+        "PydanticDeprecatedSince20",
+        "StarletteDeprecationWarning"
+      ],
+      "Actions_warnings_also_preserved": true,
+      "suppressed": false
+    },
+    "original_CI_receipt_sha256": "8dc47fd5fb2a23ef3c150ee9aa7e3be0198f75353ba6c992f3d1c50108395ccf",
+    "Root_reader_corrections": "Primary checkout uses merge9416 with equal source tree; Operational explicitly checks out66a. Grouped normalized jobs bound via runID and same-ID original commit checks; missing job head fields not invented. Reader assertions retained; no CI rerun.",
+    "final_A_or_B_or_window_handoff_or_production_proved": false
   }
 }
