@@ -7,7 +7,7 @@
   "source_base_sha": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
   "status_branch": "codex/competitor-observatory-2673-ops",
   "status_branch_base_sha": "6b69ea5eaf2af9edce30b305a2a18424ebdaf1c7",
-  "observed_at_utc": "2026-12-31T05:01:26.092206+00:00",
+  "observed_at_utc": "2026-12-31T05:09:04.865602+00:00",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2694",
   "draft": true,
   "state": "Reviewed requirements mirror synchronized in independent commit; fresh66a CI running; actual Main9792 fresh recipe passed with exact application/dependency bridge; no final A/B",
@@ -379,7 +379,17 @@
         "original_full_suite_passed": 163,
         "skipped": 0,
         "compile_and_adapter_Git_noGit_contracts": "Original preflight passed; whole readiness remains pending"
-      }
+      },
+      "observatory_run": 52904853881,
+      "observatory_backend_tests": 588,
+      "observatory_backend_failed_errors_skipped": 0,
+      "frontend_passed": 126,
+      "frontend_suites": 10,
+      "frontend_build_seconds": 5.66,
+      "readiness_conclusion": "success",
+      "original_loader_and_manifest_equality": true,
+      "original_governed_double_build": true,
+      "postbuild_worktree_clean": true
     },
     "pending_CI_fixes": [],
     "private_web_runtime_compatibility": {
@@ -550,7 +560,7 @@
     "production_capability_or_binding_proved_by_email_send": false
   },
   "current_monitor_readback": {
-    "observed_at_utc": "2026-12-31T04:23:32.727757+00:00",
+    "observed_at_utc": "2026-12-31T05:06:54.898090+00:00",
     "method": "read-only systemctl show",
     "accounting_monitors_active": 3,
     "original_process_ids_preserved": true,
@@ -612,8 +622,16 @@
     "source_git_sha": "66a1f7993e9bfa8f98018420977fb2879ad24f3d",
     "source_base_git_sha": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
     "readiness_run": 52904853535,
-    "state": "Fresh66a candidate pending;5c andfailed9792 candidates historical only; noB",
-    "final_A_accepted": false
+    "state": "Fresh66a source/base candidate saved and independently verified; finalA/B adoption still held",
+    "final_A_accepted": false,
+    "artifact_id": 18305461775,
+    "zip_bytes": 519696,
+    "zip_sha256": "7d90191611dbd65557b063432b329311ee3a16aad5def60633ac883cfd24a828",
+    "json_sha256": "4850d9b3641224ffc0a6a2401e2ac2a8c1db35fd9b26a7adc93e881eaf53c21d",
+    "source_manifest_rows_verified": 3692,
+    "critical_hashes_verified": 6,
+    "original_archives_CRC_digest_verified": true,
+    "original_loader_upload_binding": true
   },
   "comparison_MZ2_failure": {
     "run": 52877988117,
@@ -649,8 +667,8 @@
   "current_full_source_workflows": {
     "source_sha": "66a1f7993e9bfa8f98018420977fb2879ad24f3d",
     "total": 39,
-    "success": 30,
-    "in_progress": 9,
+    "success": 36,
+    "in_progress": 3,
     "failure": 0,
     "special": {
       "MZ2 Accounting Module": 52904853554,
@@ -669,14 +687,16 @@
     "financial_Mongo8_containers_removed": 2,
     "financial_SSH_tunnel_closed": true,
     "existing_services_touched": false,
-    "compatibility_Mongo7": "Root-owned, running with no non-system databases; frontend window explicitly released after9792; no further active app/worker tests",
+    "compatibility_Mongo7": "Owned empty synthetic Mongo7 stopped and removed after preserving complete logs privately on same host and bounded tail locally",
     "new_HTTPS_worker_image": "Corrected raw-Git image built and read back; temporary builder and QA containers stopped/removed; no live identity or activation",
-    "current_second_environment": "No manual supplement on9792; cold install and functional test completed and cleaned",
+    "current_second_environment": "No active test containers, source fixtures retained on disk only; no browser worker daemon",
     "primary_and_supplement_containers_removed": 5,
     "original_CLI_containers_removed": 4,
     "all_own_UUID_databases_remaining": 0,
     "conditional_full_Main_window_released": true,
-    "fresh9792_builder_and_Main_removed": 2
+    "fresh9792_builder_and_Main_removed": 2,
+    "all_own_test_Mongo_containers_removed": 3,
+    "full_log_transfer_timeout_preserved": true
   },
   "future_financial_preflight_2695": {
     "kind": "private temporary index hypothetical model only",
