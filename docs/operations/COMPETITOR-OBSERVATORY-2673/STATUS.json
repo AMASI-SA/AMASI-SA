@@ -2,15 +2,15 @@
   "task_id": "2673",
   "scope": "Competitor observatory phases 1 and 2: separately authorized v5 release and eight-source activation",
   "repository": "AMASI-SA/AMASI-SA",
-  "branch": "codex/competitor-observatory-2673-runtime-clean-a",
-  "source_sha": "4d40c57172ebfe43fa430d2eef43d08e757f86ba",
-  "source_base_sha": "d80b525496f3aa34f2ac17969e793df43538080e",
+  "branch": "codex/competitor-observatory-2673-https-service",
+  "source_sha": "fa1bbd0345f071cfd029e35d7f701ac0b961d2b7",
+  "source_base_sha": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
   "status_branch": "codex/competitor-observatory-2673-ops",
   "status_branch_base_sha": "6b69ea5eaf2af9edce30b305a2a18424ebdaf1c7",
-  "observed_at_utc": "2026-12-31T00:05:13+00:00",
-  "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2690",
+  "observed_at_utc": "2026-12-31T01:27:20+00:00",
+  "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2694",
   "draft": true,
-  "state": "blocked_pending_actual_platform_operator_capability_and_binding_confirmation; awaiting2692_final_production_base",
+  "state": "reviewed49_comparison_saved_on6f37; isolated_HTTPS_identity_proof_and_integration_in_progress_not_final_A",
   "development_acceptance": {
     "reviewed_source_sha": "42cfebf7b83fbd47bb13cdd8ba64b9ebc3c72fc2",
     "original_delivery_sha": "bc299d8440cfa8abf76c985117eae89cd262942d",
@@ -35,13 +35,14 @@
     ]
   },
   "source_transition": {
-    "sole_parent": "d80b525496f3aa34f2ac17969e793df43538080e",
+    "sole_parent": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
     "commits_after_base": 1,
     "intent_changed": false,
     "intent_history_empty": true,
     "resolve_candidate_source_base": "passed",
-    "independent_review": "passed",
-    "source_worktree_clean": true
+    "independent_review": "historical4d review passed; current49 comparison Git blobs/modes and all7740 other base paths freshly verified",
+    "source_worktree_clean": true,
+    "classification": "comparison_checkpoint_only_not_final_A"
   },
   "fresh_verification": [
     {
@@ -139,9 +140,9 @@
     "prior_release_window": "Wait for actual2688 handoff and2692 completion; live2688 identity does not prove an inactive lease; do not freeze on a base already known to change"
   },
   "remaining": [
-    "Obtain trusted operator confirmation of actual production storage kind and an existing supported scoped binding or native persistent-worker path; never transfer shared app secrets or widen access.",
-    "Wait for2688 handoff and2692 completion; preserve final upstream changes including backend timeout40 and glob15.0.5.",
-    "Create fresh clean A on final production base, run complete CI including strict audit, consume its exact governed candidate artifact, then freeze intent-only B and qualify actual B clean-clone Host20/24.",
+    "Complete the private limited service-identity assignment proof without values in chat/logs or production setting changes; actual production binding remains unprovisioned.",
+    "Implement the approved observatory-only authenticated HTTPS interface and independent worker transport, disabled by default, with server-side task ownership/completion/fencing checks; keep its diff/tests separate from the49-path comparison.",
+    "Pass synthetic full preview/collection isolation, late/incomplete/replayed result, disconnect/restart and two-worker no-duplicate-publication tests. Then qualify fresh final A/artifact; B and exact Host20/24 wait for approved binding, window handoff and fresh base.",
     "Preserve all older source, intent and artifact checkpoints; none substitutes for qualification on the final base.",
     "After actual handoff, obtain fresh /app status inactive, perform authorized normal merge, governed rehearsal and own v5 prepare/prepublish/publication.",
     "Require newer Deployment Succeeded plus original guard three-pass verification and matching source/runtime identity; close own lease.",
@@ -152,8 +153,8 @@
   "release_guard": "isolated original adapter candidate validation only; no shared /app status, rehearsal, prepare, prepublish, verify or lease by this chat",
   "production_changed": false,
   "continuity_ledger": "Issue1006 is at platform comment limit; current task issue2673, Draft2683 and this separate unmerged Ops status branch hold continuation. Ops commits must not be merged into source A2 or after B.",
-  "next_safe_action": "Obtain actual platform operator capability/control attestation via the existing private channel; no secret values or resource/access changes. After approved binding and2692 final handoff/base, create fresh A/artifact/B and run every exact v5 gate. All currently independent source/image/preflight/monitor-preservation work is saved; do not freeze on the known-changing d80 base.",
-  "previous_status_checkpoint_sha": "06e63574354d80590843a924aea99304af195bb9",
+  "next_safe_action": "Finish private limited-identity feasibility proof, then implement/review the observatory-only HTTPS delta and its complete synthetic tests separately fromfa1bbd comparison. Qualify final A/artifact only after this delta; no B/window entry before approved actual binding,2692 handoff and fresh base. Keep all production settings/services untouched during preparation.",
+  "previous_status_checkpoint_sha": "949093cb570466d13ce0cc7785cb89ee1ea8af0a",
   "historical_frozen_B_sha": "0954a2e528eeb1d8e8fb09436219162bbad9ca7e",
   "intent_commit_B": null,
   "frozen_B_final_checks": {
@@ -185,6 +186,7 @@
     "root_cause": "Distributed slowdown; identical test IDs, installed dependency list, Python and runner-image versions. Resource cause remains unproved; intent scans do not explain the difference. No third retry or timeout change."
   },
   "runtime_revision": {
+    "historical_pre_HTTPS_evidence_only": true,
     "branch": "codex/competitor-observatory-2673-runtime-clean-a",
     "checkpoint_sha": "4d40c57172ebfe43fa430d2eef43d08e757f86ba",
     "draft_PR": 2690,
@@ -377,8 +379,24 @@
     "promoted_to_B": false,
     "invalidated_for_new_base": true
   },
+  "current_HTTPS_service_revision": {
+    "supervisor_direction": "https://github.com/AMASI-SA/AMASI-SA/issues/2673#issuecomment-8240232843",
+    "comparison_commit": "fa1bbd0345f071cfd029e35d7f701ac0b961d2b7",
+    "base_sha": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
+    "draft_PR": 2694,
+    "exact_feature_blobs_and_modes": 49,
+    "all_other_base_paths_preserved": 7740,
+    "inherited_intent_timeout40_glob15_lock_compat_preserved": true,
+    "private_49_transfer_proof_saved": true,
+    "limited_identity_proof": "in_progress privately; no actual production issuance or settings change",
+    "approved_development_path": "Observatory-only authenticated HTTPS service, disabled by default, current storage retained and worker independent",
+    "integration_delta_from_comparison": "not implemented yet; must be separately reviewed/tested before final A qualification",
+    "final_A_or_B": false,
+    "prior_artifact_promoted": false,
+    "private_support_text_or_identifiers_published": false
+  },
   "platform_support_inquiry": {
-    "state": "sent_pending_provider_response",
+    "state": "technical_reply_reviewed_privately; approved_development_direction8240232843",
     "provider": "Emergent",
     "channel": "Gmail",
     "explicit_owner_send_authorization": true,
