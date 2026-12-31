@@ -1,6 +1,42 @@
 # Qoyod prelookup recovery — operational handoff
 
-## CURRENT2701 intent-only B frozen; exact-B checks/native gates pending
+## CURRENT2701 operating window assigned and acknowledged; final CI pending
+
+Read the complete financial allocation2563/8259302986, created
+2026-12-31T16:15:48Z, and acknowledged it ONCE in8259340918. Original allocation
+and acknowledgement bodies are preserved privately; acknowledgement readback
+matches exactly after newline normalization. Financial coordination assigns
+this chat as sole next publisher for2701, after the2698owner's verified return.
+It has no /app/rehearsal/lease/publication/financial operation running, will
+not push production or reserve /app during this role, and2700has no window.
+2695is historical; its current financial replacement needs fresh qualification
+on the actual Main after this release. User's direct merge/publish instruction
+remains the publication authority; this allocation is coordination only.
+
+B7cd06c42641904efa83f9ae6106463f0f7ef8fe4 Readiness52996524182 completedSUCCESS,
+including actual Host20.20.2/24.19.0 clean-clone adapters. Both original archive
+digests matched GitHub metadata and both report source2e81/runtime6283940e.
+Host20 archive65929B SHA256
+edb46beb2a6444c8823ec04236199f9ee552f58000f8a6d96d356cbc9a4bc9f4;
+Host24 archive65938B SHA256
+2f86f42ca0b8fe40d1bae4f67bd5e7367da40e197d4a592ff16045b5f9495adb.
+Original build logs, sanitized host environment and package boundary/runtime
+evidence are retained in each private archive. This is CI evidence, not an
+observation of Emergent production or its current build commands.
+
+Pure Git verifier also passed exact A/J/B ancestry and both source manifests;
+tracked source is clean and committed intent bytes still equal the artifact.
+Latest exact-B observation:24SUCCESS/6conditionalSKIPPED/2running, no failure.
+Remaining stock/balance integration checks must finish; no gate is bypassed.
+Next: finish B gates, then fresh origin/original status/Git/jobs/cycle and
+scope-aware scheduler reads before any native rehearsal/shared source change.
+No lease during CI/bootstrap/rehearsal, scheduler/worker stop, foreign lease
+clearance or unknown-job replay. The existing monitors/observatory workers
+remain in place. Return this role explicitly after the approved publication,
+original verify3, statusinactive and completion of shared work, or a documented
+hold. Production changed:no; no native, merge, prepare, publication or send yet.
+
+## Historical2701 frozen intent and exact-B qualification
 
 Source Readiness52995785452 passed all applicable source jobs and validated its
 Linux candidate with the unmodified loader. Downloaded artifact18342393652;
