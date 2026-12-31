@@ -7,7 +7,7 @@
   "source_base_sha": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
   "status_branch": "codex/competitor-observatory-2673-ops",
   "status_branch_base_sha": "6b69ea5eaf2af9edce30b305a2a18424ebdaf1c7",
-  "observed_at_utc": "2026-12-31T17:48:35.859143+00:00",
+  "observed_at_utc": "2026-12-31T18:19:11.013020+00:00",
   "activation_checkpoint_update": {
     "configuration_epoch": 2,
     "equivalent_native_binding_active": true,
@@ -206,7 +206,7 @@
   "production_changed": true,
   "continuity_ledger": "Issue1006 is at platform comment limit; current task issue2673, Draft2683 and this separate unmerged Ops status branch hold continuation. Ops commits must not be merged into source A2 or after B.",
   "next_safe_action": "Finish and preserve the remaining current-head original CI and artifact transfer; await actual Qoyod return and explicit financial coordinator allocation/Root ACK. Recheck current base and native operational gates. Only then complete authorized v5 A/B, clean rehearsal and one publication with original verify3/status inactive/explicit return. Keep all real-data acceptance separate, retain quarantines, no manual compensation.",
-  "previous_status_checkpoint_sha": "13881aef62f9ae8ea37d9a77e3e339fa8d4fcf1c",
+  "previous_status_checkpoint_sha": "ac6ac07acaaa7fcf9d75cbed394cce5e97ca4bc7",
   "historical_frozen_B_sha": "0954a2e528eeb1d8e8fb09436219162bbad9ca7e",
   "intent_commit_B": "094d15a5acd10cc5f7c46eba69de98cec9ac1f2b",
   "frozen_B_final_checks": {
@@ -1825,5 +1825,37 @@
     "actual_policy_acquisition_serialized_both_orders_without_bypass": true,
     "synthetic_archive_history_uses_original_routes": true,
     "private_fixture_setup_failure_preserved_and_not_credited_as_product_reproduction": true
+  },
+  "latest_owner_private_source_additions": {
+    "owner_authorized": true,
+    "action_time_90day_worker_rebinding_confirmed": true,
+    "configuration_epoch": 3,
+    "profile_count": 5,
+    "distinct_store_count": 4,
+    "approved_list_count": 11,
+    "registered_list_count": 9,
+    "new_native_saved_lists": 2,
+    "new_native_preview_sort_verified": true,
+    "isolated_preview_samples_per_supported_list": 6,
+    "third_new_list_registered": false,
+    "third_new_list_blocker": "Custom public storefront template lacks the collector list component; standard sales path redirects to same supplied products URL. Requires generic collector/evidence compatibility development and separate tests.",
+    "new_worker_authenticated_capabilities_epoch": 3,
+    "new_worker_expires_at": "2027-03-31T18:13:16.114000+00:00",
+    "new_preview_and_collection_roles_started_at_utc": "2026-12-31T18:14:49Z",
+    "immutable_worker_image_unchanged": true,
+    "four_existing_monitors_active_same_PIDs": true,
+    "old_containers_stopped_or_removed": false,
+    "schedule": [
+      "15:00",
+      "23:00"
+    ],
+    "timezone": "Asia/Riyadh",
+    "existing_approved_source_profiles_preserved": true,
+    "manual_requeue_backfill_import_requested": false,
+    "new_native_ledger_capture_required_before_acceptance": true,
+    "private_data_outside_repository": true,
+    "source_2702_unchanged": true,
+    "shared_App_lease_publication_changed": false,
+    "issue_checkpoint": "https://github.com/AMASI-SA/AMASI-SA/issues/2673#issuecomment-8262049251"
   }
 }
