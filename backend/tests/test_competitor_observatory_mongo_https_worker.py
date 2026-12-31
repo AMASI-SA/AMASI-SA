@@ -652,11 +652,25 @@ async def expire_exact_collection_attempt(h, task):
         and value.get("lease_token") == task["lease_token"] and value.get("nonce") == task["nonce"]]
     assert len(slots) == 1
     slot, ticket = slots[0]
+    record_name = ticket["claim_record"]
+    record = current["claims"][record_name]["ticket"]
+    as_utc = lambda value: value.replace(tzinfo=timezone.utc) if value.tzinfo is None else value.astimezone(timezone.utc)
+    deadline = datetime.fromisoformat(task["deadline"])
+    server_now = as_utc((await h.db.command("hello"))["localTime"])
+    original_run = await h.db[RUNS].find_one({"_id": ticket["backend_id"], "user_id": "owner-a"})
+    original_source = await h.db[SOURCES].find_one({"id": ticket["source_id"], "user_id": "owner-a"})
+    assert as_utc(ticket["deadline"]) == as_utc(record["deadline"]) == as_utc(original_run["remote_deadline"]) == deadline
+    assert deadline > server_now
+    assert as_utc(ticket["lease_until"]) == as_utc(record["lease_until"]) == as_utc(original_run["remote_lease_until"])
+    assert as_utc(original_source["lock"]["remote_lease_until"]) == as_utc(ticket["lease_until"]) > server_now
+    assert all(record[key] == task[key] for key in (
+        "nonce", "attempt", "lease_token", "config_epoch", "configuration_sha256", "definition_key"))
     expired = {"$subtract": ["$$NOW", 1000]}
     control = await h.db[CONTROL].update_one({"_id": current["_id"],
         f"slots.{slot}.task_id": task["id"], f"slots.{slot}.attempt": task["attempt"],
         f"slots.{slot}.lease_token": task["lease_token"], f"slots.{slot}.state": "leased"},
-        [{"$set": {f"slots.{slot}.lease_until": expired}}])
+        [{"$set": {f"slots.{slot}.lease_until": expired,
+                   f"claims.{record_name}.ticket.lease_until": expired}}])
     run = await h.db[RUNS].update_one({"_id": ticket["backend_id"], "user_id": "owner-a", "status": "running",
         "remote_task_id": task["id"], "remote_attempt": task["attempt"], "remote_lease_token": task["lease_token"]},
         [{"$set": {"remote_lease_until": expired}}])
@@ -664,6 +678,14 @@ async def expire_exact_collection_attempt(h, task):
         "lock.remote_attempt": task["attempt"], "lock.token": task["lease_token"]},
         [{"$set": {"lock.remote_lease_until": expired}}])
     assert control.matched_count == run.matched_count == source.matched_count == 1
+    after = await h.db[CONTROL].find_one({"_id": current["_id"]})
+    after_run = await h.db[RUNS].find_one({"_id": ticket["backend_id"], "user_id": "owner-a"})
+    after_source = await h.db[SOURCES].find_one({"id": ticket["source_id"], "user_id": "owner-a"})
+    server_now = as_utc((await h.db.command("hello"))["localTime"])
+    assert as_utc(after["slots"][slot]["lease_until"]) == as_utc(after["claims"][record_name]["ticket"]["lease_until"]) <= server_now
+    assert as_utc(after_run["remote_lease_until"]) <= server_now
+    assert as_utc(after_source["lock"]["remote_lease_until"]) <= server_now
+    assert as_utc(after["slots"][slot]["deadline"]) == as_utc(after_run["remote_deadline"]) == deadline > server_now
 
 
 @pytest.mark.asyncio
@@ -710,13 +732,18 @@ async def test_expired_https_attempt_cannot_publish_over_a_new_worker_attempt(ht
         source = await h.source(browser, old_worker)
         await h.queue(browser, source)
         old = await h.claim(old_worker, "collection")
+        original_deadline = old["deadline"]
+        renewed = await old_worker.heartbeat(old)
+        assert renewed["deadline"] == original_deadline
         await expire_exact_collection_attempt(h, old)
         current = await h.claim(current_worker, "collection")
         assert current["attempt"] == old["attempt"] + 1 and current["lease_token"] != old["lease_token"]
+        assert current["deadline"] == original_deadline
         await reject_result(old_worker, old)
         await assert_unpublished(h, source)
         accepted = await current_worker.submit(current, result=observation())
         assert accepted["status"] == "accepted"
+        assert await current_worker.submit(current, result=observation()) == accepted
         await reject_result(old_worker, old)
         assert await h.db[SNAPSHOTS].count_documents({"user_id": "owner-a", "qualified": True}) == 1
         row = await h.db[SOURCES].find_one({"_id": source["id"]})

@@ -384,3 +384,34 @@ async def test_reused_retry_record_and_slot_cannot_be_changed_by_old_proof(clock
     assert not await control.bind_task("owner-a", old, {"task_id": "old"})
     assert await control.renew("owner-a", old) is None
     assert (await control.get_ticket("owner-a", current["task_id"], proof(current)))["live"]
+
+
+@pytest.mark.asyncio
+async def test_release_removes_raw_fields_and_mutation_bucket_payload(clock):
+    _, control, policy = await configured(clock)
+    ticket = await acquire(control, policy, clock)
+    assert await control.bind_task("owner-a", ticket, {"id": ticket["task_id"]})
+    assert await control.release("owner-a", ticket, {"result_sha256": "e" * 64})
+    idle = (await control.state("owner-a"))["slots"][ticket["slot"]]
+    assert set(idle) == {"state", "generation", "lease_until"}
+    mutation = await acquire(control, policy, clock, kind="mutation", key="native-write")
+    name, _ = await control._record("owner-a", mutation)
+    assert await control.release("owner-a", mutation)
+    assert set((await control.state("owner-a"))["claims"][name]) == {"state", "expires_at"}
+
+
+@pytest.mark.asyncio
+async def test_only_idle_metadata_can_be_ignored_for_backend_and_retry_reuse(clock):
+    db, control, policy = await configured(clock)
+    candidate_id, backend = "f" * 32, "synthetic-backend"
+    await db[CONTROL].update_one({"_id": control_id("owner-a"), "owner_id": "owner-a"}, {"$set": {
+        "slots.collection0.kind": "collection", "slots.collection0.backend_id": backend,
+        "slots.collection0.task_id": candidate_id, "slots.collection0.claim_record": "retry00",
+        "claims.retry00.task": {"id": "expired-task"}, "claims.retry00.receipt": {"result_sha256": "e" * 64},
+        "claims.retry00.completed_at": clock.now}})
+    ticket = await acquire(control, policy, clock, task_id=candidate_id, backend_id=backend)
+    assert ticket is not None
+    name, record = await control._record("owner-a", ticket)
+    assert name == "retry00" and set(record) == {"state", "request_hash", "ticket", "expires_at"}
+    # An actually leased backend still blocks another reservation in collection1.
+    assert await acquire(control, policy, clock, key="duplicate-live", backend_id=backend) is None

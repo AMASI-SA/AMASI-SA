@@ -340,9 +340,10 @@ class RemoteControl:
         lease_ms = (MUTATION_LEASE_SECONDS if kind == "mutation" else AUTHORITY_LEASE_SECONDS) * 1000
         dedup = [{"$or": [{f"claims.{name}.request_hash": {"$ne": request_hash}},
                   {"$expr": {"$lte": [f"$claims.{name}.expires_at", "$$NOW"]}}]} for name in CLAIM_NAMES]
-        tasks = [{f"slots.{name}.task_id": {"$ne": base["task_id"]}} for name in SLOT_NAMES]
+        tasks = [{"$or": [{f"slots.{name}.state": "idle"},
+                           {f"slots.{name}.task_id": {"$ne": base["task_id"]}}]} for name in SLOT_NAMES]
         if base["backend_id"] is not None:
-            tasks += [{"$or": [{f"slots.{name}.kind": {"$ne": kind}},
+            tasks += [{"$or": [{f"slots.{name}.state": "idle"}, {f"slots.{name}.kind": {"$ne": kind}},
                 {f"slots.{name}.backend_id": {"$ne": base["backend_id"]}}]} for name in SLOT_NAMES]
         checked_duplicate = False
         for slot in idle_slots:
@@ -354,9 +355,14 @@ class RemoteControl:
                     "config_epoch": config_epoch, "configuration_sha256": configuration_sha256,
                     f"slots.{slot}.state": "idle", "$and": [*dedup, *tasks,
                         {"$expr": {"$lte": [f"$claims.{name}.expires_at", "$$NOW"]}},
-                        *[{f"slots.{other}.claim_record": {"$ne": name}} for other in SLOT_NAMES]],
+                        *[{"$or": [{f"slots.{other}.state": "idle"},
+                                   {f"slots.{other}.claim_record": {"$ne": name}}]} for other in SLOT_NAMES]],
                     "$expr": {"$gt": [{"$literal": deadline}, "$$NOW"]}}
                 changed = await self.db[CONTROL].find_one_and_update(query, [
+                    # Aggregation's plain nested object projection can retain
+                    # old task/receipt fields. Clear the eligible bucket as an
+                    # explicit value before computing the new reservation.
+                    {"$set": {f"claims.{name}": {"$literal": {}}}},
                     {"$set": {f"slots.{slot}": {**ticket_expr, "state": "leased", "claim_record": name}}},
                     {"$set": {f"claims.{name}": {"state": "reserved", "request_hash": request_hash,
                         "ticket": {key: f"$slots.{slot}.{key}" for key in (*_FENCES, "deadline", "lease_until")},
@@ -451,9 +457,13 @@ class RemoteControl:
                 f"slots.{slot}.generation": ticket["generation"]}, {"_id": 1}))
         if await self._execution_live(owner, ticket):
             return False
-        updates = {f"slots.{slot}": {"state": "idle", "generation": f"$slots.{slot}.generation", "lease_until": "$$NOW"}}
+        # This exact generation is already part of the CAS. $literal makes
+        # this a whole-document replacement, rather than a nested projection.
+        resets = {f"slots.{slot}": {"$literal": {"state": "idle", "generation": ticket["generation"]}}}
+        updates = {f"slots.{slot}.lease_until": "$$NOW"}
         if ticket["kind"] == "mutation":
-            updates[f"claims.{name}"] = {"state": "idle", "expires_at": "$$NOW"}
+            resets[f"claims.{name}"] = {"$literal": {"state": "idle"}}
+            updates[f"claims.{name}.expires_at"] = "$$NOW"
         else:
             updates.update({f"claims.{name}.state": "completed" if receipt is not None else "released",
                 f"claims.{name}.receipt": {"$literal": receipt}, f"claims.{name}.completed_at": "$$NOW",
@@ -462,7 +472,7 @@ class RemoteControl:
                     {"$add": ["$$NOW", CLAIM_RETENTION_SECONDS * 1000]}]}})
         changed = await self.db[CONTROL].update_one({**self._control_query(owner), **fields,
             f"slots.{slot}.state": "leased", f"slots.{slot}.claim_record": name,
-            f"claims.{name}.ticket.lease_token": ticket["lease_token"]}, [{"$set": updates}])
+            f"claims.{name}.ticket.lease_token": ticket["lease_token"]}, [{"$set": resets}, {"$set": updates}])
         if changed.matched_count:
             return True
         # Lost acknowledgements can be retried without replacing a committed receipt.

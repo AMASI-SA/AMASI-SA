@@ -432,7 +432,7 @@ async def _synthetic_worker_main():
                     await asyncio.sleep(.1)
                 response = {"supported": True, "sort_verified": True, "sort": "best_selling", "url": request["url"],
                     "profile_id": profile["id"], "store_name": "Synthetic catalogue", "scope": "Synthetic " + tag,
-                    "scope_kind": "category", "suggested_sources": [], "evidence": {"synthetic_boundary": True},
+                    "scope_kind": "global", "source_values": [], "suggested_sources": [], "evidence": {"synthetic_boundary": True},
                     "sample": [{"product_id": "synthetic-" + tag, "title": "Synthetic " + tag, "rank": 1,
                                 "url": "https://catalog.example/product/" + tag,
                                 "image_url": "https://catalog.example/image.png"}]}
