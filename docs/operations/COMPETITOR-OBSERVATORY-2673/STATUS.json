@@ -7,10 +7,10 @@
   "source_base_sha": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
   "status_branch": "codex/competitor-observatory-2673-ops",
   "status_branch_base_sha": "6b69ea5eaf2af9edce30b305a2a18424ebdaf1c7",
-  "observed_at_utc": "2026-12-31T12:29:51.976937+00:00",
+  "observed_at_utc": "2026-12-31T12:43:17.452811+00:00",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2694",
   "draft": false,
-  "state": "Originalprepare successful12:29:10 after nativecurrentcyclecompleted andscopedjobsidle; Root owns activev5lease forM765/sourceA66/RG5bace. Prepublish/publication next; no publishyet.",
+  "state": "One authorized finalPublishchanges submitted afteroriginalprepublish12:42:24; UI DeploymentStarted/Publishing37%. NotDeploymentSucceeded oracceptedProduction. Ownedleaseactive; do notrepublish.",
   "development_acceptance": {
     "reviewed_source_sha": "42cfebf7b83fbd47bb13cdd8ba64b9ebc3c72fc2",
     "original_delivery_sha": "bc299d8440cfa8abf76c985117eae89cd262942d",
@@ -146,12 +146,12 @@
     "only_diff_after_A": "release/release-intent-v5.json",
     "root_receipt_SHA256": "84f08bb837da115e5bd9dfc1af8b43951720ae88819a7d8e0377ae03cd47b094"
   },
-  "deployment": "Authorized/gated; native source updated but actual governed rehearsal and publication notperformed; productionruntimeprevious.",
-  "release_guard": "ACTIVE lease ownedbyRoot exactM765/sourceA66/RG5bace prepared12:29:10.492394UTC; do notstartanotherrelease orclearthislease. No prepublish orpublishyet.",
-  "production_changed": false,
+  "deployment": "PUBLISHING; one finalpublishsubmitted, visibleDeploymentStartedDec31 03:42PM/progress37. ExplicitnewerSucceeded andoriginalverify3 stillrequired.",
+  "release_guard": "OwnedRootleaseM765/sourceA66/RG5bace active. Originalpreparepassed, finalprepublishpassed12:42:24.733819UTC, finalPublishchangesonce. Originalverify notrun; matchinglease mustnotbecleared byothers.",
+  "production_changed": "publication initiated; accepted production change not yet proved",
   "continuity_ledger": "Issue1006 is at platform comment limit; current task issue2673, Draft2683 and this separate unmerged Ops status branch hold continuation. Ops commits must not be merged into source A2 or after B.",
-  "next_safe_action": "Run originalprepublish fromsame/app andinspectready_to_publish/sourceA66/deploymentM765/RG5bace; immediately oneauthorizedRe-publishchanges inoriginalproject. RequireexplicitnewerDeploymentSucceeded thenoriginalverify3 andinactive. No source edits/rehearsal/reprepare.",
-  "previous_status_checkpoint_sha": "bf6eae191c6a665baec4daa2ea9fe57951c7980e",
+  "next_safe_action": "ReadoriginalpublicationUI andretainavailableCloud/runtimeevidence untilexplicitnewerDeploymentSucceeded. Thenoriginalverify--urlhttps://mezansalla.com once (internalthreeprobes); requireexactA66/RG5bace/hashes/frontendJSON/statusinactive. No secondpublish/sourceedit/financialwrite/activation.",
+  "previous_status_checkpoint_sha": "97f74a0c8543654a33f4e7fc8135240887709b9d",
   "historical_frozen_B_sha": "0954a2e528eeb1d8e8fb09436219162bbad9ca7e",
   "intent_commit_B": "094d15a5acd10cc5f7c46eba69de98cec9ac1f2b",
   "frozen_B_final_checks": {
@@ -1410,5 +1410,27 @@
     "stdout_bytes": 805831,
     "stdout_sha256": "fcbc774ac459ec8e75cc53c65c6ed5f05eea9dc9cc95042658c0b1184e29e8e6",
     "summary_SHA256": "76f9f1a21169d6ec5b682ed8edc3b256230abaabdb5eae1c935a4b84b82eb552"
+  },
+  "current_publication": {
+    "recorded_at_utc": "2026-12-31T12:43:17.452811+00:00",
+    "original_prepare_at": "2026-12-31T12:29:10.492394+00:00",
+    "deployment_M": "765c09d4d60007d1870ae3814643636a36629345",
+    "source_A": "66a1f7993e9bfa8f98018420977fb2879ad24f3d",
+    "release_id": "rg5-bace29958ae9764584f93a72353cee981886f021f8303dfa71b0203df145a187",
+    "final_original_prepublish_started_at": "2026-12-31T12:42:20.300120+00:00",
+    "final_original_prepublish_finished_at": "2026-12-31T12:42:24.733819+00:00",
+    "prepublish_returncode": 0,
+    "ready_to_publish": true,
+    "prepublish_stdout_bytes": 333,
+    "prepublish_stdout_SHA256": "bddb44a66615198d0059723bf7afdef7a47ff4bb0fd99ed19993464f5e17dc5f",
+    "final_Publish_changes_submitted_once": true,
+    "observed_UI_started_label": "Deployment Started Dec 31, 03:42 PM",
+    "observed_at_utc": "2026-12-31T12:42:53.782Z",
+    "UI_state": "Publishing",
+    "UI_progress": 37,
+    "explicit_newer_Deployment_Succeeded_observed": false,
+    "original_verify_not_run": true,
+    "lease_state": "Owned active Root; do not clear or publish again.",
+    "initial_Republish_control_timeout": "Readback screenshot/AX confirmed it only opened Publish changes popover; no final publish before finalgate. Final publish clicked once."
   }
 }
