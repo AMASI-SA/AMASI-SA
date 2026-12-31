@@ -1,5 +1,20 @@
 # Qoyod prelookup recovery — operational handoff
 
+## CURRENT2696 approval pending; expanded read-only audit163of428
+
+Exact B518/A2b201 readiness and native original proof below remain unchanged.
+Owner approval question has been submitted; no approval/merge/lease/publish yet.
+Original per-order Production GETs08:15:07.871–08:20:33.210UTC read133additional
+records beyond first30:109in_progress/no_phase,4never_attempted,20failed/no_phase;
+zero additional positive paired receipts. Cumulative expanded163of428,265remain.
+Private NATIVE-EXPANDED-PAID-AUDIT-REMAINDER-20261231.json preserves all133grouped
+IDs and supersedes the partial next43file. First103error projections used absent
+error_code instead of last_error.code; status/phase/IDs remain valid, no absence
+of provider error is claimed. Supplemental original GET of one failed row found
+qoyod_http_error. Do not rearm these uncertain locks. Count remains41native pairs.
+Next: continue independent GET census or act on explicit owner decision after
+fresh base/window/guard/jobs/cycle checks. Production changed:no.
+
 ## CURRENT2696 exact B ready for separate publication approval; not deployed
 
 Draft2696 B51840657aeb42c48f8e9c6af51305c3082de7706 is immutable, clean and
