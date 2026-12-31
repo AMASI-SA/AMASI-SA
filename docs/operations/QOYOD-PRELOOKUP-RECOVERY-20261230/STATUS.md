@@ -1,6 +1,34 @@
 # Qoyod prelookup recovery — operational handoff
 
-## CURRENT owner instructed merge/publish; fresh source2701 qualifies on Main796
+## CURRENT2701 intent-only B frozen; exact-B checks/native gates pending
+
+Source Readiness52995785452 passed all applicable source jobs and validated its
+Linux candidate with the unmodified loader. Downloaded artifact18342393652;
+ZIP SHA25644c49692ce29f80f11824828c37d6ff80301c34c64fe4eb1a35acc52797330e6
+matched GitHub metadata. Candidate1821983B intent SHA256
+b175cbdd355a9c8f335f24f452facc5869744a1df8b4eb64b60a7f39428c19b8.
+Independent committed-object comparison matched1516Frontend/1801Backend/
+375release-control records and6critical hashes; exact deterministic identity
+rg5-6283940ea607ed723ede1d5f7db8a9e5387917adc8b450fc7b2a2a350439900a.
+This supplements Linux package/filesystem checks, not a bypass of Windows mode
+validation. No loader, dependency, permission or CI change was made.
+
+Freshly fetched Main still7960688b4a1796f235784000483286596aa9e25c before freeze.
+Committed and pushed B7cd06c42641904efa83f9ae6106463f0f7ef8fe4, tree
+10fd92319365e4c6011e6fb3f90bc4e316ef0a2a; A-to-B changes ONLY the intent and
+the committed bytes equal the original candidate exactly. Source A remains
+2e81f3886a3b8907dd44027e60a3c2599ad4a24d. Draft2701 body reflects final A/B.
+Local184Backend/72Frontend checks passed. Exact-B CI is running; original
+Emergent B rehearsal has not started. Old completed2692/2696work is untouched.
+
+Owner merge/publish instruction is recorded; no UI-success wording waiver for
+this new release is inferred. Financial coordinator was notified with current
+2698return proof and new2701A/B; awaiting its operational sequence/allocation.
+No /app/source/lease/rehearsal/prepare/merge/publish/send operation by this chat.
+Production changed:no. Next: finish exact-B CI and original current native gates
+before any release/financial work under the owner's instruction.
+
+## Historical source2701 qualification after owner merge/publish instruction
 
 Latest direct user instruction: continue, merge and publish. Continue Qoyod
 paid-order recovery within its existing admission and financial safety scope.
