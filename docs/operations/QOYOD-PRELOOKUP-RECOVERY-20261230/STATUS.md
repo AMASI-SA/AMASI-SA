@@ -1,6 +1,45 @@
 # Qoyod prelookup recovery — operational handoff
 
-## CURRENT39 distinct receipts:17 Root NEW +22 existing; tracked jobs terminal
+## CURRENT operational handoff: Root tracked jobs0;39 receipts; legacy holds preserved
+
+Explicit Root window handoff to the coordinated financial release2695. Root
+will continue GET-only audits and isolated local RCA; no /app change, lease,
+publish, new financial submission, sync or generation-changing scan until the
+financial owner returns a verified-release/inactive handoff. Its exact-artifact
+owner approval and original gates remain required in that release's own scope.
+Observatory follows the agreed financial coordination; this creates no lease.
+
+Latest ORIGINAL statusinactive,actorNone. Actual /app HEAD
+6f37b4b3328ced92c1c1654beacb3f3694894d15,branchhotfix/prod-snap-meta-final,
+trackedcleantrue. Fresh Windows origin production=6f37b4b3328ced92c1c1654beacb3f3694894d15.
+Current verified ProductionSourceAc3db67b1939a184a15f46f97b6ef35de9d3a137b,
+RG rg5-0022186892a7d15d0baca2435a7dd618a4e36b09bfa07380d27d02ae6e460ed6,
+M6f37 above/platforme084961; original verify3 completed03:01:32UTC/inactive.
+Original full44081B verification artifact and exact hash are already private
+and durable; do not repeat completed verification/build/publish.
+
+All Root submitted/observed jobs are terminal. Latest2 succeeded05:41:31.265
+and05:44:27.100UTC with both exact invoice/payment and matching lock owner.
+17 Root NEW pairs +22 existing positive pairs =39 distinct verified. Native
+job/lock holds were not changed to manufacture success. Active Root submissions0;
+this statement covers Root tracked work, not an unobserved global worker census.
+
+All30 lookup candidates were actually read via original owner-scoped Production
+APIs:30needs_review,8manual_job_interrupted/22reference_review_required,0no_job,
+0queued,0running. The27 never submitted by Root also have existing held slots.
+Do not queue them again or discard keys.3 older generic Salla failures remain
+separate needs_review with no main send lock; safely proving their initial
+pre-write error is the next local RCA, not permission to change them directly.
+Private NATIVE-LOOKUP-30-HELD-AUDIT-20261231.json and worksheet preserve details.
+
+Auto original status lastcycle04:13UTC,next06:13UTC(09:13Riyadh); no cycle/monitor
+was stopped or newly run. Receiver must assess the actually current scheduler
+and jobs before a publication; the due time is not an idle/approval guarantee.
+Root handed over after resolving/fencing its active work and will not overlap
+another release. Next: read-only code/history proof, then a bounded correction
+only if evidence establishes definite pre-write safety. Unknowns stay held.
+
+## PRIOR39 distinct receipts:17 Root NEW +22 existing; tracked jobs terminal
 
 The exact interrupted-review2 plan was confirmed ONCE after fresh original
 statusinactive. Native ACK saved2of2. Original Production job/lock GETs now prove
