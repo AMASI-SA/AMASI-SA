@@ -1,5 +1,35 @@
 # Qoyod prelookup recovery — operational handoff
 
+## CURRENT2701 published and original verification PASSED3; own lease closed
+
+Native version2826a2f completed with explicit new Deployment successful toast,
+observed18:36:19.967UTC, and new Deployment finished09:36PM Riyadh. One publish
+submission only; UI Free republishes. No paid resource/plan change or credit purchase.
+Original verify2701 PID76867 PASSED exit0 at18:52:20.302853UTC, verifiedtrue/checks3,
+exact A2e81f3886a3b8907dd44027e60a3c2599ad4a24d,
+deploymentM0e42e04bd29ebad2734d4fc8abedffa865045391 and
+RG5-6283940ea607ed723ede1d5f7db8a9e5387917adc8b450fc7b2a2a350439900a.
+Each observation checked796canonical/cache-busted frontend requests. Boot identity
+18:35:20.019139UTC. Successful original verify closed its matching lease itself;
+subsequent original status exit0 activefalse. Final original Git branch/HEAD/clean
+commands all exit0, prod branch/M exact, trackedclean. Free214892544B observed.
+
+Full original state/log/helpers/prepare/prepublish/verify/status/final-Git evidence
+preserved in private native audit .release-preserved/QOYOD-2701-PUBLISH-s1cptu53.
+Original archive345802B,48members, SHA256
+86b866dee59e5b37e945e5e20fa05b3587f5c7b9305f3135af9336e7ffd16da0.
+Host observed completion/continuation records are saved privately. Whole archive
+Download was not verified on host; do not claim all48members exported/byte-checked.
+Native originals, manifest and actual terminal proof remain preserved. Download
+UI selection trouble did not modify source, rerun verification or affect completion.
+
+Publication complete: do not republish/repeatverify. No financial write occurred
+in this publication turn; remaining paid orders are NOT declared sent. Any authorized
+sending continuation needs fresh original cycle/jobs/locks/eligibility reads and
+individual native sender, preserving successful pairs and unknown outcomes/holds.
+No messages, coordination or handoff to other conversations executed under latest
+owner restriction. Previous pending UI-success/verification notes below are historical.
+
 ## CURRENT2701 new explicit UI success; original verification running
 
 Same single publish attempt advanced Packaging -> Building -> Publishing to cloud.
