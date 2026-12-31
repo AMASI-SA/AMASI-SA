@@ -1,6 +1,24 @@
 # Qoyod prelookup recovery — operational handoff
 
-## CURRENT paid batch22 complete: 5 NEW pairs, Root total15;20 outcomes held
+## CURRENT Root total15; reference group1 prepared,20 outcomes held
+
+Reference-review phase: all30 exact currently displayed candidate numbers were
+saved privately in MANUAL-PAID-SENDS-20261231.json. First3 were entered and the
+original UI review plan is prepared; final confirmation has NOT been pressed.
+Use its exact current confirm button once, retain paid_only/review_reference,
+observe the same durable jobs, and count only positive NEW pairs. Never put
+candidate order/customer IDs in this public status document. Original status
+was just checked inactive before this phase. Existing20 holds stay untouched.
+
+Bounded native read helper (private, SHA25671e5757fe618bfcf6be7e4b617c38c7cc8286680763b650f7d124c2a8fe5383e)
+passed its exact transport hash check but the default interpreter lacked a
+required module. It stopped BEFORE reading configuration or contacting DB;
+279B original report SHA256d5f8c3d40ac7e52edf1d7ffd590446e85a9ddabe326667fa4573e6d6df57059e.
+No absence/idle proof is claimed from it and no package was installed. A failed
+prior transport hash also stopped before execution. Discover only the existing
+Backend interpreter metadata if continuing; no ENV values/credentials output,
+no SDK import, no guessed database, and no direct DB writes. Preview service
+metadata is not evidence about Production health; leave unrelated services alone.
 
 The exact selected22 original paid-only/manual batch was submitted ONCE. Native
 UI durable job results now show5 NEW positive invoice/payment pairs,1
