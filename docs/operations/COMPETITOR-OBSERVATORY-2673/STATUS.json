@@ -7,10 +7,10 @@
   "source_base_sha": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
   "status_branch": "codex/competitor-observatory-2673-ops",
   "status_branch_base_sha": "6b69ea5eaf2af9edce30b305a2a18424ebdaf1c7",
-  "observed_at_utc": "2026-12-31T03:25:57.770367+00:00",
+  "observed_at_utc": "2026-12-31T03:56:18.370206+00:00",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2694",
   "draft": true,
-  "state": "HTTPS_integration_CI588_backend126_UI_pass; target_interpreter588_pass; full_Main_boot_held_for_trusted_SDK_provenance",
+  "state": "39 exact-source first-attempt CI runs passed; corrected raw-Git image verified; isolated Main deployment-recipe simulation and actual CLI proof underway",
   "development_acceptance": {
     "reviewed_source_sha": "42cfebf7b83fbd47bb13cdd8ba64b9ebc3c72fc2",
     "original_delivery_sha": "bc299d8440cfa8abf76c985117eae89cd262942d",
@@ -41,7 +41,7 @@
     "resolve_candidate_source_base": "passed",
     "independent_review": "historical4d review passed; current49 comparison Git blobs/modes and all7740 other base paths freshly verified",
     "source_worktree_clean": true,
-    "classification": "historical49_comparison_preserved; subsequent_integration_delta_in_progress",
+    "classification": "historical49 comparison preserved;48-path HTTPS integration delta committed separately; full acceptance remains held",
     "comparison_sha": "fa1bbd0345f071cfd029e35d7f701ac0b961d2b7",
     "integration_commits_after_comparison": 4,
     "comparison_sole_parent": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
@@ -115,7 +115,7 @@
     "production_web_bootstrap_verified": false,
     "observatory_worker_started": false,
     "live_collection_started": false,
-    "image_build": "Actual4d offline validation passed; historical source only, no production daemon or activation",
+    "image_build": "Historical4d offline proof only; current HTTPS image correction and integration evidence tracked separately",
     "image_id": "sha256:00df642df98172ae489718eb03545b1d650231af756b722e5eebed036b78ffbe",
     "offline_validation": {
       "network": "none",
@@ -126,7 +126,8 @@
       "private_unbound_configuration": true,
       "existing_services_unchanged": true,
       "own_builder_stopped": true
-    }
+    },
+    "historical_image_only": true
   },
   "runtime_boundaries": {
     "daily_collection": "Independent explicitly supervised HTTPS worker; server selects owner jobs and schedule; no direct worker Mongo access",
@@ -136,29 +137,28 @@
     "existing_monitors": "no start/stop/configuration actions taken against existing monitors"
   },
   "coordination": {
-    "next_release_turn": "Qoyod2692 has next priority after2688 actual lease handoff; observatory follows on final production base",
-    "shared_window_reference": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8237595263",
-    "active_other_lease": "owner-reported; no fresh shared status executed by this chat",
+    "next_release_turn": "Financial owners retain their active operational window; observatory waits for explicit handoff and final base",
+    "shared_window_reference": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8242747959",
+    "active_other_lease": "Owner reports2692 original guard inactive; this chat has no shared-window handoff and has run no shared guard",
     "source_extension_decision_requested": "https://github.com/AMASI-SA/AMASI-SA/issues/2673#issuecomment-8233698550",
     "gui_access": "new local browser and native kernels fail asset initialization; no supported Emergent SSH/API path established",
-    "prior_release_window": "Wait for actual2688 handoff and2692 completion; live2688 identity does not prove an inactive lease; do not freeze on a base already known to change"
+    "prior_release_window": "2692 completion is now documented; current financial work and upcoming2695 must be coordinated without interference"
   },
   "remaining": [
-    "Seal remaining exact-source workflows and worker image/source/offline evidence; no A-final adoption while required proof remains held.",
-    "Obtain trusted publisher SDK provenance/artifact or documented same-trusted-layer isolation mechanism, then run actual full Main startup/default-disabled and approved preview/complete-result proof; independent588 tests do not replace this.",
-    "Keep bounded MZ2 diagnosis inconclusive. A-final/artifact, B, merge/publication, real owner binding and eight-source activation remain subject to supervisor evidence/window/base gates.",
-    "Preserve all older source, intent and artifact checkpoints; none substitutes for qualification on the final base.",
-    "After actual handoff, obtain fresh /app status inactive, perform authorized normal merge, governed rehearsal and own v5 prepare/prepublish/publication.",
-    "Require newer Deployment Succeeded plus original guard three-pass verification and matching source/runtime identity; close own lease.",
-    "Only afterward bind and seed the eight approved lists, supervise persistent serve, perform the first nonduplicated actual round, and verify cards/images/ranks/baseline/history/reports on the live page."
+    "Finish actual corrected-image CLI/TLS/rejection/failure-receipt integration and restart proof; accepted local catalogue capture remains limited by unchanged destination policy.",
+    "Execute isolated full Main install/import/startup and default-disabled/enabled native-route proof using the verified publisher deployment recipe in ephemeral install inputs only; preserve tracked requirements and distinguish effective dependency simulation from literal installation and historical production image identity.",
+    "Keep original bounded MZ2 concurrent409 diagnosis inconclusive; do not waive or rewrite the old failure.",
+    "Final A/artifact acceptance and B remain held. Re-fetch the final production base and coordinate upcoming financial2695/window before promotion; preserve old checkpoints as historical.",
+    "After explicit handoff and supervisor acceptance, complete exact B/Host rehearsal and governed original v5 prepare/prepublish/publication without touching another owner lease.",
+    "Require newer Deployment Succeeded and original guard three-probe verification of exact release identity; only afterward bind eight sources, start authorized roles and perform/verify the first real round and live page."
   ],
   "merge": "authorized by owner, gated; not performed",
   "deployment": "authorized by owner, gated; not performed",
   "release_guard": "isolated original adapter candidate validation only; no shared /app status, rehearsal, prepare, prepublish, verify or lease by this chat",
   "production_changed": false,
   "continuity_ledger": "Issue1006 is at platform comment limit; current task issue2673, Draft2683 and this separate unmerged Ops status branch hold continuation. Ops commits must not be merged into source A2 or after B.",
-  "next_safe_action": "Finish private limited-identity feasibility proof, then implement/review the observatory-only HTTPS delta and its complete synthetic tests separately fromfa1bbd comparison. Qualify final A/artifact only after this delta; no B/window entry before approved actual binding,2692 handoff and fresh base. Keep all production settings/services untouched during preparation.",
-  "previous_status_checkpoint_sha": "949093cb570466d13ce0cc7785cb89ee1ea8af0a",
+  "next_safe_action": "Finish bounded actual CLI/TLS rejected-destination/failure-receipt proof and full Main disabled/enabled startup in one owned synthetic Mongo window. Use only publisher files verified privately; keep literal-manifest and historical-production limits explicit. No final A/B or shared production action yet.",
+  "previous_status_checkpoint_sha": "e6c83f50cc5a6786beaf6a12bec2ec5dfaeeb8ad",
   "historical_frozen_B_sha": "0954a2e528eeb1d8e8fb09436219162bbad9ca7e",
   "intent_commit_B": null,
   "frozen_B_final_checks": {
@@ -292,7 +292,7 @@
       "acceptance": "Historical only. Final upstream2692 and fresh exact A/B qualification required; no green result substitutes for the security failure."
     }
   },
-  "release_coordination": "Supervisor8237599909 gives2692 priority after2688 handoff. Preserve upstream backend timeout40; never reapply historical35. Requalify fresh A/artifact/B on final base without mutating other branches or shared /app. No lease action by this chat.",
+  "release_coordination": "No observatory final A/B or merge/publication before required proof, final base and explicit window handoff. Preserve inherited timeout40 and all upstream financial scope;2695 carries its own reviewed B. No /app or lease action by this chat.",
   "production_writes_or_activation_by_this_chat": false,
   "runtime_worker_image": {
     "source_git_sha": "4d40c57172ebfe43fa430d2eef43d08e757f86ba",
@@ -305,7 +305,9 @@
     "owned_builder_stopped": true,
     "production_worker_active": false,
     "eligible_for_final_source_promotion": false,
-    "future_rebuild": "Rebuild and verify against the final source SHA after2692, even if worker module bytes remain identical"
+    "future_rebuild": "Rebuild and verify against the final source SHA after2692, even if worker module bytes remain identical",
+    "historical_pre_HTTPS_only": true,
+    "current_promotion_eligible": false
   },
   "synthetic_role_lifetime_proof": {
     "source_git_sha": "4d40c57172ebfe43fa430d2eef43d08e757f86ba",
@@ -384,7 +386,7 @@
     "invalidated_for_new_base": true
   },
   "current_HTTPS_service_revision": {
-    "supervisor_direction": "https://github.com/AMASI-SA/AMASI-SA/issues/2673#issuecomment-8242428677",
+    "supervisor_direction": "https://github.com/AMASI-SA/AMASI-SA/issues/2673#issuecomment-8243460154",
     "comparison_commit": "fa1bbd0345f071cfd029e35d7f701ac0b961d2b7",
     "base_sha": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
     "draft_PR": 2694,
@@ -403,7 +405,7 @@
     "actual_Mongo_authority": "Explicit literal idle-slot/claim-bucket reset;34 authority/recycling cases and original HTTPS takeover case passed co-local; final CI includes full reuse/regression coverage",
     "native_auth_and_CSRF": "31 synthetic actual JWT/session/middleware/router cases passed;111 with policy+identity; no Main/TLS proof from this subset",
     "worker_validation": "190 focused worker/collector/qualification cases passed with-Werror",
-    "frontend": "126 cases before narrow nullable-flag correction;50 targeted client/widget cases after correction",
+    "frontend": "126 tests in10 suites and complete build passed on exact5c CI",
     "remaining_core_smoke": "92 service/policy/native/session/runtime-route cases passed after root source fencing edits",
     "core_checkpoint": "5c4bf065ee84c4b9d7e9d7858a8f5bb6e935e558",
     "local_regression": "568pass/3embeddedMongo skips before final fix;58 targeted final regressions passed",
@@ -423,8 +425,8 @@
     "pending_CI_fixes": [],
     "private_web_runtime_compatibility": {
       "source_sha": "5c4bf065ee84c4b9d7e9d7858a8f5bb6e935e558",
-      "state": "Full Main install/import/startup held; trusted publisher SDK artifact or documented trusted dependency-layer reuse proof required",
-      "SDK_downloaded_or_installed": false,
+      "state": "Authenticated private publisher recipe received; selected files fully SHA256/CRC/metadata verified before installation; isolated full Main deployment-step simulation authorized and pending execution",
+      "SDK_downloaded_or_installed": true,
       "production_or_deployed_SDK_identity_established": false,
       "public_PyPI_advisory": "https://osv.dev/vulnerability/MAL-2026-2702",
       "public_advisory_proves_platform_or_production_exposure": false,
@@ -432,7 +434,24 @@
       "one_private_origin_question_prepared": true,
       "package_pin_omission_mirror_or_version_override": false,
       "environment_details_public": false,
-      "production_settings_changed": false
+      "production_settings_changed": false,
+      "native_operator_provenance_result": "Available runtime logs/frontend build output do not establish backend SDK origin or digest; unconfirmed",
+      "one_private_origin_question_sent": true,
+      "SENT_and_readback_verified": true,
+      "new_origin_reply_received": true,
+      "same_existing_support_thread": true,
+      "duplicate_support_request": false,
+      "reply_read_and_conditions_checked": true,
+      "selected_publisher_files_fully_verified": true,
+      "publisher_files_downloaded": true,
+      "SDK_installation_proved": false,
+      "full_Main_startup_proved": false,
+      "literal_requirements_installation_claim": false,
+      "deployment_recipe_simulation": true,
+      "historical_production_package_identity_proved": false,
+      "public_same_name_package_used": false,
+      "mixed_index_selection_used": false,
+      "tracked_project_requirements_or_pins_changed": false
     },
     "target_interpreter_independent_integration": {
       "source_sha": "5c4bf065ee84c4b9d7e9d7858a8f5bb6e935e558",
@@ -447,10 +466,47 @@
       "full_Main_boot_proved": false,
       "private_receipt_sha256": "f7c66c25b1a9c8a14f5d834c1bee73c21568e6247fbadbf82c577899c68a9c57",
       "own_runner_removed": true,
-      "remaining_UUID_databases": 0
+      "remaining_UUID_databases": 0,
+      "raw_Git_provenance_addendum_sha256": "182a66d7f0ebdd0479854ef1952929f5cefa35300a5cf6a4533ce53052815d6d",
+      "raw_Git_blob_records_independently_verified": 7818,
+      "raw_difference_count": 0,
+      "tests_rerun_for_provenance_review": false
     },
     "integration_delta_paths_from_comparison": 48,
-    "inherited_intent_exact_and_history_empty": true
+    "inherited_intent_exact_and_history_empty": true,
+    "worker_image_preparation": {
+      "source_sha": "5c4bf065ee84c4b9d7e9d7858a8f5bb6e935e558",
+      "state": "Corrected raw-Git image built and independently verified; ready only for isolated CLI proof",
+      "superseded_image_id": "sha256:1cd983cdace988f1d5918f10360f65988722d8634bf7fcda9c006e9f88ed7ad1",
+      "previous_image_evidence": "28 image files matched archive manifest; independent raw Git comparison rejected28 due CRLF conversion; all28 match after EOL normalization only",
+      "raw_canonical_claim_withdrawn": true,
+      "old_image_and_receipts_preserved": true,
+      "correction": "Build separate image from binary Git blobs, verify Git OIDs/bytes/modes and tar roundtrip, then independently read all28 image files against raw Git",
+      "source_modified": false,
+      "source_CI_rerun": false,
+      "global_Git_configuration_changed": false,
+      "limits_or_permissions_expanded": false,
+      "production_changed": false,
+      "image_id": "sha256:d7bf469580e55fe026dc4029c0139bdf498270bd15db0b7142411df0d6e52a11",
+      "raw_Git_paths_bytes_and_execution_modes_matched": 28,
+      "independent_actual_image_readback": true,
+      "source_mounts_during_Root_readback": 0,
+      "readback_network": "none",
+      "source_Git_modes": "100644; image removes write bits to0444; executable state unchanged",
+      "new_offline_browser_and_child_proofs": "passed; own validation containers removed",
+      "packages_transitives_and_browser_bytes_changed": false,
+      "own_builder_stopped": true
+    },
+    "actual_CLI_HTTPS_image_integration": {
+      "state": "Corrected immutable image cleared for actual CLI/TLS test; private execution underway or prepared; no accepted capture proved",
+      "requested": "Actual preview-serve/serve CLI processes over trusted TLS to two test apps/real Mongo; restart and one receipt on synthetic data",
+      "destination_limit": "Local synthetic store is rejected by unchanged public-address guard before browser launch; no supported CLI fixture seam",
+      "safe_scope": "Actual CLI/TLS/auth/claim plus natural destination rejection and failed-receipt/restart evidence only where possible",
+      "accepted_complete_synthetic_capture_proved": false,
+      "Main_boot_substitute": false,
+      "DNS_route_destination_or_certificate_bypass": false,
+      "production_connection": false
+    }
   },
   "platform_support_inquiry": {
     "state": "technical_reply_reviewed_privately; approved_development_direction8240232843",
@@ -467,7 +523,7 @@
     "production_capability_or_binding_proved_by_email_send": false
   },
   "current_monitor_readback": {
-    "observed_at_utc": "2026-12-31T02:46:24.214587+00:00",
+    "observed_at_utc": "2026-12-31T03:44:53.328965+00:00",
     "method": "read-only systemctl show",
     "accounting_monitors_active": 3,
     "original_process_ids_preserved": true,
@@ -477,7 +533,7 @@
     "worker_destination_handoff": "Reconfirm actual approved worker host/runtime after other operator transition; no active observatory worker or binding exists"
   },
   "latest_dependency_window": {
-    "observed_at_utc": "2026-12-30T23:59:41+00:00",
+    "observed_at_utc": "2026-12-31T03:48:56.831186+00:00",
     "PR": 2692,
     "source_A": "c3db67b1939a184a15f46f97b6ef35de9d3a137b",
     "intent_B": "34294eed805530bfb05244820fb753560d5edc6b",
@@ -492,9 +548,16 @@
     "PR_open_draft_unmerged": false,
     "observatory_current_B_exists": false,
     "final_base_still_pending": true,
-    "active_lease_owner": "Qoyod2692",
-    "state": "Qoyod2692 platform Finished reported; its actor still owns ACTIVE lease pending original verify/inactive and handoff",
-    "reference": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8242214180"
+    "active_lease_owner": null,
+    "state": "2692 production proof completed; financial work continues under its owner; inactive guard is not publication handoff",
+    "reference": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8242747959",
+    "original_2692_verify": "owner-reported original exit0/verified true/three probes and original status inactive",
+    "explicit_shared_window_handoff": false,
+    "upcoming_financial_PR": 2695,
+    "upcoming_financial_A": "bb9f5de64203896e9e51be8259f6d9f5a33a834e",
+    "upcoming_financial_B": "a81f7f903761092414c473402637d8787cd1d1cf",
+    "upcoming_financial_B_accepted_by_this_chat": false,
+    "upcoming_reference": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8243273865"
   },
   "future_base_preflight": {
     "kind": "private_index_transfer_preflight_only",
@@ -519,14 +582,26 @@
     "limitation": "Final landed production base and fresh exact candidate/B checks remain required. Pending2692 SecurityGate52861113477 success is evidence for2692 only"
   },
   "new_candidate_artifact": {
-    "source_git_sha": "4d40c57172ebfe43fa430d2eef43d08e757f86ba",
-    "source_base_git_sha": "d80b525496f3aa34f2ac17969e793df43538080e",
-    "readiness_run": 52857177054,
-    "artifact_id": 18286395698,
-    "zip_bytes": 517451,
-    "zip_sha256": "c2eece1fad26db2f72b32ce9ba12c49d0a2c573e2dc766f998e0a9c476e48f93",
-    "state": "emitted by CI; not promoted or downloaded here; no B freeze because final base will change",
-    "reviewed_B_Host20_24_rehearsal": "not_executed; conditional jobs skipped on source A"
+    "source_git_sha": "5c4bf065ee84c4b9d7e9d7858a8f5bb6e935e558",
+    "source_base_git_sha": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
+    "readiness_run": 52892408660,
+    "artifact_id": 18300675426,
+    "zip_bytes": 519693,
+    "zip_sha256": "c7be82260a1483bf80653e75e4d8d0b35898d6b24d282a58000f72b79e225112",
+    "json_bytes": 1821983,
+    "json_sha256": "36c2a91930be41f1e9632b6f9ca64b96de15ea7eaa17d4560dd1fabb056f6a00",
+    "archive_CRC_verified": true,
+    "state": "Read-only archive digest/CRC, all3692 source-manifest rows and6 critical hashes matched raw Git; final A acceptance held; no B freeze",
+    "schema_version": 2,
+    "protocol_version": 5,
+    "reviewed_B_Host20_24_rehearsal": "not executed; no current B exists",
+    "source_manifest_counts_matching_raw_Git": {
+      "backend_runtime_source": 1801,
+      "frontend_source": 1516,
+      "release_control_source": 375
+    },
+    "critical_hashes_matching_raw_Git": 6,
+    "original_candidate_loader_proved": false
   },
   "comparison_MZ2_failure": {
     "run": 52877988117,
@@ -562,8 +637,8 @@
   "current_full_source_workflows": {
     "source_sha": "5c4bf065ee84c4b9d7e9d7858a8f5bb6e935e558",
     "total": 39,
-    "success": 35,
-    "in_progress": 4,
+    "success": 39,
+    "in_progress": 0,
     "failure": 0,
     "special": {
       "observatory": 52892408754,
@@ -571,7 +646,11 @@
       "MZ2": 52892408612,
       "security": 52892408798
     },
-    "complete_acceptance": false
+    "complete_acceptance": false,
+    "first_attempt_only": true,
+    "all_API_head_shas_verified": true,
+    "raw_rollup_sha256": "c07099055473c1e2dc031fa0774f4556ae6f3008465aa84750eff5368c246f29",
+    "complete_CI": true
   },
   "private_test_resource_cleanup": {
     "financial_UUID_databases_absent": true,
@@ -579,7 +658,7 @@
     "financial_Mongo8_containers_removed": 2,
     "financial_SSH_tunnel_closed": true,
     "existing_services_touched": false,
-    "compatibility_Mongo7": "retained pending final owned proof/cleanup",
-    "new_HTTPS_worker_image": "exact-source isolated preparation in progress; no live worker, credential or collection"
+    "compatibility_Mongo7": "Retained solely for newly requested owned image/CLI synthetic proof; cleanup follows window release",
+    "new_HTTPS_worker_image": "Corrected raw-Git image built and read back; temporary builder and QA containers stopped/removed; no live identity or activation"
   }
 }
