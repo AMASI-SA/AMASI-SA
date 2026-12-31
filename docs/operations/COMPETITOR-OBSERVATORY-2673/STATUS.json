@@ -7,10 +7,10 @@
   "source_base_sha": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
   "status_branch": "codex/competitor-observatory-2673-ops",
   "status_branch_base_sha": "6b69ea5eaf2af9edce30b305a2a18424ebdaf1c7",
-  "observed_at_utc": "2026-12-31T11:05:27.805065+00:00",
+  "observed_at_utc": "2026-12-31T11:23:18.040486+00:00",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2694",
   "draft": true,
-  "state": "Explicit financial-to2694 role received and acknowledged; immutable candidate revalidation passed; original receiving guard/jobs/cycle proof pending before A/B.",
+  "state": "A66a qualified under8245062881 after reviewed original receiving proof; exact intent-onlyB094 frozen/pushed/readback; new B40 workflows running, no merge/Appsource/lease/publication.",
   "development_acceptance": {
     "reviewed_source_sha": "42cfebf7b83fbd47bb13cdd8ba64b9ebc3c72fc2",
     "original_delivery_sha": "bc299d8440cfa8abf76c985117eae89cd262942d",
@@ -108,21 +108,21 @@
     "handoff_acknowledgement": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8251861883"
   },
   "remaining": [
-    "Obtain and independently review original current /app guard/Git metadata plus current native financial task/cycle receiving evidence; preserve its explicit scope. Role is already allocated, no repeated order request.",
-    "If6f/66a remain exact, reverify expiry/digest/content of only18305461775 and adoptA under8245062881. Ifbase changes first, transfer exact reviewed delta, prove later changes preserved and requalify A/CI/artifact/runtime as affected.",
-    "Create intent-onlyB only after those conditions, run all originalB gates and actual clean-version Host/rehearsal; preserve Ops separately.",
-    "After explicit publication approval/window, use sole original v5 executor and require newer DeploymentSucceeded plus exact original three-probe verify.",
-    "Only then bind approved private owner/eight sources, start persistent roles at15/23Riyadh, perform first complete live round and verify photos/ranks/history/reports and page URL."
+    "Finish all actual first-attemptB workflows and independently review original logs/XML/artifacts, B-only Host20/24 clean-clone rehearsals and actual new dependency audit; no rerun/cancellation or A-success transfer.",
+    "Before shared work, refresh original guard/window/currenttasks/cycle/origin. Complete exact native governed rehearsal and all required B review; preserve unrelated App files.",
+    "After gates, normal merge preserving A/B, exact productionorigin tree, originalv5 prepare/prepublish, soleauthorizedpublish, newerDeploymentSucceeded, originalverify3 and inactive.",
+    "Return explicit financial role after matching guard closes and shared source/publication work ends.",
+    "After release verification, bind approved private owner/eight lists and persistent isolated roles, first complete real round, images/rank/history/reports/livepage verification."
   ],
   "merge": "authorized by owner, gated; not performed",
   "deployment": "authorized by owner, gated; not performed",
-  "release_guard": "isolated original adapter candidate validation only; no shared /app status, rehearsal, prepare, prepublish, verify or lease by this chat",
+  "release_guard": "Original receiving status actually executed/read via native operator and independently reviewed. No prepare/prepublish/verify, lease or shared source change by observatory. Refresh mandatory original gates before shared actions.",
   "production_changed": false,
   "continuity_ledger": "Issue1006 is at platform comment limit; current task issue2673, Draft2683 and this separate unmerged Ops status branch hold continuation. Ops commits must not be merged into source A2 or after B.",
-  "next_safe_action": "Review fresh original receiving proof, refetchorigin; then adopt unchanged66a/6f with exact18305461775 and create intent-onlyB. Push and run originalB/Host20_24 gates; no sourceApp or lease/publish before required gates.",
-  "previous_status_checkpoint_sha": "deb33ea48bb346fc6915cc78655aca14d294bfd4",
+  "next_safe_action": "Collect actual B40 workflow results and Host20/24 original proofs. Establish reliable current native execution path; refresh original gates before any shared/App action. No code edits after frozenB; failures requiring change need freshA/B.",
+  "previous_status_checkpoint_sha": "af1eafaa7c8088b7c6d4938a350b665182823a58",
   "historical_frozen_B_sha": "0954a2e528eeb1d8e8fb09436219162bbad9ca7e",
-  "intent_commit_B": null,
+  "intent_commit_B": "094d15a5acd10cc5f7c46eba69de98cec9ac1f2b",
   "frozen_B_final_checks": {
     "sha": "0954a2e528eeb1d8e8fb09436219162bbad9ca7e",
     "success": 66,
@@ -628,8 +628,8 @@
     "source_git_sha": "66a1f7993e9bfa8f98018420977fb2879ad24f3d",
     "source_base_git_sha": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
     "readiness_run": 52904853535,
-    "state": "Fresh immutable reviewPASS3692rawGit/6critical, ZIP/JSON/CRC/currentmetadata; role received. FinalA held only pending original fresh guard/conflicting-work/currentcycle receiving proof and origin.",
-    "final_A_accepted": false,
+    "state": "Adopted exact18305461775 after fresh APIexpiry/digest/content/native receiving review; byte-exact intent committed inB094; originalAmetadata/runtime attribution preserved.",
+    "final_A_accepted": true,
     "artifact_id": 18305461775,
     "zip_bytes": 519696,
     "zip_sha256": "7d90191611dbd65557b063432b329311ee3a16aad5def60633ac883cfd24a828",
@@ -1013,8 +1013,8 @@
     "conditions": {
       "all39_success": true,
       "explicit_financial_window_handoff": true,
-      "fresh_original_guard_and_conflicting_work_boundary": "Fresh native receipt requested from authorized existing operator; Root has not completed guard command. No A/B adoption yet.",
-      "final_base_confirmed": false
+      "fresh_original_guard_and_conflicting_work_boundary": "Reviewed actual original /app guard0/activefalse, production6f/clean, native idlecycle and scopedreviewjobs0; sequential snapshots, refresh before shared actions.",
+      "final_base_confirmed": true
     },
     "unchanged_base_only": {
       "base": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
@@ -1026,8 +1026,8 @@
     "additional_scope_review_required_if_conditions_met": false,
     "B_only_intent_and_all_original_B_Host_gates_required": true,
     "Ops_must_not_merge": true,
-    "final_A_adopted": false,
-    "B_created": false,
+    "final_A_adopted": true,
+    "B_created": true,
     "merge_or_publication_authorized_by_A_success_alone": false
   },
   "current_ci_original_seal": {
@@ -1127,7 +1127,72 @@
     "artifact_expired": false,
     "artifact_expires_at": "2027-01-02T04:57:56Z",
     "JSON_has_expiry": false,
-    "A_adopted": false,
-    "B_created": false
+    "A_adopted": true,
+    "B_created": true
+  },
+  "branch_head_sha": "094d15a5acd10cc5f7c46eba69de98cec9ac1f2b",
+  "current_source_A_qualification": {
+    "A": "66a1f7993e9bfa8f98018420977fb2879ad24f3d",
+    "base": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
+    "qualified_at_utc": "2026-12-31T11:16:23.557169+00:00",
+    "authorization": 8245062881,
+    "handoff": 8251764797,
+    "ack": 8251861883,
+    "all39_source_workflows_passed": true,
+    "original_native_guard_returncode": 0,
+    "original_native_guard_active": false,
+    "native_App_HEAD": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
+    "native_App_branch": "hotfix/prod-snap-meta-final",
+    "tracked_files_clean": true,
+    "native_guard_observed_at": "2026-12-31T11:10:16.346082+00:00",
+    "reader": "Authorized native operator at receiver request; original stdout/returncode independently reviewed by Root",
+    "native_cycle_status": "idle/complete",
+    "review_reference_jobs_active": 0,
+    "global_job_or_future_quiescence_claim": false,
+    "snapshots_atomic": false
+  },
+  "current_frozen_B": {
+    "sha": "094d15a5acd10cc5f7c46eba69de98cec9ac1f2b",
+    "sole_parent": "66a1f7993e9bfa8f98018420977fb2879ad24f3d",
+    "base": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
+    "tree": "9d94e016c3c7a88c3dc13d42651c1fb6574551a3",
+    "only_path": "release/release-intent-v5.json",
+    "intent_blob": "e84c050248daec9cf086287389c60e3e1956d537",
+    "intent_bytes": 1821983,
+    "intent_SHA256": "4850d9b3641224ffc0a6a2401e2ac2a8c1db35fd9b26a7adc93e881eaf53c21d",
+    "all_other_source_records_preserved": true,
+    "remote_head_readback_exact": true,
+    "remote_intent_bytes_equal_original_A_artifact": true,
+    "worktree_clean": true,
+    "qualification_record_SHA256": "7a0690e604f654a1d7db6b9fc9071cfad9931bcd12cf7d50c5aa859883159d57",
+    "freeze_after_B_squash_or_rebase_allowed": false,
+    "Main_run_attributed_to_B": false
+  },
+  "current_B_CI": {
+    "head": "094d15a5acd10cc5f7c46eba69de98cec9ac1f2b",
+    "state": "RUNNING; new actual B checks only; sourceA39 successes not substituted",
+    "actual_workflows": 40,
+    "initial_reported_snapshot": {
+      "success": 15,
+      "conditional_TikTok_skipped": 1,
+      "queued_or_running": 24,
+      "failure": 0
+    },
+    "runs": {
+      "observatory": 52955042527,
+      "readiness": 52955042236,
+      "security": 52955042768,
+      "CodeQL": 52955042619,
+      "MZ2module": 52955042270,
+      "MZ2native": 52955042354,
+      "OperationalWeb": 52955042631,
+      "Stock": 52955042187,
+      "TikTokConditional": 52955042772
+    },
+    "readiness_B_actual_clean_clone_jobs": {
+      "Host20.20.2": 163954814794,
+      "Host24.19.0": 163954814811
+    },
+    "current_B_complete": false
   }
 }
