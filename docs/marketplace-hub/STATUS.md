@@ -12,6 +12,42 @@ priority. We hold no release lease and do not access `/app` or another worker.
 
 ## Current PM follow-up — catalog preview and local Noon source recovery
 
+### PM8238499517: quantity-increase acceptance held; RED checkpoint
+
+The newer [PM review](https://github.com/AMASI-SA/AMASI-SA/pull/2680#issuecomment-8238499517)
+accepts the Noon handover preview at085541d55647fd963f4179f639dab4903818a002,
+but holds catalog quantity-increase acceptance. Earlier green evidence below
+does not cover the two newly reproduced evidence-loss cases.
+
+Fresh coordinator reproduction: **4 failed /exit1** in1.76 seconds in the new
+`backend/tests/test_marketplace_hub_catalog_evidence.py`, parameterized for Noon
+and Trendyol as the single policy beneficiary. A published quantity0 versus an
+independently observed Amazon snapshot1 permits additional1/create; deleting
+Amazon's context with no published manifest has the same unsafe result. The
+regressions require a held increase, retained content diffs and stable replay.
+This is an intentionally RED WIP checkpoint, not a completed fix. Runtime and
+all previous tests remain unchanged from085.
+
+Next authorized code action: collect every supplied existing listing before
+draft construction, reconcile both evidence sources, preserve original binding
+and BOM, and require explicit completeness proof. Unknown/conflicting evidence
+must hold affected increases while retaining content and independently proved
+resources. The independent reviewer also reproduced an unrequested existing
+listing being dropped; cover this same collector boundary. No new catalog
+features or re-delivery of the accepted Noon handover are needed.
+
+The PM separately reports a general frontend dependency audit failure on085
+(job163644920901); its shared owner retains that repair. Record and recheck it
+before a later unified release rather than treating Marketplace CI as an
+all-repository approval. A fresh fetch observes production origin6f37b4b3328ced92c1c1654beacb3f3694894d15;
+this task branch remains isolated on its reviewed b3a base.
+
+The owner has separately requested a private read-only inspection of published
+Trendyol products. No seller/account/product information enters GitHub. This
+inspection is independent of the synthetic regression work; no runtime,
+operational, financial, advertising, production or release action is authorized.
+Production changed: **no**.
+
 PM [8236853840](https://github.com/AMASI-SA/AMASI-SA/pull/2680#issuecomment-8236853840)
 accepted the prior isolated batch at
 `a47565ac0baa5364377db98be4cfd829ccc58c55` and closed its page-overlap,
