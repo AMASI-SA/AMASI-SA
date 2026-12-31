@@ -1,6 +1,27 @@
 # Qoyod prelookup recovery — operational handoff
 
-## CURRENT2692 platform finished; launch original deployed verify1 next
+## CURRENT2692 original verify1 RUNNING, platform finished, no financial writes
+
+Original verify1 was launched ONCE, detached without parent timeout, PID4804,
+started2026-12-31T02:48:29.837334UTC. Latest original state has no exit code,
+original stdout0 bytes and stderr empty; these mean RUNNING, not success. Exact
+M/A/RG/actor and platform finished/current e084961/runtime proof are unchanged.
+Do not launch another verify, publish, prepare or abort while this command runs.
+Check verify1-state.json and preserve complete original JSON/stderr. After
+exit0 require exact A/M/RG/3 probes and original statusinactive before paid sends.
+No new financial writes/receipts beyond prior10.
+
+The preflight archive still exists in native .release-preserved,370819B/28 files,
+SHA256b5e746db173c4c1c18b7da6ce202252667f1687f0cdddea23449281082f1989c.
+Normal Code Server Download returned an event with null path, but local Downloads
+contained no such file, so durable export is NOT claimed. The attempted local
+copy asserted absent source and stopped BEFORE any copy/doc/commit changes.
+Originals remain at QOYOD-2692-PUBLISH-brkrj81y. No download content was executed.
+Chrome internal Downloads page is unsupported by browser policy; do not try to
+access it by another mechanism. Task-file evidence may instead be exported via
+the normal permitted Code Server file UI after verification, without that page.
+
+## PRIOR2692 platform finished; launch original deployed verify1 next
 
 The platform UI recovered and now explicitly shows NEW Deployment finished,
 Dec31 05:04AM Riyadh (02:04UTC), event container e94b7faf-56a2-5e66-9289-a1d3ed7067fc.
