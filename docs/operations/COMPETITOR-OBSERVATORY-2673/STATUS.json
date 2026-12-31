@@ -7,10 +7,10 @@
   "source_base_sha": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
   "status_branch": "codex/competitor-observatory-2673-ops",
   "status_branch_base_sha": "6b69ea5eaf2af9edce30b305a2a18424ebdaf1c7",
-  "observed_at_utc": "2026-12-31T05:09:04.865602+00:00",
+  "observed_at_utc": "2026-12-31T05:18:51.457088+00:00",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2694",
   "draft": true,
-  "state": "Reviewed requirements mirror synchronized in independent commit; fresh66a CI running; actual Main9792 fresh recipe passed with exact application/dependency bridge; no final A/B",
+  "state": "Supervisor accepts source and actual9792 runtime bridge; nextA conditionally authorized after39/39 and explicit financial handoff; current38/39; no finalA/B",
   "development_acceptance": {
     "reviewed_source_sha": "42cfebf7b83fbd47bb13cdd8ba64b9ebc3c72fc2",
     "original_delivery_sha": "bc299d8440cfa8abf76c985117eae89cd262942d",
@@ -39,7 +39,7 @@
     "intent_changed": false,
     "intent_history_empty": true,
     "resolve_candidate_source_base": "passed",
-    "independent_review": "66a sole control-lock change and139-line equal8a blobs/modes verified;9792 full fresh Main proof independently reviewed;66a CI pending",
+    "independent_review": "Accepted by supervisor8245062881: mirror-only66a and exact application/dependency bridge from actual9792; no reattributed Main or repeatedCLI.",
     "source_worktree_clean": true,
     "classification": "49-path comparison preserved;50-path subsequent integration; two approved manifest data fixes",
     "comparison_sha": "fa1bbd0345f071cfd029e35d7f701ac0b961d2b7",
@@ -100,7 +100,7 @@
   },
   "coordination": {
     "next_release_turn": "Financial owners retain their active operational window; observatory waits for explicit handoff and final base",
-    "shared_window_reference": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8242747959",
+    "shared_window_reference": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8245055362",
     "active_other_lease": "Owner reports2692 original guard inactive; this chat has no shared-window handoff and has run no shared guard",
     "source_extension_decision_requested": "https://github.com/AMASI-SA/AMASI-SA/issues/2673#issuecomment-8233698550",
     "gui_access": "new local browser and native kernels fail asset initialization; no supported Emergent SSH/API path established",
@@ -119,8 +119,8 @@
   "release_guard": "isolated original adapter candidate validation only; no shared /app status, rehearsal, prepare, prepublish, verify or lease by this chat",
   "production_changed": false,
   "continuity_ledger": "Issue1006 is at platform comment limit; current task issue2673, Draft2683 and this separate unmerged Ops status branch hold continuation. Ops commits must not be merged into source A2 or after B.",
-  "next_safe_action": "Complete all fresh66a workflows, verify original adapter Git/noGit suite and new Readiness source/base artifact. Keep actual Main proof on9792 plus exact bridge, preserve old failures and CLI partial bounds. Re-fetch Main and confirm financial handoff before qualifying A/B.",
-  "previous_status_checkpoint_sha": "12e41c9af28c67d1da86fcb3934ae78fc6d0422e",
+  "next_safe_action": "Seal original OperationalBalance and all39 CI. Follow explicit2694/2695 ordering/handoff; refetchMain. If unchanged6f/66a, reverify only18305461775 and adoptA after conditions. If base changes first, transfer exact reviewed delta and requalify. No automatic lease or Ops merge.",
+  "previous_status_checkpoint_sha": "daa82a024b3c59bf8bc3a10a221b0a166e12e185",
   "historical_frozen_B_sha": "0954a2e528eeb1d8e8fb09436219162bbad9ca7e",
   "intent_commit_B": null,
   "frozen_B_final_checks": {
@@ -254,7 +254,7 @@
       "acceptance": "Historical only. Final upstream2692 and fresh exact A/B qualification required; no green result substitutes for the security failure."
     }
   },
-  "release_coordination": "No observatory final A/B or merge/publication before required proof, final base and explicit window handoff. Preserve inherited timeout40 and all upstream financial scope;2695 carries its own reviewed B. No /app or lease action by this chat.",
+  "release_coordination": "Supervisor8245062881 accepts source/runtime bridge and conditionally authorizes nextA only after39/39, explicit financial handoff, fresh original guard/conflict boundary and updated origin.2694/2695 order unresolved. No /app, B, merge or publication by this chat.",
   "production_writes_or_activation_by_this_chat": false,
   "runtime_worker_image": {
     "source_git_sha": "4d40c57172ebfe43fa430d2eef43d08e757f86ba",
@@ -622,7 +622,7 @@
     "source_git_sha": "66a1f7993e9bfa8f98018420977fb2879ad24f3d",
     "source_base_git_sha": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
     "readiness_run": 52904853535,
-    "state": "Fresh66a source/base candidate saved and independently verified; finalA/B adoption still held",
+    "state": "Source/base-linked candidate independently reviewed and conditionally designated by supervisor8245062881 for unchanged6f/66a only; finalA held pending all39, handoff and fresh validity/content.",
     "final_A_accepted": false,
     "artifact_id": 18305461775,
     "zip_bytes": 519696,
@@ -667,8 +667,8 @@
   "current_full_source_workflows": {
     "source_sha": "66a1f7993e9bfa8f98018420977fb2879ad24f3d",
     "total": 39,
-    "success": 36,
-    "in_progress": 3,
+    "success": 38,
+    "in_progress": 1,
     "failure": 0,
     "special": {
       "MZ2 Accounting Module": 52904853554,
@@ -679,7 +679,8 @@
     },
     "complete_CI": false,
     "complete_acceptance": false,
-    "older_head_results_reused": false
+    "older_head_results_reused": false,
+    "cancelled": 0
   },
   "private_test_resource_cleanup": {
     "financial_UUID_databases_absent": true,
@@ -977,5 +978,30 @@
     },
     "cancelled": "Existing workflow concurrency after approved new source push; no manual cancellation by this task",
     "old_candidate_qualification": false
+  },
+  "supervisor_conditional_A_authorization": {
+    "reference": "https://github.com/AMASI-SA/AMASI-SA/issues/2673#issuecomment-8245062881",
+    "source_and_runtime_bridge_accepted": true,
+    "actual_Main_executed_source": "9792d09bc4656416f11b10f46a3c5dd36127f836",
+    "worker_CLI_scope": "PARTIAL retained; not repeated",
+    "conditions": {
+      "all39_success": false,
+      "explicit_financial_window_handoff": false,
+      "fresh_original_guard_and_conflicting_work_boundary": "not checked by this chat; no shared action",
+      "final_base_confirmed": false
+    },
+    "unchanged_base_only": {
+      "base": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
+      "source_A": "66a1f7993e9bfa8f98018420977fb2879ad24f3d",
+      "candidate_artifact": 18305461775,
+      "candidate_requires_fresh_expiry_digest_content_review": true
+    },
+    "if_base_changes": "Transfer only exact reviewed observatory delta to actualMain, prove later changes preserved and repeat A/CI/artifact/runtime qualification as affected; conflicts or functional changes require review beforeB.",
+    "additional_scope_review_required_if_conditions_met": false,
+    "B_only_intent_and_all_original_B_Host_gates_required": true,
+    "Ops_must_not_merge": true,
+    "final_A_adopted": false,
+    "B_created": false,
+    "merge_or_publication_authorized_by_A_success_alone": false
   }
 }
