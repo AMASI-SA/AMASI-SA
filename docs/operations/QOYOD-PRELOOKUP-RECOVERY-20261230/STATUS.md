@@ -1,5 +1,41 @@
 # Qoyod prelookup recovery — operational handoff
 
+## CURRENT2696 isolated source candidate; temporary operating window returned
+
+Finance explicitly returned the temporary operating window in2563comment8246692451:
+no2695approval/merge/App source/lease/prepare/publish or running rehearsal. Its
+original guard06:37:19UTC inactive; App6f37 on production/trackedclean. Root must
+establish current guard/jobs/scheduler before new business work. No completed2692
+verification is repeated. Native automatic-cycle GET subsequently reports idle,
+phasecomplete,finished06:19:04.096UTC,next08:19:04.096UTC. Its sent1 is NOT Root
+credit. Root has submitted no additional financial job during this checkpoint.
+
+Draft2696 source66a75de7408fed22cdf1006c43386194d3772a63 is pushed on dedicated
+codex/qoyod-prepaid-initial-refresh-20261231 from Main6f37. Four files only:
+prepaid_send.py, its settlement tests, QoyodUnsentOrders.jsx and page tests.
+Individual paid-only recovery now requires one terminal owner-bound first Salla
+GET refusal, matching audit detail/times, no existing lock or other active/unknown
+job, then current paid/accounting facts and a new-lock gate. Exact paired receipt
+and same-hold CAS precede resolution. Raw generic Salla codes are not made global
+retryable refusals. Existing needs_review/unknown/reference jobs stay held.
+
+Initial backend reproduction:2failed/21passed before runtime change. Expanded
+current local suites:165passed plus91subtests; Frontend3suites/67passed under
+Node24.19.0. Windows CRA default mixed-path test discovery found no tests; only
+the explicit source-glob run is a passing result. CI/configuration unchanged.
+Private INITIAL-REFRESH-LOCAL-VERIFICATION-20261231.json preserves limitations.
+CI is newly queued; no governed A/B intent or native rehearsal or publication
+approval exists. The actual9 candidates' first-attempt audit qualification is
+UNVERIFIED; no claim that all9 can be sent. Source is isolated, not deployed.
+
+Original invoice-review GETs adjudicate the8 sampled native/report contradictions
+as recorded0.01 remaining on SAR invoices. Seven Salla totals match recorded paid
+amounts; one additionally differs materially from the current Salla total. Exact
+safe values/times remain private in NATIVE-INVOICE-MIRROR-8-CONFLICTS-20261231.json.
+No top-up, amount edit, state override or extra confirmed-count credit. Potential
+floating tolerance behavior is separate RCA, absent from2696. Distinct current
+native paired receipts41 =17Root NEW +24existing; production code remains2692.
+
 ## CURRENT broader paid-method coverage:41 positive pairs;9 unattempted initial-refresh failures
 
 Original Production GETs at06:26–06:30UTC read both complete, untruncated
