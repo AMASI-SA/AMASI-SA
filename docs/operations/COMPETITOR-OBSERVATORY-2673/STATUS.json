@@ -7,10 +7,10 @@
   "source_base_sha": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
   "status_branch": "codex/competitor-observatory-2673-ops",
   "status_branch_base_sha": "6b69ea5eaf2af9edce30b305a2a18424ebdaf1c7",
-  "observed_at_utc": "2026-12-31T13:42:44.389252+00:00",
+  "observed_at_utc": "2026-12-31T14:12:28.888476+00:00",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2694",
   "draft": false,
-  "state": "Production release accepted: one actual publication, specific platform Finished gate accepted, second original verify exit0/verifiedtrue/checks3, exact identity/source/critical/frontend requests, original inactive status and independent byte review. Shared release work complete; explicit financial role return is immediate next action. Observatory operation not yet active.",
+  "state": "Release fully verified and shared role explicitly returned. Native private configuration approved, user confirmed bounded worker grant at action time, native enrollment active and real HTTPS capabilities probe passed. Persistent preview role up with reviewed sandbox/restart policy; one source registered after live sort/image proof. Remaining source rendering/order proof under diagnosis; no collection or completed real round claimed.",
   "development_acceptance": {
     "reviewed_source_sha": "42cfebf7b83fbd47bb13cdd8ba64b9ebc3c72fc2",
     "original_delivery_sha": "bc299d8440cfa8abf76c985117eae89cd262942d",
@@ -100,7 +100,7 @@
     "existing_monitors": "no start/stop/configuration actions taken against existing monitors"
   },
   "coordination": {
-    "next_release_turn": "Financial coordinator resumes after explicit Root handoff; coordinator determines subsequent requested reader ordering.",
+    "next_release_turn": "Managed by the financial coordinator after explicit Root return.",
     "shared_window_reference": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8251764797",
     "active_other_lease": "Root original /app guard11:42:36UTC inactive; prod6f/clean/freshfetch6f. Sequential scoped reads, not a future/global lock.",
     "source_extension_decision_requested": "https://github.com/AMASI-SA/AMASI-SA/issues/2673#issuecomment-8233698550",
@@ -124,14 +124,15 @@
       "scope": "Nativeownerautomaticcycleandreview_referencejobs only; sequentialboundedreads,notglobal/futurequiescence.",
       "existing_work_stopped_or_modified": false
     },
-    "current_owner": "Root verification complete; explicit role return to financial coordinator in #2563 is immediate next action.",
-    "shared_release_work_complete": true
+    "current_owner": "Root returned shared release role in2563#8255619311. Subsequent role owner and order are managed by the coordinator in2563; Root performs only isolated observatory operation.",
+    "shared_release_work_complete": true,
+    "shared_role_return": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8255619311",
+    "root_shared_role_ended": true
   },
   "remaining": [
-    "Post explicit completed-release and financial-role return in #2563 now.",
-    "Native intended-owner private eight-source policy, private approval and scoped worker enrollment with required access confirmation.",
-    "Start independently supervised persistent preview and collection roles, register exactly eight approved source definitions, allow one current due scheduled first round.",
-    "Verify actual eight complete captures/end-of-list/sort/images/ranks/baseline history and report downloads; return verified live page."
+    "Resolve remaining approved source preview rendering/order proof without weakening qualification; register exactly all eight sources through native owner workflow.",
+    "Start persistent collection role and observe one current due scheduled round, avoiding duplicate manual runs.",
+    "Verify all eight complete/end-of-list/sorted captures, real images, independent rankings, baseline history, and report downloads; return verified live page."
   ],
   "merge": {
     "performed": true,
@@ -162,8 +163,8 @@
   },
   "production_changed": true,
   "continuity_ledger": "Issue1006 is at platform comment limit; current task issue2673, Draft2683 and this separate unmerged Ops status branch hold continuation. Ops commits must not be merged into source A2 or after B.",
-  "next_safe_action": "Explicit financial role return now; after that continue only the isolated observatory owner policy/worker workflow. No further shared source, lease or publication work in this role.",
-  "previous_status_checkpoint_sha": "66ed9e278f0aa45a5ce25fee70d3466e2b8c94c9",
+  "next_safe_action": "Read the already running isolated image-rendering diagnostic; continue approved source qualification independently where possible. Any result must be qualified through official native preview/collection, not a diagnostic fallback.",
+  "previous_status_checkpoint_sha": "aa4192ebea9bbc80e775317419e9987797ba4e14",
   "historical_frozen_B_sha": "0954a2e528eeb1d8e8fb09436219162bbad9ca7e",
   "intent_commit_B": "094d15a5acd10cc5f7c46eba69de98cec9ac1f2b",
   "frozen_B_final_checks": {
@@ -1544,5 +1545,37 @@
       "shell_cache_and_retirement_workers_verified": true
     },
     "new_automatic_retry": false
+  },
+  "current_native_worker_activation": {
+    "native_private_policy_approved": true,
+    "approved_lists": 8,
+    "action_time_user_confirmation_received": true,
+    "dedicated_native_enrollment_active": true,
+    "credential_generated_once_on_worker_host": true,
+    "raw_credential_exported": false,
+    "actual_HTTPS_authenticated_capabilities": [
+      "observatory.collection",
+      "observatory.preview",
+      "observatory.probe"
+    ],
+    "current_policy_binding_matches": true,
+    "preview_role_started": true,
+    "preview_role_persistent_restart": "unless-stopped",
+    "reviewed_image_and_sandbox_and_three_readonly_files_verified": true,
+    "collection_role_started": false,
+    "registered_sources": 1,
+    "first_source_live_sort_proof": true,
+    "first_source_five_sample_images_loaded": true,
+    "first_complete_real_round_proved": false,
+    "other_existing_monitors_modified": false
+  },
+  "current_source_rendering_diagnostic": {
+    "native_remaining_preview_failed": true,
+    "persistent_preview_container_healthy_restart_count": 0,
+    "separate_provider_readonly_probe": "HTTP200 andbestSell proof, but displayed order remained default and no qualified product ledger was accepted. Facts preserved privately.",
+    "reason": "display_order_unverified",
+    "diagnostic_results_submitted_or_credited": false,
+    "second_readonly_variant": "Images enabled only in memory, no actual config or source code change, no app/API/DB/credential mounts; awaiting same diagnostic process.",
+    "shared_source_guard_or_publication_changed": false
   }
 }
