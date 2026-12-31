@@ -1,6 +1,32 @@
 # Qoyod prelookup recovery — operational handoff
 
-## CURRENT2692 App atM; original build refused old bytecode; no lease/publish
+## CURRENT2692 own PREPARED lease ACTIVE; publish next; no financial writes
+
+Original configured App build attempt2 PASSED exit0 at01:07:24.530761UTC after
+preserving the two old untracked bytecode files outside Backend, unchanged by
+hash. Original build log SHA256e9040eac6dec60957de841f3ee24f71f380bb7bd7ce4b27432c0cb0ca54aa0f8.
+No source/guard/intent change; tracked clean; before/after status inactive.
+
+Original prepare now PASSED exit0 at01:24:57.923766UTC. Own active lease actor
+qoyod-prepaid-2692-root, deployment6f37b4b3328ced92c1c1654beacb3f3694894d15,
+sourcec3db67b1939a184a15f46f97b6ef35de9d3a137b,
+release rg5-0022186892a7d15d0baca2435a7dd618a4e36b09bfa07380d27d02ae6e460ed6,
+prepared_at2026-12-31T01:24:56.514881UTC, protocol5. Do not clear or reuse it.
+Native audit remains /app/.release-preserved/QOYOD-2692-PUBLISH-brkrj81y.
+prepare1.original.json/stderr and prepare1-state.json contain the exact original
+output/exit. Generic original-action helper is privately durable outside App:
+native_2692_guard_action.py SHA2568d4e3452ab4d565beaac228281095ca7fc9ae04d0a71117bd0bf71e190261330.
+It supplies no timeout and never overwrites an action's original files.
+
+Next: original prepublish with unique label, inspect exact successful result,
+then immediately perform the already-approved UI publish; re-run prepublish
+with another label immediately before final confirmation if a dialog intervenes.
+No UI publish has yet been clicked. Once newer Deployment finished and success
+log are observed, run the original verify once (three internal probes), without
+parent timeout; preserve every attempt separately. Paid sending waits for its
+exact success and original statusinactive. Owner's exact2692 approval persists.
+
+## PRIOR App atM; original first build refused old bytecode
 
 Approved M6f37b4b3328ced92c1c1654beacb3f3694894d15 is now materialized by
 fast-forward in /app. The initial CUA connection timed out before sending any
