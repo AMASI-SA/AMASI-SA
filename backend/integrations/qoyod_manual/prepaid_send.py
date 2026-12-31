@@ -46,13 +46,14 @@ async def _confirmed_receipt(db, number, actor, result):
             "prepaid_receipt_unconfirmed", "يلزم مطابقة قفل الفاتورة والسداد قبل أي إعادة إرسال")
 
 
-async def _resolve_same_amount_hold(db, hold, actor, result):
-    if not hold or hold.get("code") != "qoyod_preflight_total_mismatch":
+async def _resolve_same_prewrite_hold(db, hold, actor, result, *, initial_refresh=False):
+    if not hold or (hold.get("code") != "qoyod_preflight_total_mismatch" and not initial_refresh):
         return
     # A concurrent hold or changed retry evidence must retain its own history.
     await db.qoyod_manual_auto_quarantines.update_one(_same_hold(hold), {"$set": {
         "status": "resolved", "resolved_by": actor,
-        "resolved_at": datetime.now(timezone.utc), "resolution": "verified_prepaid_amount_retry",
+        "resolved_at": datetime.now(timezone.utc), "resolution": (
+            "verified_prepaid_initial_refresh_retry" if initial_refresh else "verified_prepaid_amount_retry"),
         "resolved_invoice_id": result["invoice_id"], "resolved_payment_id": result["payment_id"],
     }})
 
@@ -60,7 +61,7 @@ async def _resolve_same_amount_hold(db, hold, actor, result):
 def _same_hold(hold):
     fields = ("user_id", "order_number", "status", "code", "run_id", "last_seen_at",
               "attempt_count", "detail", "manual_retry_attempt_count", "last_manual_retry_at",
-              "last_manual_retry_error", "resolved_at", *PRELOOKUP_ID_FIELDS)
+              "last_manual_retry_error", "resolved_at", "first_seen_at", *PRELOOKUP_ID_FIELDS)
     return {"_id": hold["_id"], **{key: {"$eq": hold.get(key)} for key in fields}}
 
 
@@ -88,6 +89,78 @@ def _read_only_refusal(lock, error):
         return False
 
 
+async def _initial_refresh_recovery(db, row, hold):
+    """Admit one audited first Salla GET refusal; never reopen an unknown job."""
+    number = row["order_number"]
+    try:
+        run = hold.get("run_id")
+        detail = hold.get("detail") or {}
+        if not (hold.get("_id") == f"main:{number}" and hold.get("user_id") == "main"
+                and hold.get("order_number") == number and hold.get("status") == "open"
+                and hold.get("code") == "salla_status_refresh_failed"
+                and not hold.get("resolved_at")
+                and not any(hold.get(key) for key in PRELOOKUP_ID_FIELDS)
+                and not hold.get("manual_retry_attempt_count") and not hold.get("last_manual_retry_at")
+                and not hold.get("last_manual_retry_error")
+                and isinstance(run, str) and run.startswith("qoyod-auto-")
+                and type(hold.get("attempt_count")) is int and hold["attempt_count"] == 1
+                and isinstance(detail, dict) and detail.get("order_number") == number
+                and detail.get("stage") == "fetch_order_details"
+                and _utc(hold.get("first_seen_at")) == _utc(hold.get("last_seen_at"))):
+            raise ReviewRequired()
+        audit = await db.qoyod_manual_auto_runs.find_one({"run_id": run}) or {}
+        dispositions = audit.get("results")
+        if not (isinstance(dispositions, list) and all(isinstance(r, dict) for r in dispositions)
+                and isinstance(audit.get("order_numbers"), list)
+                and isinstance(audit.get("candidate_snapshot"), dict)):
+            raise ReviewRequired()
+        rows = [r for r in dispositions if r.get("order_number") == number]
+        if not (audit.get("actor") == "auto-plan-b" and audit.get("status") == "succeeded"
+                and (audit.get("candidate_snapshot") or {}).get("orders_user_id") == row["orders_user_id"]
+                and not audit.get("active_order_number")
+                and (audit.get("order_numbers") or []).count(number) == 1
+                and len(rows) == 1 and rows[0].get("outcome") == "retry_later"
+                and rows[0].get("code") == "salla_status_refresh_failed"
+                and rows[0].get("detail") == detail
+                and not any(rows[0].get(key) for key in PRELOOKUP_ID_FIELDS)
+                and _utc(audit.get("started_at")) <= _utc(hold["last_seen_at"])
+                <= _utc(audit.get("finished_at")) <= datetime.now(timezone.utc)):
+            raise ReviewRequired()
+        if await db.qoyod_manual_send_locks.find_one(
+                {"user_id": "main", "order_number": number}, {"_id": 1}):
+            raise ReviewRequired()
+        if await db.qoyod_manual_send_jobs.find_one(
+                {"user_id": "main", "order_number": number, "_id": {"$ne": row.get("_id")},
+                 "status": {"$in": ["queued", "running", "reference_queued", "needs_review"]}}, {"_id": 1}):
+            raise ReviewRequired()
+    except ReviewRequired as exc:
+        raise ManualSendRefused("prepaid_existing_hold_blocked",
+            "لم يثبت توقف المحاولة الأولى قبل الكتابة؛ يلزم فحص سجلها") from exc
+    return True
+
+
+async def inspect_initial_refresh(db, *, user, order_number):
+    """Owner-only metadata preview. Execution must independently recheck it."""
+    from fastapi import HTTPException
+    from security_sensitive_routes import require_qoyod_security_owner
+
+    owner = await require_qoyod_security_owner(db, user)
+    number = str(order_number).strip()
+    if not number or len(number) > 80 or not number.isascii() or not number.isdigit():
+        raise HTTPException(422, "invalid_order_number")
+    result = {"ok": True, "read_only": True, "order_number": number,
+              "eligible": False, "code": "prepaid_existing_hold_blocked"}
+    hold = await db.qoyod_manual_auto_quarantines.find_one({
+        "_id": f"main:{number}", "user_id": "main", "order_number": number, "status": "open"})
+    if hold is None:
+        return result
+    try:
+        await _initial_refresh_recovery(db, {"order_number": number, "orders_user_id": owner["id"]}, hold)
+    except ManualSendRefused:
+        return result
+    return {**result, "eligible": True, "code": "initial_refresh_retry_proven"}
+
+
 async def send_settled_prepaid(db, row, actor, *, prewrite_codes):
     from . import auto_send
     from .canary_batch import SAFE_ALREADY_SENT_CODES
@@ -97,12 +170,15 @@ async def send_settled_prepaid(db, row, actor, *, prewrite_codes):
     hold = await db.qoyod_manual_auto_quarantines.find_one({
         "_id": f"main:{number}", "user_id": "main", "order_number": number,
         "status": "open"})
-    if hold and (hold.get("code") not in prewrite_codes or hold.get("resolved_at")
+    initial_refresh = bool(hold and hold.get("code") == "salla_status_refresh_failed")
+    if hold and ((hold.get("code") not in prewrite_codes and not initial_refresh) or hold.get("resolved_at")
                  or any(hold.get(key) for key in PRELOOKUP_ID_FIELDS)
                  or hold.get("manual_retry_attempt_count") or hold.get("last_manual_retry_at")
                  or hold.get("last_manual_retry_error")):
         raise ManualSendRefused(
             "prepaid_existing_hold_blocked", "الطلب محجوز؛ يلزم إثبات المحاولة السابقة قبل إعادة الإرسال")
+    if initial_refresh:
+        await _initial_refresh_recovery(db, row, hold)
 
     facts = await _current_settled_facts(db, owner, number)
     try:
@@ -147,7 +223,7 @@ async def send_settled_prepaid(db, row, actor, *, prewrite_codes):
             db, user_id="main", orders_user_id=owner, order_number=number, actor=actor,
             prepaid_only=True, allow_missing_salla_order_date=True,
             allow_historical_positive_total=True, recovery_expected_total=str(sar),
-            reviewed_salla_snapshot=snapshot)
+            reviewed_salla_snapshot=snapshot, **({"require_new_lock": True} if initial_refresh else {}))
     except ManualSendRefused as exc:
         if exc.code in SAFE_ALREADY_SENT_CODES:
             raise ManualSendRefused(
@@ -160,5 +236,5 @@ async def send_settled_prepaid(db, row, actor, *, prewrite_codes):
                     "prepaid_outcome_unconfirmed", "يلزم فحص نتيجة المحاولة قبل إعادة إرسال الطلب") from exc
         raise
     await _confirmed_receipt(db, number, actor, result)
-    await _resolve_same_amount_hold(db, hold, actor, result)
+    await _resolve_same_prewrite_hold(db, hold, actor, result, initial_refresh=initial_refresh)
     return result

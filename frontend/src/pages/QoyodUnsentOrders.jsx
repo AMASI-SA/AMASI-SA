@@ -14,6 +14,7 @@ import {
 const QOYOD_BASE = "/integrations/qoyod";
 const PAYMENT_RECHECK_CHUNK_SIZE = 10;
 const AMOUNT_FAILURE = "qoyod_preflight_total_mismatch";
+const INITIAL_REFRESH_FAILURE = "salla_status_refresh_failed";
 const knownPrepaidMethod = (order) => /^(mada|credit_card|bank|bank_transfer|tamara_installment|tabby_installment|stc_pay|apple_pay|emkan_installment|paypal)$/.test(String(order.payment_method || "").trim().toLowerCase());
 
 const STATUS_STYLE = {
@@ -108,7 +109,7 @@ export default function QoyodUnsentOrders() {
     (o.status === "لم يُرسل" && !o.retry_allowed && o.failure_code !== AMOUNT_FAILURE && knownPrepaidMethod(o)));
   const prepaidAmountRetryOrders = prepaidOnly ? (data?.orders || []).filter((order) =>
     ["لم يُرسل", "فشل"].includes(order.status)
-    && order.failure_code === AMOUNT_FAILURE && order.retry_allowed === true
+    && [AMOUNT_FAILURE, INITIAL_REFRESH_FAILURE].includes(order.failure_code) && order.retry_allowed === true
     && knownPrepaidMethod(order) && /^\d+$/.test(String(order.order_number || ""))
     && !/^\s*POST(?:\s|\/)/i.test(String(order.provider_failure?.endpoint || ""))) : [];
   // Keep an explicitly attempted row's result visible after the refreshed
@@ -315,13 +316,26 @@ export default function QoyodUnsentOrders() {
     }
   };
 
-  const sendOrder = async (orderNumber, { retry = false } = {}) => {
+  const sendOrder = async (orderNumber, { retry = false, initialRefresh = false } = {}) => {
     const controller = beginSendFlow();
     if (!controller) return;
     setRetryingOrder(orderNumber);
     setRetryNotice(null);
     setError(null);
     try {
+      if (initialRefresh) {
+        const { data: proof } = await api.get(
+          `${QOYOD_BASE}/manual/prepaid-initial-refresh/${encodeURIComponent(orderNumber)}`,
+          { signal: controller.signal },
+        );
+        if (controller.signal.aborted) return;
+        if (!prepaidOnly || proof?.ok !== true || proof.read_only !== true
+            || proof.eligible !== true || String(proof.order_number) !== String(orderNumber)) {
+          const detail = { code: "prepaid_existing_hold_blocked",
+            message: "يلزم التحقق من سجل المحاولة السابقة قبل جدولة الإرسال" };
+          throw Object.assign(new Error(detail.message), { response: { data: { detail } } });
+        }
+      }
       const result = await sendQoyodManualJob(orderNumber, {
         prepaidOnly, retry, signal: controller.signal, onProgress: showSendProgress,
       });
@@ -559,7 +573,7 @@ export default function QoyodUnsentOrders() {
       {prepaidAmountDisplayedOrders.length > 0 && <section
         className="rounded-xl border border-amber-300 bg-amber-50 p-4 space-y-3"
         data-testid="qoyod-prepaid-amount-retries">
-        <h2 className="font-bold text-amber-950">إعادة فحص طلبات فرق المبلغ ({prepaidAmountDisplayedOrders.length})</h2>
+        <h2 className="font-bold text-amber-950">إعادة فحص الطلبات المتوقفة قبل الإرسال ({prepaidAmountDisplayedOrders.length})</h2>
         <p className="text-sm text-amber-900">
           تتطلب هذه الطلبات إجراءً منفصلًا لكل طلب. يعيد الخادم فحص المبلغ والسداد الكامل من سلة قبل الإرسال إلى قيود.
           لا تدخل هذه الطلبات في الإرسال الجماعي.
@@ -573,7 +587,8 @@ export default function QoyodUnsentOrders() {
             <button type="button" onClick={() => {
               if (sendFlowRef.current || result) return;
               prepaidAmountAttemptsRef.current.set(number, order);
-              sendOrder(order.order_number, { retry: true });
+              sendOrder(order.order_number, { retry: true,
+                initialRefresh: order.failure_code === INITIAL_REFRESH_FAILURE });
             }}
               disabled={sendFlowBusy || Boolean(result)}
               data-testid={`qoyod-prepaid-retry-${number}`}
