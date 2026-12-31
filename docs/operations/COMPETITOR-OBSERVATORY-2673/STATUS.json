@@ -3,14 +3,14 @@
   "scope": "Competitor observatory phases 1 and 2: separately authorized v5 release and eight-source activation",
   "repository": "AMASI-SA/AMASI-SA",
   "branch": "codex/competitor-observatory-2673-https-service",
-  "source_sha": "d1def39db9c058ad47ebf386cd01cb6066edadbc",
+  "source_sha": "5c4bf065ee84c4b9d7e9d7858a8f5bb6e935e558",
   "source_base_sha": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
   "status_branch": "codex/competitor-observatory-2673-ops",
   "status_branch_base_sha": "6b69ea5eaf2af9edce30b305a2a18424ebdaf1c7",
-  "observed_at_utc": "2026-12-31T02:53:59.841245+00:00",
+  "observed_at_utc": "2026-12-31T03:25:57.770367+00:00",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2694",
   "draft": true,
-  "state": "HTTPS_core_pushed; CI583backend_pass2fail_UI126pass_buildpass; fixing_remaining_failures_not_final_A",
+  "state": "HTTPS_integration_CI588_backend126_UI_pass; target_interpreter588_pass; full_Main_boot_held_for_trusted_SDK_provenance",
   "development_acceptance": {
     "reviewed_source_sha": "42cfebf7b83fbd47bb13cdd8ba64b9ebc3c72fc2",
     "original_delivery_sha": "bc299d8440cfa8abf76c985117eae89cd262942d",
@@ -35,18 +35,18 @@
     ]
   },
   "source_transition": {
-    "commits_after_base": 4,
+    "commits_after_base": 5,
     "intent_changed": false,
     "intent_history_empty": true,
     "resolve_candidate_source_base": "passed",
     "independent_review": "historical4d review passed; current49 comparison Git blobs/modes and all7740 other base paths freshly verified",
-    "source_worktree_clean": false,
+    "source_worktree_clean": true,
     "classification": "historical49_comparison_preserved; subsequent_integration_delta_in_progress",
     "comparison_sha": "fa1bbd0345f071cfd029e35d7f701ac0b961d2b7",
-    "integration_commits_after_comparison": 3,
+    "integration_commits_after_comparison": 4,
     "comparison_sole_parent": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
     "comparison_commits_after_base": 1,
-    "pending_source_delta": "One legacy synthetic preview fixture protocol correction; expired-attempt reclaim under diagnosis"
+    "pending_source_delta": null
   },
   "fresh_verification": [
     {
@@ -144,9 +144,9 @@
     "prior_release_window": "Wait for actual2688 handoff and2692 completion; live2688 identity does not prove an inactive lease; do not freeze on a base already known to change"
   },
   "remaining": [
-    "Fix both fresh integration CI failures while preserving scope/completeness/lease guards, then run all exact-source checks with zero skips.",
-    "Complete private actual full-Main startup/default-disabled and approved activation/preview/full-result proof in the approved web runtime; preserve inherited dependency blocker until approved recipe resolves it.",
-    "After integration evidence and retained inconclusive MZ2 diagnosis are reviewed, qualify exact final A/artifact; B/release/activation require remaining supervisor binding/window/base gates.",
+    "Seal remaining exact-source workflows and worker image/source/offline evidence; no A-final adoption while required proof remains held.",
+    "Obtain trusted publisher SDK provenance/artifact or documented same-trusted-layer isolation mechanism, then run actual full Main startup/default-disabled and approved preview/complete-result proof; independent588 tests do not replace this.",
+    "Keep bounded MZ2 diagnosis inconclusive. A-final/artifact, B, merge/publication, real owner binding and eight-source activation remain subject to supervisor evidence/window/base gates.",
     "Preserve all older source, intent and artifact checkpoints; none substitutes for qualification on the final base.",
     "After actual handoff, obtain fresh /app status inactive, perform authorized normal merge, governed rehearsal and own v5 prepare/prepublish/publication.",
     "Require newer Deployment Succeeded plus original guard three-pass verification and matching source/runtime identity; close own lease.",
@@ -384,7 +384,7 @@
     "invalidated_for_new_base": true
   },
   "current_HTTPS_service_revision": {
-    "supervisor_direction": "https://github.com/AMASI-SA/AMASI-SA/issues/2673#issuecomment-8241504101",
+    "supervisor_direction": "https://github.com/AMASI-SA/AMASI-SA/issues/2673#issuecomment-8242428677",
     "comparison_commit": "fa1bbd0345f071cfd029e35d7f701ac0b961d2b7",
     "base_sha": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
     "draft_PR": 2694,
@@ -400,32 +400,57 @@
     "private_support_text_or_identifiers_published": false,
     "identity_checkpoint": "1fadd22b50951dcf580d01e72a131c2fcaddd28b",
     "worker_and_UI_checkpoint": "c718955c3c67758151947a71b61b1a59624591af",
-    "actual_Mongo_authority": "Passed on isolated loopback Mongo8 replica set;12 concurrent same-request claims, server clock leases, live-execution cutover barrier and receipt recovery",
+    "actual_Mongo_authority": "Explicit literal idle-slot/claim-bucket reset;34 authority/recycling cases and original HTTPS takeover case passed co-local; final CI includes full reuse/regression coverage",
     "native_auth_and_CSRF": "31 synthetic actual JWT/session/middleware/router cases passed;111 with policy+identity; no Main/TLS proof from this subset",
     "worker_validation": "190 focused worker/collector/qualification cases passed with-Werror",
     "frontend": "126 cases before narrow nullable-flag correction;50 targeted client/widget cases after correction",
     "remaining_core_smoke": "92 service/policy/native/session/runtime-route cases passed after root source fencing edits",
-    "core_checkpoint": "d1def39db9c058ad47ebf386cd01cb6066edadbc",
-    "local_regression": "568 passed and3embedded actual-Mongo skips; remaining real-Mongo test files exercised inCI",
+    "core_checkpoint": "5c4bf065ee84c4b9d7e9d7858a8f5bb6e935e558",
+    "local_regression": "568pass/3embeddedMongo skips before final fix;58 targeted final regressions passed",
     "fresh_CI": {
-      "run": 52888502934,
-      "backend_passed": 583,
-      "backend_failed": 2,
+      "source_sha": "5c4bf065ee84c4b9d7e9d7858a8f5bb6e935e558",
+      "run": 52892408754,
+      "attempt": 1,
+      "conclusion": "success",
+      "backend_passed": 588,
+      "backend_failed": 0,
+      "backend_skipped": 0,
       "frontend_passed": 126,
       "frontend_suites": 10,
-      "frontend_build": "passed",
-      "zero_skip_completion": "not achieved because2failures"
+      "frontend_build": "success",
+      "cleanup": "success"
     },
-    "pending_CI_fixes": [
-      "Legacy synthetic generic-list preview wrongly declares category without binding; fixture corrected, guard unchanged",
-      "Expired collection attempt was not reclaimed in the two-app HTTPS test; diagnosis in progress"
-    ],
+    "pending_CI_fixes": [],
     "private_web_runtime_compatibility": {
-      "source_sha": "d1def39db9c058ad47ebf386cd01cb6066edadbc",
-      "state": "Private exact-source full-Main environment preparation; inherited dependency distribution unresolved; no startup proof yet",
+      "source_sha": "5c4bf065ee84c4b9d7e9d7858a8f5bb6e935e558",
+      "state": "Full Main install/import/startup held; trusted publisher SDK artifact or documented trusted dependency-layer reuse proof required",
+      "SDK_downloaded_or_installed": false,
+      "production_or_deployed_SDK_identity_established": false,
+      "public_PyPI_advisory": "https://osv.dev/vulnerability/MAL-2026-2702",
+      "public_advisory_proves_platform_or_production_exposure": false,
+      "native_operator_read_only_build_provenance_requested": true,
+      "one_private_origin_question_prepared": true,
+      "package_pin_omission_mirror_or_version_override": false,
       "environment_details_public": false,
       "production_settings_changed": false
-    }
+    },
+    "target_interpreter_independent_integration": {
+      "source_sha": "5c4bf065ee84c4b9d7e9d7858a8f5bb6e935e558",
+      "test_files": 32,
+      "passed": 588,
+      "failed": 0,
+      "skipped": 0,
+      "errors": 0,
+      "HTTPS_two_app_real_Mongo_cases": 9,
+      "source_records_verified": 7818,
+      "SDK_and_browser_packages_absent": true,
+      "full_Main_boot_proved": false,
+      "private_receipt_sha256": "f7c66c25b1a9c8a14f5d834c1bee73c21568e6247fbadbf82c577899c68a9c57",
+      "own_runner_removed": true,
+      "remaining_UUID_databases": 0
+    },
+    "integration_delta_paths_from_comparison": 48,
+    "inherited_intent_exact_and_history_empty": true
   },
   "platform_support_inquiry": {
     "state": "technical_reply_reviewed_privately; approved_development_direction8240232843",
@@ -468,8 +493,8 @@
     "observatory_current_B_exists": false,
     "final_base_still_pending": true,
     "active_lease_owner": "Qoyod2692",
-    "state": "Owner reported publish registered after prepublish; newer success/original verify3/inactive and handoff not yet confirmed here",
-    "reference": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8241173643"
+    "state": "Qoyod2692 platform Finished reported; its actor still owns ACTIVE lease pending original verify/inactive and handoff",
+    "reference": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8242214180"
   },
   "future_base_preflight": {
     "kind": "private_index_transfer_preflight_only",
@@ -533,5 +558,28 @@
     "raw_summary_sha256": "91f64a8af6598133440890b3e95b58cbaa09eaacede408873d33e8a12be55c71",
     "evidence_private": true,
     "accounting_owner_informed": true
+  },
+  "current_full_source_workflows": {
+    "source_sha": "5c4bf065ee84c4b9d7e9d7858a8f5bb6e935e558",
+    "total": 39,
+    "success": 35,
+    "in_progress": 4,
+    "failure": 0,
+    "special": {
+      "observatory": 52892408754,
+      "readiness": 52892408660,
+      "MZ2": 52892408612,
+      "security": 52892408798
+    },
+    "complete_acceptance": false
+  },
+  "private_test_resource_cleanup": {
+    "financial_UUID_databases_absent": true,
+    "financial_runner_removed": true,
+    "financial_Mongo8_containers_removed": 2,
+    "financial_SSH_tunnel_closed": true,
+    "existing_services_touched": false,
+    "compatibility_Mongo7": "retained pending final owned proof/cleanup",
+    "new_HTTPS_worker_image": "exact-source isolated preparation in progress; no live worker, credential or collection"
   }
 }
