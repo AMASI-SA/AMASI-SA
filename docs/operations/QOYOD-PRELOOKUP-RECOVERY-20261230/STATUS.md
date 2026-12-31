@@ -1,5 +1,44 @@
 # Qoyod prelookup recovery — operational handoff
 
+## CURRENT broader paid-method coverage:41 positive pairs;9 unattempted initial-refresh failures
+
+Original Production GETs at06:26–06:30UTC read both complete, untruncated
+published views for July1–Dec31:632unsent and165failed. The saved generation is
+03:27:34.773567UTC and explicitly stale; this is NOT a current paid-unsent count.
+The632 comprise344 known prepaid-method rows and288COD. All165failed rows use
+known prepaid methods. Fresh Salla settled-payment proof is still required.
+
+The prepaid-method unsent grouping is27no_failure,9salla_status_refresh_failed,
+262automatic_run_interrupted,11manual_job_outcome_unknown,35qoyod_http_error.
+Failed grouping:114invoice_found_payment_incomplete,30actual_total_mismatch,
+10legacy_sender_inbox_row_missing,6qoyod_http_error,4automatic_run_interrupted,
+1invoice_sent_receipt_failed. The quick prepaid table excludes most retryable
+failure rows, so its small count cannot establish completion of the owner goal.
+
+Native GET attempt/status reads establish9initial-refresh failures have no manual
+job and no main send lock.5 additional reference candidates have existing
+needs_review/reference_review_required jobs and failed locks without phase proof;
+all35 unsent HTTP-reference jobs are held. No resubmission or key/hold mutation.
+
+Two additional no-failure rows already have native succeeded locks with both
+positive invoice/payment IDs. Private exact evidence adds2 EXISTING pairs:
+Root NEW remains17, existing positive pairs24, distinct positive pairs41.
+Eight sampled invoice-payment-incomplete rows also have older positive native
+succeeded pairs. Preserve this report/native contradiction for adjudication;
+they are NOT added to the41 count or sent again on the basis of this audit.
+
+Private6433B NATIVE-PAID-COVERAGE-AND-CONFLICTS-20261231.json and the worksheet
+preserve the safe projection, exact timestamps, IDs and limitations. No customer
+or credential data is placed in this ledger. The local source already qualifies
+new first-read Salla refusals; it cannot retroactively prove the3old needs_review
+jobs from November. They remain held pending actual historical/write evidence.
+
+Financial2695 retains the operational handoff below. A coordination-only message
+asks whether its approval-wait window can be returned temporarily; this is NOT
+a return handoff. Root remains GET-only/local RCA, without /app, lease, publish,
+submission, sync or generation-changing scan until explicit verified handback.
+Original2692 verify3 remains complete/inactive and is not rerun.
+
 ## CURRENT operational handoff: Root tracked jobs0;39 receipts; legacy holds preserved
 
 Explicit Root window handoff to the coordinated financial release2695. Root
