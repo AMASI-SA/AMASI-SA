@@ -7,10 +7,10 @@
   "source_base_sha": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
   "status_branch": "codex/competitor-observatory-2673-ops",
   "status_branch_base_sha": "6b69ea5eaf2af9edce30b305a2a18424ebdaf1c7",
-  "observed_at_utc": "2026-12-31T13:15:30.548726+00:00",
+  "observed_at_utc": "2026-12-31T13:21:48.397719+00:00",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2694",
   "draft": false,
-  "state": "Supervisor8254715499 accepted the actual newer green Deployment finished label specifically for M765; same private publish identity and exact owned active lease reobserved. Original verify dispatched once and still running; success not claimed.",
+  "state": "First original verify interrupted by outer600s wrapper timeout; no success, exitcode or partialchecks claimed. Same owned active lease, clean M source and no remaining process rechecked. Supervisor notified8255104771; no automatic retry.",
   "development_acceptance": {
     "reviewed_source_sha": "42cfebf7b83fbd47bb13cdd8ba64b9ebc3c72fc2",
     "original_delivery_sha": "bc299d8440cfa8abf76c985117eae89cd262942d",
@@ -127,7 +127,7 @@
     "current_owner": "Root observatory; no financial role return before original verify succeeds and guard is inactive and shared work ends."
   },
   "remaining": [
-    "Complete the single running original verify with exit0/verifiedtrue/checks3, exact identity/source/hash/frontend and both JSON request forms; preserve original status inactive. If failure, preserve and report without automatic repeat.",
+    "Supervisor direction after outer-wrapper600s interruption; preserve first timeout and original status. Successful original three-probe output/exit0 and inactive status still required.",
     "After verified closure and shared work complete, explicitly return the release role to financial coordination in #2563.",
     "Then native intended-owner private eight-source policy and scoped worker pairing; separate persistent roles; first complete real round; image/rank/history/reports/live-page proof."
   ],
@@ -147,11 +147,11 @@
     "root_receipt_SHA256": "84f08bb837da115e5bd9dfc1af8b43951720ae88819a7d8e0377ae03cd47b094"
   },
   "deployment": "One publication completed in actual platform UI and the live identity matches. Specific UI label accepted; original verify3 still running.",
-  "release_guard": "Original owned Root lease M765/A66/RG5bace remains active before verification. Original prepare and final prepublish passed; original verify running once. Do not publish again or clear lease.",
+  "release_guard": "Original status13:19:39UTC exit0/active=true exact owned Root/A66/M765/RG5bace. First verify interrupted by outer600s wrapper, no remaining process. Do not clear, prepare, publish or transfer role.",
   "production_changed": true,
   "continuity_ledger": "Issue1006 is at platform comment limit; current task issue2673, Draft2683 and this separate unmerged Ops status branch hold continuation. Ops commits must not be merged into source A2 or after B.",
-  "next_safe_action": "Wait for the currently running original verify result without a second invocation. Preserve and independently review original output/status before role return or worker activation.",
-  "previous_status_checkpoint_sha": "9ca1c80d2411f5126d257b13ae29149491179f67",
+  "next_safe_action": "Receive supervisor direction for one new original verify only, stdout/stderr files opened before Popen, PID/start/end/exitcode, no short outer timeout. Exact owned lease retained.",
+  "previous_status_checkpoint_sha": "d306dd61e57042ec4b226273378beb67ad437921",
   "historical_frozen_B_sha": "0954a2e528eeb1d8e8fb09436219162bbad9ca7e",
   "intent_commit_B": "094d15a5acd10cc5f7c46eba69de98cec9ac1f2b",
   "frozen_B_final_checks": {
@@ -1438,7 +1438,7 @@
     "postpublish_health_expected_identity_seen": true,
     "postpublish_boot_started_at": "2026-12-31T12:55:07.184148+00:00",
     "platform_success_gate_accepted_by_supervisor": "https://github.com/AMASI-SA/AMASI-SA/issues/2673#issuecomment-8254715499",
-    "original_verify_state": "RUNNING: one original invocation, no result yet"
+    "original_verify_state": "INCOMPLETE: outer600s timeout; no automatic retry"
   },
   "current_postpublish_health": {
     "source_git_sha": "66a1f7993e9bfa8f98018420977fb2879ad24f3d",
@@ -1455,7 +1455,7 @@
   "production_accepted": false,
   "current_original_verify": {
     "dispatches": 1,
-    "state": "running",
+    "state": "INCOMPLETE_WRAPPER_TIMEOUT",
     "argv": [
       "python",
       "scripts/production_release_guard.py",
@@ -1465,6 +1465,19 @@
     ],
     "original_status_before": "active true; exact Root actor/A66/M765/RG5bace",
     "wrapper_compile_error_before_dispatch": "One pre-dispatch wrapper SyntaxError called no guard. Fixed before the single actual original invocation.",
-    "result_not_claimed": true
+    "result_not_claimed": true,
+    "original_verify_completed": false,
+    "original_returncode_not_captured": true,
+    "wrapper_timeout_seconds": 600,
+    "status_after_timeout_at_utc": "2026-12-31T13:19:39.373736+00:00",
+    "original_status_returncode": 0,
+    "lease_active": true,
+    "source_M_clean": true,
+    "remaining_verify_processes": 0,
+    "original_status_bytes": 805849,
+    "original_status_SHA256": "bfaa43f9dc64fbdf05f44c6f4b6508daa9e711d6a6ffedf287a56b98af1c6b02",
+    "child_output_capture_gap": "Timeout raised before capture_output returned; raw child buffers not saved. No partial checks or success claimed.",
+    "automatic_retry": false,
+    "supervisor_report": "https://github.com/AMASI-SA/AMASI-SA/issues/2673#issuecomment-8255104771"
   }
 }
