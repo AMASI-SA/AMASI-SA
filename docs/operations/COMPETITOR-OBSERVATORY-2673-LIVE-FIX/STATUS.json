@@ -2,11 +2,11 @@
   "task": 2673,
   "scope": "Live category URL identity and historical run proof display fixes only",
   "branch": "codex/competitor-observatory-2673-live-qualification-fix",
-  "base": "7960688b4a1796f235784000483286596aa9e25c",
+  "base": "0e42e04bd29ebad2734d4fc8abedffa865045391",
   "supervisor_direction": "https://github.com/AMASI-SA/AMASI-SA/issues/2673#issuecomment-8258074571",
   "additional_review": "https://github.com/AMASI-SA/AMASI-SA/pull/2700#issuecomment-8258482955",
   "CI_diagnosis_review": "https://github.com/AMASI-SA/AMASI-SA/pull/2700#issuecomment-8258589339",
-  "state": "Draft PR2700: bounded destination uniqueness follow-up implemented;179affected local tests pass. Fresh governed CI and independent review required on the new source; no release authorization inferred.",
+  "state": "Draft PR2700: destination uniqueness follow-up integrated with latest production0e42. Previous-base179local tests are historical; fresh current-head local and governed CI pending. No A/B or shared release action.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2700",
   "changes": [
     "Permit one terminal slash alias only for an alphanumeric category path explicitly allowed both ways by the same profile; preserve every other URL component and full scope/order evidence.",
@@ -36,7 +36,9 @@
     "actual_HTTPS_environment": "Disposable loopback-only Mongo8.0.12 replica set, actual verified TLS and two route apps, existing Windows Python3.13.15 environment; owned test Mongo stopped after execution",
     "governed_CI_pending": true,
     "additional_actual_native_Mongo_storage_cases_passed": 8,
-    "destination_write_followup": "Both moved-URL recreation directions and four serialized PATCH/create or PATCH/PATCH races pass; loser record/history unchanged and one destination. Legacy32/64character IDs without destination_key survive initialization and duplicate reuse with no backfill; normal resave retains identity/history."
+    "destination_write_followup": "Both moved-URL recreation directions and four serialized PATCH/create or PATCH/PATCH races pass; loser record/history unchanged and one destination. Legacy32/64character IDs without destination_key survive initialization and duplicate reuse with no backfill; normal resave retains identity/history.",
+    "source_base_at_execution": "7960688b4a1796f235784000483286596aa9e25c",
+    "current_base_retest_pending": true
   },
   "first_governed_CI": {
     "source_sha": "7ab4187ca4221cb2da65d37fa0eed5d501fbd70f",
@@ -63,7 +65,7 @@
   "prior_verified_release_or_frozen_B_modified": false,
   "existing_permanent_collection_continues": true,
   "source_configuration_or_product_data_in_public_repository": false,
-  "latest_production_base_rechecked": "7960688b4a1796f235784000483286596aa9e25c",
+  "latest_production_base_rechecked": "0e42e04bd29ebad2734d4fc8abedffa865045391",
   "next_safe_action": "Push the new source and observe its automatic original CI; retain74d evidence as historical only. Continue current scheduled worker without compensation. No A/B or shared release action until both follow-up points and explicit role handoff are closed.",
   "destination_uniqueness_review": "https://github.com/AMASI-SA/AMASI-SA/pull/2700#issuecomment-8259874172",
   "accepted_historical_source_74d": {
@@ -86,5 +88,13 @@
     "active_native_policy_epoch": 1,
     "original_policy_acquire_and_release_untouched": true,
     "preview_producer": "Synthetic and passed through original result validator; native auth/routes/TLS/Mongo and archive history publication are real. Full worker preview transport is covered separately."
+  },
+  "source_base_transition": {
+    "previous": "7960688b4a1796f235784000483286596aa9e25c",
+    "current": "0e42e04bd29ebad2734d4fc8abedffa865045391",
+    "incoming_Qoyod_files_and_release_intent_preserved_byte_for_byte": true,
+    "merge_in_isolated_development_branch_only": true,
+    "prior_base_fixed_checkpoint": "8f70925130e0531cb76abeeaacc757c198493452",
+    "old_results_not_transferred": true
   }
 }

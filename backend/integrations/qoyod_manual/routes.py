@@ -4,6 +4,7 @@ Endpoints (all mounted under /api/integrations/qoyod/manual):
     GET  /pending-orders            List orders eligible for manual push.
     POST /send/{order_number}       Queue ONE guarded order send.
     GET  /jobs/{job_id}              Read its durable outcome.
+    GET  /prepaid-initial-refresh/{order_number}  Preview audited recovery eligibility.
     POST /auto-canary               Run the closed four-order canary.
     GET  /status/{order_number}     Latest manual-send lock row.
     GET  /health                    Frozen-flag + module presence probe.
@@ -268,6 +269,11 @@ def make_qoyod_manual_router(db, current_user) -> APIRouter:
     async def manual_attempt(order_number: str, user=Depends(current_user)):
         from .send_jobs import read_order_attempt
         return await read_order_attempt(db, user=user, order_number=order_number)
+
+    @router.get("/prepaid-initial-refresh/{order_number}")
+    async def prepaid_initial_refresh_preview(order_number: str, user=Depends(current_user)):
+        from .prepaid_send import inspect_initial_refresh
+        return await inspect_initial_refresh(db, user=user, order_number=order_number)
 
     @router.get("/jobs/{job_id}")
     async def manual_job(job_id: str, user=Depends(current_user)):
