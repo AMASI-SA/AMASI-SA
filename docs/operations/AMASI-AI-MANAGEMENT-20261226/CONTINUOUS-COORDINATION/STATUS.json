@@ -1,6 +1,6 @@
 {
-  "state": "FINANCIAL_BB9_DRAFT2695_PUSHED_FIRST_CI_RUNNING_GLOB15_UPSTREAM_REUSE_DATA_CLOSED",
-  "checkpoint_record": "CHECKPOINT-68.json",
+  "state": "BB9_FIRST25_WORKFLOWS_SUCCESS_ORIGINAL_DATA_CHECKED_FINAL_SOURCE_REVIEW_CLOSING_B_NOT_CREATED",
+  "checkpoint_record": "CHECKPOINT-69.json",
   "financial_Source": "12a27ff828a1a18f807b3543d8f7135409ae1182",
   "Draft_PR": 2660,
   "Source_CI": "30_ORIGINAL_WORKFLOW_SUCCESS_QUALIFIED",
@@ -9,8 +9,8 @@
   "intent_B": null,
   "publication_authority": false,
   "production_changed": false,
-  "next_safe_action": "Close and independently inspect first literalBB9 original CI/Stock/Balance/AMI/G47/current Qoyod12module/Gateway evidence and its new candidate/Linux loader chain. Do not infer whole Source success from23workflow status or the SecurityGate API result. After actual Source acceptance and fresh Main gate, prepare an exact new intent-onlyB and independent actual-object review, normal same-PR advance and first reviewed-B Host/package proofs. Never reuse old7555/C25 candidates/results. Full40 stays data only until actual financial base is merged. Original inactive shared status, safe Code disk capacity and separately authorized exact-version publication are still required.",
-  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-68.json",
+  "next_safe_action": "Finish the complete first-run original BB9 report and explicit Root Source acceptance. Freeze the same original candidate as a new intent-only B only after fresh Main6f37 check; independently review the actual B object, then ordinary same-PR advance and first reviewed-B Host/package/route proofs. No publication without exact new version approval. Keep Full40 hypothetical until financial21 is actually on Main and C03 is bound.",
+  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-69.json",
   "followups_run": 52634608959,
   "financial_source_CI_started": true,
   "financial_Draft_PR": 2664,
@@ -23,5 +23,5 @@
   "financial_B_CI_terminal": true,
   "financial_B_CI_success": true,
   "financial_window_started": false,
-  "communication_policy": "Root last original inactive status was a historical D80/0trackedchanges observation with25,706,496free bytes. No later Root /app edit/rehearsal/lease. Qoyod owner latest public progress says new source identity appeared live but its own DeploymentSucceeded/original verification remains ongoing; this is coordination context, not Root deployed proof or a free current lease. Two necessary already-authorized Qoyod coordination messages total; no routine other-chat messages or unauthorized monitor reply/action."
+  "communication_policy": "Qoyod owner is completing its separately authorized production verification. Root did not change shared /app or its lease. Historical Root inactive/D80/disk observation is not a current release gate. Necessary existing Qoyod coordination only; no new monitor message or action."
 }

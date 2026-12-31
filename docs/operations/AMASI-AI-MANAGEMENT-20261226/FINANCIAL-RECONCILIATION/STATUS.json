@@ -1,5 +1,5 @@
 {
-  "state": "FINANCIAL_BB9_DRAFT2695_PUSHED_FIRST_CI_RUNNING_GLOB15_UPSTREAM_REUSE_DATA_CLOSED",
+  "state": "BB9_FIRST25_WORKFLOWS_SUCCESS_ORIGINAL_DATA_CHECKED_FINAL_SOURCE_REVIEW_CLOSING_B_NOT_CREATED",
   "checkpoint_record": "CHECKPOINT-43.json",
   "historical_financial_source": "e738f0fed439050f85750f76e559ddfb2b699ee1",
   "historical_source_base": "b9bfa7fe59b3aef714523aa34c76eb2811aac19a",
@@ -35,10 +35,10 @@
     "source": "f166a1adb13d8ae2c99cf3ce4be5342a8fe95266",
     "no_release_authority": true
   },
-  "next_safe_action": "Close and independently inspect first literalBB9 original CI/Stock/Balance/AMI/G47/current Qoyod12module/Gateway evidence and its new candidate/Linux loader chain. Do not infer whole Source success from23workflow status or the SecurityGate API result. After actual Source acceptance and fresh Main gate, prepare an exact new intent-onlyB and independent actual-object review, normal same-PR advance and first reviewed-B Host/package proofs. Never reuse old7555/C25 candidates/results. Full40 stays data only until actual financial base is merged. Original inactive shared status, safe Code disk capacity and separately authorized exact-version publication are still required.",
+  "next_safe_action": "Finish the complete first-run original BB9 report and explicit Root Source acceptance. Freeze the same original candidate as a new intent-only B only after fresh Main6f37 check; independently review the actual B object, then ordinary same-PR advance and first reviewed-B Host/package/route proofs. No publication without exact new version approval. Keep Full40 hypothetical until financial21 is actually on Main and C03 is bound.",
   "production_changed": false,
   "pinned_J6_static_input_acceptance": "FINANCIAL-RECONCILIATION/J6-INPUT-ACCEPTANCE-01.json",
-  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-68.json",
+  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-69.json",
   "current_financial_Source": {
     "source_A": "12a27ff828a1a18f807b3543d8f7135409ae1182",
     "source_tree": "677f6afc4d9292456e4abcb1b2da17b6bdc57233",
@@ -946,7 +946,7 @@
     "inherited_intent_describes_new_A": false,
     "new_B": null,
     "new_release_identity": null,
-    "first_current_Source_CI": "RUNNING_ORIGINAL_COLLECTION_NOT_ACCEPTED",
+    "first_current_Source_CI": "ALL25_FIRST_WORKFLOWS_SUCCESS_FINAL_ORIGINAL_REPORT_REVIEW_CLOSING",
     "current_base_matches_checkpoint_Main": true,
     "actual_shared_Code_rehearsal": false,
     "publication_authority": false
@@ -1143,7 +1143,7 @@
     "whole_Source_acceptance": false
   },
   "dependency_upgrade": {
-    "state": "EXACT_CURRENT_MAIN_UPGRADE_REUSED_NEW_BB9_SECURITY_WORKFLOW_SUCCESS_ORIGINAL_PROOF_PENDING",
+    "state": "EXACT_GLOB15_CURRENT_BB9_ORIGINAL_COMPAT_AUDIT_FULL_FRONTEND_BUILD_VERIFIED_NOT_DEPLOYED",
     "human_request": "نفّذ ترقية glob المحددة",
     "approved_paths": [
       "frontend/package.json",
@@ -1171,21 +1171,291 @@
     "verification_mode": "fix-finding standard with original strict audit trigger, legitimate consumers/full package tests and fresh original current Source evidence; no exploit reproduction",
     "current_security_API_observation": {
       "run": 52883198311,
+      "attempt": 1,
+      "job": 163716707637,
       "conclusion": "success",
-      "scope": "Workflow API snapshot only; original steps/logs/audit/control/full-regression/build receipts still being sealed and reviewed"
+      "literal_Source": "bb9f5de64203896e9e51be8259f6d9f5a33a834e",
+      "steps5through12": "success"
     },
     "fixed_or_deployed_claim": false,
     "publication_authority": false,
-    "retained_earlier_7555_failure": "Unwaived exact first SecurityFAIL on14.0.6 remains historical; no retry or artifact transfer."
+    "retained_earlier_7555_failure": "Unwaived exact first SecurityFAIL on14.0.6 remains historical; no retry or artifact transfer.",
+    "original_verification": {
+      "runtime_glob": "15.0.5",
+      "full_frontend_log_summary": {
+        "suites": 518,
+        "tests": 6051
+      },
+      "production_audit_dependencies": 404,
+      "production_audit_observed_advisories": 0,
+      "production_build_and_security_manifests": "success"
+    },
+    "managed_persistent_conclusion": {
+      "relative_path": "artifacts/glob1505/current-source-BB9/SCOPED-VERIFICATION-CONCLUSION-01.json",
+      "sha256": "2e7391e99fe296891e3a4c79be49d8e113d523bb19d141cab89fe4a13e652bcf"
+    },
+    "limits": "Scoped current compatibility/audit/build proof only. Original Jest log summaries are not per-case XML. Zero advisories at this audit time covers404 production dependencies only. No global runtime/security or deployed claim."
   },
   "current_BB9_CI": {
+    "Source_A": "bb9f5de64203896e9e51be8259f6d9f5a33a834e",
+    "fresh_main": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
+    "observed_utc": "2026-12-31T03:02:23.012Z",
     "workflow_count": 25,
     "counts": {
-      "success": 23,
-      "in_progress": 2
+      "success": 25
     },
-    "observed_utc": "2026-12-31T02:14:07.462Z",
-    "scope": "API metadata only; original logs/XML/candidate and source-wide acceptance remain separate.",
-    "all_first_exact_Source": true
+    "scope": "Full GitHub original first-run API metadata; original result archive review remains separate",
+    "rows": [
+      {
+        "id": 52883198288,
+        "name": "Operational Stock Eligibility",
+        "head": "bb9f5de64203896e9e51be8259f6d9f5a33a834e",
+        "event": "pull_request",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "workflow_path": ".github/workflows/operational-stock-eligibility.yml"
+      },
+      {
+        "id": 52883198273,
+        "name": "Review Completion Resumable",
+        "head": "bb9f5de64203896e9e51be8259f6d9f5a33a834e",
+        "event": "pull_request",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "workflow_path": ".github/workflows/review-completion-resumable.yml"
+      },
+      {
+        "id": 52883198263,
+        "name": "Operational Balance Web",
+        "head": "bb9f5de64203896e9e51be8259f6d9f5a33a834e",
+        "event": "pull_request",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "workflow_path": ".github/workflows/operational-balance-web.yml"
+      },
+      {
+        "id": 52883198232,
+        "name": "MZ2 Track G SSOT contracts",
+        "head": "bb9f5de64203896e9e51be8259f6d9f5a33a834e",
+        "event": "pull_request",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "workflow_path": ".github/workflows/mz2-track-g-ssot.yml"
+      },
+      {
+        "id": 52883198343,
+        "name": "Snapchat Direct Active Publication",
+        "head": "bb9f5de64203896e9e51be8259f6d9f5a33a834e",
+        "event": "pull_request",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "workflow_path": ".github/workflows/snapchat-campaign-publication.yml"
+      },
+      {
+        "id": 52883198294,
+        "name": "Warehouse Cabinet Archive",
+        "head": "bb9f5de64203896e9e51be8259f6d9f5a33a834e",
+        "event": "pull_request",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "workflow_path": ".github/workflows/warehouse-cabinet-archive.yml"
+      },
+      {
+        "id": 52883198224,
+        "name": "Snapchat Settings Management V2",
+        "head": "bb9f5de64203896e9e51be8259f6d9f5a33a834e",
+        "event": "pull_request",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "workflow_path": ".github/workflows/snapchat-settings-management-v2.yml"
+      },
+      {
+        "id": 52883198295,
+        "name": "Mobile Order Tracking",
+        "head": "bb9f5de64203896e9e51be8259f6d9f5a33a834e",
+        "event": "pull_request",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "workflow_path": ".github/workflows/mobile-order-tracking.yml"
+      },
+      {
+        "id": 52883198218,
+        "name": "Qoyod Payment Freshness",
+        "head": "bb9f5de64203896e9e51be8259f6d9f5a33a834e",
+        "event": "pull_request",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "workflow_path": ".github/workflows/qoyod-payment-freshness.yml"
+      },
+      {
+        "id": 52883198217,
+        "name": "WhatsApp product commercial facts offline",
+        "head": "bb9f5de64203896e9e51be8259f6d9f5a33a834e",
+        "event": "pull_request",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "workflow_path": ".github/workflows/whatsapp-product-commercial-facts.yml"
+      },
+      {
+        "id": 52883198346,
+        "name": "Snapchat MCP native management",
+        "head": "bb9f5de64203896e9e51be8259f6d9f5a33a834e",
+        "event": "pull_request",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "workflow_path": ".github/workflows/snapchat-mcp-management.yml"
+      },
+      {
+        "id": 52883198260,
+        "name": "Mezan MCP Gateway security tests",
+        "head": "bb9f5de64203896e9e51be8259f6d9f5a33a834e",
+        "event": "pull_request",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "workflow_path": ".github/workflows/mezan-mcp-gateway-tests.yml"
+      },
+      {
+        "id": 52883198233,
+        "name": "Production Dashboard V2 Ad FX And Payment Fees",
+        "head": "bb9f5de64203896e9e51be8259f6d9f5a33a834e",
+        "event": "pull_request",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "workflow_path": ".github/workflows/prod-dashboard-v2-ad-fx-payment-fees.yml"
+      },
+      {
+        "id": 52883198300,
+        "name": "Shipping Print Boundary",
+        "head": "bb9f5de64203896e9e51be8259f6d9f5a33a834e",
+        "event": "pull_request",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "workflow_path": ".github/workflows/shipping-print-boundary.yml"
+      },
+      {
+        "id": 52883198291,
+        "name": "Store Delivery V1",
+        "head": "bb9f5de64203896e9e51be8259f6d9f5a33a834e",
+        "event": "pull_request",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "workflow_path": ".github/workflows/store-delivery-v1.yml"
+      },
+      {
+        "id": 52883198229,
+        "name": "Salla durable ingress and daily refresh",
+        "head": "bb9f5de64203896e9e51be8259f6d9f5a33a834e",
+        "event": "pull_request",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "workflow_path": ".github/workflows/salla-webhook-recovery.yml"
+      },
+      {
+        "id": 52883198268,
+        "name": "MZ2 Employee Salary and Password",
+        "head": "bb9f5de64203896e9e51be8259f6d9f5a33a834e",
+        "event": "pull_request",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "workflow_path": ".github/workflows/mz2-employee-salary-password.yml"
+      },
+      {
+        "id": 52883198239,
+        "name": "MZ2 Accounting Module",
+        "head": "bb9f5de64203896e9e51be8259f6d9f5a33a834e",
+        "event": "pull_request",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "workflow_path": ".github/workflows/mz2-accounting-module.yml"
+      },
+      {
+        "id": 52883198311,
+        "name": "Security Gate",
+        "head": "bb9f5de64203896e9e51be8259f6d9f5a33a834e",
+        "event": "pull_request",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "workflow_path": ".github/workflows/security-gate.yml"
+      },
+      {
+        "id": 52883198283,
+        "name": "MZ2 Track F native shipping",
+        "head": "bb9f5de64203896e9e51be8259f6d9f5a33a834e",
+        "event": "pull_request",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "workflow_path": ".github/workflows/mz2-track-f-contract.yml"
+      },
+      {
+        "id": 52883198257,
+        "name": "AMASI AI management contracts",
+        "head": "bb9f5de64203896e9e51be8259f6d9f5a33a834e",
+        "event": "pull_request",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "workflow_path": ".github/workflows/amasi-ai-management.yml"
+      },
+      {
+        "id": 52883198459,
+        "name": "Mezan Release Readiness",
+        "head": "bb9f5de64203896e9e51be8259f6d9f5a33a834e",
+        "event": "pull_request",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "workflow_path": ".github/workflows/mezan-production-release.yml"
+      },
+      {
+        "id": 52883198270,
+        "name": "CodeQL",
+        "head": "bb9f5de64203896e9e51be8259f6d9f5a33a834e",
+        "event": "pull_request",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "workflow_path": ".github/workflows/codeql.yml"
+      },
+      {
+        "id": 52883198340,
+        "name": "G47 Focused Integration",
+        "head": "bb9f5de64203896e9e51be8259f6d9f5a33a834e",
+        "event": "pull_request",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "workflow_path": ".github/workflows/g47-focused-integration.yml"
+      },
+      {
+        "id": 52883198285,
+        "name": "MZ2 A+B source integration",
+        "head": "bb9f5de64203896e9e51be8259f6d9f5a33a834e",
+        "event": "pull_request",
+        "attempt": 1,
+        "status": "completed",
+        "conclusion": "success",
+        "workflow_path": ".github/workflows/mz2-onboarding-integration.yml"
+      }
+    ]
   }
 }

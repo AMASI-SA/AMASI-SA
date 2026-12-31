@@ -1213,7 +1213,7 @@
     "inherited_intent_describes_new_A": false,
     "new_B": null,
     "new_release_identity": null,
-    "first_current_Source_CI": "RUNNING_ORIGINAL_COLLECTION_NOT_ACCEPTED",
+    "first_current_Source_CI": "ALL25_FIRST_WORKFLOWS_SUCCESS_FINAL_ORIGINAL_REPORT_REVIEW_CLOSING",
     "current_base_matches_checkpoint_Main": true,
     "actual_shared_Code_rehearsal": false,
     "publication_authority": false,
@@ -1390,18 +1390,24 @@
     ]
   },
   "next_CI_scope_preparation": {
-    "state": "FULL40_EXACT_BODIES_PRESERVED_NEW_BB9_COMPONENT_REFRESH_RUNNING_NOT_RUN",
-    "new_hypothetical_component_base": "bb9f5de64203896e9e51be8259f6d9f5a33a834e",
+    "state": "BB9_FULL40_HYPOTHETICAL_MODEL_INDEPENDENT_DATA_PASS_NOT_RUN",
+    "component_base": "bb9f5de64203896e9e51be8259f6d9f5a33a834e",
     "actual_Main": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
+    "root_tree": "3fb23b16d42b8a662ce65b68131e9c2ca0b53b49",
+    "backend_tree": "0d050a063d1f6c2f8b9a78ce7728fbc15dbbb4b0",
+    "leaf_records": 7755,
+    "changed_paths": 40,
+    "modified": 33,
+    "added": 7,
+    "outside40_existing_records_exact": 7715,
+    "patch_sha256": "53d19cf60b65cc9bacc6b2d29b5ac917a3ebc84fec6c3c5d4fe17c19d022f349",
     "financial21_in_actual_Main_precondition": false,
-    "prior_source7555_component_tree": "cec41ec5bf3bdd113df3c8735ccea1c0bd1849d3",
-    "prior_full40_patch_sha256": "53d19cf60b65cc9bacc6b2d29b5ac917a3ebc84fec6c3c5d4fe17c19d022f349",
-    "C01_triple_C02_marketingee6f_Golden325_17_unchanged": true,
+    "C01_C02_Golden_unchanged": true,
     "C03_final_Source_base_tests": null,
     "feature_source_or_CI_profile_activated": false
   },
   "approved_glob_upgrade_three_paths": {
-    "state": "EXACT_CURRENT_MAIN_UPGRADE_REUSED_NEW_BB9_SECURITY_WORKFLOW_SUCCESS_ORIGINAL_PROOF_PENDING",
+    "state": "EXACT_GLOB15_CURRENT_BB9_ORIGINAL_COMPAT_AUDIT_FULL_FRONTEND_BUILD_VERIFIED_NOT_DEPLOYED",
     "human_request": "نفّذ ترقية glob المحددة",
     "approved_paths": [
       "frontend/package.json",
@@ -1429,11 +1435,29 @@
     "verification_mode": "fix-finding standard with original strict audit trigger, legitimate consumers/full package tests and fresh original current Source evidence; no exploit reproduction",
     "current_security_API_observation": {
       "run": 52883198311,
+      "attempt": 1,
+      "job": 163716707637,
       "conclusion": "success",
-      "scope": "Workflow API snapshot only; original steps/logs/audit/control/full-regression/build receipts still being sealed and reviewed"
+      "literal_Source": "bb9f5de64203896e9e51be8259f6d9f5a33a834e",
+      "steps5through12": "success"
     },
     "fixed_or_deployed_claim": false,
     "publication_authority": false,
-    "retained_earlier_7555_failure": "Unwaived exact first SecurityFAIL on14.0.6 remains historical; no retry or artifact transfer."
+    "retained_earlier_7555_failure": "Unwaived exact first SecurityFAIL on14.0.6 remains historical; no retry or artifact transfer.",
+    "original_verification": {
+      "runtime_glob": "15.0.5",
+      "full_frontend_log_summary": {
+        "suites": 518,
+        "tests": 6051
+      },
+      "production_audit_dependencies": 404,
+      "production_audit_observed_advisories": 0,
+      "production_build_and_security_manifests": "success"
+    },
+    "managed_persistent_conclusion": {
+      "relative_path": "artifacts/glob1505/current-source-BB9/SCOPED-VERIFICATION-CONCLUSION-01.json",
+      "sha256": "2e7391e99fe296891e3a4c79be49d8e113d523bb19d141cab89fe4a13e652bcf"
+    },
+    "limits": "Scoped current compatibility/audit/build proof only. Original Jest log summaries are not per-case XML. Zero advisories at this audit time covers404 production dependencies only. No global runtime/security or deployed claim."
   }
 }

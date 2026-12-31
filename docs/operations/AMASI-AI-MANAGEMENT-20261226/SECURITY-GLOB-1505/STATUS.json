@@ -1,5 +1,5 @@
 {
-  "state": "EXACT_CURRENT_MAIN_UPGRADE_REUSED_NEW_BB9_SECURITY_WORKFLOW_SUCCESS_ORIGINAL_PROOF_PENDING",
+  "state": "EXACT_GLOB15_CURRENT_BB9_ORIGINAL_COMPAT_AUDIT_FULL_FRONTEND_BUILD_VERIFIED_NOT_DEPLOYED",
   "human_request": "نفّذ ترقية glob المحددة",
   "approved_paths": [
     "frontend/package.json",
@@ -46,10 +46,28 @@
   },
   "current_security_API_observation": {
     "run": 52883198311,
+    "attempt": 1,
+    "job": 163716707637,
     "conclusion": "success",
-    "scope": "Workflow API snapshot only; original steps/logs/audit/control/full-regression/build receipts still being sealed and reviewed"
+    "literal_Source": "bb9f5de64203896e9e51be8259f6d9f5a33a834e",
+    "steps5through12": "success"
   },
   "fixed_or_deployed_claim": false,
   "retained_earlier_7555_failure": "Unwaived exact first SecurityFAIL on14.0.6 remains historical; no retry or artifact transfer.",
-  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-68.json"
+  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-69.json",
+  "original_verification": {
+    "runtime_glob": "15.0.5",
+    "full_frontend_log_summary": {
+      "suites": 518,
+      "tests": 6051
+    },
+    "production_audit_dependencies": 404,
+    "production_audit_observed_advisories": 0,
+    "production_build_and_security_manifests": "success"
+  },
+  "managed_persistent_conclusion": {
+    "relative_path": "artifacts/glob1505/current-source-BB9/SCOPED-VERIFICATION-CONCLUSION-01.json",
+    "sha256": "2e7391e99fe296891e3a4c79be49d8e113d523bb19d141cab89fe4a13e652bcf"
+  },
+  "limits": "Scoped current compatibility/audit/build proof only. Original Jest log summaries are not per-case XML. Zero advisories at this audit time covers404 production dependencies only. No global runtime/security or deployed claim."
 }
