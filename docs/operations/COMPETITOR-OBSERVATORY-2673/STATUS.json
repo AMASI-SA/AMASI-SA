@@ -7,10 +7,10 @@
   "source_base_sha": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
   "status_branch": "codex/competitor-observatory-2673-ops",
   "status_branch_base_sha": "6b69ea5eaf2af9edce30b305a2a18424ebdaf1c7",
-  "observed_at_utc": "2026-12-31T12:09:43.737638+00:00",
+  "observed_at_utc": "2026-12-31T12:25:34.208049+00:00",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2694",
   "draft": false,
-  "state": "Native /app fast-forwarded under original inactiveguard to reviewedM765c09d4; clean/exactintent confirmed; mandatory actual adapter rehearsal next beforeanylease.",
+  "state": "Actual native adapter rehearsal passed oncleanM765c09d4 with exactintent/runtime/artifact/proof and isolatedpackages; fulloriginal224282B logdownloaded/hashverified. MpushCI3/3alsoSUCCESS. Nolease/publicationyet.",
   "development_acceptance": {
     "reviewed_source_sha": "42cfebf7b83fbd47bb13cdd8ba64b9ebc3c72fc2",
     "original_delivery_sha": "bc299d8440cfa8abf76c985117eae89cd262942d",
@@ -113,11 +113,10 @@
     "latest_native_premerge_gate": "Root original12:05:00.211193UTC:inactive/prod6f/clean/freshfetch6f before authorized normalmerge. No /app source update yet."
   },
   "remaining": [
-    "Mandatory actualnative governedadapterrehearsal on reviewedM765c09d4 beforeanylease.",
-    "Mandatory native governed adapter rehearsal with exact reviewedclientorigin/intent/packageboundary beforeanylease.",
-    "Originalprepare/prepublish, one authorizedpublish, explicitnewerDeploymentSucceeded, originalverify3 andinactiveguard.",
-    "Explicit return ofsharedrelease role tofinancialcoordinator aftermatchingguardclosure andsharedworkend.",
-    "Only afterreleaseverify: privateintendedowner/eightsources/persistentroles andfirstactualcomplete round/images/ranks/history/reports/livepage."
+    "Originalprepare/prepublish andoneauthorizedpublish followingfreshwindow; nonehasrunyet.",
+    "ExplicitnewerDeploymentSucceeded plusoriginalverify3 exactidentity/source/critical/frontendJSON andinactiveguard.",
+    "Explicitreturnsharedrelease roletofinancialcoordinator afterverifiedguardclosure/sharedworkend.",
+    "Afterreleaseverifyonly: nativeintendedowner/private8sources/scopedworkerpairing andpersistentroles,firstcompleterealround/images/rank/history/reports/livepage."
   ],
   "merge": {
     "performed": true,
@@ -135,11 +134,11 @@
     "root_receipt_SHA256": "84f08bb837da115e5bd9dfc1af8b43951720ae88819a7d8e0377ae03cd47b094"
   },
   "deployment": "Authorized/gated; native source updated but actual governed rehearsal and publication notperformed; productionruntimeprevious.",
-  "release_guard": "Originalnativeguard inactive before/immediatelybefore/afteractualff12:08:16-17UTC. No observatorylease/prepare/prepublish/verify. Nativeadapterrehearsal stillrequired beforelease.",
+  "release_guard": "Originalnativebefore/afterrehearsal inactive; noobservatorylease/prepare/prepublish/verifyyet. Actualrehearsal succeeded, eligible for originalprepare afterfreshwindow/currentorigin/gates.",
   "production_changed": false,
   "continuity_ledger": "Issue1006 is at platform comment limit; current task issue2673, Draft2683 and this separate unmerged Ops status branch hold continuation. Ops commits must not be merged into source A2 or after B.",
-  "next_safe_action": "From /app run originalstatus and confirm inactive; invoke actual cdfrontend/yarnbuild adapter with exact REACT_APP_BACKEND_URL=https://mezansalla.com, preserve full sanitized native log, exact sourceA66/runtimeRG5bace/intent/packageboundary match. No lease during bootstrap/install/rehearsal.",
-  "previous_status_checkpoint_sha": "42a1c909944cb944a95231278a98516759b4ee49",
+  "next_safe_action": "Refreshscope/currentwindow/origin; originalprepare actorRoot onM765 only afterexactNativepass, thenoriginalprepublish immediatelybeforeonesoleauthorizedpublish. RequireexplicitnewerDeploymentSucceeded andoriginalverify3/inactive; preserveCloud/runtimeevidence.",
+  "previous_status_checkpoint_sha": "8eafa061fda3356f84b8780e9980ef4ed328fd78",
   "historical_frozen_B_sha": "0954a2e528eeb1d8e8fb09436219162bbad9ca7e",
   "intent_commit_B": "094d15a5acd10cc5f7c46eba69de98cec9ac1f2b",
   "frozen_B_final_checks": {
@@ -1332,5 +1331,50 @@
     "guard_before_and_immediately_before_ff_and_after": "inactive",
     "unrelated_files_preserved": true,
     "original_receipt_SHA256": "1d36120faec949e168e72c53e70c3b05ac712cfcfa75d09b15ef1f7d4c8e0566"
+  },
+  "native_adapter_rehearsal": {
+    "passed": true,
+    "started_at_utc": "2026-12-31T12:11:44.684049+00:00",
+    "finished_at_utc": "2026-12-31T12:13:18.857229+00:00",
+    "argv": [
+      "yarn",
+      "build"
+    ],
+    "cwd": "/app/frontend",
+    "deployment_M": "765c09d4d60007d1870ae3814643636a36629345",
+    "source_A": "66a1f7993e9bfa8f98018420977fb2879ad24f3d",
+    "release_id": "rg5-bace29958ae9764584f93a72353cee981886f021f8303dfa71b0203df145a187",
+    "build_returncode": 0,
+    "native_host_node": "v24.19.0",
+    "native_architecture": "aarch64",
+    "governed_node": "22.23.2",
+    "governed_yarn": "1.22.22",
+    "frontend_artifact_tree_sha256": "7393401d11d48ded6a7914f1ece90b448d9692bb7153e2f6264316ecf8351e7d",
+    "build_meta_SHA256": "68d0cfbf72e17f7a3ebb014f430d9a46fb718f8c073afa653c003334f6525448",
+    "proof_SHA256": "53198ed170c0bb952fd6f2ad03e354c1d9c26ab5f80e6aa2007d1f5770750d09",
+    "isolated_backend_health_passed": true,
+    "isolated_frontend_artifact_passed": true,
+    "full_original_log_bytes": 224282,
+    "full_original_log_SHA256": "9a1b956b14e844655a8de5d1a172cf0a3d80e6d7bc36eed6bcaa80e4df0fe55c",
+    "summary_original_SHA256": "0274c107e9e278c1f143e6870f10d6df3c5e5e609119fd35468fa1d599bab762",
+    "independent_Root_review_SHA256": "da6037282569bb987a0be22abccb608897fa33ee0ba1b558b0ee80500edfd538",
+    "initial_missing_ignored_identity_warning_retained": true,
+    "guard_before_after": "inactive",
+    "lease_created": false,
+    "proves_actual_Cloud_Build_handoff": false
+  },
+  "current_M_push_CI": {
+    "head": "765c09d4d60007d1870ae3814643636a36629345",
+    "event": "push",
+    "attempt": 1,
+    "workflows_success": 3,
+    "jobs_success": 11,
+    "checks_success": 11,
+    "original_seal_SHA256": "2e84fded27fe17a57083fa41dc750df9495a95febb6599f042a84e4bd0c8bd01",
+    "logs": 11,
+    "verified_ZIPs": 4,
+    "security_actual_test_skip_disclosure": "104skipped and1deselected inoriginalSecurity groups; no zero-skip claim.",
+    "audit": "ActualM LOWunique1/path2/NONE/blocking0 underunchangedpolicy.",
+    "native_or_production_proof": false
   }
 }
