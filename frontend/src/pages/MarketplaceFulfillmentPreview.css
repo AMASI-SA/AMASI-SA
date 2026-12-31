@@ -1,0 +1,45 @@
+.marketplace-fulfillment-preview { margin: 0 0 26px; padding: 22px; border: 1px solid #ccd9d4; border-radius: 13px; background: #f7faf8; color: #29483c; font-size: 13px; line-height: 1.8; }
+.marketplace-fulfillment-preview * { box-sizing: border-box; }
+.marketplace-fulfillment-preview h3, .marketplace-fulfillment-preview h4, .marketplace-fulfillment-preview h5, .marketplace-fulfillment-preview p { margin: 0; }
+.marketplace-fulfillment-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px; margin-bottom: 12px; }
+.marketplace-fulfillment-header h3 { font-size: 19px; font-weight: 750; }
+.marketplace-fulfillment-eyebrow, .marketplace-fulfillment-muted { color: #687c71; font-size: 11px; }
+.marketplace-fulfillment-header button { padding: 8px 13px; border: 1px solid #b5c8bd; border-radius: 7px; background: white; color: #315b46; font: inherit; font-size: 12px; cursor: pointer; }
+.marketplace-fulfillment-header button:disabled { opacity: .5; cursor: default; }
+.marketplace-fulfillment-preview :focus-visible { outline: 3px solid #b58e41; outline-offset: 3px; }
+.marketplace-fulfillment-release { padding: 10px 13px; margin: 12px 0 !important; border: 1px solid #e6d5ae; border-radius: 7px; background: #fff9ed; color: #866126; font-size: 12px; }
+.marketplace-fulfillment-release strong { margin-inline-end: 6px; }
+.marketplace-fulfillment-error, .marketplace-fulfillment-conflict { padding: 10px 12px; margin: 12px 0 !important; border: 1px solid #e0baa7; border-radius: 7px; background: #fff4ee; color: #8d4d2e; }
+.marketplace-fulfillment-effects { display: flex; flex-wrap: wrap; gap: 7px; margin: 14px 0 8px; }
+.marketplace-fulfillment-effects span { padding: 3px 9px; border: 1px solid #d5e1d6; border-radius: 5px; background: #eff7ed; font-size: 11px; color: #4d6c4c; }
+.marketplace-fulfillment-scenarios { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 17px; }
+.marketplace-fulfillment-scenario { min-width: 0; padding: 17px; border: 1px solid #d9e3da; border-radius: 9px; background: white; overflow-wrap: anywhere; }
+.marketplace-fulfillment-scenario header > p:first-child { color: #718476; font-size: 11px; }
+.marketplace-fulfillment-scenario h4 { font-size: 15px; font-weight: 750; }
+.marketplace-fulfillment-status { color: #866126; font-size: 11px; margin-top: 4px !important; }
+.marketplace-fulfillment-part { padding-top: 13px; margin-top: 12px; border-top: 1px solid #e3eae2; }
+.marketplace-fulfillment-part h5, .marketplace-fulfillment-evidence h5, .marketplace-fulfillment-paths h5 { margin-bottom: 8px; font-size: 12px; font-weight: 750; }
+.marketplace-fulfillment-fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 14px; padding: 0; margin: 8px 0 12px; }
+.marketplace-fulfillment-fields > div { min-width: 0; padding: 5px 0; }
+.marketplace-fulfillment-fields dt { color: #758275; font-size: 10px; }
+.marketplace-fulfillment-fields dd { margin: 1px 0 0; color: #395341; font-size: 11px; }
+.marketplace-fulfillment-money { padding: 6px 10px; border-radius: 6px; background: #f3f7f1; }
+.marketplace-fulfillment-return-lines, .marketplace-fulfillment-reasons { margin: 5px 0 8px; padding-inline-start: 20px; font-size: 11px; }
+.marketplace-fulfillment-scope, .marketplace-fulfillment-evidence { margin-top: 10px; border-top: 1px solid #e8ede5; padding-top: 9px; font-size: 11px; }
+.marketplace-fulfillment-preview summary { cursor: pointer; }
+.marketplace-fulfillment-scope > p, .marketplace-fulfillment-scope > ul, .marketplace-fulfillment-evidence > h5 { margin-top: 8px; }
+.marketplace-fulfillment-scope ul { padding-inline-start: 20px; }
+.marketplace-fulfillment-option { display: inline-block; margin-inline-end: 8px; color: #6a7d6b; }
+.marketplace-fulfillment-table-scroll { margin: 11px 0; overflow-x: auto; }
+.marketplace-fulfillment-table-scroll table { width: 100%; border-collapse: collapse; text-align: right; font-size: 10px; }
+.marketplace-fulfillment-table-scroll caption { text-align: right; color: #70806d; padding-bottom: 6px; font-size: 10px; }
+.marketplace-fulfillment-table-scroll th, .marketplace-fulfillment-table-scroll td { padding: 7px; border-bottom: 1px solid #e0e8dc; vertical-align: top; min-width: 75px; }
+.marketplace-fulfillment-table-scroll thead { background: #f1f5ee; color: #6d8066; }
+.marketplace-fulfillment-table-scroll small { display: block; font-size: 9px; font-weight: 400; margin-top: 2px; }
+.marketplace-fulfillment-paths, .marketplace-fulfillment-release-blockers { margin-top: 20px; padding-top: 15px; border-top: 1px solid #d8e3d6; }
+.marketplace-fulfillment-paths h4, .marketplace-fulfillment-release-blockers h4 { font-size: 14px; font-weight: 750; margin-bottom: 10px; }
+.marketplace-fulfillment-paths > details { padding: 9px 0; border-top: 1px solid #e4eae0; font-size: 11px; }
+.marketplace-fulfillment-paths h5 { margin-top: 9px; }
+.marketplace-fulfillment-release-blockers { color: #866126; }
+@media (max-width: 1050px) { .marketplace-fulfillment-scenarios { grid-template-columns: 1fr; } }
+@media (max-width: 600px) { .marketplace-fulfillment-preview { padding: 17px 12px; } .marketplace-fulfillment-scenario { padding: 13px; } .marketplace-fulfillment-header h3 { font-size: 17px; } .marketplace-fulfillment-fields { grid-template-columns: 1fr; gap: 3px; } }

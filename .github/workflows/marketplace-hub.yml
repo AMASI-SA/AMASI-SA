@@ -1,0 +1,200 @@
+name: Marketplace Hub isolated acceptance
+
+on:
+  pull_request:
+    branches: [hotfix/prod-snap-meta-final]
+    paths:
+      - 'backend/marketplace_hub/**'
+      - 'backend/integrations/marketplaces/**'
+      - 'backend/tests/test_marketplace_hub*'
+      - 'backend/tests/test_marketplace_channels_v1.py'
+      - '.gitattributes'
+      - 'backend/web_page_access.py'
+      - 'frontend/src/pages/MarketplaceHub*'
+      - 'frontend/src/pages/MarketplaceProposalLab*'
+      - 'frontend/src/pages/MarketplaceFulfillmentPreview*'
+      - 'frontend/src/pages/MarketplaceCatalogPreview*'
+      - 'scripts/testing/marketplace_hub/**'
+      - '.github/workflows/marketplace-hub.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: marketplace-hub-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: Three Saudi channels, permissions and real Mongo races
+    runs-on: ubuntu-22.04
+    timeout-minutes: 10
+    services:
+      mongo:
+        image: mongo:8.0.12
+        ports: ['27017:27017']
+        options: >-
+          --health-cmd "mongosh --quiet --eval 'db.runCommand({ping:1}).ok'"
+          --health-interval 5s --health-timeout 5s --health-retries 10
+    env:
+      PYTHONPATH: backend
+      PYTHONDONTWRITEBYTECODE: '1'
+      PYTHON_DOTENV_DISABLED: '1'
+      PYTEST_DISABLE_PLUGIN_AUTOLOAD: '1'
+      MARKETPLACE_HUB_TEST_MONGO_URI: mongodb://127.0.0.1:27017/
+      MARKETPLACE_HUB_REQUIRE_REAL_MONGO: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -r scripts/testing/marketplace_hub/requirements.txt
+      - name: Run the complete offline acceptance matrix
+        run: >-
+          python -m pytest --noconftest -p pytest_asyncio.plugin
+          -o asyncio_default_fixture_loop_scope=function
+          -q --tb=short --junitxml=marketplace-results.xml
+          backend/tests/test_marketplace_hub*.py
+          backend/tests/test_marketplace_channels_v1.py
+      - name: Require real tests and zero skips
+        run: |
+          python - <<'PY'
+          from xml.etree import ElementTree as ET
+          import hashlib
+          import json
+          from pathlib import Path
+          cases = ET.parse('marketplace-results.xml').getroot().findall('.//testcase')
+          assert len(cases) >= 800
+          bundle = json.loads(Path('scripts/testing/marketplace_hub/local-noon-bundle.json').read_text(encoding='utf-8'))
+          retained = {row.get('classname', '').rsplit('.', 1)[-1] + '.' + row.get('name', '') for row in cases if 'test_marketplace_channels_v1.' in row.get('classname', '')}
+          assert retained == set(bundle['test_identities']), 'All twenty original local Noon bundle identities must execute'
+          for path, expected in bundle['source_files'].items():
+              content = Path(path).read_bytes()
+              assert len(content) == expected['bytes'] and hashlib.sha256(content).hexdigest() == expected['sha256'], 'Recovered local source bytes changed: ' + path
+          channels = ('amazon_sa', 'noon_ksa', 'trendyol_ksa')
+          original_names = (
+              'test_separate_processes_commit_one_order_receipt_and_line',
+              'test_real_cancellation_race_restart_and_provider_warehouse_isolation',
+              'test_real_shared_component_and_partial_return_have_zero_business_writes',
+          )
+          original = {row.get('name') for row in cases if row.get('classname', '').endswith('test_marketplace_hub_mongo')}
+          assert original == {f'{name}[{channel}]' for name in original_names for channel in channels}, 'Original nine Mongo cases must remain'
+          review = [row for row in cases if row.get('classname', '').endswith('test_marketplace_hub_mongo_review')]
+          assert len(review) >= 30, 'New lifecycle/restart/review Mongo matrix did not execute'
+          assert all(sum(channel in row.get('name', '') for row in review) >= 10 for channel in channels)
+          terminal = [row for row in cases if row.get('classname', '').endswith('test_marketplace_hub_mongo_terminal_review')]
+          assert len(terminal) >= 36, 'Symmetric terminal-evidence Mongo matrix did not execute'
+          assert all(sum(channel in row.get('name', '') for row in terminal) >= 12 for channel in channels)
+          readonly = [row for row in cases if row.get('classname', '').endswith('test_marketplace_hub_readonly_mongo')]
+          assert len(readonly) >= 9, 'Native connection stop/restart Mongo matrix did not execute'
+          assert all(sum(channel in row.get('name', '') for row in readonly) >= 3 for channel in channels)
+          impact = [row for row in cases if row.get('classname', '').endswith('test_marketplace_hub_impact')]
+          assert len(impact) >= 31, 'Whole-order impact/mapping regressions did not execute'
+          proposals = [row for row in cases if row.get('classname', '').endswith('test_marketplace_hub_proposals_mongo')]
+          assert len(proposals) >= 5, 'Shared last-piece real-Mongo matrix did not execute'
+          races = {row.get('name') for row in proposals if row.get('name', '').startswith('test_real_three_channel_processes_allocate_last_blue_once_then_partial_cancel_and_retry[')}
+          assert races == {f'test_real_three_channel_processes_allocate_last_blue_once_then_partial_cancel_and_retry[{channel}]' for channel in channels}
+          proposal_identities = {row.get('name') for row in proposals}
+          required_proposal_identities = {
+              'test_real_unmatched_unknown_and_platform_orders_cannot_block_independent_proved_resources',
+              'test_real_source_generation_is_immutable_across_independent_clients',
+          }
+          assert required_proposal_identities <= proposal_identities, 'Each protected proposal Mongo case must execute by exact name'
+          page_cases = {row.get('name') for row in cases if row.get('classname', '').endswith('test_marketplace_hub_journey_pages_mongo')}
+          required_page_cases = {
+              f'test_real_overlapping_page_restart_replay_keeps_two_units_and_twenty_four[{status}-{channel}]'
+              for status in ('confirmed', 'partially_shipped') for channel in channels
+          } | {
+              f'{name}[{channel}]'
+              for name in (
+                  'test_real_conflicted_overlap_preserves_prior_claim_and_independent_order_after_restart',
+                  'test_real_partial_cancel_with_one_unknown_option_quarantines_whole_prior_claim',
+              ) for channel in channels
+          } | {'test_real_same_order_number_keeps_channel_seller_and_package_claims_separate'}
+          assert required_page_cases <= page_cases, 'Each overlapping-page, claim-hold and restart Mongo identity must execute'
+          catalog_cases = {row.get('name') for row in cases if row.get('classname', '').endswith('test_marketplace_hub_catalog_batch')}
+          required_catalog_cases = {
+              'test_all_catalog_cases_and_replays_read_the_same_already_net_source_once',
+              'test_standalone_and_bundle_share_nine_net_component_units_without_subtracting_safety_twice',
+              'test_last_shared_unit_cannot_be_promised_to_both_single_and_bundle_or_other_channels',
+          } | {
+              f'{name}[{channel}]' for name in (
+                  'test_native_sku_collision_does_not_create_two_listings_for_different_internal_products',
+                  'test_ordinary_planner_failure_after_one_product_does_not_hide_independent_channels',
+                  'test_failure_after_first_product_rolls_back_only_that_channel_and_preserves_the_other_two',
+              ) for channel in channels
+          }
+          assert required_catalog_cases <= catalog_cases, 'Catalog source-once, native identity and independent-channel cases must execute'
+          exposure_cases = {row.get('name') for row in cases if row.get('classname', '').endswith('test_marketplace_hub_catalog_exposure')}
+          required_exposure_cases = {
+              'test_existing_unchanged_offer_uses_the_last_net_unit_before_single_and_bundle_comparisons',
+              'test_repeated_scratch_preview_does_not_add_exposure_or_another_listing_identity',
+              'test_unknown_published_quantity_blocks_shared_increases_but_keeps_content_diffs_and_independent_drafts',
+              'test_explicit_none_policy_holds_increases_without_erasing_price_images_or_existing_independent_offers',
+              'test_missing_shared_targets_does_not_block_an_explicit_policy_for_an_independent_component',
+              'test_replay_cannot_use_an_unconfirmed_quantity_reduction_to_enable_another_shared_listing',
+              'test_old_exposure_remains_when_its_channel_fails_after_the_first_product',
+              'test_overexposure_is_a_visible_negative_difference_not_zero_or_released_capacity',
+          } | {f'test_unproved_manifest_or_policy_generation_cannot_become_an_authority_for_additional_exposure[{change}]'
+               for change in ('incomplete_manifest', 'wrong_observation_generation', 'wrong_policy_generation')}
+          assert required_exposure_cases <= exposure_cases, 'Existing-offer exposure, independent components and explicit policy acceptance must execute'
+          exposure_unit_cases = {row.get('name') for row in cases if row.get('classname', '').endswith('test_marketplace_hub_catalog_exposure_unit')}
+          assert {
+              'test_reduction_does_not_free_capacity_for_a_new_offer_before_confirmation',
+              'test_unchanged_native_quantity_cannot_switch_bom_to_an_unaccounted_component',
+              'test_existing_overexposure_is_reported_without_crediting_a_requested_reduction',
+          } <= exposure_unit_cases, 'Unconfirmed reductions, changed components and existing overexposure must stay visible'
+          handover = {row.get('name') for row in cases if row.get('classname', '').endswith('test_marketplace_hub_noon_handover')}
+          assert {
+              'test_default_change_cannot_rewrite_an_existing_method_snapshot',
+              'test_one_dropoff_trip_is_separate_from_two_parcel_fees_and_replays_once',
+              'test_missing_trip_record_does_not_manufacture_a_zero_transport_fee',
+          } <= handover, 'Noon default-snapshot and batch-cost cases must execute'
+          journeys = [row for row in cases if row.get('classname', '').endswith('test_marketplace_hub_journey')]
+          assert len(journeys) >= 28, 'Native fake-read to match/hold journeys did not execute'
+          recovery = [row for row in cases if row.get('classname', '').endswith('test_marketplace_hub_lab_recovery_mongo')]
+          assert len(recovery) >= 4, 'Full lab interruption/restart proof did not execute'
+          assert not any(row.find(tag) is not None for row in cases for tag in ('skipped', 'failure', 'error'))
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: marketplace-backend-acceptance
+          path: marketplace-results.xml
+          if-no-files-found: error
+  frontend:
+    name: Arabic staging, page grants and navigation
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.23.2'
+      - run: corepack enable && corepack prepare yarn@1.22.22 --activate
+      - run: yarn install --frozen-lockfile --non-interactive
+        working-directory: frontend
+      - name: Test Arabic page and real route guards
+        working-directory: frontend
+        env:
+          CI: 'true'
+        run: >-
+          yarn test --watchAll=false --runInBand --runTestsByPath
+          src/pages/MarketplaceHub.test.jsx src/pages/MarketplaceHub.integration.test.jsx src/pages/MarketplaceHub.connections.test.jsx
+          src/pages/MarketplaceProposalLab.test.jsx
+          src/pages/MarketplaceFulfillmentPreview.test.jsx
+          src/pages/MarketplaceCatalogPreview.test.jsx
+          src/components/MezanV2NavigationShell.test.jsx
+          src/components/OwnerOnlyRoute.test.jsx src/App.operationalRoutes.test.jsx
+      - name: Compile the complete source without deployment
+        working-directory: frontend
+        env:
+          REACT_APP_BACKEND_URL: http://127.0.0.1:8897
+        run: node node_modules/vite/bin/vite.js build

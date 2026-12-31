@@ -1,0 +1,43 @@
+{
+  "order": {
+    "orderId": "SYN-PUBLIC-AMAZON-ORDER-1",
+    "createdTime": "2024-12-25T09:15:00Z",
+    "lastUpdatedTime": "2024-12-25T16:30:00Z",
+    "salesChannel": {
+      "channelName": "AMAZON",
+      "marketplaceId": "A17E79C6D8DWNP",
+      "marketplaceName": "Amazon.sa"
+    },
+    "fulfillment": {
+      "fulfillmentStatus": "SHIPPED",
+      "fulfilledBy": "MERCHANT"
+    },
+    "proceeds": {
+      "grandTotal": {
+        "amount": "103.97",
+        "currencyCode": "SAR"
+      }
+    },
+    "orderItems": [
+      {
+        "orderItemId": "SYN-PUBLIC-AMAZON-LINE-1",
+        "quantityOrdered": 3,
+        "product": {
+          "sellerSku": "SYN-PUBLIC-AMAZON-SKU-1",
+          "title": "SYNTHETIC PUBLIC EXAMPLE PRODUCT 1",
+          "price": {
+            "unitPrice": {
+              "amount": "29.99",
+              "currencyCode": "SAR"
+            },
+            "priceDesignation": "BUSINESS_PRICE"
+          }
+        },
+        "fulfillment": {
+          "quantityFulfilled": 3,
+          "quantityUnfulfilled": 0
+        }
+      }
+    ]
+  }
+}

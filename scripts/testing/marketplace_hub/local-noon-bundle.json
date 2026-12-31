@@ -1,0 +1,44 @@
+{
+  "kind": "recovered_local_noon_bundle",
+  "source_files": {
+    "backend/integrations/marketplaces/__init__.py": {
+      "bytes": 82,
+      "sha256": "82de8f113b2d1630d327302b5c95e100e6278c8a116b1e0dad6932b60facfd4c"
+    },
+    "backend/integrations/marketplaces/core.py": {
+      "bytes": 8339,
+      "sha256": "0ab2a8d79a302a7b985e7b07b34110bf890cfa4b5d0898aca1858bc00e15f3f8"
+    },
+    "backend/integrations/marketplaces/noon_statements.py": {
+      "bytes": 5669,
+      "sha256": "eb9f794b1d88430b2a653fc45601018c97f39ce2dc2cb3372a57daae5dc225b7"
+    },
+    "backend/tests/test_marketplace_channels_v1.py": {
+      "bytes": 10916,
+      "sha256": "2e167d5ea265be3e51d0a61b6d98a3b8e0cda5710d6ec8c3fc7733a476506f09"
+    }
+  },
+  "test_identities": [
+    "ReadinessTests.test_dropoff_and_unavailable_pickup_do_not_block_data_preparation",
+    "ReadinessTests.test_pending_merchant_or_credentials_are_reported_for_each_provider",
+    "ReadinessTests.test_unknown_provider_and_blank_identifiers_are_rejected",
+    "ProductPreviewTests.test_binding_cannot_cross_tenant_store_provider_or_external_account",
+    "ProductPreviewTests.test_conflicting_sku_is_rejected_without_replacing_existing_binding",
+    "ProductPreviewTests.test_sku_matching_preserves_case_and_does_not_guess",
+    "ProductPreviewTests.test_inventory_preview_uses_available_quantity_and_preserves_zero",
+    "ProductPreviewTests.test_inventory_rejects_unknown_stale_future_unverified_or_foreign_inputs",
+    "ProductPreviewTests.test_order_line_preserves_money_and_scoped_identity",
+    "ProductPreviewTests.test_order_requires_binding_matching_currency_and_valid_money",
+    "NoonStatementTests.test_signed_components_and_decimal_totals_are_preserved_without_guessing_vat",
+    "NoonStatementTests.test_missing_total_is_unknown_instead_of_zero",
+    "NoonStatementTests.test_exact_repeated_rows_are_retained_and_flagged_with_distinct_source_keys",
+    "NoonStatementTests.test_unknown_partner_sku_is_visible_and_never_silently_bound",
+    "NoonStatementTests.test_bom_and_quoted_commas_are_supported",
+    "NoonStatementTests.test_duplicate_headers_missing_schema_and_bad_row_width_are_rejected",
+    "NoonStatementTests.test_foreign_partner_currency_scope_and_unknown_identity_are_rejected",
+    "NoonStatementTests.test_nonfinite_ambiguous_and_excessive_precision_money_is_rejected",
+    "NoonStatementTests.test_input_size_and_row_limits_are_bounded",
+    "NoonStatementTests.test_financial_preview_does_not_mix_accounts_in_source_identity"
+  ],
+  "version": 1
+}
