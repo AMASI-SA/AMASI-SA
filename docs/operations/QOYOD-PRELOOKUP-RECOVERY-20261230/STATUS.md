@@ -1,5 +1,35 @@
 # Qoyod prelookup recovery — operational handoff
 
+## CURRENT paid-send goal BLOCKED by admission; scans/audit complete,0new sends
+
+Final native backlog read19:47:01UTC is untruncated:605total,287COD,318nonCOD-method
+candidates; current ready_to_send0/quarantined596/retryable_sync9. Current known
+methods are NOT proof every318is currently fully paid. All9separate previews were
+eligiblefalse; do not substitute a generic send path. NonCOD reasons:
+260automatic interruptions,11unknown manual outcomes,35QoyodHTTP holds,
+9Salla-refresh holds,3otherwise no-code rows with existing Salla-refresh needs_review
+manual jobs. Existing positive invoice/payment outcomes were excluded, not replayed.
+
+Full provider/matching scan succeeded19:35UTC; source-specific backlog staleflag
+remains disclosed despite that timestamp. Updated header from the stored result:
+605remaining inclCOD/held, last successful scan22:35Riyadh. No repeat full scan.
+Native cohort audit completed by19:46:21UTC: busyfalse/cursor released by its own
+finally, can_activatefalse. Counts unchanged50/199 (43sent/5audit/2excluded),4rounding
+review. Terminal reasons138not_proven_old_product_404/6ineligible/1paymentineligible
+remain; pending0. No activation, release rebind, foreign lock clearing or replay.
+
+Complete per-order318nonCOD hold projection exported via rendered native JSON,
+gzip1810B/SHA25670950fd70a63da9a63c0826004b6813118e1f524b1d788c36717ec3411721094,
+decoded and independently hash/count checked, preserved privately as JSON and CSV.
+No customer/owner/credential fields. Detailed private continuation marks the goal
+blocked, NOT all paid orders sent. New send requests0; new provider invoices0;
+new provider payments0. Only read/provider-sync/local-audit/count refresh actions.
+
+Next requires original evidence/admission resolving prior unknown/interrupted
+outcomes before any send; do not force current318holds, repeat completed work,
+clear leases or retry known successful pairs. No active operation from this turn
+remains; no code changes/new deployment or contact/coordination with other chats.
+
 ## CURRENT fresh full scan succeeded; ready-to-send0; own native read-only audit running
 
 Full scan completed19:35:18.133398UTC, last_errornull/runningfalse/stalefalse
