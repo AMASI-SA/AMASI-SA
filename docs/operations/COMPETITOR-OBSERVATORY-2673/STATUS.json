@@ -7,10 +7,10 @@
   "source_base_sha": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
   "status_branch": "codex/competitor-observatory-2673-ops",
   "status_branch_base_sha": "6b69ea5eaf2af9edce30b305a2a18424ebdaf1c7",
-  "observed_at_utc": "2026-12-31T12:06:47.909389+00:00",
+  "observed_at_utc": "2026-12-31T12:09:43.737638+00:00",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2694",
   "draft": false,
-  "state": "PR2694 normally merged asM765c09d4 after all original and automatic ready checks, exactBtree verified; nativeApp update/rehearsal and guarded publish still pending.",
+  "state": "Native /app fast-forwarded under original inactiveguard to reviewedM765c09d4; clean/exactintent confirmed; mandatory actual adapter rehearsal next beforeanylease.",
   "development_acceptance": {
     "reviewed_source_sha": "42cfebf7b83fbd47bb13cdd8ba64b9ebc3c72fc2",
     "original_delivery_sha": "bc299d8440cfa8abf76c985117eae89cd262942d",
@@ -113,7 +113,7 @@
     "latest_native_premerge_gate": "Root original12:05:00.211193UTC:inactive/prod6f/clean/freshfetch6f before authorized normalmerge. No /app source update yet."
   },
   "remaining": [
-    "Original inactiveguard and exact nativeApp fast-forward to verifiedM765c09d4, preserving unrelated files.",
+    "Mandatory actualnative governedadapterrehearsal on reviewedM765c09d4 beforeanylease.",
     "Mandatory native governed adapter rehearsal with exact reviewedclientorigin/intent/packageboundary beforeanylease.",
     "Originalprepare/prepublish, one authorizedpublish, explicitnewerDeploymentSucceeded, originalverify3 andinactiveguard.",
     "Explicit return ofsharedrelease role tofinancialcoordinator aftermatchingguardclosure andsharedworkend.",
@@ -134,12 +134,12 @@
     "only_diff_after_A": "release/release-intent-v5.json",
     "root_receipt_SHA256": "84f08bb837da115e5bd9dfc1af8b43951720ae88819a7d8e0377ae03cd47b094"
   },
-  "deployment": "authorized by owner, gated; not performed",
-  "release_guard": "No observatory lease/prepare/prepublish/verify. Nativeguard12:05 inactive beforeGitHubmerge; mustrefreshoriginalinactive beforeAppupdate/rehearsal.",
+  "deployment": "Authorized/gated; native source updated but actual governed rehearsal and publication notperformed; productionruntimeprevious.",
+  "release_guard": "Originalnativeguard inactive before/immediatelybefore/afteractualff12:08:16-17UTC. No observatorylease/prepare/prepublish/verify. Nativeadapterrehearsal stillrequired beforelease.",
   "production_changed": false,
   "continuity_ledger": "Issue1006 is at platform comment limit; current task issue2673, Draft2683 and this separate unmerged Ops status branch hold continuation. Ops commits must not be merged into source A2 or after B.",
-  "next_safe_action": "Run originalguardinactive from/app; freshfetch and assertM765c09d4/tree9d94/currentbranchclean, recheckuntrackedcollisions; gitmerge--ff-only toexactoriginM preservingallotherfiles. Then mandatory native cdfrontend/yarnbuild adapter rehearsal beforeanylease.",
-  "previous_status_checkpoint_sha": "40d5548ba8aa8b74bf213d04bcf2e260e243c938",
+  "next_safe_action": "From /app run originalstatus and confirm inactive; invoke actual cdfrontend/yarnbuild adapter with exact REACT_APP_BACKEND_URL=https://mezansalla.com, preserve full sanitized native log, exact sourceA66/runtimeRG5bace/intent/packageboundary match. No lease during bootstrap/install/rehearsal.",
+  "previous_status_checkpoint_sha": "42a1c909944cb944a95231278a98516759b4ee49",
   "historical_frozen_B_sha": "0954a2e528eeb1d8e8fb09436219162bbad9ca7e",
   "intent_commit_B": "094d15a5acd10cc5f7c46eba69de98cec9ac1f2b",
   "frozen_B_final_checks": {
@@ -1316,5 +1316,21 @@
     "published_XML": 0,
     "published_ZIPs": 0
   },
-  "production_branch_head_M": "765c09d4d60007d1870ae3814643636a36629345"
+  "production_branch_head_M": "765c09d4d60007d1870ae3814643636a36629345",
+  "native_App_source_update": {
+    "started_at_utc": "2026-12-31T12:08:16.806621+00:00",
+    "finished_at_utc": "2026-12-31T12:08:17.883847+00:00",
+    "method": "git merge --ff-only origin/hotfix/prod-snap-meta-final",
+    "deployment_M": "765c09d4d60007d1870ae3814643636a36629345",
+    "source_A": "66a1f7993e9bfa8f98018420977fb2879ad24f3d",
+    "runtime_release_id_expected": "rg5-bace29958ae9764584f93a72353cee981886f021f8303dfa71b0203df145a187",
+    "incoming_changed_paths": 81,
+    "untracked_collisions": 0,
+    "all_13_original_commands_exit_zero": true,
+    "tracked_clean": true,
+    "intent_SHA256": "4850d9b3641224ffc0a6a2401e2ac2a8c1db35fd9b26a7adc93e881eaf53c21d",
+    "guard_before_and_immediately_before_ff_and_after": "inactive",
+    "unrelated_files_preserved": true,
+    "original_receipt_SHA256": "1d36120faec949e168e72c53e70c3b05ac712cfcfa75d09b15ef1f7d4c8e0566"
+  }
 }
