@@ -7,10 +7,10 @@
   "source_base_sha": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
   "status_branch": "codex/competitor-observatory-2673-ops",
   "status_branch_base_sha": "6b69ea5eaf2af9edce30b305a2a18424ebdaf1c7",
-  "observed_at_utc": "2026-12-31T05:29:28.483620+00:00",
+  "observed_at_utc": "2026-12-31T10:16:42.610886+00:00",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2694",
   "draft": true,
-  "state": "All39 first-attempt source66a workflows SUCCESS, original results independently sealed; supervisor accepts source/runtime bridge and conditionally authorizes nextA after explicit financial handoff/finalbase; no finalA/B",
+  "state": "All39 source66a workflows passed; low dependency advisory explicitly disclosed under unchanged policy; supervisor conditionalA valid; financial-to2694 handoff requested by supervisor but not received.",
   "development_acceptance": {
     "reviewed_source_sha": "42cfebf7b83fbd47bb13cdd8ba64b9ebc3c72fc2",
     "original_delivery_sha": "bc299d8440cfa8abf76c985117eae89cd262942d",
@@ -99,11 +99,11 @@
     "existing_monitors": "no start/stop/configuration actions taken against existing monitors"
   },
   "coordination": {
-    "next_release_turn": "Financial owners retain their active operational window; observatory waits for explicit handoff and final base",
-    "shared_window_reference": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8245055362",
-    "active_other_lease": "Owner reports2692 original guard inactive; this chat has no shared-window handoff and has run no shared guard",
+    "next_release_turn": "Supervisor requests2695 coordinator agree explicit financial-to2694 handoff then return to financial coordination after observatory guard closes. Request delivered to coordinator; no handoff received.",
+    "shared_window_reference": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8249737618",
+    "active_other_lease": "Last Qoyod owner08:46UTC originalinactive only historical; current recipient fresh guard/jobs/cycle read pending explicit handoff.",
     "source_extension_decision_requested": "https://github.com/AMASI-SA/AMASI-SA/issues/2673#issuecomment-8233698550",
-    "gui_access": "new local browser and native kernels fail asset initialization; no supported Emergent SSH/API path established",
+    "gui_access": "Updated ComputerUse runtime successfully returned inventory; previous kernel-asset failure no longer current. Target project binding and original guard proof not yet read.",
     "prior_release_window": "2692 completion is now documented; current financial work and upcoming2695 must be coordinated without interference"
   },
   "remaining": [
@@ -118,8 +118,8 @@
   "release_guard": "isolated original adapter candidate validation only; no shared /app status, rehearsal, prepare, prepublish, verify or lease by this chat",
   "production_changed": false,
   "continuity_ledger": "Issue1006 is at platform comment limit; current task issue2673, Draft2683 and this separate unmerged Ops status branch hold continuation. Ops commits must not be merged into source A2 or after B.",
-  "next_safe_action": "Follow explicit financial2694/2695 order/handoff and refetch actualMain. All39 sourceCI done. AdoptA only under8245062881 conditions; no B or shared/app action before window/base resolution.",
-  "previous_status_checkpoint_sha": "1aee250853538f7a803fe3bff565e036ee7bcf50",
+  "next_safe_action": "Receive coordinator's explicit2694 allocation per8249737618, then acknowledge and freshly inspect origin/originalguard/jobs/cycle. Adopt unchanged6f/66a A only after conditions and reverify18305461775; then intent-onlyB and originalB gates. No repeated order request or source/policy change.",
+  "previous_status_checkpoint_sha": "39236f463d00e81993661037b5ad7bc5f7f8f5bb",
   "historical_frozen_B_sha": "0954a2e528eeb1d8e8fb09436219162bbad9ca7e",
   "intent_commit_B": null,
   "frozen_B_final_checks": {
@@ -586,7 +586,7 @@
     "observatory_current_B_exists": false,
     "final_base_still_pending": true,
     "active_lease_owner": null,
-    "state": "2692 production proof completed; financial work continues under its owner; inactive guard is not publication handoff",
+    "state": "2695 and2696 independently ready and awaiting their exact-version owner decisions. Qoyod final read-only handoff names no recipient; supervisor8249737618 asks2695 coordinator to allocate next turn explicitly. No assignment inferred.",
     "reference": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8242747959",
     "original_2692_verify": "owner-reported original exit0/verified true/three probes and original status inactive",
     "explicit_shared_window_handoff": false,
@@ -594,7 +594,12 @@
     "upcoming_financial_A": "bb9f5de64203896e9e51be8259f6d9f5a33a834e",
     "upcoming_financial_B": "a81f7f903761092414c473402637d8787cd1d1cf",
     "upcoming_financial_B_accepted_by_this_chat": false,
-    "upcoming_reference": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8243273865"
+    "upcoming_reference": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8243273865",
+    "upcoming_financial_PRs": [
+      2695,
+      2696
+    ],
+    "current_Main_after_fresh_fetch": "6f37b4b3328ced92c1c1654beacb3f3694894d15"
   },
   "future_base_preflight": {
     "kind": "private_index_transfer_preflight_only",
@@ -1073,5 +1078,39 @@
     "original_CI_receipt_sha256": "8dc47fd5fb2a23ef3c150ee9aa7e3be0198f75353ba6c992f3d1c50108395ccf",
     "Root_reader_corrections": "Primary checkout uses merge9416 with equal source tree; Operational explicitly checks out66a. Grouped normalized jobs bound via runID and same-ID original commit checks; missing job head fields not invented. Reader assertions retained; no CI rerun.",
     "final_A_or_B_or_window_handoff_or_production_proved": false
+  },
+  "dependency_advisory_disclosure": {
+    "supervisor_reference": "https://github.com/AMASI-SA/AMASI-SA/issues/2673#issuecomment-8246102443",
+    "source_git_sha": "66a1f7993e9bfa8f98018420977fb2879ad24f3d",
+    "original_workflow_run": 52904853577,
+    "original_job": 163788098146,
+    "original_log_SHA256": "36a84c52f8cd2a9cdd003922c0ba1dc00ebf276f7169c89471bc70f157fb12d4",
+    "gate_result": "SUCCESS",
+    "unique_advisories": [
+      {
+        "id": "GHSA-w4g8-mp59-hhc3",
+        "severity": "low",
+        "package": "glob",
+        "resolved_version": "15.0.5",
+        "dependency_paths": [
+          "exceljs>archiver>archiver-utils>glob",
+          "exceljs>archiver>zip-stream>archiver-utils>glob"
+        ]
+      }
+    ],
+    "summary_counts": {
+      "info": 0,
+      "low": 2,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0
+    },
+    "audit_exceptions": "NONE",
+    "blocking_advisories": 0,
+    "success_means_no_advisories": false,
+    "workflow_unchanged_from_base": true,
+    "pins_policy_changed": false,
+    "CI_rerun_for_advisory": false,
+    "next_B_or_changed_base": "Review actual new original audit under same existing policy; do not transfer old clean-audit claims."
   }
 }
