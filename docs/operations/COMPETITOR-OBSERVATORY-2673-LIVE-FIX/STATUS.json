@@ -4,7 +4,8 @@
   "branch": "codex/competitor-observatory-2673-live-qualification-fix",
   "base": "7960688b4a1796f235784000483286596aa9e25c",
   "supervisor_direction": "https://github.com/AMASI-SA/AMASI-SA/issues/2673#issuecomment-8258074571",
-  "state": "WIP for independent Draft review; not ready for merge or release",
+  "state": "Draft PR2700 for independent review; final governed CI pending, not ready for merge or release",
+  "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2700",
   "changes": [
     "Permit one terminal slash alias only for an alphanumeric category path explicitly allowed both ways by the same profile; preserve every other URL component and full scope/order evidence.",
     "Retain requested source identity and actual document URL separately; preserve registered URL, definition and history on alias resave and duplicate creation.",
@@ -21,14 +22,28 @@
     "skipped": 0,
     "environment": "Existing isolated Windows Python3.13.15 / pytest9.1.1; secondary evidence, not governed Linux CI",
     "command": "python -m pytest --noconftest -q -Werror --junitxml=<private artifact> <nine affected observatory modules>",
-    "actual_HTTPS_alias_cases_collected_not_executed_locally": 2,
+    "actual_HTTPS_alias_cases_executed_locally": 2,
+    "actual_HTTPS_alias_cases_passed": 2,
+    "actual_HTTPS_environment": "Disposable loopback-only Mongo8.0.12 replica set, actual verified TLS and two route apps, existing Windows Python3.13.15 environment; owned test Mongo stopped after execution",
     "governed_CI_pending": true
+  },
+  "first_governed_CI": {
+    "source_sha": "7ab4187ca4221cb2da65d37fa0eed5d501fbd70f",
+    "run": 52991930297,
+    "backend_passed": 627,
+    "backend_failed": 2,
+    "backend_skipped": 0,
+    "frontend": "success",
+    "classification": "New TLS fixture requested a third fresh preview within8s while both fixed global permits retain receipts for60s. No server/runtime failure or assertion was waived. Fixture now reuses each verified logical preview key for its same-URL save, as the existing harness source helper does; all preview, resave, duplicate and collection assertions remain.",
+    "production_code_changed_after_first_CI": false,
+    "deadlines_retention_or_security_controls_changed": false,
+    "automatic_rerun_of_same_commit": false
   },
   "additional_regression": "A deterministic simultaneous first-save test found a same-URL timestamp overwrite; insert queries now require no existing revision, so both same and opposite spellings recover the winner without changing its history boundary.",
   "worker_compatibility": "Collector, child bridge, HTTPS client, worker command, configuration schema and HTTP contract unchanged. Only server qualification/registration/read projection change. Current reviewed worker remains on its existing image and private configuration; actual HTTPS/Mongo cases cover the old result shape. No worker rebuild or binding expansion.",
   "remaining": [
-    "Focused final and affected regression checks; real HTTPS and Mongo fixture coverage in governed CI.",
-    "Review source diff, worker transport compatibility and private-data scan, push clean task branch and open Draft PR.",
+    "Governed CI for the corrected TLS fixture on the next source commit; no same-commit rerun.",
+    "Independent source review and final evidence qualification, including worker compatibility and private-data scan.",
     "Supervisor review and financial coordination before any additional v5 release path."
   ],
   "production_source_changed_by_this_fix": false,
@@ -36,5 +51,5 @@
   "prior_verified_release_or_frozen_B_modified": false,
   "existing_permanent_collection_continues": true,
   "source_configuration_or_product_data_in_public_repository": false,
-  "next_safe_action": "Run focused and affected regression checks, extend actual HTTPS route coverage, then open the independent Draft for review."
+  "next_safe_action": "Push the corrected test fixture and continuity record, preserve first CI failure, observe new automatic CI and current scheduled collection, and request supervisor review before any additional release."
 }

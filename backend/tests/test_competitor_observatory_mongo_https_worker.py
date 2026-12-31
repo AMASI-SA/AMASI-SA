@@ -584,28 +584,39 @@ async def test_actual_https_category_alias_lifecycle_and_same_round_historical_p
         await h.approve(browser, config=config)
         worker, _ = await h.worker(browser, config=config)
 
-        async def native_preview_action(method, path, requested, actual):
+        async def native_preview_action(method, path, requested, actual, *, key, consume=True):
             waiter = asyncio.create_task(browser.request(method, BASE + path,
-                headers=h.native(key=uuid4().hex), json={'url': requested}))
+                headers=h.native(key=key), json={'url': requested}))
             h.requests.append(waiter)
-            task = await h.claim(worker, 'preview')
-            assert task['url'] == requested
-            assert (await worker.submit(task, result=category_result(actual, preview=True)))['status'] == 'accepted'
+            if consume:
+                try:
+                    task = await h.claim(worker, 'preview')
+                except AssertionError:
+                    if waiter.done():
+                        response = await waiter
+                        pytest.fail(f'native {method} {path} returned before preview: {response.status_code} {response.text}')
+                    raise
+                assert task['url'] == requested
+                assert (await worker.submit(task, result=category_result(actual, preview=True)))['status'] == 'accepted'
             response = await asyncio.wait_for(waiter, 10)
             assert response.status_code in {200, 201}, response.text
             return response.json()
 
-        preview = await native_preview_action('POST', '/sources/preview', first_url, alternate)
+        # Each verified logical preview is reused for its same-URL save, as in
+        # the existing native source helper. Two global permits intentionally
+        # retain receipts for 60s; a third fresh preview cannot be expected in 8s.
+        first_key, second_key = uuid4().hex, uuid4().hex
+        preview = await native_preview_action('POST', '/sources/preview', first_url, alternate, key=first_key)
         assert preview['url'] == first_url and preview['evidence']['document_url'] == alternate
-        source = await native_preview_action('POST', '/sources', first_url, alternate)
+        source = await native_preview_action('POST', '/sources', first_url, alternate, key=first_key, consume=False)
         first = await h.queue(browser, source)
         task = await h.claim(worker, 'collection')
         assert (await worker.submit(task, result=category_result(alternate)))['status'] == 'accepted'
         initial = await h.db[RUNS].find_one({'_id': first['id']})
         assert 'evidence' not in initial  # Exercise the already-persisted old shape.
 
-        updated = await native_preview_action('PATCH', f'/sources/{source["id"]}', alternate, first_url)
-        duplicate = await native_preview_action('POST', '/sources', alternate, first_url)
+        updated = await native_preview_action('PATCH', f'/sources/{source["id"]}', alternate, first_url, key=second_key)
+        duplicate = await native_preview_action('POST', '/sources', alternate, first_url, key=second_key, consume=False)
         for value in (updated, duplicate):
             assert (value['id'], value['url'], value['definition_key']) == (source['id'], first_url, source['definition_key'])
         assert await h.db[SOURCES].count_documents({'user_id': 'owner-a'}) == 1
