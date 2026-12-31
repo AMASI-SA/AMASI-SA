@@ -7,10 +7,10 @@
   "source_base_sha": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
   "status_branch": "codex/competitor-observatory-2673-ops",
   "status_branch_base_sha": "6b69ea5eaf2af9edce30b305a2a18424ebdaf1c7",
-  "observed_at_utc": "2026-12-31T12:00:51.840746+00:00",
+  "observed_at_utc": "2026-12-31T12:06:47.909389+00:00",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2694",
   "draft": false,
-  "state": "B094 originalCI independently sealed; PR2694 made ready11:58:24UTC. Three automatically triggered ready_for_review workflows are separately checked, no source/App/lease/merge/publish change.",
+  "state": "PR2694 normally merged asM765c09d4 after all original and automatic ready checks, exactBtree verified; nativeApp update/rehearsal and guarded publish still pending.",
   "development_acceptance": {
     "reviewed_source_sha": "42cfebf7b83fbd47bb13cdd8ba64b9ebc3c72fc2",
     "original_delivery_sha": "bc299d8440cfa8abf76c985117eae89cd262942d",
@@ -110,22 +110,36 @@
     "current_cycle_activity": "Root authenticated nativeGET11:44:57UTC idle/complete; latest finish unchanged; nextdue is not future quiescence.",
     "current_reference_job_activity": "Root authenticated nativeGET11:45:21UTC:318 untruncated review_reference jobs,283succeeded35needs_review, queued/running/reference_queued0; does not establish all manual jobs or locks.",
     "latest_Root_window_update": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8253260629",
-    "latest_native_premerge_gate": "Root original read11:56:42.690765-11:56:43.968690UTC:inactive/prod6f/clean/freshfetch6f,sourcebranchB094/tree9d94 exact,81incoming paths,zero untrackedcollisions. No App source change."
+    "latest_native_premerge_gate": "Root original12:05:00.211193UTC:inactive/prod6f/clean/freshfetch6f before authorized normalmerge. No /app source update yet."
   },
   "remaining": [
-    "Refresh current role/origin/guard/conflict boundary and normal merge2694 preserving A/B and exactBtree; never mergeOps.",
-    "Fast-forward native /app preserving unrelated files only after inactiveguard; actual governed package rehearsal must exactly match trackedintent and packageboundary beforelease.",
-    "Originalv5 prepare/prepublish, one authorizedpublish, explicit newerDeploymentSucceeded, originalverify3 and inactive; retain Cloud/runtime evidence.",
-    "Return role explicitly to financial coordinator after guard closes and all shared source/publication work ends.",
-    "After successful release verification only, bind private intendedowner/eightlists and independently supervised roles; first complete realround, image/rank/history/report/livepage proof, preserve monitors."
+    "Original inactiveguard and exact nativeApp fast-forward to verifiedM765c09d4, preserving unrelated files.",
+    "Mandatory native governed adapter rehearsal with exact reviewedclientorigin/intent/packageboundary beforeanylease.",
+    "Originalprepare/prepublish, one authorizedpublish, explicitnewerDeploymentSucceeded, originalverify3 andinactiveguard.",
+    "Explicit return ofsharedrelease role tofinancialcoordinator aftermatchingguardclosure andsharedworkend.",
+    "Only afterreleaseverify: privateintendedowner/eightsources/persistentroles andfirstactualcomplete round/images/ranks/history/reports/livepage."
   ],
-  "merge": "authorized by owner, gated; not performed",
+  "merge": {
+    "performed": true,
+    "PR": 2694,
+    "method": "merge",
+    "sha": "765c09d4d60007d1870ae3814643636a36629345",
+    "parents": [
+      "6f37b4b3328ced92c1c1654beacb3f3694894d15",
+      "094d15a5acd10cc5f7c46eba69de98cec9ac1f2b"
+    ],
+    "B_tree_equal": true,
+    "tree": "9d94e016c3c7a88c3dc13d42651c1fb6574551a3",
+    "A_ancestor": true,
+    "only_diff_after_A": "release/release-intent-v5.json",
+    "root_receipt_SHA256": "84f08bb837da115e5bd9dfc1af8b43951720ae88819a7d8e0377ae03cd47b094"
+  },
   "deployment": "authorized by owner, gated; not performed",
-  "release_guard": "OriginalRoot /app status executed11:42:36UTC:inactive/prod6f/clean/freshfetch6f. No lease/prepare/prepublish/verify by observatory. Refresh before any App source update or rehearsal and before prepare/prepublish.",
+  "release_guard": "No observatory lease/prepare/prepublish/verify. Nativeguard12:05 inactive beforeGitHubmerge; mustrefreshoriginalinactive beforeAppupdate/rehearsal.",
   "production_changed": false,
   "continuity_ledger": "Issue1006 is at platform comment limit; current task issue2673, Draft2683 and this separate unmerged Ops status branch hold continuation. Ops commits must not be merged into source A2 or after B.",
-  "next_safe_action": "Review three automatic ready_for_review original runs on sameB094 until completion, preserve original40run seal separately; then fresh window/origin and normalmerge preserving Btree before guarded nativeAppff/rehearsal.",
-  "previous_status_checkpoint_sha": "672c7f11f198ec87946deb4061a0069e63406459",
+  "next_safe_action": "Run originalguardinactive from/app; freshfetch and assertM765c09d4/tree9d94/currentbranchclean, recheckuntrackedcollisions; gitmerge--ff-only toexactoriginM preservingallotherfiles. Then mandatory native cdfrontend/yarnbuild adapter rehearsal beforeanylease.",
+  "previous_status_checkpoint_sha": "40d5548ba8aa8b74bf213d04bcf2e260e243c938",
   "historical_frozen_B_sha": "0954a2e528eeb1d8e8fb09436219162bbad9ca7e",
   "intent_commit_B": "094d15a5acd10cc5f7c46eba69de98cec9ac1f2b",
   "frozen_B_final_checks": {
@@ -1279,11 +1293,28 @@
       "SnapchatSettings": 52960455385
     },
     "last_results": {
-      "MZ2AccountingModule": "running; backend pass, frontend tests done, realMongo running",
-      "SnapchatPublication": "success; scope succeeded,backend/frontend conditional skipped",
-      "SnapchatSettings": "success; guard succeeded,backend/frontend conditional skipped"
+      "MZ2AccountingModule": "success; backend93,frontend165/27suites,realMongo58+13+106+26",
+      "SnapchatPublication": "success; scope pass, downstream2conditionalSKIP",
+      "SnapchatSettings": "success; guard pass,downstream2conditionalSKIP"
     },
     "SnapchatReporting": "No run created: reviewed pull_request.paths do not intersect J..B. This is not a SKIPPED run.",
-    "new_private_evidence_separate_from_sealed_originals": true
-  }
+    "new_private_evidence_separate_from_sealed_originals": true,
+    "all_complete": true,
+    "current_B_workflows": {
+      "total": 43,
+      "success": 42,
+      "conditional_skip": 1
+    },
+    "current_B_checks": {
+      "total": 82,
+      "success": 72,
+      "conditional_skip": 10
+    },
+    "original_ready_receipt_SHA256": "2ceb19c6b2d94993b5d6465c94eac33187e510904238490c7641815cf76f0417",
+    "root_ready_seal_SHA256": "fbb9f017f533fffd506bcbf3d0ed9e8f417c374c0dc49a07d797a1ff5b039a4c",
+    "original_logs": 5,
+    "published_XML": 0,
+    "published_ZIPs": 0
+  },
+  "production_branch_head_M": "765c09d4d60007d1870ae3814643636a36629345"
 }
