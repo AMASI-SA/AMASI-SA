@@ -1,5 +1,5 @@
 {
-  "state": "FINANCIAL7555_SECURITY_HOLD_GLOB1505_OWNER_REQUESTED_FULL40_DATA_REVIEWED_CODE_INACTIVE",
+  "state": "FINANCIAL_BB9_DRAFT2695_PUSHED_FIRST_CI_RUNNING_GLOB15_UPSTREAM_REUSE_DATA_CLOSED",
   "source": {
     "source_A": "134f9b798d861d8b1b46245e901e91e5333c777d",
     "source_tree": "b319e9a447143b2856cda45ed8d908c1659a73ae",
@@ -37,8 +37,8 @@
     },
     "Root_read": "Complete original and peer terminal reports,03/04 reports/independent review, all three drivers/workflow, complete six functional patch including missing middle, actual04delta/source dependency pins and reuse contract."
   },
-  "next_safe_action": "Complete isolated exact3-file glob15.0.5 lock materialization and inspect all closure/version/provenance/engine/publication changes. Preserve original7555 SecurityFAIL/first-CI originals and immutable candidate; never waive/retry/retag it into B. After compatibility, unchanged strict audit/backport/full frontend checks and independent diff review, Root prepares a new actual Source and collects its own applicable workflow set/first candidate from fresh Main. Full40 remains component data only until financial21 is present in actualMain. Actual /app change/rehearsal still requires a new original inactive status and sufficient safe disk space; separate exact-version publish approval is required.",
-  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-67.json",
+  "next_safe_action": "Close and independently inspect first literalBB9 original CI/Stock/Balance/AMI/G47/current Qoyod12module/Gateway evidence and its new candidate/Linux loader chain. Do not infer whole Source success from23workflow status or the SecurityGate API result. After actual Source acceptance and fresh Main gate, prepare an exact new intent-onlyB and independent actual-object review, normal same-PR advance and first reviewed-B Host/package proofs. Never reuse old7555/C25 candidates/results. Full40 stays data only until actual financial base is merged. Original inactive shared status, safe Code disk capacity and separately authorized exact-version publication are still required.",
+  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-68.json",
   "publication_authority": false,
   "phase1_scope": "Not included in55aaf44 financial phase1. Preserve original134 success unchanged for next release.",
   "next_literal_source_CI_preparation": "Three-path existing-workflow extension prepared/static-reviewed NOT_RUN; public patch preserved in checkpoint53; no change to financial Source12/B.",
@@ -255,45 +255,15 @@
     "teams_may_propose_hunks": true
   },
   "next_parallel_preparation": {
-    "state": "FULL40_COMPONENT_DATA_REVIEWED_NOT_RUN",
-    "base_Source": "7555beb75b0c02089b16bb2ad104a459b1afd556",
-    "component_tree": "cec41ec5bf3bdd113df3c8735ccea1c0bd1849d3",
-    "component_backend": "8caa8a095ecf6b7dfa836444f73f6c9adef91d65",
-    "records": 7752,
-    "changed_paths": 40,
-    "modified": 33,
-    "added": 7,
-    "all40_origins_bodies_modes_hashes_verified": true,
-    "C01_triple_and_C02_Golden325_17_preserved": true,
+    "state": "FULL40_EXACT_BODIES_PRESERVED_NEW_BB9_COMPONENT_REFRESH_RUNNING_NOT_RUN",
+    "new_hypothetical_component_base": "bb9f5de64203896e9e51be8259f6d9f5a33a834e",
+    "actual_Main": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
     "financial21_in_actual_Main_precondition": false,
-    "C03_final_Source_base_identity_tests": null,
-    "fresh_streams_metadata": {
-      "observed_at": "2026-12-30T23:56:13.926Z",
-      "kind": "fresh stream-ref metadata only; no automatic model retarget",
-      "profit": {
-        "ref": "refs/heads/codex/amasi-profit-accuracy-20261230",
-        "sha": "5c2ec7fd7918ed730e5cb944c79fbedfce56f9ee"
-      },
-      "campaign": {
-        "ref": "refs/heads/codex/amasi-ads-intelligence-20261230",
-        "sha": "c288da91fe167846db4ed5813863cb401840fc72"
-      },
-      "campaignPR": {
-        "number": 2679,
-        "head": "c288da91fe167846db4ed5813863cb401840fc72",
-        "base": "b3a5442b1bd5c7b1804ec22ac197799713f613d9",
-        "branch": "codex/amasi-ads-intelligence-20261230",
-        "draft": true,
-        "merged": false,
-        "updated_at": "2026-12-30T19:08:43Z"
-      },
-      "Main": {
-        "ref": "refs/heads/hotfix/prod-snap-meta-final",
-        "sha": "d80b525496f3aa34f2ac17969e793df43538080e"
-      }
-    },
-    "recoverable_inert_patch": "docs/operations/AMASI-AI-MANAGEMENT-20261226/NEXT-STREAM-INTEGRATION/FULL40-SOURCE7555-01.patch.json",
-    "activation_or_live_authority": false
+    "prior_source7555_component_tree": "cec41ec5bf3bdd113df3c8735ccea1c0bd1849d3",
+    "prior_full40_patch_sha256": "53d19cf60b65cc9bacc6b2d29b5ac917a3ebc84fec6c3c5d4fe17c19d022f349",
+    "C01_triple_C02_marketingee6f_Golden325_17_unchanged": true,
+    "C03_final_Source_base_tests": null,
+    "feature_source_or_CI_profile_activated": false
   },
   "next_CI_review": "QUALIFIED_STATIC_PASS_NOT_RUN",
   "next_stream_hunks": {

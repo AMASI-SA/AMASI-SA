@@ -1,12 +1,12 @@
 {
   "schema": "stream_integration_boundaries_status_v1",
-  "state": "FINANCIAL7555_SECURITY_HOLD_GLOB1505_OWNER_REQUESTED_FULL40_DATA_REVIEWED_CODE_INACTIVE",
+  "state": "FINANCIAL_BB9_DRAFT2695_PUSHED_FIRST_CI_RUNNING_GLOB15_UPSTREAM_REUSE_DATA_CLOSED",
   "prepared_at_utc": "2026-12-30T19:29:20.332803+00:00",
   "fixed_profit_sha": "5c2ec7fd7918ed730e5cb944c79fbedfce56f9ee",
   "fixed_campaign_sha": "c288da91fe167846db4ed5813863cb401840fc72",
   "Main_reference": "b3a5442b1bd5c7b1804ec22ac197799713f613d9",
   "current_financial_model_tree": "84586263115241cc49bbafbd1286193742504f17",
-  "current_financial_Source_SHA": "7555beb75b0c02089b16bb2ad104a459b1afd556",
+  "current_financial_Source_SHA": "bb9f5de64203896e9e51be8259f6d9f5a33a834e",
   "current_financial20_definition": "19 financial paths + Gateway capture",
   "historical_financial20_definition": "19 financial paths + old intent; not current model",
   "scope": "تنسيق حدود ملفات وتكامل فقط؛ لا تطوير ميزات أوتنفيذ أو قبول مصدر/إصدار",
@@ -39,8 +39,8 @@
   "snapshot_policy": "لاretarget تلقائيًا؛ أيhead جديد يتطلب سجلًا ومراجعةصريحة.",
   "evidence_policy": "لاZIPbody أوauthorSTATUS كقبول؛ لاcustomer/token/private refs.",
   "adopted_utc": "2026-12-30T19:51:08.588500+00:00",
-  "current_financial_PR": 2693,
-  "current_financial_CI": "HOLD_ORIGINAL_SECURITY_FAIL",
+  "current_financial_PR": 2695,
+  "current_financial_CI": "FIRST_BB9_ORIGINAL_COLLECTION_RUNNING",
   "execution_scope": "execution fields describe the author D-only document-preparation stage; Root adoption and source Git writes are recorded separately below.",
   "Root_adoption": {
     "document_Git_commit_and_push": true,
@@ -77,76 +77,52 @@
       }
     ]
   },
-  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-67.json",
+  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-68.json",
   "next_parallel_preparation": {
-    "state": "FULL40_COMPONENT_DATA_REVIEWED_NOT_RUN",
-    "base_Source": "7555beb75b0c02089b16bb2ad104a459b1afd556",
-    "component_tree": "cec41ec5bf3bdd113df3c8735ccea1c0bd1849d3",
-    "component_backend": "8caa8a095ecf6b7dfa836444f73f6c9adef91d65",
-    "records": 7752,
-    "changed_paths": 40,
-    "modified": 33,
-    "added": 7,
-    "all40_origins_bodies_modes_hashes_verified": true,
-    "C01_triple_and_C02_Golden325_17_preserved": true,
+    "state": "FULL40_EXACT_BODIES_PRESERVED_NEW_BB9_COMPONENT_REFRESH_RUNNING_NOT_RUN",
+    "new_hypothetical_component_base": "bb9f5de64203896e9e51be8259f6d9f5a33a834e",
+    "actual_Main": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
     "financial21_in_actual_Main_precondition": false,
-    "C03_final_Source_base_identity_tests": null,
-    "fresh_streams_metadata": {
-      "observed_at": "2026-12-30T23:56:13.926Z",
-      "kind": "fresh stream-ref metadata only; no automatic model retarget",
-      "profit": {
-        "ref": "refs/heads/codex/amasi-profit-accuracy-20261230",
-        "sha": "5c2ec7fd7918ed730e5cb944c79fbedfce56f9ee"
-      },
-      "campaign": {
-        "ref": "refs/heads/codex/amasi-ads-intelligence-20261230",
-        "sha": "c288da91fe167846db4ed5813863cb401840fc72"
-      },
-      "campaignPR": {
-        "number": 2679,
-        "head": "c288da91fe167846db4ed5813863cb401840fc72",
-        "base": "b3a5442b1bd5c7b1804ec22ac197799713f613d9",
-        "branch": "codex/amasi-ads-intelligence-20261230",
-        "draft": true,
-        "merged": false,
-        "updated_at": "2026-12-30T19:08:43Z"
-      },
-      "Main": {
-        "ref": "refs/heads/hotfix/prod-snap-meta-final",
-        "sha": "d80b525496f3aa34f2ac17969e793df43538080e"
-      }
-    },
-    "recoverable_inert_patch": "docs/operations/AMASI-AI-MANAGEMENT-20261226/NEXT-STREAM-INTEGRATION/FULL40-SOURCE7555-01.patch.json",
-    "activation_or_live_authority": false
+    "prior_source7555_component_tree": "cec41ec5bf3bdd113df3c8735ccea1c0bd1849d3",
+    "prior_full40_patch_sha256": "53d19cf60b65cc9bacc6b2d29b5ac917a3ebc84fec6c3c5d4fe17c19d022f349",
+    "C01_triple_C02_marketingee6f_Golden325_17_unchanged": true,
+    "C03_final_Source_base_tests": null,
+    "feature_source_or_CI_profile_activated": false
   },
   "approved_dependency_upgrade": {
-    "state": "OWNER_REQUESTED_GLOB1505_UPGRADE_TWO_LITERALS_APPLIED_LOCK_PENDING",
+    "state": "EXACT_CURRENT_MAIN_UPGRADE_REUSED_NEW_BB9_SECURITY_WORKFLOW_SUCCESS_ORIGINAL_PROOF_PENDING",
     "human_request": "نفّذ ترقية glob المحددة",
     "approved_paths": [
       "frontend/package.json",
       "frontend/yarn.lock",
       "frontend/scripts/verify-operational-dependency-compat.cjs"
     ],
+    "upstream_Main": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
+    "current_Source": "bb9f5de64203896e9e51be8259f6d9f5a33a834e",
     "version": "15.0.5",
-    "existing_parent_Source": "7555beb75b0c02089b16bb2ad104a459b1afd556",
-    "worktree": "C:\\Users\\amasi\\.codex\\worktrees\\amasi-glob-1505-20261231\\AMASI-SA",
-    "branch": "codex/amasi-finance-release-glob-20261231",
-    "source_or_lock_commit": null,
-    "implementation": "Root owns manifest and expected-literal changes; child will own only lock materialization plus ignored node_modules in this isolated worktree, after Root67 durable gate. No shared files or Git writes delegated.",
-    "verification_mode": "fix-finding standard: unchanged dependency audit as focused trigger plus legitimate consumers and full owning-package checks; no exploit/vulnerability reproduction",
-    "baseline": "Exact7555 original SecurityGate step9 fullJest success/step10audit exit1;3GHSA on6resolution paths. Current original control does not prove upgrade compatibility.",
-    "managed_evidence_contract": {
-      "relativePath": "artifacts/glob1505/baseline-and-contract.json",
-      "sha256": "21050ae010792e5c0f8e395a7983e1b8e664895e33835b72de270651134bc747",
-      "target_worktree": "C:\\Users\\amasi\\.codex\\worktrees\\amasi-glob-1505-20261231\\AMASI-SA",
-      "storage": "persistent Codex Security artifact collection; new helper/test logs use managed temporary then persistent import"
+    "path_scurry": "4.1.8",
+    "reuse": "Current Main incorporated exact approved manifest/expected-literal changes and required lock closure; Root retained the existing Main subtree in BB9. Root two-literal worktree WIP remains preserved; duplicate materialization was held before install.",
+    "Root_duplicate_install_lock_node_modules": {
+      "install": 0,
+      "lock_writes": 0,
+      "node_modules_creation": 0
     },
-    "local_toolchain": "Existing Node24.19.0/Yarn1.22.22; later current original governedNode22.23.2 CI still required",
-    "old_PIN_or_GHSA_waiver": false,
-    "audit_profile_release_AGENTS_edits": false,
-    "tests": "NOT_RUN",
-    "inert_recovery": "docs/operations/AMASI-AI-MANAGEMENT-20261226/SECURITY-GLOB-1505/APPROVED-LITERALS-WIP-01.patch.json",
-    "source_mutation_scope": "Three files only; no direct dependency/parent migration or unrelated version changes",
-    "publication_authority": false
+    "data_proof": "1464 raw stanzas unchanged; glob15/path-scurry4.1.8 versions, minimatch11.0.25 selector update and unreferenced minipass7/lru11 removals only. Current mode/OID/SHA and all9parents/7globselectors/closed graph verified. Source/profile/audit/vendor/oracle controls unchanged.",
+    "new_transitive_metadata": {
+      "path_scurry_published_utc": "2026-12-28T20:57:59.638Z",
+      "engines": "20 || >=22",
+      "dependencies_not_declared": true,
+      "Root_managed_RESULT_sha256": "3df3791958fe9b44bab389cc216018af557aa992538e1e5550d02c84fb2de3aa",
+      "missing_fields_or_future_runtime_proof_not_invented": true
+    },
+    "verification_mode": "fix-finding standard with original strict audit trigger, legitimate consumers/full package tests and fresh original current Source evidence; no exploit reproduction",
+    "current_security_API_observation": {
+      "run": 52883198311,
+      "conclusion": "success",
+      "scope": "Workflow API snapshot only; original steps/logs/audit/control/full-regression/build receipts still being sealed and reviewed"
+    },
+    "fixed_or_deployed_claim": false,
+    "publication_authority": false,
+    "retained_earlier_7555_failure": "Unwaived exact first SecurityFAIL on14.0.6 remains historical; no retry or artifact transfer."
   }
 }

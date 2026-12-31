@@ -1,0 +1,147 @@
+{
+  "state": "FINANCIAL_BB9_DRAFT2695_PUSHED_FIRST_CI_RUNNING_GLOB15_UPSTREAM_REUSE_DATA_CLOSED",
+  "recorded_utc": "2026-12-31T02:19:30.116738+00:00",
+  "parent_Root_checkpoint": "37e06f49d6962d6e357422dbef2bec4eb656fea2",
+  "fresh_production_origin": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
+  "financial_release": {
+    "Source_A": "bb9f5de64203896e9e51be8259f6d9f5a33a834e",
+    "base_Main": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
+    "tree": "3c4eb954581c78de5415db0480155766900138ca",
+    "backend": "53b476fc6ac3c7a9894b33e2e94a8cb279482a26",
+    "branch": "codex/amasi-finance-release-6f37-20261231",
+    "pushed": true,
+    "Draft_PR": 2695,
+    "PR_url": "https://github.com/AMASI-SA/AMASI-SA/pull/2695",
+    "draft": true,
+    "merged": false,
+    "changed_Source_paths": 21,
+    "whole_records": 7748,
+    "other_current_Main_records_exact": 7727,
+    "current_inherited_intent_record": [
+      "100644",
+      "blob",
+      "6db63cb57d3f787f8f4e55f48cd8c1b9b1889568"
+    ],
+    "inherited_intent_describes_new_A": false,
+    "new_B": null,
+    "new_release_identity": null,
+    "first_current_Source_CI": "RUNNING_ORIGINAL_COLLECTION_NOT_ACCEPTED",
+    "current_base_matches_checkpoint_Main": true,
+    "actual_shared_Code_rehearsal": false,
+    "publication_authority": false
+  },
+  "first_BB9_API_snapshot": {
+    "workflow_count": 25,
+    "counts": {
+      "success": 23,
+      "in_progress": 2
+    },
+    "observed_utc": "2026-12-31T02:14:07.462Z",
+    "scope": "API metadata only; original logs/XML/candidate and source-wide acceptance remain separate.",
+    "all_first_exact_Source": true
+  },
+  "current_dependency_upgrade": {
+    "state": "EXACT_CURRENT_MAIN_UPGRADE_REUSED_NEW_BB9_SECURITY_WORKFLOW_SUCCESS_ORIGINAL_PROOF_PENDING",
+    "human_request": "نفّذ ترقية glob المحددة",
+    "approved_paths": [
+      "frontend/package.json",
+      "frontend/yarn.lock",
+      "frontend/scripts/verify-operational-dependency-compat.cjs"
+    ],
+    "upstream_Main": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
+    "current_Source": "bb9f5de64203896e9e51be8259f6d9f5a33a834e",
+    "version": "15.0.5",
+    "path_scurry": "4.1.8",
+    "reuse": "Current Main incorporated exact approved manifest/expected-literal changes and required lock closure; Root retained the existing Main subtree in BB9. Root two-literal worktree WIP remains preserved; duplicate materialization was held before install.",
+    "Root_duplicate_install_lock_node_modules": {
+      "install": 0,
+      "lock_writes": 0,
+      "node_modules_creation": 0
+    },
+    "data_proof": "1464 raw stanzas unchanged; glob15/path-scurry4.1.8 versions, minimatch11.0.25 selector update and unreferenced minipass7/lru11 removals only. Current mode/OID/SHA and all9parents/7globselectors/closed graph verified. Source/profile/audit/vendor/oracle controls unchanged.",
+    "new_transitive_metadata": {
+      "path_scurry_published_utc": "2026-12-28T20:57:59.638Z",
+      "engines": "20 || >=22",
+      "dependencies_not_declared": true,
+      "Root_managed_RESULT_sha256": "3df3791958fe9b44bab389cc216018af557aa992538e1e5550d02c84fb2de3aa",
+      "missing_fields_or_future_runtime_proof_not_invented": true
+    },
+    "verification_mode": "fix-finding standard with original strict audit trigger, legitimate consumers/full package tests and fresh original current Source evidence; no exploit reproduction",
+    "current_security_API_observation": {
+      "run": 52883198311,
+      "conclusion": "success",
+      "scope": "Workflow API snapshot only; original steps/logs/audit/control/full-regression/build receipts still being sealed and reviewed"
+    },
+    "fixed_or_deployed_claim": false,
+    "publication_authority": false,
+    "retained_earlier_7555_failure": "Unwaived exact first SecurityFAIL on14.0.6 remains historical; no retry or artifact transfer."
+  },
+  "new_Main_and_conflict": {
+    "Main_delta_fromD80_paths": 15,
+    "only_financial_overlap": ".github/workflows/operational-balance-web.yml",
+    "actual_resolution": "Backend40 to existing financial45 scalar only; worker25/allotherbytes/oracles/cleanup unchanged. Four heredocs and eight run scalars mentioning pytest (five actual direct pytest command starts), not eight executed tests.",
+    "current_Qoyod_recipe": "Separate .github/workflows/qoyod-payment-freshness.yml adds tests/test_qoyod_settled_prepaid.py to the existing invocation:12 module arguments. Actual cases/PASS must derive from new original CI.",
+    "all_other14_Main_delta_paths": "Exact current mode/type/OID and raw-body preservation independently checked; current frontend/scripts/docs/release/AGENTS remain Main."
+  },
+  "model_actual_Source_and_preparation": "Source21 raw bodies/full7748map/7727otherrecords/currentintent6db and complete post-Main intent-empty history independently verified before ordinary push. Old7financialA/Bheads are not ancestors. Root112 overlay-wrapper projection refusal is retained;113 only unwraps pinned inputs21 in distinct outputs and preserves all original model/hash/size/history predicates. No Source/test failure was hidden.",
+  "candidate7555_erratum": "Original report a380 and candidate78af/ZIP remain immutable; separate erratum61a6 clarifies actualBaseD80. That candidate never became B or acceptance.",
+  "current_Code_and_owner_coordination": "Root last original inactive status was a historical D80/0trackedchanges observation with25,706,496free bytes. No later Root /app edit/rehearsal/lease. Qoyod owner latest public progress says new source identity appeared live but its own DeploymentSucceeded/original verification remains ongoing; this is coordination context, not Root deployed proof or a free current lease. Two necessary already-authorized Qoyod coordination messages total; no routine other-chat messages or unauthorized monitor reply/action.",
+  "next_parallel_preparation": {
+    "state": "FULL40_EXACT_BODIES_PRESERVED_NEW_BB9_COMPONENT_REFRESH_RUNNING_NOT_RUN",
+    "new_hypothetical_component_base": "bb9f5de64203896e9e51be8259f6d9f5a33a834e",
+    "actual_Main": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
+    "financial21_in_actual_Main_precondition": false,
+    "prior_source7555_component_tree": "cec41ec5bf3bdd113df3c8735ccea1c0bd1849d3",
+    "prior_full40_patch_sha256": "53d19cf60b65cc9bacc6b2d29b5ac917a3ebc84fec6c3c5d4fe17c19d022f349",
+    "C01_triple_C02_marketingee6f_Golden325_17_unchanged": true,
+    "C03_final_Source_base_tests": null,
+    "feature_source_or_CI_profile_activated": false
+  },
+  "reports": {
+    "new6f37_model": {
+      "D_relative_path": "FINANCE_6F37_NEXT_SOURCE_MODEL_20261231/r11_port_after_guard/REPORT-01.json",
+      "sha256": "4b374371030e60fd75713eaf33c84baa6ba2d82bee0583593b6f63644be68ee4",
+      "raw": "PRIVATE_D_ONLY"
+    },
+    "current_Qoyod_workflow_addendum": {
+      "D_relative_path": "FINANCE_6F37_NEXT_SOURCE_MODEL_20261231/r11_port_after_guard/ADDENDUM-02/REPORT-ADDENDUM-02.json",
+      "sha256": "6adfef6a9505b3ac41dd190c273726f15e415179f9fe22d07985945d2627a307",
+      "raw": "PRIVATE_D_ONLY"
+    },
+    "independent_new_model": {
+      "D_relative_path": "FINANCE_6F37_NEXT_SOURCE_MODEL_INDEPENDENT_REVIEW_20261231/metadata_capture_ff/REPORT-01.json",
+      "sha256": "fb8687c969004ee4ae9efad08a2346b8c3999509e7ac75f0730be93fc3149704",
+      "raw": "PRIVATE_D_ONLY"
+    },
+    "actual_BB9_object": {
+      "D_relative_path": "FINANCE_6F37_NEXT_SOURCE_MODEL_INDEPENDENT_REVIEW_20261231/metadata_capture_ff/ACTUAL-A-01/ACTUAL-A-OBJECT-ADDENDUM-01.json",
+      "sha256": "55fea341ed18af30b044039c7724a1a5dc28ba4eae520ff4ead6da3106bb7272",
+      "raw": "PRIVATE_D_ONLY"
+    },
+    "dependency_reuse_original": {
+      "D_relative_path": "DEPENDENCY_GLOB_6F37_REUSE_REVIEW_20261231/shared_memory/REPORT-01.json",
+      "sha256": "eb4fe22addc3e1db0c92d9f17e8fe5ec20a539543f7ff8ca69d89beacf716f77",
+      "raw": "PRIVATE_D_ONLY"
+    },
+    "dependency_reuse_gap_closure": {
+      "D_relative_path": "DEPENDENCY_GLOB_6F37_REUSE_REVIEW_20261231/shared_memory/ADDENDUM-02/REPORT-ADDENDUM-02.json",
+      "sha256": "3716857856eab6786592b0b0b23467a772bdd5c0a7641f152d4fbb985a699ff9",
+      "raw": "PRIVATE_D_ONLY"
+    },
+    "candidate7555_base_label_erratum": {
+      "D_relative_path": "FINANCE_7555_CANDIDATE_INDEPENDENT_REVIEW_20261231/metadata_capture_ff/BASE-D80-LABEL-ERRATUM-01.json",
+      "sha256": "61a690ea0ce82ee3a46bdf27604a3d5dfd10551bc3c59a28d84e190fed9d7be4",
+      "raw": "PRIVATE_D_ONLY"
+    }
+  },
+  "previous67": {
+    "HEAD": "37e06f49d6962d6e357422dbef2bec4eb656fea2",
+    "record_sha256": "17e226d4b6268fac8efd3a239096805ee1914c1237c284d135f4aff4c9764c06",
+    "ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8240030254",
+    "all12full_remote_bodies_two_decoded_patches_and_ledger_exact": true
+  },
+  "PR_attachment": "New2695 desktop attachment refused identitycount100; ordinary PR link works and existing attachments untouched.",
+  "production_changed_by_Root": false,
+  "Root_Main_Host_lease_publish_business_write": false,
+  "next_safe_action": "Close and independently inspect first literalBB9 original CI/Stock/Balance/AMI/G47/current Qoyod12module/Gateway evidence and its new candidate/Linux loader chain. Do not infer whole Source success from23workflow status or the SecurityGate API result. After actual Source acceptance and fresh Main gate, prepare an exact new intent-onlyB and independent actual-object review, normal same-PR advance and first reviewed-B Host/package proofs. Never reuse old7555/C25 candidates/results. Full40 stays data only until actual financial base is merged. Original inactive shared status, safe Code disk capacity and separately authorized exact-version publication are still required."
+}

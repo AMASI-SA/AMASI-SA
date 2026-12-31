@@ -1,5 +1,5 @@
 {
-  "state": "OWNER_REQUESTED_GLOB1505_UPGRADE_TWO_LITERALS_APPLIED_LOCK_PENDING",
+  "state": "EXACT_CURRENT_MAIN_UPGRADE_REUSED_NEW_BB9_SECURITY_WORKFLOW_SUCCESS_ORIGINAL_PROOF_PENDING",
   "human_request": "نفّذ ترقية glob المحددة",
   "approved_paths": [
     "frontend/package.json",
@@ -12,7 +12,7 @@
   "branch": "codex/amasi-finance-release-glob-20261231",
   "source_or_lock_commit": null,
   "implementation": "Root owns manifest and expected-literal changes; child will own only lock materialization plus ignored node_modules in this isolated worktree, after Root67 durable gate. No shared files or Git writes delegated.",
-  "verification_mode": "fix-finding standard: unchanged dependency audit as focused trigger plus legitimate consumers and full owning-package checks; no exploit/vulnerability reproduction",
+  "verification_mode": "fix-finding standard with original strict audit trigger, legitimate consumers/full package tests and fresh original current Source evidence; no exploit reproduction",
   "baseline": "Exact7555 original SecurityGate step9 fullJest success/step10audit exit1;3GHSA on6resolution paths. Current original control does not prove upgrade compatibility.",
   "managed_evidence_contract": {
     "relativePath": "artifacts/glob1505/baseline-and-contract.json",
@@ -26,5 +26,30 @@
   "tests": "NOT_RUN",
   "inert_recovery": "docs/operations/AMASI-AI-MANAGEMENT-20261226/SECURITY-GLOB-1505/APPROVED-LITERALS-WIP-01.patch.json",
   "source_mutation_scope": "Three files only; no direct dependency/parent migration or unrelated version changes",
-  "publication_authority": false
+  "publication_authority": false,
+  "upstream_Main": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
+  "current_Source": "bb9f5de64203896e9e51be8259f6d9f5a33a834e",
+  "path_scurry": "4.1.8",
+  "reuse": "Current Main incorporated exact approved manifest/expected-literal changes and required lock closure; Root retained the existing Main subtree in BB9. Root two-literal worktree WIP remains preserved; duplicate materialization was held before install.",
+  "Root_duplicate_install_lock_node_modules": {
+    "install": 0,
+    "lock_writes": 0,
+    "node_modules_creation": 0
+  },
+  "data_proof": "1464 raw stanzas unchanged; glob15/path-scurry4.1.8 versions, minimatch11.0.25 selector update and unreferenced minipass7/lru11 removals only. Current mode/OID/SHA and all9parents/7globselectors/closed graph verified. Source/profile/audit/vendor/oracle controls unchanged.",
+  "new_transitive_metadata": {
+    "path_scurry_published_utc": "2026-12-28T20:57:59.638Z",
+    "engines": "20 || >=22",
+    "dependencies_not_declared": true,
+    "Root_managed_RESULT_sha256": "3df3791958fe9b44bab389cc216018af557aa992538e1e5550d02c84fb2de3aa",
+    "missing_fields_or_future_runtime_proof_not_invented": true
+  },
+  "current_security_API_observation": {
+    "run": 52883198311,
+    "conclusion": "success",
+    "scope": "Workflow API snapshot only; original steps/logs/audit/control/full-regression/build receipts still being sealed and reviewed"
+  },
+  "fixed_or_deployed_claim": false,
+  "retained_earlier_7555_failure": "Unwaived exact first SecurityFAIL on14.0.6 remains historical; no retry or artifact transfer.",
+  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-68.json"
 }
