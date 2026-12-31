@@ -1,6 +1,39 @@
 # Qoyod prelookup recovery — operational handoff
 
-## CURRENT paid phase: 3 held attempts; fresh22 paid candidates ready next
+## CURRENT paid batch22 complete: 5 NEW pairs, Root total15;20 outcomes held
+
+The exact selected22 original paid-only/manual batch was submitted ONCE. Native
+UI durable job results now show5 NEW positive invoice/payment pairs,1
+prepaid_preflight_unconfirmed and16 prepaid_receipt_unconfirmed. All22 UI results
+are terminal and the button is now disabled/selection0; this does NOT prove the
+global Backend worker or unrelated automatic jobs are idle. Do not resubmit any
+of these uncertain results, clear keys/holds or use generic send. Combined with
+prior10, Root-confirmed NEW pairs total15. No Root credit is taken for external
+auto work or invoice markers alone. Original2692 publication proof stays complete.
+
+Private durable worksheet MANUAL-PAID-SENDS-20261231.json stores all22 order IDs,
+5 exact invoice/payment pairs, statuses and prior receipts. Rendered result-table
+copy PAID-BATCH22-UI-RESULTS-20261231.tsv is UI evidence, not a Backend JSON log.
+The earlier3 scope mismatches remain needs_review/salla_status_refresh_failed;
+combined with new17 there are20 current outcomes to diagnose safely.30 separate
+reference-review candidates remain unattempted. The old5 amount rows have
+invoice markers but no payment proof in the limited connector; they are NOT
+counted done or Root sends. Private FIVE-AMOUNT-MARKERS-AFTER-RECON-20261231.json
+records the connector evidence. Fresh full match/Dec31 scope is documented below.
+
+NEXT: bounded read-only original job/lock/receipt evidence, native diagnosis of
+the one preflight refusal, and original reference-review flows as admissible.
+Read-only database access must first match the two freshly confirmed current
+Root receipt anchors and retain owner scope; if no match, STOP that read without
+searching other databases or changing any configuration. No direct DB writes,
+credential export, fabricated receipt, cleared quarantine or altered timestamp.
+Native MongoViewer existing Production connection was visible, but its Update
+Connection dialog did not close/respond; no URI reveal/copy/new credential or
+Production setting/data change was made. Its App name field is salla-analytics.
+Code Terminal2 remains owned and usable. No completed publication check repeats.
+Keep publication handoff pending until actual financial work is quiescent.
+
+## PRIOR paid phase: 3 held attempts; fresh22 paid candidates ready next
 
 2692 publication proof remains COMPLETE, original verify3/inactive; full original
 44081B JSON was successfully downloaded, hash-verified and durably stored as
