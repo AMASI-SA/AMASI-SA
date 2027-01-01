@@ -19,5 +19,6 @@
   "lease_or_publish": false,
   "Production_changed": false,
   "pushed": true,
-  "push_finished_at": "2027-01-01T22:08:11.885820+00:00"
+  "push_finished_at": "2027-01-01T22:08:11.885820+00:00",
+  "peer_B_identity_review_sha256": "3b7a5b041e75509d73fac53d178e358aed3d8b867d3b98fce3348ee0a63747c1"
 }
