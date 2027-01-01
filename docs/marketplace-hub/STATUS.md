@@ -57,8 +57,53 @@ Independent read-only review found no material issue and passed four separate
 in-memory probes for old-BOM conflict, body-derived keys, restored capacity and
 deduplicated200-record/overflow handling; these are not extra JUnit cases.
 
-Next safe action: run the full offline/real-loopback-Mongo suite, execute the exact workflow JUnit identity
-gate, and inspect fresh head CI. General frontend dependency and tree-comparison
+Verified source checkpoint: **`0036be925c8b86a978dc0c1e25ea41551a19b49d`**,
+pushed and clean before the broad checks. Fresh coordinator full backend result:
+**1264 passed /0 failures/errors/skips**, plus44 original unittest subtests,
+in136.61 seconds. This includes **106 real Mongo cases** against the owned
+disposable loopback Mongo8.0.12 fixture, all20 recovered local Noon identities
+and the26 new evidence/inventory cases. No live database URI was used.
+
+```powershell
+$env:PYTHONPATH='backend'
+$env:PYTHONDONTWRITEBYTECODE='1'
+$env:PYTHON_DOTENV_DISABLED='1'
+$env:PYTEST_DISABLE_PLUGIN_AUTOLOAD='1'
+$env:MARKETPLACE_HUB_REQUIRE_REAL_MONGO='1'
+$env:MARKETPLACE_HUB_TEST_MONGOD=(Resolve-Path -LiteralPath '.venv/mongo-bin/mongod.exe').Path
+Remove-Item Env:/MARKETPLACE_HUB_TEST_MONGO_URI -ErrorAction SilentlyContinue
+$marketplaceFullTests = @(git ls-files -- 'backend/tests/test_marketplace_hub*.py')
+.venv/Scripts/python.exe -m pytest --noconftest -p pytest_asyncio.plugin @marketplaceFullTests backend/tests/test_marketplace_channels_v1.py backend/tests/test_web_page_access.py -q --tb=short -o asyncio_default_fixture_loop_scope=function --junitxml=.venv/marketplace-evidence-final.xml
+```
+
+The exact committed workflow JUnit gate passed against that report, including
+all old identities and four local Noon source hashes. All26 count-preserving
+substitutions of the15 evidence and11 inventory names were rejected; these
+gate probes are not additional application tests.
+
+Fresh frontend: **175 passed /13 suites /0 skips**, in27.669 seconds. Initial
+Windows `<rootDir>` testMatch substitution selected no tests (exit1); relative
+glob selection below resolved the invocation without changing tests or timeouts.
+
+```powershell
+cd frontend
+$env:CI='true'
+node node_modules/react-scripts/scripts/test.js --resolver ./scripts/jest-package-exports.cjs --watchAll=false --runInBand --watchman=false --testMatch '**/Marketplace*.test.jsx' '**/MezanV2NavigationShell*.test.jsx' '**/OwnerOnlyRoute*.test.jsx' '**/App.operationalRoutes*.test.jsx'
+$env:REACT_APP_BACKEND_URL='http://127.0.0.1:8899'
+node node_modules/vite/bin/vite.js build --outDir ../.venv/frontend-evidence-review-build --logLevel warn
+```
+
+The full local Vite source build exited0. Existing CSS import order,
+large-chunk, sidebar mixed-import and future native-config warnings remain
+outside this change. This was a source-review build, not a governed release.
+
+No Actions run was returned for this pushed source by either the connector or
+`gh run list`. The active existing Marketplace workflow supports dispatch.
+Next safe action: push the documentation-only verification handoff, dispatch
+that existing workflow on the task branch once, and inspect exact-head CI,
+logs and artifact. No broad result is inferred from historical085 CI.
+Issue1006 still rejects new comments at its2500-comment limit; task/PR/STATUS
+retain the continuation receipt instead. General frontend dependency and tree-comparison
 failures remain shared-owner release blockers; no gate or other branch is changed.
 All live channel switches remain off; no source is connected by these synthetic
 tests. Production changed by this development task: **no**.
