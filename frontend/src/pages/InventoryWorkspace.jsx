@@ -14,6 +14,7 @@ import './operational/operational.css';
 import '../components/inventory/suite/inventoryProjectionViews.css';
 
 const StocktakeWorkbench=lazy(()=>import('./inventory/StocktakeWorkbench'));
+const InventoryIntegrityView=lazy(()=>import('./inventory/InventoryIntegrityView'));
 
 // A web catalog grant reads only the existing scoped warehouse projection.
 // Management context and all inventory writers remain outside this lane.
@@ -66,7 +67,7 @@ function InventoryManagement({ embedded }) {
   const countCapabilities=stocktakeContext?.capabilities||{};
   const tabs = [
     ...(permissions.reports ? [['home', 'الرئيسية'], ['stock', 'الأصناف والمخزون'], ['reports', 'التقارير'], ['purchases', 'فواتير شراء المخزون']] : []),
-    ...(context?.can_manage_inventory_opening === true ? [['salla','مخزون سلة'], ['opening', 'إضافة المخزون'], ['receipts','استلام مشتريات المخزون']] : []),
+    ...(context?.can_manage_inventory_opening === true ? [['integrity','سلامة المخزون'], ['salla','مخزون سلة'], ['opening', 'إضافة المخزون'], ['receipts','استلام مشتريات المخزون']] : []),
     ...(permissions.move ? [['purchase', 'شراء مخزون']] : []),
     ...(countCapabilities.view===true ? [['stocktake','الجرد'],...((countCapabilities.review===true||countCapabilities.post===true)?[['adjustments','التسويات']]:[]),['movements','حركة المخزون']] : []),
   ];
@@ -95,8 +96,9 @@ function InventoryManagement({ embedded }) {
           {selected==='receipts'&&<InventoryPurchaseReceipts key={"purchase-receipts:"+context.session_scope} context={context} initialInvoiceId={params.get('invoice')||''}/>}
           {['stocktake','adjustments'].includes(selected)&&<Suspense fallback={<div className="mz-stock-empty" role="status">جارٍ فتح مساحة الجرد…</div>}><StocktakeWorkbench mode={selected==='adjustments'?'adjustments':'stocktake'}/></Suspense>}
           {selected==='movements'&&<InventoryMovementsView allowed={countCapabilities.view===true} scope={stocktakeContext} loadMovements={loadInventoryStocktakeMovements}/>}
+          {selected==='integrity'&&<Suspense fallback={<div className="mz-stock-empty" role="status">جارٍ فتح مراجعة الحجوزات…</div>}><InventoryIntegrityView allowed={context?.can_manage_inventory_opening===true} scope={context?.session_scope}/></Suspense>}
         </div>}
-        {context&&<><details className="mz-stock-policy"><summary>ضوابط الكميات والاعتماد</summary><p>ربط هذه المرحلة بحجز وصرف طلبات العملاء مؤجل. إدخال الكميات لا يفعّل جاهزيتها تلقائيًا؛ تبقى ضوابط الاستلام والتقييم والاعتماد سارية.</p></details>
+        {context&&<><details className="mz-stock-policy"><summary>ضوابط الكميات والاعتماد</summary><p>المتاح للبيع يراعي الحجز والموقوف من الكمية الفعلية. إدخال الكميات لا يفعّل جاهزيتها تلقائيًا؛ تبقى ضوابط الاستلام والتقييم والاعتماد سارية.</p></details>
           <footer className="mz-stock-workspace-footer"><Link to="/operational-balances">الأرصدة التشغيلية</Link><Link to="/operational-balances/financial-position">المركز المالي التشغيلي</Link></footer></>}
       </>}
     </main>

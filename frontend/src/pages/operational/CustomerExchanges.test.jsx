@@ -3,10 +3,19 @@ import {createRoot} from 'react-dom/client';
 import CustomerExchanges from './CustomerExchanges';
 import {operationalApi as api,requestId} from './api';
 jest.mock('./api',()=>({operationalApi:{context:jest.fn(),customerExchanges:jest.fn(),movements:jest.fn(),entities:jest.fn(),exchangeOrder:jest.fn(),saveExchange:jest.fn(),returnShippingQuote:jest.fn()},requestId:jest.fn(),messageFor:e=>e.response?.data?.detail?.message||'خطأ في API'}));
+jest.mock('../inventory/ExchangeInventoryBinding',()=>({caseId})=><div data-testid="exchange-inventory-binding">{caseId}</div>);
 let host,root;const scope='a'.repeat(64);
 test('empty exchange register is explicitly explained without creating records',async()=>{
  await act(async()=>root.render(<CustomerExchanges/>));
  expect(host.textContent).toContain('لا توجد استبدالات مسجلة حتى الآن');
+ expect(api.saveExchange).not.toHaveBeenCalled();
+});
+
+test('owner opens inventory evidence independently without changing the financial exchange',async()=>{
+ api.context.mockResolvedValue({session_scope:scope,status:'active',permissions:{move:true},can_manage_inventory_opening:true});
+ api.customerExchanges.mockResolvedValue({items:[row]});await act(async()=>root.render(<CustomerExchanges/>));
+ expect(host.querySelector('[data-testid="exchange-inventory-binding"]')).toBeNull();await click('متابعة مخزون البدل');
+ expect(host.querySelector('[data-testid="exchange-inventory-binding"]').textContent).toBe('case1');
  expect(api.saveExchange).not.toHaveBeenCalled();
 });
 const row={id:'case1',order_number:'1001',purchase_status:'pending',items:[{id:'a',name:'منتج أ',quantity:2,remaining_to_buy:2}],shipping:{id:'carrier',name:'شركة الشحن',amount:'28.75',status:'pending',reference:''},purchases:[],contributions:[],summary:{expected_products:'100.00',confirmed_products:'0.00',shipping:'28.75',customer_contribution:'0.00',net_cost:'128.75'}};

@@ -1,0 +1,168 @@
+name: Inventory integrity 2703
+
+on:
+  pull_request:
+    paths:
+      - 'backend/inventory_*'
+      - 'backend/erp_order_source/inventory_*.py'
+      - 'backend/fulfillment_v2_routes.py'
+      - 'backend/stock_component_consumption_service.py'
+      - 'backend/customer_return_restock.py'
+      - 'backend/operational_salla_release.py'
+      - 'backend/salla_integration/webhook_*.py'
+      - 'backend/background_worker_runtime.py'
+      - 'backend/background_worker_runner.py'
+      - 'backend/server.py'
+      - 'backend/operational_atomic.py'
+      - 'backend/tests/test_inventory_*'
+      - 'backend/tests/test_supplier_component_consumption_deferral.py'
+      - 'backend/tests/test_pilot13_restock_coverage.py'
+      - 'backend/tests/test_erp_inventory_source*.py'
+      - 'backend/tests/requirements-inventory-integrity.txt'
+      - 'frontend/src/pages/inventory/InventoryIntegrityView*'
+      - 'frontend/src/pages/InventoryWorkspace.jsx'
+      - 'frontend/src/pages/operational/InventoryWorkspace.test.jsx'
+      - 'frontend/src/services/inventoryIntegrity.js'
+      - 'frontend/src/pages/inventory/ExchangeInventoryBinding*'
+      - 'frontend/src/pages/operational/CustomerExchanges*'
+      - 'frontend/src/services/exchangeInventory.js'
+      - '.github/workflows/inventory-integrity-2703.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  native-lifecycle:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      PYTHONPATH: backend:backend/tests
+      PYTHONDONTWRITEBYTECODE: '1'
+      MZ2_TEST_MONGO_URI: mongodb://127.0.0.1:27273/?replicaSet=rsInventory2703
+      MZ2_TEST_STANDALONE_URI: mongodb://127.0.0.1:27274/?directConnection=true
+      OPERATIONAL_TEST_MONGO_URI: mongodb://127.0.0.1:27273/?replicaSet=rsInventory2703
+      INVENTORY_INTEGRITY_TEST_MONGO_URI: mongodb://127.0.0.1:27273/?replicaSet=rsInventory2703
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+          cache: pip
+      - name: Install production-constrained inventory test dependencies
+        run: python -m pip install -r backend/tests/requirements-inventory-integrity.txt
+      - name: Start this job's disposable replica set and standalone
+        run: |
+          set -euo pipefail
+          docker run -d --name inventory2703-rs -p 127.0.0.1:27273:27273 mongo:7.0.16 --port 27273 --replSet rsInventory2703 --bind_ip_all --setParameter transactionLifetimeLimitSeconds=10
+          docker run -d --name inventory2703-standalone -p 127.0.0.1:27274:27274 mongo:7.0.16 --port 27274 --bind_ip_all
+          for n in $(seq 1 40); do
+            if docker exec inventory2703-rs mongosh --port 27273 --quiet --eval 'db.adminCommand({ping:1})'; then break; fi
+            sleep 1
+          done
+          docker exec inventory2703-rs mongosh --port 27273 --quiet --eval 'rs.initiate({_id:"rsInventory2703",members:[{_id:0,host:"127.0.0.1:27273"}]})'
+          for n in $(seq 1 40); do
+            if docker exec inventory2703-rs mongosh --port 27273 --quiet --eval 'if(!db.hello().isWritablePrimary)quit(1)'; then break; fi
+            sleep 1
+          done
+      - name: Verify native intake, movement, source and shipping compatibility
+        run: |
+          git rev-parse HEAD
+          git rev-parse 'HEAD^{tree}'
+          python -m pytest --noconftest -q --tb=short \
+            backend/tests/test_inventory_order_reconciliation.py \
+            backend/tests/test_inventory_order_intake.py \
+            backend/tests/test_inventory_component_intake.py \
+            backend/tests/test_inventory_reservation_lifecycle.py \
+            backend/tests/test_inventory_intake_pipeline.py \
+            backend/tests/test_inventory_pending_review_transition.py \
+            backend/tests/test_inventory_status_source_shapes.py \
+            backend/tests/test_inventory_pilot_lifecycle_compatibility.py \
+            backend/tests/test_inventory_pilot_handoff.py \
+            backend/tests/test_pilot13_restock_coverage.py \
+            backend/tests/test_erp_inventory_source_wire.py \
+            backend/tests/test_erp_inventory_source_service.py \
+            backend/tests/test_inventory_integrity_read.py \
+            backend/tests/test_inventory_integrity_mongo.py \
+            backend/tests/test_inventory_salla_observer.py \
+            backend/tests/test_inventory_worker_runtime.py \
+            backend/tests/test_inventory_exchange_link.py \
+            backend/tests/test_stock_component_consumption.py \
+            backend/tests/test_supplier_component_consumption_deferral.py \
+            backend/tests/test_bundle_fulfillment_v2.py \
+            backend/tests/test_g47_component_lifecycle_integration.py \
+            backend/tests/test_customer_return_restock.py \
+            backend/tests/test_operational_salla_release.py \
+            backend/tests/test_inventory_stocktake.py \
+            backend/tests/test_inventory_stocktake_integration.py \
+            backend/tests/test_product_inventory_rules.py \
+            backend/tests/test_product_inventory_receipt_routes.py \
+            backend/tests/test_product_fulfillment_rules.py \
+            backend/tests/test_salla_inventory_sync_rules.py \
+            backend/tests/test_fulfillment_v2_contract.py \
+            backend/tests/test_salla_webhook_inbox.py \
+            backend/tests/test_salla_webhook_inbox_mongo.py \
+            backend/tests/test_salla_webhook_ingress_queue.py \
+            backend/tests/test_order_engine_salla_refresh.py \
+            --junitxml=inventory-2703-tests.xml
+      - name: Reject empty, skipped or failing acceptance
+        if: always()
+        run: |
+          python - <<'PY'
+          import xml.etree.ElementTree as ET
+          rows = list(ET.parse('inventory-2703-tests.xml').iter('testcase'))
+          assert len(rows) >= 500, len(rows)
+          bad = [r.attrib for r in rows if any(r.find(k) is not None for k in ('skipped','failure','error'))]
+          assert not bad, bad
+          print(f'{len(rows)} cases passed, zero skips/errors/failures')
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: inventory-2703-native-${{ github.event.pull_request.head.sha || github.sha }}
+          path: inventory-2703-tests.xml
+          if-no-files-found: error
+      - name: Remove only this job's disposable containers
+        if: always()
+        run: docker rm -f inventory2703-rs inventory2703-standalone
+
+  monitoring-ui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24.19.0'
+      - run: corepack enable && corepack prepare yarn@1.22.22 --activate
+      - run: yarn --cwd frontend install --frozen-lockfile --non-interactive
+      - name: Verify current-owner monitoring and no correction controls
+        working-directory: frontend
+        env:
+          CI: 'true'
+        run: >-
+          yarn test --watchAll=false --runInBand --testMatch '**/src/**/*.test.{js,jsx}'
+          --runTestsByPath src/pages/inventory/InventoryIntegrityView.test.jsx
+          src/pages/operational/InventoryWorkspace.test.jsx
+          src/pages/inventory/ExchangeInventoryBinding.test.jsx
+          src/pages/operational/CustomerExchanges.test.jsx
+          src/services/exchangeInventory.test.js
+          --json --outputFile=inventory-2703-ui.json
+      - name: Require executed UI tests
+        working-directory: frontend
+        run: |
+          node - <<'JS'
+          const r = require('./inventory-2703-ui.json');
+          if (!r.success || r.numPassedTests < 50 || r.numPendingTests || r.numTodoTests || r.numFailedTests) process.exit(1);
+          console.log(`${r.numPassedTests} UI cases passed without skips`);
+          JS
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: inventory-2703-ui-${{ github.event.pull_request.head.sha || github.sha }}
+          path: frontend/inventory-2703-ui.json
+          if-no-files-found: error

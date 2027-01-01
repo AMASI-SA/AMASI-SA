@@ -3331,6 +3331,10 @@ from mobile_customer_refund_reads import make_mobile_customer_refund_read_router
 api.include_router(make_mobile_customer_refund_read_router(db, current_user))
 from inventory_stocktake_routes import make_inventory_stocktake_router
 api.include_router(make_inventory_stocktake_router(db, current_user))
+from inventory_integrity_routes import make_inventory_integrity_router
+api.include_router(make_inventory_integrity_router(db, current_user))
+from inventory_exchange_link_routes import make_inventory_exchange_link_router
+api.include_router(make_inventory_exchange_link_router(db, current_user))
 attach_settlements_routes(api, db)
 attach_accounts_routes(api, db)
 attach_transfers_routes(api, db)
@@ -3776,6 +3780,9 @@ app.state.erp_order_period_routes_mounted = mount_erp_order_period(api, db)
 # Reconciled monetary facts use an independent default-off source capability.
 from erp_order_source.financial_routes import mount_erp_financial_source_if_enabled as mount_erp_financial_source
 app.state.erp_financial_source_routes_mounted = mount_erp_financial_source(api, db)
+# Original pilot inventory evidence has an independent, default-off read scope.
+from erp_order_source.inventory_routes import mount_erp_inventory_source_if_enabled as mount_erp_inventory_source
+app.state.erp_inventory_source_routes_mounted = mount_erp_inventory_source(api, db)
 app.include_router(api)
 
 # CORS — production origins are explicit and never fall back to wildcard.
@@ -3860,6 +3867,8 @@ async def _global_startup() -> None:
     await ensure_recurring_obligation_indexes(db)
     await ensure_counterparties_indexes(db)
     await ensure_purchase_invoices_indexes(db)
+    from inventory_exchange_link import ensure_indexes as ensure_inventory_exchange_link_indexes
+    await ensure_inventory_exchange_link_indexes(db)
     await ensure_custom_app_indexes(db)
     await ensure_ad_account_indexes(db)
     await ensure_financial_provider_app_indexes(db)

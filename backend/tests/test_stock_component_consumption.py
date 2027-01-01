@@ -234,6 +234,38 @@ class ComponentMongoTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(await self.stock(), 10)
         self.assertTrue(all(not row["resource_demands"] for row in result["units"]))
 
+    async def test_legacy_allocations_without_recipe_identity_consume_exactly_once(self):
+        await self.reserve(qty=2)
+        for row in await self.db[service.UNITS].find({}).to_list(10):
+            self.assertNotIn("inventory_shortages", row)
+            allocations = [{key: value for key, value in part.items() if key != "binding_id"}
+                           for part in row["allocations"]]
+            await self.db[service.UNITS].update_one({"_id": row["_id"]}, {"$set": {
+                "resource_demands": [], "allocations": allocations,
+            }})
+        # Historical lot allocations remain authoritative when today's recipe
+        # has changed; consumption cannot reconstruct the absent old recipe.
+        await self.db[service.PRODUCT_BINDINGS].update_one({"id": "b"}, {"$set": {"quantity": 99}})
+
+        result = await self.consume()
+        retry = await self.consume()
+
+        self.assertFalse(result["duplicate"])
+        self.assertTrue(retry["duplicate"])
+        self.assertEqual(await self.stock(), 6)
+        self.assertEqual(await self.db[service.UNITS].count_documents({"state": "consumed"}), 2)
+
+    async def test_native_allocations_without_frozen_demand_cannot_use_legacy_path(self):
+        await self.reserve(qty=1, inventory_only=True)
+        await self.db[service.UNITS].update_one({}, {"$set": {"resource_demands": []}})
+        before = await self.db[service.UNITS].find_one({})
+        location = await self.db[service.LOCATIONS].find_one({})
+
+        await self.assertCode("recipe_demand_invalid", self.consume())
+
+        self.assertEqual(await self.db[service.UNITS].find_one({}), before)
+        self.assertEqual(await self.db[service.LOCATIONS].find_one({}), location)
+
     async def test_shortage_rolls_back_all_reservations(self):
         await self.assertCode("insufficient_stock", self.reserve(qty=6))
         self.assertEqual(await self.db[service.PLANS].count_documents({}), 0)
