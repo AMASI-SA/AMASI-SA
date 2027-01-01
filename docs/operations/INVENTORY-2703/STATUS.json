@@ -1,11 +1,11 @@
 {
   "task": "AMASI-SA/AMASI-SA#2703",
-  "branch": "codex/inventory-engine-2703-current-prod",
+  "branch": "codex/inventory-2703-audit-48h-20270101",
   "original_base": "0e42e04bd29ebad2734d4fc8abedffa865045391",
   "base": "6c357499c0e99d16861597bceba9cadc4fc84f08",
   "previous_draft_pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2706",
   "review_reference": "Current Draft review is linked from https://github.com/AMASI-SA/AMASI-SA/issues/2703; original2706 and its branch remain preserved",
-  "phase": "Native lifecycle, durable intake, observer, monitoring and exchange linkage implemented; exact-head CI/review and operational acceptance tracked in Draft PR",
+  "phase": "Audit observations and specific missing-evidence request prepared; full historical origins and numeric corrections held; approval method ready for review",
   "production_changed": false,
   "deployment": "not authorized; not attempted; no lease or rehearsal",
   "correction": "preview only; no production backfill or provider stock push",
@@ -21,15 +21,37 @@
       "profile": "Linux/Python3.12 production constraints, including Pillow13.0.0+mezan.1"
     },
     "later_local_selections": {
-      "component_legacy_compatibility": {"passed": 139, "subtests_passed": 7},
-      "worker_plus_original_monitor": {"passed": 37},
-      "original_runner_team_diagnostics": {"passed": 6},
-      "transition_regressions": {"passed": 10, "subtests_passed": 5},
-      "actual_source_shapes_and_legacy_cutoff": {"passed": 7, "subtests_passed": 2},
-      "reader_raw_bytes_and_returns": {"passed": 42},
-      "combined_lifecycle_reader_return_exchange": {"passed": 100},
-      "inventory_plus_original_wire_protocols": {"passed": 258, "inventory_cases": 82},
-      "erp_inventory_edge_http": {"passed": 35},
+      "component_legacy_compatibility": {
+        "passed": 139,
+        "subtests_passed": 7
+      },
+      "worker_plus_original_monitor": {
+        "passed": 37
+      },
+      "original_runner_team_diagnostics": {
+        "passed": 6
+      },
+      "transition_regressions": {
+        "passed": 10,
+        "subtests_passed": 5
+      },
+      "actual_source_shapes_and_legacy_cutoff": {
+        "passed": 7,
+        "subtests_passed": 2
+      },
+      "reader_raw_bytes_and_returns": {
+        "passed": 42
+      },
+      "combined_lifecycle_reader_return_exchange": {
+        "passed": 100
+      },
+      "inventory_plus_original_wire_protocols": {
+        "passed": 258,
+        "inventory_cases": 82
+      },
+      "erp_inventory_edge_http": {
+        "passed": 35
+      },
       "overlap_rule": "Do not sum selections or apply earlier success to later code automatically"
     },
     "earlier_windows_broad": {
@@ -41,24 +63,76 @@
     "unrelated_financial_ci": {
       "baseline": "0e42e04bd29ebad2734d4fc8abedffa865045391",
       "head": "455f7828a66aee5233585714ef2c370355e0dd52",
-      "each_actual_mongo_run": {"passed": 10, "failed": 3, "skipped": 0, "errors": 0},
+      "each_actual_mongo_run": {
+        "passed": 10,
+        "failed": 3,
+        "skipped": 0,
+        "errors": 0
+      },
       "classification": "Historical0e42/455f/924db failure: December2026 fixture assumptions on January2027. Upstream#2704 fixes the fixture clock and was integrated from6c357499; the latest merged-source gate is checked separately. No local financial-policy change."
     },
     "exact_latest_head": "Current Draft checks linked from #2703 and immutable checkpoint comments bind subsequent source/tree identities; this file is not a release identity"
   },
   "independent_review": "Corrected coalesced eligibility/status-shape and pilot-reader lineage/actor/time/quantity gaps; no second writer or authority granted. Service/wire integration has its own exact-head CI gate.",
-  "frozen_wire": {"sha": "8af37eb61223af685696e89ca3741574570ca4cf", "file_sha256": "dbaa7f148e0c482c195e312a6322d3fdb3ced192bc05a14434fc811036a6e043", "bytes": 15460},
+  "frozen_wire": {
+    "sha": "8af37eb61223af685696e89ca3741574570ca4cf",
+    "file_sha256": "dbaa7f148e0c482c195e312a6322d3fdb3ced192bc05a14434fc811036a6e043",
+    "bytes": 15460
+  },
   "erp_service": "Default-OFF existing-HMAC thin fixed13 reader; SourceA/RG verified separately from nullable deploymentM; no grant/flag/runtime activation. Legacy ERP M gate requires external Root attestation.",
   "production_base_integration": "Merged6c357499 (PR2704) after fresh fetch; preserves upstream transaction-retry/read fixes and deterministic monthly fixtures. New MCP catalogue witnesses still leave quantities/coverage unknown; full historical audit remains unavailable.",
   "review_history_transition": "Source b73bb26addd3cc8420c53eedaf379f821a86c399 is tree-identical to reviewed/tested eb0ab35a468252fad33aa2968dcf4e46b50dd501 (tree3e36f05a2d3d3094f594f2af7a6a35fd4b7b5159), carried directly onto production6c357499. Read-only resolve_candidate_source_base passes. Original merge history/PR2706 is preserved; no guard edit, intent freeze, lease, reset or force-push.",
   "test_profile_correction": "Initial Motor3.3.1/PyMongo4.6.3 runs were compatibility only; current drivers verified separately and Linux actual constraints passed. Local upstream Pillow13.0.0 remains a disclosed platform exception.",
   "continuity_1006": "comment refused HTTP403: issue exceeds2500comments; existing history preserved",
-  "live_audit": "Bounded physical observation only; full last48h/open-order source and movement export unavailable through connected reader",
+  "live_audit": "159 bounded-window order identities compared by GET;2532 legacy-open candidates from8 owner exports,union2539;21 Salla products/24 native rows with9 quantity observation differences. Full historical movement proof remains unavailable.",
   "remaining_gates": [
-    "Review latest exact-head CI and independent findings; preserve classified unrelated failure evidence",
-    "Obtain authorized bounded same-window historical order/movement export and approve per-order correction preview",
-    "Confirm ERP writer/cutover contract, component/offer mappings and upstream checkout/stock ownership",
-    "Approve exact inactive deployment, activation cutoff, correction batch and measured production SLO plan separately"
+    "Owner review of pinned code and staged approval plan; official release identity/package pending",
+    "Obtain bounded owner original-history export with population/closure proof per AUDIT-READ-REQUEST-20270101.json",
+    "Resolve branch/variant/component semantics and original-movement-specific differences before numerical correction",
+    "Approve exact future cutoff, correction rows, measured live SLOs and ERP cutover independently; no activation implied"
   ],
-  "next_safe_action": "Review current Draft verification linked from #2703, then complete missing operational evidence and owner review before production merge, release, live correction or activation."
+  "next_safe_action": "Review audit and approval method; obtain the exact missing owner evidence through authorized export/library without widening fixed13; then build and test a movement-proven numerical correction preview. No production merge/release/flags/writes authorized.",
+  "source_candidate_branch": "codex/inventory-engine-2703-current-prod",
+  "code_candidate": {
+    "sha": "8956b04bf00261aaa1ae2ac7eaf05db64a020b9f",
+    "tree": "5fbbfd3cb0b4493827fcadfae17226b219b760dd",
+    "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2709",
+    "checks": {
+      "success": 71,
+      "conditionally_skipped": 6,
+      "failed": 0,
+      "pending": 0
+    },
+    "code_unchanged_in_audit_branch": true
+  },
+  "audit": {
+    "report": "AUDIT-48H-20270101.md",
+    "plan": "APPROVAL-PLAN-20270101.md",
+    "read_request": "AUDIT-READ-REQUEST-20270101.json",
+    "evidence_index": "EVIDENCE-INDEX-20270101.json",
+    "window": {
+      "from": "2026-12-30T17:42:08Z",
+      "to_exclusive": "2027-01-01T17:42:08Z"
+    },
+    "window_enumerated": 159,
+    "legacy_candidates_unique": 2532,
+    "union_candidates": 2539,
+    "legacy_unknown_status": 480,
+    "legacy_before_start_day": 2319,
+    "order_status_and_amount_differences": 0,
+    "order_comparisons_complete": 0,
+    "salla_items_missing": 159,
+    "native_rows": 24,
+    "live_product_ids": 21,
+    "stock_quantity_differences": 9,
+    "stock_numerically_equal": 15,
+    "attribute_bindings_unproved": 2,
+    "historical_originals_complete": false,
+    "scope_complete": false,
+    "approved_quantity_corrections": 0,
+    "applied_corrections": 0,
+    "private_evidence_outside_git": true,
+    "runtime_source_observed": "4db4ad270b273a0df12ea8aefa06e7f1e630e003",
+    "runtime_source_is_not_candidate_or_deployment_M": true
+  }
 }

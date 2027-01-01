@@ -1,0 +1,124 @@
+{
+  "audit_id": "INVENTORY-2703-AUDIT-20270101",
+  "window": {
+    "from": "2026-12-30T17:42:08Z",
+    "to_exclusive": "2027-01-01T17:42:08Z",
+    "timezone": "UTC"
+  },
+  "counts": {
+    "window_enumerated": 159,
+    "legacy_open_candidates": 2532,
+    "legacy_unique": 2532,
+    "window_legacy_overlap": 152,
+    "union_candidates": 2539,
+    "legacy_before_start_day": 2319,
+    "legacy_start_day": 75,
+    "legacy_missing_day": 0,
+    "legacy_unknown_status": 480,
+    "status_differences": 0,
+    "amount_differences": 0,
+    "missing_salla_items": 159,
+    "complete_order_comparisons": 0,
+    "cod_window_orders": 4,
+    "stock_rows": 24,
+    "stock_product_ids": 21,
+    "variant_rows": 6,
+    "numerically_equal_rows": 15,
+    "quantity_difference_rows": 9,
+    "attribute_binding_unproved_rows": 2,
+    "approved_quantity_corrections": 0,
+    "applied_corrections": 0,
+    "identified_equal_without_attribute_hold": 13
+  },
+  "historical_originals_complete": false,
+  "scope_complete": false,
+  "posting_authorized": false,
+  "production_changed": false,
+  "private_artifact_manifest_sha256": "3d0a5b1943210019bf97858e8266a5c4c6f49f5d0b2902ba88eb6280cab62251",
+  "private_artifact_records": [
+    {
+      "file": "audit-summary.private.json",
+      "bytes": 1916,
+      "sha256": "662c421a92faf35d355773c9241b57518c62ee0977d24957147c68f79d186d66"
+    },
+    {
+      "file": "correction-review.private.csv",
+      "bytes": 391961,
+      "sha256": "c977294d9abbc7afcea71f23ad3b454f0c59b8b94e11e3594988d8a3463e8735"
+    },
+    {
+      "file": "initial-evidence.private.json",
+      "bytes": 25080,
+      "sha256": "91a8ee53031f16b37edf5039f8c5cacdec93be3fb2185bbe47f7efb3d7861565"
+    },
+    {
+      "file": "legacy-export-manifest.private.json",
+      "bytes": 4989,
+      "sha256": "d49ce9b9e152069458519f9996d3093c29020502a852736b9e158603e3412070"
+    },
+    {
+      "file": "legacy-orders-projected.private.json",
+      "bytes": 509019,
+      "sha256": "d6781db53e9edcdc411c994b49e019512a9b2074c74b0149113f3fa2294640fe"
+    },
+    {
+      "file": "mezan_orders_2027-01-01-21-01.xlsx",
+      "bytes": 58194,
+      "sha256": "979a521ca72f21f14ebfbdd4d28e5a1706a6eb30fe173cfdb6c8dd4203faddc2"
+    },
+    {
+      "file": "mezan_orders_2027-01-01-21-05 (1).xlsx",
+      "bytes": 6931,
+      "sha256": "ebfec16c6861f850b6c0345b2993e91cc49ac215878879e2cc6635ea738065b6"
+    },
+    {
+      "file": "mezan_orders_2027-01-01-21-05 (2).xlsx",
+      "bytes": 39638,
+      "sha256": "1342eb295241875b3ab6abc8f0ceaae408f9be0f1df34a674de95ed8f3085c91"
+    },
+    {
+      "file": "mezan_orders_2027-01-01-21-05 (3).xlsx",
+      "bytes": 6712,
+      "sha256": "de9196851acf11f76ba118d9f9cf7cf3026fbd62b87425bf6bc13f00be9e7f86"
+    },
+    {
+      "file": "mezan_orders_2027-01-01-21-05 (4).xlsx",
+      "bytes": 28548,
+      "sha256": "8a39f59c8c40a3f19c8b22cc66aaea0da93de5d6dca8ea760a006f7ef587e307"
+    },
+    {
+      "file": "mezan_orders_2027-01-01-21-05.xlsx",
+      "bytes": 33767,
+      "sha256": "2bda4f5b2f5ad20cdfb379335b3695780a25ee8d23a4067b706c4e91265ca8e8"
+    },
+    {
+      "file": "mezan_orders_2027-01-01-21-06 (1).xlsx",
+      "bytes": 17373,
+      "sha256": "4b248204a43e0fdd2af0450d75d2731147b466978448ab176dfe5df8245668c5"
+    },
+    {
+      "file": "mezan_orders_2027-01-01-21-06.xlsx",
+      "bytes": 6158,
+      "sha256": "905b6740930a5d5c6f11d9d4420637316969d0509bb41cfd28476861eacc5f01"
+    },
+    {
+      "file": "observations.private.json",
+      "bytes": 160174,
+      "sha256": "c27b2f34e16ecd0d5695eecba7e6fb341617cc6b2a3bd584a24c46443d6c7f2b"
+    },
+    {
+      "file": "stock-comparison.private.csv",
+      "bytes": 3602,
+      "sha256": "ec8285662b9bee6e697fe8f8a034428157943139b7ceb893c2f7659c796a0ae6"
+    }
+  ],
+  "native_observation_times": [
+    "2027-01-01T18:05:55.237414+00:00"
+  ],
+  "salla_stock_observation_from": "2027-01-01T18:09:07.792756+00:00",
+  "salla_stock_observation_to": "2027-01-01T18:10:40.933819+00:00",
+  "order_comparison_from": "2027-01-01T18:12:06.102Z",
+  "order_comparison_to": "2027-01-01T18:14:34.377Z",
+  "contains_customer_rows": false,
+  "contains_credentials": false
+}
