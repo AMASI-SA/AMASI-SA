@@ -272,5 +272,72 @@
     "applied_corrections": 0,
     "not_a_new_live_observation": true,
     "independent_review": "24 observed rows and9+2 triage entries matched; quantities are units, not counts of reservation identities; no execution implied"
+  },
+  "deployment_approval": {
+    "report": "DEPLOYMENT-APPROVAL-20270101.md",
+    "owner_approval_verified_from_original_user_message": true,
+    "source_thread": "01a2b2cc-95e5-7fd0-98bf-fadff72c64fa",
+    "source_user_message": "01a2d2d7-1da6-7f43-88e4-7c1e2e1e0e0a",
+    "answer": "أعتمد النشر بالشروط المذكورة",
+    "approved_source_A": "371f294b68dbf63eff07c932a72982c94a41eb34",
+    "approved_source_tree": "a714eda609071e67a2e5058185cb1d1dee494c19",
+    "scope": "Merge and default-OFF deployment only after original release gates and coordinated window; do not transfer approval automatically to different code",
+    "movement_flags_activation_authorized": false,
+    "historical_correction_authorized": false,
+    "erp_posting_authorized": false,
+    "cutoff_T_authorized": false,
+    "release_slot_handed_off": false,
+    "coordination_request": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8289757978",
+    "latest_observed_slot": "2708 ACK preserved; Marketplace2711 order preserved; no2709 slot granted",
+    "current_app_guard_status_known": false,
+    "current_app_guard_status": "unknown; old18:12 closeout belongs to2704",
+    "merge_attempted": false,
+    "deployment_attempted": false,
+    "deployment_B": null,
+    "deployment_M": null,
+    "candidate_review": {
+      "review": "PARTIAL; Git provenance and both Git-derived manifests match; full local filesystem validator rejected Windows0666 and is not accepted",
+      "source_A": "371f294b68dbf63eff07c932a72982c94a41eb34",
+      "source_J": "6c357499c0e99d16861597bceba9cadc4fc84f08",
+      "candidate_RG": "rg5-1a02309b5d8c3ba8a2649ea9dcf1d865ad1ac4c523f95f699f15299797653736",
+      "intent_bytes": 1834722,
+      "intent_sha256": "dbbf46821957aeeae87b30d7ba1844d73c86ea97119b235c309cc42db5fa82ca",
+      "backend_files": 1816,
+      "control_files": 376,
+      "frontend_files": 1523,
+      "ci_original_full_candidate_validation": "Completed in frontend job164701772299; log reviewed; no new execution",
+      "deployment_B": null,
+      "deployment_M": null,
+      "production_changed": false,
+      "full_local_validation_exit": 1,
+      "initial_alias_parent_check": "Rejected junction alias; canonical file path then passed path safety without changing guard",
+      "local_validation_failure": "frontend source .env has unsafe POSIX permissions0666 on Windows; no mode override or guard edit",
+      "frontend_proof_sha256": "2a7f46015b983e9b2f50b1b5e07cbbf05f2063a64ebfc122df343deabc853aea"
+    },
+    "existing_candidate_run": 53186472247,
+    "existing_candidate_job": 164701772299,
+    "existing_candidate_artifact": 18421145391,
+    "existing_candidate_expires_at": "2027-01-03T19:17:32Z",
+    "private_review_artifacts": [
+      {
+        "file": "release-v5-reviewed-intent-candidate.zip",
+        "bytes": 523181,
+        "sha256": "d469033acb3c5c47518673eb076929625446cbd0ccdd60323a0312e2479202cd"
+      },
+      {
+        "file": "release-intent-v5.json",
+        "bytes": 1834722,
+        "sha256": "dbbf46821957aeeae87b30d7ba1844d73c86ea97119b235c309cc42db5fa82ca"
+      },
+      {
+        "file": "candidate-validation.json",
+        "bytes": 1149,
+        "sha256": "5b6eca1d5ee2bf0708cf38fba294c98ec51df106353de0cc47c4711bed215615"
+      }
+    ],
+    "production_changed": false,
+    "latest_coordination_confirmation": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8289902997",
+    "connection_limit": "Mezan read-only connection and worker-host SSH do not provide Emergent/app terminal or guard; official/app access remains unavailable per20:11 update",
+    "independent_document_review": "No material contradiction in approval scope, preserved2708/2711 queue, unknown/app state, candidate-only RG and absent B/M; full local exit1 remains unaccepted; no tests rerun"
   }
 }
