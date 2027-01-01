@@ -80,11 +80,16 @@ def _json(value):
     _gap("native_charge_export_value_invalid")
 
 
-def _bytes(value):
+def _encoded(value):
     try:
-        return json.dumps(_json(value), ensure_ascii=True, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
+        value = _json(value)
+        return value, json.dumps(value, ensure_ascii=True, sort_keys=True, separators=(",", ":"), allow_nan=False).encode()
     except (ValueError, TypeError, OverflowError):
         _gap("native_charge_export_value_invalid")
+
+
+def _bytes(value):
+    return _encoded(value)[1]
 
 
 def _hash(value):
@@ -246,20 +251,24 @@ def build_capture(capture):
     pages, unavailable = [], {}
     for oid, number in sorted(identities.items()):
         check()
+        payload_bytes = None
         if not _text(oid) or not number or len(by_number.get(number, [])) != 1:
             payload = {"order_id": oid, "order_number": number, "unavailable": "native_charge_export_order_identity_ambiguous"}
         else:
             relevant = [*issue_index.get(oid, []), *issue_index.get("shipping:" + oid, [])]
             payload = _payload(state, oid, number, relevant, fees.get(number))
-            if len(_bytes(payload)) > MAX_PAYLOAD_BYTES:
+            payload, payload_bytes = _encoded(payload)
+            if len(payload_bytes) > MAX_PAYLOAD_BYTES:
                 payload = {"order_id": oid, "order_number": number, "unavailable": "native_charge_export_order_capacity"}
-        payload = _json(payload)
+                payload_bytes = None
+        if payload_bytes is None:
+            payload, payload_bytes = _encoded(payload)
         if payload.get("unavailable"):
             code = payload["unavailable"]
             unavailable[code] = unavailable.get(code, 0) + 1
         identity = page_id(owner, capture.generation, oid)
         pages.append({"_id": identity, "owner_id": owner, "schema": SCHEMA, "generation": capture.generation,
-            "order_id": oid, "payload": payload, "content_sha256": _hash(payload)})
+            "order_id": oid, "payload": payload, "content_sha256": sha256(payload_bytes).hexdigest()})
     levels = [[sha256(_bytes([page["_id"], page["content_sha256"]])).digest() for page in pages]]
     while levels[-1] and len(levels[-1]) > 1:
         check()
