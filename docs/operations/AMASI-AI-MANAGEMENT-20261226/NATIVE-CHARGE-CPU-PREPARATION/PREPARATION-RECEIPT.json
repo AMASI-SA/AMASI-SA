@@ -1,5 +1,5 @@
 {
-  "state": "B_ORIGINAL_CI_PASSED_WITH_DOCUMENTED_CONDITIONAL_SKIP_WAIT_ROLE_AND_NATIVE_APP",
+  "state": "REQUALIFIED_NEW_BASE_SOURCE_PR2719_FIRST_CI_PENDING",
   "patch": {
     "bytes": 10043,
     "sha256": "88752d3b12f9422ceef39a01eae01a23722339d05ccbd248e6fb8d44ad14feba",
@@ -102,7 +102,7 @@
     "result": "thread attachment identity count exceeds 100",
     "remote_source_recoverable": true
   },
-  "updated_at_UTC": "2027-01-01 21:04:29 UTC",
+  "updated_at_UTC": "2027-01-01 21:50:34 UTC",
   "intent_only_B": {
     "at": "2027-01-01T20:34:47.766736+00:00",
     "state": "INTENT_ONLY_B_COMMITTED_FIRST_B_CI_PENDING",
@@ -169,5 +169,66 @@
     "limits": "Original CI clean-clone only. Route JSON/exact-body/MIME checks recorded; literal HTTP200 and JS MIME not logged. No original /app gate or deployment acceptance."
   },
   "complete_B_CI_receipt": "ORIGINAL-B-CI.json",
-  "next": "Shared role/original Code access and native rehearsal remain dependencies. Re-pin origin/status/jobs/scheduler; no new approval, lease or publish is inferred from CI."
+  "next": "Collect first original2719 Source CI on ac8e/J891e, preserve2714 and its current intent. OldBf106 is not a current release.",
+  "current_source": {
+    "at": "2027-01-01T21:39:28.974652+00:00",
+    "state": "REQUALIFIED_SOURCE_WIP_LOCAL_AND_CI_CHECKS_PENDING",
+    "base_J": "891e2c579bbd1742b97c791d422524b0824c9ffa",
+    "prior_reviewed_source": "ceae8915100f0ae3b8621c7b359d7f7e037a9657",
+    "branch": "codex/charge-payload-cpu-m891e-20270102",
+    "worktree": "D:/CodexWorktrees/amasi-charge-cpu-m891e-20270102",
+    "tree": "101cb9ae9d89c97e4eaf9998a065ac40a986f0a8",
+    "count": 3,
+    "outside_J_exact_records": 7819,
+    "protected_2714_paths_exact": true,
+    "old_CI_candidate_or_approval_transferred": false,
+    "Source_A": "ac8e336641e598210a5960b531d923c3940bb276",
+    "local_checks": {
+      "passed": 52,
+      "failures_errors_skipped": 0
+    },
+    "CI": "First original CI pending",
+    "B": null,
+    "App_or_guard_action": false,
+    "Production_changed": false,
+    "files": [
+      {
+        "path": ".github/workflows/amasi-ai-management.yml",
+        "record": [
+          "100644",
+          "blob",
+          "49f5ceafc118a104259eb554c613af3d1601fd84"
+        ],
+        "sha256": "1d6357d3171c2354708a5653a6ec25ecc4f2b7e92a823c148bf32d697134cf8e"
+      },
+      {
+        "path": "backend/operational_order_charge_export.py",
+        "record": [
+          "100644",
+          "blob",
+          "af9c0a0d63837768d468a9fbbdb29fb3ce4d3cd0"
+        ],
+        "sha256": "ee684a6a01a98cfd1873a35a46f119d548e12468cb103f3fd7d2fe4149ac8ac1"
+      },
+      {
+        "path": "backend/tests/test_operational_order_charge_payload_encoding.py",
+        "record": [
+          "100644",
+          "blob",
+          "673eaa44f356f7d7b25ff9f3da061801c0d6d3a8"
+        ],
+        "sha256": "8a08f2b5f152716238b26eef2c998c91f82a7bebe5302cbe052bcfa216ac1740"
+      }
+    ],
+    "pushed": true,
+    "push_finished_at": "2027-01-01T21:39:34.755374+00:00",
+    "PR": 2719
+  },
+  "old_base_version": {
+    "Source_A": "ceae8915100f0ae3b8621c7b359d7f7e037a9657",
+    "B": "f1060b2dcc0947cca41ead710a1b18b02b888328",
+    "PR": 2712,
+    "base": "6c357499c0e99d16861597bceba9cadc4fc84f08",
+    "status": "Historical only; origin advanced to891e. Do not merge/publish or transfer CI/candidate/approval."
+  }
 }
