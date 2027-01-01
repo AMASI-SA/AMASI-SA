@@ -35,5 +35,20 @@
   "live_root_cause_proven": false,
   "live_fix_proven": false,
   "new_source_ci_pr_candidate": false,
-  "independent_review": "pending"
+  "independent_review": "pending",
+  "continuation": {
+    "kind": "current_thread_device_only_heartbeat",
+    "status": "ACTIVE",
+    "cadence": "hourly",
+    "verified_in_local_config": true,
+    "requires_local_device_and_Codex_app_running": true,
+    "prompt_includes_latest_GitHub_state_release_roles_and_stop_conditions": true
+  },
+  "financial_2704_closure": {
+    "owner_accepted_observed_green_UI_label_for_this_operation_only": true,
+    "source_M": "6c357499c0e99d16861597bceba9cadc4fc84f08",
+    "original_verify3": true,
+    "fresh_native_inactive_at": "2027-01-01T18:12:14.270793+00:00",
+    "ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8287686786"
+  }
 }
