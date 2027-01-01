@@ -1,6 +1,6 @@
 {
   "schema": "stream_integration_boundaries_status_v1",
-  "state": "READER796_RETURN_RECEIVED_QOYOD2701_NEXT_FINANCIAL_REBASE_PREPARATION_CONTINUES",
+  "state": "E28_ORIGINAL_EVIDENCE_CLOSED_QUALIFIED_QOYOD2701_ROLE_ACTIVE_NEXT_RELEASES_UNASSIGNED",
   "prepared_at_utc": "2026-12-30T19:29:20.332803+00:00",
   "fixed_profit_sha": "5c2ec7fd7918ed730e5cb944c79fbedfce56f9ee",
   "fixed_campaign_sha": "c288da91fe167846db4ed5813863cb401840fc72",
@@ -77,7 +77,7 @@
       }
     ]
   },
-  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-78.json",
+  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-79.json",
   "next_parallel_preparation": {
     "state": "BA81_FULL40_HYPOTHETICAL_MODEL_INDEPENDENT_DATA_PASS_NOT_RUN",
     "component_base": "a81f7f903761092414c473402637d8787cd1d1cf",
@@ -167,7 +167,7 @@
     "first_B_security_result": "RUNNING_NOT_ACCEPTED"
   },
   "current_financial_B": "a81f7f903761092414c473402637d8787cd1d1cf",
-  "next_safe_action": "Publish/read back Qoyod2701 assignment and acknowledge in the already user-authorized Qoyod chat. Receiver obtains fresh original guard/jobs/cycle/origin and completes its original B CI/rehearsal/approval/release gates. Root closes e28 originals and independent models/QA mapping without production/App changes. Reconcile financial21 to actual final post-Qoyod Main and produce new current Source/CI/candidate/intent/approval; no oldPASS/intent transfer.",
+  "next_safe_action": "Preserve accepted qualified e28 historical originals and static models; do not publish2699 on newer Main. Qoyod2701 owner retains its assigned role until explicit verified closure/return or documentedhold. Root rechecks actual production source when it advances, reconciles financial21/currentQA scope and starts a distinct current Source/CI/candidate/intent; no oldPASS or approval transfer. Evaluate2700 reviewed readiness on actual new base before any separate explicit allocation. Do not infer current live financial/Salla equality or complete budget coverage from static preparation.",
   "current_B_security_qualification": {
     "state": "CURRENT_B_SECURITY_PASS_WITH_ONE_DISTINCT_LOW_GLOB_ADVISORY_IN_TWO_ROWS_DISCLOSED",
     "B": "a81f7f903761092414c473402637d8787cd1d1cf",
@@ -213,7 +213,7 @@
     "publication_authority": false
   },
   "operational_window": {
-    "state": "QOYOD2701_NEXT_ROLE_ASSIGNED_PENDING_PUBLIC_ACK_FRESH_GATES_AND_B_QUALIFICATION",
+    "state": "QOYOD2701_ROLE_ACKNOWLEDGED_ORIGINAL_GATES_REMAIN_OWNER_RESPONSIBILITY",
     "from": "Financial coordinator after named reader2698 return",
     "to": "Sole Qoyod2701 publisher within existing owner authority",
     "reader_return": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8258063117",
@@ -235,7 +235,10 @@
     "unknown_holds_existing_jobs_monitors_observatory_workers_preserved": true,
     "Root_no_production_push_App_or_lease_or_publish_during_this_role": true,
     "other2700_has_no_role": true,
-    "return_required": "Explicit return to financial coordinator after exact separately authorized publication, required newer UI success proof, original verify3/current exact identity/hashes and matching lease closure/status inactive, and end of shared source/publication work. If held or failed, preserve evidence and return explicit state without clearing foreign locks or retrying unknown jobs."
+    "return_required": "Explicit return to financial coordinator after exact separately authorized publication, required newer UI success proof, original verify3/current exact identity/hashes and matching lease closure/status inactive, and end of shared source/publication work. If held or failed, preserve evidence and return explicit state without clearing foreign locks or retrying unknown jobs.",
+    "assignment": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8259302986",
+    "acknowledgement": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8259340918",
+    "no_verified_return_received_by_Root": true
   },
   "current_financial_source": {
     "state": "FROZEN_NEW_FINANCIAL_SOURCE_FIRST_ORIGINAL_CI_PENDING",
@@ -264,20 +267,64 @@
     "old_Ba81_and_all_old_proofs_preserved_as_history_only": true
   },
   "current_financial_requalification": {
-    "PR2695": "historical; do not publish",
-    "PR2699": 2699,
+    "state": "QUALIFIED_HISTORICAL_E28_BASE765_ONLY_NOT_CURRENT_RELEASE_ACCEPTANCE",
     "Source_A": "e28dc236a93f17bac79203cb22c1fec8a37131c5",
     "base": "765c09d4d60007d1870ae3814643636a36629345",
-    "25workflow_metadata_SUCCESS_first_attempt": true,
-    "original_CI_acceptance": "PENDING_FINAL_REVIEW",
-    "physical_candidate3694_rows_Root_and_peer_verified": true,
-    "candidate_peer_report_SHA256": "915007ba6c80ce675c35a261716a2f8ecce8d5eacc9849091bc9df7972d1c3ad",
-    "Root_original24ZIP26XML_FES0_receipt_SHA256": "c68cc378f86986fcc8c199e14c449cb38ccd57e631fe0871077f9e51ff5494e4",
-    "CodeQL_final_same_check_SUCCESS_0annotations": true,
-    "CodeQL_initial_neutral_retained_as_history": true,
-    "current_B": null,
-    "current_publication_approval_received": false,
-    "needs_actual_post2701_Main_requalification": true
+    "PR": 2699,
+    "workflow_SUCCESS": 25,
+    "jobs_success_skip": [
+      49,
+      6
+    ],
+    "checks_success_skip": [
+      50,
+      6
+    ],
+    "decoded_connector_UTF8_logs": 49,
+    "literal_A_logs": 31,
+    "tree_equivalent_PRmerge_logs": 18,
+    "raw_artifact_ZIPs": 24,
+    "original_artifact_members": 94,
+    "XML26_F_E_S": [
+      0,
+      0,
+      0
+    ],
+    "warning_annotation_occurrences": 51,
+    "log_only_skipped_case_occurrences": [
+      104,
+      29,
+      1
+    ],
+    "these_are_not_unique_global_counts_and_skip_reasons_not_fully_known": true,
+    "security": {
+      "frontend_log_suites": 521,
+      "frontend_log_tests": 6122,
+      "dependencies": 404,
+      "LOW_rows": 2,
+      "distinct_advisory": "GHSA-w4g8-mp59-hhc3",
+      "moderate_high_critical": [
+        0,
+        0,
+        0
+      ],
+      "exceptions": "NONE",
+      "blocking": 0,
+      "CodeQL_final_success_0annotations": true,
+      "initial_neutral_preserved_not_relabelled": true
+    },
+    "candidate_SHA256": "3573d175b058a8d602e069589ee0593b592e8afa683b0e8a96fdfdc4af435cdf",
+    "Root_and_peer3694_physical_Source_rows_scope_verified": true,
+    "physical_generated_Host_Code_Cloud_or_live_proof_inferred": false,
+    "report_SHA256": "39c0185bd711030db05f6bb9579170ca77de4e094c7ca2ba9130177b21d5458b",
+    "coverage_addendum_SHA256": "495b4bcf4c48be5f52324369a14c839f613f9c8e0409243de9606e5a7576c17b",
+    "seal_SHA256": "37b574eaa74582e3a777a2478a1e9d58e39e77114369ba88d7f72bfe20de12c9",
+    "Root_verified_all1572_original_acquisition_files_exact_in1573_member_seal": true,
+    "raw_archive_private_do_not_publish": true,
+    "Root_receipt_SHA256": "d96ebacd4fee1131a5e6740c3733eba7618bb76bccb77ce7ef5f4deb871f67e8",
+    "B_frozen": false,
+    "current_financial_publication_approval_received": false,
+    "no_old_intent_PASS_or_approval_transferred_to_new_Main": true
   },
   "next40_actual_M_data": {
     "state": "WIP_NOT_RUN_NOT_FINAL_SOURCE_OR_MAIN",
@@ -296,5 +343,79 @@
     "fresh_Root_campaign_head": "c288da91fe167846db4ed5813863cb401840fc72",
     "C03": null,
     "whole_frozen_stream_tree_merge_forbidden": true
+  },
+  "post_Qoyod_financial_preflight": {
+    "state": "WIP_NOT_RUN_QOYOD_CANDIDATE_B_NOT_MAIN",
+    "input_B": "7cd06c42641904efa83f9ae6106463f0f7ef8fe4",
+    "actual_source_ancestry": [
+      "7960688b4a1796f235784000483286596aa9e25c",
+      "8c10d590155cc08d47eef07c59e9f9774fcffad4",
+      "2e81f3886a3b8907dd44027e60a3c2599ad4a24d",
+      "7cd06c42641904efa83f9ae6106463f0f7ef8fe4"
+    ],
+    "model_tree": "cd68e7f7aadbbb3ab5088c035ed7561160d40a0e",
+    "backend": "897934873ddebb67f9b18624f473a6643c5ee72e",
+    "frontend": "3fb07617fcae2a85a903d940022e4b342b945fd5",
+    "records": 7821,
+    "financial_modified": 19,
+    "financial_added": 2,
+    "outside21_exact": 7800,
+    "financial21_intersections_with_Qoyod_reader_observatory": [],
+    "report_SHA256": "7f26df3cab3cb4b01a32a0c46c91d9a38e6b0e3626373b790f86f5188ff49979",
+    "Root_verified_all135_sealed_model_files_and_rederived_whole_tree": true,
+    "new_Main_Source_CI_intent_or_release_not_created": true
+  },
+  "QA_static_map": {
+    "state": "STATIC_NOT_RUN_LIVE_CASES_UNVERIFIED",
+    "baseline": "7960688b4a1796f235784000483286596aa9e25c",
+    "report_SHA256": "2132e2322b6be50290f290504d5490f135d0aab2e8d5a1d8e473405d231e5b0b",
+    "Root_receipt_SHA256": "a227640dc84208ed56b02298d00d90515323a1249075050422a70e162bf29684",
+    "all391_sealed_data_files_bytes_hashes_verified": true,
+    "results": [
+      {
+        "id": "QA1",
+        "result": "PARTIAL_STATIC_MAPPING_LIVE_CASE_UNVERIFIED_EXISTING_PROPOSED_FIX_AVAILABLE"
+      },
+      {
+        "id": "QA2",
+        "result": "INCONCLUSIVE_LIVE_MISMATCH_NATIVE_SCOPE_CONTRACT_PRESENT_DIAGNOSTIC_ONLY_PROPOSAL"
+      },
+      {
+        "id": "QA3",
+        "result": "PARTIAL_STATIC_GUARDS_PRESENT_PRECISION_FIX_PROPOSED_SHARED_RESOURCE_CASE_UNVERIFIED"
+      },
+      {
+        "id": "QA4",
+        "result": "PARTIAL_STATIC_SCOPE_MISMATCH_PATH_CONFIRMED_EXISTING_PROPOSED_DESCRIPTION_FIX_NOT_PUBLISHED"
+      },
+      {
+        "id": "QA5",
+        "result": "STATIC_NO_NEW_CONTRADICTION_FOUND_BEHAVIOR_NOT_EXECUTED"
+      }
+    ],
+    "known_policy_promotion_and_hour_scope_proposals_in_Full40_not_financial21": true,
+    "live_inventory_shared_budget_status_freshness_inputs_not_supplied_or_reproduced": true,
+    "not_current_production_fix_or_new_CI_acceptance": true
+  },
+  "release_queue": {
+    "current_shared_release_role": 2701,
+    "financial_next_Source_preparation": "Rebind to actual post-Qoyod Main before first current CI/candidate/intent/approval; current2699 remains historical",
+    "observatory2700": {
+      "source_reported": "74d578d1c0af8ff836897589bea9a9a4c662f844",
+      "base_reported": "7960688b4a1796f235784000483286596aa9e25c",
+      "readiness_report": "https://github.com/AMASI-SA/AMASI-SA/pull/2700#issuecomment-8259791256",
+      "reported_workflows_success": 10,
+      "reported_checks_success_skip": [
+        21,
+        6
+      ],
+      "Root_has_not_independently_accepted_its_CI_or_source": true,
+      "source_review_pending": true,
+      "no_release_role_lease_A_B_or_shared_source_authority_from_this_record": true,
+      "must_requalify_if_Main_advances": true,
+      "23_00_Riyadh_goal_is_not_publish_ETA_or_priority_override": true
+    },
+    "next_publishing_role_after2701_not_assigned": true,
+    "preserve_current_monitors_and_isolated_workers": true
   }
 }
