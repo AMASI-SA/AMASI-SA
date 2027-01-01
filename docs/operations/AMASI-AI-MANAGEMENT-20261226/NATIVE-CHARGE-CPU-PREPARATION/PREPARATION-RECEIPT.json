@@ -102,7 +102,7 @@
     "result": "thread attachment identity count exceeds 100",
     "remote_source_recoverable": true
   },
-  "updated_at_UTC": "2027-01-01 20:36:18 UTC",
+  "updated_at_UTC": "2027-01-01 21:02:00 UTC",
   "intent_only_B": {
     "at": "2027-01-01T20:34:47.766736+00:00",
     "state": "INTENT_ONLY_B_COMMITTED_FIRST_B_CI_PENDING",
@@ -117,7 +117,7 @@
     "runtime_release_id": "rg5-f1d68b3efafbeceb45d715bc7027c88161c06a284b6737cc9e06ed5677749274",
     "only_intent_after_A": true,
     "source_CI_original_11_success": true,
-    "B_CI": "running: first attempt;12 workflows discovered, creator conditional skip explicit",
+    "B_CI": "Last snapshot10success/1conditionalCreatorSkip/1in_progress; not final acceptance.",
     "App_native_rehearsal": false,
     "owner_approval": null,
     "lease_or_publish": false,
@@ -152,5 +152,20 @@
     "local_Windows_filesystem_rejection": "frontend .env0666 preserved; no permission/gate change",
     "local_data_reader_note": "Source ignored release_identity.json is not materialized; diagnostic is not a live result.",
     "native_App_rehearsal": false
+  },
+  "B_Readiness": {
+    "run": 53195937805,
+    "result": "success",
+    "CI_clean_clone_jobs": {
+      "host24": 164732426576,
+      "host20": 164732426707
+    },
+    "source_A": "ceae8915100f0ae3b8621c7b359d7f7e037a9657",
+    "B": "f1060b2dcc0947cca41ead710a1b18b02b888328",
+    "host24_log_sha256": "ad0cbae66fa519da6c2d78d1c76cab709cbfd7a0521e611f1afdb1df92a0cfd4",
+    "host20_log_sha256": "00f5e292322761a42c3e557c46ac1779548a92f92bb0c44d2d418339c5ca209a",
+    "peer_review_sha256": "31cac77e603d14effc36e18ac28ba0d300f2f3d3564c29d989a166ef9bfae4dd",
+    "App_rehearsal": false,
+    "limits": "Original CI clean-clone only. Route JSON/exact-body/MIME checks recorded; literal HTTP200 and JS MIME not logged. No original /app gate or deployment acceptance."
   }
 }
