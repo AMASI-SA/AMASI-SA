@@ -1,6 +1,6 @@
 {
-  "updated_at_UTC": "2027-01-01 22:11:06 UTC",
-  "state": "SOURCE_A3_ON_M891E_PUSHED_PR2720_FIRST_ORIGINAL_CI_PENDING",
+  "updated_at_UTC": "2027-01-01 22:15:52 UTC",
+  "state": "ALL25_SOURCE_WORKFLOWS_SUCCESS_ATTEMPT1_B_PREPARATION_NEXT",
   "source_A": "40667e2800c52d010418e4563a325a6384de312c",
   "tree": "82d39982f96aac64abf440ecd44e1569af41944d",
   "branch": "codex/amasi-profit-campaign-integration-20270102-m891e",
@@ -32,7 +32,7 @@
     "new_R3_test_hashes_pinned_in_both_workflow_maps": true,
     "AMI34_and_fee_Golden_native_guards_preserved": true,
     "original_attempt": 1,
-    "state": "24 of25 original workflows success;Operational Balance53203928300 pending at22:09UTC;attempt1"
+    "state": "All25 original Source workflows succeeded,attempt1"
   },
   "local_evidence": {
     "passed": 468,
@@ -58,7 +58,7 @@
   "production_changed": false,
   "App_guard_financial_ad_worker_actions": false,
   "attachment_tool_limitation": "Both requested attaches rejected: thread attachment identity count exceeds100; Source and PR are persisted remotely.",
-  "next": "Collect remaining original Source Balance53203928300 and all25 successes. Candidate independent Git review complete. Fresh origin is required again before preparing B. Do not reuse A2/6c artifacts. CPU2719 has its own B and is not included.",
+  "next": "Source25 and independent candidate reviews complete. Recheck fresh origin then prepare the exact candidate as intent-only B, validate complete45 paths and start original B CI. No /app or publish.",
   "B_scope_blocker": {
     "state": "Current exact-head metadata retargeted to PR2720 branch;original Source scope286 succeeded,including3 retired-head denials. Actual B45 and its original CI still required.",
     "source_literals": 44,
