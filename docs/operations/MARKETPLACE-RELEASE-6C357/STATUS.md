@@ -17,6 +17,11 @@ Marketplace page. Server wiring, route and legacy navigation add the new
 section without replacing the current financial, inventory or observatory paths.
 The inherited release intent is unchanged; this is not a frozen v5 candidate.
 
+First remotely recoverable integrated checkpoint:
+`a538f78dcd72500c4d53536892cca7a59cfb50ce`. A trailing blank line in the accepted
+Noon provider was detected by whole-release diff checking and removed without
+behavior change. Protected recovered Noon bundle bytes remain untouched.
+
 Historical isolated evidence only: original1256backend/153frontend/build CI
 53167506288 succeeded; local1264/175 and106real-Mongo cases passed. These do
 not prove the integrated current-base source. Fresh integrated tests, review,

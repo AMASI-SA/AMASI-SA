@@ -207,4 +207,3 @@ class NoonReadProvider:
         return ReadPage(records=records, next_cursor=token or None, complete=None,
                         gaps=tuple(sorted(gaps)), source_version=SOURCE_VERSION,
                         country_evidence="response_marketplace_and_customer_country")
-
