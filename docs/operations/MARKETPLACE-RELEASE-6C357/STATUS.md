@@ -71,6 +71,26 @@ source and checks but does not replace original /app status, shared handoff or
 Emergent publication. This diagnostic is not a fresh original guard status or
 post-deploy verify3. All approvals remain valid; access remains the blocker.
 
+On the owner's later Chrome screenshot/resume instruction, Root reinitialized
+the idle-reset official Computer Use session and selected the returned Code
+window again. One attempt was stopped by the physical Escape key; no further
+Computer Use ran in that turn. After the owner's explicit resume, Code capture
+again returned could-not-capture-accessibility. The owner then specified the
+direct Chrome connection. Current tool/installed-skill discovery exposes no
+Browser Use/direct Chrome API for this conversation; the official Computer Use
+API is the available window-control route. A read-only process diagnostic found
+66 Chrome processes and no configured remote-debugging flags. No browser was
+restarted or reconfigured, no port/profile/session was created, and no cookies,
+credentials or browser storage were read. The screenshot's active browser
+extension does not prove a successful Code observation in this conversation.
+
+The latest shared ledger read includes2563/8289902997 (Observatory still owns
+its turn and lacks original /app gates) and8289924260 (financial source2712 is
+isolated). Neither transfers the shared turn. Marketplace remains after the
+Observatory and explicit coordination handoff, with the additional2709 request
+queued separately. No original status, intent B, lease, merge or publication
+was performed by Marketplace during these connection attempts.
+
 Current source: `3e5528c987e025b4bd63748f2593b1a8b7d3ec8a`, based on reviewed J
 `6c357499c0e99d16861597bceba9cadc4fc84f08`. History J..HEAD for the intent is
 empty, intent/control/lockfile bytes remain inherited, and independent review
