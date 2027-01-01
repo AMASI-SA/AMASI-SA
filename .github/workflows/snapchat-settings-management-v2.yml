@@ -87,7 +87,17 @@ jobs:
 
           # The integration profile has its own exact complete scope; no grant union.
           if [[ "${scope_profile}" == "amasi-profit-campaign-integration-20261231" ]]; then
-            python scripts/amasi_ai_scope_profile.py check-profit-campaign-paths --paths-nul "${changed_paths_nul}"
+            integration_intent_changed=false
+            for integration_path in "${changed_paths[@]}"; do
+              if [[ "${integration_path}" == "release/release-intent-v5.json" ]]; then
+                integration_intent_changed=true
+              fi
+            done
+            if [[ "${integration_intent_changed}" == "true" ]]; then
+              python scripts/amasi_ai_scope_profile.py check-profit-campaign-deployment-paths --paths-nul "${changed_paths_nul}"
+            else
+              python scripts/amasi_ai_scope_profile.py check-profit-campaign-paths --paths-nul "${changed_paths_nul}"
+            fi
           fi
 
           owned_changed=false
