@@ -1,13 +1,13 @@
 {
-  "at": "2027-01-01T22:01:49.055993+00:00",
+  "at": "2027-01-01T22:09:48.599739+00:00",
   "Source_A": "40667e2800c52d010418e4563a325a6384de312c",
   "base_J": "891e2c579bbd1742b97c791d422524b0824c9ffa",
   "fresh_origin": "891e2c579bbd1742b97c791d422524b0824c9ffa",
   "source_unchanged_clean": true,
   "first_attempt_only": true,
   "all_completed_success": false,
-  "success_count": 23,
-  "pending_count": 2,
+  "success_count": 24,
+  "pending_count": 1,
   "runs": [
     {
       "id": 53203928578,
@@ -60,19 +60,6 @@
       "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53203928281",
       "created_at": "2027-01-01T21:41:48Z",
       "updated_at": "2027-01-01T21:45:49Z"
-    },
-    {
-      "id": 53203928318,
-      "name": "Operational Stock Eligibility",
-      "event": "pull_request",
-      "head_sha": "40667e2800c52d010418e4563a325a6384de312c",
-      "head_branch": "codex/amasi-profit-campaign-integration-20270102-m891e",
-      "status": "in_progress",
-      "conclusion": null,
-      "run_attempt": 1,
-      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53203928318",
-      "created_at": "2027-01-01T21:41:48Z",
-      "updated_at": "2027-01-01T21:45:51Z"
     },
     {
       "id": 53203928326,
@@ -333,6 +320,19 @@
       "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53203928533",
       "created_at": "2027-01-01T21:41:48Z",
       "updated_at": "2027-01-01T21:48:36Z"
+    },
+    {
+      "id": 53203928318,
+      "name": "Operational Stock Eligibility",
+      "event": "pull_request",
+      "head_sha": "40667e2800c52d010418e4563a325a6384de312c",
+      "head_branch": "codex/amasi-profit-campaign-integration-20270102-m891e",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53203928318",
+      "created_at": "2027-01-01T21:41:48Z",
+      "updated_at": "2027-01-01T22:05:32Z"
     }
   ],
   "B": null,
