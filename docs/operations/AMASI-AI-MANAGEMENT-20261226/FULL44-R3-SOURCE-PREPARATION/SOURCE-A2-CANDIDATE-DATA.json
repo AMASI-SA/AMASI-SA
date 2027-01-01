@@ -1,0 +1,44 @@
+{
+  "at": "2027-01-01T21:18:53.962441+00:00",
+  "state": "UNADOPTED_A2_CANDIDATE_DATA_GIT_REVIEWED",
+  "source_A2": "0cf7136f7a95f94ed0a5f653cd5667a90c781e50",
+  "base_M": "6c357499c0e99d16861597bceba9cadc4fc84f08",
+  "run": 53198794014,
+  "frontend_job": 164740925121,
+  "artifact": 18426445482,
+  "zip_sha256": "4f445bbe8f66b160ffc5f6b2bb6e5d23f94f5b0de0bb4c8fd2627be2b151d6dd",
+  "CRC_OK": true,
+  "JSON_bytes": 1823080,
+  "JSON_sha256": "07fc72c6be2ec7aa8ab0b3069726219775b14dcc19b56067a47d72d28031ebf0",
+  "scopes": {
+    "backend_runtime_source": {
+      "file_count": 1803,
+      "manifest_sha256": "b38dd445a28a37d339177f8502a709f94beaadf1632824976fc53288282f8273",
+      "Git_records_and_delta_exact": true
+    },
+    "release_control_source": {
+      "file_count": 375,
+      "manifest_sha256": "c6c4f7a3c3b4867646cef9b8e9edeaf764b923c2600b643ec60c9d46fd33f9b7",
+      "Git_records_and_delta_exact": true
+    },
+    "frontend_source": {
+      "file_count": 1516,
+      "Git_records_exact": true,
+      "tree_sha256": "e563aa3f7ac7dab8c6ec16b442ce8c69652b4e49be420f4c5535ace2641fb707"
+    }
+  },
+  "critical_Git_hashes_exact": true,
+  "runtime_mirrors_exact": true,
+  "candidate_release_id_as_data": "rg5-da6d594dae8512ae68ef0f04cd2ea0ecc49ee821f38dd59d437371086b1742d9",
+  "full_local_filesystem_validation": false,
+  "native_App_rehearsal": false,
+  "adopted": false,
+  "B": null,
+  "Production_changed": false,
+  "limits": [
+    "Original Linux Source Readiness ran the complete loader; this reader only compares data/Git without bypassing or running filesystem gates.",
+    "No Source-wide CI acceptance, B freeze, /app, lease, publish or financial/ad write. No A1 artifact or test-result transfer."
+  ],
+  "independent_review_sha256": "bcc224bfb1fa5411c3b1402c948d4315e1199000aaf1bff0cc509ef734b97464",
+  "all_original25_Source_CI_now_success": true
+}
