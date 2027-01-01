@@ -1,5 +1,5 @@
 {
-  "updated_at_UTC": "2027-01-01 22:00:40 UTC",
+  "updated_at_UTC": "2027-01-01 22:11:06 UTC",
   "state": "SOURCE_A3_ON_M891E_PUSHED_PR2720_FIRST_ORIGINAL_CI_PENDING",
   "source_A": "40667e2800c52d010418e4563a325a6384de312c",
   "tree": "82d39982f96aac64abf440ecd44e1569af41944d",
@@ -32,7 +32,7 @@
     "new_R3_test_hashes_pinned_in_both_workflow_maps": true,
     "AMI34_and_fee_Golden_native_guards_preserved": true,
     "original_attempt": 1,
-    "state": "23/25 original Source workflows success;Stock andBalance pending at21:56UTC;attempt1"
+    "state": "24 of25 original workflows success;Operational Balance53203928300 pending at22:09UTC;attempt1"
   },
   "local_evidence": {
     "passed": 468,
@@ -58,7 +58,7 @@
   "production_changed": false,
   "App_guard_financial_ad_worker_actions": false,
   "attachment_tool_limitation": "Both requested attaches rejected: thread attachment identity count exceeds100; Source and PR are persisted remotely.",
-  "next": "Collect original new-source CI and artifacts on40667/J891e. Preserve2714 paths and new J intent; no A2 candidate reuse. Re-pin latest origin before any B.",
+  "next": "Collect remaining original Source Balance53203928300 and all25 successes. Candidate independent Git review complete. Fresh origin is required again before preparing B. Do not reuse A2/6c artifacts. CPU2719 has its own B and is not included.",
   "B_scope_blocker": {
     "state": "Current exact-head metadata retargeted to PR2720 branch;original Source scope286 succeeded,including3 retired-head denials. Actual B45 and its original CI still required.",
     "source_literals": 44,
@@ -183,6 +183,26 @@
     "full_local_filesystem_loader": false,
     "App_rehearsal": false,
     "B": null,
-    "peer_review": "Pending"
+    "peer_review_sha256": "63d0ae0b62a0894247ada03128e44e52055dd22531b5619b437a9c1b9caecd34"
+  },
+  "original_current_AMASI": {
+    "receipt": "M891E-ORIGINAL-AMASI-EVIDENCE.json",
+    "run": 53203928578,
+    "artifact": 18426674427,
+    "main": 1704,
+    "scope_within_main": 286,
+    "profit": 284,
+    "R3_within_profit": 102,
+    "Golden_selected_subset": 325,
+    "native20001_exact_once": true,
+    "matrix_original_observations": 17,
+    "independent_readback_sha256": "112a53ff1047b4aa533e2b3535e9efa03789d94839cdff059e6583cee3abe568"
+  },
+  "current_QA_map": {
+    "source_comment": 8291490838,
+    "receipt": "M891E-QA-ACCEPTANCE-MAP.json",
+    "private_review_sha256": "636f7ea8605299f9b19280938388cec7e7e19911a5372bf10ae393b4ac6771f2",
+    "static_only": true,
+    "limits": "Source pending/refund logic and explicit Snapchat hourly/totals scope disclosure require live acceptance. Inventory and authorized shared-cap write-path proof remain separate; monitor-only behavior does not prove absence of other enforcement guards."
   }
 }
