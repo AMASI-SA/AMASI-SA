@@ -5,7 +5,7 @@
   "base": "6c357499c0e99d16861597bceba9cadc4fc84f08",
   "previous_draft_pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2706",
   "review_reference": "Current Draft review is linked from https://github.com/AMASI-SA/AMASI-SA/issues/2703; original2706 and its branch remain preserved",
-  "phase": "WIP requalification on891e; new bridge tests and exact-head acceptance pending",
+  "phase": "Requalified source prepared; local92+62 checks passed; exact-head hosted gates pending, no B or live changes",
   "production_changed": false,
   "deployment": "not authorized; not attempted; no lease or rehearsal",
   "correction": "preview only; no production backfill or provider stock push",
@@ -104,7 +104,7 @@
     "frozen_pilot13_and_wire_unchanged": true,
     "production_changed": false
   },
-  "next_safe_action": "Complete new option-cost/component bridge on isolated real Mongo, independently review and qualify this exact source, then original A/B gates; no live balances/flags/deployment.",
+  "next_safe_action": "Open isolated Draft PR for exact-head CI and source review. Review its original candidate artifact, then create only a new intent-only B if gates pass and source/base still match. No merge/deployment or balance/flag changes.",
   "requalification": {
     "base": "891e2c579bbd1742b97c791d422524b0824c9ffa",
     "transplanted_source_head": "62b8a22032450984d8a4f61c2a9131e28558c38f",
@@ -115,7 +115,7 @@
     "old_B_imported": false,
     "final_A": null,
     "new_B": null,
-    "new_CI": "not run",
+    "new_CI": "pending on committed source; updated results will be preserved on separate audit branch to avoid changing frozen A",
     "live_changes": false,
     "local_verification": {
       "report_identity_and_raw_recovery": {
@@ -125,7 +125,30 @@
       },
       "new_bridge_collected": 12,
       "new_bridge_pure_passed": 4,
-      "new_bridge_real_mongo": "pending root execution"
+      "new_bridge_real_mongo": "12case bridge file all PASS, including8 real-Mongo cases",
+      "real_mongo": {
+        "source_head": "5ad5f710a29c9fc2685c3ed48749b7be7e9be1e0",
+        "total": 62,
+        "module_counts": {
+          "test_inventory_option_cost_bridge": 12,
+          "test_inventory_component_intake": 20,
+          "test_inventory_integrity_mongo": 18,
+          "test_bundle_financial_lifecycle": 12
+        },
+        "zero_skips_errors_failures": true,
+        "junit_sha256": "b552e8cf194ba43c66bdf99b4f342335170bb36df5cfab6178cec3522682e881",
+        "local_profile": "Python3.13/Windows/Mongo8.0.12; hosted3.12/Linux/Mongo7.0.16 remains required",
+        "shutdowns": [
+          {
+            "port": 27273,
+            "exit": 0
+          },
+          {
+            "port": 27274,
+            "exit": 0
+          }
+        ]
+      }
     }
   }
 }
