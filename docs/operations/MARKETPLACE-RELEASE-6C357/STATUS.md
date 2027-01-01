@@ -47,6 +47,16 @@ handoff and requalify against actual current origin. No source A/B adoption
 or live channel/financial/advertising operation at this checkpoint.
 Production source/runtime changed by this task: **no**.
 
+The owner subsequently specified Google Chrome ("استخدم جوجل كروخ", followed
+by "م"). This is a browser preference, not confirmation of any TinyFish
+sign-in. Root refreshed the returned Chrome windows, selected the unique Code
+window and explicitly activated it successfully. The next screenshot-only
+get_window_state still failed with the same could-not-capture-accessibility
+error. No remote command or release action was entered. Google Chrome remains
+the requested route; no TinyFish setup/run was started. The unresolved blocker
+is control/read access through the current Chrome tool, plus the unchanged
+shared-turn ordering. Do not infer either from window activation success.
+
 Current source: `3e5528c987e025b4bd63748f2593b1a8b7d3ec8a`, based on reviewed J
 `6c357499c0e99d16861597bceba9cadc4fc84f08`. History J..HEAD for the intent is
 empty, intent/control/lockfile bytes remain inherited, and independent review
