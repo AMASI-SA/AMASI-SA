@@ -7,7 +7,7 @@
   "source_base_sha": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
   "status_branch": "codex/competitor-observatory-2673-ops",
   "status_branch_base_sha": "6b69ea5eaf2af9edce30b305a2a18424ebdaf1c7",
-  "observed_at_utc": "2027-01-01 19:17:35 UTC",
+  "observed_at_utc": "2027-01-01T20:10:07.142026+00:00",
   "activation_checkpoint_update": {
     "configuration_epoch": 2,
     "equivalent_native_binding_active": true,
@@ -207,8 +207,8 @@
   },
   "production_changed": true,
   "continuity_ledger": "Issue1006 is at platform comment limit; current task issue2673, Draft2683 and this separate unmerged Ops status branch hold continuation. Ops commits must not be merged into source A2 or after B.",
-  "next_safe_action": "Restore the official browser/Code read access; then perform fresh /app original guard status, fetch/HEAD/origin/branch/clean and work/scheduler gates for the allocated2708 role. Do not adopt candidate/createB/rehearse/prepare/merge/publish before the native gates. Current candidate remains source-only and unadopted. Private retention/90-day cutover still requires old/new due_slot=None and no queued/running work; no change during the current upcoming due window.",
-  "previous_status_checkpoint_sha": "980136551b2b8a40d407ad1f382b9f6a9cd21b1c",
+  "next_safe_action": "Restore official direct access to the shared Emergent /app environment via supported browser or attached native terminal. Current Mezan connector is read-only and existing SSH reaches the worker host, not /app. Then run fresh original guard/Git/jobs/scheduler receiver gates for allocated2708 before adoption/B/rehearsal/lease/merge/publish. No TinyFish setup/run under owner direct-connection preference. Do not apply private identity/config cutover during the23:00Riyadh due window; original queue and due_slot gates remain required.",
+  "previous_status_checkpoint_sha": "963d6e5de6a02beaf6d7090f98a6a4c8415e3c5a",
   "historical_frozen_B_sha": "0954a2e528eeb1d8e8fb09436219162bbad9ca7e",
   "intent_commit_B": "094d15a5acd10cc5f7c46eba69de98cec9ac1f2b",
   "frozen_B_final_checks": {
@@ -2023,8 +2023,8 @@
     "issue_record": "https://github.com/AMASI-SA/AMASI-SA/issues/2673#issuecomment-8281375742"
   },
   "latest_worker_readback": {
-    "observed_at_utc": "2027-01-01T19:15:59.573624+00:00",
-    "mode": "READ_ONLY SSH Docker exact-role state and exact existing systemd monitor states; no config credentials or permanent changes",
+    "observed_at_utc": "2027-01-01T20:10:07.142026+00:00",
+    "mode": "READ_ONLY SSH exact approved worker roles and four existing monitor service states",
     "worker_image": "sha256:d7bf469580e55fe026dc4029c0139bdf498270bd15db0b7142411df0d6e52a11",
     "collection_running": true,
     "collection_restart_count": 0,
@@ -2033,25 +2033,10 @@
     "preview_restart_count": 12,
     "preview_current_OOM": false,
     "four_monitor_services_active_same_PID": true,
-    "host_readback_SHA256": "e83acd1112b4503c77fd74c8e271b67e0d64b31f7a1e344c01ca534ed4d8fe2a",
-    "preview_followup": {
-      "observed_at_utc": "2027-01-01T19:16:36.110618+00:00",
-      "original_private_receipt_SHA256": "6f2a38b28198c9c918ed41cc7c8ca1edd922e36a676fe2ef4867cba96ba10162",
-      "logs_since_utc": "2027-01-01T17:02:48Z",
-      "bounded_log_lines": 6,
-      "worker_http_rejected": 6,
-      "worker_transport_unavailable": 0,
-      "first_message_UTC": "2027-01-01T17:08:50.126246797Z",
-      "last_message_UTC": "2027-01-01T17:09:23.932865329Z",
-      "current_started_at": "2027-01-01T17:09:24.149675323Z",
-      "currently_restarting": false,
-      "current_exit_code": 0,
-      "current_OOM": false,
-      "traceback_count": 0,
-      "events_returned": 0,
-      "interpretation": "Preview count rose6 to12 before last start17:09. Bounded logs contain six fixed HTTP-rejected codes. No complete cause/status-code proof; no claim of historical zero OOM or exhaustive event history.",
-      "no_restart_or_policy_or_schedule_change": true
-    }
+    "host_readback_SHA256": "60973f397a5e5b7fb97557e845f5b739fc75741829d2b0d620ba206cf28d0e25",
+    "preview_restart_count_unchanged_since19_16": true,
+    "native_night_run_completion_or_work_queue_state": "UNVERIFIED by host process health; do not infer task success",
+    "schedule_policy_identity_or_permanent_process_changes": false
   },
   "current_report_refresh_followup": {
     "PR": 2705,
@@ -2558,6 +2543,27 @@
       "coordinator_independently_confirmed_same_blocker": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8288632343",
       "no_blind_input_or_native_shared_command": true,
       "current_native_guard_jobs_scheduler_state": "UNVERIFIED; old financial18:12 snapshot not reused"
+    },
+    "direct_connection_probe": {
+      "owner_preference": "Use direct connection; TinyFish setup not started.",
+      "configured_SSH_connected": true,
+      "SSH_target_role": "Existing observatory worker host",
+      "SSH_app_directory_exists": false,
+      "SSH_shared_release_guard_present": false,
+      "SSH_app_git_present": false,
+      "desktop_thread_attached_terminal": false,
+      "Mezan_connected_tool_health": {
+        "ok": true,
+        "service": "mezan-mcp-gateway",
+        "environment": "production",
+        "access": "read-only",
+        "qoyod_network_access": false,
+        "server_time": "2027-01-01T20:09:58.698248+00:00"
+      },
+      "available_connected_Mezan_tools_do_not_expose_observatory_admin_or_release_shell": true,
+      "no_browser_auth_extraction_no_permission_bypass_no_new_login": true,
+      "native_App_guard_jobs_scheduler_gates_still_unverified": true,
+      "no_TinyFish_setup_or_run_started": true
     }
   }
 }
