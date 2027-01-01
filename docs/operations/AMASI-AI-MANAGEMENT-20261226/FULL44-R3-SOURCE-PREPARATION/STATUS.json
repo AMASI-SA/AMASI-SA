@@ -1,6 +1,6 @@
 {
-  "updated_at_UTC": "2027-01-01 22:15:52 UTC",
-  "state": "ALL25_SOURCE_WORKFLOWS_SUCCESS_ATTEMPT1_B_PREPARATION_NEXT",
+  "updated_at_UTC": "2027-01-01 22:17:07 UTC",
+  "state": "INTENT_ONLY_B_PUSHED_ACTUAL45_SCOPE_PASS_FIRST_ORIGINAL_B_CI_PENDING",
   "source_A": "40667e2800c52d010418e4563a325a6384de312c",
   "tree": "82d39982f96aac64abf440ecd44e1569af41944d",
   "branch": "codex/amasi-profit-campaign-integration-20270102-m891e",
@@ -32,7 +32,7 @@
     "new_R3_test_hashes_pinned_in_both_workflow_maps": true,
     "AMI34_and_fee_Golden_native_guards_preserved": true,
     "original_attempt": 1,
-    "state": "All25 original Source workflows succeeded,attempt1"
+    "state": "Source25 success attempt1;first original B CI now pending"
   },
   "local_evidence": {
     "passed": 468,
@@ -51,16 +51,16 @@
     "current_source_identity_retarget_local_sha256": "2c656c01b45f271edbdb9e947e0ff7365f43f9d22b741ee4fbd38f09add3f59c",
     "prior_body_reviews_scope": "Historical pinned body reviews retained; no old CI/candidate acceptance transferred. New source identity/local and AMASI receipts are separate."
   },
-  "B": null,
-  "candidate_intent_adopted": false,
+  "B": "7e128a60107944366d7ead625369941e2b82e6a6",
+  "candidate_intent_adopted": true,
   "release_approval": null,
   "shared_role": "Observatory2708 until explicit handoff; then financial coordination; Marketplace2711 position preserved; inventory2709 request remains coordination-only.",
   "production_changed": false,
   "App_guard_financial_ad_worker_actions": false,
   "attachment_tool_limitation": "Both requested attaches rejected: thread attachment identity count exceeds100; Source and PR are persisted remotely.",
-  "next": "Source25 and independent candidate reviews complete. Recheck fresh origin then prepare the exact candidate as intent-only B, validate complete45 paths and start original B CI. No /app or publish.",
+  "next": "Collect first original B CI for7e128 and independent exact B identity/45 proof readback. PreserveSource40667 and J891e pins. No B recreation, old artifact reuse, /app or publish.",
   "B_scope_blocker": {
-    "state": "Current exact-head metadata retargeted to PR2720 branch;original Source scope286 succeeded,including3 retired-head denials. Actual B45 and its original CI still required.",
+    "state": "RESOLVED_ON_CURRENT_B: original286 Source scope cases passed;actual strict complete45 Git-only scope passed exit0 on7e128 before push;original B CI still pending.",
     "source_literals": 44,
     "B_envelope_paths": 45,
     "same_exact_metadata": true,
@@ -179,11 +179,12 @@
       "control": 375
     },
     "Git_data_exact": true,
-    "adopted": false,
+    "adopted": true,
     "full_local_filesystem_loader": false,
     "App_rehearsal": false,
     "B": null,
-    "peer_review_sha256": "63d0ae0b62a0894247ada03128e44e52055dd22531b5619b437a9c1b9caecd34"
+    "peer_review_sha256": "63d0ae0b62a0894247ada03128e44e52055dd22531b5619b437a9c1b9caecd34",
+    "adoption_scope": "Frozen into exact B only after Source25 success and independent candidate readback; no native deployment acceptance."
   },
   "original_current_AMASI": {
     "receipt": "M891E-ORIGINAL-AMASI-EVIDENCE.json",
@@ -204,5 +205,33 @@
     "private_review_sha256": "636f7ea8605299f9b19280938388cec7e7e19911a5372bf10ae393b4ac6771f2",
     "static_only": true,
     "limits": "Source pending/refund logic and explicit Snapchat hourly/totals scope disclosure require live acceptance. Inventory and authorized shared-cap write-path proof remain separate; monitor-only behavior does not prove absence of other enforcement guards."
+  },
+  "B_tree": "aedc06825cf9ae0a1f686fc1b83b7158729977c8",
+  "intent_only_B_current": {
+    "at": "2027-01-01T22:16:02.255043+00:00",
+    "state": "INTENT_ONLY_B_VALIDATED_FIRST_ORIGINAL_B_CI_PENDING",
+    "source_A": "40667e2800c52d010418e4563a325a6384de312c",
+    "base_J": "891e2c579bbd1742b97c791d422524b0824c9ffa",
+    "B": "7e128a60107944366d7ead625369941e2b82e6a6",
+    "B_tree": "aedc06825cf9ae0a1f686fc1b83b7158729977c8",
+    "branch": "codex/amasi-profit-campaign-integration-20270102-m891e",
+    "PR": 2720,
+    "candidate_artifact": 18427248670,
+    "candidate_JSON_sha256": "c559e25d61248a0decac19272bab645f899745ea0e62b1ad1ef3b9f43f339254",
+    "runtime_release_id": "rg5-4d9f387fd340ba04ed446a4d769e122219cea2674afb05c92ea88da49e0f84e4",
+    "source_original_workflows_success": 25,
+    "source_original_attempt": 1,
+    "only_intent_after_A": true,
+    "B_CI": null,
+    "native_App_rehearsal": false,
+    "owner_approval": null,
+    "lease_or_publish": false,
+    "Production_changed": false,
+    "actual_B45_Git_only_scope": {
+      "exit_code": 0,
+      "paths": 45
+    },
+    "pushed": true,
+    "push_finished_at": "2027-01-01T22:16:18.749856+00:00"
   }
 }
