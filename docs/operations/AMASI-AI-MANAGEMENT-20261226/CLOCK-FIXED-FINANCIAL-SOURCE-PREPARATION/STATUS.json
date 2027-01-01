@@ -1,5 +1,5 @@
 {
-  "state": "OWNER_APPROVED_NORMAL_MERGE_M6C35_APP_UPDATE_AND_OFFICIAL_BUILD_NEXT",
+  "state": "OWNER_APPROVED_APP_M6C35_ORIGINAL_BUILD_EXIT0_PREPARE_NEXT",
   "recorded_utc": "2027-01-01T16:04:28.150706+00:00",
   "parent_checkpoint": "fd55b66f4bc7fb40b4c612bc293abb20c3292345",
   "fresh_GitHub_Main": "0e42e04bd29ebad2734d4fc8abedffa865045391",
@@ -896,17 +896,32 @@
       "scope": "Authenticated production GET cycle/reference-review-progress/worker status; reference jobs only, not global exclusion. Running daemon is preserved."
     },
     "m_push_ci": {
-      "security": "success",
-      "release_readiness": "success",
-      "codeql": "in_progress",
-      "observed_at": "2027-01-01T16:46:21Z"
+      "workflows_success": 3,
+      "jobs_checks_success": 11,
+      "attempt": 1,
+      "root_manifest_files_read": 294,
+      "bytes": 37615980,
+      "hash_mismatches": 0,
+      "skipped_tests": 104,
+      "deselected": 1,
+      "conditional_skipped_steps": 2
     },
-    "app_source_updated": false,
+    "app_source_updated": true,
     "lease_prepared": false,
     "published": false,
     "original_postpublish_verified": false,
     "authorization_comment": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8285744153",
     "merge_comment": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8285783265",
-    "next_safe_action": "Fresh original status, fetch/FF App to exact M, original yarn build without lease; materialization proof and CI then prepare/prepublish."
+    "next_safe_action": "Fresh original status, fetch/FF App to exact M, original yarn build without lease; materialization proof and CI then prepare/prepublish.",
+    "original_app_build": {
+      "command": "cd frontend && yarn build",
+      "started_at": "2027-01-01T16:48:46.162033+00:00",
+      "finished_at": "2027-01-01T16:50:21.286067+00:00",
+      "exit_code": 0,
+      "private_evidence": "/app/.release-preserved/APPROVED-2704-ladfzzqp",
+      "frontend_artifact_tree_sha256": "ae7744f5f96c7c22350641fe8de7adab415ce37bd25dbfd2052ce0fe7bbcda8b",
+      "tracked_clean": true,
+      "guard_active": false
+    }
   }
 }
