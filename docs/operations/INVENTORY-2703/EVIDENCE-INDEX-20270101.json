@@ -425,7 +425,7 @@
     "readiness_run_id": 53198851640,
     "inventory_run_id": 53198851816,
     "operational_run_id": 53198851581,
-    "exact_B_acceptance": "PARTIAL: original Linux readiness PASS; eligibility FAIL; full B acceptance withheld",
+    "exact_B_acceptance": "Latest historical-B CI PASS73/6conditional skips after exactly one targeted rerun; first failure/code gap retained; not accepted on advanced origin891e",
     "shared_slot_consumed": false,
     "full_local_filesystem_rejection_preserved": true,
     "original_scope_review": "Independent review found isolated B preparation allowed; intent path already admitted by existing scope guard; no scope or source changes required",
@@ -480,7 +480,7 @@
         "production_changed": false
       },
       "artifact_review_sha256": "473462570a709ba3b573676def8e650d363feff3b80984bc62eaafb8bbd0c6ac",
-      "full_pr_rollup": "72pass/1fail/6conditional skips at final observation; no pending",
+      "full_pr_rollup": "Current73pass/6conditional skips,0fail/0pending; original attempt72pass/1fail/6skips preserved separately",
       "production_verification": false,
       "official_M": null
     },
@@ -513,12 +513,46 @@
       "bounded_rerun": {
         "job_id": 164741111079,
         "max_new_attempts": 1,
-        "state": "requested once successfully; original job now164758185172 in_progress",
+        "state": "COMPLETED SUCCESS; no third attempt",
         "head": "036337d9fb83a5e2b86526fdbf4debcbf4ded594",
         "successful_checks_repeated": false,
         "original_failure_preserved": true,
         "new_job_id": 164758185172,
-        "scope": "historical B036 on6c only; not acceptance on891e"
+        "scope": "historical B036 on6c only; not acceptance on891e",
+        "result": {
+          "head": "036337d9fb83a5e2b86526fdbf4debcbf4ded594",
+          "base": "6c357499c0e99d16861597bceba9cadc4fc84f08",
+          "run_id": 53198851623,
+          "first_job_id": 164741111079,
+          "one_rerun_job_id": 164758185172,
+          "one_rerun_artifact_id": 18428735534,
+          "rerun_archive_sha256": "65b439ced7cc8f0c9a63a88844bc8d0edb7a7b21924dd46650755369cc8040f4",
+          "rerun_xml_sha256": "e78f175613eedd195b3cd2dc2b2278e1f630554f6f1a39dc2d97e3fea725520f",
+          "testcase_nodes": 7893,
+          "suite_attributes": [
+            {
+              "name": "pytest",
+              "errors": "0",
+              "failures": "0",
+              "skipped": "0",
+              "tests": "7990",
+              "time": "804.757",
+              "timestamp": "2027-01-01T21:47:41.935462+00:00",
+              "hostname": "ip-10-0-132-41"
+            }
+          ],
+          "bad_cases": [],
+          "pr_check_buckets": {
+            "skipping": 6,
+            "pass": 73
+          },
+          "pr_checks_sha256": "b684fceeccf28068d4b52236e11f10e536cf5df59d42aa81d4e922b37144f173",
+          "first_failure_preserved": true,
+          "original_CI_exception_code_established": false,
+          "test_timing_fragility_fixed": false,
+          "final_origin891e_acceptance": false,
+          "production_changed": false
+        }
       }
     }
   },
@@ -537,7 +571,15 @@
     "official_app_or_owner_access_proven": false,
     "diagnostics_stopped": true,
     "owner_opened_Code_fresh_read": "PASS text-only Code5639006; no input or commands; not SHA/M/lease proof",
-    "MongoViewer_fresh_read": "FAIL one original read32769848: could not capture accessibility state; no query/role/project evidence"
+    "MongoViewer_fresh_read": "FAIL one original read32769848: could not capture accessibility state; no query/role/project evidence",
+    "latest_Code_read": {
+      "window": 198404,
+      "state": "failed text-only get_window_state after fresh list",
+      "error": "could not capture accessibility state for browser window 198404",
+      "terminal_prompt_cwd_shell_or_project_role_proven": false,
+      "input_or_commands": false,
+      "retry_or_fallback": false
+    }
   },
   "salla_identity_enumeration": {
     "capture_span_utc": [
@@ -644,5 +686,69 @@
     "customized_ids_available": 0,
     "all_execution_deltas_null": true,
     "scope_complete": false
+  },
+  "current_stock_followup": {
+    "scope": "same known24 identity rows/21 products only; independent non-atomic observations",
+    "native_generation": "7dbc3cf9018546cf957c3a7e06f7d4b3",
+    "native_observed_at": "2027-01-01T21:51:54.262001+00:00",
+    "native_totals": {
+      "physical": "1426",
+      "reserved": "71",
+      "held": "42",
+      "available": "1313"
+    },
+    "native_identity_rows": 24,
+    "products": 21,
+    "native_authoritative_costs_unknown": 24,
+    "native_rows_changed_since_prior24": 0,
+    "salla_capture": {
+      "earliest_including_reused": "2027-01-01T21:47:46Z",
+      "latest": "2027-01-01T21:57:35Z",
+      "new_calls_started_at": "2027-01-01T21:56:50Z",
+      "new_calls_completed_at": "2027-01-01T21:57:35Z",
+      "atomic_snapshot": false,
+      "two_system_simultaneity_claimed": false
+    },
+    "salla_new_calls": {
+      "cap": 25,
+      "new_products_get": 19,
+      "new_variants_list": 3,
+      "total_new": 22,
+      "serial": true,
+      "reused_parent_products": 2,
+      "retries": 0,
+      "expanded_variant_page_calls": 0,
+      "provider_writes": 0,
+      "refresh_or_auth_scope_changes": 0,
+      "source_grant_or_cohort_changes": 0
+    },
+    "product_level_rows": 18,
+    "product_level_numeric_differences": 7,
+    "product_level_numeric_equalities": 11,
+    "branch_only_variant_rows": 6,
+    "variant_top_level_quantity_unknown": 6,
+    "branch_diagnostic_differences": 2,
+    "branch_diagnostic_equalities": 4,
+    "branch_stock_scope_alignment_proven": false,
+    "units_and_shared_pool_semantics_closed": false,
+    "raw_movement_history_complete": false,
+    "atomic_cross_system_cutoff": false,
+    "approved_stock_corrections": 0,
+    "execution_deltas_null": 24,
+    "source_manifests": {
+      "native": "83a0968bbe6a28e9803588f0b1fe5d0ac628a56652b9e2b87df7bb9b49a13e2d",
+      "salla": "84822525d8bebd137d908efcbbccdc077a17b08a019c2de58f79f0721bfced79"
+    },
+    "root_verification": "PASS exact identity keysets, source hashes, finite quantities and source-level/branch distinction",
+    "production_changed_by_task": false,
+    "comparison_sha256": "efab7609d09c412f7cf9733f0f1311f74afd81e4f1df84879d6f0aef91826a6d",
+    "comparison_manifest_sha256": "b8695b38a71c35d5d649f65802bf930d113e6733bc72a043b0171d3985b4e03e",
+    "independent_review": "No material mismatch; confirmed18parent/6branch-only,7direct numeric differences and2branch diagnostics; unit/branch mapping not proven"
+  },
+  "current_runtime_read_observation": {
+    "sourceA": "9d524ab36b4c11252746196b811f0fe5e5f05714",
+    "RG": "rg5-713304af8604796e7aede208b3547b26b02592cf9c372693ae1f9b89766fd7c1",
+    "official_M_delivered_to_this_task": null,
+    "basis": "Mezan inventory read release field; not original publisher verify3/M attestation and not source371f publication"
   }
 }
