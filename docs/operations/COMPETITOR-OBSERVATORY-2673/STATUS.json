@@ -7,7 +7,7 @@
   "source_base_sha": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
   "status_branch": "codex/competitor-observatory-2673-ops",
   "status_branch_base_sha": "6b69ea5eaf2af9edce30b305a2a18424ebdaf1c7",
-  "observed_at_utc": "2027-01-01T22:34:00Z",
+  "observed_at_utc": "2027-01-01T22:41:00Z",
   "activation_checkpoint_update": {
     "configuration_epoch": 2,
     "equivalent_native_binding_active": true,
@@ -208,7 +208,7 @@
   "production_changed": true,
   "continuity_ledger": "Issue1006 is at platform comment limit; current task issue2673, Draft2683 and this separate unmerged Ops status branch hold continuation. Ops commits must not be merged into source A2 or after B.",
   "next_safe_action": "Coordinate current qualified2718/bfaf onJ891e with exact2714 owner closure and explicit role confirmation/ACK. Inspect original native work/scheduler quiet-window gate, preserve sanitized read-only evidence, then recheck guard/origin immediately before allowed A/B steps. Do not infer handoff from inactive guard or createB/rehearse/prepare/merge/publish before current conditions pass. Requalify2715 UI patch after main release settles; private90-day/config cutover still needs actual due_slot=None and all prior work complete.",
-  "previous_status_checkpoint_sha": "04cddf427412a1a46a8391f0a909100316c94f20",
+  "previous_status_checkpoint_sha": "8f44818458d2e2852fbbcb6d27cdeccd1911ccc7",
   "historical_frozen_B_sha": "0954a2e528eeb1d8e8fb09436219162bbad9ca7e",
   "intent_commit_B": "094d15a5acd10cc5f7c46eba69de98cec9ac1f2b",
   "frozen_B_final_checks": {
@@ -1978,43 +1978,35 @@
     "canonical_continuation": "This current Ops checkpoint and latest issue comments supersede older private note headers which may still describe epoch3 or pending seven-store staging."
   },
   "latest_scheduled_collection_readback": {
-    "observed_at_utc": "2027-01-01T15:23:05.652Z",
-    "source": "Native owner GET /api/competitor-observatory/runs and /sources plus visible report",
+    "observed_at_utc": "2027-01-01T22:36:00Z",
+    "timestamp_precision": "approximate native GET acquisition; sealed at2027-01-01T22:40:40.367Z",
+    "source": "Original authenticated GET rendered DOM plus native UI ledger; not raw HTTP wire bytes",
     "registered_lists": 21,
     "registered_distinct_stores": 15,
     "enabled_lists": 21,
-    "night_slot_utc": "2026-12-31T20:00:00+00:00",
-    "night_slot_unique_sources": 21,
-    "night_slot_complete_sort_verified_succeeded": 19,
-    "night_slot_quarantined": 1,
-    "night_slot_failed": 1,
-    "night_slot_rejected_codes": [
-      "remote_capture_incomplete",
-      "collection_failed"
-    ],
-    "new12_lists_with_complete_night_capture": 11,
-    "current_slot_utc": "2027-01-01T12:00:00+00:00",
-    "current_slot_status_at_observation": {
-      "succeeded": 18,
-      "quarantined": 2,
-      "failed": 1,
-      "queued": 0,
-      "running": 0
+    "slot_utc": "2027-01-01T20:00:00+00:00",
+    "slot_unique_sources": 21,
+    "slot_succeeded": 0,
+    "slot_quarantined": 21,
+    "slot_failed": 0,
+    "slot_rejected_codes": {
+      "remote_capture_incomplete": 20,
+      "remote_evidence_missing": 1
     },
+    "all_attempts_one": true,
+    "last_finish_at": "2027-01-01T20:12:33.788000+00:00",
+    "all_visible_runs": 100,
+    "visible_runs_queued_or_running": 0,
+    "queue_scope": "Latest100 native runs; not unbounded global queue or locks",
     "report_mixed_latest_success_rows": 19053,
-    "report_internal_alerts": 45,
+    "report_rank_risers": 240,
+    "report_internal_alerts": 66,
     "report_rows_not_single_round_total": true,
     "full_live_acceptance_claim": false,
     "manual_requeue_backfill_import": false,
-    "current_slot_unique_sources": 21,
-    "current_slot_complete_sort_verified_succeeded": 18,
-    "current_slot_rejected_codes": [
-      "remote_capture_incomplete",
-      "remote_evidence_missing",
-      "collection_failed"
-    ],
-    "all_visible_runs": 79,
-    "report_rank_risers": 240
+    "DOM_original_SHA256": "7feb0a533e74e9adebd1a7749c038e7e3523e9ba180412b2feb8eeca92bb78e9",
+    "incident_comment": "https://github.com/AMASI-SA/AMASI-SA/issues/2673#issuecomment-8292675512",
+    "no_claim2718_fixes_this_incident": true
   },
   "policy_cutover_diagnostic": {
     "branch": "codex/competitor-observatory-2673-policy-cutover",
@@ -2045,20 +2037,26 @@
     "issue_record": "https://github.com/AMASI-SA/AMASI-SA/issues/2673#issuecomment-8281375742"
   },
   "latest_worker_readback": {
-    "observed_at_utc": "2027-01-01T20:10:07.142026+00:00",
-    "mode": "READ_ONLY SSH exact approved worker roles and four existing monitor service states",
+    "observed_at_utc": "2027-01-01T22:37:32.159195+00:00",
+    "mode": "SSH read-only exact approved container/monitor state",
     "worker_image": "sha256:d7bf469580e55fe026dc4029c0139bdf498270bd15db0b7142411df0d6e52a11",
     "collection_running": true,
-    "collection_restart_count": 0,
+    "collection_restart_count": 8,
     "collection_current_OOM": false,
     "preview_running": true,
-    "preview_restart_count": 12,
+    "preview_restart_count": 23,
     "preview_current_OOM": false,
     "four_monitor_services_active_same_PID": true,
-    "host_readback_SHA256": "60973f397a5e5b7fb97557e845f5b739fc75741829d2b0d620ba206cf28d0e25",
-    "preview_restart_count_unchanged_since19_16": true,
-    "native_night_run_completion_or_work_queue_state": "UNVERIFIED by host process health; do not infer task success",
-    "schedule_policy_identity_or_permanent_process_changes": false
+    "host_readback_SHA256": "b5642e8f79fcc65d92b1115b6eb81b120984d4834e22a7ac752bc87a6d785812",
+    "log_read_at": "2027-01-01T22:38:00.346159+00:00",
+    "log_receipt_SHA256": "ef5752b5977d655d573dd744831795044cc7b69ce59ef15806ebcd12a30e1b9d",
+    "log_window_start": "2027-01-01T19:30:00Z",
+    "collection_log_error_worker_http_rejected": 8,
+    "preview_log_error_worker_http_rejected": 11,
+    "tracebacks": 0,
+    "restarts_not_attributed_to_OOM_or_manual_action": true,
+    "actual_complete_cause_not_proven": true,
+    "permanent_process_changes": false
   },
   "current_report_refresh_followup": {
     "PR": 2715,
@@ -2830,5 +2828,87 @@
       "return_role_to_financial_coordinator_after_completion": true,
       "marketplace_after_return_preserved": true
     }
+  },
+  "historical_daytime_collection_readback_20270101": {
+    "observed_at_utc": "2027-01-01T15:23:05.652Z",
+    "source": "Native owner GET /api/competitor-observatory/runs and /sources plus visible report",
+    "registered_lists": 21,
+    "registered_distinct_stores": 15,
+    "enabled_lists": 21,
+    "night_slot_utc": "2026-12-31T20:00:00+00:00",
+    "night_slot_unique_sources": 21,
+    "night_slot_complete_sort_verified_succeeded": 19,
+    "night_slot_quarantined": 1,
+    "night_slot_failed": 1,
+    "night_slot_rejected_codes": [
+      "remote_capture_incomplete",
+      "collection_failed"
+    ],
+    "new12_lists_with_complete_night_capture": 11,
+    "current_slot_utc": "2027-01-01T12:00:00+00:00",
+    "current_slot_status_at_observation": {
+      "succeeded": 18,
+      "quarantined": 2,
+      "failed": 1,
+      "queued": 0,
+      "running": 0
+    },
+    "report_mixed_latest_success_rows": 19053,
+    "report_internal_alerts": 45,
+    "report_rows_not_single_round_total": true,
+    "full_live_acceptance_claim": false,
+    "manual_requeue_backfill_import": false,
+    "current_slot_unique_sources": 21,
+    "current_slot_complete_sort_verified_succeeded": 18,
+    "current_slot_rejected_codes": [
+      "remote_capture_incomplete",
+      "remote_evidence_missing",
+      "collection_failed"
+    ],
+    "all_visible_runs": 79,
+    "report_rank_risers": 240
+  },
+  "historical_worker_readback_2010_20270101": {
+    "observed_at_utc": "2027-01-01T20:10:07.142026+00:00",
+    "mode": "READ_ONLY SSH exact approved worker roles and four existing monitor service states",
+    "worker_image": "sha256:d7bf469580e55fe026dc4029c0139bdf498270bd15db0b7142411df0d6e52a11",
+    "collection_running": true,
+    "collection_restart_count": 0,
+    "collection_current_OOM": false,
+    "preview_running": true,
+    "preview_restart_count": 12,
+    "preview_current_OOM": false,
+    "four_monitor_services_active_same_PID": true,
+    "host_readback_SHA256": "60973f397a5e5b7fb97557e845f5b739fc75741829d2b0d620ba206cf28d0e25",
+    "preview_restart_count_unchanged_since19_16": true,
+    "native_night_run_completion_or_work_queue_state": "UNVERIFIED by host process health; do not infer task success",
+    "schedule_policy_identity_or_permanent_process_changes": false
+  },
+  "current_nightly_capture_incident": {
+    "status": "OPEN",
+    "isolated_single_approved_preview": {
+      "launched_at": "2027-01-01T22:39:52.626083+00:00",
+      "completed_at": "2027-01-01T22:39:56.579293+00:00",
+      "supported": false,
+      "sort_verified": false,
+      "sample_count": 0,
+      "reason": "batch_failed",
+      "facts_error_kind": "list_http_error",
+      "provider_status": 429,
+      "end_reason": "batch_failed",
+      "malformed_cards": 0,
+      "pending_requests": 0,
+      "container_exit": 0,
+      "OOM": false,
+      "native_requests": false,
+      "credentials_or_approval_mounted": false,
+      "result_submitted": false,
+      "receipt_SHA256": "9b97a599b1dc6c322dbaaea0d792b8d1d87a8a3454d24b782d770ae4a1a37ab7",
+      "stopped_after_first_429": true,
+      "no_proxy_bypass_or_retry_loop": true,
+      "not_proof_of_all21_nightly_causes": true
+    },
+    "retention_or_new90day_binding_applied": false,
+    "source2718_scope_unchanged": true
   }
 }
