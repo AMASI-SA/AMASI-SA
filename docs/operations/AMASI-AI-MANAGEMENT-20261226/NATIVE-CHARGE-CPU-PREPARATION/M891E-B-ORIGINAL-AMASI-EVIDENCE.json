@@ -1,0 +1,102 @@
+{
+  "at": "2027-01-01T22:20:39.223836+00:00",
+  "Source_A": "ac8e336641e598210a5960b531d923c3940bb276",
+  "B": "a63ead3e64f6a65209464e308a1ab6d93f0d663d",
+  "base_J": "891e2c579bbd1742b97c791d422524b0824c9ffa",
+  "run": 53207017267,
+  "artifact": 18428357938,
+  "zip_sha256": "ba140310f0f318a5e1e6e5caf2ef435ee9e0237904eccf83e106b32678577a23",
+  "CRC_OK": true,
+  "files": [
+    {
+      "name": "amasi-ai-contracts.xml",
+      "bytes": 256315,
+      "sha256": "96f620ac9e890adcd082a21dd03e1a90e04ba0f0a7639dd01b886ce94c6c31ce"
+    },
+    {
+      "name": "amasi-fee-contracts.xml",
+      "bytes": 6439,
+      "sha256": "88cd642c8583cac065fc8123106d620c63b853dc98a923afd949f9a3ebbfbce9"
+    },
+    {
+      "name": "amasi-owner-navigation.xml",
+      "bytes": 3290,
+      "sha256": "7d626a61fed1ccf27f0aebe0b38b11cdce0c83e55f285051838a42845987278d"
+    },
+    {
+      "name": "amasi-native-inventory.xml",
+      "bytes": 16648,
+      "sha256": "e979626c999a16eccd05a93d819dc53f32e048b5a7fbabdc630e32e0f5034a3c"
+    },
+    {
+      "name": "amasi-ai-contracts.log",
+      "bytes": 4648,
+      "sha256": "33a29733bd5996f3ccb693367ba642fd04dc4c1ba501ecc2d61780f72f1facb5"
+    },
+    {
+      "name": "amasi-issue-index-fees.xml",
+      "bytes": 26208,
+      "sha256": "181f6c852de6209266eceaa0eeb4d54c561ea3ee8b4c3fc7038c4ab89528d02a"
+    },
+    {
+      "name": "amasi-issue-index-fees.log",
+      "bytes": 1746,
+      "sha256": "5d3f7260d6513b760a0ebd62e5be7e01fcd829eecc20305b1b6c3d14e2dc53a0"
+    }
+  ],
+  "groups": [
+    {
+      "file": "amasi-ai-contracts.xml",
+      "cases": 1487,
+      "unique_full_identity": 1487,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "CPU_encoding_cases": 8,
+      "raw_option_cases": 0
+    },
+    {
+      "file": "amasi-fee-contracts.xml",
+      "cases": 33,
+      "unique_full_identity": 33,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "CPU_encoding_cases": 0,
+      "raw_option_cases": 0
+    },
+    {
+      "file": "amasi-owner-navigation.xml",
+      "cases": 20,
+      "unique_full_identity": 20,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "CPU_encoding_cases": 0,
+      "raw_option_cases": 0
+    },
+    {
+      "file": "amasi-native-inventory.xml",
+      "cases": 93,
+      "unique_full_identity": 93,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "CPU_encoding_cases": 0,
+      "raw_option_cases": 0
+    },
+    {
+      "file": "amasi-issue-index-fees.xml",
+      "cases": 139,
+      "unique_full_identity": 139,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0,
+      "CPU_encoding_cases": 0,
+      "raw_option_cases": 0
+    }
+  ],
+  "global_unique_total": null,
+  "scope": "Original exact CPU B AMASI only. No A/old-B XML transfer; Source-wide and B-wide CI, native App and release acceptance are separate.",
+  "Production_changed": false
+}
