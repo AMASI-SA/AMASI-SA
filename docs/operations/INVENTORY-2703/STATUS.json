@@ -1,0 +1,11 @@
+{
+  "task": "AMASI-SA/AMASI-SA#2703",
+  "branch": "codex/inventory-engine-2703",
+  "base": "0e42e04bd2",
+  "phase": "WIP: independent planner verified; integration in progress",
+  "production_changed": false,
+  "deployment": "not authorized; not attempted",
+  "correction": "preview only; no production backfill",
+  "verification": {"planner_cases": 9, "result": "passed", "integrated": "pending"},
+  "next_safe_action": "Integrate existing reservation/component authorities and run real Mongo acceptance before PR readiness."
+}

@@ -1,0 +1,84 @@
+# Inventory integrity — issue 2703
+
+Owner-authorized development and test work only. Production balances, provider
+quantities, financial postings, merge and deployment are outside this change's
+authorization. See [issue 2703](https://github.com/AMASI-SA/AMASI-SA/issues/2703).
+
+The isolated branch starts at production source
+`0e42e04bd2` (`hotfix/prod-snap-meta-final`). Existing local Qoyod work is
+preserved in the original checkout. The release protocol is not being run.
+
+## Contract and ownership
+
+- Mezan's existing owner-serialized Mongo transaction remains the operational
+  inventory authority. Reuse warehouse locations, direct reservations,
+  component plans/units and warehouse movement events. No new balance ledger.
+- Source receipt and reservation intent must commit together. Version-fenced
+  jobs process only explicitly opted-in current orders; source-only historical
+  sync does not adopt the backlog. Pending review is the intake trigger,
+  independent of COD, payment, address, notes and supplier shipping readiness.
+  Unpaid/abandoned orders outside pending review are not newly reserved.
+- Resolve each line independently by authoritative product/variant/options
+  identity. Shared physical stock is depleted in one planning pool; valid
+  partial allocations stay held and their shortage remains explicit. Frozen
+  kit leaves use existing component units; the offer is not another hold.
+- Physical on-hand is unchanged by reserve/release. Existing handoff owns
+  product issue; existing custody/process event owns component consumption.
+  Immutable issue origin remains available to the existing inspected-return
+  writer. Cancellation never restores unreceived stock.
+- Shipping, review and financial gates remain separate and unchanged. New
+  intake defaults OFF (`MEZAN_INVENTORY_PENDING_REVIEW_ENABLED`) and requires
+  the approved physical writer control and existing G47 creation cutoff.
+- ERPNext owns its approved native FIFO/accounting destination; reservation
+  and release are source events, not ERP stock documents. No second physical
+  decrement, GL/SLE writer, opening replay or integration callback is added.
+  Coordination: [ERP462](https://github.com/AMASI-SA/mezan-erp-core/issues/462#issuecomment-8281541059).
+
+## Implementation sequence
+
+1. Reproduce policy and identity gaps, settle existing authority boundaries.
+2. Add version-fenced direct lifecycle, durable intake metadata/worker and
+   inventory-only component reservation, preserving existing execution gates.
+3. Integrate canonical receipt, fulfillment adapters and worker composition.
+4. Add GET-only coverage/errors/history and historical correction previews.
+5. Run integrated real replica-set tests, affected regressions and UI checks;
+   review the combined state independently and open an independent Draft PR.
+6. Produce a per-order historical audit and a separately approved activation,
+   correction and release plan. No automatic production correction.
+
+## Acceptance evidence
+
+Initial focused planner check: 9 cases passed on a local Python environment;
+it covers COD/address-independent intake, outside-review unpaid exclusion,
+exact variant, partial stock, shared-pool depletion, issued-unit replay,
+SKU-only rejection, customization and cancellation. The first execution
+failed because the new module did not exist; implementation then passed.
+This is not integrated lifecycle or production acceptance.
+
+A disposable MongoDB replica set is available on loopback port 27273, set
+`rsInventory2703`. All integration fixtures must choose unique database names
+and remove only their own test database. No live URL/database is used. A
+dedicated test venv uses the repository's FastAPI 0.140.0, Motor 3.3.1,
+PyMongo 4.6.3 and Pydantic 2.13.4; broader dependency verification is pending.
+
+Historical Salla cache is not same-interval provider evidence. Live order
+coverage, incident-specific cause and the 10-second/5-minute production SLO
+remain unverified until separately measured. Do not claim that local tests
+prove the current production balances or all marketplace checkouts.
+
+## Release and correction review
+
+Keep the new policy OFF until a reviewed source/cutover plan identifies:
+current writer and ERP boundary, exact creation cutoff, pre-existing direct
+and component holds, original issue/return lineage, shortage resolution,
+provider identity mappings and same-interval comparison, activation monitoring
+and rollback conditions. Historical corrections must be previewed by order,
+line, component and location, with the actual movement audit and one approved
+writer. Never overwrite physical inventory from Salla quantities.
+
+Rollback starts by pausing new intake, draining/fencing claims and inspecting
+existing holds/issued origins. Disabling the policy is not permission to
+release commitments or return to a writer that ignores partial-issued rows.
+Do not remove additive lineage fields or switch consumption paths while new
+reservations remain. A compatible forward repair may be necessary. Any later
+deployment follows the applicable original Release Guard and owner approval.
