@@ -554,3 +554,35 @@ async def test_snapshot_campaign_child_collection_and_composite_parent_must_matc
     with pytest.raises(HTTPException) as error:
         await google_ads_snapshot.snapshot(ControlClient(rows), "900", children=True)
     assert error.value.detail["code"] == "google_ads_snapshot_parent_mismatch"
+
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("period", ["MISSING", None, "UNKNOWN", "UNSPECIFIED", "FUTURE_PERIOD"])
+async def test_unknown_native_budget_period_stays_unknown_in_public_and_saved_workspace(monkeypatch, period):
+    metrics = {"costMicros": "1000000", "impressions": "1", "clicks": "1", "conversions": "0", "conversionsValue": "0"}
+    raw = campaign_row(metrics)
+    raw["campaignBudget"]["totalAmountMicros"] = "230000000"
+    if period == "MISSING":
+        raw["campaignBudget"].pop("period")
+    else:
+        raw["campaignBudget"]["period"] = period
+    instance = ReadClient({"campaign": [raw], "customer": [{"segments": {"date": "2026-10-13"}, "metrics": metrics}]})
+    calls = linked(monkeypatch, instance)
+    db = DB()
+    result = await module.read_google_workspace(db, ACTOR, from_date="2026-10-13", to_date="2026-10-13", account_id=CUSTOMER)
+    assert calls == [{"user_id": "owner-1", "account_id": CUSTOMER}]
+    item = result["campaigns"][0]
+    assert item["budget_mode"] is None and item["budget_native"] is None
+    saved = db[module.FACTSETS].writes[0][1]["$set"]["campaigns"][0]
+    assert saved["budget_mode"] is None and saved["budget_native"] is None
+    assert item["source"] == "google_ads_api" and item["raw_revision"] and instance.closed
+    assert result["complete"] is True  # Report completeness is not budget-period proof.
+
+
+@pytest.mark.parametrize("period,mode,amount", [("DAILY", "DAILY", "100"), ("CUSTOM_PERIOD", "TOTAL", "230")])
+def test_known_native_budget_period_keeps_exact_amount_selection(period, mode, amount):
+    raw = campaign_row()
+    raw["campaignBudget"].update(period=period, totalAmountMicros="230000000")
+    item = module.campaign_item(raw, {"account_id": CUSTOMER, "currency_code": "USD", "time_zone": "America/New_York"}, "2026-10-13T12:00:00+00:00")
+    assert item["budget_mode"] == mode and item["budget_native"] == amount

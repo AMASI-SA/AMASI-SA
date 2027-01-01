@@ -226,9 +226,13 @@ def order_facts(order, costs, settings, configs, status_category, *, native_cost
     expense_gaps = ["shared_operating_expenses_not_allocated"]
     if direct_opex is None:
         expense_gaps.insert(0, "direct_operating_expense_coverage_unproven")
-    adjusted = status_category in {"cancelled", "refunded"} or any(
+    # Pending refunds require reconciliation before profit can be confirmed,
+    # but only the refunded lifecycle or recorded actual refunds count as executed.
+    refund_adjustment = status_category == "refunded" or any(
         (number(order.get(field)) or Decimal(0)) > 0 for field in
-        ("actual_refund_amount", "actual_partial_refund_amount", "pending_refund_amount"))
+        ("actual_refund_amount", "actual_partial_refund_amount"))
+    pending_refund = (number(order.get("pending_refund_amount")) or Decimal(0)) > 0
+    adjusted = status_category == "cancelled" or refund_adjustment or pending_refund
     confirmed = status_category == "confirmed" and not adjusted
     advertising = number(saved_ads.get("allocated_ad_spend_sar"))
     if number(saved_ads.get("revenue_sar")) != number(revenue) or advertising is not None and advertising < 0:
@@ -275,6 +279,7 @@ def order_facts(order, costs, settings, configs, status_category, *, native_cost
         profit = (money(number(line_net) - number(cost_total) - number(line_execution))
                   if confirmed and all(number(v) is not None for v in (line_net, cost_total, line_execution)) else None)
         q = number(item.get("quantity"))
+        components, components_complete = _component_details(cost, q) if available else ([], False)
         selling = _difference(revenues[index], shipping_paid_parts[index])
         selling_net = _difference(selling, taxes[index])
         result.append({"product_id": str(item.get("parent_product_id") or item.get("product_id") or item.get("salla_product_id") or ""),
@@ -286,7 +291,7 @@ def order_facts(order, costs, settings, configs, status_category, *, native_cost
             "supplier_cost_sar": money(cost.get("base_total")) if available else None,
             "product_resources_cost_sar": money(cost.get("product_components_total")) if available else None,
             "customization_cost_sar": money(cost.get("selected_options_total")) if available else None,
-            "packaging_cost_sar": _packaging(cost) if available else None,
+            "packaging_cost_sar": _packaging(cost, details=(components, components_complete)) if available else None,
             "product_cost_sar": cost_total, "shipping_cost_sar": shipping_parts[index],
             "historical_expected_product_cost_sar": money(cost.get("line_total")) if cost.get("historical_cost_verified") is True and cost.get("cost_stage") == "expected" else None,
             "direct_operating_expenses_sar": opex_parts[index],
@@ -300,7 +305,10 @@ def order_facts(order, costs, settings, configs, status_category, *, native_cost
             "expense_coverage_gaps": list(expense_gaps),
             "cost_authority": cost.get("cost_authority"), "cost_stage": cost.get("cost_stage"),
             "historical_cost_verified": available, "confirmed": confirmed,
-            "cost_components": _components(cost) if available else [],
+            "cost_components": components,
+            "cost_components_complete": components_complete,
+            "cost_components_missing_data": [] if components_complete else ["historical_cost_breakdown_unavailable"],
+            "cost_components_amount_basis": "frozen_component_amounts_before_aggregate_rounding",
             "missing_cost_reasons": sorted(set(cost.get("missing_cost_reasons") or []) | (
                 {"historical_mezan_cost_unproven"} if not available else set()))})
     product_cost = total(result, "product_cost_sar") if result else None
@@ -350,6 +358,7 @@ def order_facts(order, costs, settings, configs, status_category, *, native_cost
         row["margin_missing_data"] = sorted(common_margin_gaps | set(row["missing_cost_reasons"]))
     return {"order_number": str(order.get("order_number") or ""), "order_key": _order_key(order),
         "status_category": status_category, "confirmed": confirmed,
+        "refund_adjustment_present": refund_adjustment,
         "revenue_sar": money(revenue), "revenue_ex_vat_sar": ex_vat, "sales_vat_sar": money(tax),
         "product_cost_sar": product_cost, "execution_cost_sar": execution,
         "shipping_cost_sar": money(shipping), "payment_fees_sar": money(fees),
@@ -372,25 +381,159 @@ def order_facts(order, costs, settings, configs, status_category, *, native_cost
             "advertising": "saved_order_allocation_matching_current_revenue" if advertising is not None else None}}
 
 
-def _components(cost):
-    # Preserve financial leaf costs and identity, never supplier/customer free text.
-    result = []
-    for row in cost.get("components_detail") or []:
-        if not isinstance(row, dict):
-            continue
-        result.append({key: row[key] for key in ("kind", "product_id", "variant_id", "resource_id", "quantity",
-            "unit_cost", "total_cost", "line_cost_sar", "cost_stage", "cost_source") if key in row})
-    return result[:100]
+def _component_details(cost, quantity=None):
+    try:
+        return _frozen_component_details(cost, quantity)
+    except (ArithmeticError, TypeError, ValueError, KeyError):
+        return [], False
 
 
-def _packaging(cost):
+def _legacy_component_details(cost):
+    """Normalize optional legacy evidence without copying arbitrary payloads."""
     rows = cost.get("components_detail")
-    if not isinstance(rows, list):
+    parent = number(cost.get("line_total"))
+    if not isinstance(rows, list) or not rows or len(rows) > 100 or parent is None or parent < 0:
+        return [], False
+    result, amounts = [], []
+    for source in rows:
+        if not isinstance(source, dict) or source.get("kind") not in {
+                "product", "component", "resource", "service", "packaging", "box", "bag"}:
+            return [], False
+        row, values = {"kind": source["kind"]}, {}
+        for key in ("quantity", "unit_cost", "total_cost", "line_cost_sar", "line_total"):
+            if key not in source:
+                continue
+            raw = source[key]
+            if (isinstance(raw, bool) or not isinstance(raw, (str, int, float, Decimal))
+                    or isinstance(raw, str) and len(raw) > 128):
+                return [], False
+            value = number(raw)
+            if value is None or value < 0 or number(float(value)) is None:
+                return [], False
+            values[key], row[key] = value, float(value)
+        aliases = [values[key] for key in ("total_cost", "line_cost_sar", "line_total") if key in values]
+        if not aliases or any(value != aliases[0] for value in aliases) or aliases[0] > parent:
+            return [], False
+        if ("quantity" in values and "unit_cost" in values
+                and values["quantity"] * values["unit_cost"] != aliases[0]):
+            return [], False
+        row["total_cost"] = float(aliases[0])
+        for key in ("product_id", "variant_id", "resource_id"):
+            value = source.get(key)
+            if isinstance(value, str) and value.strip() and len(value) <= 100 and all(
+                    ord(char) >= 32 and not 127 <= ord(char) <= 159 for char in value):
+                row[key] = str(value)
+            elif isinstance(value, int) and not isinstance(value, bool) and -(2**63) <= value < 2**63:
+                row[key] = int(value)
+        if cost.get("cost_stage") in {"actual", "expected"}:
+            row["cost_stage"] = cost["cost_stage"]
+        result.append(row)
+        amounts.append(aliases[0])
+    subtotal = sum(amounts, Decimal(0))
+    if subtotal > parent:
+        return [], False
+    return result, subtotal == parent and cost.get("cost_detail_scope_complete") is not False
+
+
+def _frozen_component_details(cost, quantity=None):
+    """Present frozen authority cells without repricing or adding deductions.
+
+    Native cells are per unit; consumed bundles can retain distinct unit costs.
+    Their labels and grouping keys are not public financial evidence. Only a
+    bounded, reconciled breakdown can claim completeness independently of the
+    already verified whole-line cost.
+    """
+    native = any(key in cost for key in ("cost_detail_cells", "cost_detail_units",
+        "applied_product_resources", "applied_option_costs"))
+    if not native:
+        return _legacy_component_details(cost)
+    quantity = number(quantity if quantity is not None else cost.get("quantity"))
+    if quantity is None or quantity <= 0:
+        return [], False
+    # Bound nested detail before asking the native presentation helper to copy it.
+    for key in ("cost_detail_cells", "cost_detail_units", "applied_product_resources", "applied_option_costs"):
+        rows = cost.get(key)
+        if rows is not None and (not isinstance(rows, list) or len(rows) > 100
+                or any(not isinstance(row, dict) for row in rows)):
+            return [], False
+    units = cost.get("cost_detail_units") or []
+    if units and any(not isinstance(unit.get("cost_detail_cells"), list)
+            or not unit["cost_detail_cells"] or len(unit["cost_detail_cells"]) > 100
+            or any(not isinstance(cell, dict) for cell in unit["cost_detail_cells"]) for unit in units):
+        return [], False
+    if len(cost.get("cost_detail_cells") or []) + sum(len(unit["cost_detail_cells"]) for unit in units) > 100:
+        return [], False
+    if units:
+        counts = [number(unit.get("quantity")) for unit in units]
+        amounts = [number(unit.get("line_total")) for unit in units]
+        if (any(value is None or value <= 0 for value in counts)
+                or any(value is None or value < 0 for value in amounts)
+                or sum(counts, Decimal(0)) != quantity
+                or money(sum(amounts, Decimal(0))) != money(cost.get("line_total"))):
+            return [], False
+    cells = [*(cost.get("cost_detail_cells") or []),
+        *(cell for unit in units for cell in unit["cost_detail_cells"])]
+    if any(isinstance(cell.get("unit_cost"), (dict, list, tuple)) for cell in cells):
+        return [], False
+    if not (units or cost.get("cost_detail_cells") or (
+            "applied_product_resources" in cost and "applied_option_costs" in cost)):
+        return [], False
+    from sold_product_cost_details import detail_groups
+    try:
+        groups = detail_groups(cost, {}, quantity)
+        if units and len(groups) != len(units):
+            return [], False
+        result, amounts, counts = [], [], []
+        for group in groups:
+            count, amount = number(group.get("quantity")), number(group.get("total_cost"))
+            cells = group.get("cells")
+            if (count is None or count <= 0 or amount is None or amount < 0
+                    or not isinstance(cells, list) or not cells or len(result) + len(cells) > 100):
+                return [], False
+            subtotal = Decimal(0)
+            for cell in cells:
+                if cell.get("status") in {"included_in_base", "not_required"}:
+                    continue
+                unit = number(cell.get("unit_cost"))
+                kind = cell.get("kind")
+                if (cell.get("status") != "costed" or unit is None or unit < 0
+                        or kind not in {"product", "component", "service", "packaging", "box", "bag"}):
+                    return [], False
+                subtotal += unit * count
+                row = {"kind": kind, "quantity": float(count), "unit_cost": float(unit),
+                    "total_cost": float(unit * count), "cost_stage": cost.get("cost_stage")}
+                for key in ("product_id", "resource_id"):
+                    value = cell.get(key)
+                    if isinstance(value, (str, int)) and not isinstance(value, bool):
+                        row[key] = value
+                result.append(row)
+            if money(subtotal) != money(amount):
+                return [], False
+            amounts.append(amount)
+            counts.append(count)
+        if (sum(counts, Decimal(0)) != quantity
+                or money(sum(amounts, Decimal(0))) != money(cost.get("line_total"))):
+            return [], False
+        return result, (bool(result) and cost.get("cost_detail_scope_complete") is not False
+            and all(unit.get("cost_detail_scope_complete") is not False for unit in units))
+    except (ArithmeticError, TypeError, ValueError, KeyError):
+        return [], False
+
+
+def _components(cost, quantity=None):
+    return _component_details(cost, quantity)[0]
+
+
+def _packaging(cost, *, details=None):
+    native = any(key in cost for key in ("cost_detail_cells", "cost_detail_units",
+        "applied_product_resources", "applied_option_costs"))
+    rows, complete = details if details is not None else _component_details(cost)
+    selected = [row for row in rows if row["kind"] in {"packaging", "box", "bag"}]
+    if not selected or native and not complete:
         return None
-    # A combined resource total does not establish which portion was packaging.
-    selected = [row for row in rows if isinstance(row, dict) and row.get("kind") in {"packaging", "box", "bag"}]
-    amounts = [first_number(row, "total_cost", "line_cost_sar", "line_total") for row in selected]
-    return money(sum(amounts, Decimal(0))) if selected and all(v is not None for v in amounts) else None
+    # Valid partial legacy detail can establish an explicit packaging subtotal
+    # while the complete product breakdown remains unknown.
+    return total(selected, "total_cost")
 
 
 def product_summary(facts, arguments):
@@ -417,7 +560,8 @@ def product_summary(facts, arguments):
             "confirmed_orders": count, "quantity": quantity, "all_orders": len({fact["order_key"] for fact, row in entries}),
             "pending_orders": len({fact["order_key"] for fact, row in entries if fact["status_category"] == "pending"}),
             "cancelled_orders": len({fact["order_key"] for fact, row in entries if fact["status_category"] == "cancelled"}),
-            "refunded_orders": len({fact["order_key"] for fact, row in entries if fact["status_category"] == "refunded" or "refund_cost_reconciliation_required" in fact["missing_data"]}),
+            "refunded_orders": len({fact["order_key"] for fact, row in entries if fact["status_category"] == "refunded"
+                or fact.get("refund_adjustment_present") is True}),
             **{key: total(confirmed, key) if confirmed else None for key in ("revenue_sar", "revenue_ex_vat_sar", "supplier_cost_sar",
                 "product_resources_cost_sar", "customization_cost_sar", "packaging_cost_sar", "product_cost_sar", "shipping_cost_sar",
                 "customer_shipping_sar", "payment_fees_sar", "discount_sar", "advertising_cost_sar", "profit_after_ads_sar", "direct_operating_expenses_sar", "historical_expected_product_cost_sar")},

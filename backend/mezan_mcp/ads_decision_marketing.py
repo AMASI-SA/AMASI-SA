@@ -198,6 +198,13 @@ async def _budget_observations(db, owner, accounts, settings, now, scopes):
 
     async def catalogue_rows(collection, query, platform, account_id):
         cursor = db[collection].find({"user_id": owner, **(query or {})}, COLLECTION_PROJECTIONS[collection])
+        from .ads_decision_sources import DecisionDatabase, MAX_ROWS as READ_MAX_ROWS
+        if (platform == "snapchat" and isinstance(db, DecisionDatabase)
+                and getattr(db.session, "in_transaction", False) is True):
+            # The existing snapshot cursor accounts every batch against the
+            # shared byte/row/deadline budget and closes on refusal. A raw or
+            # nontransactional caller retains the conservative 500-row path.
+            return [row async for row in cursor.limit(READ_MAX_ROWS + 1)]
         rows = await cursor.limit(501).to_list(length=501)
         if len(rows) > 500:
             missing.append({"platform": platform, "account_id": account_id,
@@ -288,6 +295,9 @@ async def budget_monitor(db, owner, period, *, scopes=frozenset()):
     required = [start + timedelta(hours=i) for i in range(int((now - start).total_seconds() // 3600) + 1)]
     accounts, settings, duplicates = await _context(db, owner)
     platform_rows, all_accounts = [], []
+    # Public account amounts are rounded for display. Never feed them back
+    # into combined spend, cap decisions or the closed-hour forecast.
+    exact_spend, exact_known, exact_closed = {}, {}, {}
     for platform in PLATFORMS:
         parts = []
         for (selected_platform, aid), account in accounts.items():
@@ -352,6 +362,10 @@ async def budget_monitor(db, owner, period, *, scopes=frozenset()):
                     not timedelta(minutes=-5) <= now - stamp <= timedelta(seconds=MAX_SOURCE_AGE) for stamp in stamps):
                 gaps.append("source_stale_or_timestamp_missing")
             complete = bool(required) and not gaps
+            amount = sum(known, Decimal(0)) if known else None
+            exact_spend[(platform, aid)] = amount if complete else None
+            exact_known[(platform, aid)] = amount
+            exact_closed[(platform, aid)] = closed_known if closed_hours else None
             part = {"platform": platform, "account_id": aid, "currency": account.get("currency"),
                 "timezone": account.get("timezone"), "spend_sar": _money(sum(known)) if complete else None,
                 "known_subtotal_sar": _money(sum(known)) if known else None,
@@ -363,19 +377,20 @@ async def budget_monitor(db, owner, period, *, scopes=frozenset()):
                 "fx_source": FX if account.get("currency") != "SAR" else "same_currency_sar"}
             parts.append(part)
             all_accounts.append(part)
-        total = _sum_optional(_number(row["spend_sar"]) for row in parts)
-        known = [_number(row["known_subtotal_sar"]) for row in parts if row["known_subtotal_sar"] is not None]
+        total = _sum_optional(exact_spend[(platform, row["account_id"])] for row in parts)
+        known = [exact_known[(platform, row["account_id"])] for row in parts
+                 if exact_known[(platform, row["account_id"])] is not None]
         platform_rows.append({"platform": platform, "connected": bool(parts),
             "spend_sar": _money(total), "known_subtotal_sar": _money(sum(known)) if known else None,
             "complete": bool(parts) and all(row["complete"] for row in parts),
             "accounts": parts, "state": "observed" if parts else "not_connected"})
-    total = _sum_optional(_number(row["spend_sar"]) for row in all_accounts)
-    known = [_number(row["known_subtotal_sar"]) for row in all_accounts if row["known_subtotal_sar"] is not None]
+    total = _sum_optional(exact_spend.values())
+    known = [value for value in exact_known.values() if value is not None]
     complete = bool(all_accounts) and all(row["complete"] for row in all_accounts)
     closed = min((row["closed_hours_known"] for row in all_accounts), default=0)
     forecast = None
-    if complete and closed >= 3 and all(row["closed_spend_sar"] is not None for row in all_accounts):
-        forecast = sum((_number(row["closed_spend_sar"]) for row in all_accounts), Decimal(0)) * Decimal(24) / Decimal(closed)
+    if complete and closed >= 3 and all(value is not None for value in exact_closed.values()):
+        forecast = sum(exact_closed.values(), Decimal(0)) * Decimal(24) / Decimal(closed)
     alerts = []
     if total is not None and total >= DAILY_CAP_SAR:
         alerts.append("daily_cap_reached")
@@ -419,6 +434,7 @@ async def spend_for_period(db, owner, period, *, scopes=frozenset()):
             required.append(point)
         point += timedelta(hours=1)
     rows_out = []
+    exact_spend, exact_known = {}, {}
     for (platform, aid), account in accounts.items():
         gaps = []
         if not _permitted(platform, scopes):
@@ -479,6 +495,8 @@ async def spend_for_period(db, owner, period, *, scopes=frozenset()):
             gaps.append("source_stale_or_timestamp_missing")
         complete = bool(required) and not gaps
         amount = _money(sum(known, Decimal(0))) if known else None
+        exact_spend[(platform, aid)] = sum(known, Decimal(0)) if complete else None
+        exact_known[(platform, aid)] = sum(known, Decimal(0)) if known else None
         rows_out.append({"platform": platform, "account_id": aid, "complete": complete,
             "spend_sar": amount if complete else None, "known_subtotal_sar": amount,
             "known_subtotal_basis": KNOWN_SUBTOTAL_BASIS,
@@ -488,13 +506,14 @@ async def spend_for_period(db, owner, period, *, scopes=frozenset()):
     platform_rows = []
     for platform in PLATFORMS:
         members = [row for row in rows_out if row["platform"] == platform]
-        amount = _sum_optional(_number(row["spend_sar"]) for row in members)
-        known = [_number(row["known_subtotal_sar"]) for row in members if row["known_subtotal_sar"] is not None]
+        amount = _sum_optional(exact_spend[(platform, row["account_id"])] for row in members)
+        known = [exact_known[(platform, row["account_id"])] for row in members
+                 if exact_known[(platform, row["account_id"])] is not None]
         platform_rows.append({"platform": platform, "accounts": members, "connected": bool(members),
             "spend_sar": _money(amount), "known_subtotal_sar": _money(sum(known)) if known else None,
             "complete": bool(members) and all(row["complete"] for row in members)})
-    total = _sum_optional(_number(row["spend_sar"]) for row in rows_out)
-    known = [_number(row["known_subtotal_sar"]) for row in rows_out if row["known_subtotal_sar"] is not None]
+    total = _sum_optional(exact_spend.values())
+    known = [value for value in exact_known.values() if value is not None]
     return {"read_only": True, "currency": "SAR", "timezone": "Asia/Riyadh",
         "period_start": start.isoformat(), "period_end": end.isoformat(),
         "total_spend_sar": _money(total), "known_subtotal_sar": _money(sum(known)) if known else None,
@@ -510,6 +529,23 @@ def _entity_key(platform, aid, attribution, level):
     ad = str(attribution.get("ad_id") or "")
     entity = campaign if level == "campaign" else group if level == "group" else ad
     return (platform, aid, campaign, group if level != "campaign" else "", ad if level == "ad" else "") if entity else None
+
+
+def _tiktok_performance_identity(entity_id, candidates, level):
+    """Keep each native amount once; conflicting parents are never selected."""
+    gaps = []
+    if len(candidates) != 1:
+        gaps.append("entity_catalogue_identity_ambiguous" if candidates else "entity_parent_identity_unproven")
+    campaigns = {str(entity.get("campaign_id") or (entity_id if level == "campaign" else ""))
+                 for entity in candidates}
+    groups = {str(entity.get("adgroup_id") or "") for entity in candidates}
+    campaign = entity_id if level == "campaign" else next(iter(campaigns)) if len(campaigns) == 1 else ""
+    group = entity_id if level == "group" else next(iter(groups)) if level == "ad" and len(groups) == 1 else ""
+    if (not campaign or level == "ad" and not group
+            or level == "campaign" and any(value != entity_id for value in campaigns)):
+        gaps.append("entity_parent_identity_unproven")
+    return {"campaign_id": campaign, "ad_group_id": group,
+            "ad_id": entity_id if level == "ad" else None}, gaps
 
 
 async def _performance(db, owner, period, accounts, settings, level, arguments, scopes):
@@ -563,27 +599,31 @@ async def _performance(db, owner, period, accounts, settings, level, arguments, 
         elif platform == "tiktok":
             kind = {"campaign": "campaign", "group": "adgroup", "ad": "ad"}[level]
             catalogue = await _read(db, TIKTOK_ENTITIES, owner, {"ad_account_id": aid, "entity_type": kind, "complete": True}, limit=1)
-            entities = {str(row.get("entity_id")): row for document in catalogue for row in document.get("entities") or []}
+            entities = defaultdict(list)
+            for document in catalogue:
+                for entity in document.get("entities") or []:
+                    entities[str(entity.get("entity_id") or "")].append(entity)
             days = await _read(db, TIKTOK_DAYS, owner, {"ad_account_id": aid, "entity_type": kind,
                 "date": {"$gte": first, "$lte": last}, "complete": True}, limit=93)
             for document in days:
                 for row in document.get("rows") or []:
-                    entity = entities.get(str(row.get("entity_id"))) or {}
-                    identity = {"campaign_id": entity.get("campaign_id"),
-                        "ad_group_id": entity.get("adgroup_id"), "ad_id": row.get("entity_id") if level == "ad" else None}
-                    if level == "group":
-                        identity["ad_group_id"] = row.get("entity_id")
+                    entity_id = str(row.get("entity_id") or "")
+                    if not entity_id:
+                        continue
+                    identity, identity_gaps = _tiktok_performance_identity(entity_id, entities.get(entity_id) or [], level)
                     key = _entity_key(platform, aid, identity, level)
-                    if key:
+                    if key and not any(arguments.get(arg) and str(arguments[arg]) != value for arg, value in
+                            (("campaign_id", key[2]), ("group_id", key[3]), ("ad_id", key[4]))):
                         result.setdefault(key, []).append({**row, "date": document.get("date"),
                             "observed_at": document.get("observed_at"), "_point": document.get("date"),
-                            "_rate": _rate(account, settings, account.get("currency")), "_coverage": True})
+                            "_rate": _rate(account, settings, account.get("currency")), "_coverage": True,
+                            "_identity_gaps": identity_gaps})
     return result
 
 
 def _performance_summary(key, rows, account, period):
     platform = key[0]
-    gaps = []
+    gaps = [gap for row in rows for gap in row.get("_identity_gaps") or []]
     points = [row.get("_point") for row in rows]
     if not rows:
         gaps.append("entity_spend_unavailable")

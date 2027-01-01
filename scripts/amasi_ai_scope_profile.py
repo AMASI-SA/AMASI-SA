@@ -204,6 +204,88 @@ PURCHASE_APPROVED_PATHS = frozenset({
     "scripts/testing/inventory_purchase/fixtures.cjs",
 })
 
+# This delegated read-only advertising task owns its complete PR scope.
+# Its fifteen reviewed literals do not inherit the legacy or AMASI grants.
+# The source identity-batch pair only prevents duplicated order attribution;
+# no campaign, authority, worker, release or accounting writer is granted.
+ADS_INTELLIGENCE_PROFILE = "amasi-ads-intelligence-20261230"
+ADS_INTELLIGENCE_EVENT_METADATA = {
+    "GITHUB_REPOSITORY": "AMASI-SA/AMASI-SA",
+    "PULL_REQUEST_HEAD_REPOSITORY": "AMASI-SA/AMASI-SA",
+    "PULL_REQUEST_BASE_REPOSITORY": "AMASI-SA/AMASI-SA",
+    "PULL_REQUEST_HEAD_REF": "codex/amasi-ads-intelligence-20261230",
+    "PULL_REQUEST_BASE_REF": "hotfix/prod-snap-meta-final",
+    "GITHUB_EVENT_NAME": "pull_request",
+}
+ADS_INTELLIGENCE_APPROVED_PATHS = frozenset({
+    ".github/workflows/amasi-ai-management.yml",
+    ".github/workflows/snapchat-settings-management-v2.yml",
+    "backend/integrations_control_center/snapchat_decision_outcomes.py",
+    "backend/mezan_mcp/ads_decision_marketing.py",
+    "backend/mezan_mcp/ads_decision_sources.py",
+    "backend/mezan_mcp/snapchat_reporting.py",
+    "backend/tests/test_amasi_ai_scope_profile.py",
+    "backend/tests/test_mezan_mcp_ads_identity_integrity.py",
+    "backend/tests/test_mezan_mcp_ads_order_identity_batches.py",
+    "backend/tests/test_mezan_mcp_ads_shared_precision.py",
+    "backend/tests/test_mezan_mcp_snapchat_reporting_scope.py",
+    "backend/tests/test_snapchat_decision_outcomes_v1.py",
+    "docs/operations/AMASI-ADS-INTELLIGENCE-20261230/NATIVE-VERIFICATION.zip",
+    "docs/operations/AMASI-ADS-INTELLIGENCE-20261230/STATUS.md",
+    "scripts/amasi_ai_scope_profile.py",
+})
+
+
+# CI-only integration scope; financial21 must already be in the reviewed base.
+PROFIT_CAMPAIGN_PROFILE = 'amasi-profit-campaign-integration-20261231'
+PROFIT_CAMPAIGN_EVENT_METADATA = {'GITHUB_REPOSITORY': 'AMASI-SA/AMASI-SA', 'PULL_REQUEST_HEAD_REPOSITORY': 'AMASI-SA/AMASI-SA', 'PULL_REQUEST_BASE_REPOSITORY': 'AMASI-SA/AMASI-SA', 'PULL_REQUEST_HEAD_REF': 'codex/amasi-profit-campaign-integration-20270101-r3-m6c35', 'PULL_REQUEST_BASE_REF': 'hotfix/prod-snap-meta-final', 'GITHUB_EVENT_NAME': 'pull_request'}
+PROFIT_CAMPAIGN_APPROVED_PATHS = frozenset({
+    "backend/tests/test_mezan_mcp_legacy_cost_breakdown.py",
+    "backend/tests/test_mezan_mcp_profit_guard_combination.py",
+    "backend/tests/test_mezan_mcp_profit_status_conflicts.py",
+    "backend/tests/test_mezan_mcp_refund_execution_counts.py",
+    ".github/workflows/ads-auto-sync-5min-v2.yml",
+    ".github/workflows/amasi-ai-management.yml",
+    ".github/workflows/google-ads-full-management.yml",
+    ".github/workflows/snapchat-settings-management-v2.yml",
+    "backend/integrations_control_center/ads_auto_sync_scheduler.py",
+    "backend/integrations_control_center/google_ads_ai.py",
+    "backend/integrations_control_center/google_ads_campaign_builder.py",
+    "backend/integrations_control_center/google_ads_management.py",
+    "backend/integrations_control_center/google_ads_routes.py",
+    "backend/integrations_control_center/google_ads_workspace.py",
+    "backend/integrations_control_center/snapchat_decision_outcomes.py",
+    "backend/mezan_ai_team_runtime.py",
+    "backend/mezan_mcp/ads_decision_marketing.py",
+    "backend/mezan_mcp/ads_decision_profit.py",
+    "backend/mezan_mcp/ads_decision_sources.py",
+    "backend/mezan_mcp/products_write.py",
+    "backend/mezan_mcp/snapchat_reporting.py",
+    "backend/tests/r246_meta_expected_identities.json",
+    "backend/tests/test_amasi_ai_scope_profile.py",
+    "backend/tests/test_google_ads_ai.py",
+    "backend/tests/test_google_ads_campaign_builder.py",
+    "backend/tests/test_google_ads_management.py",
+    "backend/tests/test_google_ads_workspace.py",
+    "backend/tests/test_meta_dashboard_hourly_canonical_sync.py",
+    "backend/tests/test_mezan_budget_catalogue_capacity.py",
+    "backend/tests/test_mezan_mcp_ads_decision_marketing.py",
+    "backend/tests/test_mezan_mcp_ads_identity_integrity.py",
+    "backend/tests/test_mezan_mcp_ads_order_identity_batches.py",
+    "backend/tests/test_mezan_mcp_ads_shared_precision.py",
+    "backend/tests/test_mezan_mcp_ai_team.py",
+    "backend/tests/test_mezan_mcp_products_price_matrix.py",
+    "backend/tests/test_mezan_mcp_products_write.py",
+    "backend/tests/test_mezan_mcp_profit_accuracy.py",
+    "backend/tests/test_mezan_mcp_snapchat_reporting_scope.py",
+    "backend/tests/test_snapchat_decision_outcomes_v1.py",
+    "frontend/src/components/marketing/GoogleAdsWorkspace.jsx",
+    "frontend/src/components/marketing/GoogleAdsWorkspace.test.jsx",
+    "frontend/src/components/marketing/GoogleCampaignComposer.jsx",
+    "frontend/src/components/marketing/GoogleCampaignComposer.test.jsx",
+    "scripts/amasi_ai_scope_profile.py",
+})
+
 MAX_PATH_BYTES = 256 * 1024
 MAX_PATH_COUNT = 4096
 
@@ -218,6 +300,10 @@ def select_profile(env: Mapping[str, str] | None = None) -> str:
         return TASK_PROFILE
     if all(metadata.get(key) == value for key, value in PURCHASE_EVENT_METADATA.items()):
         return PURCHASE_PROFILE
+    if all(metadata.get(key) == value for key, value in ADS_INTELLIGENCE_EVENT_METADATA.items()):
+        return ADS_INTELLIGENCE_PROFILE
+    if all(metadata.get(key) == value for key, value in PROFIT_CAMPAIGN_EVENT_METADATA.items()):
+        return PROFIT_CAMPAIGN_PROFILE
     return LEGACY_PROFILE
 
 
@@ -276,6 +362,54 @@ def validate_purchase_paths(
     return entries
 
 
+def validate_ads_intelligence_paths(
+    paths: Sequence[str], env: Mapping[str, str] | None = None,
+) -> tuple[str, ...]:
+    """Check the complete PR without inheriting another task's file grants."""
+    if select_profile(env) != ADS_INTELLIGENCE_PROFILE:
+        raise ScopeProfileError("The exact approved same-repository advertising intelligence task PR is required.")
+    entries = tuple(paths)
+    if not entries or len(entries) > MAX_PATH_COUNT:
+        raise ScopeProfileError("Changed-path input has an invalid number of paths.")
+    seen = set()
+    for path in entries:
+        if (not isinstance(path, str) or not path or "\\" in path
+                or any(ord(char) < 32 or ord(char) == 127 for char in path)
+                or any(part in {"", ".", ".."} for part in path.split("/"))):
+            raise ScopeProfileError("Changed path is not a literal repository-relative path.")
+        if path not in ADS_INTELLIGENCE_APPROVED_PATHS:
+            raise ScopeProfileError("Changed path is outside the reviewed advertising intelligence task scope: "
+                                    + json.dumps(path, ensure_ascii=True))
+        if path in seen:
+            raise ScopeProfileError("Changed-path input contains a duplicate path.")
+        seen.add(path)
+    return entries
+
+
+def validate_profit_campaign_paths(
+    paths: Sequence[str], env: Mapping[str, str] | None = None,
+) -> tuple[str, ...]:
+    """Validate the complete exact integration PR without unioning old grants."""
+    if select_profile(env) != PROFIT_CAMPAIGN_PROFILE:
+        raise ScopeProfileError("The exact approved same-repository profit/campaign integration PR is required.")
+    entries = tuple(paths)
+    if not entries or len(entries) > MAX_PATH_COUNT:
+        raise ScopeProfileError("Changed-path input has an invalid number of paths.")
+    seen = set()
+    for path in entries:
+        if (not isinstance(path, str) or not path or "\\" in path
+                or any(ord(char) < 32 or ord(char) == 127 for char in path)
+                or any(part in {"", ".", ".."} for part in path.split("/"))):
+            raise ScopeProfileError("Changed path is not a literal repository-relative path.")
+        if path not in PROFIT_CAMPAIGN_APPROVED_PATHS:
+            raise ScopeProfileError("Changed path is outside the reviewed profit/campaign integration scope: "
+                                    + json.dumps(path, ensure_ascii=True))
+        if path in seen:
+            raise ScopeProfileError("Changed-path input contains a duplicate path.")
+        seen.add(path)
+    return entries
+
+
 def main(argv: Sequence[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="command", required=True)
@@ -284,6 +418,10 @@ def main(argv: Sequence[str] | None = None) -> int:
     check.add_argument("--paths-nul", type=Path, required=True)
     purchase = commands.add_parser("check-purchase-paths")
     purchase.add_argument("--paths-nul", type=Path, required=True)
+    ads_intelligence = commands.add_parser("check-ads-intelligence-paths")
+    ads_intelligence.add_argument("--paths-nul", type=Path, required=True)
+    profit_campaign = commands.add_parser("check-profit-campaign-paths")
+    profit_campaign.add_argument("--paths-nul", type=Path, required=True)
     args = parser.parse_args(argv)
     if args.command == "select-profile":
         print(select_profile())
@@ -291,7 +429,12 @@ def main(argv: Sequence[str] | None = None) -> int:
     try:
         with args.paths_nul.open("rb") as source:
             raw = source.read(MAX_PATH_BYTES + 1)
-        validator = validate_purchase_paths if args.command == "check-purchase-paths" else validate_extra_paths
+        if args.command == "check-profit-campaign-paths":
+            validator = validate_profit_campaign_paths
+        elif args.command == "check-ads-intelligence-paths":
+            validator = validate_ads_intelligence_paths
+        else:
+            validator = validate_purchase_paths if args.command == "check-purchase-paths" else validate_extra_paths
         paths = validator(read_paths_nul(raw))
     except (OSError, ScopeProfileError) as error:
         detail = str(error) if isinstance(error, ScopeProfileError) else "Cannot read changed-path input."
