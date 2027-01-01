@@ -1,0 +1,45 @@
+{
+  "task_id": "2673",
+  "branch": "codex/competitor-observatory-2673-destination-j891e-clean",
+  "base_sha": "891e2c579bbd1742b97c791d422524b0824c9ffa",
+  "reviewed_predecessor_PR": 2708,
+  "reviewed_predecessor_source": "db118490d0382b81b72df69482009405dec9f1bb",
+  "review_instruction": "https://github.com/AMASI-SA/AMASI-SA/pull/2702#issuecomment-8260484782",
+  "state": "PENDING_FRESH_SOURCE_QUALIFICATION",
+  "source_shape": "One new source commit directly above latest production J; no old branch ancestry or merge.",
+  "reviewed_transfer": {
+    "runtime_files": 3,
+    "test_files": 6,
+    "runtime_and_tests_9_Git_blobs_identical_to_reviewed_source": true,
+    "old_and_new_base_equal_in_9_paths_before_transfer": true,
+    "total_changed_paths_including_this_document": 10,
+    "other_followups_2705_2707_2715_SSR_included": false
+  },
+  "behavior": [
+    "Only explicit same-profile slash aliases qualify; registered source identity is retained separately from observed URL.",
+    "Independent source UUIDs and atomic owner/destination uniqueness retain old history and reject conflicting writes without returning another source's success.",
+    "Run proof belongs to the qualified owner/source/run/definition; missing proof does not borrow another observation."
+  ],
+  "verification": {
+    "reviewed_code_transfer": "PASS: exact indexed Git bytes and before-transfer base comparison",
+    "first_original_CI_for_this_source": "PENDING",
+    "fresh_candidate_and_source_manifest_review": "PENDING",
+    "previous_source_successes_transferred": false,
+    "inherited_new_J_source_tests_and_intent_preserved": true
+  },
+  "release_state": {
+    "current_origin_advanced_by_PR": 2714,
+    "different_active_lease_reported_by_coordinator": true,
+    "actual_current_source_role_or_ACK": "PENDING owner closure and explicit coordination",
+    "candidate_adopted": false,
+    "intent_B_created": false,
+    "shared_App_or_lease_changed": false,
+    "merged_or_published": false
+  },
+  "canonical_followup": "docs/operations/COMPETITOR-OBSERVATORY-2673/STATUS.json on codex/competitor-observatory-2673-ops",
+  "private_live_acceptance_separate": true,
+  "schedule_worker_policy_or_history_changed": false,
+  "production_changed_by_this_source": false,
+  "next_safe_action": "Push new isolated source and Draft; run first original CI and independently review only its own candidate. Preserve old qualifications without transferring acceptance. Await exact lease-owner closure, explicit current-source coordination/ACK and fresh native gates before any shared action.",
+  "original_reviewed_PR": 2702
+}
