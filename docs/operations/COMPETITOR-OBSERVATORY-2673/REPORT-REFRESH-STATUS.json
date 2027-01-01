@@ -1,0 +1,29 @@
+{
+  "task": 2673,
+  "branch": "codex/competitor-observatory-2673-report-refresh",
+  "base_sha": "0e42e04bd29ebad2734d4fc8abedffa865045391",
+  "state": "independent source; Draft and original Linux CI pending",
+  "problem": "Every6s while runs are queued/running, same-query polling clears report and history, unmounting lazy images and aborting the reader's history request.",
+  "change": "Retain the last displayed report and independent history during same-query refresh. Replace data on success; retain dated data with sanitized error on failure. A changed query still clears old cards/history and aborts old requests.",
+  "runtime_files": ["frontend/src/pages/CompetitorObservatory.jsx"],
+  "tests": ["frontend/src/pages/CompetitorObservatory.test.jsx"],
+  "local_secondary_verification": {
+    "environment": "Windows Node24.19.0 with pre-existing pnpm dependencies; not governed Node22/Linux CI",
+    "governed_toolchain_Windows_refusal_preserved": true,
+    "initial_CRA_absolute_glob_failed_to_find_tests": true,
+    "local_test_search_adaptation": "Explicit testMatch fixes CRA's escaped-dot Windows root glob only; source test runner/resolver and assertions unchanged. Not a CI/guard change.",
+    "before_fix": "2regressions FAILED as expected; changed-query control PASSED;21othercases intentionally filtered",
+    "before_fix_stderr_sha256": "d8e705c821752a982481b796cc9aaf0f76677eee8b73a9a08e5bdd9a04450d19",
+    "after_fix_page_suite": "24PASS/0FAIL/0SKIP",
+    "after_fix_stderr_sha256": "7c8d07ab8228df6ff60de01490922e3e07afcb0b1212d1129f0857967eb7e1f0",
+    "broader_result": "8of10suites PASS,113tests PASS;2suites fail before tests loading missing react-router/package.json from existing pnpm tree (router7.18.2 versus lock7.18.5). Not accepted as all-green.",
+    "broader_original_JSON_sha256": "5bab4d1b41044422e746f3e9c79d70bfe996112a8c273f28bde75dbe55b668f7"
+  },
+  "source2702_unchanged": "ea3ab03d78db3de101f03bee7bec928263678a1e",
+  "policy_diagnostic_branch_separate": "2c62601d88315a534f1a694057d6dc4b0bad843b",
+  "collector_policy_schedule_credentials_or_worker_image_changes": false,
+  "private_data_in_repository": false,
+  "A_B_lease_App_rehearsal_merge_publish": false,
+  "production_changed": false,
+  "next": "Push the isolated source, open linked Draft, run first original Linux CI with frozen dependencies, independently inspect results and request supervisor review. Do not fold this follow-up into reviewed2702 or claim live behavior fixed before a separately coordinated release."
+}
