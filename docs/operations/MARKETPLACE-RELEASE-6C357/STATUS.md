@@ -1,5 +1,64 @@
 # Marketplace accepted slice — authorized production release
 
+## Evidence-only continuation — do not merge this branch into a release
+
+This status branch is `codex/marketplace-hub-release-6c357-evidence`. It updates
+only this recovery record; source stays on the separate linear branch and
+Draft [#2711](https://github.com/AMASI-SA/AMASI-SA/pull/2711). Do not deploy this
+evidence branch or merge status changes after freezing source A.
+
+Current source: `3e5528c987e025b4bd63748f2593b1a8b7d3ec8a`, based on reviewed J
+`6c357499c0e99d16861597bceba9cadc4fc84f08`. History J..HEAD for the intent is
+empty, intent/control/lockfile bytes remain inherited, and independent review
+found no material integration issue. The superseded #2710 was closed unmerged;
+its branch remains recoverable. Original development #2680 remains separate.
+
+Fresh current-base backend: **1291 passed +44 subtests /exit0**, no failures,
+errors or skips, in183.99seconds. This includes106 real Mongo and27 observatory
+permission cases. All disposable Mongo/temp/report files used a unique D
+directory; no user/production Mongo URI was used. Earlier failed resource and
+checkout-byte runs remain recorded, not relabelled as success.
+
+After restoring the four protected working copies to their proved original Git
+bytes, the20 local Noon cases plus44 subtests passed again in1.20seconds.
+The committed workflow gate then passed against the full1291-case report,
+including15 evidence and11 inventory names and all four bundle hashes. Root
+independently read/hash-checked the XML and executed that same gate successfully.
+Full XML SHA256: f1c32aca3b33e0ab7c3b0d1f2c31fe6442f795014775c5f4195da242a55a8bbc.
+Noon XML SHA256: d9b55c9fa93cc910cc6b23daf09da5b8e8901fed0b8e472462386b72d616537a.
+The source Git bytes/provenance and all test expectations were preserved.
+
+Frontend on the same unchanged source tree: **175 passed /13 suites /exit0**,
+then complete local Vite source build exit0, reviewed public origin. Existing
+CSS import, large chunk, sidebar mixed-import and native-config warnings remain
+outside this release. This was an ordinary source-review build, not a shared
+deployment adapter rehearsal. A small untracked `v/cache/nodeids` from the
+test invocation is preserved locally and is not a release input; tracked files
+are clean. Dependency cleanup was rejected by automatic approval review, so
+the non-destructive D alternative was used; no source/user files were deleted.
+
+Current-head original CI:36 workflows,30 success and6 in progress at this
+checkpoint, no failures. Marketplace53172517489 already succeeded; final logs,
+artifact digests and every required head check remain to inspect. No final
+all-CI success is claimed yet. Only queued waits for the two superseded own
+sources4e/d39 were cancelled; their completed results are preserved. None of
+the current source's checks or another project's runs was cancelled or rerun.
+
+Release queue still owned by financial Root #2704. Latest2563/8286510586 records
+the new green Deployment finished UI and original verify process running,
+without final verify3/inactive/handoff. No own /app access, lease, intent B,
+merge or publication. Observatory2708 retains its earlier queue position. If
+Production advances before our turn, prepare a new current-base source/intent
+instead of reusing this base's identity.
+
+Next: finish exact-source CI/artifact review; wait for explicit coordinated
+handoff and original status inactive before release rehearsal/adoption; only
+then freeze reviewed A/B and require exact-B checks, guarded merge, actual
+shared adapter, prepare/prepublish/one publish/visible newer success/verify3.
+Production source/runtime changed by this task: **no** at this checkpoint.
+
+## Historical source-preparation record
+
 Task #2677 / development Draft #2680. The owner explicitly said to complete,
 merge and publish. The release includes only the accepted code at
 `edbeaec7c19fe9782d547b4581d97ae99f87c824` (runtime source0036be925c8b86a978dc0c1e25ea41551a19b49d).
