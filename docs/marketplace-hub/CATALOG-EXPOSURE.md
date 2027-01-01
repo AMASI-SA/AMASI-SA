@@ -24,9 +24,33 @@ Each bulk is bounded to 200 observations/requests/targets; each product has at m
 
 ## Count existing exposure once
 
+`preview_catalog_case` first calls `reconcile_catalog_observations` with the
+entire observed map and published manifest. This collector takes no requested
+products or channel contexts. It derives native identities from row bodies,
+preserves extra listings and all conflicting versions, and normalizes option
+and component order before deduplication. Only a synthetic manifest with the
+same source generation and explicit complete flag can attest coverage; a map
+covering every requested product is still incomplete.
+
+The old BOM comes from the observed row and/or its snapshot. If both disagree,
+both versions remain. A qualified manifest can provide BOM evidence for the
+exact same canonical full binding when the observed view omits it; the current
+requested product is never substituted. Missing unscoped old BOM remains
+unknown. Combined evidence exceeding200 distinct records is rejected rather
+than silently dropped. Invalid or unqualified evidence introduces uncertainty.
+
+The fixed demo explicitly constructs its complete fixture universe with
+`catalog_listing_evidence`; this is not a fallback for public callers. The
+ordinary comparison with no supplied observations cannot infer absence.
+
 All observed listings count before candidate increases, including unchanged listings, listings with unrelated content blockers, and listings absent from the current requests. Per component, existing exposure is observed product quantity × component units. Prices/images, change/no-change status and request eligibility do not erase an existing offer.
 
 Identical native records normalize option/component order and count once. Conflicting quantities, full bindings or components under the same native key make that native listing's exposure unknown over the union of its components; they are not summed as independent listings. The same SKU in another seller or channel remains independent. If an uncertain record has no usable component scope, uncertainty extends across the source because its affected resources cannot be proved.
+
+If every conflicting version is proved with quantity0, its stock consumption
+is provably zero. The binding conflict still prevents accepting that native
+draft, while independent channels retain their proved capacity. Any positive,
+unknown or unproved version excludes this zero-consumption exception.
 
 An explicitly observed quantity `0` proves zero/absence. A missing candidate row remains unknown even when the bulk is marked complete. The coordinator supplies explicit zero rows when absence is proved, plus every extra existing offer. With an incomplete or generation-mismatched bulk and no per-component completeness contract, unknown exposure can exist anywhere in the source, so all affected source increases are held. A complete bulk with a known component's quantity null affects only that component union.
 
@@ -41,6 +65,15 @@ An eligible positive delta needs a matching proved policy target, known componen
 `allowed_ceiling` is the specific requested quantity when that complete increase is collectively safe. When a policy/capacity blocks an increase under the same proved binding, it is the known nonincreasing existing baseline or null. Conflicting request identities or a changed BOM/binding have no ceiling even at the same product quantity: the old exposure remains attached to its old components, and a new component cannot enter merely by calling quantity unchanged. It is not a reusable quota that permits another independent increase after this analysis. Independent components/targets continue to work when another component/target is unproved.
 
 The coordinator calls this before the canonical planner, preserves images/prices/diffs even when quantity increase is held, then recomputes displayed additional exposure from only the plans actually accepted by that planner. It must retain the complete old exposure during that final recomputation, including unchanged or failed-channel listings. The helper is stateless; replay neither creates another listing nor accumulates reservations.
+
+Replay receives the reconciled evidence once, preserves all extra/conflicting
+rows, and overlays only a single proved identity/BOM with max(old, proposed).
+It does not merge old views again as a new observation or confirm a scratch
+reduction. A later independently supplied, complete and consistent observation
+can prove the actual reduction to0 and restore one targeted positive delta;
+repetition keeps that proposal singular. Inventory-generation compatibility
+and upstream responsibilities are specified in
+[INVENTORY-ATP-COMPATIBILITY](INVENTORY-ATP-COMPATIBILITY.md).
 
 ## Stable output
 

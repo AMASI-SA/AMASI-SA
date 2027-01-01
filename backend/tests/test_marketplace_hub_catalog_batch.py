@@ -8,7 +8,8 @@ import pytest
 sys.path[:0] = [str(Path(__file__).resolve().parent), str(Path(__file__).resolve().parents[1])]
 from marketplace_hub.catalog import plan_listing
 from marketplace_hub.catalog_batch import build_catalog_demo, preview_catalog_case
-from marketplace_hub.catalog_fixtures import catalog_inputs, catalog_distribution_policy, shared_catalog_source
+from marketplace_hub.catalog_fixtures import (catalog_inputs, catalog_distribution_policy,
+                                             catalog_listing_evidence, shared_catalog_source)
 from marketplace_hub.contract import CHANNELS, ContractError
 
 
@@ -23,7 +24,9 @@ def drafts(case):
 def demo_case(case_id, products, contexts, source, **kwargs):
     # The fixed demo declares its six targets explicitly. The public planner
     # defaults to no policy, which cannot authorize a positive increase.
+    observed, published = catalog_listing_evidence(case_id, products, contexts, source)
     return preview_catalog_case(case_id, products, contexts, source,
+        observed_listings=observed, published_observations=published,
         distribution_policy=catalog_distribution_policy(products, contexts, source), **kwargs)
 
 

@@ -5,14 +5,65 @@ Production changed: **no**. No merge, deployment, synchronization or business wr
 is authorized. Private limited seller-console/read verification has a separate
 owner approval; it does not activate the committed network or channel switches.
 Latest fresh fetch observed production origin at
-`d80b525496f3aa34f2ac17969e793df43538080e` (#2688). This isolated branch keeps
+`0e42e04bd29ebad2734d4fc8abedffa865045391`. This isolated branch keeps
 its reviewed b3a base; it has not been rebased, merged or prepared as a shared
 release candidate. Coordination #2673 retains Qoyod #2692 as the next release
 priority. We hold no release lease and do not access `/app` or another worker.
 
 ## Current PM follow-up — catalog preview and local Noon source recovery
 
-### PM8238499517: quantity-increase acceptance held; RED checkpoint
+### PM8238499517 /8251902794 /8282434196: evidence fix and inventory boundary
+
+The owner resumed preparation/integration. Current work follows the latest
+[evidence review](https://github.com/AMASI-SA/AMASI-SA/pull/2680#issuecomment-8238499517),
+[positive counterpart](https://github.com/AMASI-SA/AMASI-SA/pull/2680#issuecomment-8251902794)
+and [inventory coordination](https://github.com/AMASI-SA/AMASI-SA/pull/2680#issuecomment-8282434196).
+The previous RED source remains remotely recoverable at
+`db39c378de8b8390714a807e348c38e4f56c7905`. PM acceptance remains pending.
+
+The collector now reconciles every supplied published row and observed-map
+value before preparing drafts. Neither requested products nor successful
+contexts establish coverage. Native identities and original BOM evidence are
+retained, conflicts remain unknown, and complete coverage requires the explicit
+qualified manifest. An unchanged/failed/unrequested listing cannot disappear.
+Only the fixed constructed demo supplies an explicit closed-universe fixture;
+the public planner no longer manufactures default observations.
+
+Replay uses the reconciled union once. Only a single proved identity/BOM can be
+overlaid with max(old, proposed); reductions alone never release capacity.
+All-proved zero versions consume zero while their binding conflict still holds
+the affected native draft. Equivalent rows deduplicate before the combined200
+bound; overflow is rejected, never truncated with a complete flag.
+
+Fresh coordinator integrated focused verification: **116 passed /exit0**, including
+the15 evidence cases,11 inventory-boundary cases, prior exposure/batch/unit
+cases and catalog HTTP access, in12.48 seconds.
+The four original PM cases were first reproduced locally as **4 failed /exit1**
+before the fix. Independent tests against the preserved db39 runtime reported
+**13 failed /3 passed**, then **16 passed** on the new runtime (15 evidence cases
+plus the existing unconfirmed-reduction regression). These counts are scoped
+checks, not additional cases to add to the final broad run.
+
+The new [inventory compatibility](INVENTORY-ATP-COMPATIBILITY.md) uses independent
+synthetic snapshots only: net2 -> reservation/net1 -> delivery/net1, or the
+alternative cancellation/net2. One existing offer remains counted, and at most
+one additional unit is proposed to one approved synthetic target. Its author
+reported11 passing cases, independently rerun in the116-case coordinator result.
+Mezan/#2703 retains reservation/issue authority and must prove
+generation freshness and option/component/location binding before mapping a
+numeric component balance. An unqualified bridge remains held or supplies null.
+
+Independent read-only review found no material issue and passed four separate
+in-memory probes for old-BOM conflict, body-derived keys, restored capacity and
+deduplicated200-record/overflow handling; these are not extra JUnit cases.
+
+Next safe action: run the full offline/real-loopback-Mongo suite, execute the exact workflow JUnit identity
+gate, and inspect fresh head CI. General frontend dependency and tree-comparison
+failures remain shared-owner release blockers; no gate or other branch is changed.
+All live channel switches remain off; no source is connected by these synthetic
+tests. Production changed by this development task: **no**.
+
+### Historical RED checkpoint before the current fix
 
 The newer [PM review](https://github.com/AMASI-SA/AMASI-SA/pull/2680#issuecomment-8238499517)
 accepts the Noon handover preview at085541d55647fd963f4179f639dab4903818a002,

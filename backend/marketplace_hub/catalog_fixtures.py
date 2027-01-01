@@ -2,8 +2,8 @@
 from copy import deepcopy
 
 from .catalog_contracts import VERSIONS
-from .catalog import listing_identity
-from .contract import CHANNELS
+from .catalog import listing_identity, plan_listing
+from .contract import CHANNELS, identity
 
 
 def shared_catalog_source():
@@ -19,6 +19,46 @@ def catalog_distribution_policy(products, contexts, source):
             {"identity": listing_identity(channel, product, contexts[(channel, product["product_id"])]),
              "quantity": product["preview_offer_quantity"]}
             for channel in CHANNELS for product in products]}
+
+
+def catalog_listing_evidence(mode, universe, contexts, source):
+    """Explicit complete evidence for the closed, constructed fixture universe.
+
+    This factory is used by the fixed demo and its tests, never as a default
+    source of observations inside the public comparison planner.
+    """
+    observed, listings = {}, []
+    for channel in CHANNELS:
+        for product in universe:
+            context = contexts[(channel, product["product_id"])]
+            binding = listing_identity(channel, product, context)
+            parts = deepcopy(product["components"])
+            limits = [None if source["net_available_after_safety"].get(row["component_sku"]) is None
+                      else source["net_available_after_safety"][row["component_sku"]] // row["units_per_product"]
+                      for row in parts]
+            bound = min(limits) if all(value is not None for value in limits) else None
+            availability = {"synthetic": True, "source": source["source"], "generation": source["generation"],
+                "already_net": True, "safety_stock_applied": True, "product_id": product["product_id"],
+                "variant_id": product["variant_id"], "available_to_promise": bound,
+                "offer_quantity": product["preview_offer_quantity"], "components": [
+                    {**part, "net_available_after_safety": source["net_available_after_safety"].get(part["component_sku"])}
+                    for part in parts]}
+            previous = {"synthetic": True, "observed": True, "exists": False,
+                        "identity": deepcopy(binding), "components": parts}
+            quantity = 0
+            if mode in ("update", "unchanged"):
+                desired = plan_listing(channel, deepcopy(product), deepcopy(context), deepcopy(previous), availability)["desired"]
+                quantity = desired["quantity"]
+                previous.update(exists=True, snapshot=deepcopy(desired), listing_status="approved",
+                                provider_ids={"content_id": 123})
+                if mode == "update":
+                    previous["snapshot"]["price"] = {"amount": "90.00", "currency": "SAR"}
+                    previous["snapshot"]["description"] = "Earlier synthetic description"
+            key = identity([binding.get(name) for name in ("channel", "seller_id", "sku")])
+            observed[key] = previous
+            listings.append({"synthetic": True, "observed": True, "identity": deepcopy(binding),
+                             "components": deepcopy(parts), "quantity": quantity})
+    return observed, {"synthetic": True, "complete": True, "generation": source["generation"], "listings": listings}
 
 
 def catalog_inputs():

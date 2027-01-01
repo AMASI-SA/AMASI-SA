@@ -142,6 +142,30 @@ jobs:
           } | {f'test_unproved_manifest_or_policy_generation_cannot_become_an_authority_for_additional_exposure[{change}]'
                for change in ('incomplete_manifest', 'wrong_observation_generation', 'wrong_policy_generation')}
           assert required_exposure_cases <= exposure_cases, 'Existing-offer exposure, independent components and explicit policy acceptance must execute'
+          evidence_cases = {row.get('name') for row in cases if row.get('classname', '').endswith('test_marketplace_hub_catalog_evidence')}
+          required_evidence_cases = {
+              f'{name}[{channel}]' for name in (
+                  'test_zero_published_quantity_cannot_erase_a_conflicting_observed_existing_offer',
+                  'test_failed_amazon_draft_preparation_cannot_drop_its_observed_offer_from_exposure',
+                  'test_consistent_independent_complete_zero_observation_releases_one_unit_once',
+                  'test_requested_observations_alone_do_not_prove_complete_marketplace_coverage',
+                  'test_complete_manifest_scopes_conflict_without_blocking_an_independent_component',
+              ) for channel in ('noon_ksa', 'trendyol_ksa')
+          } | {f'test_observed_offer_outside_requested_products_remains_counted_on_replay[{complete}-{channel}]'
+               for complete in ('False', 'True') for channel in ('noon_ksa', 'trendyol_ksa')} | {
+              'test_old_observed_bom_is_not_replaced_by_current_requested_components',
+          }
+          assert required_evidence_cases <= evidence_cases, 'Both PM evidence regressions, restored capacity, extras, old BOM and scoped uncertainty must execute'
+          inventory_cases = {row.get('name') for row in cases if row.get('classname', '').endswith('test_marketplace_hub_inventory_atp')}
+          required_inventory_cases = {
+              f'{name}[{channel}]' for name in (
+                  'test_pending_mixed_salla_reservation_and_delivery_keep_one_net_unit_without_a_second_debit',
+                  'test_cancellation_before_delivery_restores_exactly_one_targeted_offer_with_stable_replay',
+                  'test_unqualified_inventory_mapping_or_freshness_is_unknown_net_and_cannot_release_an_increase',
+              ) for channel in channels
+          } | {f'test_new_inventory_generation_cannot_reuse_an_old_observation_or_distribution_policy[{kind}]'
+               for kind in ('observations', 'policy')}
+          assert required_inventory_cases <= inventory_cases, 'Shared inventory snapshots, one targeted cancellation recovery and unknown/stale qualification must execute'
           exposure_unit_cases = {row.get('name') for row in cases if row.get('classname', '').endswith('test_marketplace_hub_catalog_exposure_unit')}
           assert {
               'test_reduction_does_not_free_capacity_for_a_new_offer_before_confirmation',

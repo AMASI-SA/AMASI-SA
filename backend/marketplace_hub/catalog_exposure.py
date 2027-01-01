@@ -64,6 +64,76 @@ def _source(value):
     return deepcopy(resources)
 
 
+def reconcile_catalog_observations(source, observed_listings, published_observations):
+    """Collect both supplied views before any request or channel is prepared.
+
+    Only the explicit bulk can attest coverage. A listing map, including every
+    requested product, cannot establish that no other listing exists. Versions
+    disagreeing on quantity, binding or old BOM are retained for the analyzer.
+    """
+    _source(source)
+    if observed_listings is not None and (
+            not isinstance(observed_listings, dict) or len(observed_listings) > MAX_RECORDS):
+        raise ContractError("catalog_exposure_observations_invalid")
+    bulk = published_observations
+    if bulk is not None and (not isinstance(bulk, dict)
+            or not isinstance(bulk.get("listings"), list) or len(bulk["listings"]) > MAX_RECORDS):
+        raise ContractError("catalog_exposure_observations_invalid")
+    header = (isinstance(bulk, dict) and bulk.get("synthetic") is True
+              and bulk.get("generation") == source["generation"])
+    rows, bindings = {}, {}
+
+    def append(binding, parts, quantity, witnessed):
+        canonical = _identity(binding)
+        # Retain a usable native key even when its internal binding is invalid.
+        # Invalid/unscoped rows must introduce uncertainty, never disappear.
+        if canonical is None:
+            canonical = ({name: binding.get(name) for name in ("channel", "seller_id", "sku")}
+                         if _native_key(binding) is not None else {})
+        components = _parts(parts)
+        row = {"synthetic": True, "observed": bool(witnessed), "identity": canonical,
+            "components": ([{"component_sku": sku, "units_per_product": units}
+                            for sku, units in components.items()] if components is not None else None),
+            "quantity": _quantity(quantity)}
+        rows[identity(row)] = row
+        # Deduplicate equivalent records before applying the combined bound.
+        # Never truncate extra listings while claiming complete coverage.
+        if len(rows) > MAX_RECORDS:
+            raise ContractError("catalog_exposure_observations_invalid")
+
+    for value in bulk["listings"] if bulk is not None else []:
+        value = value if isinstance(value, dict) else {}
+        witnessed = header and value.get("synthetic") is True and value.get("observed") is True
+        append(value.get("identity"), value.get("components"), value.get("quantity"), witnessed)
+        binding = _identity(value.get("identity"))
+        if witnessed and binding is not None:
+            bindings.setdefault(identity(binding), []).append(deepcopy(value.get("components")))
+
+    for value in (observed_listings or {}).values():
+        value = value if isinstance(value, dict) else {}
+        binding = _identity(value.get("identity"))
+        snapshot = value.get("snapshot") if isinstance(value.get("snapshot"), dict) else {}
+        witnessed = (value.get("synthetic") is True and value.get("observed") is True
+                     and type(value.get("exists")) is bool
+                     and ("generation" not in value or value["generation"] == source["generation"]))
+        quantity = snapshot.get("quantity") if value.get("exists") is True else None
+        if value.get("exists") is False:
+            quantity = 0
+            if "quantity" in snapshot and _quantity(snapshot["quantity"]) != 0:
+                quantity = None
+        parts = [value["components"]] if "components" in value else []
+        if "components" in snapshot:
+            parts.append(snapshot["components"])
+        if not parts and binding is not None:
+            # The other supplied view can prove this exact old binding's BOM.
+            # The desired product's current components are never substituted.
+            parts = bindings.get(identity(binding), [])
+        for components in parts or [None]:
+            append(value.get("identity"), components, quantity, witnessed)
+    return {"synthetic": True, "complete": bool(header and bulk.get("complete") is True),
+            "generation": source["generation"], "listings": list(rows.values())}
+
+
 def _request_groups(requests):
     if not isinstance(requests, list) or len(requests) > MAX_RECORDS:
         raise ContractError("catalog_exposure_requests_invalid")
@@ -147,6 +217,11 @@ def analyze_catalog_exposure(source, observations, requests, policy):
             existing[key] = row
             for sku, units in row["components"].items():
                 known[sku] += row["quantity"] * units
+        elif all(version["proved"] and version["quantity"] == 0 for version in versions.values()):
+            # Every binding proves zero consumption. Its identity conflict can
+            # still hold the native draft, without hiding independent stock.
+            # A positive, unknown or unproved version never takes this path.
+            continue
         else:
             unknown(versions.values())
     unknown(unscoped)

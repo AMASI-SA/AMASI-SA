@@ -67,24 +67,8 @@ def _availability(product, snapshot, used):
         "available_to_promise": bound, "offer_quantity": product.get("preview_offer_quantity"), "components": rows}
 
 
-def _existing(channel, product, context, availability, mode, projected):
-    key = _native_key(listing_identity(channel, product, context))
-    if key in projected:
-        return deepcopy(projected[key])
-    row = {"synthetic": True, "observed": True, "exists": False,
-           "identity": listing_identity(channel, product, context)}
-    if mode in ("update", "unchanged"):
-        desired = plan_listing(channel, deepcopy(product), deepcopy(context), row, deepcopy(availability))["desired"]
-        row.update(exists=True, snapshot=deepcopy(desired), listing_status="approved",
-                   provider_ids={"content_id": 123})
-        if mode == "update":
-            row["snapshot"]["price"] = {"amount": "90.00", "currency": "SAR"}
-            row["snapshot"]["description"] = "Earlier synthetic description"
-    return row
-
-
-def _prepare_exposure(case_id, products, contexts, snapshot, projected, observed_listings):
-    entries, observation_rows, requests = {}, {}, []
+def _prepare_drafts(case_id, products, contexts, snapshot, projected, observed_listings):
+    entries, requests = {}, []
     for channel in CHANNELS:
         rows, native_seen = [], set()
         try:
@@ -101,21 +85,7 @@ def _prepare_exposure(case_id, products, contexts, snapshot, projected, observed
                 elif observed_listings is not None:
                     previous = deepcopy(observed_listings.get(key))
                 else:
-                    previous = _existing(channel, current, context, physical, case_id, {})
-                witnessed = (isinstance(previous, dict) and previous.get("synthetic") is True
-                    and previous.get("observed") is True and previous.get("identity") == binding)
-                quantity = None
-                if witnessed and previous.get("exists") is False:
-                    quantity = 0
-                elif witnessed and previous.get("exists") is True and isinstance(previous.get("snapshot"), dict):
-                    value = previous["snapshot"].get("quantity")
-                    quantity = value if type(value) is int and 0 <= value <= 1000000 else None
-                observation = {"synthetic": True, "observed": witnessed, "identity": deepcopy(binding),
-                    "components": _parts(current), "quantity": quantity}
-                # Two proven-absent mappings cannot consume stock, even if their
-                # native SKU mapping collides. The channel still fails below.
-                if key not in observation_rows or quantity != 0 or observation_rows[key]["quantity"] != 0:
-                    observation_rows[key] = observation
+                    previous = None
                 if key in native_seen:
                     raise ContractError("catalog_native_listing_collision")
                 native_seen.add(key)
@@ -130,9 +100,7 @@ def _prepare_exposure(case_id, products, contexts, snapshot, projected, observed
         except Exception as error:
             code = "catalog_native_listing_collision" if isinstance(error, ContractError) and str(error) == "catalog_native_listing_collision" else "catalog_channel_preview_unavailable"
             entries[channel] = {"entries": [], "error": code}
-    observations = {"synthetic": True, "complete": True, "generation": snapshot["generation"],
-                    "listings": list(observation_rows.values())}
-    return entries, observations, requests
+    return entries, requests
 
 
 def _public_source(snapshot, used, products, read_count, exposure):
@@ -154,12 +122,11 @@ def _public_source(snapshot, used, products, read_count, exposure):
 
 
 def _evaluate(case_id, products, contexts, snapshot, *, projected=None, failure_channel=None, planner=None,
-              observed_listings=None, published_observations=None, distribution_policy=None):
+              observed_listings=None, observations=None, distribution_policy=None):
     from .catalog_exposure import analyze_catalog_exposure
     planner = planner or plan_listing
     projection = deepcopy(projected or {})
-    entries, auto_observations, requests = _prepare_exposure(case_id, products, contexts, snapshot, projection, observed_listings)
-    observations = deepcopy(published_observations) if published_observations is not None else auto_observations
+    entries, requests = _prepare_drafts(case_id, products, contexts, snapshot, projection, observed_listings)
     exposure = analyze_catalog_exposure(snapshot, observations, requests, distribution_policy)
     decisions = {_native_key(row["identity"]): row for row in exposure["decisions"]}
     used, channels, seen = {}, [], set()
@@ -214,6 +181,7 @@ def _evaluate(case_id, products, contexts, snapshot, *, projected=None, failure_
                         channel_used[sku] = channel_used.get(sku, 0) + increase * part["units_per_product"]
                     channel_projection[key] = {"synthetic": True, "observed": True, "exists": True,
                         "identity": deepcopy(plan["identity"]), "snapshot": deepcopy(plan["desired"]),
+                        "components": _parts(current),
                         "listing_status": "approved", "provider_ids": {"content_id": 123}}
                     channel_applied.add(key)
                 elif plan.get("action") != "held":
@@ -244,15 +212,29 @@ def preview_catalog_case(case_id, products, contexts, shared_source, *, read_cou
             or len({(row.get("product_id"), row.get("variant_id")) for row in products}) != len(products)):
         raise ContractError("catalog_products_invalid")
     before = deepcopy(shared_source)
+    from .catalog_exposure import reconcile_catalog_observations
+    # This union is independent of requested products, contexts and draft
+    # success. Replay receives this evidence once, not a newly chosen source.
+    observations = reconcile_catalog_observations(snapshot, observed_listings, published_observations)
     channels, used, projected, exposure, observations, applied = _evaluate(case_id, products, contexts, snapshot,
         failure_channel=failure_channel, planner=planner, observed_listings=observed_listings,
-        published_observations=published_observations, distribution_policy=distribution_policy)
+        observations=observations, distribution_policy=distribution_policy)
     replay_observations = deepcopy(observations)
     replay_rows = [row for row in replay_observations.get("listings", []) if _native_key(row.get("identity", {})) not in applied]
-    observed_by_key = {_native_key(row["identity"]): row for row in observations.get("listings", [])}
+    observed_by_key = {}
+    for row in observations["listings"]:
+        observed_by_key.setdefault(_native_key(row["identity"]), []).append(row)
     for key in applied:
         row = projected[key]
-        witnessed = observed_by_key[key]
+        versions = observed_by_key.get(key, [])
+        if len(versions) != 1:
+            raise ContractError("catalog_replay_observations_unproven")
+        witnessed = versions[0]
+        if (witnessed["observed"] is not True or witnessed["identity"] != row["identity"]
+                or type(witnessed["quantity"]) is not int or witnessed["components"] is None
+                or sorted(witnessed["components"], key=lambda part: part["component_sku"])
+                   != sorted(row["components"], key=lambda part: part["component_sku"])):
+            raise ContractError("catalog_replay_observations_unproven")
         # Applying a scratch reduction is not a provider acknowledgement. Keep
         # its old exposure for every replay; positive proposals count as well.
         quantity = max(witnessed["quantity"], row["snapshot"]["quantity"])
@@ -261,7 +243,7 @@ def preview_catalog_case(case_id, products, contexts, shared_source, *, read_cou
     replay_observations["listings"] = replay_rows
     repeated, _, repeated_projection, _, _, _ = _evaluate(case_id, products, contexts, snapshot,
         projected=projected, failure_channel=failure_channel, planner=planner, observed_listings=observed_listings,
-        published_observations=replay_observations, distribution_policy=distribution_policy)
+        observations=replay_observations, distribution_policy=distribution_policy)
     keys = lambda values: sorted(identity(row["identity"]) for channel in values for row in channel["drafts"])
     return {"id": case_id, "title": case_id, "source": _public_source(snapshot, used, products, read_count, exposure),
         "channels": channels, "source_unchanged": shared_source == before,
@@ -273,7 +255,8 @@ def preview_catalog_case(case_id, products, contexts, shared_source, *, read_cou
 
 
 def build_catalog_demo(*, source_reader=None):
-    from .catalog_fixtures import catalog_inputs, catalog_distribution_policy, shared_catalog_source
+    from .catalog_fixtures import (catalog_inputs, catalog_distribution_policy,
+                                   catalog_listing_evidence, shared_catalog_source)
     from .noon_handover_preview import build_noon_handover_demo
     reader = source_reader or shared_catalog_source
     # Load the authority once for the entire request, including every comparison
@@ -281,8 +264,12 @@ def build_catalog_demo(*, source_reader=None):
     snapshot = _source(reader())
     products, contexts = catalog_inputs()
     policy = catalog_distribution_policy(products, contexts, snapshot)
-    cases = [preview_catalog_case(name, products, contexts, snapshot, read_count=1,
-        failure_channel="noon_ksa" if name == "channel_failure" else None, distribution_policy=policy) for name in CASE_IDS]
+    cases = []
+    for name in CASE_IDS:
+        observed, published = catalog_listing_evidence(name, products, contexts, snapshot)
+        cases.append(preview_catalog_case(name, products, contexts, snapshot, read_count=1,
+            failure_channel="noon_ksa" if name == "channel_failure" else None,
+            observed_listings=observed, published_observations=published, distribution_policy=policy))
     return {"mode": "synthetic_catalog_preview", "contract_version": "synthetic-catalog-v1",
         "synthetic": True, "operational_effect": False, "authorization_proven": False,
         "effects": dict(ZERO_EFFECTS), "cases": cases, "noon_handover": build_noon_handover_demo(),
