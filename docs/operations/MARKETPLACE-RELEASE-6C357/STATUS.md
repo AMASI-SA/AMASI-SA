@@ -7,6 +7,55 @@ only this recovery record; source stays on the separate linear branch and
 Draft [#2711](https://github.com/AMASI-SA/AMASI-SA/pull/2711). Do not deploy this
 evidence branch or merge status changes after freezing source A.
 
+### Owner-requested deployment handoff — 2027-01-01
+
+The owner asked for a copy-ready message so another conversation can complete
+the publication instead of this one. No replacement actor has been selected
+by this record; it does not transfer the shared release turn or another lease.
+The existing explicit merge/publication authority and green Deployment finished
+wording approval remain restricted to the accepted Marketplace code scope.
+
+Fresh handoff reads confirm Draft PR2711 is open/unmerged at
+3e5528c987e025b4bd63748f2593b1a8b7d3ec8a on
+codex/marketplace-hub-release-6c357-linear. Origin Production remains
+6c357499c0e99d16861597bceba9cadc4fc84f08. Exact-head GitHub checks total67:
+61pass and6conditional skips, no failure/pending. These are source-A checks;
+there is no Marketplace intent-only B, original /app rehearsal, owned lease,
+merge or completed publication from this conversation. The candidate described
+below remains unadopted. Never present source checks as deployment acceptance.
+
+The latest coordination read (2563/8290375429) preserves the Observatory2708
+turn, then return to financial coordination, with Marketplace2711 next. Other
+isolated financial preparation has not transferred that turn. The successor
+must read the latest2563 and task/PR reviews, identify the actual /app project,
+and obtain original status before changing it. Inactive alone is not a turn
+handoff. The owner's opened Code screenshot is not captured original stdout.
+
+After actual Marketplace handoff, assess fresh origin. If it advanced, port
+only the accepted net diff J6c357..3e onto its current M, preserving all M
+changes and excluding inherited intent; create new source/proof/intent for
+the actual A/J. Do not deploy3e as a replacement tree. If A/J still match,
+review candidate validity and exact Git/artifact evidence before any adoption.
+Follow current AGENTS v5 for reviewed A, intent-only B, exact-B checks and
+Host20/24 clean-clone adapters, expected-head merge, shared adapter, prepare,
+immediate prepublish, one publish, newer visible success, verify3 and inactive.
+No reset --hard, clearing others' leases or importing this evidence branch.
+
+Source default-off flags are not live-state proof: read them back after the
+verified deployment. No marketplace listings, grants, live inventory/order/
+shipping/finance/advertising writes or bank changes are authorized by this
+handoff. Preserve current workers/monitors. The next settlement-profitability
+development slice remains separate in Draft2680.
+
+Access limitation: local terminal and the configured SSH worker are not the
+Emergent workspace. A direct unauthenticated request to the supplied Code URL
+returned302 to its /login, without credentials or query values being copied.
+No native app terminal is attached; no TinyFish saved sign-in is recorded and
+no paid browser run was launched. A successor with its own working authorized
+browser/terminal connection can perform the original gates; it must not assume
+an authenticated screenshot transfers a tool connection. Production changed
+by this conversation: **no**, source/runtime. No own lease needs aborting.
+
 ### 2027-01-01 19:04 UTC — source ready; shared access blocked
 
 Fresh remote read confirms source3e and Production J6c357 unchanged. Original
