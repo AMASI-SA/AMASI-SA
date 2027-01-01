@@ -42,6 +42,7 @@ on:
       - backend/tests/test_ai_management_routes.py
       - backend/tests/test_operational_finance_native_export.py
       - backend/tests/test_operational_order_charge_export.py
+      - backend/tests/test_operational_order_charge_payload_encoding.py
       - backend/tests/test_operational_order_charge_supervision.py
       - backend/tests/dashboard_runtime_fee_contract.py
       - backend/tests/test_dashboard_runtime_fee_contract.py
@@ -124,6 +125,7 @@ jobs:
           backend/tests/test_operational_preparation_cpu_budget.py
           backend/tests/test_operational_finance_native_export.py
           backend/tests/test_operational_order_charge_export.py
+          backend/tests/test_operational_order_charge_payload_encoding.py
           backend/tests/test_operational_order_charge_supervision.py
           backend/tests/test_mezan_ai_team_runtime.py
           backend/tests/test_mezan_ai_team_worker_hook.py
