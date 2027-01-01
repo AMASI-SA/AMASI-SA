@@ -1,0 +1,43 @@
+{
+  "task": 2673,
+  "kind": "WIP diagnostic evidence only; never deploy or merge into source2702",
+  "branch": "codex/competitor-observatory-2673-policy-cutover",
+  "base_sha": "0e42e04bd29ebad2734d4fc8abedffa865045391",
+  "reviewed_source2702_unchanged": "ea3ab03d78db3de101f03bee7bec928263678a1e",
+  "supervisor_direction": "https://github.com/AMASI-SA/AMASI-SA/issues/2673#issuecomment-8261847879",
+  "live_finding_record": "https://github.com/AMASI-SA/AMASI-SA/issues/2673#issuecomment-8281375742",
+  "runtime_changes": false,
+  "unsafe_case": {
+    "same_source_definition_and_due_slot_across_policy_epochs": true,
+    "old_work_finished_and_authority_idle": true,
+    "new_run_created": true,
+    "verdict": "Existing defect reproduced; passing diagnostic is not acceptance of duplicate scheduling"
+  },
+  "safe_timing_case": {
+    "due_slot_none_for_old_and_new_configuration_at_cutover": true,
+    "before_midnight_slot_completed": true,
+    "tested_cutover_Riyadh": ["00:01:00", "14:59:59"],
+    "next_tick_Riyadh": ["15:00:00", "22:59:59"],
+    "two_concurrent_processes_same_new_run": true,
+    "old_run_document_unchanged": true,
+    "source_definition_and_accepted_history_unchanged": true,
+    "old_slot_not_requeued": true,
+    "limits": "Synthetic fixed instants; no waiting/clock boundary race proof, identity re-enrollment or worker capability proof"
+  },
+  "local_verification": {
+    "secondary_environment": "Windows Python3.13/Mongo8.0.12; not governed Linux/Mongo7 CI",
+    "initial_result": "13PASS/2FAIL: private transport field was incorrectly asserted on sanitized public DTO",
+    "initial_originals_preserved": true,
+    "test_correction": "Check private epoch in the persisted Mongo run; runtime unchanged",
+    "corrected_result": "15PASS/0FAIL/0ERROR/0SKIP, including3actualMongo diagnostic cases and12existing schedule cases",
+    "corrected_XML_sha256": "fcc4eef952059ba7a4cee2ab8e198257f429611ff6ca50e2b4b45df4b0cd08f5",
+    "owned_Mongo_stopped": true,
+    "standalone_final_location_check": "3PASS/0FAIL/0ERROR/0SKIP in3.21s; final test_reports path",
+    "standalone_final_XML_sha256": "ea3d3c70e726a4c044d8057a022a3e0c4f174cdd2fccf3ba2964ef33a3712d73",
+    "standalone_final_test_source_sha256": "3096a05fc83c9fbfadea6330403de56a9004f847960441072f6fc0eb1b83c8b9"
+  },
+  "production_changed": false,
+  "shared_App_release_lease_merge_publish": false,
+  "worker_policy_schedule_credentials_or_monitors_changed": false,
+  "next": "Preserve and independently review characterization. Future policy changes require no due slot and no outstanding work, with native identity/capability validation. Continue collector compatibility separately; retain existing failed/quarantined histories. Follow actual coordinator role before source2702 release."
+}
