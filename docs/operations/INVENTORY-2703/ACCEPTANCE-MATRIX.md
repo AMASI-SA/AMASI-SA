@@ -35,6 +35,9 @@ both actual-Mongo runs10pass/3fail, with identical relevant source/test blobs.
 They assume December2026 is current, but runtime uses January2027. Those
 financial policies, amounts, clocks and tests were not changed; the hosted
 job remains a reported failure, not a waived or green gate.
+That historical failure was corrected upstream by PR2704's scoped fixture
+clock/year-boundary tests, now integrated from6c357499. It is not an expected
+failure allowance for the latest candidate; run its complete gate again.
 
 Deployment, activation, historical correction and financial/provider writes
 remain outside the current execution. The separate activation/correction plan

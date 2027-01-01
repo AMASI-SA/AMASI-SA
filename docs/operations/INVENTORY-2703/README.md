@@ -1,12 +1,14 @@
 # Inventory integrity — issue 2703
 
 Owner-authorized development and test work only. Production balances, provider
-quantities, financial postings, merge and deployment are outside this change's
+quantities, financial postings, production merge and deployment are outside this change's
 authorization. See [issue 2703](https://github.com/AMASI-SA/AMASI-SA/issues/2703).
 
 The isolated branch starts at production source
 `0e42e04bd2` (`hotfix/prod-snap-meta-final`). Existing local Qoyod work is
 preserved in the original checkout. The release protocol is not being run.
+The newer production base6c357499c0e99d16861597bceba9cadc4fc84f08 (PR2704)
+was merged into this task branch before final verification.
 
 ## Contract and ownership
 

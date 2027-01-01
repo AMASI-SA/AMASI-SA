@@ -135,6 +135,30 @@ explicit Mezan/draft-only/no-ERP-payable declarations in
 [supplier_warehouse](../../../backend/supplier_warehouse.py). Do not use a
 generic adoption or ERP receipt to recreate its supplier debt.
 
+The committed standalone DTOs have distinct identities; do not create fields
+that the original writer never stored:
+
+| Persisted source | Exact identity/status and links | Current fixed13 export |
+| --- | --- | --- |
+| `mz2_inventory_purchase_receipts_v1` batch | `_id=id=digest([SOURCE,owner,request_id])`, schema inventory-purchase-receipt-v1; persisted result.status=approved, result.receipt_id/result.batch_id=batch; no status=committed | Limited helper source_lines projection only, not a full original batch/result.invoice |
+| `mezan_inventory_receipts_v2` lot proof | `_id=id=receipt_id=lot_id=digest([SOURCE,owner,batch,cost_lot_index])`, status=posted, source_id=batch and source_line_id=cost-lot index; financial_effect=none, pending valuation | Full original proof for selected lots |
+| Placement warehouse event | `_id=id=receipt_id=lot proof ID`, event_type=standalone_inventory_purchase_receipt; no stored status/financial_effect/source_id | Full selected original; same receipt effect as its proof, not an additional receipt |
+| Supplier purchase-return warehouse event | `_id=id=digest([RETURN,owner,request_id])`, event_type=standalone_inventory_purchase_return; receipt_id=BATCH, proof_id=original LOT, source_line_id=cost-lot index, invoice_id/invoice_line_id separately; no stored status=committed or source_id | Full selected original; original-lot/source validation still required |
+
+[Purchase returns](../../../backend/operational_inventory_purchase_returns.py)
+insert the original event and reduce only the referenced lot in the same owner
+transaction. Request/preview hashes and accumulated returned quantities fence
+replay/over-return. The physical return has financial_effect=none and
+financial_writer=mezan_operational; its net/tax/gross fields do not themselves
+prove a supplier financial credit. That credit is separately linked by
+[supplier adjustments](../../../backend/operational_supplier_adjustments.py).
+
+The full receipt batch, its complete invoice/result, and the financial
+operational invoice in inventory_purchases are not exported by this reader.
+Minimal purchase_parties/source_lines projections are not complete invoices.
+An ERP stager requiring those full DTOs must hold the missing evidence; do not
+reapprove G47, recompile a preview or broaden the cohort to fill the gap.
+
 ## Delivery and ACK boundary
 
 This reader adds no source delivery queue, worker or ACK mutation. ERP's

@@ -6,6 +6,10 @@ production0e42e04bd29ebad2734d4fc8abedffa865045391. Exact subsequent
 source/tree and CI identities are retained in PR checks/artifacts and #2703
 checkpoint comments. No merge, production write, lease, rehearsal, deployment
 or flag activation is part of this record.
+Upstream production6c357499c0e99d16861597bceba9cadc4fc84f08 (PR2704) was
+subsequently merged without conflicts. Its existing retry/read fixes and
+deterministic monthly fixture tests are preserved; new-source verification
+must cover this integrated base too.
 
 ## Immutable hosted checkpoint
 
@@ -114,6 +118,9 @@ Failing nodes in `test_operational_driver_monthly_http.py`:
 
 The hosted financial job remains failed; baseline reproduction is a
 classification, not a waiver or claim that every repository check is green.
+PR2704 later corrected those test-clock assumptions and was integrated from
+6c357499. The historical failing run remains evidence; the latest financial
+gate has no expected-failure exemption.
 Private local synthetic reports are retained under the coordinator's
 `inventory-2703-monthly-regression` validation directory, outside Git.
 
