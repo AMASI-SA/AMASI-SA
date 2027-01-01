@@ -7,7 +7,7 @@
   "source_base_sha": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
   "status_branch": "codex/competitor-observatory-2673-ops",
   "status_branch_base_sha": "6b69ea5eaf2af9edce30b305a2a18424ebdaf1c7",
-  "observed_at_utc": "2027-01-01T22:41:00Z",
+  "observed_at_utc": "2027-01-01 23:45:13 UTC",
   "activation_checkpoint_update": {
     "configuration_epoch": 2,
     "equivalent_native_binding_active": true,
@@ -208,7 +208,7 @@
   "production_changed": true,
   "continuity_ledger": "Issue1006 is at platform comment limit; current task issue2673, Draft2683 and this separate unmerged Ops status branch hold continuation. Ops commits must not be merged into source A2 or after B.",
   "next_safe_action": "Coordinate current qualified2718/bfaf onJ891e with exact2714 owner closure and explicit role confirmation/ACK. Inspect original native work/scheduler quiet-window gate, preserve sanitized read-only evidence, then recheck guard/origin immediately before allowed A/B steps. Do not infer handoff from inactive guard or createB/rehearse/prepare/merge/publish before current conditions pass. Requalify2715 UI patch after main release settles; private90-day/config cutover still needs actual due_slot=None and all prior work complete.",
-  "previous_status_checkpoint_sha": "3b0d11da7ecf5bd4d3cd74abc3457fe81a53d396",
+  "previous_status_checkpoint_sha": "0f82f9efedc86553ce5c2b40a1a5db6d2a66fe78",
   "historical_frozen_B_sha": "0954a2e528eeb1d8e8fb09436219162bbad9ca7e",
   "intent_commit_B": "094d15a5acd10cc5f7c46eba69de98cec9ac1f2b",
   "frozen_B_final_checks": {
@@ -2912,5 +2912,55 @@
     },
     "retention_or_new90day_binding_applied": false,
     "source2718_scope_unchanged": true
+  },
+  "current_rate_limit_followup": {
+    "status": "WIP_VERIFIED_SLICE_NOT_RELEASE_READY",
+    "branch": "codex/competitor-observatory-2673-rate-limit-j891e",
+    "checkpoint": "cebfe426f231740eed8175e9747dcc81ea7c6e4f",
+    "base": "891e2c579bbd1742b97c791d422524b0824c9ffa",
+    "files": 8,
+    "behavior": [
+      "Normalize full public Retry-After without raw header transfer",
+      "Keep only typed bounded429 facts through redaction",
+      "Bind specific rejected classification to approved source/scope; never qualify incomplete products",
+      "Display sanitized Arabic rejection and truthful last-success context"
+    ],
+    "local_baseline": {
+      "missing_wait_and_classification": {
+        "failed": 2,
+        "controls": 9,
+        "XML_SHA256": "aa132afc68a39508fd884990f839049f9e5c266ec4da3c485ce78ee283f2d466"
+      },
+      "wire_drop": {
+        "failed": 1,
+        "controls": 11,
+        "XML_SHA256": "d7b47a70034a9f8162734d8968fead831af3eb9214b6592882ff91d80db9abf2"
+      },
+      "UI": {
+        "failed": 1,
+        "controls": 21
+      }
+    },
+    "local_fixed": {
+      "backend_pass": 103,
+      "backend_exit": 0,
+      "XML_SHA256": "f52c17144caf22271c36019506690587653ae5c6d22cb7c14f425c961314b409",
+      "frontend_page_pass": 22,
+      "frontend_exit": 0,
+      "frontend_existing_dependencies_not_governed_install": true
+    },
+    "frozen2718_and2715_unchanged": true,
+    "old_image_redaction_does_not_preserve_past429_status": true,
+    "no_retroactive_inference_all21_causes": true,
+    "next": [
+      "Persistent worker cooldown before future claims",
+      "Safe navigation retry followup",
+      "Full affected and governed checks",
+      "Review/current-base qualification/native release gates",
+      "Provider acceptance and next original scheduled collection"
+    ],
+    "native_changes": false,
+    "identity_policy_schedule_or_worker_process_changes": false,
+    "GitHub_branch_pushed_and_readback_matches": true
   }
 }
