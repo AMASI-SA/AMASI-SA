@@ -1,6 +1,6 @@
 {
-  "updated_at_UTC": "2027-01-01 20:28:05 UTC",
-  "state": "ACTUAL_SOURCE_A_PUSHED_DRAFT_PR_FIRST_ORIGINAL_CI_RUNNING",
+  "updated_at_UTC": "2027-01-01 20:42:44 UTC",
+  "state": "SOURCE_A_ORIGINAL_CI_PENDING_STRICT_B_SCOPE_COMPATIBILITY_BLOCKER_CONFIRMED",
   "source_A": "9212a0e9c63f588e42290fa0af8e73e878ad82a8",
   "parent_M": "6c357499c0e99d16861597bceba9cadc4fc84f08",
   "tree": "41166a86ddd1a479b66a70244e74d6256d7c3212",
@@ -33,7 +33,7 @@
     "new_R3_test_hashes_pinned_in_both_workflow_maps": true,
     "AMI34_and_fee_Golden_native_guards_preserved": true,
     "original_attempt": 1,
-    "state": "running; no final integrated CI acceptance"
+    "state": "First original Source CI:23success/2in_progress at20:41UTC; no final all25 acceptance."
   },
   "local_evidence": {
     "scope_passed": 250,
@@ -58,5 +58,48 @@
   "production_changed": false,
   "App_guard_financial_ad_worker_actions": false,
   "attachment_tool_limitation": "Both requested attaches rejected: thread attachment identity count exceeds100; Source and PR are persisted remotely.",
-  "next": "Collect original Source CI and exact dedicated XML/Golden/native evidence. Keep first failures. Re-pin latest origin before any release preparation; version-specific approval and original native gates still required."
+  "next": "Collect original Source CI and exact dedicated XML/Golden/native evidence. Keep first failures. Re-pin latest origin before any release preparation; version-specific approval and original native gates still required.",
+  "original_AMASI": {
+    "run": 53194490891,
+    "job": 164727222809,
+    "result": "success",
+    "artifact": 18422444284,
+    "zip_sha256": "c1111a71682a2956e9d1ee5ec7aa20d6deb8790238e910c3b5d556b0b34afc05",
+    "files": 36,
+    "manifest_sha256": "6efbc42c31dcad1458d01e41dcd45825eef8d54991561dfa561b0aa7a5cbedf4",
+    "groups": {
+      "main": 1668,
+      "profit_campaign": 284,
+      "fee": 33,
+      "native_inventory": 93,
+      "owner_navigation": 20,
+      "issue_fees": 139,
+      "products": 55,
+      "price_matrix": 17,
+      "meta_hourly": 42
+    },
+    "failures_errors_skips": 0,
+    "new_R3_modules_cases": 102,
+    "selected_reviewed_identities": 325,
+    "matrix_observations": 17,
+    "current_alias": "Byte-identical observation16; not an eighteenth case",
+    "native20001_exact_once": true,
+    "marketing_reference_extension": "Frozen reference remains unchanged. Initial workflow verifies old668a91eb...f437 then applies the reviewed literal ee6f2501da3ca2346ed718431a0e341971de8cfc67083a3d82ab26651e26e7c9 override before source-hash loop.",
+    "peer_review_sha256": "f09cea166108cead947706bca041d00bb0c0203614ac007ab7b13bbff8679afd",
+    "limits": "These are original A9212 groups; no sum across overlapping cohorts, no provider/live acceptance or transfer to any later Source."
+  },
+  "B_scope_blocker": {
+    "diagnosis_sha256": "3a50d06fd340a88e31df2b912348cfb8352fd58084611c898634e3af500add85",
+    "same_branch_B": "Full PR diff is45 paths; intent rejected by44-path validator.",
+    "new_branch_B": "Falls to legacy, which rejects42 Full44 paths.",
+    "Readiness": "Its independent valid A/B classifier does not resolve Snapchat scope.",
+    "prohibited_workarounds": [
+      "No base change to omit suites",
+      "No intent omission from full scope",
+      "No wildcard or borrowed profile grants",
+      "No ignored-output or lease proof"
+    ],
+    "next": "Prepare strict data/Git B classification proposal in existing shared scope surfaces. Preserve44 source literals and verify exact schema2/protocol5/branch, A/J/full-history and intent-only B plus exact checkout/merge tree before admitting intent. Root must review/apply, test, and create a new Source with fresh CI before freezing B.",
+    "proposal_state": "Inert private patch under preparation; not applied, not tested, no SourceA2 or B."
+  }
 }
