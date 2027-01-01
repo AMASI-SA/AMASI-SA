@@ -61,10 +61,18 @@ was merged into this task branch before final verification.
 
 ## Acceptance evidence
 
-The independent [Draft PR2706](https://github.com/AMASI-SA/AMASI-SA/pull/2706)
-contains the source candidate. Exact head/tree identities, subsequent CI and
+The current independent Draft review is linked from
+[issue2703](https://github.com/AMASI-SA/AMASI-SA/issues/2703). Original
+[Draft PR2706](https://github.com/AMASI-SA/AMASI-SA/pull/2706) is preserved as a
+superseded checkpoint. Exact head/tree identities, subsequent CI and
 review outcomes are recorded in its checks and the immutable #2703 checkpoint
 comments. This document is not a deployed release identity.
+
+After the newer production intent arrived, source b73bb26addd3cc8420c53eedaf379f821a86c399
+was carried directly onto6c357499 with an exact Git-tree match to eb0ab35a.
+The isolated current-prod review branch satisfies the unchanged release-history
+classifier; the old branch/PR remain available. No release intent, guard,
+production branch, lease or deployment was changed to achieve this.
 
 Linux/Python3.12 verification of checkpoint
 `455f7828a66aee5233585714ef2c370355e0dd52` passed **527 cases plus 15
