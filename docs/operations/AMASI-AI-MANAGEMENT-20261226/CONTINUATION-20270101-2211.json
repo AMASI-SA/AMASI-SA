@@ -1,0 +1,11 @@
+{
+  "verified": true,
+  "status": "ACTIVE",
+  "rrule": "RRULE:FREQ=HOURLY;INTERVAL=1",
+  "target_thread_id": "01a2b2b2-703e-7933-827d-627d614c18df",
+  "prompt_sha256": "7a1d4495520dd15e397c75b36e7121a2ea7bc3a0edb0283d87f09ed40ef848f3",
+  "config_sha256": "844559e18239fcd9bcef7098c1c0b6fbcc8c2d6ed709df0fe9bce3c4689aa485",
+  "checkpoint": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8292175475",
+  "device_only": true,
+  "requires_device_and_Codex_app_running": true
+}
