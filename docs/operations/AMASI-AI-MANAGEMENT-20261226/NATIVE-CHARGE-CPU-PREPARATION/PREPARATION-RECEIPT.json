@@ -23,8 +23,8 @@
     "result": "thread attachment identity count exceeds 100",
     "remote_source_recoverable": true
   },
-  "updated_at_UTC": "2027-01-01 22:23:16 UTC",
-  "next": "Collect remaining first original B Stock/Balance results and AMASI body readback. Source11/Readiness clean-clone success is not full B or /app acceptance. No B recreation, production guard or publish.",
+  "updated_at_UTC": "2027-01-01 22:29:26 UTC",
+  "next": "Collect remaining first original CPU B Stock/Balance results and complete exact B rollup. Independent AMASI and Readiness host20/24 original-log readbacks are complete; none substitutes for native /app or release approval.",
   "current_source": {
     "at": "2027-01-01T21:39:28.974652+00:00",
     "state": "ALL_11_SOURCE_ORIGINAL_WORKFLOWS_SUCCESS_ATTEMPT1_B_FROZEN",
@@ -325,7 +325,7 @@
     },
     "failures_errors_skipped": 0,
     "raw_option44_absent": true,
-    "peer_review": "Pending"
+    "independent_readback_sha256": "b79eea75172fc01fbcd3b92cfaee2bc84e47a6d885b06707e5f7f5031fe01713"
   },
   "current_B_Readiness": {
     "run": 53207017261,
