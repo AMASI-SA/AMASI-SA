@@ -235,11 +235,13 @@ def build_capture(capture):
     if fee_numbers:
         if any(not isinstance(state.get(key, []), list) or len(state.get(key, [])) > MAX_EVENTS for key in ("movements", "customer_returns")):
             _gap("native_charge_export_fee_work_capacity")
-        if len(fee_numbers) * max(1, len(issues)) > MAX_ISSUE_WORK:
-            _gap("native_charge_export_fee_work_capacity")
         check()
-        from dashboard_operational_statement_fees import build_operational_statement_fee_index
-        fees = build_operational_statement_fee_index(owner, state, fee_numbers, accepted_as_of=capture.started_at)
+        from dashboard_operational_statement_fees import _IssueWorkCapacity, build_operational_statement_fee_index
+        try:
+            fees = build_operational_statement_fee_index(owner, state, fee_numbers, accepted_as_of=capture.started_at,
+                issue_work_limit=MAX_ISSUE_WORK, issue_checkpoint=check)
+        except _IssueWorkCapacity:
+            _gap("native_charge_export_fee_work_capacity")
         check()
     pages, unavailable = [], {}
     for oid, number in sorted(identities.items()):
