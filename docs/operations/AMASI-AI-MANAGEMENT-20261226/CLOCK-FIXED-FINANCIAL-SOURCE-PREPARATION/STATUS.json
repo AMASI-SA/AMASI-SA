@@ -1,5 +1,5 @@
 {
-  "state": "APPROVED_PUBLISH_TECHNICALLY_VERIFIED3_GUARD_INACTIVE_CHATGPT_READS_VERIFIED_LITERAL_UI_EXCEPTION_PENDING",
+  "state": "FINANCIAL_2704_CLOSED_OWNER_ACCEPTED_ACTUAL_UI_WORDING_VERIFY3_INACTIVE_CHATGPT_READS_COMPLETE",
   "recorded_utc": "2027-01-01T16:04:28.150706+00:00",
   "parent_checkpoint": "fd55b66f4bc7fb40b4c612bc293abb20c3292345",
   "fresh_GitHub_Main": "0e42e04bd29ebad2734d4fc8abedffa865045391",
@@ -912,7 +912,7 @@
     "original_postpublish_verified": true,
     "authorization_comment": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8285744153",
     "merge_comment": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8285783265",
-    "next_safe_action": "Request concrete one-off owner acceptance of actual green finished UI wording for this already technically verified deployment, without another publish or global protocol change. Independent CPU-capacity preparation and Full40 readiness continue.",
+    "next_safe_action": "Current financial publication is closed. Allocate next prepared observatory2708 role explicitly on fresh M; preserve Marketplace2711 queue. CPU optimization patch is prepared separately (8 synthetic tests) with live cause still unknown; final source/candidate must use then-current production and new version authorization.",
     "original_app_build": {
       "command": "cd frontend && yarn build",
       "started_at": "2027-01-01T16:48:46.162033+00:00",
@@ -1014,7 +1014,8 @@
       "originals_sha256": "c3c1c98322b89d0bc02b1a59b63dc70b6f7b5b3aadf2d8455018d5b9f1d6f4aa",
       "first_manifest_connector_wall_ms": 4632,
       "server_under_two_seconds_unproven": true,
-      "no_refresh_or_writes": true
+      "no_refresh_or_writes": true,
+      "independent_report_sha256": "6d10a11dd6397d5a7092d22f4bf15397fcacb68c8639597ea6293b83a1a2b36b"
     },
     "completion_condition": {
       "literal_Deployment_Succeeded_observed": false,
@@ -1023,9 +1024,33 @@
       "new_version": "aeded50",
       "previous": "2826a2f",
       "displayed_at": "Jan 1, 08:08 PM",
-      "one_off_owner_acceptance_requested": false,
+      "one_off_owner_acceptance_requested": true,
       "global_protocol_unchanged": true,
-      "release_window_handed_off": false
+      "release_window_handed_off": false,
+      "one_off_owner_acceptance_received": true,
+      "owner_text": "اعتمد إغلاق هذه العملية بالصياغة المرصودة",
+      "accepted_for_deployment_only": "25d755f2-e6f4-5e01-a4d5-eb2c4b100635 / aeded50 / #2704",
+      "shared_work_closed": true,
+      "exclusive_financial_2704_window_closed": true,
+      "next_window_coordinator": "Root financial coordination; explicit next allocation required"
+    },
+    "owner_approved_final_native_close": {
+      "at": "2027-01-01T18:12:14.270793+00:00",
+      "guard_active": false,
+      "head": "6c357499c0e99d16861597bceba9cadc4fc84f08",
+      "fresh_origin": "6c357499c0e99d16861597bceba9cadc4fc84f08",
+      "branch": "hotfix/prod-snap-meta-final",
+      "tracked_clean": true,
+      "original_verify_not_repeated": true
+    },
+    "next_cpu_preparation": {
+      "status": "REVIEWABLE_PATCH_NOT_LIVE_FIX",
+      "patch_bytes": 10043,
+      "patch_sha256": "88752d3b12f9422ceef39a01eae01a23722339d05ccbd248e6fb8d44ad14feba",
+      "report_sha256": "af403e28583f30747138a5532ce1cce2f121f11d1e1a8c6914b3f146b52faeec",
+      "synthetic_tests_passed": 8,
+      "base_tree_equivalent_to_M": true,
+      "no_final_source_or_CI_or_publish": true
     }
   }
 }
