@@ -5,9 +5,9 @@
   "base": "6c357499c0e99d16861597bceba9cadc4fc84f08",
   "previous_draft_pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2706",
   "review_reference": "https://github.com/AMASI-SA/AMASI-SA/pull/2721",
-  "phase": "Requalified source2721/e2f exact-head CI in progress; supplied historical39 originals audited; correction plan review-only and all deltas null",
+  "phase": "Source2721/e2f full acceptance complete; intent-onlyB/b6f original CI in progress; supplied historical39 originals audited; all correction deltas null",
   "production_changed": false,
-  "deployment": "Conditionally approved for sourceA371f; B036337 staged with exact original intent; original B gates pending; no shared/app/rehearsal/lease or publish",
+  "deployment": "Historical conditional publication approval applies to SourceA371f only; newA=e2f/B=b6f has no approval transfer; no shared/app/lease/merge/publish or activation",
   "correction": "preview only; no production backfill or provider stock push",
   "new_flags_default": "OFF",
   "verification": {
@@ -71,7 +71,7 @@
       },
       "classification": "Historical0e42/455f/924db failure: December2026 fixture assumptions on January2027. Upstream#2704 fixes the fixture clock and was integrated from6c357499; the latest merged-source gate is checked separately. No local financial-policy change."
     },
-    "exact_latest_head": "371f294b68dbf63eff07c932a72982c94a41eb34/treea714eda609071e67a2e5058185cb1d1dee494c19; fresh exact-head native/eligibility/broad acceptance and full71+6 rollup; not a deployment identity",
+    "exact_latest_head": "SourceA=e2f3a4327c7e1b946d2ba62e860f427bb6fd03b0/treecd4143025337f2d030f87d893b5062aedb9a9070 full71+6; B=b6f5f03d291e5945dddb14af48368bc269448a41 exact-head CI in progress; M unknown",
     "active_commitment_followup": {
       "source": "371f294b68dbf63eff07c932a72982c94a41eb34",
       "tree": "a714eda609071e67a2e5058185cb1d1dee494c19",
@@ -178,14 +178,16 @@
     "Fresh historical original hold/issue/custody identities and population closure; independent approval and tested exact correction rows before any balance change",
     "Future activation, live SLOs, checkout/component mappings, ERP cutoff and posting remain independently unapproved"
   ],
-  "next_safe_action": "Finish exact-e2f Source gates and review; fresh origin, then original intent-onlyB preparation and exact-B gates. Keep no deployment/activation/balance writes. Need authorized fresh movement/item/custody/return origins and membership closure before any correction approval; fixed13 and broad2542 remain independent by evidence.",
+  "next_safe_action": "Finish original exact-B Linux/Node20/24 clean-clone/package/full checks; retain Windows0777 rejection. Prepare approval packet only; no publication, activation or balance changes. Fresh raw movement/item/custody/return origins and membership closure remain required for correction approval; fixed13 and broad2542 remain independent by evidence.",
   "source_candidate_branch": "codex/inventory-2703-on-891e-20270101",
   "code_candidate": {
     "sha": "e2f3a4327c7e1b946d2ba62e860f427bb6fd03b0",
     "tree": "cd4143025337f2d030f87d893b5062aedb9a9070",
     "base": "891e2c579bbd1742b97c791d422524b0824c9ffa",
     "pr": 2721,
-    "status": "source-CI partial; noB or deployment"
+    "status": "Source A full acceptance; new intent-only B original acceptance in progress; no deployment",
+    "B": "b6f5f03d291e5945dddb14af48368bc269448a41",
+    "B_tree": "04bf9325e5c17bb4d7dbc5233b3c09e9d19dc650"
   },
   "audit": {
     "report": "AUDIT-48H-20270101.md",
@@ -521,7 +523,8 @@
           "production_changed": false
         }
       }
-    }
+    },
+    "historical_superseded_by": "Old A371/B036 evidence retained; current source2721/e2f/Bb6f is separate"
   },
   "official_access_observation": {
     "method": "mcp__node_repl__js + preinstalled @oai/sky documented APIs",
@@ -636,7 +639,9 @@
     "tracked_clean": true,
     "production_changed_by_task": false,
     "runtime_compatibility_proven": false,
-    "deployment_approval_transferred": false
+    "deployment_approval_transferred": false,
+    "historical_virtual_only": true,
+    "superseded_by": "Actual source2721/e2f + intent-onlyB/b6f; see requalified_source"
   },
   "salla_original159_current_status_review": {
     "scope": "known original159 only, separate observations; not atomic or T0",
@@ -719,7 +724,7 @@
     "basis": "Mezan inventory read release field; not original publisher verify3/M attestation and not source371f publication"
   },
   "current_remaining_gates": [
-    "Final coordinated production base and explicit2709 window handoff; foreign lease remains untouched",
+    "Current2721 remains development/test only; future production release needs fresh origin and explicit2563 handoff after2708/2711; no foreign lease touched",
     "Reviewed integration sourceA and new intent-onlyB with required original CI/package/ReleaseGuard and officialM/verify3/inactive evidence",
     "Fresh raw order items/options/frozen components/holds/issues/custody/returns and complete48h+older-open+active-hold membership",
     "Explicit branch/unit/shared-pool mapping and authoritative costs; supplier receiving DTO remains unavailable",
@@ -732,9 +737,9 @@
     "base": "891e2c579bbd1742b97c791d422524b0824c9ffa",
     "PR": 2721,
     "superseded_unmerged_PR": 2709,
-    "B": null,
+    "B": "b6f5f03d291e5945dddb14af48368bc269448a41",
     "M": null,
-    "hosted_acceptance": "partial; native892+22/UI63 and SourceReadiness PASS; fullrollup pending",
+    "hosted_acceptance": "Source A complete71pass/6conditionalSkip/0fail/0pending; original B gates in progress",
     "artifact_review": {
       "A": "e2f3a4327c7e1b946d2ba62e860f427bb6fd03b0",
       "base": "891e2c579bbd1742b97c791d422524b0824c9ffa",
@@ -810,7 +815,7 @@
       "Windows_full_filesystem_validation_accepted": false,
       "Windows_full_validation_error": "Backend runtime source unsafe directory mode0777 on Windows; rejected and not counted",
       "local_review_result": "PARTIAL Git/content proof; not full filesystem acceptance",
-      "B_created": false,
+      "B_created": true,
       "production_changed": false
     },
     "local_unit": 92,
@@ -818,7 +823,125 @@
     "reader_wire_profile_pin22_unchanged": true,
     "source_review": "CI-path finding closed on e2f; no material static finding remains",
     "old_d22_runs": "32success and6auto-cancel at checkpoint;5remaining own runs requested cancel after source superseded; no foreign jobs changed",
-    "deployment_or_activation_authorized_by_current_development_request": false
+    "deployment_or_activation_authorized_by_current_development_request": false,
+    "B_tree": "04bf9325e5c17bb4d7dbc5233b3c09e9d19dc650",
+    "source_rollup": {
+      "passed": 71,
+      "conditional_skipped": 6,
+      "failed": 0,
+      "pending": 0,
+      "exact_head": "e2f3a4327c7e1b946d2ba62e860f427bb6fd03b0"
+    },
+    "source_eligibility": {
+      "run_id": 53210481992,
+      "job_id": 164778057594,
+      "passed": 7893,
+      "subtests": 97,
+      "attempt": 1,
+      "root_log_reviewed": true,
+      "artifact_id": 18431370452
+    },
+    "source_operational": {
+      "run_id": 53210481839,
+      "job_id": 164778063814,
+      "passed": 9840,
+      "subtests": 173,
+      "demand_read_passed": 115,
+      "shipping_passed": 16,
+      "shipping_subtests": 18,
+      "root_log_reviewed": true,
+      "artifact_id": 18430987302,
+      "overlap": "Do not sum these suites as unique cases"
+    },
+    "intent_only_B": {
+      "sha": "b6f5f03d291e5945dddb14af48368bc269448a41",
+      "tree": "04bf9325e5c17bb4d7dbc5233b3c09e9d19dc650",
+      "parent": "e2f3a4327c7e1b946d2ba62e860f427bb6fd03b0",
+      "only_changed_path": "release/release-intent-v5.json",
+      "original_artifact_id": 18428839082,
+      "intent_bytes": 1834722,
+      "intent_sha256": "965cfbff802cd83414f60e7d1c3a5fc682fc0296b1aa5cc8a893bacc955e9d9e",
+      "RG": "rg5-e2d8a9cf866b05ec4bee54b1edffdc102eaf7a66b660c5a94e6f5913e5a4c16b",
+      "static_independent_review": "PASS; exact original bytes and intent-only parent relation; original Git verifier1816/376",
+      "original_linux_hosted_gates": "in progress; no acceptance inherited from A",
+      "readiness_run_id": 53213300503,
+      "production_changed": false,
+      "M": null,
+      "native_original_review": {
+        "native": {
+          "artifact": 18431373023,
+          "archive_sha256": "6488f0adf492dd4f702b92c84f511a71c429e89e7be3277b93964fb039fa871c",
+          "report_sha256": "989fee1a6dbca14a3a4fba7aa9116093ac70abdb40b83b620d181884cbbf68cc",
+          "cases": 892,
+          "modules": {
+            "test_inventory_order_reconciliation": 18,
+            "test_inventory_order_intake": 23,
+            "test_inventory_component_intake": 20,
+            "test_inventory_option_cost_bridge": 12,
+            "test_report_option_identity": 48,
+            "test_report_raw_option_recovery": 44,
+            "test_inventory_reservation_lifecycle": 35,
+            "test_inventory_intake_pipeline": 15,
+            "test_inventory_pending_review_transition": 10,
+            "test_inventory_status_source_shapes": 7,
+            "test_inventory_pilot_lifecycle_compatibility": 25,
+            "test_inventory_pilot_handoff": 7,
+            "test_pilot13_restock_coverage": 3,
+            "test_erp_inventory_source_wire": 82,
+            "test_erp_inventory_source_service": 35,
+            "test_inventory_integrity_read": 27,
+            "test_inventory_integrity_mongo": 18,
+            "test_inventory_salla_observer": 20,
+            "test_inventory_worker_runtime": 5,
+            "test_inventory_exchange_link": 15,
+            "test_stock_component_consumption": 30,
+            "test_supplier_component_consumption_deferral": 54,
+            "test_bundle_fulfillment_v2": 35,
+            "test_g47_component_lifecycle_integration": 37,
+            "test_customer_return_restock": 9,
+            "test_operational_salla_release": 56,
+            "test_inventory_stocktake": 14,
+            "test_inventory_stocktake_integration": 28,
+            "test_product_inventory_rules": 10,
+            "test_product_inventory_receipt_routes": 10,
+            "test_product_fulfillment_rules": 25,
+            "test_salla_inventory_sync_rules": 27,
+            "test_fulfillment_v2_contract": 16,
+            "test_salla_webhook_inbox": 27,
+            "test_salla_webhook_inbox_mongo": 11,
+            "test_salla_webhook_ingress_queue": 26,
+            "test_order_engine_salla_refresh": 8
+          },
+          "skips_errors_failures": 0
+        },
+        "ui": {
+          "artifact": 18431272200,
+          "archive_sha256": "78bb2a55b4d34929e862b88faed7fa4593d129cb00962987d2113e44fdbee764",
+          "report_sha256": "eb32bfe56b6893feceb1f72a586c164be7433adbada52e7e064aaf6c6a511b39",
+          "passed": 63,
+          "skips_errors_failures": 0
+        },
+        "B": "b6f5f03d291e5945dddb14af48368bc269448a41",
+        "run_id": 53213300505,
+        "production_changed": false,
+        "subtests_from_original_job_log": 22
+      }
+    },
+    "source_broad_original_xml_review": {
+      "summary_sha256": "cc4e220526f6aa6740aabce7217ad9090db41a7152e30ad954ca3c41c2aed0c5",
+      "eligibility_artifact_id": 18431370452,
+      "operational_artifact_id": 18430987302,
+      "provenance_archive_report_checks": "PASS",
+      "eligibility_cases": 7893,
+      "eligibility_subtest_counter_delta": 97,
+      "operational_cases": 9840,
+      "operational_subtest_counter_delta": 173,
+      "demand_read_cases": 115,
+      "skips_failures_errors": 0,
+      "shared_cases_after_classname_normalization": 7641,
+      "shipping_origin": "16+18 from original logs; no shipping XML artifact supplied",
+      "no_sum_or_B_inheritance": true
+    }
   },
   "movement_originals_audit": {
     "root_independent_verification": {
@@ -890,5 +1013,47 @@
       "pr_head_B": "036337d9fb83a5e2b86526fdbf4debcbf4ded594",
       "B_acceptance": "pending; prior71+6 belong to A371f"
     }
-  ]
+  ],
+  "current_order_projection_followup": {
+    "kind": "safe order projections, not raw movement originals",
+    "captured_from": "2027-01-01T22:55:05Z",
+    "captured_to": "2027-01-01T22:55:19Z",
+    "calls": 4,
+    "retries": 0,
+    "case_refs": [
+      "FUP-01",
+      "FUP-02",
+      "FUP-03",
+      "FUP-04"
+    ],
+    "states": [
+      "cancelled",
+      "delivered",
+      "completed",
+      "pending_review"
+    ],
+    "line_views": 11,
+    "line_product_variant_ids_available": false,
+    "reservation_allocation_issue_custody_available": false,
+    "source_version_or_release_identity_available": false,
+    "source_identity_explicit": false,
+    "reference_binding_verified": 4,
+    "manifest_sha256": "cdb515d0d3e19ef14a81e8a54276c5898be63751287af79d5a0991816be67362",
+    "verification_sha256": "c8544a286eb3c985e74f3dca97e3adee3db6ee1839c54e79a00c162b645152fa",
+    "replaces_historical13_originals": false,
+    "scope_complete": false,
+    "approved_delta": null,
+    "execution_authorized": false,
+    "production_changed": false
+  },
+  "correction_review_packet": {
+    "sha256": "d3c9ee14a5baf6b2aa977529f6254ca7fd778d5acec0aa525eb5c46c1646f02d",
+    "rows": 4,
+    "public_plan_commit": "53cc44a17c93fd26c7d052793aba98fc15cc1e8b",
+    "public_plan_file_sha256": "d4132584ca2177a3eaaa0aba24150212a0305ac0032c7b38ed4b128711b8b2ca",
+    "version_note": "Pins previous reviewed plan bytes; later explanatory appendices do not change this packet provenance",
+    "executable_commands": false,
+    "approved_delta": null,
+    "execution_authorized": false
+  }
 }
