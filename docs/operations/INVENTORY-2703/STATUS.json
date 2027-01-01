@@ -5,9 +5,9 @@
   "base": "6c357499c0e99d16861597bceba9cadc4fc84f08",
   "previous_draft_pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2706",
   "review_reference": "https://github.com/AMASI-SA/AMASI-SA/pull/2721",
-  "phase": "Source2721/e2f full acceptance complete; intent-onlyB/b6f original CI in progress; supplied historical39 originals audited; all correction deltas null",
+  "phase": "Source2721/e2f/Bb6f accepted73+6; specific owner publication approval verified; release handoff BLOCKED; historical39 audit complete, current raw movements/holds incomplete; all correction deltas null",
   "production_changed": false,
-  "deployment": "Historical conditional publication approval applies to SourceA371f only; newA=e2f/B=b6f has no approval transfer; no shared/app/lease/merge/publish or activation",
+  "deployment": "Specific owner approval for merge/default-OFF publication2721 verified from original user message; awaiting explicit2563 handoff and original live release gates; no Source/app/lease/merge/publish or activation performed",
   "correction": "preview only; no production backfill or provider stock push",
   "new_flags_default": "OFF",
   "verification": {
@@ -71,7 +71,7 @@
       },
       "classification": "Historical0e42/455f/924db failure: December2026 fixture assumptions on January2027. Upstream#2704 fixes the fixture clock and was integrated from6c357499; the latest merged-source gate is checked separately. No local financial-policy change."
     },
-    "exact_latest_head": "SourceA=e2f3a4327c7e1b946d2ba62e860f427bb6fd03b0/treecd4143025337f2d030f87d893b5062aedb9a9070 full71+6; B=b6f5f03d291e5945dddb14af48368bc269448a41 exact-head CI in progress; M unknown",
+    "exact_latest_head": "SourceA=e2f3a4327c7e1b946d2ba62e860f427bb6fd03b0/treecd4143025337f2d030f87d893b5062aedb9a9070 full71+6; B=b6f5f03d291e5945dddb14af48368bc269448a41/tree04bf9325e5c17bb4d7dbc5233b3c09e9d19dc650 full73+6;0fail/0pending; M unknown",
     "active_commitment_followup": {
       "source": "371f294b68dbf63eff07c932a72982c94a41eb34",
       "tree": "a714eda609071e67a2e5058185cb1d1dee494c19",
@@ -178,14 +178,14 @@
     "Fresh historical original hold/issue/custody identities and population closure; independent approval and tested exact correction rows before any balance change",
     "Future activation, live SLOs, checkout/component mappings, ERP cutoff and posting remain independently unapproved"
   ],
-  "next_safe_action": "Finish original exact-B Linux/Node20/24 clean-clone/package/full checks; retain Windows0777 rejection. Prepare approval packet only; no publication, activation or balance changes. Fresh raw movement/item/custody/return origins and membership closure remain required for correction approval; fixed13 and broad2542 remain independent by evidence.",
+  "next_safe_action": "Await explicit coordinated handoff for2721 after2708/2711 and previous-publisher closeout. Then read original/app production_release_guard.py status before any app mutation/rehearsal; require inactive, fresh origin/HEAD/branch/clean/work state, original v5 rehearsal/prepare/prepublish. No approval question repetition, no foreign lease change. Complete source-specific fresh13 origins after verified authorized deployment; no balances, movement flags, correction, ERP posting or T without later approval.",
   "source_candidate_branch": "codex/inventory-2703-on-891e-20270101",
   "code_candidate": {
     "sha": "e2f3a4327c7e1b946d2ba62e860f427bb6fd03b0",
     "tree": "cd4143025337f2d030f87d893b5062aedb9a9070",
     "base": "891e2c579bbd1742b97c791d422524b0824c9ffa",
     "pr": 2721,
-    "status": "Source A full acceptance; new intent-only B original acceptance in progress; no deployment",
+    "status": "COMPLETE original SourceA and B CI; Draft2721 for review; no deployment or activation",
     "B": "b6f5f03d291e5945dddb14af48368bc269448a41",
     "B_tree": "04bf9325e5c17bb4d7dbc5233b3c09e9d19dc650"
   },
@@ -549,7 +549,8 @@
       "terminal_prompt_cwd_shell_or_project_role_proven": false,
       "input_or_commands": false,
       "retry_or_fallback": false
-    }
+    },
+    "historical_pre_recovery_record": true
   },
   "salla_identity_enumeration": {
     "capture_span_utc": [
@@ -724,8 +725,8 @@
     "basis": "Mezan inventory read release field; not original publisher verify3/M attestation and not source371f publication"
   },
   "current_remaining_gates": [
-    "Current2721 remains development/test only; future production release needs fresh origin and explicit2563 handoff after2708/2711; no foreign lease touched",
-    "Reviewed integration sourceA and new intent-onlyB with required original CI/package/ReleaseGuard and officialM/verify3/inactive evidence",
+    "Explicit release handoff2721 in2563 after2708/2711 and previous publisher closeout; Code remains unclaimed and live guard state unknown",
+    "After handoff only: live original inactive guard and fresh approved A/B/J eligibility, tree-equivalent mergeM, original v5 rehearsal/prepare/prepublish, newer success + verify3 + inactive and independent officialM",
     "Fresh raw order items/options/frozen components/holds/issues/custody/returns and complete48h+older-open+active-hold membership",
     "Explicit branch/unit/shared-pool mapping and authoritative costs; supplier receiving DTO remains unavailable",
     "Owner approval of concrete corrections, movement flags, cutoffT and ERPposting independently; all execution deltas null"
@@ -739,7 +740,7 @@
     "superseded_unmerged_PR": 2709,
     "B": "b6f5f03d291e5945dddb14af48368bc269448a41",
     "M": null,
-    "hosted_acceptance": "Source A complete71pass/6conditionalSkip/0fail/0pending; original B gates in progress",
+    "hosted_acceptance": "COMPLETE SourceA71PASS/6conditionalSKIP; B73PASS/6conditionalSKIP; both0fail/0pending; no deployment",
     "artifact_review": {
       "A": "e2f3a4327c7e1b946d2ba62e860f427bb6fd03b0",
       "base": "891e2c579bbd1742b97c791d422524b0824c9ffa",
@@ -863,7 +864,7 @@
       "intent_sha256": "965cfbff802cd83414f60e7d1c3a5fc682fc0296b1aa5cc8a893bacc955e9d9e",
       "RG": "rg5-e2d8a9cf866b05ec4bee54b1edffdc102eaf7a66b660c5a94e6f5913e5a4c16b",
       "static_independent_review": "PASS; exact original bytes and intent-only parent relation; original Git verifier1816/376",
-      "original_linux_hosted_gates": "in progress; no acceptance inherited from A",
+      "original_linux_hosted_gates": "COMPLETE original exact-B acceptance:73PASS/6conditionalSKIP/0fail/0pending; Linux/Node20/24/package reviewed",
       "readiness_run_id": 53213300503,
       "production_changed": false,
       "M": null,
@@ -925,6 +926,377 @@
         "run_id": 53213300505,
         "production_changed": false,
         "subtests_from_original_job_log": 22
+      },
+      "original_readiness_review": {
+        "schema_version": "B-readiness-original-evidence-review-v1",
+        "reviewed_at": "2027-01-01T23:19:16.320510+00:00",
+        "verdict": "PASS_WITHIN_ORIGINAL_CI_READINESS_AND_ARTIFACT_SCOPE",
+        "run": {
+          "id": 53213300503,
+          "attempt": 1,
+          "head_sha": "b6f5f03d291e5945dddb14af48368bc269448a41",
+          "status": "completed",
+          "conclusion": "success",
+          "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53213300503"
+        },
+        "identity": {
+          "B": "b6f5f03d291e5945dddb14af48368bc269448a41",
+          "A": "e2f3a4327c7e1b946d2ba62e860f427bb6fd03b0",
+          "base": "891e2c579bbd1742b97c791d422524b0824c9ffa",
+          "RG": "rg5-e2d8a9cf866b05ec4bee54b1edffdc102eaf7a66b660c5a94e6f5913e5a4c16b",
+          "intent_sha256": "965cfbff802cd83414f60e7d1c3a5fc682fc0296b1aa5cc8a893bacc955e9d9e",
+          "intent_bytes": 1834722
+        },
+        "original_jobs": [
+          {
+            "job_id": 164786912078,
+            "name": "Frontend build",
+            "conclusion": "success",
+            "log_sha256": "59b7d086810abc3954452d0ac24fa71259d842298510d0bb162c8746dddac57d",
+            "original_linux_full_loader_steps": []
+          },
+          {
+            "job_id": 164789404149,
+            "name": "Emergent Host Node 20.20.2 clean-clone adapter rehearsal",
+            "conclusion": "success",
+            "log_sha256": "ae6a17a322619eb123bb249465768b7e7839b56f76295fde201f4235fbdbc6e0",
+            "original_linux_full_loader_steps": [
+              {
+                "name": "Create a clean tracked-source clone",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 7
+              },
+              {
+                "name": "Prove generated release inputs are absent",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 8
+              },
+              {
+                "name": "Emulate a Cloud Build checkout without Git metadata",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 11
+              },
+              {
+                "name": "Verify artifact, proof, identity, and package boundaries",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 13
+              },
+              {
+                "name": "Prove the governed runtime returns build metadata as JSON",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 14
+              }
+            ]
+          },
+          {
+            "job_id": 164789404154,
+            "name": "Emergent Host Node 24.19.0 clean-clone adapter rehearsal",
+            "conclusion": "success",
+            "log_sha256": "0f64ad920bc4bef7691b10d890b3ffee52eeea5200cb15ae68f354ff7430e634",
+            "original_linux_full_loader_steps": [
+              {
+                "name": "Create a clean tracked-source clone",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 7
+              },
+              {
+                "name": "Prove generated release inputs are absent",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 8
+              },
+              {
+                "name": "Emulate a Cloud Build checkout without Git metadata",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 11
+              },
+              {
+                "name": "Verify artifact, proof, identity, and package boundaries",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 13
+              },
+              {
+                "name": "Prove the governed runtime returns build metadata as JSON",
+                "status": "completed",
+                "conclusion": "success",
+                "number": 14
+              }
+            ]
+          }
+        ],
+        "artifacts": [
+          {
+            "id": 18431960043,
+            "name": "release-v5-generated-outputs-host-20.20.2",
+            "digest": "sha256:6e5d1c16d62ac0bdb55bb6035397ab4f57c50f33eee77dd383063726d0d821b8",
+            "bytes": 4167339,
+            "head_sha": "b6f5f03d291e5945dddb14af48368bc269448a41",
+            "run_id": 53213300503
+          },
+          {
+            "id": 18431800562,
+            "name": "release-v5-generated-outputs-host-24.19.0",
+            "digest": "sha256:a28a30859bd0bd79373e74b3a2bf8144e2047f8e83fbadf542ce379177cf1346",
+            "bytes": 4167746,
+            "head_sha": "b6f5f03d291e5945dddb14af48368bc269448a41",
+            "run_id": 53213300503
+          },
+          {
+            "id": 18431296995,
+            "name": "release-v5-clean-clone-evidence-host-24.19.0",
+            "digest": "sha256:18bd08a155c71e7c2916e7c339ffd7fe972588baea89f40c4c9f51fd6a6c36f6",
+            "bytes": 66532,
+            "head_sha": "b6f5f03d291e5945dddb14af48368bc269448a41",
+            "run_id": 53213300503
+          },
+          {
+            "id": 18429939282,
+            "name": "release-v5-clean-clone-evidence-host-20.20.2",
+            "digest": "sha256:8afb84de32a8297643fa70d312f52d0d1f4caf4a1c4b3b0b88a6e92d26f067fb",
+            "bytes": 66533,
+            "head_sha": "b6f5f03d291e5945dddb14af48368bc269448a41",
+            "run_id": 53213300503
+          }
+        ],
+        "proof": {
+          "all_four_github_artifact_zip_digests_verified": true,
+          "both_inner_tar_sha256_files_verified": true,
+          "generated_file_content_and_modes_equal_across_hosts": 403,
+          "frontend_generated_file_pins_verified_per_host": 399,
+          "both_reproducibility_passes_match": true,
+          "identity_bytes_equal_intent_runtime_identity": true,
+          "prepared_intent_bytes_match_both_hosts": true,
+          "original_linux_full_loader_acceptances": 2,
+          "original_linux_package_boundary_and_runtime_json_route_steps_succeeded": true,
+          "windows_0777_filesystem_validation_accepted": false,
+          "local_original_linux_loader_executed": false,
+          "linux_loader_basis": "original jobs164789404149/164789404154 load_release_intent/verify_release_intent_git then read_release_identity and package/runtime assertions succeeded on Linux; expectedB bound by original run checkout/head and clonedB evidence"
+        },
+        "limits": {
+          "CI_readiness_is_not_production_deployment": true,
+          "no_new_DeploymentSucceeded_or_production_verify_claim": true,
+          "Emergent_CloudBuild_actual_handoff_not_observed_here": true,
+          "shared_app_or_lease_actions": false,
+          "flags_or_grants_changed": false,
+          "CI_runs_started_or_retried": 0,
+          "Core_or_Native_tests_repeated": 0,
+          "Git_intent_ancestry_review_repeated": false,
+          "source_A71pass6conditional_skip_is_input_context_not_retested_here": true
+        },
+        "material_findings": []
+      },
+      "readiness_evidence_manifest_sha256": "e0daec06363754d2959834530e40e20cca8b5c49f0ad724455fcd1a68c709676",
+      "root_manifest_files_verified": 34,
+      "final_root_verification": {
+        "verified_at": "2027-01-01T23:25:06.050882+00:00",
+        "A": "e2f3a4327c7e1b946d2ba62e860f427bb6fd03b0",
+        "B": "b6f5f03d291e5945dddb14af48368bc269448a41",
+        "B_tree": "04bf9325e5c17bb4d7dbc5233b3c09e9d19dc650",
+        "fresh_origin_J": "891e2c579bbd1742b97c791d422524b0824c9ffa",
+        "branch": "codex/inventory-2703-on-891e-20270101",
+        "tracked_and_untracked_clean": true,
+        "PR": 2721,
+        "draft": true,
+        "CI": {
+          "skipping": 6,
+          "pass": 73
+        },
+        "failed": 0,
+        "pending": 0,
+        "checks_sha256": "cd61a470e311c5aeeddfaa8cf80b04addc4103764a47ee9e6aef66fe44cc2440",
+        "only_intent_changed_and_original_bytes_equal": true,
+        "Windows_full_filesystem_validator_accepted": false,
+        "production_changed": false,
+        "M": null,
+        "shared_app_lease_or_flags_changed": false,
+        "deployment_approval_transferred": false
+      },
+      "conditional_skip_names": [
+        "Emergent manual redeploy required",
+        "Publication backend and existing write guards",
+        "Publication frontend and existing media flow",
+        "Backend settings and zero-write regressions",
+        "Frontend Snapchat settings tests and build",
+        "reviewed-candidate"
+      ],
+      "broad_review": {
+        "tested_B": "b6f5f03d291e5945dddb14af48368bc269448a41",
+        "summary_sha256": "bce16b2df9677c28b5d25e7464af2ce68201b2b814cdca77d2f1a0fd54c2a562",
+        "original_API_log_and_archive_provenance_verified": true,
+        "XML_counters": [
+          {
+            "scope": "eligibility",
+            "member": "eligibility-backend.xml",
+            "testcase_elements": 7893,
+            "declared_suite_tests": 7990,
+            "suite_excess_consistent_with_logged_subtests": 97,
+            "skipped": 0,
+            "failures": 0,
+            "errors": 0
+          },
+          {
+            "scope": "operational",
+            "member": "operational-backend.xml",
+            "testcase_elements": 9840,
+            "declared_suite_tests": 10013,
+            "suite_excess_consistent_with_logged_subtests": 173,
+            "skipped": 0,
+            "failures": 0,
+            "errors": 0
+          },
+          {
+            "scope": "operational",
+            "member": "operational-demand-read.xml",
+            "testcase_elements": 115,
+            "declared_suite_tests": 115,
+            "suite_excess_consistent_with_logged_subtests": 0,
+            "skipped": 0,
+            "failures": 0,
+            "errors": 0
+          },
+          {
+            "scope": "g47",
+            "member": "salla-products-projection.xml",
+            "testcase_elements": 316,
+            "declared_suite_tests": 414,
+            "suite_excess_consistent_with_logged_subtests": 98,
+            "skipped": 0,
+            "failures": 0,
+            "errors": 0
+          },
+          {
+            "scope": "g47",
+            "member": "g47-backend.xml",
+            "testcase_elements": 495,
+            "declared_suite_tests": 622,
+            "suite_excess_consistent_with_logged_subtests": 127,
+            "skipped": 0,
+            "failures": 0,
+            "errors": 0
+          },
+          {
+            "scope": "g47",
+            "member": "native-inventory.xml",
+            "testcase_elements": 68,
+            "declared_suite_tests": 68,
+            "suite_excess_consistent_with_logged_subtests": 0,
+            "skipped": 0,
+            "failures": 0,
+            "errors": 0
+          },
+          {
+            "scope": "g47",
+            "member": "supplier-bundle.xml",
+            "testcase_elements": 120,
+            "declared_suite_tests": 120,
+            "suite_excess_consistent_with_logged_subtests": 0,
+            "skipped": 0,
+            "failures": 0,
+            "errors": 0
+          },
+          {
+            "scope": "g47",
+            "member": "g47-order-cost.xml",
+            "testcase_elements": 436,
+            "declared_suite_tests": 436,
+            "suite_excess_consistent_with_logged_subtests": 0,
+            "skipped": 0,
+            "failures": 0,
+            "errors": 0
+          }
+        ],
+        "original_workflow_coverage_checks": {
+          "eligibility_required_modules": 314,
+          "operational_main_literal_module_minimums": 69,
+          "demand_read_literal_module_minimums": 7,
+          "G47_required_module_counts": {
+            "salla-products-projection.xml": 6,
+            "supplier-bundle.xml": 2,
+            "native-inventory.xml": 5,
+            "g47-backend.xml": 27,
+            "g47-order-cost.xml": 27
+          },
+          "no_missing_required_modules_or_literal_module_minimums": true,
+          "G47_named_recovery_canary_and_sparse_creation_cases_verified": true
+        },
+        "job_evidence": [
+          {
+            "scope": "eligibility",
+            "run_id": 53213300637,
+            "job_id": 164786912857,
+            "head": "b6f5f03d291e5945dddb14af48368bc269448a41",
+            "log_sha256": "15d1dd5010b1b6ed0319a9363d081931ffd23641dbb5e9f5c5114d5beb90e548",
+            "artifacts": [
+              {
+                "id": 18431516813,
+                "name": "eligibility-backend-b6f5f03d291e5945dddb14af48368bc269448a41",
+                "zip_sha256": "62cfed0266459a28b20d393aad3185e35c06a3d0bf99be883db8fa66f4f585af"
+              }
+            ]
+          },
+          {
+            "scope": "operational",
+            "run_id": 53213300438,
+            "job_id": 164786911417,
+            "head": "b6f5f03d291e5945dddb14af48368bc269448a41",
+            "log_sha256": "582389847d97cf0734bd257535164933be975c23abb3456d639562db5c6a0ef6",
+            "artifacts": [
+              {
+                "id": 18431478084,
+                "name": "operational-backend-results",
+                "zip_sha256": "e11f08e10f439cce9246eb65d87f465d789ff70e6259da594c13ae8bb3d9fb3a"
+              }
+            ]
+          },
+          {
+            "scope": "g47",
+            "run_id": 53213300745,
+            "job_id": 164786913647,
+            "head": "b6f5f03d291e5945dddb14af48368bc269448a41",
+            "log_sha256": "d84334fcdc6ff88bbb7832aaf234969e09c2c4871632c92c2bea0eb070b6a8f1",
+            "artifacts": [
+              {
+                "id": 18431222860,
+                "name": "salla-products-projection-b6f5f03d291e5945dddb14af48368bc269448a41",
+                "zip_sha256": "e121b26cea99b8eec4fbefa9f33307815238c6861792ae0a973ba827fcbc273f"
+              },
+              {
+                "id": 18430874894,
+                "name": "supplier-bundle-b6f5f03d291e5945dddb14af48368bc269448a41",
+                "zip_sha256": "846531b2c736aa56f28501e380b5b4338eab2dec211cfd4f093b9eef3eac2f5d"
+              },
+              {
+                "id": 18432055942,
+                "name": "native-inventory-b6f5f03d291e5945dddb14af48368bc269448a41",
+                "zip_sha256": "a316d5d37c631160dd663673bf725ad67558a4263865970a77e877dee4f4ba8d"
+              },
+              {
+                "id": 18431258644,
+                "name": "g47-backend-b6f5f03d291e5945dddb14af48368bc269448a41",
+                "zip_sha256": "3da4178aeda801c098ee6eae86ed030e542dc54896b8383b97ace6b8a4f06149"
+              },
+              {
+                "id": 18430724306,
+                "name": "g47-order-cost-b6f5f03d291e5945dddb14af48368bc269448a41",
+                "zip_sha256": "b826a86a63527ea1cab83ea18ec3f30ac9a050bbbfe1dcf4359caef64952afd3"
+              }
+            ]
+          }
+        ],
+        "shipping_log_only": {
+          "passed": 16,
+          "subtests": 18
+        },
+        "no_sum_of_overlapping_suites": true,
+        "root_preserved_log_and_archive_hashes_verified": true
       }
     },
     "source_broad_original_xml_review": {
@@ -1053,6 +1425,73 @@
     "public_plan_file_sha256": "d4132584ca2177a3eaaa0aba24150212a0305ac0032c7b38ed4b128711b8b2ca",
     "version_note": "Pins previous reviewed plan bytes; later explanatory appendices do not change this packet provenance",
     "executable_commands": false,
+    "approved_delta": null,
+    "execution_authorized": false
+  },
+  "deployment_approval_2721": {
+    "source_thread": "01a2b2cc-95e5-7fd0-98bf-fadff72c64fa",
+    "source_turn": "01a2d395-dba1-7640-924b-23c95d05aaeb",
+    "source_user_message": "01a2d395-dc7a-79f0-969b-49624557faa4",
+    "source_role": "userMessage",
+    "text": "أعتمد دمج ونشر مرشح ميزان #2721 بعد بوابات النشر الأصلية وفي نافذة منسقة. استكمل بعدها مطابقة الأصناف الـ13 واعرض الدفعة ووقت القطع للاعتماد، مع إبقاء الترحيل الفعلي متوقفًا حتى موافقتي النهائية.",
+    "A": "e2f3a4327c7e1b946d2ba62e860f427bb6fd03b0",
+    "B": "b6f5f03d291e5945dddb14af48368bc269448a41",
+    "B_tree": "04bf9325e5c17bb4d7dbc5233b3c09e9d19dc650",
+    "J": "891e2c579bbd1742b97c791d422524b0824c9ffa",
+    "verified_original_user_message": true,
+    "merge_publish_conditionally_authorized": true,
+    "correction_or_engine_or_ERP_or_T_authorized": false,
+    "original_verified_at": "2027-01-01 23:34:01 UTC",
+    "report": "DEPLOYMENT-APPROVAL-2721-20270101.md",
+    "approval_file_sha256": "cb93e653642926b0406f860fb40ea42f89510367c7f61826402b3558d4eabdad",
+    "release_handoff_requested": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8293669781",
+    "release_handoff_accepted": false,
+    "publisher_previous_closeout_proven": false,
+    "current_live_app_guard_status": null,
+    "Code_taken_or_changed": false,
+    "merge_or_publish_attempted": false,
+    "M": null,
+    "correction_or_activation_or_T_approved": false,
+    "latest_release_coordination_checked_at": "2027-01-01T23:41:00Z",
+    "last_coordination_comment": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8293737079",
+    "explicit_handoff_still_absent": true
+  },
+  "current_official_UI_movement_projection": {
+    "report": "OFFICIAL-UI-READ-20270101.md",
+    "source": "native Chrome extension, existing Mezan ungrouped tab, current visible inventory movement UI",
+    "captured_at": "2027-01-01T23:31:06.926Z",
+    "detail_captured_at": "2027-01-01T23:31:34.060Z",
+    "role": "Unknown",
+    "movement_rows": 24,
+    "distinct_SKUs": 21,
+    "old13_SKU_source_entry_pair_matches": 13,
+    "current_receipt_ids_exposed": 0,
+    "UI_filter_from_day": "2026-07-01",
+    "UI_filter_to_day": "2027-01-02",
+    "UI_timezone": "Asia/Riyadh",
+    "raw_source_version_or_current_holds_or_ledger_coverage_delivered": false,
+    "supplier_receiving_DTO_delivered": false,
+    "replaces_old13_originals": false,
+    "original_manifest_sha256": "23d79cab1137f6a19afed764db954c2064e425fd35722776065968ce3c43c0c1",
+    "root_verification": {
+      "result": "PASS provided-evidence hashes and explicit13 SKU/source-entry UI pair joins",
+      "original_manifest_sha256": "23d79cab1137f6a19afed764db954c2064e425fd35722776065968ce3c43c0c1",
+      "original_manifest_files_verified": 21,
+      "source_AX_sha256": "7e6f4dba66a510e71f56375a91499f78c5a6b40373659bb2df09d320029ea485",
+      "UI_row_blocks_including_header": 25,
+      "fixed13_exact_old_receipt_SKU_and_source_entry_bindings": 13,
+      "current_receipt_identity_proven": false,
+      "current_hold_identity_proven": false,
+      "role": "Unknown",
+      "raw_originals_or_Mongo_snapshot": false,
+      "scope_complete": false,
+      "approved_delta": null,
+      "execution_authorized": false,
+      "new_provider_calls": 0,
+      "production_changed": false
+    },
+    "root_verification_sha256": "11747bf788fd925e406ae4454b933632d5d446c64ec82b59c5816159c08dc192",
+    "direct_API_auth_or_flags_or_business_writes": false,
     "approved_delta": null,
     "execution_authorized": false
   }
