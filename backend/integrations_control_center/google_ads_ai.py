@@ -834,9 +834,11 @@ async def analyze_google_campaigns(
         if body.campaign_id and campaign_id != body.campaign_id:
             continue
         source = str(row.get("source") or "")
+        mode = _identity(row.get("budget_mode"))
+        mode = mode if mode in ("DAILY", "TOTAL") else None
         campaign = {"campaign_id": campaign_id, "name": _text(row.get("name"), 240),
                     "campaign_type": _identity(row.get("campaign_type")), "status": _identity(row.get("status")),
-                    "budget_native": _number(row.get("budget_native")), "budget_mode": _identity(row.get("budget_mode")) or "DAILY"}
+                    "budget_native": _number(row.get("budget_native")) if mode is not None else None, "budget_mode": mode}
         metrics = row.get("metrics") if isinstance(row.get("metrics"), dict) else {}
         if source != "google_ads_api":
             limitations.append(f"campaign_source_unverified:{campaign_id}")
@@ -858,7 +860,10 @@ async def analyze_google_campaigns(
         if campaign["status"] != "PAUSED":
             allowed.discard("RESUME_CAMPAIGN")
         ceiling_key = "max_total_budget_native" if campaign["budget_mode"] == "TOTAL" else "max_daily_budget_native"
-        ceiling = _number(limits.get(ceiling_key))
+        ceiling = _number(limits.get(ceiling_key)) if mode is not None else None
+        if mode is None:
+            limitations.append(f"campaign_budget_period_unverified:{campaign_id}")
+            allowed.difference_update({"CHANGE_BUDGET", "CHANGE_BIDDING", "RESUME_CAMPAIGN"})
         change = _number(limits.get("max_budget_change_percent"))
         if not ceiling or Decimal(ceiling) <= 0 or not campaign["budget_native"]:
             allowed.discard("CHANGE_BUDGET")

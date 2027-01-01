@@ -41,7 +41,15 @@ def digest(value):
 
 
 def public_proposal(row):
-    return {key: row.get(key) for key in PUBLIC_FIELDS if key in row}
+    result = {key: row.get(key) for key in PUBLIC_FIELDS if key in row}
+    if row.get("campaign_id"):
+        mode = _native_budget_mode(row.get("before_snapshot"))
+        result["native_budget_period_proof"] = {"mode": mode, "known": mode is not None, "source": "proposal_before_snapshot"}
+        if isinstance(row.get("before"), dict):
+            result["before"] = {**row["before"], "budget_mode": mode}
+            if mode is None:
+                result["before"]["budget_native"] = None
+    return result
 
 
 async def ensure_google_management_indexes(db):
@@ -131,12 +139,24 @@ async def account_client(db, user_id, account_id, *, client_factory=GoogleAdsCli
 
 def human_snapshot(snapshot):
     campaign, budget = snapshot.get("campaign") or {}, snapshot.get("campaign_budget") or {}
-    amount = budget.get("totalAmountMicros") if budget.get("period") == "CUSTOM_PERIOD" else budget.get("amountMicros")
+    mode = _native_budget_mode(snapshot)
+    amount = budget.get("totalAmountMicros") if mode == "TOTAL" else budget.get("amountMicros") if mode == "DAILY" else None
     return {"campaign_id": str(campaign.get("id") or ""), "name": campaign.get("name"), "campaign_type": "APP" if campaign.get("advertisingChannelType") == "MULTI_CHANNEL" else campaign.get("advertisingChannelType"),
-        "status": campaign.get("status"), "budget_native": str(Decimal(str(amount or "0")) / 1000000),
-        "budget_mode": "TOTAL" if budget.get("period") == "CUSTOM_PERIOD" else "DAILY",
+        "status": campaign.get("status"), "budget_native": str(Decimal(str(amount or "0")) / 1000000) if mode is not None else None,
+        "budget_mode": mode,
         "bidding": {"strategy": campaign.get("biddingStrategyType"), "maximize_conversions": campaign.get("maximizeConversions"), "maximize_conversion_value": campaign.get("maximizeConversionValue"), "target_cpa": campaign.get("targetCpa"), "target_roas": campaign.get("targetRoas")},
         "groups_count": len(snapshot.get("groups") or []), "ads_count": len(snapshot.get("ads") or [])}
+
+
+def _native_budget_mode(snapshot):
+    budget = snapshot.get("campaign_budget") if isinstance(snapshot, dict) else None
+    period = budget.get("period") if isinstance(budget, dict) else None
+    return "TOTAL" if period == "CUSTOM_PERIOD" else "DAILY" if period == "DAILY" else None
+
+
+def _require_native_budget_period(snapshot):
+    if _native_budget_mode(snapshot) is None:
+        raise problem("google_ads_budget_period_required", "نوع ميزانية الحملة الحالي غير مثبت؛ حدّث القراءة الأصلية قبل معاينة أو تنفيذ عملية تعتمد عليه.", 409)
 
 
 def immutable(row):
@@ -221,6 +241,8 @@ async def _preview_google_action(db, actor, body, *, client_factory=GoogleAdsCli
     if prior:
         if prior.get("input_digest") != request_hash:
             raise problem("google_ads_idempotency_conflict", "طلب الحفظ السابق مرتبط بإعدادات مختلفة؛ راجع الاقتراح الحالي.")
+        if prior.get("before_snapshot") and prior.get("financial_bound") is not None:
+            _require_native_budget_period(prior["before_snapshot"])
         return public_proposal(prior)
     client, epoch = await account_client(db, actor["user_id"], account_id, client_factory=client_factory)
     proposal_id = uuid.uuid4().hex
@@ -278,6 +300,8 @@ async def _preview_google_action(db, actor, body, *, client_factory=GoogleAdsCli
             budget = (payload.get("changes") or {}).get("budget_native", before["budget_native"])
             mode = (payload.get("changes") or {}).get("budget_mode", before["budget_mode"])
             delivery_actions = {"enable", "enable_group", "enable_ad", "set_budget", "set_bidding", "set_group_bidding", "add_group", "add_ad", "update_ad", "update_group_assets", "set_targeting", "set_conversion_goals", "set_keywords", "set_channels"}
+            if action in delivery_actions:
+                _require_native_budget_period(snapshot)
             if action in delivery_actions and budget is None:
                 raise problem("google_ads_budget_readback_required", "تعذر إثبات ميزانية الحملة التي ستؤثر فيها هذه العملية.", 409)
             financial = {"budget_native": budget, "budget_mode": mode, "average_daily_not_hard_cap": mode == "DAILY"} if action in delivery_actions else None
@@ -371,6 +395,8 @@ async def _execute_google_proposal(db, actor, proposal_id, confirmation_digest, 
         if not latest or latest["revision"] != row["draft_revision"]:
             raise problem("google_ads_draft_stale", "المسودة تغيرت منذ المعاينة.")
     bound = row.get("financial_bound") or {}
+    if row.get("before_snapshot") and row.get("financial_bound") is not None:
+        _require_native_budget_period(row["before_snapshot"])
     automation_gateway = None
     if automation:
         kind = (row.get("automation_source") or {}).get("kind")
@@ -411,6 +437,8 @@ async def _execute_google_proposal(db, actor, proposal_id, confirmation_digest, 
         fresh = None
         if row["before_digest"]:
             fresh = await client.campaign_snapshot(row["campaign_id"], children=True, **({"duplicate_controls": True} if row["action"] == "duplicate" else {}))
+            if row.get("financial_bound") is not None:
+                _require_native_budget_period(fresh)
             if digest(fresh) != row["before_digest"]:
                 raise problem("google_ads_provider_drift", "إعدادات جوجل تغيرت منذ المعاينة؛ راجع التغيير الجديد.")
         if row["action"] in {"create_campaign", "duplicate"} and (row.get("planned") or {}).get("shopping"):
