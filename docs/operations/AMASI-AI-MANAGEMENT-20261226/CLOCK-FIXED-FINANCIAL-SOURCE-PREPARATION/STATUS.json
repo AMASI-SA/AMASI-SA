@@ -1,5 +1,5 @@
 {
-  "state": "APPROVED_PUBLICATION_STARTED_WAIT_EXPLICIT_SUCCESS_THEN_ORIGINAL_VERIFY3",
+  "state": "NEW_EMERGENT_GREEN_FINISHED_M6C35_ORIGINAL_VERIFY3_RUNNING_UI_LITERAL_LABEL_DIFFERENCE_RETAINED",
   "recorded_utc": "2027-01-01T16:04:28.150706+00:00",
   "parent_checkpoint": "fd55b66f4bc7fb40b4c612bc293abb20c3292345",
   "fresh_GitHub_Main": "0e42e04bd29ebad2734d4fc8abedffa865045391",
@@ -912,7 +912,7 @@
     "original_postpublish_verified": false,
     "authorization_comment": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8285744153",
     "merge_comment": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8285783265",
-    "next_safe_action": "Await newer explicit Deployment Succeeded, then original verify once internally3 under persistent runner; no irreversible writes before both proofs.",
+    "next_safe_action": "Finish same original verify; retain actual UI wording, no success/three probes/inactive claim before original exit. No financial/provider/advertising writes or next release handoff.",
     "original_app_build": {
       "command": "cd frontend && yarn build",
       "started_at": "2027-01-01T16:48:46.162033+00:00",
@@ -942,7 +942,24 @@
       "visible_started": "Jan 1, 07:55 PM",
       "observed_stage": "Preparing Environment",
       "baseline_publish": "100th / 2826a2f",
-      "explicit_success_observed": false
+      "explicit_success_observed": false,
+      "visible_finished": {
+        "label": "Deployment finished",
+        "color": "green",
+        "at_display": "Jan 1, 08:08 PM",
+        "deployment_id": "25d755f2-e6f4-5e01-a4d5-eb2c4b100635",
+        "published_version": "aeded50",
+        "previous": "2826a2f",
+        "literal_Deployment_Succeeded_observed": false
+      }
+    },
+    "original_verify": {
+      "state": "running",
+      "launched_at": "2027-01-01T17:16:14.463038+00:00",
+      "runner_pid": 60186,
+      "one_original_invocation_internal_checks": 3,
+      "no_external_kill_timeout": true,
+      "exact_command": "python -B scripts/production_release_guard.py verify --url https://mezansalla.com"
     }
   }
 }
