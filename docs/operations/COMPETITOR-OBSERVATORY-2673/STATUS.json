@@ -7,7 +7,7 @@
   "source_base_sha": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
   "status_branch": "codex/competitor-observatory-2673-ops",
   "status_branch_base_sha": "6b69ea5eaf2af9edce30b305a2a18424ebdaf1c7",
-  "observed_at_utc": "2026-12-31T19:20:17Z",
+  "observed_at_utc": "2027-01-01T12:57:44.840932+00:00",
   "activation_checkpoint_update": {
     "configuration_epoch": 2,
     "equivalent_native_binding_active": true,
@@ -49,7 +49,7 @@
   },
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2694",
   "draft": false,
-  "state": "twelve_new_private_stores_registered_and_epoch4_active_source2702_release_and_full_live_acceptance_pending",
+  "state": "epoch4_monitoring_active_night_slot19of21_accepted_cutover_duplication_characterized_source2702_release_role_pending",
   "development_acceptance": {
     "reviewed_source_sha": "42cfebf7b83fbd47bb13cdd8ba64b9ebc3c72fc2",
     "original_delivery_sha": "bc299d8440cfa8abf76c985117eae89cd262942d",
@@ -170,10 +170,11 @@
     "latest_shared_production_reference": "0e42e04bd29ebad2734d4fc8abedffa865045391; mergedQoyod2701. Publication/lease role remains with its owner; no Root live-state or guard claim."
   },
   "remaining": [
-    "Complete original governed CI for cleanea3 and supervisor review of destination write constraints; refresh latest Main and obtain explicit financial handoff before any release path.",
-    "After an approved and fully verified new server release, register the eighth list through the original native owner workflow without expanding its existing policy or worker grant.",
-    "Let the permanent worker claim each due slot once; preserve first-period quarantines and avoid manual compensation, replay or fabricated historical captures.",
-    "Verify a genuine complete eight-list scheduled round, bounded historical proof in UI, images, independent ranks and final report downloads; return the verified page."
+    "Source2702/ea3 original CI and candidate review complete; actual role allocation, fresh native gates, stable origin and candidate validity required before A/B adoption.",
+    "Night scheduled slot2026-12-31T20:00Z:19of21 complete accepted; one incomplete quarantine and one collection failure remain. Do not retry manually or count late duplicate captures as independent scheduled periods.",
+    "Current15:00Riyadh scheduled slot2027-01-01T12:00Z still processing; preserve outcomes. Independently audit each accepted list's images, ranks, history and reports before declaring full live acceptance.",
+    "Policy cutover duplication reproduced on isolated actual Mongo; no live correction, history rewrite or new policy switch. Any further transition must satisfy supervisor no-due-slot and idle-work conditions plus native identity/capability validation.",
+    "Custom storefront generic compatibility still requires separate implementation/tests; original remaining category registration follows reviewed server fix."
   ],
   "merge": {
     "performed": true,
@@ -205,7 +206,7 @@
   },
   "production_changed": true,
   "continuity_ledger": "Issue1006 is at platform comment limit; current task issue2673, Draft2683 and this separate unmerged Ops status branch hold continuation. Ops commits must not be merged into source A2 or after B.",
-  "next_safe_action": "Keep native v4 monitoring and all four existing monitors running. Observe genuine scheduled collections and preserve each incomplete/quarantined outcome; registration is not full live acceptance. Continue separately with current source2702 review, actual release-role allocation, fresh original operational gates and stable base before any A/B adoption or shared release work. Implement custom storefront compatibility in a separate reviewed path; no repeated grant/launch/save for the12 completed registrations.",
+  "next_safe_action": "Preserve epoch4 and current scheduled work. Continue isolated generic custom-storefront compatibility and independent per-list live acceptance. Current source2702 and all CI remain frozen; no shared App/rehearsal/A/B/lease/merge/publish before explicit allocation and original gates. Never merge diagnostic or Ops branches into a release source.",
   "previous_status_checkpoint_sha": "1ca83a97a219140e276e0a5a367c000619b1d6a2",
   "historical_frozen_B_sha": "0954a2e528eeb1d8e8fb09436219162bbad9ca7e",
   "intent_commit_B": "094d15a5acd10cc5f7c46eba69de98cec9ac1f2b",
@@ -1938,5 +1939,80 @@
     "source2702_changed": false,
     "App_lease_merge_publication_changed": false,
     "canonical_continuation": "This current Ops checkpoint and latest issue comments supersede older private note headers which may still describe epoch3 or pending seven-store staging."
+  },
+  "latest_scheduled_collection_readback": {
+    "observed_at_utc": "2027-01-01T12:45:40Z",
+    "source": "Native owner GET /api/competitor-observatory/runs and /sources plus visible report",
+    "registered_lists": 21,
+    "registered_distinct_stores": 15,
+    "enabled_lists": 21,
+    "night_slot_utc": "2026-12-31T20:00:00+00:00",
+    "night_slot_unique_sources": 21,
+    "night_slot_complete_sort_verified_succeeded": 19,
+    "night_slot_quarantined": 1,
+    "night_slot_failed": 1,
+    "night_slot_rejected_codes": [
+      "remote_capture_incomplete",
+      "collection_failed"
+    ],
+    "new12_lists_with_complete_night_capture": 11,
+    "current_slot_utc": "2027-01-01T12:00:00+00:00",
+    "current_slot_status_at_observation": {
+      "succeeded": 6,
+      "queued": 14,
+      "running": 1
+    },
+    "report_mixed_latest_success_rows": 19047,
+    "report_rank_risers": 432,
+    "report_internal_alerts": 28,
+    "report_rows_not_single_round_total": true,
+    "full_live_acceptance_claim": false,
+    "manual_requeue_backfill_import": false
+  },
+  "policy_cutover_diagnostic": {
+    "branch": "codex/competitor-observatory-2673-policy-cutover",
+    "head": "2c62601d88315a534f1a694057d6dc4b0bad843b",
+    "base": "0e42e04bd29ebad2734d4fc8abedffa865045391",
+    "paths": 2,
+    "runtime_changes": false,
+    "never_merge_or_deploy_diagnostic": true,
+    "live_previous_day_afternoon_runs": 37,
+    "live_previous_day_afternoon_unique_sources": 21,
+    "live_repeated_source_slot_groups": 9,
+    "live_seven_groups_three_runs_each": true,
+    "live_two_groups_two_runs_each": true,
+    "existing_duplicate_scheduling_reproduced": true,
+    "old_and_new_no_due_slot_transition_verified_at_synthetic_instants": true,
+    "two_concurrent_next_slot_ticks_one_run": true,
+    "source_definition_accepted_history_and_old_run_unchanged": true,
+    "corrected_local_cases_passed": 15,
+    "corrected_local_fail_error_skip": 0,
+    "initial_fixture_assertion_failure_preserved": "13PASS/2FAIL: private epoch was asserted on sanitized DTO; corrected to read persisted private run without runtime change.",
+    "final_standalone_cases_passed": 3,
+    "final_standalone_XML_sha256": "ea3d3c70e726a4c044d8057a022a3e0c4f174cdd2fccf3ba2964ef33a3712d73",
+    "governed_Linux_CI": false,
+    "environment": "Windows Python3.13/Mongo8.0.12, secondary",
+    "owned_Mongo_stopped": true,
+    "live_records_rewritten": false,
+    "policy_schedule_worker_or_credentials_changed": false,
+    "issue_record": "https://github.com/AMASI-SA/AMASI-SA/issues/2673#issuecomment-8281375742"
+  },
+  "latest_worker_readback": {
+    "observed_at_utc": "2027-01-01T12:56:25.860373+00:00",
+    "preview_running": true,
+    "preview_restart_count": 4,
+    "preview_current_OOM": false,
+    "preview_last_started_at": "2027-01-01T09:38:27.376027287Z",
+    "preview_log_error_counts": {
+      "worker_http_rejected": 2,
+      "worker_transport_unavailable": 2
+    },
+    "preview_restart_full_root_cause_unproven": true,
+    "collection_running": true,
+    "collection_restart_count": 0,
+    "collection_OOM": false,
+    "four_existing_monitors_active": true,
+    "four_existing_monitors_same_original_PIDs": true,
+    "no_restart_stop_remove_or_new_launch_performed": true
   }
 }
