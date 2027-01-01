@@ -1,5 +1,5 @@
 {
-  "state": "SOURCE_A_PUSHED_DRAFT_PR_ORIGINAL_CI_PENDING",
+  "state": "INTENT_ONLY_B_PUSHED_FIRST_B_CI_RUNNING",
   "patch": {
     "bytes": 10043,
     "sha256": "88752d3b12f9422ceef39a01eae01a23722339d05ccbd248e6fb8d44ad14feba",
@@ -41,7 +41,7 @@
     "branch": "codex/charge-payload-cpu-m6c35-20270101-1955",
     "draft_pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2712",
     "original_ci_attempt": 1,
-    "ci_status": "pending",
+    "ci_status": "All11 original Source workflows succeeded, attempt1",
     "base_records": 7821,
     "new_records": 7822,
     "outside_scope_exact_records": 7819,
@@ -52,7 +52,7 @@
     ],
     "AMASI_CI_selection": "Two additive lines select the new test in pull_request.paths and original pytest argv.",
     "Snapchat_scope": "Dedicated suite not applicable; workflow and scope profile unchanged.",
-    "B": null,
+    "B": "f1060b2dcc0947cca41ead710a1b18b02b888328",
     "release_approval": null,
     "production_changed": false
   },
@@ -101,5 +101,56 @@
     "worktree_and_PR_attach_attempted": true,
     "result": "thread attachment identity count exceeds 100",
     "remote_source_recoverable": true
+  },
+  "updated_at_UTC": "2027-01-01 20:36:18 UTC",
+  "intent_only_B": {
+    "at": "2027-01-01T20:34:47.766736+00:00",
+    "state": "INTENT_ONLY_B_COMMITTED_FIRST_B_CI_PENDING",
+    "source_A": "ceae8915100f0ae3b8621c7b359d7f7e037a9657",
+    "base_M": "6c357499c0e99d16861597bceba9cadc4fc84f08",
+    "B": "f1060b2dcc0947cca41ead710a1b18b02b888328",
+    "B_tree": "982ff6cc597714fceaec5a6c878e230d79bf1c33",
+    "branch": "codex/charge-payload-cpu-m6c35-20270101-1955",
+    "PR": 2712,
+    "candidate_artifact": 18421863286,
+    "candidate_json_sha256": "04e9de94ef85e60527c924347fb46aefe49110553e0373c341c9319e0b55881b",
+    "runtime_release_id": "rg5-f1d68b3efafbeceb45d715bc7027c88161c06a284b6737cc9e06ed5677749274",
+    "only_intent_after_A": true,
+    "source_CI_original_11_success": true,
+    "B_CI": "running: first attempt;12 workflows discovered, creator conditional skip explicit",
+    "App_native_rehearsal": false,
+    "owner_approval": null,
+    "lease_or_publish": false,
+    "Production_changed": false,
+    "pushed": true,
+    "push_finished_at": "2027-01-01T20:34:54.317916+00:00"
+  },
+  "original_Source_CI": {
+    "rollup": "SOURCE-A-ORIGINAL-CI.json",
+    "AMASI_groups": {
+      "main": 1487,
+      "fee": 33,
+      "native_inventory": 93,
+      "owner_navigation": 20,
+      "issue_fees": 139
+    },
+    "failure_error_skip": 0,
+    "new_encoding_cases_exact_once": 8,
+    "peer_review_sha256": "dae803fa6a045a5673972e4510e262362dc7aa0bed092127fc72445b955bd4ee"
+  },
+  "candidate_review": {
+    "artifact": 18421863286,
+    "zip_sha256": "789ad1b5ba3494bae999f64bfbc3c33f6ee264f1aac5fd4885b519296dae1e8e",
+    "json_sha256": "04e9de94ef85e60527c924347fb46aefe49110553e0373c341c9319e0b55881b",
+    "peer_data_Git_review_sha256": "71cdf6cc45e21b6ffadb80273090a57a5295613123c67662a9d8349617f572a7",
+    "records": {
+      "frontend": 1516,
+      "backend": 1803,
+      "control": 375
+    },
+    "Source_Readiness_original_Linux_loader_step": "success",
+    "local_Windows_filesystem_rejection": "frontend .env0666 preserved; no permission/gate change",
+    "local_data_reader_note": "Source ignored release_identity.json is not materialized; diagnostic is not a live result.",
+    "native_App_rehearsal": false
   }
 }
