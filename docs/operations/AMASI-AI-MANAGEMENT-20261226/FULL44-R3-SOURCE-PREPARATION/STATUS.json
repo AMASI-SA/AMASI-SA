@@ -1,9 +1,8 @@
 {
-  "updated_at_UTC": "2027-01-01 20:42:44 UTC",
-  "state": "SOURCE_A_ORIGINAL_CI_PENDING_STRICT_B_SCOPE_COMPATIBILITY_BLOCKER_CONFIRMED",
-  "source_A": "9212a0e9c63f588e42290fa0af8e73e878ad82a8",
-  "parent_M": "6c357499c0e99d16861597bceba9cadc4fc84f08",
-  "tree": "41166a86ddd1a479b66a70244e74d6256d7c3212",
+  "updated_at_UTC": "2027-01-01 21:01:58 UTC",
+  "state": "ACTUAL_SOURCE_A2_PUSHED_FIRST_ORIGINAL_CI_RUNNING",
+  "source_A": "0cf7136f7a95f94ed0a5f653cd5667a90c781e50",
+  "tree": "7a0788438eb0d23ad223bdba24e8d4bc2523c0ab",
   "branch": "codex/amasi-profit-campaign-integration-20270101-r3-m6c35",
   "draft_pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2713",
   "changed_paths": 44,
@@ -33,16 +32,17 @@
     "new_R3_test_hashes_pinned_in_both_workflow_maps": true,
     "AMI34_and_fee_Golden_native_guards_preserved": true,
     "original_attempt": 1,
-    "state": "First original Source CI:23success/2in_progress at20:41UTC; no final all25 acceptance."
+    "state": "First original A2 CI running;25 workflows discovered. A1 acceptance not transferred."
   },
   "local_evidence": {
-    "scope_passed": 250,
-    "R3_pure_mongomock_passed": 138,
+    "scope_passed": 283,
+    "new_real_synthetic_Git_cases": 33,
+    "exit_code": 0,
     "failures_errors_skipped": 0,
-    "python": "Windows 3.13.15",
-    "first_async_attempt": "Failed before collection: general Python missing pytest_asyncio. Preserved. Successful invocation used existing pinned profitability venv; no dependency install or change.",
-    "local_XML_classnames": "Empty; local receipts do not satisfy original CI module/classname identity contract.",
-    "historical617_transferred": false
+    "python": "Windows3.13.15",
+    "elapsed_seconds": 180.36,
+    "XML_classname_limit": "Local classname empty; original CI identities remain required.",
+    "prior_A1_results_transferred": false
   },
   "independent_reviews": {
     "runtime_sha256": "5ce726ae722ecb47172a2d117bc97d8c5de37d970fcc6e6c4b6bbfdcc52d40cd",
@@ -58,48 +58,72 @@
   "production_changed": false,
   "App_guard_financial_ad_worker_actions": false,
   "attachment_tool_limitation": "Both requested attaches rejected: thread attachment identity count exceeds100; Source and PR are persisted remotely.",
-  "next": "Collect original Source CI and exact dedicated XML/Golden/native evidence. Keep first failures. Re-pin latest origin before any release preparation; version-specific approval and original native gates still required.",
-  "original_AMASI": {
-    "run": 53194490891,
-    "job": 164727222809,
-    "result": "success",
-    "artifact": 18422444284,
-    "zip_sha256": "c1111a71682a2956e9d1ee5ec7aa20d6deb8790238e910c3b5d556b0b34afc05",
-    "files": 36,
-    "manifest_sha256": "6efbc42c31dcad1458d01e41dcd45825eef8d54991561dfa561b0aa7a5cbedf4",
-    "groups": {
-      "main": 1668,
-      "profit_campaign": 284,
-      "fee": 33,
-      "native_inventory": 93,
-      "owner_navigation": 20,
-      "issue_fees": 139,
-      "products": 55,
-      "price_matrix": 17,
-      "meta_hourly": 42
-    },
-    "failures_errors_skips": 0,
-    "new_R3_modules_cases": 102,
-    "selected_reviewed_identities": 325,
-    "matrix_observations": 17,
-    "current_alias": "Byte-identical observation16; not an eighteenth case",
-    "native20001_exact_once": true,
-    "marketing_reference_extension": "Frozen reference remains unchanged. Initial workflow verifies old668a91eb...f437 then applies the reviewed literal ee6f2501da3ca2346ed718431a0e341971de8cfc67083a3d82ab26651e26e7c9 override before source-hash loop.",
-    "peer_review_sha256": "f09cea166108cead947706bca041d00bb0c0203614ac007ab7b13bbff8679afd",
-    "limits": "These are original A9212 groups; no sum across overlapping cohorts, no provider/live acceptance or transfer to any later Source."
-  },
+  "next": "Collect first original A2 CI, preserve any failures and exact scope/AMASI/Golden/native evidence. Only then qualify its new candidate and intent-only B. No A1 artifact reuse. Re-pin origin before future release preparation.",
   "B_scope_blocker": {
-    "diagnosis_sha256": "3a50d06fd340a88e31df2b912348cfb8352fd58084611c898634e3af500add85",
-    "same_branch_B": "Full PR diff is45 paths; intent rejected by44-path validator.",
-    "new_branch_B": "Falls to legacy, which rejects42 Full44 paths.",
-    "Readiness": "Its independent valid A/B classifier does not resolve Snapchat scope.",
-    "prohibited_workarounds": [
-      "No base change to omit suites",
-      "No intent omission from full scope",
-      "No wildcard or borrowed profile grants",
-      "No ignored-output or lease proof"
-    ],
-    "next": "Prepare strict data/Git B classification proposal in existing shared scope surfaces. Preserve44 source literals and verify exact schema2/protocol5/branch, A/J/full-history and intent-only B plus exact checkout/merge tree before admitting intent. Root must review/apply, test, and create a new Source with fresh CI before freezing B.",
-    "proposal_state": "Inert private patch under preparation; not applied, not tested, no SourceA2 or B."
-  }
+    "state": "Strict compatibility fix implemented and locally tested in new Source A2; original A2/B CI still required.",
+    "source_literals": 44,
+    "B_envelope_paths": 45,
+    "same_exact_metadata": true,
+    "original_source_validator_still_rejects_intent": true,
+    "adapter_Git_only": true,
+    "no_guard_or_ignored_outputs": true,
+    "no_checkout_or_Readiness_change": true,
+    "no_legacy_or_other_profile_grant_change": true,
+    "real_Git_cases": 33,
+    "independent_review_sha256": "639558ac34c1fae9258a2fb10c0f408b3d148553051cb26b695769cc4db07158",
+    "proposal_manifest_sha256": "0947d8d777d6e4a62ec1f0d162d79dbe09b5283f1aedb1c77a207e6ddf67d6f6",
+    "proposal_Ops_all13_exact": true
+  },
+  "previous_A1": "9212a0e9c63f588e42290fa0af8e73e878ad82a8",
+  "parent_sha": "9212a0e9c63f588e42290fa0af8e73e878ad82a8",
+  "reviewed_base_M": "6c357499c0e99d16861597bceba9cadc4fc84f08",
+  "history_A1": {
+    "source_A1": "9212a0e9c63f588e42290fa0af8e73e878ad82a8",
+    "parent_M": "6c357499c0e99d16861597bceba9cadc4fc84f08",
+    "tree": "41166a86ddd1a479b66a70244e74d6256d7c3212",
+    "original_CI": {
+      "all25_success": true,
+      "attempt": 1,
+      "receipt": "SOURCE-A9212-ORIGINAL-CI.json"
+    },
+    "original_AMASI": {
+      "run": 53194490891,
+      "job": 164727222809,
+      "result": "success",
+      "artifact": 18422444284,
+      "zip_sha256": "c1111a71682a2956e9d1ee5ec7aa20d6deb8790238e910c3b5d556b0b34afc05",
+      "files": 36,
+      "manifest_sha256": "6efbc42c31dcad1458d01e41dcd45825eef8d54991561dfa561b0aa7a5cbedf4",
+      "groups": {
+        "main": 1668,
+        "profit_campaign": 284,
+        "fee": 33,
+        "native_inventory": 93,
+        "owner_navigation": 20,
+        "issue_fees": 139,
+        "products": 55,
+        "price_matrix": 17,
+        "meta_hourly": 42
+      },
+      "failures_errors_skips": 0,
+      "new_R3_modules_cases": 102,
+      "selected_reviewed_identities": 325,
+      "matrix_observations": 17,
+      "current_alias": "Byte-identical observation16; not an eighteenth case",
+      "native20001_exact_once": true,
+      "marketing_reference_extension": "Frozen reference remains unchanged. Initial workflow verifies old668a91eb...f437 then applies the reviewed literal ee6f2501da3ca2346ed718431a0e341971de8cfc67083a3d82ab26651e26e7c9 override before source-hash loop.",
+      "peer_review_sha256": "f09cea166108cead947706bca041d00bb0c0203614ac007ab7b13bbff8679afd",
+      "limits": "These are original A9212 groups; no sum across overlapping cohorts, no provider/live acceptance or transfer to any later Source."
+    },
+    "local_evidence": {
+      "scope_passed": 250,
+      "R3_pure_mongomock_passed": 138,
+      "failures_errors_skipped": 0,
+      "python": "Windows 3.13.15",
+      "first_async_attempt": "Failed before collection: general Python missing pytest_asyncio. Preserved. Successful invocation used existing pinned profitability venv; no dependency install or change.",
+      "local_XML_classnames": "Empty; local receipts do not satisfy original CI module/classname identity contract.",
+      "historical617_transferred": false
+    }
+  },
+  "current_manifest": "SOURCE-A2-MANIFEST.json"
 }
