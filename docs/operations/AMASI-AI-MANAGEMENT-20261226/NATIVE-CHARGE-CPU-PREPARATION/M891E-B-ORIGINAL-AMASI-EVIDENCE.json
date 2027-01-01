@@ -98,5 +98,6 @@
   ],
   "global_unique_total": null,
   "scope": "Original exact CPU B AMASI only. No A/old-B XML transfer; Source-wide and B-wide CI, native App and release acceptance are separate.",
-  "Production_changed": false
+  "Production_changed": false,
+  "independent_exact_B_AMASI_readback_sha256": "b79eea75172fc01fbcd3b92cfaee2bc84e47a6d885b06707e5f7f5031fe01713"
 }
