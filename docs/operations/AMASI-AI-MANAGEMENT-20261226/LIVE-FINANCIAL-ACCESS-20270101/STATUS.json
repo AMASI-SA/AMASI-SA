@@ -1,0 +1,56 @@
+{
+  "state": "ACTUAL_CHATGPT_READ_ONLY_CURRENT_NATIVE_BALANCES_PAGES_OBSERVED_FEE_EXPORT_CAPACITY_BLOCK_REMAINS",
+  "source_revision": 19336,
+  "snapshot_revision": 19336,
+  "current_for_revision": true,
+  "native_export_basis": "completed_canonical_native_report",
+  "source_as_of": "2027-01-01T14:00:56.175070+00:00",
+  "snapshot_content_sha256": "5a55ff64fce8cb9c8c75ff55b539252a45d6b5bdd64fbd6567eb216c6dd7a260",
+  "summary_rows_returned": 4,
+  "summary_terminal_page": true,
+  "party_rows_returned": 99,
+  "party_pages": [
+    50,
+    49
+  ],
+  "party_terminal_page": true,
+  "unique_party_type_alias_currency_combinations": 99,
+  "all_pages_same_committed_revision_and_content_hash": true,
+  "data_complete": false,
+  "financial_coverage_complete": false,
+  "source_issue_count": 20001,
+  "coverage_gaps": [
+    "inventory_requires_its_separate_native_read_boundary"
+  ],
+  "release": {
+    "source_git_sha": "2e81f3886a3b8907dd44027e60a3c2599ad4a24d",
+    "release_id": "rg5-6283940ea607ed723ede1d5f7db8a9e5387917adc8b450fc7b2a2a350439900a",
+    "protocol_version": 5,
+    "verified_identity_available": true,
+    "boot_started_at": "2027-01-01T12:06:24.473850+00:00"
+  },
+  "qualification": [
+    "Observed through the actual connected Mezan tools inside ChatGPT, not fixtures, source tests, screenshots or preview DB.",
+    "Old deployed A2e81/RG62839 produced these observations; current4DB4 remains undeployed and receives no causal credit.",
+    "Ready balances and complete pagination are not proof of complete financial facts, profit correctness, fee/payment/shipping completeness or separate inventory equality.",
+    "Root made only bounded read-only calls; no refresh, recalc, demand admission, retry, DB/config access or provider/financial writes.",
+    "The earlier failed capacity observation remains preserved; its unknown controller phase was not reconstructed."
+  ],
+  "native_charge_export": {
+    "status": "blocked",
+    "outcome": "native_charge_export_fee_work_capacity",
+    "source_revision": 19336,
+    "producer_source_sha": "2e81f3886a3b8907dd44027e60a3c2599ad4a24d",
+    "producer_release_id": "rg5-6283940ea607ed723ede1d5f7db8a9e5387917adc8b450fc7b2a2a350439900a",
+    "attempted_at": "2027-01-01T14:25:23.032000+00:00",
+    "completed_at": "2027-01-01T14:25:23.191000+00:00",
+    "recovery_attempts": 0,
+    "recovery_max_admissions": 3,
+    "recovery_exhausted": false,
+    "proof_scope": "saved_publication_only_not_payment_shipping_completeness"
+  },
+  "authentic_native_job_reference_and_generation_captured_privately": true,
+  "financial_rows_aliases_and_amounts_not_committed": true,
+  "private_qualified_readback_SHA256": "45b160fa19b847945360ca4d8f0f0fe959e2940b726d34c709ddefb2bd2c7ea0",
+  "native_admin_configuration_or_DB_reader_executed": false
+}

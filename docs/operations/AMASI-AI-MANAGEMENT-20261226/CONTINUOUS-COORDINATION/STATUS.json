@@ -1,6 +1,6 @@
 {
-  "state": "CURRENT_4DB4_SOURCE_CI_ACCEPTED_FOR_B_PREPARATION_LIVE_CAPACITY_UNRESOLVED",
-  "checkpoint_record": "CHECKPOINT-83.json",
+  "state": "CURRENT_4DB4_B_PREPARATION_LIVE_BALANCES_PAGINATION_VERIFIED_FEE_EXPORT_BLOCKED",
+  "checkpoint_record": "CHECKPOINT-84.json",
   "financial_Source": "12a27ff828a1a18f807b3543d8f7135409ae1182",
   "Draft_PR": 2660,
   "Source_CI": "30_ORIGINAL_WORKFLOW_SUCCESS_QUALIFIED",
@@ -9,8 +9,8 @@
   "intent_B": null,
   "publication_authority": false,
   "production_changed": false,
-  "next_safe_action": "Construct local intent-only B only after independent caller review and fresh J/A checks; review the actual B before ordinary task-branch push and new B CI. Continue the independently reviewed bounded administrative metadata reader for the live capacity failure. Do not treat Source CI as complete live finance access, a native rehearsal, a window handoff, or exact-version publication approval.",
-  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-83.json",
+  "next_safe_action": "Finish independent B-caller review, construct/review/push only the intent-only B and run its fresh governed checks. Use the actual supported Mezan tool evidence for current balances and native charge stage. Defer the unexecuted administrative reader; full financial completeness and production fee export remain unproved. Require original current controls, native rehearsal and exact-version owner publication approval before any production release.",
+  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-84.json",
   "followups_run": 52634608959,
   "financial_source_CI_started": true,
   "financial_Draft_PR": 2664,
@@ -401,5 +401,117 @@
       "no_new_A_B_App_lease_publish_or_monitor_schedule_change_by_Root": true
     }
   },
-  "prepared_next_financial_source": null
+  "prepared_next_financial_source": null,
+  "current_live_financial_access": {
+    "state": "ACTUAL_CHATGPT_READ_ONLY_CURRENT_NATIVE_BALANCES_PAGES_OBSERVED_FEE_EXPORT_CAPACITY_BLOCK_REMAINS",
+    "source_revision": 19336,
+    "snapshot_revision": 19336,
+    "current_for_revision": true,
+    "native_export_basis": "completed_canonical_native_report",
+    "source_as_of": "2027-01-01T14:00:56.175070+00:00",
+    "snapshot_content_sha256": "5a55ff64fce8cb9c8c75ff55b539252a45d6b5bdd64fbd6567eb216c6dd7a260",
+    "summary_rows_returned": 4,
+    "summary_terminal_page": true,
+    "party_rows_returned": 99,
+    "party_pages": [
+      50,
+      49
+    ],
+    "party_terminal_page": true,
+    "unique_party_type_alias_currency_combinations": 99,
+    "all_pages_same_committed_revision_and_content_hash": true,
+    "data_complete": false,
+    "financial_coverage_complete": false,
+    "source_issue_count": 20001,
+    "coverage_gaps": [
+      "inventory_requires_its_separate_native_read_boundary"
+    ],
+    "release": {
+      "source_git_sha": "2e81f3886a3b8907dd44027e60a3c2599ad4a24d",
+      "release_id": "rg5-6283940ea607ed723ede1d5f7db8a9e5387917adc8b450fc7b2a2a350439900a",
+      "protocol_version": 5,
+      "verified_identity_available": true,
+      "boot_started_at": "2027-01-01T12:06:24.473850+00:00"
+    },
+    "qualification": [
+      "Observed through the actual connected Mezan tools inside ChatGPT, not fixtures, source tests, screenshots or preview DB.",
+      "Old deployed A2e81/RG62839 produced these observations; current4DB4 remains undeployed and receives no causal credit.",
+      "Ready balances and complete pagination are not proof of complete financial facts, profit correctness, fee/payment/shipping completeness or separate inventory equality.",
+      "Root made only bounded read-only calls; no refresh, recalc, demand admission, retry, DB/config access or provider/financial writes.",
+      "The earlier failed capacity observation remains preserved; its unknown controller phase was not reconstructed."
+    ],
+    "native_charge_export": {
+      "status": "blocked",
+      "outcome": "native_charge_export_fee_work_capacity",
+      "source_revision": 19336,
+      "producer_source_sha": "2e81f3886a3b8907dd44027e60a3c2599ad4a24d",
+      "producer_release_id": "rg5-6283940ea607ed723ede1d5f7db8a9e5387917adc8b450fc7b2a2a350439900a",
+      "attempted_at": "2027-01-01T14:25:23.032000+00:00",
+      "completed_at": "2027-01-01T14:25:23.191000+00:00",
+      "recovery_attempts": 0,
+      "recovery_max_admissions": 3,
+      "recovery_exhausted": false,
+      "proof_scope": "saved_publication_only_not_payment_shipping_completeness"
+    },
+    "authentic_native_job_reference_and_generation_captured_privately": true,
+    "financial_rows_aliases_and_amounts_not_committed": true,
+    "private_qualified_readback_SHA256": "45b160fa19b847945360ca4d8f0f0fe959e2940b726d34c709ddefb2bd2c7ea0",
+    "native_admin_configuration_or_DB_reader_executed": false
+  },
+  "current_ChatGPT_baseline": {
+    "state": "ACTUAL_CHATGPT_READ_ONLY_CURRENT_NATIVE_BALANCES_PAGES_OBSERVED_FEE_EXPORT_CAPACITY_BLOCK_REMAINS",
+    "source_revision": 19336,
+    "snapshot_revision": 19336,
+    "current_for_revision": true,
+    "native_export_basis": "completed_canonical_native_report",
+    "source_as_of": "2027-01-01T14:00:56.175070+00:00",
+    "snapshot_content_sha256": "5a55ff64fce8cb9c8c75ff55b539252a45d6b5bdd64fbd6567eb216c6dd7a260",
+    "summary_rows_returned": 4,
+    "summary_terminal_page": true,
+    "party_rows_returned": 99,
+    "party_pages": [
+      50,
+      49
+    ],
+    "party_terminal_page": true,
+    "unique_party_type_alias_currency_combinations": 99,
+    "all_pages_same_committed_revision_and_content_hash": true,
+    "data_complete": false,
+    "financial_coverage_complete": false,
+    "source_issue_count": 20001,
+    "coverage_gaps": [
+      "inventory_requires_its_separate_native_read_boundary"
+    ],
+    "release": {
+      "source_git_sha": "2e81f3886a3b8907dd44027e60a3c2599ad4a24d",
+      "release_id": "rg5-6283940ea607ed723ede1d5f7db8a9e5387917adc8b450fc7b2a2a350439900a",
+      "protocol_version": 5,
+      "verified_identity_available": true,
+      "boot_started_at": "2027-01-01T12:06:24.473850+00:00"
+    },
+    "qualification": [
+      "Observed through the actual connected Mezan tools inside ChatGPT, not fixtures, source tests, screenshots or preview DB.",
+      "Old deployed A2e81/RG62839 produced these observations; current4DB4 remains undeployed and receives no causal credit.",
+      "Ready balances and complete pagination are not proof of complete financial facts, profit correctness, fee/payment/shipping completeness or separate inventory equality.",
+      "Root made only bounded read-only calls; no refresh, recalc, demand admission, retry, DB/config access or provider/financial writes.",
+      "The earlier failed capacity observation remains preserved; its unknown controller phase was not reconstructed."
+    ],
+    "native_charge_export": {
+      "status": "blocked",
+      "outcome": "native_charge_export_fee_work_capacity",
+      "source_revision": 19336,
+      "producer_source_sha": "2e81f3886a3b8907dd44027e60a3c2599ad4a24d",
+      "producer_release_id": "rg5-6283940ea607ed723ede1d5f7db8a9e5387917adc8b450fc7b2a2a350439900a",
+      "attempted_at": "2027-01-01T14:25:23.032000+00:00",
+      "completed_at": "2027-01-01T14:25:23.191000+00:00",
+      "recovery_attempts": 0,
+      "recovery_max_admissions": 3,
+      "recovery_exhausted": false,
+      "proof_scope": "saved_publication_only_not_payment_shipping_completeness"
+    },
+    "authentic_native_job_reference_and_generation_captured_privately": true,
+    "financial_rows_aliases_and_amounts_not_committed": true,
+    "private_qualified_readback_SHA256": "45b160fa19b847945360ca4d8f0f0fe959e2940b726d34c709ddefb2bd2c7ea0",
+    "native_admin_configuration_or_DB_reader_executed": false
+  }
 }
