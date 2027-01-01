@@ -7,7 +7,7 @@
   "source_base_sha": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
   "status_branch": "codex/competitor-observatory-2673-ops",
   "status_branch_base_sha": "6b69ea5eaf2af9edce30b305a2a18424ebdaf1c7",
-  "observed_at_utc": "2027-01-01T16:52:59Z",
+  "observed_at_utc": "2027-01-01T17:09:01Z",
   "activation_checkpoint_update": {
     "configuration_epoch": 2,
     "equivalent_native_binding_active": true,
@@ -170,14 +170,12 @@
     "latest_shared_production_reference": "0e42e04bd29ebad2734d4fc8abedffa865045391; mergedQoyod2701. Publication/lease role remains with its owner; no Root live-state or guard claim."
   },
   "remaining": [
-    "Source2708/db118 is the fresh direct child of production6c357 with exactly the reviewed9 code/test blobs and one rewritten document. Finish new local actual-Mongo run, original CI, candidate review; do not transfer ea3 acceptance or old candidates.",
-    "Actual named allocation/ACK, stable origin and fresh native gates are still required before observatory A/B or shared release actions; financial2704 role has not been returned in the latest read.",
-    "Native today21sources:18accepted/2quarantine/1failure remain; night19/21. Existing monitoring and15:00/23:00 schedule unchanged.",
-    "One-field private retention candidate remains prepared, not applied. Owner explicitly approved NEW90days; apply only with both old/new due_slot=None, all old jobs finished, preserved definitions/history and validated identity/capabilities.",
-    "Custom SSR first-document observation proves16same-document catalogue IDs with source sales and a next reference; this is not XHR page1 or a qualified full capture. Build/review explicit SSR provenance and complete same-capture chain before enabling unsupported storefront.",
-    "Second registered store currently shows the custom template without standard list; keep previous accepted history and reject incomplete captures. Do not claim recovery from the old successful snapshot.",
-    "Historical2705/2707 old-base CI failures and all origins remain preserved; their extra features are excluded from2708 and must be independently requalified later.",
-    "Historical policy-cutover duplicate runs stay acknowledged and unmodified; do not count them as independent scheduled periods. Full live images/history/report acceptance remains partial."
+    "2708/db118 source on current6c357 is newly qualified:10original workflowsSUCCESS,20logs/16ZIPsealed,localactualMongo641,governed641/127/build,newcandidate reviewed. Actual role allocation/ACK and native gates remain before A/B; do not repeat completed source CI without a changed input or new failure.",
+    "Financial2704 is actively publishing under its own Root lock per latest2563read. No observatory /app/lease/rehearsal/adoption/merge/publish until explicit handoff/allocation and fresh stable-base/native checks.",
+    "Native current21sources remain partially accepted18/21; no diagnostic import or manual requeue/backfill. The global diagnostic hit429on its first list request and cannot assess the proposed pacing; respect provider rejection.",
+    "Private successful-profile retention candidate still prepared, not applied. Owner approved NEW90days; activation still requires both policies due_slot=None, old jobs idle, unchanged scope/definitions/history, and native capability validation.",
+    "Custom SSR document shows genuine first16catalogue IDs withsource sales andnextreference, matching same-captureDOM. Explicit SSR representation, full same-capture chain/terminal proof and separate adapter tests/review remain before enabling unsupported storefront.",
+    "Keep historical cutover duplicates acknowledged and unchanged; full live images/history/report acceptance remains partial. Old2702/2705/2707 heads and candidates are historical and not accepted on currentJ."
   ],
   "merge": {
     "performed": true,
@@ -209,8 +207,8 @@
   },
   "production_changed": true,
   "continuity_ledger": "Issue1006 is at platform comment limit; current task issue2673, Draft2683 and this separate unmerged Ops status branch hold continuation. Ops commits must not be merged into source A2 or after B.",
-  "next_safe_action": "Complete the remaining four first original workflows for2708/db118 and preserve/review all origins. Fresh local actual-Mongo641 and governed observatory641/127/build plus source-candidate comparison passed; full source acceptance still pending. Keep source frozen and other followups isolated. The financial shared role has not been returned, so no /app/lease/A-B/merge/publish. Private new90day authorization remains approved but unexecuted until both no-due/idle conditions hold.",
-  "previous_status_checkpoint_sha": "700d11a0d658ac8bd5cf300933ddbc9be12cb61e",
+  "next_safe_action": "Report exact2708/db118 source qualification and new candidate to supervisor/coordinator without repeating the existing window request. Await actual financial handoff+allocation/ACK; then refetch stableJ and run required native gates before any A/B. Preserve all active monitoring and15:00/23:00 schedule. New90day authorization is approved but unexecuted until a no-due/idle interval. Respect first-request429; pacing remains unverified and no additional bypass/retry is authorized by this evidence.",
+  "previous_status_checkpoint_sha": "0e3c543454c48278640b4b59512cfe1633550008",
   "historical_frozen_B_sha": "0954a2e528eeb1d8e8fb09436219162bbad9ca7e",
   "intent_commit_B": "094d15a5acd10cc5f7c46eba69de98cec9ac1f2b",
   "frozen_B_final_checks": {
@@ -692,8 +690,8 @@
       2696
     ],
     "current_Main_after_fresh_fetch": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
-    "latest_read": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8285783265",
-    "coordination_state": "Financial2704 merged at6c357; original M CI/native deployment preflight proceeds under its current role, no new handoff",
+    "latest_read": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8286105464",
+    "coordination_state": "Financial2704 Deployment Started/Preparing at19:55Riyadh. Its Root lock remains held pending explicit Succeeded+original verify3+inactive+handoff; no observatory role.",
     "production_GitHub_head": "6c357499c0e99d16861597bceba9cadc4fc84f08",
     "observatory_new_role_received": false
   },
@@ -1650,7 +1648,7 @@
     "both_bases_equal_in_9_reviewed_paths_before_transfer": true,
     "reviewed_transfer_receipt_SHA256": "30c02222505b24adff9f3c7e9385b9b384f7453714774feef116a5d5570d1707",
     "supervisor_requalification_instruction": "https://github.com/AMASI-SA/AMASI-SA/pull/2702#issuecomment-8260484782",
-    "fresh_source_qualification": "PENDING",
+    "fresh_source_qualification": "QUALIFIED_SOURCE_ONLY_AWAITING_ROLE_AND_NATIVE_RELEASE_GATES",
     "source_old_successes_failures_candidates_not_transferred": true,
     "old_ancestry_not_merged": true,
     "inherited_J_financial_source_and_intent_preserved": true,
@@ -1672,8 +1670,8 @@
     },
     "original_first_CI": {
       "workflow_total": 10,
-      "workflow_success_at_first_read": 6,
-      "workflow_pending_at_first_read": 4,
+      "workflow_success_at_first_read": 10,
+      "workflow_pending_at_first_read": 0,
       "all_attempt1": true,
       "observatory_run": 53167976931,
       "readiness_run": 53167977023,
@@ -1684,14 +1682,40 @@
       "observatory_frontend_passed": 127,
       "observatory_frontend_suites": 10,
       "observatory_build_success": true,
-      "original_decoded_logs_independently_matched_so_far": 3,
+      "original_decoded_logs_independently_matched_so_far": 20,
       "observatory_artifact": 18413123375,
       "observatory_ZIP_bytes": 14108,
       "observatory_ZIP_SHA256": "4302a50bde876a193797246e267fdff2c117b87d92be4fd06d0728e07c1587c5",
       "CRC_XML_cases": 641,
       "XML_failures_errors_skips": 0,
       "first_proofs_receipt_SHA256": "a2cda200d1e19688caf3e614f2e915cf4a81c24b8b937bb33b91eaec9fcf44d6",
-      "full_source_CI_acceptance": "PENDING remaining original workflows"
+      "full_source_CI_acceptance": "ALL_FIRST_ORIGINAL_WORKFLOWS_SUCCESS; source-only acceptance, not release permission",
+      "workflow_failed": 0,
+      "checks": {
+        "total": 27,
+        "success": 21,
+        "conditional_skipped": 6,
+        "failure": 0
+      },
+      "jobs": {
+        "total": 26,
+        "success": 20,
+        "conditional_skipped": 6,
+        "failure": 0
+      },
+      "all20_raw_job_metadata_head_run_attempt_bound": true,
+      "original_ZIPs_digest_size_CRC_verified": 16,
+      "final_original_evidence_index_SHA256": "8d79d0fcb3ccbedb092c52745acd2138adafc55c3239172e8d14a6b84d61d29a",
+      "operational_backend_artifact": 18413589262,
+      "operational_backend_ZIP_SHA256": "66113d5972fa8a8e1a54b0f68335cf7b334f9cc91c167c0c5f2b333180a843bb",
+      "operational_backend_cases": 9840,
+      "operational_monthly_cases": 19,
+      "operational_demand_read_cases": 115,
+      "operational_shipping_contracts": 16,
+      "operational_backend_XML_failures_errors_skips": 0,
+      "all_captured_XML_cases": 19899,
+      "all_captured_XML_failures_errors_skips": 0,
+      "broader_stdout_disclosure": "Existing security-contract groups separately report104skipped and1deselected; not global zero-skips. Original production dependency audit reportsLOW2,moderate/high/critical0,exceptionsNONE. Runner/dependency warnings preserved."
     },
     "candidate_for_this_source": {
       "artifact": 18413525735,
@@ -1723,7 +1747,7 @@
     },
     "A_B_or_shared_release_work_started": false,
     "release_role": {
-      "current_owner": "Financial PR2704 per2563/8285783265",
+      "current_owner": "Financial PR2704 actively publishing per2563/8286105464",
       "actual_new_allocation_received": false,
       "Root_ACK": false,
       "already_requested_order": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8260474528",
@@ -1993,7 +2017,7 @@
     "issue_record": "https://github.com/AMASI-SA/AMASI-SA/issues/2673#issuecomment-8281375742"
   },
   "latest_worker_readback": {
-    "observed_at_utc": "2027-01-01T15:21:52.594233+00:00",
+    "observed_at_utc": "2027-01-01T17:02:48.547626+00:00",
     "preview_running": true,
     "preview_restart_count": 6,
     "preview_current_OOM": false,
@@ -2461,5 +2485,31 @@
     "native_qualification_or_history_import": false,
     "worker_image_config_policy_schedule_or_identity_changes": false,
     "next": "Explicit SSR-document provenance, full same-capture cursor/DOM/terminal proof and separate adapter tests/review are still required. Preserve this private diagnosis while prioritizing source2708 requalification."
-  }
+  },
+  "paced_public_collection_diagnostic": {
+    "state": "COMPLETED_REJECTED_NOT_NATIVE_ACCEPTANCE",
+    "container": "obs2673-paced-global-diag-20270101",
+    "container_id": "88886f73c92fa921d309dd955237c26156bc2c288e81754e9cf7608ce7baddca",
+    "started_at_utc": "2027-01-01T16:54:51.158166+00:00",
+    "finished_at_utc": "2027-01-01T16:54:56.766132+00:00",
+    "exit": 0,
+    "OOM": false,
+    "no_auth_mounts_or_native_requests": true,
+    "private_in_memory_retention_limit": 150,
+    "planned_delay_before_our_dispatch_ms": 2000,
+    "actual_paced_dispatches": 0,
+    "maximum_navigation_attempts": 1,
+    "products_accepted": 0,
+    "complete": false,
+    "sort_verified": false,
+    "reason": "batch_failed",
+    "first_products_request_HTTP_status": 429,
+    "pacing_effectiveness": "UNVERIFIED:provider rejected first list request before any paced dispatch",
+    "result_SHA256": "552aa877247649e2a1a9eb5a29c68e8afb8e60fd0336f6825cf7f6ba7768ebd9",
+    "offline_current_db118_validator": "REJECTED remote_capture_incomplete",
+    "native_history_import_or_requeue": false,
+    "proposed_retention_candidate_changed_by_this_probe": false,
+    "no_retry_proxy_or_identity_bypass": true
+  },
+  "latest_continuation_production_changed_by_this_chat": false
 }
