@@ -7,6 +7,40 @@ only this recovery record; source stays on the separate linear branch and
 Draft [#2711](https://github.com/AMASI-SA/AMASI-SA/pull/2711). Do not deploy this
 evidence branch or merge status changes after freezing source A.
 
+### Replacement operator checkpoint — 2027-01-02 Riyadh
+
+Task #2677, receipt 8290923365. The owner delegated the same limited merge
+and single publication, including equivalent green Deployment finished wording
+with all v5 checks retained. Shared turn requested in #2563/8291108221 after
+Observatory #2708 and return to financial coordination. No transfer inferred.
+
+Original project read at 2027-01-01 21:14:43 UTC. Guard status exit 0,
+active=true. Production branch HEAD and local tracking ref both matched
+891e2c579bbd1742b97c791d422524b0824c9ffa. Tracked status exit 0, zero paths.
+GitHub confirms #2714 advanced the production branch while the prior operator's
+A remained at 3e5528c987e025b4bd63748f2593b1a8b7d3ec8a. No shared workspace change,
+lease operation, merge or publication by Marketplace. Do not touch another lease.
+
+New isolated Draft #2717 in AMASI-SA/AMASI-SA on codex/marketplace-hub-release-891e2-linear
+has source A a2871a7ff3ce2212ed5783c6225cb59bd51ef001 and sole parent
+891e2c579bbd1742b97c791d422524b0824c9ffa. Git tree 489c9a2df5f2595f3fedeab0b4112003f603a0d7.
+Full recursive Git tree comparison matched 131 reviewed file changes from
+#2711 by path, mode, type and blob. All other 7817 files are inherited from
+the new base including the optional-name fix, its test and release intent.
+No new development from #2680. Original branches remain recoverable. 36 new
+workflows started including Marketplace 53200973741 and Readiness 53200973656.
+No inherited CI acceptance or intent B. No live grants, listings, inventory,
+order, shipping, finance, advertising, monitoring or worker modifications.
+
+Next review exact A CI and candidate. Before shared work obtain explicit turn
+and run python scripts/production_release_guard.py status in the original /app.
+Require inactive, clean tracked state, fresh production head and job checks.
+If the base advances, reapply only the reviewed delta and requalify again.
+Follow v5 through intent only B, exact head checks, Host20/24, guarded merge,
+original rehearsal, prepare, prepublish, single publish, newer visible success,
+three consecutive matching verify observations and inactive. Production changed
+by Marketplace at this checkpoint — no. Ledger #1006 reports 2500 comments.
+
 ### Owner-requested deployment handoff — 2027-01-01
 
 The owner asked for a copy-ready message so another conversation can complete
