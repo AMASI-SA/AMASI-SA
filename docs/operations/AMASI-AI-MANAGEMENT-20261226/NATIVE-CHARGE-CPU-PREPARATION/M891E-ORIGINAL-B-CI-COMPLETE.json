@@ -1,0 +1,139 @@
+{
+  "at": "2027-01-01T23:20:23.827466+00:00",
+  "source_A": "ac8e336641e598210a5960b531d923c3940bb276",
+  "B": "a63ead3e64f6a65209464e308a1ab6d93f0d663d",
+  "base_J": "891e2c579bbd1742b97c791d422524b0824c9ffa",
+  "all_applicable_original_workflows_success": true,
+  "success_workflows": 11,
+  "conditional_skipped_workflows": 1,
+  "skipped_not_executed": true,
+  "original_attempt": 1,
+  "runs": [
+    {
+      "id": 53207017217,
+      "name": "TikTok Creator Release Candidate",
+      "event": "pull_request",
+      "head_sha": "a63ead3e64f6a65209464e308a1ab6d93f0d663d",
+      "status": "completed",
+      "conclusion": "skipped",
+      "run_attempt": 1,
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53207017217"
+    },
+    {
+      "id": 53207017259,
+      "name": "Snapchat Settings Management V2",
+      "event": "pull_request",
+      "head_sha": "a63ead3e64f6a65209464e308a1ab6d93f0d663d",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53207017259"
+    },
+    {
+      "id": 53207017258,
+      "name": "Qoyod Payment Freshness",
+      "event": "pull_request",
+      "head_sha": "a63ead3e64f6a65209464e308a1ab6d93f0d663d",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53207017258"
+    },
+    {
+      "id": 53207017237,
+      "name": "Snapchat Direct Active Publication",
+      "event": "pull_request",
+      "head_sha": "a63ead3e64f6a65209464e308a1ab6d93f0d663d",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53207017237"
+    },
+    {
+      "id": 53207017244,
+      "name": "Mobile Order Tracking",
+      "event": "pull_request",
+      "head_sha": "a63ead3e64f6a65209464e308a1ab6d93f0d663d",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53207017244"
+    },
+    {
+      "id": 53207017261,
+      "name": "Mezan Release Readiness",
+      "event": "pull_request",
+      "head_sha": "a63ead3e64f6a65209464e308a1ab6d93f0d663d",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53207017261"
+    },
+    {
+      "id": 53207017245,
+      "name": "Security Gate",
+      "event": "pull_request",
+      "head_sha": "a63ead3e64f6a65209464e308a1ab6d93f0d663d",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53207017245"
+    },
+    {
+      "id": 53207017254,
+      "name": "CodeQL",
+      "event": "pull_request",
+      "head_sha": "a63ead3e64f6a65209464e308a1ab6d93f0d663d",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53207017254"
+    },
+    {
+      "id": 53207017195,
+      "name": "G47 Focused Integration",
+      "event": "pull_request",
+      "head_sha": "a63ead3e64f6a65209464e308a1ab6d93f0d663d",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53207017195"
+    },
+    {
+      "id": 53207017267,
+      "name": "AMASI AI management contracts",
+      "event": "pull_request",
+      "head_sha": "a63ead3e64f6a65209464e308a1ab6d93f0d663d",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53207017267"
+    },
+    {
+      "id": 53207017200,
+      "name": "Operational Stock Eligibility",
+      "event": "pull_request",
+      "head_sha": "a63ead3e64f6a65209464e308a1ab6d93f0d663d",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53207017200"
+    },
+    {
+      "id": 53207017190,
+      "name": "Operational Balance Web",
+      "event": "pull_request",
+      "head_sha": "a63ead3e64f6a65209464e308a1ab6d93f0d663d",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53207017190"
+    }
+  ],
+  "independent_workflow_readback_sha256": "a49e6c28ee967ef2ecb7dd3c29a0b9a48b9c0752e9bfcdbe407ac86187b568ce",
+  "App_rehearsal": false,
+  "release_approval": null,
+  "publish": false,
+  "Production_changed_by_Root": false,
+  "limits": "Original GitHub workflow-level acceptance for exact B only; XML/identity proofs are separate receipts. No native App/guard/lease/Cloud Build/deployment acceptance."
+}
