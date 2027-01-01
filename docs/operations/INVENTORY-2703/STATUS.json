@@ -2,10 +2,12 @@
   "task": "AMASI-SA/AMASI-SA#2703",
   "branch": "codex/inventory-engine-2703",
   "base": "0e42e04bd2",
-  "phase": "WIP: independent planner verified; integration in progress",
+  "phase": "WIP: native lifecycle/intake/monitor integrated; final source review and observer in progress",
   "production_changed": false,
   "deployment": "not authorized; not attempted",
   "correction": "preview only; no production backfill",
-  "verification": {"planner_cases": 9, "result": "passed", "integrated": "pending"},
-  "next_safe_action": "Integrate existing reservation/component authorities and run real Mongo acceptance before PR readiness."
+  "verification": {"initial_integrated_cases": 150, "subtests": 8, "result": "passed", "final_combined": "pending"},
+  "continuity_1006": "comment refused HTTP403: issue exceeds2500comments; existing history preserved",
+  "live_audit": "bounded physical observation only; full48h/open-order audit unavailable through connector",
+  "next_safe_action": "Finish GET-only provider observer, independently review integrated source, and run final combined real Mongo/UI checks before PR readiness."
 }

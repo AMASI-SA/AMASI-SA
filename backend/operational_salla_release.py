@@ -191,8 +191,12 @@ async def releases(db, owner, locations, evidence):
     catalog = await read("mezan_products_v2", {**scope, "mezan_product_id": {"$in": list(products)}})
     warehouses = await read("warehouse_locations_warehouses", scope)
     costs = await read("mz2_inventory_cost_states", scope)
-    history = await read("mezan_inventory_reservations_v2", {**scope, "status": "consumed",
-                         "allocations.receipt_id": {"$in": list(ids)}})
+    history = await read("mezan_inventory_reservations_v2", {**scope, "$or": [
+        {"status": "consumed", "allocations.receipt_id": {"$in": list(ids)}},
+        {"lifecycle_version": 1, "issued_allocations.receipt_id": {"$in": list(ids)}},
+    ]})
+    from inventory_reservation_lifecycle import issued_history
+    history = [issued_history(hold) for hold in history]
     # The native bundle writer records consumption in units, without creating
     # an ordinary reservation. Do not reload frozen bundle expansions/costs.
     consumed_units = await read("mezan_component_consumption_units_v1", {**scope, "state": "consumed",

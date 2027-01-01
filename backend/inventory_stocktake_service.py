@@ -578,9 +578,13 @@ async def movements(db, user):
                 item.pop("resource_id")
             add(stable_id("inventory-issue", str(unit["_id"]), index), "component_consumption", unit.get("order_id"), unit.get("consumed_at"),
                 item, allocation.get("quantity"), "out")
-    for reservation in await records("mezan_inventory_reservations_v2", {"status": "consumed"}, "consumed_at"):
+    from inventory_reservation_lifecycle import issued_history
+    for reservation in await records("mezan_inventory_reservations_v2", {"$or": [
+            {"status": "consumed"}, {"lifecycle_version": 1, "issued_quantity": {"$gt": 0}}]}, "consumed_at"):
+        reservation = issued_history(reservation)
         for index, allocation in enumerate(reservation.get("allocations") or []):
-            add(stable_id("inventory-issue", str(reservation["_id"]), index), "order_fulfillment", reservation.get("order_number"), reservation.get("consumed_at"),
+            add(stable_id("inventory-issue", str(reservation["_id"]), index), "order_fulfillment", reservation.get("order_number"),
+                allocation.get("consumed_at", reservation.get("consumed_at")),
                 {**reservation, **allocation.get("eligibility_identity", {}), **allocation}, allocation.get("quantity"), "out")
     for doc in await records(COUNTS, {"status": "posted"}, "posted_at"):
         for row in doc.get("posted_differences") or []:

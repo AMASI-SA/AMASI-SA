@@ -73,6 +73,10 @@ def select_line_stock(item: Any, product: dict, rows: list[dict], *,
                   and (not variant or _text(r.get("salla_variant_id")) == variant)
                   and not r.get("supplier_service_ids")]
     specifications = order_item_specifications(item)
+    if requested and not variant and not specifications and any(r.get("salla_variant_id") for r in compatible):
+        raise HTTPException(409, detail={"code": "inventory_variant_identity_required"})
+    if requested and not variant and not specifications and getattr(item, "options_raw", None):
+        raise HTTPException(409, detail={"code": "inventory_option_identity_unresolved"})
     # The first selection reports the compatible quantity without consuming
     # anything if the whole request cannot be covered. Retry only that amount.
     selected = choose_inventory_rows(rows=compatible, identifiers=ids,
@@ -231,7 +235,9 @@ async def reconcile_order_inventory(db: Any, *, user_id: str, order_number: str,
             return {"status": "outside_intake", "reservation_ids": []}
         if status != "cancelled" and not fence:
             settings = await scoped.settings.find_one({"user_id": user_id}) or {}
-            cutoff = (settings.get("g47_inventory") or {}).get("component_lifecycle_starts_at")
+            # This release needs its own approved activation boundary. Reusing
+            # an older recipe cutover would silently adopt unreviewed backlog.
+            cutoff = (settings.get("g47_inventory") or {}).get("pending_review_reservations_starts_at")
             if _created(order.created_at) < _created(cutoff):
                 raise HTTPException(409, detail={"code": "inventory_historical_order_requires_review"})
         if status == "cancelled":
@@ -255,8 +261,23 @@ async def reconcile_order_inventory(db: Any, *, user_id: str, order_number: str,
                 lines=plan["lines"])
         result["component_intake"] = components
         result["exceptions"] = [*(result.get("exceptions") or []), *(components.get("exceptions") or [])]
+        result["shortages"] = [*(result.get("shortages") or []), *(components.get("shortages") or [])]
         if result["exceptions"] and result.get("status") not in {"cancelled", "released", "stale_ignored"}:
             result["status"] = "exceptions"
+        held = len(result.get("reservation_ids") or []) + int(components.get("reservation_count") or 0)
+        result.update(reservation_count=held, shortage_count=len(result["shortages"]),
+                      exception_count=len(result["exceptions"]), reservation_completed=held > 0)
+        result["state"] = ("partially_reserved" if held and (result["shortages"] or result["exceptions"])
+                           else "reserved" if held else result.get("status", "not_reserved"))
+        # The direct-demand fence is also used for stale-event rejection.
+        # Persist the combined operational view separately so component-only
+        # shortages are durable without changing that demand fingerprint.
+        await scoped.mezan_fulfillment_decisions_v2.update_one(query, {"$set": {
+            "inventory_commitment_summary": {"state": result["state"], "status": result["status"],
+                "source_revision": source_revision, "reservation_count": held,
+                "shortages": result["shortages"], "exceptions": result["exceptions"],
+                "component_plan_id": components.get("plan_id"),
+                "updated_at": datetime.now(timezone.utc).isoformat()}}})
         return result
 
     return await operational_owner(db, user_id, reconcile)

@@ -28,6 +28,7 @@ async def start_tasks(db, *, wake_event=None, assembly_wake_event=None, read_wak
         from salla_integration.payment_update_inbox import start_worker as payments
         from salla_integration.cost_option_recovery import start_worker as cost_options
         from salla_integration.webhook_inbox import start_worker as webhook_events
+        from inventory_order_intake import start_worker as inventory_intake
         from operational_push import run as push
         for name, factory in (
             ('qoyod-followup', followup_loop), ('qoyod-manual-send-jobs', manual_sends),
@@ -39,7 +40,7 @@ async def start_tasks(db, *, wake_event=None, assembly_wake_event=None, read_wak
         task = await delivery(db, wake_event=assembly_wake_event)
         if task is not None:
             tasks.append(task)
-        for start in (review, labels, payments, cost_options, webhook_events):
+        for start in (review, labels, payments, cost_options, webhook_events, inventory_intake):
             task = await start(db)
             if task is not None:
                 tasks.append(task)

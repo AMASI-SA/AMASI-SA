@@ -2,6 +2,8 @@
 from copy import deepcopy
 from datetime import datetime, timezone
 from types import SimpleNamespace
+import pytest
+from fastapi import HTTPException
 
 from inventory_order_reconciliation import select_line_stock, intake_status
 
@@ -73,6 +75,15 @@ def test_sku_alone_is_not_authoritative_product_identity():
     stock["identifiers"] = {"other-product", "shared-sku"}
     selected = select_line_stock(item(), {"salla_product_id": "10", "mezan_product_id": "product-a"}, [stock])
     assert selected["stock_quantity"] == 0
+
+
+def test_absent_variant_cannot_select_an_arbitrary_sibling():
+    source = item()
+    source.variant_id = None
+    with pytest.raises(HTTPException) as exc:
+        select_line_stock(source, {"salla_product_id": "10", "mezan_product_id": "product-a"},
+            [row("red", 1, "red"), row("blue", 1, "blue")])
+    assert exc.value.detail["code"] == "inventory_variant_identity_required"
 
 
 def test_customization_must_match_finished_physical_stock():

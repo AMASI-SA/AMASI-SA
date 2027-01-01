@@ -28,7 +28,10 @@ preserved in the original checkout. The release protocol is not being run.
   writer. Cancellation never restores unreceived stock.
 - Shipping, review and financial gates remain separate and unchanged. New
   intake defaults OFF (`MEZAN_INVENTORY_PENDING_REVIEW_ENABLED`) and requires
-  the approved physical writer control and existing G47 creation cutoff.
+  the approved physical writer control and a dedicated approved
+  `g47_inventory.pending_review_reservations_starts_at` activation cutoff.
+  The existing component lifecycle cutoff also remains authoritative for
+  component plans. An older component cutoff cannot adopt historical orders.
 - ERPNext owns its approved native FIFO/accounting destination; reservation
   and release are source events, not ERP stock documents. No second physical
   decrement, GL/SLE writer, opening replay or integration callback is added.
@@ -65,6 +68,36 @@ Historical Salla cache is not same-interval provider evidence. Live order
 coverage, incident-specific cause and the 10-second/5-minute production SLO
 remain unverified until separately measured. Do not claim that local tests
 prove the current production balances or all marketplace checkouts.
+
+The first integrated regression checkpoint passed 150 cases and 8 subtests
+using the dedicated environment and real loopback Mongo. It includes canonical
+intake, fulfillment/lifecycle contracts, webhook inbox, source refresh and
+product inventory rules. New service and UI suites are still undergoing final
+combined verification; do not add overlapping suite counts.
+
+A bounded read-only live observation confirmed running source
+`2e81f3886a3b8907dd44027e60a3c2599ad4a24d` and saved inventory generation
+`9e37ce53807a4cf78b4c36cc13f695ed` observed
+`2027-01-01T13:14:41.617913Z`: 24 rows, 1426 physical, 71 reserved, 42 held,
+1313 available. Those are observation-time aggregates, not a correction or
+cutover identity. No order-level proof was available for the fully reserved
+47-unit row, and its validity is therefore unknown. The recent failure sample
+had no order identifiers/timestamps usable for causal attribution. Private
+connector evidence is outside Git; no customer evidence is published.
+
+The connected read tools do not enumerate the last 48 hours/open orders or
+expose their complete reservation/movement identities. Consequently the full
+historical per-order audit remains blocked on an authorized bounded export or
+reader; no live remediation is approved or attempted. The existing product
+connector can refresh credentials, so it was not used to claim a pure GET-only
+same-interval provider comparison. The new default-off observer is being
+implemented with a fixed GET-only, no-refresh boundary instead.
+
+The mandatory #1006 checkpoint comment was attempted and GitHub refused it
+with HTTP 403 because that shared issue already exceeds 2500 comments. Its
+existing body/history is preserved. Task-specific remote checkpoint records
+are maintained here and in #2703; this limitation is not a deployment gate
+waiver or permission to overwrite another conversation's ledger.
 
 ## Release and correction review
 

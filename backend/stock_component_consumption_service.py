@@ -449,7 +449,9 @@ async def _require_added_line_review_context(db: Any, owner: str, order: str) ->
 
 
 async def _reserve_plan_lines(scoped: Any, owner: str, plan: dict, lines: list[dict],
-                              normalized: list[dict], additions: list[dict]) -> None:
+                              normalized: list[dict], additions: list[dict], *,
+                              inventory_only: bool = False, replace_units: bool = False,
+                              frozen_demands: dict | None = None) -> None:
     """Insert only the supplied new lines using the original allocation path."""
     order, plan_id, warehouses = plan["order_id"], plan["_id"], plan["warehouse_ids"]
     available = await _available(scoped, owner, warehouses)
@@ -480,6 +482,8 @@ async def _reserve_plan_lines(scoped: Any, owner: str, plan: dict, lines: list[d
             bundle_lots = await inventory_lots(scoped, owner, warehouses)
         else:
             product_id, demands = await _recipe(scoped, owner, line, include_demands=needs_recipe)
+            if needs_recipe and line["order_line_id"] in (frozen_demands or {}):
+                demands = deepcopy(frozen_demands[line["order_line_id"]])
             available = await _available(scoped, owner, warehouses)
         prebuilt = await _prebuilt(scoped, owner, plan_id, line, product_id)
         for index in range(1, line["quantity"] + 1):
@@ -487,6 +491,7 @@ async def _reserve_plan_lines(scoped: Any, owner: str, plan: dict, lines: list[d
             proof = prebuilt[index - 1] if index <= len(prebuilt) else None
             unit_demands = proof["resource_demands"] if proof else demands
             allocations = []
+            shortages = []
             for demand in [] if proof else demands:
                 remaining = quantity_decimal(demand["quantity"], positive=True)
                 for lot in available:
@@ -502,73 +507,234 @@ async def _reserve_plan_lines(scoped: Any, owner: str, plan: dict, lines: list[d
                     if not remaining:
                         break
                 if remaining:
-                    _fail("insufficient_stock", resource_id=demand["resource_id"], missing_quantity=str(remaining))
+                    if not inventory_only:
+                        _fail("insufficient_stock", resource_id=demand["resource_id"], missing_quantity=str(remaining))
+                    shortages.append({"binding_id": demand["binding_id"], "resource_id": demand["resource_id"],
+                                      "missing_quantity": str(remaining)})
             bundle_fields = {}
             if bundle:
                 leaves, allocations = await allocate_leaves(scoped, owner, bundle["leaves"], bundle_lots, unit_id=unit_id)
                 bundle_fields = {"bundle_leaves": leaves, "bundle_revision": bundle["revision"]}
-            await scoped[UNITS].insert_one({"_id": unit_id, "user_id": owner, "plan_id": plan_id, "order_id": order,
+            unit = {"_id": unit_id, "user_id": owner, "plan_id": plan_id, "order_id": order,
                                            "order_line_id": line["order_line_id"], "unit_index": index,
                                            "product_id": product_id, "variant_id": line["variant_id"], "selected_context": line["selected_context"],
                                            "resource_demands": unit_demands, "allocations": allocations,
                                            "prebuilt": proof, "state": "reserved",
                                            "consumption_id": _id("component_consumption", unit_id, unit_demands, bundle_fields),
-                                           **bundle_fields, "created_at": _now()})
+                                           **bundle_fields, "created_at": _now(),
+                                           **({"inventory_shortages": shortages} if inventory_only else {})}
+            if replace_units:
+                await scoped[UNITS].replace_one({"_id": unit_id, "user_id": owner}, unit, upsert=True)
+            else:
+                await scoped[UNITS].insert_one(unit)
     if plan.get("bundle_snapshots"):
         await scoped[PLANS].update_one({"_id": plan_id, "user_id": owner}, {"$set": {"bundle_snapshots": plan["bundle_snapshots"]}})
+
+
+def _recipe_shortages(row: dict) -> list[dict]:
+    if row.get("prebuilt") or row.get("bundle_leaves"):
+        return []
+    demanded, allocated = {}, {}
+    for demand in row.get("resource_demands") or []:
+        key = (demand["binding_id"], demand["resource_id"])
+        demanded[key] = demanded.get(key, Decimal(0)) + quantity_decimal(demand["quantity"], positive=True)
+    for allocation in row.get("allocations") or []:
+        key = (allocation["binding_id"], allocation["resource_id"])
+        allocated[key] = allocated.get(key, Decimal(0)) + quantity_decimal(allocation["quantity"], positive=True)
+    if any(key not in demanded or amount > demanded[key] for key, amount in allocated.items()):
+        _fail("allocation_exceeds_requirement")
+    return [{"binding_id": key[0], "resource_id": key[1], "missing_quantity": str(amount - allocated.get(key, 0))}
+            for key, amount in demanded.items() if amount > allocated.get(key, 0)]
+
+
+async def _assert_complete_recipe_units(db: Any, owner: str, plan: dict) -> None:
+    units = await _rows(db[UNITS], {"user_id": owner, "plan_id": plan["_id"], "state": "reserved"})
+    if any(_recipe_shortages(row) for row in units):
+        _fail("inventory_shortage")
+
+
+async def _refresh_inventory_shortages(db: Any, owner: str, plan: dict, actor_id: str) -> None:
+    """Top up only unmet frozen demands; receipts never invent physical stock."""
+    rows = await _rows(db[UNITS], {"user_id": owner, "plan_id": plan["_id"], "state": "reserved"})
+    available = None
+    for row in rows:
+        shortages = _recipe_shortages(row)
+        if not shortages:
+            continue
+        if available is None:
+            available = await _available(db, owner, plan.get("warehouse_ids") or [])
+        allocations = deepcopy(row.get("allocations") or [])
+        for shortage in shortages:
+            remaining = quantity_decimal(shortage["missing_quantity"], positive=True)
+            demand = next(d for d in row["resource_demands"]
+                          if (d["binding_id"], d["resource_id"]) == (shortage["binding_id"], shortage["resource_id"]))
+            for lot in available:
+                if lot["resource_id"] != demand["resource_id"] or lot["available"] <= 0:
+                    continue
+                taken = min(remaining, lot["available"])
+                identity = _id("component_allocation", owner, plan["order_id"], row["order_line_id"], row["unit_index"],
+                               demand["binding_id"], demand["resource_id"], demand["selected_context_hash"],
+                               lot["location_id"], lot["lot_id"])
+                previous = next((a for a in allocations if a["id"] == identity), None)
+                if previous:
+                    previous["quantity"] = str(quantity_decimal(previous["quantity"]) + taken)
+                else:
+                    allocations.append({"id": identity, **{key: lot[key] for key in ("location_id", "lot_id", "resource_id")},
+                                        "binding_id": demand["binding_id"], "quantity": str(taken)})
+                lot["available"] -= taken
+                remaining -= taken
+                if not remaining:
+                    break
+        patch = {"allocations": allocations, "inventory_shortages": _recipe_shortages({**row, "allocations": allocations}),
+                 "updated_at": _now(), "actor_id": actor_id}
+        await db[UNITS].update_one({"_id": row["_id"], "user_id": owner, "state": "reserved"}, {"$set": patch})
+    from bundle_fulfillment_v2 import ready, refresh_requirements
+    if any(row.get("bundle_leaves") and not ready(row["bundle_leaves"]) for row in rows):
+        await refresh_requirements(db, owner, plan["order_id"], actor_id=actor_id)
+
+
+async def _amend_inventory_intake(db: Any, owner: str, plan: dict, lines: list[dict], normalized: list[dict],
+                                  version: dict, fingerprint: str, actor_id: str) -> dict:
+    """Reconcile unconsumed recipe deltas inside the established owner fence."""
+    old = {row["order_line_id"]: row for row in plan.get("lines") or []}
+    new = {row["order_line_id"]: row for row in normalized}
+    changed = {key for key in old.keys() | new.keys() if old.get(key) != new.get(key)}
+    bundle_changed = changed & (plan.get("bundle_snapshots") or {}).keys()
+    if bundle_changed:
+        # Stage ordinary recipe deltas first, then reuse the established frozen
+        # bundle amendment. Both stages share this owner's one transaction;
+        # consumed/frozen-policy conflicts roll every staged hold back.
+        ordinary = {key: row for key, row in new.items() if key not in bundle_changed}
+        ordinary.update({key: old[key] for key in bundle_changed})
+        staged_lines = sorted(ordinary.values(), key=lambda row: row["order_line_id"])
+        staged_fingerprint = _digest({"lines": staged_lines, "warehouse_ids": plan["warehouse_ids"]})
+        staged = await _amend_inventory_intake(
+            db, owner, plan, lines, staged_lines, version, staged_fingerprint, actor_id,
+        )
+        from bundle_fulfillment_v2 import amend_order, option_answers
+        answers = {_text(row.get("order_line_id") or row.get("order_item_id")): option_answers(row) for row in lines}
+        return await amend_order(db, owner, staged, normalized, version, fingerprint, actor_id, answers_by_line=answers)
+    rows = await _rows(db[UNITS], {"user_id": owner, "plan_id": plan["_id"]})
+    affected = [row for row in rows if row["order_line_id"] in changed]
+    if (plan.get("reconciliation_required") or any(row["state"] == "consumed" for row in affected)
+            or any(row.get("bundle_supplier_bridge_version") for row in affected)):
+        _fail("consumed_amendment_requires_reconciliation")
+    history = [*(plan.get("inventory_amendments") or []), {"source_version": plan["source_version"],
+        "lines": plan.get("lines") or [], "units": affected, "at": _now(), "actor_id": actor_id}]
+    if len(history) > 100 or len(json.dumps(history, default=str).encode()) > 8_000_000:
+        _fail("amendment_history_limit")
+    frozen_demands = {}
+    for key in changed & old.keys() & new.keys():
+        identity_fields = ("product_id", "variant_id", "selected_context", "prebuilt_receipts")
+        if all(old[key].get(field) == new[key].get(field) for field in identity_fields):
+            recipes = [row["resource_demands"] for row in affected if row["order_line_id"] == key and not row.get("prebuilt")]
+            if recipes:
+                if any(recipe != recipes[0] for recipe in recipes):
+                    _fail("frozen_recipe_ambiguous")
+                frozen_demands[key] = recipes[0]
+    for row in affected:
+        if row.get("prebuilt"):
+            await db[CLAIMS].delete_one({"_id": row["prebuilt"]["source_unit_id"], "plan_id": plan["_id"],
+                                         "order_line_id": row["order_line_id"], "unit_index": row["unit_index"]})
+        await db[UNITS].update_one({"_id": row["_id"], "user_id": owner}, {"$set": {
+            "state": "released", "allocations": [], "released_at": _now()}})
+    patch = {"lines": normalized, "source_version": version, "input_hash": fingerprint,
+             "inventory_amendments": history, "inventory_intake": True, "updated_at": _now()}
+    amended = {**plan, **patch}
+    await db[PLANS].update_one({"_id": plan["_id"], "user_id": owner}, {"$set": patch})
+    replacements = [row for row in normalized if row["order_line_id"] in changed]
+    if replacements:
+        await _reserve_plan_lines(db, owner, amended, lines, normalized, replacements, inventory_only=True,
+                                  replace_units=True, frozen_demands=frozen_demands)
+    return amended
 
 
 async def reserve_component_stock(db: Any, *, merchant_id: str, order_id: str,
                                   lines: list[dict], source_version: Any,
                                   source_created_at: Any = None,
-                                  warehouse_ids: list[str] | None = None, actor_id: str = "system") -> dict:
+                                  warehouse_ids: list[str] | None = None, actor_id: str = "system",
+                                  inventory_only: bool = False, preserve_line_ids: list[str] | None = None) -> dict:
     owner, order = _text(merchant_id), _text(order_id)
     if not owner or not order:
         _fail("owner_order_required")
     normalized = _lines(lines)
+    if type(inventory_only) is not bool or (preserve_line_ids and not inventory_only):
+        _fail("inventory_intake_invalid")
+    preserved = set(preserve_line_ids or [])
+    if any(not isinstance(key, str) or not key for key in preserved):
+        _fail("line_identity_invalid")
     warehouses = sorted(set(warehouse_ids or []))
     version, plan_id = _version(source_version), _id("component_plan", owner, order)
-    fingerprint = _digest({"lines": normalized, "warehouse_ids": warehouses})
 
     async def reserve(scoped):
+        accepted_lines = deepcopy(normalized)
         current = await scoped[PLANS].find_one({"_id": plan_id, "user_id": owner})
+        if preserved:
+            old = {row["order_line_id"]: row for row in (current or {}).get("lines") or []}
+            if not preserved <= old.keys() or preserved & {row["order_line_id"] for row in accepted_lines}:
+                _fail("preserved_line_identity_invalid")
+            accepted_lines = sorted([*accepted_lines, *(old[key] for key in preserved)], key=lambda r: r["order_line_id"])
+        fingerprint = _digest({"lines": accepted_lines, "warehouse_ids": warehouses})
         if current:
             comparison = _compare_version(version, current["source_version"])
             if current["state"] == "cancelled":
                 _fail("reaccept_review_required", plan_id=plan_id)
             if comparison < 0:
                 _fail("stale_source_version", plan_id=plan_id)
+            if not inventory_only and current.get("inventory_intake"):
+                await _assert_complete_recipe_units(scoped, owner, current)
             if current.get("input_hash") != fingerprint:
                 old_lines = {row["order_line_id"]: row for row in current.get("lines") or []}
-                new_lines = {row["order_line_id"]: row for row in normalized}
-                additions = [row for row in normalized if row["order_line_id"] not in old_lines]
+                new_lines = {row["order_line_id"]: row for row in accepted_lines}
+                changed_ids = {key for key in old_lines.keys() | new_lines.keys() if old_lines.get(key) != new_lines.get(key)}
+                additions = [row for row in accepted_lines if row["order_line_id"] not in old_lines]
                 append_only = bool(old_lines and additions) and all(
                     new_lines.get(key) == row for key, row in old_lines.items())
                 if (append_only and comparison > 0 and current.get("state") == "accepted"
                         and not current.get("reconciliation_required")
                         and warehouses == current.get("warehouse_ids", [])):
-                    await _require_added_line_review_context(scoped, owner, order)
-                    await _reserve_plan_lines(scoped, owner, current, lines, normalized, additions)
-                    patch = {"lines": normalized, "source_version": version, "input_hash": fingerprint,
+                    if not inventory_only:
+                        await _require_added_line_review_context(scoped, owner, order)
+                    await _reserve_plan_lines(scoped, owner, current, lines, accepted_lines, additions,
+                                              inventory_only=inventory_only)
+                    patch = {"lines": accepted_lines, "source_version": version, "input_hash": fingerprint,
                              "updated_at": _now()}
                     await scoped[PLANS].update_one({"_id": plan_id, "user_id": owner}, {"$set": patch})
-                    return await _public(scoped, owner, {**current, **patch})
-                if current.get("bundle_snapshots") and comparison > 0 and warehouses == current.get("warehouse_ids", []):
+                    current = {**current, **patch}
+                    if inventory_only:
+                        await _refresh_inventory_shortages(scoped, owner, current, actor_id)
+                    return await _public(scoped, owner, current)
+                if (current.get("bundle_snapshots") and comparison > 0 and warehouses == current.get("warehouse_ids", [])
+                        and (not inventory_only or changed_ids <= current["bundle_snapshots"].keys())):
                     from bundle_fulfillment_v2 import amend_order, option_answers
                     answers = {_text(row.get("order_line_id") or row.get("order_item_id")): option_answers(row) for row in lines}
-                    current = await amend_order(scoped, owner, current, normalized, version, fingerprint, actor_id, answers_by_line=answers)
+                    current = await amend_order(scoped, owner, current, accepted_lines, version, fingerprint, actor_id, answers_by_line=answers)
+                    if inventory_only:
+                        await _refresh_inventory_shortages(scoped, owner, current, actor_id)
+                    return await _public(scoped, owner, current)
+                if inventory_only and comparison > 0 and warehouses == current.get("warehouse_ids", []):
+                    current = await _amend_inventory_intake(
+                        scoped, owner, current, lines, accepted_lines, version, fingerprint, actor_id,
+                    )
+                    await _refresh_inventory_shortages(scoped, owner, current, actor_id)
                     return await _public(scoped, owner, current)
                 _fail("plan_conflict", plan_id=plan_id)
             if comparison > 0:
                 await scoped[PLANS].update_one({"_id": plan_id}, {"$set": {"source_version": version}})
                 current["source_version"] = version
+            if inventory_only:
+                await _refresh_inventory_shortages(scoped, owner, current, actor_id)
+            elif current.get("inventory_intake"):
+                await _assert_complete_recipe_units(scoped, owner, current)
             return await _public(scoped, owner, current, duplicate=True)
         created = await _new_cohort(scoped, owner, source_created_at)
         plan = {"_id": plan_id, "user_id": owner, "order_id": order, "state": "accepted", "source_created_at": created,
-                "input_hash": fingerprint, "source_version": version, "lines": normalized, "warehouse_ids": warehouses,
+                "input_hash": fingerprint, "source_version": version, "lines": accepted_lines, "warehouse_ids": warehouses,
                 "created_at": _now(), "actor_id": actor_id}
+        if inventory_only:
+            plan["inventory_intake"] = True
         await scoped[PLANS].insert_one(plan)
-        await _reserve_plan_lines(scoped, owner, plan, lines, normalized, normalized)
+        await _reserve_plan_lines(scoped, owner, plan, lines, accepted_lines, accepted_lines, inventory_only=inventory_only)
         return await _public(scoped, owner, plan)
     return await operational_owner(db, owner, reserve)
 
@@ -667,6 +833,7 @@ async def _deduct(db: Any, owner: str, allocations: list[dict]) -> None:
 
 
 _SUPPLIER_DEFER_REASONS = frozenset({
+    "component_inventory_shortage",
     "component_reservation_missing", "component_order_cancelled",
     "component_configuration_required", "component_canonical_order_required",
     "component_source_created_at_required", "component_execution_blocked",
@@ -722,6 +889,8 @@ async def consume_component_stock(db: Any, *, merchant_id: str, order_id: str,
             pending = [row for row in rows if row["state"] != "consumed"]
             if any(row["state"] != "reserved" for row in pending):
                 _fail("unit_released")
+            if any(_recipe_shortages(row) for row in pending):
+                _fail("inventory_shortage")
             from bundle_fulfillment_v2 import capture_actual_cost
             bundle_costs = {row["_id"]: await capture_actual_cost(scoped, owner, row)
                             for row in pending if row.get("bundle_leaves")}
