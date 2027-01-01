@@ -1,0 +1,39 @@
+{
+  "at": "2027-01-01T22:24:52.054259+00:00",
+  "run": 53207998899,
+  "attempt": 1,
+  "Source_A": "40667e2800c52d010418e4563a325a6384de312c",
+  "B": "7e128a60107944366d7ead625369941e2b82e6a6",
+  "base_J": "891e2c579bbd1742b97c791d422524b0824c9ffa",
+  "RG": "rg5-4d9f387fd340ba04ed446a4d769e122219cea2674afb05c92ea88da49e0f84e4",
+  "run_success": true,
+  "original_job_logs": [
+    {
+      "host": "20",
+      "job": 164771196908,
+      "name": "Emergent Host Node 20.20.2 clean-clone adapter rehearsal",
+      "file": "host20-original.log",
+      "bytes": 1191137,
+      "sha256": "781ae82adced322e67d33e6309bf1decff24f94673f09219c03c2c1de8084324",
+      "source_A_literal_present": true,
+      "B_literal_present": true,
+      "RG_literal_present": true
+    },
+    {
+      "host": "24",
+      "job": 164771196941,
+      "name": "Emergent Host Node 24.19.0 clean-clone adapter rehearsal",
+      "file": "host24-original.log",
+      "bytes": 1191494,
+      "sha256": "4cf21be2bbaedde9ce9d686527a0fb4d1db7200b5e95ed25fb8fe0129a9ad7d7",
+      "source_A_literal_present": true,
+      "B_literal_present": true,
+      "RG_literal_present": true
+    }
+  ],
+  "B_full_CI_accepted": false,
+  "native_App_rehearsal": false,
+  "production_changed": false,
+  "limits": "Original GitHub Linux clean-clone host adapter tests only; no current /app or Cloud Build/deployment/guard/verify acceptance.",
+  "independent_review": "Pending;original log bytes and API saved. Do not infer App or full B acceptance."
+}
