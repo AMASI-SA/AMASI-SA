@@ -1,0 +1,26 @@
+{
+  "observed_UTC": "2027-01-01 21:11:02 UTC",
+  "kind": "NATIVE_CODE_UI_READONLY_SUPPORT",
+  "Code_window": 5639006,
+  "Chrome_text_capture_succeeded": true,
+  "project_label": "salla-analytics",
+  "Code_workspace_folder": "/app",
+  "visible_terminal_labels": [
+    "Terminal1 bash",
+    "Terminal2 bash",
+    "Terminal input"
+  ],
+  "shell_roundtrip_executed": false,
+  "original_guard_HEAD_jobs_scheduler_read": false,
+  "original_guard_inactive_claimed": false,
+  "UI_input_actions": 0,
+  "App_source_or_lease_mutation": false,
+  "original_role": "Observatory2708; no handoff",
+  "coordination_comments": [
+    8291025411,
+    8291025764
+  ],
+  "privacy": "Only sanitized UI metadata retained. No raw URL query, session credential, browser buffer or screenshot in this checkpoint.",
+  "Production_changed": false,
+  "next": "Role owner can test actual original preflight if Code remains available. UI visibility alone does not prove terminal connection or any release gate."
+}
