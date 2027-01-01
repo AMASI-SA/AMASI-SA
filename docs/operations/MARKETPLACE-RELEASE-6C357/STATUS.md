@@ -57,6 +57,20 @@ the requested route; no TinyFish setup/run was started. The unresolved blocker
 is control/read access through the current Chrome tool, plus the unchanged
 shared-turn ordering. Do not infer either from window activation success.
 
+The owner then said "استخدم اتصالك". Root used the already connected Mezan
+tools: health returned ok=true, access=read-only at
+2027-01-01T19:06:59.843684+00:00. The read-only finance manifest reported
+verified_identity_available=true, protocol5,
+source_git_sha=4db4ad270b273a0df12ea8aefa06e7f1e630e003 and
+release_id=rg5-66bb6a4a01c5ff08f5f1044bded20abcffb5a4ef78d179320ef0afb7011a5926,
+boot_started_at=2027-01-01T17:32:47.475766+00:00. This is the prior financial
+runtime, not Marketplace3e. No balances were recalculated or refreshed and no
+commercial fields were copied to this record. The current Mezan tool catalogue
+has no deployment/Release Guard execution surface; connected GitHub supports
+source and checks but does not replace original /app status, shared handoff or
+Emergent publication. This diagnostic is not a fresh original guard status or
+post-deploy verify3. All approvals remain valid; access remains the blocker.
+
 Current source: `3e5528c987e025b4bd63748f2593b1a8b7d3ec8a`, based on reviewed J
 `6c357499c0e99d16861597bceba9cadc4fc84f08`. History J..HEAD for the intent is
 empty, intent/control/lockfile bytes remain inherited, and independent review
