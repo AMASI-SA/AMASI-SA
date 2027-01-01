@@ -1,5 +1,5 @@
 {
-  "updated_at_UTC": "2027-01-01 22:17:07 UTC",
+  "updated_at_UTC": "2027-01-01 22:23:18 UTC",
   "state": "INTENT_ONLY_B_PUSHED_ACTUAL45_SCOPE_PASS_FIRST_ORIGINAL_B_CI_PENDING",
   "source_A": "40667e2800c52d010418e4563a325a6384de312c",
   "tree": "82d39982f96aac64abf440ecd44e1569af41944d",
@@ -233,5 +233,19 @@
     },
     "pushed": true,
     "push_finished_at": "2027-01-01T22:16:18.749856+00:00"
-  }
+  },
+  "current_B_CI": {
+    "at": "2027-01-01T22:21:40Z",
+    "success": 19,
+    "conditional_skip": 1,
+    "pending": 6,
+    "failures": 0,
+    "accepted": false,
+    "snapshot": "M891E-ORIGINAL-B-CI-SNAPSHOT.json",
+    "Readiness": 53207998899,
+    "AMASI": 53207998898,
+    "Stock": 53207998983,
+    "Balance": 53207998977
+  },
+  "independent_B_graph_and_saved45_sha256": "d1765836343bab9e350f902acd23b3ccfa78f2b37b4507e82217dfee5044b301"
 }
