@@ -425,10 +425,79 @@
     "readiness_run_id": 53198851640,
     "inventory_run_id": 53198851816,
     "operational_run_id": 53198851581,
-    "exact_B_acceptance": "pending; no inheritance from A",
+    "exact_B_acceptance": "Original Linux Release Readiness SUCCESS; full PR rollup pending",
     "shared_slot_consumed": false,
     "full_local_filesystem_rejection_preserved": true,
     "original_scope_review": "Independent review found isolated B preparation allowed; intent path already admitted by existing scope guard; no scope or source changes required",
-    "proof_file_sha256": "8c5bf53951816b9565f08aa31ba497ca2db0a41b5e2d268161b70b331dc4e452"
+    "proof_file_sha256": "8c5bf53951816b9565f08aa31ba497ca2db0a41b5e2d268161b70b331dc4e452",
+    "original_readiness_acceptance": {
+      "run_id": 53198851640,
+      "source_A": "371f294b68dbf63eff07c932a72982c94a41eb34",
+      "intent_only_B": "036337d9fb83a5e2b86526fdbf4debcbf4ded594",
+      "conclusion": "success",
+      "frontend_full_loader_job": 164741111707,
+      "host20_adapter_job": 164746694776,
+      "host24_adapter_job": 164746694766,
+      "reviewed_intent_flag_from_original_log": true,
+      "source_and_deployment_ids_distinguished": true,
+      "static_artifact_review": {
+        "source_A": "371f294b68dbf63eff07c932a72982c94a41eb34",
+        "intent_only_B": "036337d9fb83a5e2b86526fdbf4debcbf4ded594",
+        "run": 53198851640,
+        "original_linux_readiness": "SUCCESS",
+        "host_generated_file_contents_identical": true,
+        "archives": [
+          {
+            "host": "20.20.2",
+            "artifact_id": 18426725376,
+            "zip_bytes": 4167984,
+            "zip_sha256": "db8362b5ce6fe69a6f9d8b486d12f05a00aef5367f6d37b6f0525ccea0d7a5ad",
+            "tar_sha256": "a469f6ffbe397fc0e9485adba0eb2a26ce9d9786c66c8286864980644448df48",
+            "regular_files": 403,
+            "public_build_files_verified": 397,
+            "runtime_identity_exact": true,
+            "intent_exact": true,
+            "frontend_meta_sha256": "6c55da0331abee526f1593fa8ac685b2089e099abbf63f715572636f94ac1e7a",
+            "frontend_proof_sha256": "2a7f46015b983e9b2f50b1b5e07cbbf05f2063a64ebfc122df343deabc853aea",
+            "candidate_RG": "rg5-1a02309b5d8c3ba8a2649ea9dcf1d865ad1ac4c523f95f699f15299797653736"
+          },
+          {
+            "host": "24.19.0",
+            "artifact_id": 18425018585,
+            "zip_bytes": 4161438,
+            "zip_sha256": "6b0a5062595c0e938624d8845c31b167ed4cb9f90085d79f8fe1558ee7fb9514",
+            "tar_sha256": "18962d010af458c4e19776b14358c3c4c5a014616a9bc593d2f5cad097687c9b",
+            "regular_files": 403,
+            "public_build_files_verified": 397,
+            "runtime_identity_exact": true,
+            "intent_exact": true,
+            "frontend_meta_sha256": "6c55da0331abee526f1593fa8ac685b2089e099abbf63f715572636f94ac1e7a",
+            "frontend_proof_sha256": "2a7f46015b983e9b2f50b1b5e07cbbf05f2063a64ebfc122df343deabc853aea",
+            "candidate_RG": "rg5-1a02309b5d8c3ba8a2649ea9dcf1d865ad1ac4c523f95f699f15299797653736"
+          }
+        ],
+        "review_mode": "static original-artifact content/hash review only; no extraction into/app or code execution",
+        "production_changed": false
+      },
+      "artifact_review_sha256": "473462570a709ba3b573676def8e650d363feff3b80984bc62eaafb8bbd0c6ac",
+      "full_pr_rollup": "pending;71pass2pending6non-success/conditional at last observation",
+      "production_verification": false,
+      "official_M": null
+    }
+  },
+  "official_access_observation": {
+    "method": "mcp__node_repl__js + preinstalled @oai/sky documented APIs",
+    "earlier_child_text_observation": "success only once for MongoView32769848; does not establish/app or Owner session",
+    "root_current_capture_failures": [
+      "Mezan106300040",
+      "Mezan33426342 recovery",
+      "Mongo32769848",
+      "Code5639006 after focus"
+    ],
+    "exact_error": "could not capture accessibility state for browser window",
+    "child_last_observation": "not executed; retained kernel reset after inactivity",
+    "ui_input": "focus only on observed Code window; no typing, commands, data or authentication",
+    "official_app_or_owner_access_proven": false,
+    "diagnostics_stopped": true
   }
 }
