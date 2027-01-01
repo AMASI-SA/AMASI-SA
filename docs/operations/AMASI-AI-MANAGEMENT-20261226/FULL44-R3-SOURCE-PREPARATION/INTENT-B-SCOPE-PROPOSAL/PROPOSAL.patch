@@ -1,0 +1,563 @@
+--- a/scripts/amasi_ai_scope_profile.py
++++ b/scripts/amasi_ai_scope_profile.py
+@@ -10,6 +10,9 @@
+ import argparse
+ import json
+ import os
++import re
++import subprocess
++import sys
+ from pathlib import Path
+ from typing import Mapping, Sequence
+ 
+@@ -410,6 +413,166 @@
+     return entries
+ 
+ 
++
++PROFIT_CAMPAIGN_INTENT_PATH = "release/release-intent-v5.json"
++
++
++def _profit_campaign_git(*args: str) -> bytes:
++    """Read Git only; never fetch, refresh an index, or consume build output."""
++    result = subprocess.run(
++        ["git", "-C", str(Path(__file__).resolve().parents[1]), *args],
++        stdout=subprocess.PIPE, stderr=subprocess.PIPE,
++        env=dict(os.environ, GIT_OPTIONAL_LOCKS="0", GIT_NO_LAZY_FETCH="1"),
++    )
++    if result.returncode:
++        raise ScopeProfileError("Cannot prove the deployment envelope from Git.")
++    return result.stdout
++
++
++def _profit_campaign_sha(value: object, label: str) -> str:
++    if not isinstance(value, str) or not re.fullmatch(r"[0-9a-f]{40}", value):
++        raise ScopeProfileError("Invalid full Git SHA for " + label + ".")
++    return value
++
++
++def _profit_campaign_json_pairs(pairs):
++    result = {}
++    for key, value in pairs:
++        if key in result:
++            raise ScopeProfileError("Duplicate field in tracked deployment intent.")
++        result[key] = value
++    return result
++
++
++def _profit_campaign_tracked_intent(commit: str) -> dict:
++    raw = _profit_campaign_git("ls-tree", "-z", commit, "--", PROFIT_CAMPAIGN_INTENT_PATH)
++    rows = [row for row in raw.split(b"\0") if row]
++    if len(rows) != 1:
++        raise ScopeProfileError("A tracked regular intent blob is required.")
++    try:
++        header, path = rows[0].split(b"\t", 1)
++        mode, kind, _ = header.split()
++        if path != PROFIT_CAMPAIGN_INTENT_PATH.encode() or kind != b"blob" or mode not in {b"100644", b"100755"}:
++            raise ScopeProfileError("A tracked regular intent blob is required.")
++        result = json.loads(
++            _profit_campaign_git("show", commit + ":" + PROFIT_CAMPAIGN_INTENT_PATH),
++            object_pairs_hook=_profit_campaign_json_pairs,
++        )
++    except ScopeProfileError:
++        raise
++    except (ValueError, UnicodeError) as error:
++        raise ScopeProfileError("Cannot parse the tracked deployment intent.") from error
++    if not isinstance(result, dict):
++        raise ScopeProfileError("The tracked deployment intent must be an object.")
++    return result
++
++
++def _profit_campaign_intent_header(payload: dict, keys, *, previous: bool) -> None:
++    schemas = {1, 2} if previous else {2}
++    schema = payload.get("schema_version")
++    canonical = (set(keys) - {"source_base_git_sha", "backend_runtime_source", "release_control_source"}
++                 if type(schema) is int and schema == 1 else set(keys))
++    production = PROFIT_CAMPAIGN_EVENT_METADATA["PULL_REQUEST_BASE_REF"]
++    if (type(schema) is not int or schema not in schemas or set(payload) != canonical
++            or payload.get("kind") != "mezan_emergent_release_intent_v1"
++            or type(payload.get("protocol_version")) is not int
++            or payload.get("protocol_version") != 5 or payload.get("branch") != production):
++        raise ScopeProfileError("Tracked intent schema, protocol, branch or fields are invalid.")
++    source = _profit_campaign_sha(payload.get("source_git_sha"), "intent source")
++    identity = payload.get("runtime_identity")
++    if (not isinstance(identity, dict) or identity.get("source_git_sha") != source
++            or identity.get("branch") != production
++            or type(identity.get("protocol_version")) is not int
++            or identity.get("protocol_version") != 5
++            or not re.fullmatch(r"rg5-[0-9a-f]{64}", str(identity.get("release_id") or ""))):
++        raise ScopeProfileError("Tracked intent runtime metadata is inconsistent.")
++    if not previous and identity.get("source_base_git_sha") != payload.get("source_base_git_sha"):
++        raise ScopeProfileError("Tracked intent runtime source base is inconsistent.")
++
++
++def validate_profit_campaign_deployment_paths(
++    paths: Sequence[str], env: Mapping[str, str] | None = None,
++) -> tuple[str, ...]:
++    """Account for all44 source paths plus one independently verified v5 intent.
++
++    This is a CI scope proof, not artifact/build, owner, lease or publish approval.
++    Source grants remain unchanged; the source-only validator still rejects intent.
++    """
++    metadata = os.environ if env is None else env
++    if select_profile(metadata) != PROFIT_CAMPAIGN_PROFILE:
++        raise ScopeProfileError("The exact approved same-repository integration PR is required.")
++    entries = tuple(paths)
++    envelope = PROFIT_CAMPAIGN_APPROVED_PATHS | {PROFIT_CAMPAIGN_INTENT_PATH}
++    if (len(entries) != len(envelope) or not all(isinstance(path, str) for path in entries)
++            or len(set(entries)) != len(entries) or set(entries) != envelope):
++        raise ScopeProfileError("The deployment envelope must account for all44 paths and the intent.")
++    base = _profit_campaign_sha(metadata.get("PULL_REQUEST_BASE_SHA"), "PR base")
++    head = _profit_campaign_sha(metadata.get("PULL_REQUEST_HEAD_SHA"), "PR head")
++    for sha in (base, head):
++        _profit_campaign_git("cat-file", "-e", sha + "^{commit}")
++    production = PROFIT_CAMPAIGN_EVENT_METADATA["PULL_REQUEST_BASE_REF"]
++    if _profit_campaign_git("rev-parse", "refs/remotes/origin/" + production).decode().strip() != base:
++        raise ScopeProfileError("The PR base differs from the fetched production Git ref.")
++    checkout = _profit_campaign_git("rev-parse", "HEAD").decode().strip()
++    if checkout != head:
++        parents = _profit_campaign_git("rev-list", "--parents", "-n", "1", checkout).decode().split()
++        if (parents != [checkout, base, head]
++                or _profit_campaign_git("rev-parse", checkout + "^{tree}")
++                != _profit_campaign_git("rev-parse", head + "^{tree}")):
++            raise ScopeProfileError("Checkout is neither PR head nor its exact tree-equivalent PR merge.")
++    if _profit_campaign_git("status", "--porcelain=v1", "-z", "--untracked-files=no"):
++        raise ScopeProfileError("Tracked checkout changes cannot prove a deployment envelope.")
++    actual = read_paths_nul(_profit_campaign_git(
++        "diff", "--name-only", "-z", "--no-renames", "--diff-filter=ACDMRT", base + "..." + head,
++    ))
++    if len(actual) != len(entries) or set(actual) != set(entries):
++        raise ScopeProfileError("The complete PR path input differs from Git.")
++    payload = _profit_campaign_tracked_intent(head)
++    source = _profit_campaign_sha(payload.get("source_git_sha"), "source A")
++    source_base = _profit_campaign_sha(payload.get("source_base_git_sha"), "source base J")
++    if source_base != base:
++        raise ScopeProfileError("This integration requires the exact fetched production base J.")
++    # Import only the Git/data adapter. Never import the operational guard or
++    # call load_release_intent, build/materialize, filesystem manifest or lease APIs.
++    root = Path(__file__).resolve().parents[1]
++    if str(root) not in sys.path:
++        sys.path.insert(0, str(root))
++    sys.dont_write_bytecode = True
++    try:
++        from scripts import emergent_deployment_adapter as adapter
++    except ImportError as error:
++        raise ScopeProfileError("The existing Git-only v5 adapter is unavailable.") from error
++    if adapter.REPO_ROOT.resolve() != root:
++        raise ScopeProfileError("Git adapter is not from the checked-out repository.")
++    _profit_campaign_intent_header(payload, adapter.INTENT_KEYS, previous=False)
++    _profit_campaign_intent_header(
++        _profit_campaign_tracked_intent(source_base), adapter.INTENT_KEYS, previous=True,
++    )
++    # The flags restrict Git behavior; they carry no acceptance/proof value.
++    before = {key: os.environ.get(key) for key in ("GIT_OPTIONAL_LOCKS", "GIT_NO_LAZY_FETCH")}
++    os.environ.update(GIT_OPTIONAL_LOCKS="0", GIT_NO_LAZY_FETCH="1")
++    try:
++        adapter._assert_candidate_source_transition(
++            source_git_sha=source, source_base_git_sha=source_base,
++        )
++        adapter.verify_release_intent_git(payload, deployment_git_sha=head)
++    except adapter.DeploymentAdapterError as error:
++        raise ScopeProfileError("Existing Git-only v5 verification did not pass.") from error
++    finally:
++        for key, value in before.items():
++            if value is None:
++                os.environ.pop(key, None)
++            else:
++                os.environ[key] = value
++    source_paths = read_paths_nul(_profit_campaign_git(
++        "diff", "--name-only", "-z", "--no-renames", "--diff-filter=ACDMRT", source_base, source,
++    ))
++    validate_profit_campaign_paths(source_paths, metadata)
++    if set(source_paths) != PROFIT_CAMPAIGN_APPROVED_PATHS:
++        raise ScopeProfileError("Source A must prove the complete original44-path integration.")
++    return entries
++
++
+ def main(argv: Sequence[str] | None = None) -> int:
+     parser = argparse.ArgumentParser(description=__doc__)
+     commands = parser.add_subparsers(dest="command", required=True)
+@@ -422,6 +585,8 @@
+     ads_intelligence.add_argument("--paths-nul", type=Path, required=True)
+     profit_campaign = commands.add_parser("check-profit-campaign-paths")
+     profit_campaign.add_argument("--paths-nul", type=Path, required=True)
++    deployment = commands.add_parser("check-profit-campaign-deployment-paths")
++    deployment.add_argument("--paths-nul", type=Path, required=True)
+     args = parser.parse_args(argv)
+     if args.command == "select-profile":
+         print(select_profile())
+@@ -429,7 +594,9 @@
+     try:
+         with args.paths_nul.open("rb") as source:
+             raw = source.read(MAX_PATH_BYTES + 1)
+-        if args.command == "check-profit-campaign-paths":
++        if args.command == "check-profit-campaign-deployment-paths":
++            validator = validate_profit_campaign_deployment_paths
++        elif args.command == "check-profit-campaign-paths":
+             validator = validate_profit_campaign_paths
+         elif args.command == "check-ads-intelligence-paths":
+             validator = validate_ads_intelligence_paths
+--- a/backend/tests/test_amasi_ai_scope_profile.py
++++ b/backend/tests/test_amasi_ai_scope_profile.py
+@@ -810,3 +810,340 @@
+     test_actual_workflow_shell_keeps_legacy_behavior_and_checks_whole_task_pr(
+         tmp_path, changed, metadata, exit_code, run_tests,
+     )
++
++
++# These fixtures exercise real local Git P->J->A->B with the actual data
++# verifier. They do not mock a verifier result, build, DB, provider, lease or UI.
++# Their minimal intent fixtures prove the scope/Git envelope only; original
++# Readiness remains responsible for the complete artifact/runtime identity.
++def _profit_scope_git(root, *args):
++    result = subprocess.run(
++        ["git", "-C", str(root), *args], check=True, capture_output=True, text=True,
++        env=dict(os.environ, GIT_OPTIONAL_LOCKS="0", GIT_NO_LAZY_FETCH="1", GIT_TERMINAL_PROMPT="0"),
++    )
++    return result.stdout.strip()
++
++
++def _profit_scope_commit_intent(case, payload, message="intent update"):
++    (case["root"] / "release/release-intent-v5.json").write_text(json.dumps(payload), encoding="utf-8")
++    _profit_scope_git(case["root"], "add", "release/release-intent-v5.json")
++    _profit_scope_git(case["root"], "commit", "-qm", message)
++    case["head"] = _profit_scope_git(case["root"], "rev-parse", "HEAD")
++    case["payload"] = payload
++
++
++@pytest.fixture
++def profit_campaign_git_factory(tmp_path):
++    from scripts import emergent_deployment_adapter as adapter
++    from unittest.mock import patch
++    count = 0
++
++    def create(*, touched_then_reverted=False, previous_bad=None, previous_schema=2):
++        nonlocal count
++        count += 1
++        root = tmp_path / ("git-pair-" + str(count))
++        root.mkdir()
++        _profit_scope_git(root, "init", "-q")
++        _profit_scope_git(root, "config", "user.name", "Synthetic Scope")
++        _profit_scope_git(root, "config", "user.email", "scope@example.test")
++        _profit_scope_git(root, "config", "core.autocrlf", "false")
++        for path in PROFIT_CAMPAIGN_PATHS:
++            target = root / path
++            target.parent.mkdir(parents=True, exist_ok=True)
++            target.write_text("baseline P\n", encoding="utf-8")
++        # Helper code is tracked unchanged in P, never sourced from build output.
++        for path in ("scripts/emergent_deployment_adapter.py", "backend/release_protocol_v5.py",
++                     "backend/frontend_build_identity.py"):
++            target = root / path
++            target.parent.mkdir(parents=True, exist_ok=True)
++            target.write_bytes((ROOT / path).read_bytes())
++        (root / "scripts/__init__.py").write_text("", encoding="utf-8")
++        (root / ".gitignore").write_text("frontend/build/\nbackend/release_identity.json\n__pycache__/\n", encoding="utf-8")
++        _profit_scope_git(root, "add", ".")
++        _profit_scope_git(root, "commit", "-qm", "synthetic source P")
++        previous = _profit_scope_git(root, "rev-parse", "HEAD")
++        prior_keys = (set(adapter.INTENT_KEYS) - {"source_base_git_sha", "backend_runtime_source", "release_control_source"}
++                      if previous_schema == 1 else set(adapter.INTENT_KEYS))
++        prior = {key: None for key in prior_keys}
++        prior.update(schema_version=previous_schema, kind=adapter.INTENT_KIND, protocol_version=5,
++                     source_git_sha=previous, branch="hotfix/prod-snap-meta-final",
++                     runtime_identity={"source_git_sha": previous, "branch": "hotfix/prod-snap-meta-final",
++                                       "protocol_version": 5, "release_id": "rg5-" + "0" * 64})
++        if previous_bad == "branch":
++            prior["branch"] = "other"
++        elif previous_bad == "runtime_source":
++            prior["runtime_identity"]["source_git_sha"] = "f" * 40
++        elif previous_bad == "schema_bool":
++            prior["schema_version"] = True
++        path = root / "release/release-intent-v5.json"
++        path.parent.mkdir()
++        path.write_text(json.dumps(prior), encoding="utf-8")
++        _profit_scope_git(root, "add", "release/release-intent-v5.json")
++        _profit_scope_git(root, "commit", "-qm", "synthetic prior intent J")
++        source_base = _profit_scope_git(root, "rev-parse", "HEAD")
++        _profit_scope_git(root, "update-ref", "refs/remotes/origin/hotfix/prod-snap-meta-final", source_base)
++        if touched_then_reverted:
++            original = path.read_bytes()
++            path.write_bytes(original + b" ")
++            _profit_scope_git(root, "commit", "-qam", "intent touch before A")
++            path.write_bytes(original)
++            _profit_scope_git(root, "commit", "-qam", "intent revert before A")
++        for relative in PROFIT_CAMPAIGN_PATHS:
++            target = root / relative
++            if relative in ("scripts/amasi_ai_scope_profile.py", ".github/workflows/snapchat-settings-management-v2.yml"):
++                target.write_bytes((ROOT / relative).read_bytes())
++            else:
++                target.write_text("source A " + relative + "\n", encoding="utf-8")
++        _profit_scope_git(root, "add", ".")
++        _profit_scope_git(root, "commit", "-qm", "synthetic full44 source A")
++        source = _profit_scope_git(root, "rev-parse", "HEAD")
++        payload = {key: None for key in adapter.INTENT_KEYS}
++        with patch.object(adapter, "REPO_ROOT", root):
++            backend = adapter._git_source_manifest(scope=adapter.BACKEND_RUNTIME_SOURCE_SCOPE,
++                                                   source_git_sha=source, source_base_git_sha=source_base)
++            control = adapter._git_source_manifest(scope=adapter.RELEASE_CONTROL_SOURCE_SCOPE,
++                                                   source_git_sha=source, source_base_git_sha=source_base)
++        payload.update(schema_version=2, kind=adapter.INTENT_KIND, protocol_version=5,
++                       source_git_sha=source, source_base_git_sha=source_base,
++                       branch="hotfix/prod-snap-meta-final", backend_runtime_source=backend,
++                       release_control_source=control,
++                       runtime_identity={"source_git_sha": source, "source_base_git_sha": source_base,
++                                         "branch": "hotfix/prod-snap-meta-final", "protocol_version": 5,
++                                         "release_id": "rg5-" + "1" * 64})
++        case = {"root": root, "base": source_base, "source": source, "previous": previous,
++                "paths": sorted((*PROFIT_CAMPAIGN_PATHS, "release/release-intent-v5.json"))}
++        _profit_scope_commit_intent(case, payload, "synthetic intent-only B")
++        # Deliberately invalid ignored build/identity sentinels must be irrelevant.
++        sentinel = root / "frontend/build/build-meta.json"
++        sentinel.parent.mkdir(parents=True, exist_ok=True)
++        sentinel.write_text("IGNORED-NOT-AN-INPUT", encoding="utf-8")
++        (root / "backend/release_identity.json").write_text("IGNORED-NOT-AN-INPUT", encoding="utf-8")
++        return case
++    return create
++
++
++def _profit_scope_cli(case, tmp_path, *, changed=None, metadata=None):
++    paths = tmp_path / "deployment-claims.nul"
++    claims = case["paths"] if changed is None else changed
++    paths.write_bytes(b"".join(path.encode("utf-8") + b"\0" for path in claims))
++    env = dict(os.environ, **profit_campaign_env(), PULL_REQUEST_BASE_SHA=case["base"],
++               PULL_REQUEST_HEAD_SHA=case["head"])
++    env.update(metadata or {})
++    return subprocess.run(
++        [sys.executable, "-B", str(case["root"] / "scripts/amasi_ai_scope_profile.py"),
++         "check-profit-campaign-deployment-paths", "--paths-nul", str(paths)],
++        cwd=case["root"], env=env, capture_output=True, text=True, timeout=60,
++    )
++
++
++@pytest.mark.parametrize("previous_schema", [1, 2])
++def test_profit_deployment_real_git_accepts_exact45_without_ignored_inputs_or_writes(
++    profit_campaign_git_factory, tmp_path, previous_schema,
++):
++    case = profit_campaign_git_factory(previous_schema=previous_schema)
++    root = case["root"]
++    index = (root / ".git/index").read_bytes()
++    sentinel = (root / "frontend/build/build-meta.json").read_bytes()
++    result = _profit_scope_cli(case, tmp_path)
++    assert result.returncode == 0, result.stdout + result.stderr
++    assert json.loads(result.stdout) == {"ok": True, "profile": "amasi-profit-campaign-integration-20261231", "validated_paths": 45}
++    assert (root / ".git/index").read_bytes() == index
++    assert (root / "frontend/build/build-meta.json").read_bytes() == sentinel
++    assert (root / "backend/release_identity.json").read_text() == "IGNORED-NOT-AN-INPUT"
++    assert not (root / ".git/mezan-production-release.lock").exists()
++    profile = load_profile()
++    assert len(profile.PROFIT_CAMPAIGN_APPROVED_PATHS) == 44
++    assert "release/release-intent-v5.json" not in profile.PROFIT_CAMPAIGN_APPROVED_PATHS
++
++
++def test_profit_deployment_accepts_only_tree_equivalent_actual_pr_merge(
++    profit_campaign_git_factory, tmp_path,
++):
++    case = profit_campaign_git_factory()
++    _profit_scope_git(case["root"], "checkout", "-qb", "synthetic-pr-merge", case["base"])
++    _profit_scope_git(case["root"], "merge", "--no-ff", "-qm", "synthetic PR merge", case["head"])
++    assert _profit_scope_git(case["root"], "rev-parse", "HEAD") != case["head"]
++    result = _profit_scope_cli(case, tmp_path)
++    assert result.returncode == 0, result.stdout + result.stderr
++
++
++@pytest.mark.parametrize("field,value", [
++    ("schema_version", 1), ("schema_version", True), ("protocol_version", 4), ("protocol_version", True),
++    ("branch", "main"), ("runtime_identity.branch", "other"),
++    ("runtime_identity.source_git_sha", "f" * 40), ("runtime_identity.source_base_git_sha", "f" * 40),
++])
++def test_profit_deployment_rejects_invalid_tracked_v5_metadata(
++    profit_campaign_git_factory, tmp_path, field, value,
++):
++    case = profit_campaign_git_factory()
++    payload = json.loads(json.dumps(case["payload"]))
++    if "." in field:
++        parent, key = field.split(".")
++        payload[parent][key] = value
++    else:
++        payload[field] = value
++    _profit_scope_commit_intent(case, payload)
++    result = _profit_scope_cli(case, tmp_path)
++    assert result.returncode == 1
++    assert json.loads(result.stdout)["ok"] is False
++
++
++@pytest.mark.parametrize("scope", ["backend_runtime_source", "release_control_source"])
++def test_profit_deployment_reuses_real_verifier_to_reject_git_manifest_tampering(
++    profit_campaign_git_factory, tmp_path, scope,
++):
++    case = profit_campaign_git_factory()
++    payload = json.loads(json.dumps(case["payload"]))
++    payload[scope]["source_root_tree_oid"] = "f" * 40
++    _profit_scope_commit_intent(case, payload)
++    result = _profit_scope_cli(case, tmp_path)
++    assert result.returncode == 1
++    assert "Git-only v5 verification" in json.loads(result.stdout)["error"]
++
++
++def test_profit_deployment_rejects_allowed_source_change_after_A(
++    profit_campaign_git_factory, tmp_path,
++):
++    case = profit_campaign_git_factory()
++    target = case["root"] / "backend/mezan_mcp/ads_decision_profit.py"
++    target.write_text("post-A change in an otherwise allowed source path\n", encoding="utf-8")
++    _profit_scope_git(case["root"], "commit", "-qam", "source mutation after A")
++    case["head"] = _profit_scope_git(case["root"], "rev-parse", "HEAD")
++    result = _profit_scope_cli(case, tmp_path)
++    assert result.returncode == 1
++    assert "Git-only v5 verification" in json.loads(result.stdout)["error"]
++
++
++def test_profit_deployment_rejects_intent_touch_and_revert_in_full_history(
++    profit_campaign_git_factory, tmp_path,
++):
++    case = profit_campaign_git_factory(touched_then_reverted=True)
++    result = _profit_scope_cli(case, tmp_path)
++    assert result.returncode == 1
++    assert "Git-only v5 verification" in json.loads(result.stdout)["error"]
++
++
++@pytest.mark.parametrize("bad", ["branch", "runtime_source", "schema_bool"])
++def test_profit_deployment_rejects_invalid_prior_J_envelope(
++    profit_campaign_git_factory, tmp_path, bad,
++):
++    case = profit_campaign_git_factory(previous_bad=bad)
++    result = _profit_scope_cli(case, tmp_path)
++    assert result.returncode == 1
++    assert json.loads(result.stdout)["ok"] is False
++
++
++@pytest.mark.parametrize("changed_key,value", [
++    ("PULL_REQUEST_HEAD_REPOSITORY", "fork/AMASI-SA"),
++    ("PULL_REQUEST_HEAD_REF", "codex/amasi-profit-campaign-integration-20270101-r3-m6c35-extra"),
++    ("PULL_REQUEST_BASE_REF", "main"), ("GITHUB_EVENT_NAME", "workflow_dispatch"),
++    ("PULL_REQUEST_HEAD_SHA", "not-a-sha"),
++])
++def test_profit_deployment_rejects_false_event_metadata_despite_proof_flags(
++    profit_campaign_git_factory, tmp_path, changed_key, value,
++):
++    case = profit_campaign_git_factory()
++    result = _profit_scope_cli(case, tmp_path, metadata={changed_key: value, "REVIEWED_B": "true", "MEZAN_RELEASE_USE_REVIEWED_INTENT": "1"})
++    assert result.returncode == 1
++    assert json.loads(result.stdout)["ok"] is False
++
++
++@pytest.mark.parametrize("claim", ["drop_intent", "drop_source", "add_unapproved"])
++def test_profit_deployment_rejects_incomplete_or_expanded_full_PR_claims(
++    profit_campaign_git_factory, tmp_path, claim,
++):
++    case = profit_campaign_git_factory()
++    changed = list(case["paths"])
++    if claim == "drop_intent":
++        changed.remove("release/release-intent-v5.json")
++    elif claim == "drop_source":
++        changed.remove("backend/mezan_mcp/ads_decision_profit.py")
++    else:
++        changed.append("backend/orders_db.py")
++    result = _profit_scope_cli(case, tmp_path, changed=changed)
++    assert result.returncode == 1
++    assert json.loads(result.stdout)["ok"] is False
++
++
++def test_profit_deployment_rejects_forged_head_and_stale_fetched_base(
++    profit_campaign_git_factory, tmp_path,
++):
++    case = profit_campaign_git_factory()
++    result = _profit_scope_cli(case, tmp_path, metadata={"PULL_REQUEST_HEAD_SHA": case["source"]})
++    assert result.returncode == 1
++    _profit_scope_git(case["root"], "update-ref", "refs/remotes/origin/hotfix/prod-snap-meta-final", case["previous"])
++    result = _profit_scope_cli(case, tmp_path)
++    assert result.returncode == 1
++    assert "fetched production" in json.loads(result.stdout)["error"]
++
++
++@pytest.mark.parametrize("kind", ["merge_tree", "foreign_parent"])
++def test_profit_deployment_rejects_non_equivalent_merge_or_foreign_checkout(
++    profit_campaign_git_factory, tmp_path, kind,
++):
++    case = profit_campaign_git_factory()
++    if kind == "merge_tree":
++        _profit_scope_git(case["root"], "checkout", "-qb", "bad-pr-merge", case["base"])
++        _profit_scope_git(case["root"], "merge", "--no-ff", "-qm", "synthetic PR merge", case["head"])
++        (case["root"] / "backend/mezan_mcp/ads_decision_profit.py").write_text("foreign source\n", encoding="utf-8")
++        _profit_scope_git(case["root"], "commit", "--amend", "-qam", "non-equivalent two-parent merge")
++    else:
++        _profit_scope_git(case["root"], "commit", "--allow-empty", "-qm", "same tree with foreign parent relation")
++    result = _profit_scope_cli(case, tmp_path)
++    assert result.returncode == 1
++    assert "Checkout" in json.loads(result.stdout)["error"]
++
++
++def test_profit_deployment_rejects_dirty_tracked_intent_without_reading_local_proof(
++    profit_campaign_git_factory, tmp_path,
++):
++    case = profit_campaign_git_factory()
++    (case["root"] / "release/release-intent-v5.json").write_text("{}", encoding="utf-8")
++    result = _profit_scope_cli(case, tmp_path)
++    assert result.returncode == 1
++    assert "Tracked checkout changes" in json.loads(result.stdout)["error"]
++
++
++def test_profit_deployment_rejects_duplicate_tracked_JSON_fields(
++    profit_campaign_git_factory, tmp_path,
++):
++    case = profit_campaign_git_factory()
++    path = case["root"] / "release/release-intent-v5.json"
++    text = path.read_text()
++    path.write_text('{"schema_version": 2,' + text[1:], encoding="utf-8")
++    _profit_scope_git(case["root"], "commit", "-qam", "duplicate intent field")
++    case["head"] = _profit_scope_git(case["root"], "rev-parse", "HEAD")
++    result = _profit_scope_cli(case, tmp_path)
++    assert result.returncode == 1
++    assert "Duplicate field" in json.loads(result.stdout)["error"]
++
++
++@pytest.mark.parametrize("invalid_manifest", [False, True])
++def test_profit_deployment_actual_workflow_routes_all45_and_forces_original_suites(
++    profit_campaign_git_factory, tmp_path, invalid_manifest,
++):
++    case = profit_campaign_git_factory()
++    if invalid_manifest:
++        payload = json.loads(json.dumps(case["payload"]))
++        payload["release_control_source"]["source_root_tree_oid"] = "f" * 40
++        _profit_scope_commit_intent(case, payload)
++    bash = (Path("C:/Program Files/Git/bin/bash.exe") if os.name == "nt"
++            else Path(shutil.which("bash") or "/missing-bash"))
++    assert bash.is_file(), "The complete workflow scope regression requires its CI shell."
++    body = textwrap.dedent(WORKFLOW.read_text().split("        run: |\n", 1)[1].split("\n  backend-tests:", 1)[0])
++    python = shlex.quote(sys.executable.replace("\\", "/"))
++    script = tmp_path / "real-git-workflow.sh"
++    script.write_text('python() { ' + python + ' "$@"; }\n' + body, encoding="utf-8", newline="\n")
++    output = tmp_path / "real-git-output.txt"
++    env = dict(os.environ, **profit_campaign_env(), PULL_REQUEST_BASE_SHA=case["base"],
++               PULL_REQUEST_HEAD_SHA=case["head"], RUNNER_TEMP=tmp_path.as_posix(),
++               GITHUB_OUTPUT=output.as_posix(), GITHUB_STEP_SUMMARY=(tmp_path / "summary.txt").as_posix())
++    result = subprocess.run([str(bash), "--noprofile", "--norc", script.as_posix()],
++                            cwd=case["root"], env=env, capture_output=True, text=True, timeout=60)
++    if invalid_manifest:
++        assert result.returncode != 0
++        assert not output.exists() or output.read_text() == ""
++    else:
++        assert result.returncode == 0, result.stdout + result.stderr
++        assert output.read_text() == "run_tests=true\n"
++        assert "validated_paths\": 45" in result.stdout
+--- a/.github/workflows/snapchat-settings-management-v2.yml
++++ b/.github/workflows/snapchat-settings-management-v2.yml
+@@ -87,7 +87,17 @@
+ 
+           # The integration profile has its own exact complete scope; no grant union.
+           if [[ "${scope_profile}" == "amasi-profit-campaign-integration-20261231" ]]; then
+-            python scripts/amasi_ai_scope_profile.py check-profit-campaign-paths --paths-nul "${changed_paths_nul}"
++            integration_intent_changed=false
++            for integration_path in "${changed_paths[@]}"; do
++              if [[ "${integration_path}" == "release/release-intent-v5.json" ]]; then
++                integration_intent_changed=true
++              fi
++            done
++            if [[ "${integration_intent_changed}" == "true" ]]; then
++              python scripts/amasi_ai_scope_profile.py check-profit-campaign-deployment-paths --paths-nul "${changed_paths_nul}"
++            else
++              python scripts/amasi_ai_scope_profile.py check-profit-campaign-paths --paths-nul "${changed_paths_nul}"
++            fi
+           fi
+ 
+           owned_changed=false
