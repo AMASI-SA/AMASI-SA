@@ -49,7 +49,7 @@
   },
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2694",
   "draft": false,
-  "state": "epoch4_active_source2702_role_pending_independent2705_has3shared_financial_CI_failures_private_retention_diagnostic_running",
+  "state": "epoch4_active_source2718_firstCI_pass_directChrome_recovered_native_gates_read_role_pending_night21quarantined_429_diagnostic",
   "development_acceptance": {
     "reviewed_source_sha": "42cfebf7b83fbd47bb13cdd8ba64b9ebc3c72fc2",
     "original_delivery_sha": "bc299d8440cfa8abf76c985117eae89cd262942d",
@@ -208,7 +208,7 @@
   "production_changed": true,
   "continuity_ledger": "Issue1006 is at platform comment limit; current task issue2673, Draft2683 and this separate unmerged Ops status branch hold continuation. Ops commits must not be merged into source A2 or after B.",
   "next_safe_action": "Coordinate current qualified2718/bfaf onJ891e with exact2714 owner closure and explicit role confirmation/ACK. Inspect original native work/scheduler quiet-window gate, preserve sanitized read-only evidence, then recheck guard/origin immediately before allowed A/B steps. Do not infer handoff from inactive guard or createB/rehearse/prepare/merge/publish before current conditions pass. Requalify2715 UI patch after main release settles; private90-day/config cutover still needs actual due_slot=None and all prior work complete.",
-  "previous_status_checkpoint_sha": "8f44818458d2e2852fbbcb6d27cdeccd1911ccc7",
+  "previous_status_checkpoint_sha": "3b0d11da7ecf5bd4d3cd74abc3457fe81a53d396",
   "historical_frozen_B_sha": "0954a2e528eeb1d8e8fb09436219162bbad9ca7e",
   "intent_commit_B": "094d15a5acd10cc5f7c46eba69de98cec9ac1f2b",
   "frozen_B_final_checks": {
@@ -2643,7 +2643,9 @@
       "own_remote_Linux_terminal_created": true,
       "first_original_guard_and_Git_read_success": true,
       "no_source_rehearsal_intent_lease_or_publication_change": true,
-      "earlier_Windows_failures_retained_as_history": true
+      "earlier_Windows_failures_retained_as_history": true,
+      "current_native_guard_Git_and_bounded_quiet_reads_complete": true,
+      "original_evidence_record": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8292392400"
     }
   },
   "historical_report_refresh_2705": {
