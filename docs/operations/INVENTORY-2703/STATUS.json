@@ -5,7 +5,7 @@
   "base": "6c357499c0e99d16861597bceba9cadc4fc84f08",
   "previous_draft_pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2706",
   "review_reference": "Current Draft review is linked from https://github.com/AMASI-SA/AMASI-SA/issues/2703; original2706 and its branch remain preserved",
-  "phase": "Historical fixed13 evidence verified; three old terminal hold references added; four conditional case previews prepared; audit-reader scope fix awaiting independent review and actual-Mongo acceptance",
+  "phase": "Historical39-record evidence verified and2542 candidates preserved; read-scope fix passed actual-Mongo788+22subtests/UI63; numeric corrections held for fresh movement identities",
   "production_changed": false,
   "deployment": "not authorized; not attempted; no lease or rehearsal",
   "correction": "preview only; no production backfill or provider stock push",
@@ -71,7 +71,42 @@
       },
       "classification": "Historical0e42/455f/924db failure: December2026 fixture assumptions on January2027. Upstream#2704 fixes the fixture clock and was integrated from6c357499; the latest merged-source gate is checked separately. No local financial-policy change."
     },
-    "exact_latest_head": "Current Draft checks linked from #2703 and immutable checkpoint comments bind subsequent source/tree identities; this file is not a release identity"
+    "exact_latest_head": "Current Draft checks linked from #2703 and immutable checkpoint comments bind subsequent source/tree identities; this file is not a release identity",
+    "active_commitment_followup": {
+      "source": "371f294b68dbf63eff07c932a72982c94a41eb34",
+      "tree": "a714eda609071e67a2e5058185cb1d1dee494c19",
+      "run_id": 53186472730,
+      "native_passed": 788,
+      "native_subtests_passed_from_log": 22,
+      "affected_unit_passed": 27,
+      "affected_actual_mongo_passed": 18,
+      "ui_passed": 63,
+      "skips_failures_errors": 0,
+      "reports": [
+        {
+          "file": "native/inventory-2703-tests.xml",
+          "bytes": 143473,
+          "sha256": "b4d0a169e324f160524658837ab3e684c9d9bb7d6a93a2d8250c2bab08509903"
+        },
+        {
+          "file": "ui/inventory-2703-ui.json",
+          "bytes": 17108,
+          "sha256": "a62d38f35660bd58c0524b7430f26c657e3b6450173cc98cf76d83156cebcb69"
+        }
+      ],
+      "run_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53186472730",
+      "native_job_id": 164701773858,
+      "ui_job_id": 164701773612,
+      "native_artifact_id": 18420143436,
+      "ui_artifact_id": 18420373867,
+      "production_profile": "Linux/Python3.12 actual production constraints including Pillow13.0.0+mezan.1; disposable Mongo7.0.16 replica set and standalone",
+      "independent_review": "No material defect in source delta or public audit-plan consistency; private evidence verified separately by root",
+      "source_base_classifier_exit": 0,
+      "source_base_classifier_resolved": "6c357499c0e99d16861597bceba9cadc4fc84f08",
+      "full_pr_checks": "pending; native and UI acceptance complete",
+      "production_changed": false,
+      "deployment_attempted": false
+    }
   },
   "independent_review": "Corrected coalesced eligibility/status-shape and pilot-reader lineage/actor/time/quantity gaps; no second writer or authority granted. Service/wire integration has its own exact-head CI gate.",
   "frozen_wire": {
@@ -91,19 +126,20 @@
     "Resolve branch/variant/component semantics and original-movement-specific differences before numerical correction",
     "Approve exact future cutoff, correction rows, measured live SLOs and ERP cutover independently; no activation implied"
   ],
-  "next_safe_action": "Verify the read-only active-commitment coverage delta on actual Mongo and preserve its exact source/head evidence; obtain fresh owner originals for current hold identities and broad scoped historical movement closure before approving numeric corrections or deployment.",
+  "next_safe_action": "Record final exact-head PR rollup; obtain fresh owner original hold/issue/custody evidence and scoped historical closure through existing authorized export/library before approving numeric corrections. No production merge/release/flags/writes are authorized.",
   "source_candidate_branch": "codex/inventory-engine-2703-current-prod",
   "code_candidate": {
-    "sha": "8956b04bf00261aaa1ae2ac7eaf05db64a020b9f",
-    "tree": "5fbbfd3cb0b4493827fcadfae17226b219b760dd",
+    "sha": "371f294b68dbf63eff07c932a72982c94a41eb34",
+    "tree": "a714eda609071e67a2e5058185cb1d1dee494c19",
     "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2709",
+    "source_branch": "codex/inventory-engine-2703-current-prod",
     "checks": {
-      "success": 71,
-      "conditionally_skipped": 6,
-      "failed": 0,
-      "pending": 0
+      "native_actual_mongo_and_ui": "success",
+      "full_rollup": "pending"
     },
-    "code_unchanged_in_audit_branch": true
+    "audit_branch_source_baseline": "8956b04bf00261aaa1ae2ac7eaf05db64a020b9f",
+    "audit_branch_changes_are_docs_only": true,
+    "new_code_is_on_separate_source_branch": true
   },
   "audit": {
     "report": "AUDIT-48H-20270101.md",
@@ -151,7 +187,20 @@
       "approved_quantity_corrections": 0,
       "applied_corrections": 0,
       "source_followup_branch": "codex/inventory-2703-active-commitment-audit",
-      "source_followup_hosted_acceptance": "pending"
+      "source_followup_hosted_acceptance": "PASS native788+22subtests/UI63; full rollup pending",
+      "source_head": "371f294b68dbf63eff07c932a72982c94a41eb34"
     }
+  },
+  "baseline_code_candidate": {
+    "sha": "8956b04bf00261aaa1ae2ac7eaf05db64a020b9f",
+    "tree": "5fbbfd3cb0b4493827fcadfae17226b219b760dd",
+    "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2709",
+    "checks": {
+      "success": 71,
+      "conditionally_skipped": 6,
+      "failed": 0,
+      "pending": 0
+    },
+    "code_unchanged_in_audit_branch": true
   }
 }

@@ -165,6 +165,41 @@
     "approved_quantity_corrections": 0,
     "applied_corrections": 0,
     "source_followup_branch": "codex/inventory-2703-active-commitment-audit",
-    "source_followup_hosted_acceptance": "pending"
+    "source_followup_hosted_acceptance": "PASS native788+22subtests/UI63; full rollup pending"
+  },
+  "source_followup_verification": {
+    "source": "371f294b68dbf63eff07c932a72982c94a41eb34",
+    "tree": "a714eda609071e67a2e5058185cb1d1dee494c19",
+    "run_id": 53186472730,
+    "native_passed": 788,
+    "native_subtests_passed_from_log": 22,
+    "affected_unit_passed": 27,
+    "affected_actual_mongo_passed": 18,
+    "ui_passed": 63,
+    "skips_failures_errors": 0,
+    "reports": [
+      {
+        "file": "native/inventory-2703-tests.xml",
+        "bytes": 143473,
+        "sha256": "b4d0a169e324f160524658837ab3e684c9d9bb7d6a93a2d8250c2bab08509903"
+      },
+      {
+        "file": "ui/inventory-2703-ui.json",
+        "bytes": 17108,
+        "sha256": "a62d38f35660bd58c0524b7430f26c657e3b6450173cc98cf76d83156cebcb69"
+      }
+    ],
+    "run_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53186472730",
+    "native_job_id": 164701773858,
+    "ui_job_id": 164701773612,
+    "native_artifact_id": 18420143436,
+    "ui_artifact_id": 18420373867,
+    "production_profile": "Linux/Python3.12 actual production constraints including Pillow13.0.0+mezan.1; disposable Mongo7.0.16 replica set and standalone",
+    "independent_review": "No material defect in source delta or public audit-plan consistency; private evidence verified separately by root",
+    "source_base_classifier_exit": 0,
+    "source_base_classifier_resolved": "6c357499c0e99d16861597bceba9cadc4fc84f08",
+    "full_pr_checks": "pending; native and UI acceptance complete",
+    "production_changed": false,
+    "deployment_attempted": false
   }
 }
