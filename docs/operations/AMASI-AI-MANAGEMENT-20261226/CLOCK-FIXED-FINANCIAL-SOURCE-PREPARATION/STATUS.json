@@ -1,5 +1,5 @@
 {
-  "state": "CURRENT_A19_RELEASE_TECHNICALLY_READY_EXACT_OWNER_APPROVAL_PENDING",
+  "state": "OWNER_APPROVED_NORMAL_MERGE_M6C35_APP_UPDATE_AND_OFFICIAL_BUILD_NEXT",
   "recorded_utc": "2027-01-01T16:04:28.150706+00:00",
   "parent_checkpoint": "fd55b66f4bc7fb40b4c612bc293abb20c3292345",
   "fresh_GitHub_Main": "0e42e04bd29ebad2734d4fc8abedffa865045391",
@@ -865,5 +865,48 @@
     "hosting_credit_banner": "Your published app can go offline in 5 days if you run out of credits. Add credits to ensure your app stays live always",
     "actions": "Closed own Code-link modal; opened Manage overview only. No Republish click, no payment or setting/Source/lease change.",
     "qualification": "Enabled Republish does not prove a new publication can complete or payment availability. No newer deployment or release-window exclusion asserted."
+  },
+  "updated_at": "2027-01-01T16:47:00Z",
+  "authorized_publication_2704": {
+    "owner_text": "اعتمد وانشر",
+    "approved": true,
+    "source_A": "4db4ad270b273a0df12ea8aefa06e7f1e630e003",
+    "intent_B": "a19fe68b564dc4725951ddbe696b5b4968e0bb0b",
+    "base_J": "0e42e04bd29ebad2734d4fc8abedffa865045391",
+    "normal_merge_M": "6c357499c0e99d16861597bceba9cadc4fc84f08",
+    "tree_exact_B": "0b9cc42c7972ac270e0d4b03d609572b6b81d563",
+    "runtime_release_id": "rg5-66bb6a4a01c5ff08f5f1044bded20abcffb5a4ef78d179320ef0afb7011a5926",
+    "guard_initial": {
+      "at": "2027-01-01T16:36:48.068389Z",
+      "active": false,
+      "app_head": "0e42e04bd29ebad2734d4fc8abedffa865045391",
+      "tracked_clean": true
+    },
+    "production_readonly_operational_observation": {
+      "cycle_status": "idle",
+      "phase": "complete",
+      "next_due_at": "2027-01-01T17:50:21.083000+00:00",
+      "reference_jobs": 318,
+      "reference_queued": 0,
+      "reference_running": 0,
+      "reference_truncated": false,
+      "worker_background_running": true,
+      "worker_last_run_ok": true,
+      "worker_observed_at": "2027-01-01T16:41:41.174000",
+      "scope": "Authenticated production GET cycle/reference-review-progress/worker status; reference jobs only, not global exclusion. Running daemon is preserved."
+    },
+    "m_push_ci": {
+      "security": "success",
+      "release_readiness": "success",
+      "codeql": "in_progress",
+      "observed_at": "2027-01-01T16:46:21Z"
+    },
+    "app_source_updated": false,
+    "lease_prepared": false,
+    "published": false,
+    "original_postpublish_verified": false,
+    "authorization_comment": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8285744153",
+    "merge_comment": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8285783265",
+    "next_safe_action": "Fresh original status, fetch/FF App to exact M, original yarn build without lease; materialization proof and CI then prepare/prepublish."
   }
 }
