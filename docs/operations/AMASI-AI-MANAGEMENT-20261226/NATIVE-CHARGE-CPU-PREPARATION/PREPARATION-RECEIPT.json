@@ -1,5 +1,5 @@
 {
-  "state": "REVIEWABLE_PREPARATION_ONLY",
+  "state": "SOURCE_A_PUSHED_DRAFT_PR_ORIGINAL_CI_PENDING",
   "patch": {
     "bytes": 10043,
     "sha256": "88752d3b12f9422ceef39a01eae01a23722339d05ccbd248e6fb8d44ad14feba",
@@ -31,10 +31,31 @@
     "canonical_encodings_after": 17
   },
   "max_cpu_seconds_unchanged": 1.5,
-  "raw_M_final_source_bound": false,
+  "raw_M_final_source_bound": true,
   "live_root_cause_proven": false,
   "live_fix_proven": false,
-  "new_source_ci_pr_candidate": false,
+  "new_source_ci_pr_candidate": {
+    "source_A": "ceae8915100f0ae3b8621c7b359d7f7e037a9657",
+    "parent_M": "6c357499c0e99d16861597bceba9cadc4fc84f08",
+    "tree": "a0a35927e38104b45497f4da23c76c22669514d7",
+    "branch": "codex/charge-payload-cpu-m6c35-20270101-1955",
+    "draft_pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2712",
+    "original_ci_attempt": 1,
+    "ci_status": "pending",
+    "base_records": 7821,
+    "new_records": 7822,
+    "outside_scope_exact_records": 7819,
+    "changed_paths": [
+      ".github/workflows/amasi-ai-management.yml",
+      "backend/operational_order_charge_export.py",
+      "backend/tests/test_operational_order_charge_payload_encoding.py"
+    ],
+    "AMASI_CI_selection": "Two additive lines select the new test in pull_request.paths and original pytest argv.",
+    "Snapchat_scope": "Dedicated suite not applicable; workflow and scope profile unchanged.",
+    "B": null,
+    "release_approval": null,
+    "production_changed": false
+  },
   "independent_review": {
     "verdict": "NO_BLOCKING_ISSUE_FOUND_IN_BOUNDED_TWO_FILE_STATIC_REVIEW",
     "report_sha256": "48af24820ddff709bbe7e90e0143899e666de60b4f1dff6ddff508a442bb89e8",
@@ -58,5 +79,27 @@
     "original_verify3": true,
     "fresh_native_inactive_at": "2027-01-01T18:12:14.270793+00:00",
     "ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8287686786"
+  },
+  "updated_at": "2027-01-01T20:12:00Z",
+  "actual_source_review": {
+    "report_sha256": "378ca0c41a577d2b94adfc754973f27d23800f4e6e4f5fa74f09ecdcd13af454",
+    "verdict": "No additional blocker in bounded three-file static delta; original Source CI required.",
+    "local_focused": {
+      "python": "Windows 3.13.15",
+      "passed": 104,
+      "scope_tests": 96,
+      "new_encoding_tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "exit_code": 0,
+      "xml_sha256": "74baa3c735d3fa1dc47c2c39c8a7b1ea1790e004c1702d23cf8f2f1dd2a58bce",
+      "synthetic_only": true
+    }
+  },
+  "attachments": {
+    "worktree_and_PR_attach_attempted": true,
+    "result": "thread attachment identity count exceeds 100",
+    "remote_source_recoverable": true
   }
 }
