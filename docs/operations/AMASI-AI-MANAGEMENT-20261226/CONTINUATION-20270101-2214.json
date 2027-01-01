@@ -3,9 +3,9 @@
   "status": "ACTIVE",
   "rrule": "RRULE:FREQ=HOURLY;INTERVAL=1",
   "target_thread_id": "01a2b2b2-703e-7933-827d-627d614c18df",
-  "prompt_sha256": "c922be7651f85da6a43d45d2ca8b175d74c23ce1b85c2b0dc25f1267c548d0d9",
-  "config_sha256": "01a8c7d09eaa0ebc0f2d2ad3c45abf605adb7942991e30534ea55d9eefd98636",
+  "prompt_sha256": "63b922edf0c55905d71cb5fec9ce543a4353ece8b61c57743e8cbcaf5e61dfb5",
+  "config_sha256": "2f581a1aeb8af78fe305f4e1a6d93e33fc6ac08d5b675d379efd8b21e294969a",
   "device_only": true,
   "requires_device_and_Codex_running": true,
-  "checkpoint": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8292422506"
+  "checkpoint": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8292538355"
 }
