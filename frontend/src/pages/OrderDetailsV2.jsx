@@ -1,3 +1,6 @@
+import useCampaignHover from "../hooks/useCampaignHover";
+import { campaignHoverKey, resolveOrderCampaign } from "../lib/orderCampaignAttribution";
+import { nativeHierarchy } from "../lib/nativeHierarchy";
 import stockApi from "../lib/api";
 import { OrderTrackingNotesPanel } from "./OrderTrackingNotes";
 import { useAuth } from "../context/AuthContext";
@@ -740,13 +743,20 @@ function AdvancedOrderInfo({ order }) {
     const attribution = firstPresent(order.utm, order.marketing, order.attribution, sourceObject.attribution, sourceObject.utm) || {};
     const source = firstPresent(order.source_native, order.source_name, sourceObject.source_native, sourceObject.source, attribution.source, attribution.utm_source, typeof order.source === "string" ? order.source : null);
     const medium = firstPresent(order.utm_medium, sourceObject.utm_medium, attribution.medium, attribution.utm_medium);
-    const campaign = firstPresent(order.utm_campaign, sourceObject.utm_campaign, attribution.campaign, attribution.utm_campaign);
+    const rows = useMemo(() => [order], [order]);
+    const reports = useCampaignHover(rows);
+    const report = reports[campaignHoverKey(order)];
+    const { displayName: campaign, ad } = nativeHierarchy(order, resolveOrderCampaign(order), report);
+    const campaignId = report?.campaign_id || sourceObject.campaign_id;
+    const verified = campaignId && sourceObject.match_status !== "conflicted";
+    const groupName = ad?.group_name || (verified && sourceObject.ad_squad_id && sourceObject.ad_squad_name);
+    const adName = ad?.ad_name || (verified && sourceObject.ad_id && sourceObject.ad_name);
     const channel = firstPresent(order.channel_native, order.channel, order.order_channel, sourceObject.channel, sourceObject.source_event);
     const device = firstPresent(order.device_name, order.device, order.client_device, sourceObject.device, sourceObject.device_type, attribution.device);
     const assignments = firstPresent(order.assignments, order.responsibilities, order.staff) || {};
     const operations = firstPresent(order.fulfillment, order.operations, order.tracking) || {};
     const rawUtm = sourceObject.utm_raw || {};
-    const attributionIncomplete = sourceObject.match_status !== "matched";
+    const attributionIncomplete = !verified;
 
     return (
         <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm" data-testid="order-v2-advanced-info">
@@ -756,12 +766,12 @@ function AdvancedOrderInfo({ order }) {
                     <div className="mb-3 flex items-center gap-2"><Megaphone size={21} className="text-violet-700" weight="fill" /><h3 className="font-extrabold">الإسناد الإعلاني</h3></div>
                     {attributionIncomplete && <div className="mb-3 rounded-xl border border-amber-300 bg-white p-3 text-sm font-bold text-amber-900">غير محسوم — إسناد الطلبات غير مكتمل: {sourceObject.unmatched_reason || "لم تصل هوية الحملة كاملة"}</div>}
                     <InfoRow label="المصدر" value={sourceObject.source || sourceObject.platform} />
-                    <InfoRow label="Campaign" value={sourceObject.campaign_name} />
-                    <InfoRow label="Campaign ID" value={sourceObject.campaign_id} />
-                    <InfoRow label="Ad Squad / Ad Set" value={sourceObject.ad_squad_name} />
-                    <InfoRow label="Ad Squad ID" value={sourceObject.ad_squad_id} />
-                    <InfoRow label="Ad" value={sourceObject.ad_name} />
-                    <InfoRow label="Ad ID" value={sourceObject.ad_id} />
+                    <InfoRow label="الحملة" value={campaign} />
+                    {verified && <InfoRow label="معرّف الحملة" value={campaignId} />}
+                    {groupName && <InfoRow label="المجموعة الإعلانية" value={groupName} />}
+                    {groupName && <InfoRow label="معرّف المجموعة" value={ad?.group_id || sourceObject.ad_squad_id} />}
+                    {adName && <InfoRow label="الإعلان" value={adName} />}
+                    {adName && <InfoRow label="معرّف الإعلان" value={ad?.ad_id || sourceObject.ad_id} />}
                     <InfoRow label="UTM الخام" value={Object.entries(rawUtm).filter(([, value]) => value).map(([key, value]) => `${key}=${value}`).join(" · ")} />
                     <InfoRow label="طريقة المطابقة" value={sourceObject.match_method} />
                     <InfoRow label="الثقة" value={`${Math.round(Number(sourceObject.match_confidence || 0) * 100)}%`} />
@@ -775,6 +785,8 @@ function AdvancedOrderInfo({ order }) {
                     <InfoRow label="المصدر" value={source} />
                     <InfoRow label="الوسيط" value={medium} />
                     <InfoRow label="الحملة" value={campaign} />
+                    {groupName && <InfoRow label="المجموعة الإعلانية" value={groupName} />}
+                    {adName && <InfoRow label="الإعلان" value={adName} />}
                     <InfoRow label="القناة" value={channel} />
                     <InfoRow label="الجهاز" value={device} />
                 </div>

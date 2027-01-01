@@ -1,3 +1,4 @@
+import { nativeHierarchy } from "../lib/nativeHierarchy";
 import { useId, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
@@ -60,20 +61,6 @@ function explanation(campaign, report) {
     return "بعض بيانات التقرير غير مكتملة؛ القيم غير المعروفة لا تُستبدل بصفر.";
 }
 
-function trackedAd(order, report) {
-    if (!report?.ads?.length || report.commerce_scope === "salla_utm_label") return null;
-    const sources = [order, order?.source, order?.utm, order?.source_details, order?.attribution, order?.marketing];
-    if (sources.some(s => s?.match_status === "conflicted")) return null;
-    const values = key => [...new Set(sources.map(s => String(s?.[key] ?? "").trim()).filter(Boolean))];
-    const ids = values("ad_id"), tags = values("utm_content"), groups = values("ad_squad_id");
-    if (ids.length > 1 || groups.length > 1 || (!ids.length && tags.length !== 1)) return null;
-    const matches = report.ads.filter(ad => ids.length ? ad.ad_id === ids[0]
-        : ad.ad_id === tags[0] || (ad.unique_name && ad.ad_name === tags[0]));
-    const ad = matches.length === 1 ? matches[0] : null;
-    if (!ad?.orders || !ad.ad_name || ad.ad_name === ad.ad_id || (groups.length && groups[0] !== ad.group_id)) return null;
-    return ad;
-}
-
 export default function CampaignHoverBadge({ badge, campaign, report, order }) {
     const ref = useRef(null);
     const tooltipRef = useRef(null);
@@ -118,12 +105,7 @@ export default function CampaignHoverBadge({ badge, campaign, report, order }) {
     const covered = accountTime(report?.spend_as_of, report?.timezone);
     const operatingFrom = report?.operating_basis?.date_from || report?.operating_basis?.date;
     const operatingTo = report?.operating_basis?.date_to || operatingFrom;
-    const ad = trackedAd(order, report);
-    const nativeName = report?.commerce_scope !== "salla_utm_label" && report?.campaign_name !== report?.campaign_id
-        ? report?.campaign_name : null;
-    const fallback = campaign?.campaignName || campaign?.campaignDisplay;
-    const displayName = nativeName || ((campaign?.campaignId || campaign?.campaignName) && fallback !== campaign.rawCampaign
-        && fallback !== campaign.campaignId ? fallback : null) || "اسم الحملة غير متوفر";
+    const { ad, displayName } = nativeHierarchy(order, campaign, report);
     const popupWidth = position?.width;
     useLayoutEffect(() => {
         if (!isShown) return undefined;

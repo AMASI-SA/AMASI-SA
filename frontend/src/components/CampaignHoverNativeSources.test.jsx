@@ -74,3 +74,15 @@ test.each([['a', true], [null, false], ['unknown', false]])('native hierarchy fo
     expect(tip.includes('فيديو البشت')).toBe(visible);
     expect(tip.includes('أطفال قطر')).toBe(visible);
 });
+
+test('order tracking labels are never substituted for missing native names', async () => {
+    const order = {source: {campaign_name: 'bisht kids', utm_campaign:'bisht kids',
+        utm_raw: {campaign:'bisht kids', content:'black'}}};
+    await act(async () => root.render(<CampaignHoverBadge badge={badge} order={order}
+        campaign={resolveOrderCampaign(order)}
+        report={{commerce_scope:'salla_utm_label',campaign_name:'bisht kids'}} />));
+    await show();
+    const text = document.querySelector('[role="tooltip"]').textContent;
+    expect(text).toContain('اسم الحملة غير متوفر');
+    expect(text).not.toContain('bisht kids');
+});
