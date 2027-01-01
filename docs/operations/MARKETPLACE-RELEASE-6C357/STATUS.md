@@ -65,7 +65,7 @@ Frontend artifact tree:
 d988bf92c93949dd531192b23a1321b66efe85227ab8ba299cc65cc7ff8ba493.
 This candidate remains **unadopted; no intent B, own lease or publication**.
 
-Release queue still owned by financial Root #2704. Latest
+Financial Root completed its prior release. The earlier
 [2563/8287536890](https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8287536890)
 records original verify exit0/verified=true/checks3 and status inactive, plus
 17:55 shared HEAD=origin=M6c357 and tracked-clean. No window has been handed
@@ -77,8 +77,13 @@ approves equivalent green Deployment finished wording only; no guard condition
 or financial/advertising permission changes. The actual answer was sent to
 financial Root and recorded in2563. Window handoff is still required and is
 not inferred from this wording approval; Observatory2708 retains its prior turn.
-No own /app access, lease, intent B,
-merge or publication. Observatory2708 retains its earlier queue position. If
+The later [2563/8287686786](https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8287686786)
+explicitly closes the financial turn and assigns the next turn to
+Observatory2673/2708 at source db118490d0382b81b72df69482009405dec9f1bb.
+After its completed verification/inactive, the turn returns to financial
+coordination; Marketplace remains next in order without its own shared turn.
+This allocation is acknowledged. No own /app access, lease, intent B,
+merge or publication. If
 Production advances before our turn, prepare a new current-base source/intent
 instead of reusing this base's identity.
 
