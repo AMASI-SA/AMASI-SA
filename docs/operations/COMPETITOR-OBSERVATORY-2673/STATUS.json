@@ -7,7 +7,7 @@
   "source_base_sha": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
   "status_branch": "codex/competitor-observatory-2673-ops",
   "status_branch_base_sha": "6b69ea5eaf2af9edce30b305a2a18424ebdaf1c7",
-  "observed_at_utc": "2027-01-01T18:19:33Z",
+  "observed_at_utc": "2027-01-01 19:17:35 UTC",
   "activation_checkpoint_update": {
     "configuration_epoch": 2,
     "equivalent_native_binding_active": true,
@@ -207,8 +207,8 @@
   },
   "production_changed": true,
   "continuity_ledger": "Issue1006 is at platform comment limit; current task issue2673, Draft2683 and this separate unmerged Ops status branch hold continuation. Ops commits must not be merged into source A2 or after B.",
-  "next_safe_action": "Restore Browser Use for this conversation or review the specifically requested original read-only native preflight evidence from the available Code operator. Verify current originalguardinactive, exact freshly fetchedJ6c357/branch/trackedclean and original work/scheduler conditions before any adoption/B/rehearsal. Source2708/db118 remains qualified/frozen and candidate unadopted. Do not reuse financial18:12 gates as receiver gates, do not infer general publication-wording waiver from cross-thread coordination, and do not change any lease/App/source yet. Worker90day cutover remains separately approved and pending no-due/idle interval; keep monitors unchanged.",
-  "previous_status_checkpoint_sha": "143e68cf40b76f38068172f5408d17d859fda676",
+  "next_safe_action": "Restore the official browser/Code read access; then perform fresh /app original guard status, fetch/HEAD/origin/branch/clean and work/scheduler gates for the allocated2708 role. Do not adopt candidate/createB/rehearse/prepare/merge/publish before the native gates. Current candidate remains source-only and unadopted. Private retention/90-day cutover still requires old/new due_slot=None and no queued/running work; no change during the current upcoming due window.",
+  "previous_status_checkpoint_sha": "980136551b2b8a40d407ad1f382b9f6a9cd21b1c",
   "historical_frozen_B_sha": "0954a2e528eeb1d8e8fb09436219162bbad9ca7e",
   "intent_commit_B": "094d15a5acd10cc5f7c46eba69de98cec9ac1f2b",
   "frozen_B_final_checks": {
@@ -1648,7 +1648,7 @@
     "both_bases_equal_in_9_reviewed_paths_before_transfer": true,
     "reviewed_transfer_receipt_SHA256": "30c02222505b24adff9f3c7e9385b9b384f7453714774feef116a5d5570d1707",
     "supervisor_requalification_instruction": "https://github.com/AMASI-SA/AMASI-SA/pull/2702#issuecomment-8260484782",
-    "fresh_source_qualification": "QUALIFIED_SOURCE_ONLY_AWAITING_ROLE_AND_NATIVE_RELEASE_GATES",
+    "fresh_source_qualification": "QUALIFIED_SOURCE_ROLE_ALLOCATED_NATIVE_ACCESS_BLOCKED",
     "source_old_successes_failures_candidates_not_transferred": true,
     "old_ancestry_not_merged": true,
     "inherited_J_financial_source_and_intent_preserved": true,
@@ -2023,23 +2023,35 @@
     "issue_record": "https://github.com/AMASI-SA/AMASI-SA/issues/2673#issuecomment-8281375742"
   },
   "latest_worker_readback": {
-    "observed_at_utc": "2027-01-01T17:02:48.547626+00:00",
-    "preview_running": true,
-    "preview_restart_count": 6,
-    "preview_current_OOM": false,
-    "preview_last_started_at": "2027-01-01T13:40:30.842903181Z",
-    "preview_log_error_counts": {
-      "worker_http_rejected": 2,
-      "worker_transport_unavailable": 4
-    },
-    "preview_log_SHA256": "e74914d45c4bdb019f104af0f181664ac652f737f81dbd9ea7e6c1fa361730fb",
-    "preview_restart_full_root_cause_unproven": true,
+    "observed_at_utc": "2027-01-01T19:15:59.573624+00:00",
+    "mode": "READ_ONLY SSH Docker exact-role state and exact existing systemd monitor states; no config credentials or permanent changes",
+    "worker_image": "sha256:d7bf469580e55fe026dc4029c0139bdf498270bd15db0b7142411df0d6e52a11",
     "collection_running": true,
     "collection_restart_count": 0,
-    "collection_OOM": false,
-    "four_existing_monitors_active": true,
-    "four_existing_monitors_same_original_PIDs": true,
-    "no_restart_stop_remove_or_new_permanent_launch_performed": true
+    "collection_current_OOM": false,
+    "preview_running": true,
+    "preview_restart_count": 12,
+    "preview_current_OOM": false,
+    "four_monitor_services_active_same_PID": true,
+    "host_readback_SHA256": "e83acd1112b4503c77fd74c8e271b67e0d64b31f7a1e344c01ca534ed4d8fe2a",
+    "preview_followup": {
+      "observed_at_utc": "2027-01-01T19:16:36.110618+00:00",
+      "original_private_receipt_SHA256": "6f2a38b28198c9c918ed41cc7c8ca1edd922e36a676fe2ef4867cba96ba10162",
+      "logs_since_utc": "2027-01-01T17:02:48Z",
+      "bounded_log_lines": 6,
+      "worker_http_rejected": 6,
+      "worker_transport_unavailable": 0,
+      "first_message_UTC": "2027-01-01T17:08:50.126246797Z",
+      "last_message_UTC": "2027-01-01T17:09:23.932865329Z",
+      "current_started_at": "2027-01-01T17:09:24.149675323Z",
+      "currently_restarting": false,
+      "current_exit_code": 0,
+      "current_OOM": false,
+      "traceback_count": 0,
+      "events_returned": 0,
+      "interpretation": "Preview count rose6 to12 before last start17:09. Bounded logs contain six fixed HTTP-rejected codes. No complete cause/status-code proof; no claim of historical zero OOM or exhaustive event history.",
+      "no_restart_or_policy_or_schedule_change": true
+    }
   },
   "current_report_refresh_followup": {
     "PR": 2705,
@@ -2533,6 +2545,19 @@
     "read_only_native_preflight_requested": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8288503715",
     "request_does_not_authorize_source_or_lease_or_publication_mutation": true,
     "old_financial18_12_gate_not_reused_as_receiver_gate": true,
-    "source_candidate_B_App_or_guard_mutation": false
+    "source_candidate_B_App_or_guard_mutation": false,
+    "latest_resume": {
+      "observed_at_utc": "2027-01-01 19:17:35 UTC",
+      "source_HEAD": "db118490d0382b81b72df69482009405dec9f1bb",
+      "fresh_origin_production": "6c357499c0e99d16861597bceba9cadc4fc84f08",
+      "local_tracked_and_untracked_clean": true,
+      "official_Windows_kernel_reinitialized_after_inactivity": true,
+      "Code_window_reselected_from_live_inventory": true,
+      "fresh_capture_and_single_selection_recovery_failed": true,
+      "capture_error": "could not capture accessibility state for browser window 5639006",
+      "coordinator_independently_confirmed_same_blocker": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8288632343",
+      "no_blind_input_or_native_shared_command": true,
+      "current_native_guard_jobs_scheduler_state": "UNVERIFIED; old financial18:12 snapshot not reused"
+    }
   }
 }
