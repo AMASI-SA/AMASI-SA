@@ -1,0 +1,13 @@
+{
+  "base": "9212a0e9c63f588e42290fa0af8e73e878ad82a8",
+  "paths": [
+    "scripts/amasi_ai_scope_profile.py",
+    "backend/tests/test_amasi_ai_scope_profile.py",
+    ".github/workflows/snapchat-settings-management-v2.yml"
+  ],
+  "sha256": {
+    "scripts/amasi_ai_scope_profile.py": "730a2dbdfc4d64f2061f03f3d2e3bead7c87b4571e263ba4e0d5a81503a5ee4d",
+    "backend/tests/test_amasi_ai_scope_profile.py": "0fbdf996115ad49e383b0898a4715c97515578fa130ca57e31291862bd842c74",
+    ".github/workflows/snapchat-settings-management-v2.yml": "32eca7de9d02c297ade9a0ec4fff09441a9826555bc92bccb86c3e842f208558"
+  }
+}
