@@ -7,6 +7,52 @@ only this recovery record; source stays on the separate linear branch and
 Draft [#2711](https://github.com/AMASI-SA/AMASI-SA/pull/2711). Do not deploy this
 evidence branch or merge status changes after freezing source A.
 
+### Source A evidence and coordination hold — 2027-01-02 Riyadh
+
+AMASI-SA/AMASI-SA #2677 / Draft #2717. Branch codex/marketplace-hub-release-891e2-linear
+A a2871a7ff3ce2212ed5783c6225cb59bd51ef001 above 891e2c579bbd1742b97c791d422524b0824c9ffa.
+GitHub compare confirmed one commit ahead and zero behind with the same
+131 paths and change counts as the accepted delta. The prior #2711 is
+historical. Do not merge the evidence branch or include later #2680 changes.
+
+Marketplace run 53200973741 on A succeeded. Both jobs' checkout SHAs matched.
+Backend job 164747810830 logged 1256 passed plus 44 subtests. Artifact
+18426058358, ZIP SHA256 ee3241d7f8b90552f7342ffb5525831f7abd81fe95aa76c483e3fa4bc87a3bd5,
+passed size, SHA256 and CRC checks. XML had 1300 results including subtests,
+106 Mongo cases and no skipped, failed or errored cases. Frontend job
+164747810556 logged 153 tests across 9 suites and a successful 7901-module build.
+
+Readiness 53200973656 passed on A, including the two host dispatcher contracts.
+These exclude the actual Host20/24 B rehearsals. Candidate 18426965341,
+expires 2027-01-03T21:23:10Z. ZIP size 527789 and SHA256
+55c26c56d63836a16977c62d39c642d897ce7797a935bce312fed9abdf447001 matched.
+CRC passed. JSON size 1851423, SHA256
+74c6ad29dd9c6ec25b496d1eb9769f6b80f7e88fd84c57aa071d067eb6308ca9.
+An independent data-only check returned 0 after comparing all records
+(1530 frontend, 1843 backend, 379 control) with Git object IDs, modes, sizes
+and hashes. For unchanged objects SHA256 came from the inherited manifest
+matched by blob. For 62 changed objects Git blob IDs and SHA256 were computed
+from the retrieved bytes. Both build passes matched, including build metadata.
+Recomputed candidate identity rg5-12956a4f13c08fff83e7df99962b10ee50ae371227a880c6d890df34b71b8ad4.
+Artifact tree d988bf92c93949dd531192b23a1321b66efe85227ab8ba299cc65cc7ff8ba493.
+Candidate only, never adopted. This read did not rehearse or operate a lease.
+
+Original guard status at 21:18:58 and 21:24:46 UTC on January 1 exited 0,
+active=true for deployment 891e2c579bbd1742b97c791d422524b0824c9ffa. The read network
+switch was not enabled in this terminal. This does not establish runtime state.
+#2563/8291211609 acknowledges the changed base and Observatory requalification.
+No explicit Marketplace handoff. Keep existing workers and monitors intact.
+Check for a new handoff and any concurrent operator before resuming. Re-read
+original guard and production. Requalify again if advanced. Do not reuse a
+candidate for a different base. No B, Marketplace lease, merge or publication.
+Production source and runtime changed by Marketplace — no.
+
+CI checkpoint before waiting for the other operator. 33 of 36 workflows passed.
+GitHub reported 58 success, 6 conditional skips and 3 in progress (Operational
+Stock Eligibility, Operational Balance Web and Review Completion Resumable).
+Check the current head again before continuing. Neither a green source nor
+an inactive guard alone grants the shared turn.
+
 ### Replacement operator checkpoint — 2027-01-02 Riyadh
 
 Task #2677, receipt 8290923365. The owner delegated the same limited merge
