@@ -1,6 +1,6 @@
 {
-  "state": "CURRENT_A19_NATIVE_PREFLIGHT_PASSED_OBSERVED_HOST24_HELPER_REVIEWED_NOT_STARTED",
-  "checkpoint_record": "CHECKPOINT-88.json",
+  "state": "CURRENT_A19_ORIGINAL_CI_COMPLETED_COLLECTION_PENDING_NATIVE_SINGLE_RUN_STARTED",
+  "checkpoint_record": "CHECKPOINT-89.json",
   "financial_Source": "12a27ff828a1a18f807b3543d8f7135409ae1182",
   "Draft_PR": 2660,
   "Source_CI": "30_ORIGINAL_WORKFLOW_SUCCESS_QUALIFIED",
@@ -9,8 +9,8 @@
   "intent_B": null,
   "publication_authority": false,
   "production_changed": false,
-  "next_safe_action": "Use this exact new helper SHA only. Run a single isolated native rehearsal after current original gates remain valid; capture/download originals. No App source/lease/Production or financial write.",
-  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-88.json",
+  "next_safe_action": "Collect and physically review current B original CI and current native archive, require original outer exit and seal. No repetition or publication without exact owner approval; continue independent stream preparation.",
+  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-89.json",
   "followups_run": 52634608959,
   "financial_source_CI_started": true,
   "financial_Draft_PR": 2664,
@@ -589,7 +589,7 @@
     "dynamic_expected_revision_and_complete_pagination": true
   },
   "native_rehearsal_preparation": {
-    "state": "ROOT_REVIEWED_SAME_ORIGINAL_REHEARSAL_WITH_OBSERVED_HOST24_INPUT_NOT_STARTED",
+    "state": "NATIVE_REHEARSAL_SINGLE_ORIGINAL_RUN_STARTED_NOT_YET_COMPLETE",
     "B": "a19fe68b564dc4725951ddbe696b5b4968e0bb0b",
     "A": "4db4ad270b273a0df12ea8aefa06e7f1e630e003",
     "base": "0e42e04bd29ebad2734d4fc8abedffa865045391",
@@ -605,7 +605,7 @@
     "guard_lease_App_tracked_Source_Production_or_business_change": false,
     "local_HTTP": "NOT_EXECUTED_NO_PORT_OPENED",
     "Root_execution_conditions": [
-      "Current native Host24.19.0/Yarn1.22.22 observed at15:17:37UTC; exact expected input, mismatch still stops. No host software was installed or upgraded by Root.",
+      "Actual pre-launch guard/Git/version gates succeeded; helper size and SHA verified before exactly one detached runner. No whole-process kill timeout or lease.",
       "Per-stage stdout/stderr/exit retained, only own cloned .git restored, no case deletion.",
       "Environment stage stdout includes pwd/versions then JSON and is not pure JSON.",
       "NATIVE-RESULT precedes sealing; actual outer exit and seal status plus archive readback are required, not NATIVE-RESULT alone.",
@@ -621,6 +621,30 @@
     "only_helper_change": "Expected host dispatcher input and explanatory comments20.20.2→observed24.19.0; no original Git/identity/build assertions changed.",
     "Root_stopped_before_clone_on_old_expected_input": true,
     "governed_Node22_23_2_and_Yarn1_22_22_unchanged": true,
-    "current_B_CI_Host24_success_is_separate_from_native_execution": true
+    "current_B_CI_Host24_success_is_separate_from_native_execution": true,
+    "started_utc": "2027-01-01T15:25:35.131030+00:00",
+    "immutable_helper_commit": "697d3dd48d7e94079bb13bec4e9e877b5d8cd2ad",
+    "private_started_receipt_SHA256": "364858921558fe85f29ebcdbfcec447e394472f8dde7fc06f9a43d9ca4b98702",
+    "original_guard_inactive_and_App_J_branch_tracked_clean_observed": true,
+    "first_four_original_stages_exit_zero": true,
+    "current_stage": "Own clone outer install/build sequence running; no final result or seal observed",
+    "original_native_artifact_download_and_acceptance_pending": true
+  },
+  "current_B_CI": {
+    "state": "AGENT_REPORTED_FIRST_ORIGINAL_B_CI_COMPLETE_ORIGINAL_ACQUISITION_AND_ROOT_ACCEPTANCE_PENDING",
+    "metadata": "007",
+    "metadata_utc": "2027-01-01T15:25:33.851+00:00",
+    "Actions_head": "a19fe68b564dc4725951ddbe696b5b4968e0bb0b",
+    "runtime_Source": "4db4ad270b273a0df12ea8aefa06e7f1e630e003",
+    "workflow_success": 25,
+    "workflow_conditional_skip": 1,
+    "jobs_success": 51,
+    "jobs_skip": 6,
+    "checks_success": 52,
+    "checks_skip": 6,
+    "alerts": [],
+    "attempt": 1,
+    "Actions_rerun": false,
+    "Root_CI_acceptance": false
   }
 }

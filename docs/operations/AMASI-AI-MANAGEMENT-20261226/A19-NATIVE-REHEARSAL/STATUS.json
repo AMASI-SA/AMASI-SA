@@ -1,5 +1,5 @@
 {
-  "state": "ROOT_REVIEWED_SAME_ORIGINAL_REHEARSAL_WITH_OBSERVED_HOST24_INPUT_NOT_STARTED",
+  "state": "NATIVE_REHEARSAL_SINGLE_ORIGINAL_RUN_STARTED_NOT_YET_COMPLETE",
   "B": "a19fe68b564dc4725951ddbe696b5b4968e0bb0b",
   "A": "4db4ad270b273a0df12ea8aefa06e7f1e630e003",
   "base": "0e42e04bd29ebad2734d4fc8abedffa865045391",
@@ -15,7 +15,7 @@
   "guard_lease_App_tracked_Source_Production_or_business_change": false,
   "local_HTTP": "NOT_EXECUTED_NO_PORT_OPENED",
   "Root_execution_conditions": [
-    "Current native Host24.19.0/Yarn1.22.22 observed at15:17:37UTC; exact expected input, mismatch still stops. No host software was installed or upgraded by Root.",
+    "Actual pre-launch guard/Git/version gates succeeded; helper size and SHA verified before exactly one detached runner. No whole-process kill timeout or lease.",
     "Per-stage stdout/stderr/exit retained, only own cloned .git restored, no case deletion.",
     "Environment stage stdout includes pwd/versions then JSON and is not pure JSON.",
     "NATIVE-RESULT precedes sealing; actual outer exit and seal status plus archive readback are required, not NATIVE-RESULT alone.",
@@ -31,5 +31,12 @@
   "only_helper_change": "Expected host dispatcher input and explanatory comments20.20.2→observed24.19.0; no original Git/identity/build assertions changed.",
   "Root_stopped_before_clone_on_old_expected_input": true,
   "governed_Node22_23_2_and_Yarn1_22_22_unchanged": true,
-  "current_B_CI_Host24_success_is_separate_from_native_execution": true
+  "current_B_CI_Host24_success_is_separate_from_native_execution": true,
+  "started_utc": "2027-01-01T15:25:35.131030+00:00",
+  "immutable_helper_commit": "697d3dd48d7e94079bb13bec4e9e877b5d8cd2ad",
+  "private_started_receipt_SHA256": "364858921558fe85f29ebcdbfcec447e394472f8dde7fc06f9a43d9ca4b98702",
+  "original_guard_inactive_and_App_J_branch_tracked_clean_observed": true,
+  "first_four_original_stages_exit_zero": true,
+  "current_stage": "Own clone outer install/build sequence running; no final result or seal observed",
+  "original_native_artifact_download_and_acceptance_pending": true
 }
