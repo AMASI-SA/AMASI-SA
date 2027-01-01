@@ -1,0 +1,158 @@
+{
+  "source_A": "ceae8915100f0ae3b8621c7b359d7f7e037a9657",
+  "parent_M": "6c357499c0e99d16861597bceba9cadc4fc84f08",
+  "source_CI_all_11_success": true,
+  "attempt": 1,
+  "runs": [
+    {
+      "id": 53192539797,
+      "name": "AMASI AI management contracts",
+      "head_sha": "ceae8915100f0ae3b8621c7b359d7f7e037a9657",
+      "event": "pull_request",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2027-01-01T20:06:56Z",
+      "updated_at": "2027-01-01T20:15:04Z",
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53192539797"
+    },
+    {
+      "id": 53192539440,
+      "name": "Snapchat Direct Active Publication",
+      "head_sha": "ceae8915100f0ae3b8621c7b359d7f7e037a9657",
+      "event": "pull_request",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2027-01-01T20:06:55Z",
+      "updated_at": "2027-01-01T20:07:41Z",
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53192539440"
+    },
+    {
+      "id": 53192539437,
+      "name": "Mezan Release Readiness",
+      "head_sha": "ceae8915100f0ae3b8621c7b359d7f7e037a9657",
+      "event": "pull_request",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2027-01-01T20:06:55Z",
+      "updated_at": "2027-01-01T20:08:08Z",
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53192539437"
+    },
+    {
+      "id": 53192539392,
+      "name": "Mobile Order Tracking",
+      "head_sha": "ceae8915100f0ae3b8621c7b359d7f7e037a9657",
+      "event": "pull_request",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2027-01-01T20:06:55Z",
+      "updated_at": "2027-01-01T20:09:06Z",
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53192539392"
+    },
+    {
+      "id": 53192539425,
+      "name": "Security Gate",
+      "head_sha": "ceae8915100f0ae3b8621c7b359d7f7e037a9657",
+      "event": "pull_request",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2027-01-01T20:06:55Z",
+      "updated_at": "2027-01-01T20:10:30Z",
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53192539425"
+    },
+    {
+      "id": 53192539390,
+      "name": "Qoyod Payment Freshness",
+      "head_sha": "ceae8915100f0ae3b8621c7b359d7f7e037a9657",
+      "event": "pull_request",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2027-01-01T20:06:55Z",
+      "updated_at": "2027-01-01T20:07:17Z",
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53192539390"
+    },
+    {
+      "id": 53192539433,
+      "name": "Snapchat Settings Management V2",
+      "head_sha": "ceae8915100f0ae3b8621c7b359d7f7e037a9657",
+      "event": "pull_request",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2027-01-01T20:06:55Z",
+      "updated_at": "2027-01-01T20:07:22Z",
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53192539433"
+    },
+    {
+      "id": 53192539432,
+      "name": "G47 Focused Integration",
+      "head_sha": "ceae8915100f0ae3b8621c7b359d7f7e037a9657",
+      "event": "pull_request",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2027-01-01T20:06:55Z",
+      "updated_at": "2027-01-01T20:14:23Z",
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53192539432"
+    },
+    {
+      "id": 53192539387,
+      "name": "CodeQL",
+      "head_sha": "ceae8915100f0ae3b8621c7b359d7f7e037a9657",
+      "event": "pull_request",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2027-01-01T20:06:55Z",
+      "updated_at": "2027-01-01T20:15:12Z",
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53192539387"
+    },
+    {
+      "id": 53192539420,
+      "name": "Operational Stock Eligibility",
+      "head_sha": "ceae8915100f0ae3b8621c7b359d7f7e037a9657",
+      "event": "pull_request",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2027-01-01T20:06:55Z",
+      "updated_at": "2027-01-01T20:21:55Z",
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53192539420"
+    },
+    {
+      "id": 53192539391,
+      "name": "Operational Balance Web",
+      "head_sha": "ceae8915100f0ae3b8621c7b359d7f7e037a9657",
+      "event": "pull_request",
+      "attempt": 1,
+      "status": "completed",
+      "conclusion": "success",
+      "created_at": "2027-01-01T20:06:55Z",
+      "updated_at": "2027-01-01T20:27:16Z",
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53192539391"
+    }
+  ],
+  "conditional_limits": "Workflow success is not a claim every conditional job ran. Source Snap-specific suite is inapplicable; native adapter rehearsals require B.",
+  "original_AMASI_evidence": {
+    "run": 53192539797,
+    "job": 164721000813,
+    "artifact": 18421754331,
+    "zip_sha256": "48c6c7040600295a237d5bd933cc205a55f34979131e33ca644b843a230dd87c",
+    "groups": {
+      "main": 1487,
+      "fee": 33,
+      "native_inventory": 93,
+      "owner_navigation": 20,
+      "issue_fees": 139
+    },
+    "failure_error_skip": 0,
+    "new_encoding_cases_exact_once": 8,
+    "peer_review_sha256": "dae803fa6a045a5673972e4510e262362dc7aa0bed092127fc72445b955bd4ee"
+  },
+  "production_changed": false
+}
