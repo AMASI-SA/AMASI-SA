@@ -1,5 +1,5 @@
 {
-  "state": "ORIGINAL_NATIVE_ALL13_STAGES_OUTER_EXIT_AND_SEAL_ZERO_ARCHIVE_ACQUIRED_PEER_REVIEW_PENDING",
+  "state": "ROOT_ACCEPTED_ORIGINAL_NATIVE_BUILD_EVIDENCE_WITH_PRIVATE_PERMISSION_AND_RUNTIME_LIMITS",
   "B": "a19fe68b564dc4725951ddbe696b5b4968e0bb0b",
   "A": "4db4ad270b273a0df12ea8aefa06e7f1e630e003",
   "base": "0e42e04bd29ebad2734d4fc8abedffa865045391",
@@ -22,7 +22,7 @@
     "Download native original evidence privately to D and inspect hashes/CRC before acceptance; GitHub Host CI is not Emergent proof."
   ],
   "exact_publication_approval": false,
-  "native_rehearsal_acceptance": false,
+  "native_rehearsal_acceptance": true,
   "original_helper_SHA256": "410c4e89fe344586eed7aa886b630f413a8d92170ccfaedf353c0914345b76fc",
   "native_preflight_SHA256": "d09c532c3ace11bedf0b5927f1d86fc2e1e260abec6b890bc58ef6acd7bd6e11",
   "actual_host_node": "24.19.0",
@@ -37,7 +37,7 @@
   "private_started_receipt_SHA256": "364858921558fe85f29ebcdbfcec447e394472f8dde7fc06f9a43d9ca4b98702",
   "original_guard_inactive_and_App_J_branch_tracked_clean_observed": true,
   "first_four_original_stages_exit_zero": true,
-  "current_stage": "All original native stages finished successfully. Root acquired and read originals; independent native review pending. Private generated archive is not a deployment input.",
+  "current_stage": "Native technical acceptance complete. Await separate exact owner publication approval; private artifacts not deployment inputs.",
   "original_native_artifact_download_and_acceptance_pending": false,
   "finished_utc": "2027-01-01T15:27:44.927889+00:00",
   "original_stages": 13,
@@ -60,6 +60,12 @@
   "mode_difference_count": 405,
   "original_App_tracked_unchanged_and_guard_inactive_before_after": true,
   "platform_snapshot_observed": false,
-  "independent_native_review_and_acceptance_pending": true,
-  "Root_own_reader_refusal_qualification": "Own data reader204V1 stopped on an extra cross-substrate mode equality assumption. V1/refusal retained; V2 proves all400file bodies and406paths exact while retaining405private-mode differences. No original assertion or build changed or rerun."
+  "independent_native_review_and_acceptance_pending": false,
+  "Root_own_reader_refusal_qualification": "Own data reader204V1 stopped on an extra cross-substrate mode equality assumption. V1/refusal retained; V2 proves all400file bodies and406paths exact while retaining405private-mode differences. No original assertion or build changed or rerun.",
+  "peer_report_SHA256": "236245e482f2b167a2fde29b3582231f761b69776f578a2592b0ad6a89c4fd72",
+  "peer_manifest_SHA256": "b633a99d3671dd0aea572b9238eca1a383d1a5e2ba81f59f5221069995e446d8",
+  "Root_native_acceptance_SHA256": "298d272c9abbc6f226a68c702e17fb65f103e3344e00db2a5ff4a0f3ab258b11",
+  "all1722_peer_bodies_read_by_Root": true,
+  "canonical396record_artifact_tree_independently_recomputed": true,
+  "both_original_embedded_Python_blocks_text_exact_frozen_workflow": true
 }

@@ -1,7 +1,7 @@
 {
-  "state": "CURRENT_A19_ORIGINAL_CI_TECHNICALLY_ACCEPTED_NATIVE_ORIGINALS_SUCCESS_PEER_REVIEW_PENDING",
-  "recorded_utc": "2027-01-01T15:48:06.341793+00:00",
-  "parent_checkpoint": "3aa7544646126b28f620aa35b74c864827c4c592",
+  "state": "CURRENT_A19_RELEASE_TECHNICALLY_READY_EXACT_OWNER_APPROVAL_PENDING",
+  "recorded_utc": "2027-01-01T16:04:28.150706+00:00",
+  "parent_checkpoint": "fd55b66f4bc7fb40b4c612bc293abb20c3292345",
   "fresh_GitHub_Main": "0e42e04bd29ebad2734d4fc8abedffa865045391",
   "current_financial_source": {
     "state": "EXACT_INTENT_ONLY_B_PUSHED_FIRST_ORIGINAL_B_CI_RUNNING",
@@ -438,7 +438,7 @@
     "B_task_branch_pushed": true,
     "B_push_count": 1
   },
-  "next_safe_action": "Finish independent native review, preserve concrete exact-version owner handoff, then ask required publication approval. No merge/publish/lease/App source or business write while approval absent.",
+  "next_safe_action": "Request exact pair publication approval after this handoff is remotely read back. While absent, no production merge, App source/materialization, guard lease/prepare/prepublish/publish or business write. After approval refetch origin and recheck operational window; normal merge M must have exact B tree and current source ancestry; inspect original M checks, preserve App files, materialize through official build entrypoint before original release gates. No credit to old snapshots.",
   "Root_current_Source_CI_and_candidate_acceptance": {
     "state": "ROOT_ACCEPTED_4DB4_ORIGINAL_SOURCE_CI_AND_CURRENT_CANDIDATE_FOR_B_PREPARATION_ONLY",
     "Source_A": "4db4ad270b273a0df12ea8aefa06e7f1e630e003",
@@ -614,7 +614,7 @@
     "dynamic_expected_revision_and_complete_pagination": true
   },
   "native_rehearsal_preparation": {
-    "state": "ORIGINAL_NATIVE_ALL13_STAGES_OUTER_EXIT_AND_SEAL_ZERO_ARCHIVE_ACQUIRED_PEER_REVIEW_PENDING",
+    "state": "ROOT_ACCEPTED_ORIGINAL_NATIVE_BUILD_EVIDENCE_WITH_PRIVATE_PERMISSION_AND_RUNTIME_LIMITS",
     "B": "a19fe68b564dc4725951ddbe696b5b4968e0bb0b",
     "A": "4db4ad270b273a0df12ea8aefa06e7f1e630e003",
     "base": "0e42e04bd29ebad2734d4fc8abedffa865045391",
@@ -637,7 +637,7 @@
       "Download native original evidence privately to D and inspect hashes/CRC before acceptance; GitHub Host CI is not Emergent proof."
     ],
     "exact_publication_approval": false,
-    "native_rehearsal_acceptance": false,
+    "native_rehearsal_acceptance": true,
     "original_helper_SHA256": "410c4e89fe344586eed7aa886b630f413a8d92170ccfaedf353c0914345b76fc",
     "native_preflight_SHA256": "d09c532c3ace11bedf0b5927f1d86fc2e1e260abec6b890bc58ef6acd7bd6e11",
     "actual_host_node": "24.19.0",
@@ -652,7 +652,7 @@
     "private_started_receipt_SHA256": "364858921558fe85f29ebcdbfcec447e394472f8dde7fc06f9a43d9ca4b98702",
     "original_guard_inactive_and_App_J_branch_tracked_clean_observed": true,
     "first_four_original_stages_exit_zero": true,
-    "current_stage": "All original native stages finished successfully. Root acquired and read originals; independent native review pending. Private generated archive is not a deployment input.",
+    "current_stage": "Native technical acceptance complete. Await separate exact owner publication approval; private artifacts not deployment inputs.",
     "original_native_artifact_download_and_acceptance_pending": false,
     "finished_utc": "2027-01-01T15:27:44.927889+00:00",
     "original_stages": 13,
@@ -675,8 +675,14 @@
     "mode_difference_count": 405,
     "original_App_tracked_unchanged_and_guard_inactive_before_after": true,
     "platform_snapshot_observed": false,
-    "independent_native_review_and_acceptance_pending": true,
-    "Root_own_reader_refusal_qualification": "Own data reader204V1 stopped on an extra cross-substrate mode equality assumption. V1/refusal retained; V2 proves all400file bodies and406paths exact while retaining405private-mode differences. No original assertion or build changed or rerun."
+    "independent_native_review_and_acceptance_pending": false,
+    "Root_own_reader_refusal_qualification": "Own data reader204V1 stopped on an extra cross-substrate mode equality assumption. V1/refusal retained; V2 proves all400file bodies and406paths exact while retaining405private-mode differences. No original assertion or build changed or rerun.",
+    "peer_report_SHA256": "236245e482f2b167a2fde29b3582231f761b69776f578a2592b0ad6a89c4fd72",
+    "peer_manifest_SHA256": "b633a99d3671dd0aea572b9238eca1a383d1a5e2ba81f59f5221069995e446d8",
+    "Root_native_acceptance_SHA256": "298d272c9abbc6f226a68c702e17fb65f103e3344e00db2a5ff4a0f3ab258b11",
+    "all1722_peer_bodies_read_by_Root": true,
+    "canonical396record_artifact_tree_independently_recomputed": true,
+    "both_original_embedded_Python_blocks_text_exact_frozen_workflow": true
   },
   "native_current_preflight": {
     "state": "ACTUAL_NATIVE_CODE_PREFLIGHT_INACTIVE_CLEAN_J_HOST24_REVIEW_REQUIRED_BEFORE_REHEARSAL",
@@ -773,5 +779,91 @@
     "NATIVE-A19-ROOT-FULL-READBACK-204-V2.json": "f0fb234fd045fe01fee9e79586641603bde16cf0cb72b20392a2db2eab2e4d3e",
     "A19-HOST-PEER-ROOT-READBACK-206.json": "e28ac675c68282d8e514d2b10102d4a8c035b71fae0f1e6acce2cec739208ddb"
   },
-  "current_B_Host_peer_report_SHA256": "4f9326b038fc88d786aabaf1b29b5e9fe764eb1feca998ef8e718795a8c68756"
+  "current_B_Host_peer_report_SHA256": "4f9326b038fc88d786aabaf1b29b5e9fe764eb1feca998ef8e718795a8c68756",
+  "Root_native_acceptance": {
+    "state": "ROOT_ACCEPTED_EXACT_A19_ORIGINAL_NATIVE_BUILD_REHEARSAL_WITH_RECORDED_LIMITS",
+    "recorded_utc": "2027-01-01T16:02:27.070330+00:00",
+    "identities": {
+      "B": "a19fe68b564dc4725951ddbe696b5b4968e0bb0b",
+      "A": "4db4ad270b273a0df12ea8aefa06e7f1e630e003",
+      "J": "0e42e04bd29ebad2734d4fc8abedffa865045391",
+      "RG": "rg5-66bb6a4a01c5ff08f5f1044bded20abcffb5a4ef78d179320ef0afb7011a5926"
+    },
+    "Root_input_pins": {
+      "ROOT-A19-ORIGINAL-CI-ACCEPTANCE-205.json": "2fe9ab236181cc2377a6e94e5c158ce2e87e2d79135378b5a327981a7c7cd418",
+      "NATIVE-A19-ROOT-FULL-READBACK-204-V2.json": "f0fb234fd045fe01fee9e79586641603bde16cf0cb72b20392a2db2eab2e4d3e",
+      "POSTPUBLISH-PLAN-ROOT-READBACK-210.json": "6455d5f7e53c6bb1e42dc5ff07f79378f2080b459ff40b6dcd36ac6e11159cb5"
+    },
+    "peer_report_SHA256": "236245e482f2b167a2fde29b3582231f761b69776f578a2592b0ad6a89c4fd72",
+    "peer_manifest_SHA256": "b633a99d3671dd0aea572b9238eca1a383d1a5e2ba81f59f5221069995e446d8",
+    "peer_delivery_SHA256": "286ee3d9acdfe9fb795728999ce3e54316cc9bf444e8b2c8e830a81158b13284",
+    "all1722_peer_file_bodies_sizes_SHA_exact": true,
+    "original_ZIP_SHA256": "664b7d0a5014984742d6b0e138c0eb34f60c1c1b483050ec1eb5fb362dcb9b0a",
+    "native_archive_SHA256": "90d05c5b7b791c4a3eb59ea5bb90b73c79f937fa85e4d74a978ac5b7d1828f02",
+    "13_stage_outer_restore_and_seal_exits_zero": true,
+    "current_frozen_intent_identity_repro_build_package_contract_verified": true,
+    "generated_regular_bodies_exact_to_Host24": 400,
+    "canonical396record_artifact_tree_independently_recomputed_by_peer": true,
+    "private_permission_differences": 405,
+    "original_assertions_removed_changed_or_rerun": false,
+    "Root_and_peer_data_reader_refusals_preserved": true,
+    "limits": [
+      "Native private clone Linux/aarch64 Host24/governedNode22.23.2; not a Cloud platform snapshot or production publish.",
+      "Private0600/0700 archive is evidence only; it is not copied to App/public staging. Generated semantic hashes exclude permission modes, Source predicates retain owner-safe and executable-category rules, backend identity exact0644 exception preserved. Public serving-user/layout/HTTP not observed.",
+      "Local HTTP NOT_EXECUTED; no production financial completeness, source cap cause or below2second latency proof.",
+      "13successful original stages, exit/seal and later actual identity coexist with original Yarn/Vite/CSS/chunk warnings and3pre-materialization FileNotFoundError diagnostics; no PID attribution.",
+      "Original before/after inactive guard and AppJ/tracked-clean are point observations, not current global jobs/cycle exclusion or publication permission.",
+      "Emergent UI currently shows old100th/2826a2f with Republish visible and credit-exhaustion warning; availability of a new publication remains unproved."
+    ],
+    "required_next": "Preserve final handoff and checkpoint, then obtain separate exact-version owner approval before normal production merge, App source/materialization and original prepare/prepublish/publish/verify.",
+    "owner_publication_approval": false,
+    "Production_merge_publish_prepare_or_business_write": false
+  },
+  "owner_handoff_path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/CLOCK-FIXED-FINANCIAL-SOURCE-PREPARATION/OWNER-HANDOFF.ar.md",
+  "owner_handoff_SHA256": "98c84e363fbd541a2b76acb01c53cf3209abaccf45407e187780c752924030c1",
+  "postpublish_readonly_recipe_path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/CLOCK-FIXED-FINANCIAL-SOURCE-PREPARATION/POSTPUBLISH-READONLY-RECIPE.ar.md",
+  "postpublish_recipe_plan_only": true,
+  "current_PR_draft": true,
+  "current_PR_B": "a19fe68b564dc4725951ddbe696b5b4968e0bb0b",
+  "Source_A": "4db4ad270b273a0df12ea8aefa06e7f1e630e003",
+  "source_base_J": "0e42e04bd29ebad2734d4fc8abedffa865045391",
+  "exact_publication_approval": false,
+  "future_normal_merge_M": "NOT_CREATED",
+  "fresh_stream_refs": {
+    "codex/amasi-profit-accuracy-20261230": "5c2ec7fd7918ed730e5cb944c79fbedfce56f9ee",
+    "codex/amasi-ads-intelligence-20261230": "c288da91fe167846db4ed5813863cb401840fc72",
+    "hotfix/prod-snap-meta-final": "0e42e04bd29ebad2734d4fc8abedffa865045391",
+    "codex/amasi-finance-release-0e42-20261231": "a19fe68b564dc4725951ddbe696b5b4968e0bb0b"
+  },
+  "fresh_stream_refs_observed_utc": "2027-01-01 15:49:42 UTC",
+  "current_budget_monitor_qualification": {
+    "release": {
+      "source_git_sha": "2e81f3886a3b8907dd44027e60a3c2599ad4a24d",
+      "release_id": "rg5-6283940ea607ed723ede1d5f7db8a9e5387917adc8b450fc7b2a2a350439900a",
+      "protocol_version": 5,
+      "verified_identity_available": true,
+      "boot_started_at": "2027-01-01T12:09:09.067179+00:00"
+    },
+    "read_only": true,
+    "daily_cap_sar": 15000,
+    "complete": false,
+    "unknown_is_zero": false,
+    "total_and_remaining_unknown": true,
+    "tool_automatic_spend_enforcement": false,
+    "qualification": "A read of the monitoring tool, not an execution or proof of every separate authority/write guard. The tool reports alerts only and incomplete hourly/FX coverage. Missing values stay unknown; no global-cap acceptance, ad/provider write, sync or budget/policy change. Old deployed A2e81/RG62839; no credit to undeployed A4db4/Ba19."
+  },
+  "publish_UI_preflight": {
+    "state": "READONLY_EMERGENT_PUBLISH_UI_PREFLIGHT_NO_PUBLISH_ACTION",
+    "observed_utc": "2027-01-01 16:01:47 UTC",
+    "provenance": "Transcribed from original Chrome tab766765826 AX visible UI; not a deployment proof",
+    "project": "salla-analytics",
+    "project_URL": "https://app.emergent.sh/chat",
+    "latest_published_version_ordinal": 100,
+    "latest_published_version_short_ID": "2826a2f",
+    "Republish_controls_visible_enabled": true,
+    "credit_message": "You ran out of credits!",
+    "hosting_credit_banner": "Your published app can go offline in 5 days if you run out of credits. Add credits to ensure your app stays live always",
+    "actions": "Closed own Code-link modal; opened Manage overview only. No Republish click, no payment or setting/Source/lease change.",
+    "qualification": "Enabled Republish does not prove a new publication can complete or payment availability. No newer deployment or release-window exclusion asserted."
+  }
 }
