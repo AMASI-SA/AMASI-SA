@@ -90,6 +90,16 @@ def recorded_question_keys(options):
     return keys
 
 
+def _optional_name_input(question, vid):
+    """Only unconditionally visible, optional name fields are waived on omission."""
+    if (vid not in {"filled", "__option__"} or question.get("required")
+            or question.get("type") not in {"text", "textarea"}
+            or question.get("visibility") not in (None, "", "always") or question["values"]):
+        return False
+    return any({"اسم", "الاسم", "إسم", "الإسم", "name"} & set(label.split())
+               for label in question["labels"])
+
+
 def omit_unordered_report_options(row, product, bindings, decisions, provider_keys):
     """A matched purchase line can exclude later catalog extras from its estimate."""
     normalized = row.get("options_normalized")
@@ -114,7 +124,9 @@ def omit_unordered_report_options(row, product, bindings, decisions, provider_ke
             continue
         oid, vid = _id(binding.get("option_id")), _id(binding.get("value_id"))
         question = catalog.get(oid)
-        if not question or oid.startswith("field:") or vid not in question["values"]:
+        if not question or oid.startswith("field:"):
+            continue
+        if vid not in question["values"] and not _optional_name_input(question, vid):
             continue
         labels = question["labels"] | {_label(binding.get("option_name"))}
         if ("id", oid) not in selected and not any(("label", label) in selected for label in labels if label):
@@ -255,6 +267,9 @@ def resolve_report_choices(item, product, bindings):
             decisions.append(True if matched else False if answered else None)
         elif oid in invalid:
             decisions.append(None)
+        elif oid in present and _optional_name_input(condition_catalog.get(oid, {}), vid):
+            # Salla may send an empty text row instead of omitting the field.
+            decisions.append(bool(selected[oid]))
         elif oid in present:
             decisions.append(bool(selected[oid]) if vid == "filled" else True if vid == "__option__" else vid in selected[oid])
         else:
