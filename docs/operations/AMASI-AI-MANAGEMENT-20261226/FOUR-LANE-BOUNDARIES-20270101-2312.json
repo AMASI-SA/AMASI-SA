@@ -1,0 +1,376 @@
+{
+  "at_UTC": "2027-01-01T23:18:50.976837+00:00",
+  "scope": "Read-only source boundary comparison; no source/CI/artifact acceptance or release scheduling decision.",
+  "production_head_GitHub_snapshot": "891e2c579bbd1742b97c791d422524b0824c9ffa",
+  "inventory_old_WIP_is_historical": {
+    "WIP": "514540b52310aacc795183e1cce270ffa19e8dc3",
+    "current_PR": 2721,
+    "current_Source_A": "e2f3a4327c7e1b946d2ba62e860f427bb6fd03b0",
+    "current_B": "b6f5f03d291e5945dddb14af48368bc269448a41",
+    "new_paths_since_WIP": [
+      ".github/workflows/inventory-integrity-2703.yml",
+      "backend/tests/test_inventory_option_cost_bridge.py",
+      "docs/operations/INVENTORY-2703/REQUALIFICATION-891e-20270101.md",
+      "docs/operations/INVENTORY-2703/STATUS.json",
+      "release/release-intent-v5.json"
+    ],
+    "no_old_WIP_acceptance_transferred": true
+  },
+  "lanes": {
+    "CPU": {
+      "Source_A": "ac8e336641e598210a5960b531d923c3940bb276",
+      "local_B_HEAD": "a63ead3e64f6a65209464e308a1ab6d93f0d663d",
+      "clean": true,
+      "Source_paths": [
+        ".github/workflows/amasi-ai-management.yml",
+        "backend/operational_order_charge_export.py",
+        "backend/tests/test_operational_order_charge_payload_encoding.py"
+      ],
+      "Source_to_B_paths": [
+        "release/release-intent-v5.json"
+      ]
+    },
+    "Full44": {
+      "Source_A": "40667e2800c52d010418e4563a325a6384de312c",
+      "local_B_HEAD": "7e128a60107944366d7ead625369941e2b82e6a6",
+      "clean": true,
+      "Source_paths": [
+        ".github/workflows/ads-auto-sync-5min-v2.yml",
+        ".github/workflows/amasi-ai-management.yml",
+        ".github/workflows/google-ads-full-management.yml",
+        ".github/workflows/snapchat-settings-management-v2.yml",
+        "backend/integrations_control_center/ads_auto_sync_scheduler.py",
+        "backend/integrations_control_center/google_ads_ai.py",
+        "backend/integrations_control_center/google_ads_campaign_builder.py",
+        "backend/integrations_control_center/google_ads_management.py",
+        "backend/integrations_control_center/google_ads_routes.py",
+        "backend/integrations_control_center/google_ads_workspace.py",
+        "backend/integrations_control_center/snapchat_decision_outcomes.py",
+        "backend/mezan_ai_team_runtime.py",
+        "backend/mezan_mcp/ads_decision_marketing.py",
+        "backend/mezan_mcp/ads_decision_profit.py",
+        "backend/mezan_mcp/ads_decision_sources.py",
+        "backend/mezan_mcp/products_write.py",
+        "backend/mezan_mcp/snapchat_reporting.py",
+        "backend/tests/r246_meta_expected_identities.json",
+        "backend/tests/test_amasi_ai_scope_profile.py",
+        "backend/tests/test_google_ads_ai.py",
+        "backend/tests/test_google_ads_campaign_builder.py",
+        "backend/tests/test_google_ads_management.py",
+        "backend/tests/test_google_ads_workspace.py",
+        "backend/tests/test_meta_dashboard_hourly_canonical_sync.py",
+        "backend/tests/test_mezan_budget_catalogue_capacity.py",
+        "backend/tests/test_mezan_mcp_ads_decision_marketing.py",
+        "backend/tests/test_mezan_mcp_ads_identity_integrity.py",
+        "backend/tests/test_mezan_mcp_ads_order_identity_batches.py",
+        "backend/tests/test_mezan_mcp_ads_shared_precision.py",
+        "backend/tests/test_mezan_mcp_ai_team.py",
+        "backend/tests/test_mezan_mcp_legacy_cost_breakdown.py",
+        "backend/tests/test_mezan_mcp_products_price_matrix.py",
+        "backend/tests/test_mezan_mcp_products_write.py",
+        "backend/tests/test_mezan_mcp_profit_accuracy.py",
+        "backend/tests/test_mezan_mcp_profit_guard_combination.py",
+        "backend/tests/test_mezan_mcp_profit_status_conflicts.py",
+        "backend/tests/test_mezan_mcp_refund_execution_counts.py",
+        "backend/tests/test_mezan_mcp_snapchat_reporting_scope.py",
+        "backend/tests/test_snapchat_decision_outcomes_v1.py",
+        "frontend/src/components/marketing/GoogleAdsWorkspace.jsx",
+        "frontend/src/components/marketing/GoogleAdsWorkspace.test.jsx",
+        "frontend/src/components/marketing/GoogleCampaignComposer.jsx",
+        "frontend/src/components/marketing/GoogleCampaignComposer.test.jsx",
+        "scripts/amasi_ai_scope_profile.py"
+      ],
+      "Source_to_B_paths": [
+        "release/release-intent-v5.json"
+      ]
+    },
+    "inventory": {
+      "PR": 2721,
+      "draft": true,
+      "base_J": "891e2c579bbd1742b97c791d422524b0824c9ffa",
+      "Source_A": "e2f3a4327c7e1b946d2ba62e860f427bb6fd03b0",
+      "remote_B_HEAD": "b6f5f03d291e5945dddb14af48368bc269448a41",
+      "Source_paths": [
+        ".github/workflows/inventory-integrity-2703.yml",
+        "backend/background_worker_runner.py",
+        "backend/customer_return_restock.py",
+        "backend/erp_order_source/inventory_routes.py",
+        "backend/erp_order_source/inventory_service.py",
+        "backend/erp_order_source/inventory_wire.py",
+        "backend/fulfillment_v2_routes.py",
+        "backend/inventory_component_intake.py",
+        "backend/inventory_exchange_link.py",
+        "backend/inventory_exchange_link_routes.py",
+        "backend/inventory_integrity_read.py",
+        "backend/inventory_integrity_routes.py",
+        "backend/inventory_order_intake.py",
+        "backend/inventory_order_reconciliation.py",
+        "backend/inventory_pilot_handoff.py",
+        "backend/inventory_reservation_lifecycle.py",
+        "backend/inventory_salla_observer.py",
+        "backend/inventory_stocktake_service.py",
+        "backend/inventory_worker_runtime.py",
+        "backend/operational_atomic.py",
+        "backend/operational_salla_release.py",
+        "backend/salla_integration/webhook_inbox.py",
+        "backend/salla_integration/webhook_order_sync.py",
+        "backend/server.py",
+        "backend/stock_component_consumption_service.py",
+        "backend/tests/requirements-inventory-integrity.txt",
+        "backend/tests/test_erp_inventory_source_service.py",
+        "backend/tests/test_erp_inventory_source_wire.py",
+        "backend/tests/test_g47_component_lifecycle_integration.py",
+        "backend/tests/test_inventory_component_intake.py",
+        "backend/tests/test_inventory_exchange_link.py",
+        "backend/tests/test_inventory_intake_pipeline.py",
+        "backend/tests/test_inventory_integrity_mongo.py",
+        "backend/tests/test_inventory_integrity_read.py",
+        "backend/tests/test_inventory_option_cost_bridge.py",
+        "backend/tests/test_inventory_order_intake.py",
+        "backend/tests/test_inventory_order_reconciliation.py",
+        "backend/tests/test_inventory_pending_review_transition.py",
+        "backend/tests/test_inventory_pilot_lifecycle_compatibility.py",
+        "backend/tests/test_inventory_reservation_lifecycle.py",
+        "backend/tests/test_inventory_salla_observer.py",
+        "backend/tests/test_inventory_status_source_shapes.py",
+        "backend/tests/test_inventory_worker_runtime.py",
+        "backend/tests/test_stock_component_consumption.py",
+        "backend/tests/test_supplier_component_consumption_deferral.py",
+        "docs/operations/INVENTORY-2703/ACCEPTANCE-MATRIX.md",
+        "docs/operations/INVENTORY-2703/ACTIVATION-AND-CORRECTION-PLAN.md",
+        "docs/operations/INVENTORY-2703/ACTIVE-COMMITMENT-AUDIT-20270101.md",
+        "docs/operations/INVENTORY-2703/ERP-SOURCE-CONTRACT.md",
+        "docs/operations/INVENTORY-2703/README.md",
+        "docs/operations/INVENTORY-2703/REQUALIFICATION-891e-20270101.md",
+        "docs/operations/INVENTORY-2703/STATUS.json",
+        "docs/operations/INVENTORY-2703/VERIFICATION.md",
+        "frontend/src/pages/InventoryWorkspace.jsx",
+        "frontend/src/pages/inventory/ExchangeInventoryBinding.jsx",
+        "frontend/src/pages/inventory/ExchangeInventoryBinding.test.jsx",
+        "frontend/src/pages/inventory/InventoryIntegrityView.jsx",
+        "frontend/src/pages/inventory/InventoryIntegrityView.test.jsx",
+        "frontend/src/pages/operational/CustomerExchanges.jsx",
+        "frontend/src/pages/operational/CustomerExchanges.test.jsx",
+        "frontend/src/pages/operational/InventoryWorkspace.test.jsx",
+        "frontend/src/services/exchangeInventory.js",
+        "frontend/src/services/exchangeInventory.test.js",
+        "frontend/src/services/inventoryIntegrity.js"
+      ],
+      "Source_to_B_paths": [
+        "release/release-intent-v5.json"
+      ]
+    },
+    "hover": {
+      "PR": 2722,
+      "draft": false,
+      "base_J": "891e2c579bbd1742b97c791d422524b0824c9ffa",
+      "Source_A": "87d4a103e0600e22e77b4ace5b9d8256e7772fe6",
+      "remote_B_HEAD": "345e5c046ab14c209d328a08acdc8589f8b50b9d",
+      "Source_paths": [
+        "backend/order_engine/campaign_hover.py",
+        "backend/order_engine/campaign_hover_ads.py",
+        "backend/order_engine/campaign_hover_native_sources.py",
+        "backend/tests/test_campaign_hover_daily.py",
+        "backend/tests/test_campaign_hover_native_sources.py",
+        "frontend/src/components/CampaignHoverBadge.jsx"
+      ],
+      "Source_to_B_paths": [
+        "release/release-intent-v5.json"
+      ]
+    }
+  },
+  "literal_intersections": [
+    {
+      "left": "CPU",
+      "right": "Full44",
+      "Source_path_overlap": [
+        ".github/workflows/amasi-ai-management.yml"
+      ],
+      "B_path_overlap": [
+        ".github/workflows/amasi-ai-management.yml",
+        "release/release-intent-v5.json"
+      ]
+    },
+    {
+      "left": "CPU",
+      "right": "inventory",
+      "Source_path_overlap": [],
+      "B_path_overlap": [
+        "release/release-intent-v5.json"
+      ]
+    },
+    {
+      "left": "CPU",
+      "right": "hover",
+      "Source_path_overlap": [],
+      "B_path_overlap": [
+        "release/release-intent-v5.json"
+      ]
+    },
+    {
+      "left": "Full44",
+      "right": "inventory",
+      "Source_path_overlap": [],
+      "B_path_overlap": [
+        "release/release-intent-v5.json"
+      ]
+    },
+    {
+      "left": "Full44",
+      "right": "hover",
+      "Source_path_overlap": [],
+      "B_path_overlap": [
+        "release/release-intent-v5.json"
+      ]
+    },
+    {
+      "left": "inventory",
+      "right": "hover",
+      "Source_path_overlap": [],
+      "B_path_overlap": [
+        "release/release-intent-v5.json"
+      ]
+    }
+  ],
+  "CI_snapshots": {
+    "hover": {
+      "at_UTC": "2027-01-01 23:17:37 UTC",
+      "head": "345e5c046ab14c209d328a08acdc8589f8b50b9d",
+      "workflows": 13,
+      "success": 10,
+      "conditional_skipped": 1,
+      "pending": [
+        {
+          "id": 53212651766,
+          "name": "Operational Stock Eligibility",
+          "status": "in_progress"
+        },
+        {
+          "id": 53212651798,
+          "name": "Operational Balance Web",
+          "status": "in_progress"
+        }
+      ],
+      "failures_observed": [],
+      "first_attempt_only": true,
+      "all_required_acceptance_complete": false,
+      "individual_test_or_artifact_counts_accepted": false
+    },
+    "inventory": {
+      "at_UTC": "2027-01-01 23:17:37 UTC",
+      "head": "b6f5f03d291e5945dddb14af48368bc269448a41",
+      "workflows": 44,
+      "success": 40,
+      "conditional_skipped": 1,
+      "pending": [
+        {
+          "id": 53213300745,
+          "name": "G47 Focused Integration",
+          "status": "in_progress"
+        },
+        {
+          "id": 53213300438,
+          "name": "Operational Balance Web",
+          "status": "in_progress"
+        },
+        {
+          "id": 53213300637,
+          "name": "Operational Stock Eligibility",
+          "status": "in_progress"
+        }
+      ],
+      "failures_observed": [],
+      "first_attempt_only": true,
+      "all_required_acceptance_complete": false,
+      "individual_test_or_artifact_counts_accepted": false
+    }
+  },
+  "semantic_boundaries": [
+    {
+      "boundary": "Shared workflow and independently frozen release intents",
+      "evidence": [
+        "CPU and Full44 both change .github/workflows/amasi-ai-management.yml; no other Source path intersection.",
+        "Every B changes release/release-intent-v5.json from its own Source. They bind different source trees and cannot be copied together."
+      ],
+      "required_before_combining_or_sequential_release": "Keep one owner for the shared workflow and release intent. Preserve all selected suites, exact metadata, scope/hash contracts and source identity when requalifying on the actual production base. Do not replace a strict allowlist with a wildcard or transfer old CI/intent proof. This comparison does not authorize a combined release or change the existing queue."
+    },
+    {
+      "boundary": "Options, first/frozen cost and physical inventory acceptance",
+      "evidence": [
+        "Inventory reserve_pending_components uses capture_intake and prior reporting_cost_snapshots; bundle amendments retain frozen definitions/demands.",
+        "Inventory test_inventory_option_cost_bridge explicitly separates current-report proven omission from an unresolved first historical selection; it checks unchanged reporting_cost_snapshots across replay/catalog edits.",
+        "Full44 preserves unknown historic costs and bounded legacy breakdowns in ads_decision_profit; hover uses existing order_cost_authority/report-estimate fallback through campaign_hover_profit."
+      ],
+      "references": [
+        "backend/inventory_component_intake.py",
+        "backend/tests/test_inventory_option_cost_bridge.py",
+        "backend/stock_component_consumption_service.py",
+        "backend/mezan_mcp/ads_decision_profit.py",
+        "backend/order_engine/campaign_hover_profit.py:142",
+        "backend/order_engine/campaign_hover_profit.py:207"
+      ],
+      "required_joint_evidence": "On the final qualified integration, distinguish blank/omitted/entered name answers, material packaging and service charges, first cost snapshot versus accepted frozen cost, and reserved versus issued component demand. A pending inventory hold or current report estimate must not certify confirmed financial profit or reprice frozen history."
+    },
+    {
+      "boundary": "Review/payment status and refund semantics differ by product surface",
+      "evidence": [
+        "Inventory pending-review stock commitments do not grant fulfillment/payment/financial confirmation. Cancellation/refund releases a remaining hold but is not proof of returned physical stock.",
+        "Full44 ads_decision_sources excludes known pending/review and unresolved source status conflicts from confirmed economics; ads_decision_profit holds profit for pending refunds and separates actual refund counts.",
+        "The inherited hover commerce selector excludes cancel/refund/deleted strings but does not share the MCP confirmed/pending classifier. Its unchanged COST_ORDER_PROJECTION contains actual_refund_amount/actual_partial_refund_amount, not pending_refund_amount. Its pricing adjustment checks actual refunds and refunded/cancelled lifecycle only."
+      ],
+      "references": [
+        "backend/inventory_order_reconciliation.py::intake_status",
+        "backend/tests/test_inventory_pending_review_transition.py",
+        "backend/mezan_mcp/ads_decision_sources.py:212",
+        "backend/mezan_mcp/ads_decision_sources.py:426",
+        "backend/mezan_mcp/ads_decision_profit.py:229",
+        "backend/order_engine/campaign_hover.py:340",
+        "backend/order_engine/campaign_hover_profit.py:17",
+        "backend/order_engine/campaign_hover_profit.py:222"
+      ],
+      "classification": "Confirmed static non-equivalence, not a new regression attributed to PR2722 and not an executed failure. Hover UI labels net profit as estimated; it is not proven to meet MCP confirmed-profit requirements.",
+      "required_joint_evidence": "The hover owner must define the intended commerce/estimated cohort and clearly distinguish it from confirmed profit; if it is intended as confirmed financial economics, add or identify final-base acceptance for review/payment-pending, source-status conflicts and pending-only refunds. Do not silently equate or add the two outputs."
+    },
+    {
+      "boundary": "Campaign/ad spend and attribution remain non-additive views",
+      "evidence": [
+        "PR2722 breakdown assigns orders to a verified ad ID or one unambiguous exact content match. Unassigned/ambiguous orders remain on the campaign.",
+        "Ad spend is read from independent saved Snapchat/TikTok ad facts; it is not apportioned from campaign spend. Missing or multiple spend facts yield unknown. Meta/Google remain campaign-only when no ad facts are available.",
+        "Full44 campaign profitability instead consumes canonical verified attribution/identity and exact spend with its own coverage/unknown gates. Shared domain does not establish equal snapshots/cohorts."
+      ],
+      "references": [
+        "backend/order_engine/campaign_hover_ads.py::match_ad",
+        "backend/order_engine/campaign_hover_ads.py::breakdown",
+        "backend/tests/test_campaign_hover_native_sources.py::test_ad_cohorts_do_not_duplicate_campaign_spend",
+        "backend/tests/test_campaign_hover_native_sources.py::test_tiktok_ad_spend_is_not_inherited_from_campaign",
+        "backend/mezan_mcp/ads_decision_marketing.py:668",
+        "backend/tests/test_mezan_mcp_ads_order_identity_batches.py"
+      ],
+      "required_joint_evidence": "Keep parent totals and ad subsets explicitly non-additive; do not distribute campaign spend or operating amounts to fill missing ad facts, infer cross-platform attribution, or sum child and parent results. Reconcile exact account/day/timezone/snapshot and order identity before comparing surfaces. This review does not execute those tests."
+    },
+    {
+      "boundary": "CPU export change is a serializer boundary, not another cost authority",
+      "evidence": [
+        "CPU Source changes operational_order_charge_export.py and its payload-encoding regression module plus shared AMASI workflow. None of the inventory/hover/Full44 runtime files replace that serializer.",
+        "Inventory creates/reconciles component/first-cost provenance; Full44 and hover read economic facts. Lack of same-path edits does not prove combined generation, resource or payload correctness."
+      ],
+      "required_joint_evidence": "Preserve immutable financial payload content and generation/release fences while verifying the combined final-base readers/serializer through existing selected native acceptance suites. Do not infer financial formula changes or live CPU recovery from this source path comparison."
+    }
+  ],
+  "hover_inherited_profit_blob_read_from_GitHub": "e58d0eed610471f328f75eef99203f857513001d",
+  "hover_inherited_profit_blob_equals_local_base_J": true,
+  "verdict": "Literal overlap is bounded to the shared CPU/Full44 AMASI workflow and all B intents. Semantic compatibility remains partial and requires final-base acceptance; the known hover-versus-MCP cohort/refund distinction must stay explicit.",
+  "no_full_compatibility_claim": true,
+  "remote_snapshot_sha256": "fcb4735423a6bc2bb6c323f5a967b9f6d890c3206034044de8047bb79e9c4ffd",
+  "not_performed": [
+    "Git fetch or ref mutation",
+    "source/test changes",
+    "test or artifact execution",
+    "merge",
+    "new branch/worktree",
+    "external comment or message",
+    "role/guard/lease change",
+    "deployment"
+  ],
+  "Production_changed": false
+}
