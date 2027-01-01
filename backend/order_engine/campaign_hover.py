@@ -226,9 +226,9 @@ async def read_campaign_hover(db: Any, user_id: str, campaign_ids: list[str],
     # Snapchat accounts even for a campaign with Salla sales but no spend fact.
     entities, catalog_ok = await _read(db, "mezan_snapchat_entities_v2",
         {"user_id": user_id, "entity_type": "campaign", "external_id": {"$in": campaign_ids}},
-        {"_id": 0, "ad_account_id": 1, "external_id": 1, "name": 1})
+        {"_id": 0, "ad_account_id": 1, "external_id": 1, "name": 1, "display_name": 1})
     for row in entities:
-        identify(_text(row.get("external_id")), ("snapchat", _external(row.get("ad_account_id"))), row.get("name"))
+        identify(_text(row.get("external_id")), ("snapchat", _external(row.get("ad_account_id"))), row.get("display_name") or row.get("name"))
 
     raw, raw_ok = await _read(db, "ads_v2_spend_raw",
         {"user_id": user_id, "date": {"$in": dates}, "granularity": "campaign_day",

@@ -351,7 +351,7 @@ async def test_ad_cohorts_do_not_duplicate_campaign_spend():
     base = dict(user_id="owner", ad_account_id="account-1")
     db["mezan_snapchat_entities_v2"].rows = [
         dict(base, entity_type="campaign", external_id=CID, display_name="bisht kids"),
-        dict(base, entity_type="ad_squad", external_id="g", campaign_id=CID),
+        dict(base, entity_type="ad_squad", external_id="g", campaign_id=CID, display_name="مجموعة الأطفال"),
         dict(base, entity_type="ad", external_id="a", display_name="black", ad_squad_id="g"),
         dict(base, entity_type="ad", external_id="b", display_name="blue", ad_squad_id="g")]
     facts = db["mezan_snapchat_performance_account_day_v3"].rows
@@ -366,6 +366,8 @@ async def test_ad_cohorts_do_not_duplicate_campaign_spend():
     report = await read(db, label_key("bisht kids", "snapchat"))
     assert report["orders"] == 3 and report["spend_sar"] == 75
     assert report["campaign_only_orders"] == 1
+    assert report["campaign_name"] == "bisht kids"
+    assert report["ads"][0]["group_name"] == "مجموعة الأطفال"
     assert [(r["ad_id"], r["sales_sar"], r["spend_sar"]) for r in report["ads"]] == [
         ("a", 375, 20), ("b", 375, 55)]
     assert all(r["net_profit_sar"] is None for r in report["ads"])

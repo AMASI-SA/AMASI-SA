@@ -60,7 +60,21 @@ function explanation(campaign, report) {
     return "بعض بيانات التقرير غير مكتملة؛ القيم غير المعروفة لا تُستبدل بصفر.";
 }
 
-export default function CampaignHoverBadge({ badge, campaign, report }) {
+function trackedAd(order, report) {
+    if (!report?.ads?.length || report.commerce_scope === "salla_utm_label") return null;
+    const sources = [order, order?.source, order?.utm, order?.source_details, order?.attribution, order?.marketing];
+    if (sources.some(s => s?.match_status === "conflicted")) return null;
+    const values = key => [...new Set(sources.map(s => String(s?.[key] ?? "").trim()).filter(Boolean))];
+    const ids = values("ad_id"), tags = values("utm_content"), groups = values("ad_squad_id");
+    if (ids.length > 1 || groups.length > 1 || (!ids.length && tags.length !== 1)) return null;
+    const matches = report.ads.filter(ad => ids.length ? ad.ad_id === ids[0]
+        : ad.ad_id === tags[0] || (ad.unique_name && ad.ad_name === tags[0]));
+    const ad = matches.length === 1 ? matches[0] : null;
+    if (!ad?.orders || !ad.ad_name || ad.ad_name === ad.ad_id || (groups.length && groups[0] !== ad.group_id)) return null;
+    return ad;
+}
+
+export default function CampaignHoverBadge({ badge, campaign, report, order }) {
     const ref = useRef(null);
     const tooltipRef = useRef(null);
     const tooltipId = useId();
@@ -104,7 +118,12 @@ export default function CampaignHoverBadge({ badge, campaign, report }) {
     const covered = accountTime(report?.spend_as_of, report?.timezone);
     const operatingFrom = report?.operating_basis?.date_from || report?.operating_basis?.date;
     const operatingTo = report?.operating_basis?.date_to || operatingFrom;
-    const displayName = campaign?.campaignName || report?.campaign_name || campaign?.campaignDisplay || "الحملة غير محددة";
+    const ad = trackedAd(order, report);
+    const nativeName = report?.commerce_scope !== "salla_utm_label" && report?.campaign_name !== report?.campaign_id
+        ? report?.campaign_name : null;
+    const fallback = campaign?.campaignName || campaign?.campaignDisplay;
+    const displayName = nativeName || (campaign?.campaignId && fallback !== campaign.rawCampaign
+        && fallback !== campaign.campaignId ? fallback : null) || "اسم الحملة غير متوفر";
     const popupWidth = position?.width;
     useLayoutEffect(() => {
         if (!isShown) return undefined;
@@ -125,7 +144,7 @@ export default function CampaignHoverBadge({ badge, campaign, report }) {
             window.removeEventListener("scroll", place, true);
             observer?.disconnect();
         };
-    }, [isShown, popupWidth, report, displayName]);
+    }, [isShown, popupWidth, report, displayName, ad]);
     return <>
         <span
             ref={ref} role="button" tabIndex={0}
@@ -168,16 +187,12 @@ export default function CampaignHoverBadge({ badge, campaign, report }) {
                 </div>
                 {report?.commerce_scope === "salla_utm_label" && <div className="mb-2 text-[10px] font-bold text-amber-700">تجميع اسم التتبع في سلة · غير مربوط إعلانياً</div>}
                 {report?.commerce_scope === "exact_catalog_label" && <div>مطابقة اسم الحملة في سناب</div>}
-                {report?.ads?.length > 0 && <div className="mb-2">
-                    <div className="font-bold">تفصيل الإعلانات ضمن إجمالي الحملة</div>
-                    {report.ads.map(ad => <div key={ad.ad_id} className="my-1 rounded bg-slate-50 p-2 leading-5">
-                        <b className="break-all">{ad.ad_name}</b> · {ad.orders} طلب
-                        <div className="break-all text-[10px]" dir="ltr">{ad.ad_id}</div>
-                        <div>الصرف {money(ad.spend_sar)} · المبيعات {money(ad.sales_sar)}</div>
-                        <div>تكلفة المنتجات {money(ad.product_cost_sar)}</div>
-                        <div>صافي الربح {ad.net_profit_available ? money(ad.net_profit_sar) + " · تقديري" : "غير مكتمل"}</div>
-                    </div>)}
-                    {report.campaign_only_orders > 0 && <div>طلبات محسوبة للحملة فقط دون توزيع على الإعلانات · {report.campaign_only_orders}</div>}
+                {ad && <div className="mb-2 rounded bg-slate-50 p-2 leading-5">
+                    {ad.group_name && <div>المجموعة · <b>{ad.group_name}</b></div>}
+                    <div>الإعلان · <b>{ad.ad_name}</b></div>
+                    <div>{ad.orders} طلب · الصرف {money(ad.spend_sar)}</div>
+                    <div>المبيعات {money(ad.sales_sar)} · تكلفة المنتجات {money(ad.product_cost_sar)}</div>
+                    <div>صافي ربح الإعلان {ad.net_profit_available ? money(ad.net_profit_sar) + " · تقديري" : "غير مكتمل"}</div>
                     <div className="mt-2 font-bold">إجمالي الحملة</div>
                 </div>}
                 <table className="w-full border-collapse"><tbody>{rows.map(([label, value, emphasized]) =>

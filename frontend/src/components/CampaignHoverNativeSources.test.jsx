@@ -59,3 +59,18 @@ test('native campaign name from server replaces unresolved ID title and observed
     expect(tip.textContent).toContain('اكتمال كل الساعات غير مثبت');
     expect(getCampaignHoverBatch).not.toHaveBeenCalled();
 });
+
+test.each([['a', true], [null, false], ['unknown', false]])('native hierarchy for order ad %s', async (id, visible) => {
+    await act(async () => root.render(<CampaignHoverBadge badge={badge} order={{source: {ad_id: id}}}
+        campaign={{campaignId: '001', campaignName: 'bisht kids', rawCampaign: 'bisht kids'}}
+        report={{campaign_name: 'قطر سديري', ads: [
+            {ad_id:'a', ad_name:'فيديو البشت', group_name:'أطفال قطر', orders:1},
+            {ad_id:'b', ad_name:'إعلان آخر', orders:1}]}} />));
+    await show();
+    const tip = document.querySelector('[role="tooltip"]').textContent;
+    expect(tip).toContain('قطر سديري');
+    expect(tip).not.toContain('bisht kids');
+    expect(tip).not.toContain('إعلان آخر');
+    expect(tip.includes('فيديو البشت')).toBe(visible);
+    expect(tip.includes('أطفال قطر')).toBe(visible);
+});
