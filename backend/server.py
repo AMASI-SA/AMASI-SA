@@ -3320,6 +3320,8 @@ async def root():
 
 
 # ── App wiring ────────────────────────────────────────────────────────────────
+from marketplace_hub.routes import make_marketplace_hub_router
+api.include_router(make_marketplace_hub_router(db, current_user))
 attach_meta_routes(api, db)
 attach_shipping_accounts_routes(api, db)
 attach_webhook_routes(api, db)
