@@ -1,0 +1,62 @@
+{
+  "updated_at_UTC": "2027-01-01 20:28:05 UTC",
+  "state": "ACTUAL_SOURCE_A_PUSHED_DRAFT_PR_FIRST_ORIGINAL_CI_RUNNING",
+  "source_A": "9212a0e9c63f588e42290fa0af8e73e878ad82a8",
+  "parent_M": "6c357499c0e99d16861597bceba9cadc4fc84f08",
+  "tree": "41166a86ddd1a479b66a70244e74d6256d7c3212",
+  "branch": "codex/amasi-profit-campaign-integration-20270101-r3-m6c35",
+  "draft_pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2713",
+  "changed_paths": 44,
+  "tree_records": 7832,
+  "outside_scope_exact_records": 7788,
+  "frozen40_exact_unamended_bodies": 35,
+  "profit_stream_head": "5c2ec7fd7918ed730e5cb944c79fbedfce56f9ee",
+  "campaign_stream_head": "c288da91fe167846db4ed5813863cb401840fc72",
+  "R3_packet_sha256": "abd9c4f7443177f3a0e6ec8b0c544616c9c748041dc88dff3804d42fe00c10c7",
+  "R3_reconciliation": {
+    "profit_conflicts": 3,
+    "sources_callsite_conflicts": 1,
+    "identical_category_function_duplicate_removed": 1,
+    "final_runtime_exact_pinned_R3": true,
+    "canonical_cross_batch_guard_preserved": true,
+    "semantics": [
+      "Pending refunds block profit; pending-only amounts excluded from executed-refund counts.",
+      "Legacy optional component detail bounded and reconciled; unknown remains unknown.",
+      "Authoritative Salla status/version conflicts demote unresolved confirmed orders to pending."
+    ]
+  },
+  "CI_contract": {
+    "exact_head": "codex/amasi-profit-campaign-integration-20270101-r3-m6c35",
+    "literal_paths": 44,
+    "dedicated_profit_campaign_modules": 10,
+    "new_R3_modules": 4,
+    "new_R3_test_hashes_pinned_in_both_workflow_maps": true,
+    "AMI34_and_fee_Golden_native_guards_preserved": true,
+    "original_attempt": 1,
+    "state": "running; no final integrated CI acceptance"
+  },
+  "local_evidence": {
+    "scope_passed": 250,
+    "R3_pure_mongomock_passed": 138,
+    "failures_errors_skipped": 0,
+    "python": "Windows 3.13.15",
+    "first_async_attempt": "Failed before collection: general Python missing pytest_asyncio. Preserved. Successful invocation used existing pinned profitability venv; no dependency install or change.",
+    "local_XML_classnames": "Empty; local receipts do not satisfy original CI module/classname identity contract.",
+    "historical617_transferred": false
+  },
+  "independent_reviews": {
+    "runtime_sha256": "5ce726ae722ecb47172a2d117bc97d8c5de37d970fcc6e6c4b6bbfdcc52d40cd",
+    "dedup_addendum_sha256": "74aac6ad204dbeb54a96c1ca59d2d216fde53f039aac2e5f6abe759fc3cfd5fe",
+    "actual_CI_scope_sha256": "d9e8d16f38c1163a40b69bb5b314b9ba8f2bf21acb8fef79f0da4cd17704e87f",
+    "actual_source_identity_sha256": "d20b591d0f6f5d455ff20ac4cf03423fb16952ec7e453860fb1c47185541a143"
+  },
+  "CPU2712_included": false,
+  "B": null,
+  "candidate_intent_adopted": false,
+  "release_approval": null,
+  "shared_role": "Observatory2708 until explicit handoff; then financial coordination; Marketplace2711 position preserved; inventory2709 request remains coordination-only.",
+  "production_changed": false,
+  "App_guard_financial_ad_worker_actions": false,
+  "attachment_tool_limitation": "Both requested attaches rejected: thread attachment identity count exceeds100; Source and PR are persisted remotely.",
+  "next": "Collect original Source CI and exact dedicated XML/Golden/native evidence. Keep first failures. Re-pin latest origin before any release preparation; version-specific approval and original native gates still required."
+}
