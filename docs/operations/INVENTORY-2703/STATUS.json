@@ -105,7 +105,17 @@
       "source_base_classifier_resolved": "6c357499c0e99d16861597bceba9cadc4fc84f08",
       "full_pr_checks": "pending; native and UI acceptance complete",
       "production_changed": false,
-      "deployment_attempted": false
+      "deployment_attempted": false,
+      "stock_eligibility": {
+        "source": "371f294b68dbf63eff07c932a72982c94a41eb34",
+        "run_id": 53186472164,
+        "job_id": 164701772352,
+        "passed": 7893,
+        "subtests_passed": 97,
+        "skips_errors_failures": 0,
+        "artifact_id": 18421485795,
+        "note": "Selection overlaps other suites; do not add test counts."
+      }
     }
   },
   "independent_review": "Corrected coalesced eligibility/status-shape and pilot-reader lineage/actor/time/quantity gaps; no second writer or authority granted. Service/wire integration has its own exact-head CI gate.",
@@ -135,7 +145,11 @@
     "source_branch": "codex/inventory-engine-2703-current-prod",
     "checks": {
       "native_actual_mongo_and_ui": "success",
-      "full_rollup": "pending"
+      "full_rollup": "pending",
+      "success": 70,
+      "conditionally_skipped": 6,
+      "failed": 0,
+      "pending": 1
     },
     "audit_branch_source_baseline": "8956b04bf00261aaa1ae2ac7eaf05db64a020b9f",
     "audit_branch_changes_are_docs_only": true,
@@ -189,6 +203,18 @@
       "source_followup_branch": "codex/inventory-2703-active-commitment-audit",
       "source_followup_hosted_acceptance": "PASS native788+22subtests/UI63; full rollup pending",
       "source_head": "371f294b68dbf63eff07c932a72982c94a41eb34"
+    },
+    "difference_triage": {
+      "report": "STOCK-DIFFERENCE-REVIEW-20270101.md",
+      "source_comparison_sha256": "ec8285662b9bee6e697fe8f8a034428157943139b7ceb893c2f7659c796a0ae6",
+      "private_manifest_sha256": "808719b73c3b4a996fafe30fef0784b6a38a78425df4b5944da558547f941f24",
+      "difference_rows": 9,
+      "equal_but_binding_unproved": 2,
+      "historical_fixed13_rows": 4,
+      "fresh_origin_closure_complete": false,
+      "approved_deltas": 0,
+      "applied_corrections": 0,
+      "not_a_new_live_observation": true
     }
   },
   "baseline_code_candidate": {
