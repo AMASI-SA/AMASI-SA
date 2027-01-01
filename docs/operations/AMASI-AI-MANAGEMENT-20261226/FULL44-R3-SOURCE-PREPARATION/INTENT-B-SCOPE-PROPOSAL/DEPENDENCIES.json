@@ -1,0 +1,57 @@
+{
+  "base_A": "9212a0e9c63f588e42290fa0af8e73e878ad82a8",
+  "dependencies": [
+    {
+      "path": "scripts/emergent_deployment_adapter.py",
+      "bytes": 75902,
+      "sha256": "17a15c0bbfeebed20b8bc3d17e7fc385684f7b4c345a4e805b7095bb12abd3e4",
+      "proposal_changes": false
+    },
+    {
+      "path": "backend/release_protocol_v5.py",
+      "bytes": 61486,
+      "sha256": "54ace456e6b04f825e5d0582962d754c115d6c8cd0d00e65c87e76a32b9cbd69",
+      "proposal_changes": false
+    },
+    {
+      "path": "backend/frontend_build_identity.py",
+      "bytes": 27060,
+      "sha256": "7896dfa2c9b4fea8c426b47c5b75e331380c0a4a3f947028aa4f5afa101f9d87",
+      "proposal_changes": false
+    },
+    {
+      "path": ".github/workflows/mezan-production-release.yml",
+      "bytes": 33985,
+      "sha256": "68ec9e4760b56a40d36aacc82f4ff3842b690d28b4c80b61e5b7164671f8306c",
+      "proposal_changes": false
+    },
+    {
+      "path": "scripts/production_release_guard.py",
+      "bytes": 68995,
+      "sha256": "4e56f1f60f5f79931658b8f95a0aeb2269471025ca84f7e5b651cd284806349a",
+      "proposal_changes": false
+    },
+    {
+      "path": ".github/workflows/amasi-ai-management.yml",
+      "bytes": 24328,
+      "sha256": "0c0888e71cb0a0cc5b3d9d442c09d5f4208a3c9936690fdfb257c35991cc08d8",
+      "proposal_changes": false
+    }
+  ],
+  "adapter_calls": [
+    "verify_release_intent_git: re-derives backend/control Git manifests and A->B intent-only relation",
+    "_assert_candidate_source_transition: prior P->J intent-only pair, J->A unchanged intent bytes, full-history J..A no intent touch"
+  ],
+  "not_called": [
+    "load_release_intent or filesystem/build loaders",
+    "production_release_guard (fcntl is never imported)",
+    "prepare/prepublish/lease/verify/abort operational actions"
+  ],
+  "CI_prerequisites": [
+    "fetch-depth: 0 existing Snapshot checkout retained; full J/A/B/P objects and history required",
+    "fetched refs/remotes/origin/hotfix/prod-snap-meta-final must equal PR_BASE_SHA and the intent J",
+    "default PR merge is accepted only when its exact parents are PR_BASE/PR_HEAD and entire tree equals B",
+    "adapter and source helpers must resolve from the current checked-out repository",
+    "Readiness remains independently mandatory for complete artifact/frontend/runtime validation"
+  ]
+}
