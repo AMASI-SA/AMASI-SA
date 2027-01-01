@@ -1,5 +1,5 @@
 {
-  "state": "INTENT_ONLY_B_PUSHED_FIRST_B_CI_RUNNING",
+  "state": "B_ORIGINAL_CI_PASSED_WITH_DOCUMENTED_CONDITIONAL_SKIP_WAIT_ROLE_AND_NATIVE_APP",
   "patch": {
     "bytes": 10043,
     "sha256": "88752d3b12f9422ceef39a01eae01a23722339d05ccbd248e6fb8d44ad14feba",
@@ -102,7 +102,7 @@
     "result": "thread attachment identity count exceeds 100",
     "remote_source_recoverable": true
   },
-  "updated_at_UTC": "2027-01-01 21:02:00 UTC",
+  "updated_at_UTC": "2027-01-01 21:04:29 UTC",
   "intent_only_B": {
     "at": "2027-01-01T20:34:47.766736+00:00",
     "state": "INTENT_ONLY_B_COMMITTED_FIRST_B_CI_PENDING",
@@ -117,7 +117,7 @@
     "runtime_release_id": "rg5-f1d68b3efafbeceb45d715bc7027c88161c06a284b6737cc9e06ed5677749274",
     "only_intent_after_A": true,
     "source_CI_original_11_success": true,
-    "B_CI": "Last snapshot10success/1conditionalCreatorSkip/1in_progress; not final acceptance.",
+    "B_CI": "All11 executed workflows succeeded on attempt1;1Creator conditional workflow skipped.",
     "App_native_rehearsal": false,
     "owner_approval": null,
     "lease_or_publish": false,
@@ -167,5 +167,7 @@
     "peer_review_sha256": "31cac77e603d14effc36e18ac28ba0d300f2f3d3564c29d989a166ef9bfae4dd",
     "App_rehearsal": false,
     "limits": "Original CI clean-clone only. Route JSON/exact-body/MIME checks recorded; literal HTTP200 and JS MIME not logged. No original /app gate or deployment acceptance."
-  }
+  },
+  "complete_B_CI_receipt": "ORIGINAL-B-CI.json",
+  "next": "Shared role/original Code access and native rehearsal remain dependencies. Re-pin origin/status/jobs/scheduler; no new approval, lease or publish is inferred from CI."
 }
