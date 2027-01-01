@@ -42,6 +42,33 @@ def _integer(value, lower=0, upper=MAX_PRODUCTS):
     return type(value) is int and lower <= value <= upper
 
 
+def _provider_rate_limited(kind, result, source, config, facts):
+    """Classify a rejection only; it can never qualify or publish products."""
+    if (kind != "collection" or facts.get("end_reason") != "batch_failed"
+            or type(facts.get("pending_requests")) is not int or facts["pending_requests"] != 0
+            or type(facts.get("malformed_cards")) is not int or facts["malformed_cards"] != 0):
+        return False
+    errors = facts.get("errors")
+    if not isinstance(errors, list) or not 1 <= len(errors) <= 20:
+        return False
+    try:
+        url, _ = _destination(source, result, config, kind)
+        binding = _binding(facts.get("binding"))
+    except (RemoteEvidenceError, ValueError, TypeError):
+        return False
+    native = binding["source"] == "product.index.sales"
+    scope_kind = "global" if native else "category"
+    if (source.get("scope_kind", scope_kind) != scope_kind
+            or source.get("source_values", binding["source_values"]) != binding["source_values"]
+            or native and (binding["source_values"] or urlsplit(url).path.startswith("/category/"))):
+        return False
+    allowed = {"sales", "product.index.sales"} if native else {"category", "categories"}
+    return any(isinstance(error, dict) and error.get("kind") == "list_http_error"
+        and type(error.get("status")) is int and error["status"] == 429
+        and error.get("source") in allowed and error.get("scope_key") == _scope(binding["source_values"])
+        and (native or error.get("sort") == "bestSell") for error in errors)
+
+
 def _identities(value, *, unique=False, empty=False):
     if (not isinstance(value, list) or len(value) > MAX_PRODUCTS * 4 or not value and not empty
             or any(not isinstance(v, str) or not _IDENTITY.fullmatch(v) for v in value)
@@ -273,6 +300,8 @@ def _validate(kind, result, source, config):
     facts = evidence.get("observation_facts") if isinstance(evidence, dict) else None
     if not isinstance(facts, dict) or type(facts.get("version")) is not int or facts["version"] != 1:
         _fail("remote_evidence_missing")
+    if _provider_rate_limited(kind, result, source, config, facts):
+        _fail("remote_provider_rate_limited")
     if (facts.get("errors") != [] or facts.get("malformed_cards") != 0
             or type(facts.get("malformed_cards")) is not int or facts.get("pending_requests") != 0
             or type(facts.get("pending_requests")) is not int

@@ -172,6 +172,22 @@ def configuration_descriptor(config):
             "worker_config_sha256": configuration_fingerprint(config)}
 
 
+def _transport_error(value):
+    """Retain a typed 429 refusal, never provider text, headers or URLs."""
+    if (not isinstance(value, dict) or value.get("kind") != "list_http_error"
+            or type(value.get("status")) is not int or value["status"] != 429
+            or not isinstance(value.get("source"), str)
+            or value["source"] not in {"sales", "product.index.sales", "category", "categories"}
+            or value.get("sort") not in (None, "", "bestSell", "best_selling", "sales")
+            or not isinstance(value.get("scope_key"), str) or not _DIGEST.fullmatch(value["scope_key"])):
+        return {"kind": "list_failure"}
+    clean = {k: value[k] for k in ("kind", "status", "source", "sort", "scope_key")}
+    delay = value.get("retry_after_seconds")
+    if type(delay) is int and 0 <= delay < 10 ** 128:
+        clean["retry_after_seconds"] = delay
+    return clean
+
+
 def _transport_result(result):
     # The server must see negative/incomplete facts too. Redaction is not local
     # qualification: no caller flag is turned into a trusted success or failure.
@@ -200,9 +216,10 @@ def _transport_result(result):
         if isinstance(facts.get("budgets"), dict):
             facts["budgets"] = {k: facts["budgets"][k] for k in ("duration_seconds", "batch_count", "request_count")
                                 if k in facts["budgets"]}
-        # Failed observations need only their fixed kind; never arbitrary text.
+        # A bounded typed refusal remains diagnosable across transport. Unknown
+        # failures retain the old fixed marker; no arbitrary provider text.
         if isinstance(facts.get("errors"), list):
-            facts["errors"] = [{"kind": "list_failure"} for _ in facts["errors"][:20]]
+            facts["errors"] = [_transport_error(value) for value in facts["errors"][:20]]
         clean["evidence"] = {"observation_facts": facts}
     else:
         clean["evidence"] = {}

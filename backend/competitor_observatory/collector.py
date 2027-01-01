@@ -17,6 +17,7 @@ from pathlib import Path
 from urllib.parse import parse_qsl, urljoin, urlsplit
 
 from .private_config import load_private_config
+from .provider_limits import retry_after_seconds
 from .safety import (canonicalize_url, chromium_host_rules, permitted_resource,
                      profile_for_url, resolve_public_hosts)
 
@@ -196,7 +197,17 @@ class NetworkEvidence:
         if not self.matches_current(source, sort, scope_key):
             return
         if response.status != 200:
-            self.record_failure("list_http_error", source, sort, scope_key, status=response.status)
+            fields = {"status": response.status}
+            if response.status == 429:
+                try:
+                    headers = await response.all_headers()
+                    delay = retry_after_seconds(headers.get("retry-after"))
+                    if delay is not None:
+                        fields["retry_after_seconds"] = delay
+                except Exception:
+                    # Header retrieval must not discard the original refusal.
+                    pass
+            self.record_failure("list_http_error", source, sort, scope_key, **fields)
             return
         try:
             headers = await response.all_headers()

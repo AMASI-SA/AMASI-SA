@@ -177,6 +177,23 @@ test("round success status and exhaustion evidence match the worker response", a
     await render(); await click("سجل الرصد"); expect(container.textContent).toContain("مكتملة"); expect(container.textContent).toContain("ثبت الوصول إلى نهاية القائمة");
 });
 
+test("rate limited run explains the refusal while retaining the last accepted product", async () => {
+    const normalGet = api.get.getMockImplementation();
+    api.get.mockImplementation((url, options) => url.endsWith("/runs") ? Promise.resolve({ data: { runs: [
+        { id: "limited", source_id: "list-a", status: "quarantined", product_count: 0, error_code: "remote_provider_rate_limited" },
+        { id: "unknown", source_id: "list-a", status: "failed", product_count: 0, error_code: "private-provider-text" },
+    ] } }) : normalGet(url, options));
+    await render();
+    expect(container.textContent).toContain("قطعة تجريبية");
+    await click("سجل الرصد");
+    expect(container.textContent).toContain("المزود حدّ الطلبات مؤقتًا (429)");
+    expect(container.textContent).toContain("آخر لقطة ناجحة محفوظة");
+    expect(container.textContent).not.toContain("private-provider-text");
+    expect(api.post).not.toHaveBeenCalled();
+    await click("نظرة على المنتجات");
+    expect(container.textContent).toContain("قطعة تجريبية");
+});
+
 test("known availability aliases and source image context are preserved", async () => {
     report.products = [{ ...product, availability: "available" }, { ...product, product_id: "p-2", title: "قطعة أخرى", availability: "unavailable" }];
     await render();
