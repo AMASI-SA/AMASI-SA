@@ -1,10 +1,10 @@
 {
-  "state": "CURRENT_4DB4_FIRST_ORIGINAL_CI_RUNNING_CD5_FAILURE_RETAINED_LIVE_CAPACITY_UNRESOLVED",
-  "recorded_utc": "2027-01-01T13:57:33.995172+00:00",
-  "parent_checkpoint": "87d5c54ebc8fe4d5f2f416ae852217346deb1ba1",
+  "state": "CURRENT_4DB4_SOURCE_CI_ACCEPTED_FOR_B_PREPARATION_LIVE_CAPACITY_UNRESOLVED",
+  "recorded_utc": "2027-01-01T14:23:29.582753+00:00",
+  "parent_checkpoint": "77dfca4e20b1f8c8e900c26a06d44115f229c1c2",
   "fresh_GitHub_Main": "0e42e04bd29ebad2734d4fc8abedffa865045391",
   "current_financial_source": {
-    "state": "REVIEWED_4DB4_SOURCE_PUSHED_FIRST_ORIGINAL_CI_RUNNING",
+    "state": "SOURCE_CI_ACCEPTED_FOR_B_PREPARATION_ONLY",
     "Source_A": "4db4ad270b273a0df12ea8aefa06e7f1e630e003",
     "sole_parent": "cd5cb39fb7ef25b6cfe72fed6d52d39358f1389d",
     "source_base_Main": "0e42e04bd29ebad2734d4fc8abedffa865045391",
@@ -45,9 +45,60 @@
     "delta_paths": 22,
     "all7799_other_Main_records_exact": true,
     "all7820_other_CD5_records_exact": true,
-    "new_Source_CI_acceptance": false,
+    "new_Source_CI_acceptance": true,
     "new_candidate_or_intent_B": null,
-    "current_publication_approval_received": false
+    "current_publication_approval_received": false,
+    "Root_technical_acceptance_SHA256": "4ac8274072f30908b96af6c4d917a7586ca8b41e0af0cff3c06dc69f9d6888be",
+    "CI_first_original_closure": {
+      "all_25_first_attempt_PR_workflows_successful": true,
+      "job_success": 49,
+      "conditional_job_skip": 6,
+      "check_success": 50,
+      "conditional_check_skip": 6,
+      "complete_connector_decoded_logs": 49,
+      "original_artifact_ZIPs": 24,
+      "physical_members": 94,
+      "XML_members": 26,
+      "XML_FES": [
+        0,
+        0,
+        0
+      ],
+      "current_original_monthly_HTTP_cases": 19,
+      "current_original_demand_read_cases": 115,
+      "full_collector_report_SHA256": "f409641069c164ace4475061e14eece8226c15bc26cc4a652f3dd3562ce349a7",
+      "collector_input_manifest_SHA256": "3d85243db102d3deaba3554209fb2be6be31dc1895b47288bf535242c8b8d771",
+      "collector_private_seal_SHA256": "01238950805fe35364fdf85e81339c384fd95e4d33ac79ab57cf43ce5dc8c3f7",
+      "peer_candidate_full_report_SHA256": "a2f524e1f78f524376d3c63246194008f860d7e9d84a14c7c340b57ac2ca7c25",
+      "Root_physical_ZIP_XML_log_receipt": {
+        "path": "4DB4-ORIGINAL-ZIPS-XML-ROOT-READBACK-183.json",
+        "SHA256": "9abd099368dc7d20f02805c34a21cdccbdfc3ad882507f32a42b78a99cf69569"
+      },
+      "Root_all_1101_files_and_private_seal_receipt": {
+        "path": "4DB4-CI-SEALED-ROOT-CUSTODY-184.json",
+        "SHA256": "f58c2bce282bd010c804b4233689580d0a3ccae298fbe91825e8c12d92bf4902"
+      },
+      "Root_all_66_peer_files_receipt": {
+        "path": "4DB4-CANDIDATE-INDEPENDENT-ROOT-READBACK-182.json",
+        "SHA256": "9f98bb5c2b51ba46f0933161684de60e873d8c534380037da52560433a54c1e9"
+      },
+      "Root_own_current_candidate_reader_receipt": "4DB4-CANDIDATE-READBACK-181/RESULT.json"
+    },
+    "current_candidate_data": {
+      "artifact_id": 18404556052,
+      "run_id": 53145898391,
+      "producer_job_id": 164573885889,
+      "bytes": 1823077,
+      "SHA256": "14605b1c04e94fd0e28a64f3c14b5631997c68c48b6a970afece3c67e4b513db",
+      "Git_blob": "803dc30b57b7ede9e48691fbd914dade41f6e77f",
+      "release_id": "rg5-66bb6a4a01c5ff08f5f1044bded20abcffb5a4ef78d179320ef0afb7011a5926",
+      "ZIP_bytes": 519880,
+      "ZIP_SHA256": "dd7ec04e228efc890731f11d2e6a4c8e3683682bb9231542a0d38b6961e0df5f",
+      "Root_actual_source_data_reviewed": true,
+      "independent_data_scope_and_current_producer_reviewed": true,
+      "generated_raw_frontend_bodies_not_acquired": true,
+      "adopted_as_B": false
+    }
   },
   "historical_CD5_source_original_HOLD": {
     "state": "HISTORICAL_CD5_FIRST_ORIGINAL_CI_FAILED_TEST_CLOCK_FIXED_IN_SUCCESSOR4DB4",
@@ -192,7 +243,13 @@
     "observatory_latest_reference": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8281231125",
     "observatory_owner_reports_first10_workflows_success": true,
     "observatory_originals_not_accepted_by_Root": true,
-    "observatory_new_role_or_ACK": false
+    "observatory_new_role_or_ACK": false,
+    "observatory2702": {
+      "Source": "ea3ab03d78db3de101f03bee7bec928263678a1e",
+      "state": "READINESS_REPORTED_QUEUE_ONLY_NO_NEW_WINDOW_ACK",
+      "latest_read_comment": 8281231125,
+      "no_new_A_B_App_lease_publish_or_monitor_schedule_change_by_Root": true
+    }
   },
   "closed_current_CD5_original_CI": {
     "state": "ROOT_READ_CURRENT_CD5_ALL2081_CI_INPUT_FILES_PRIVATE_SEAL2083_AND_ALL290_CAPACITY_FILES_FAILED_CI_RETAINED",
@@ -320,5 +377,100 @@
     "production_ref_App_Source_rehearsal_prepare_prePub_verify_publish_abort_lease_business_writes": false,
     "original_guard_status_and_Git_read_only_in_Code": true
   },
-  "next_safe_action": "Collect first exact4db4 original CI and candidate, compare all actual source/producer evidence before any intent-only B. Retain CD5 original failure/candidate/seal as immutable history, not green retry. Continue diagnosing live native-finance controller through existing authorized read boundaries; do not infer unknown means no attempt or fix the capacity goal through a test-only change. Fresh original operational controls and exact-version publication approval remain required for later shared/release actions."
+  "next_safe_action": "Construct local intent-only B only after independent caller review and fresh J/A checks; review the actual B before ordinary task-branch push and new B CI. Continue the independently reviewed bounded administrative metadata reader for the live capacity failure. Do not treat Source CI as complete live finance access, a native rehearsal, a window handoff, or exact-version publication approval.",
+  "Root_current_Source_CI_and_candidate_acceptance": {
+    "state": "ROOT_ACCEPTED_4DB4_ORIGINAL_SOURCE_CI_AND_CURRENT_CANDIDATE_FOR_B_PREPARATION_ONLY",
+    "Source_A": "4db4ad270b273a0df12ea8aefa06e7f1e630e003",
+    "Source_sole_parent": "cd5cb39fb7ef25b6cfe72fed6d52d39358f1389d",
+    "Source_base_J": "0e42e04bd29ebad2734d4fc8abedffa865045391",
+    "Source_root_tree": "fa96198ad65c2242f9ca68b241a2c763e57c2b2f",
+    "Source_backend_tree": "7140826eb9e78716bd445f07b5660b96018d99ec",
+    "Source_frontend_tree": "3fb07617fcae2a85a903d940022e4b342b945fd5",
+    "branch": "codex/amasi-finance-release-0e42-20261231",
+    "PR": 2704,
+    "candidate": {
+      "artifact_id": 18404556052,
+      "run_id": 53145898391,
+      "producer_job_id": 164573885889,
+      "bytes": 1823077,
+      "SHA256": "14605b1c04e94fd0e28a64f3c14b5631997c68c48b6a970afece3c67e4b513db",
+      "Git_blob": "803dc30b57b7ede9e48691fbd914dade41f6e77f",
+      "release_id": "rg5-66bb6a4a01c5ff08f5f1044bded20abcffb5a4ef78d179320ef0afb7011a5926",
+      "ZIP_bytes": 519880,
+      "ZIP_SHA256": "dd7ec04e228efc890731f11d2e6a4c8e3683682bb9231542a0d38b6961e0df5f"
+    },
+    "Root_reviewed_current_original_evidence": {
+      "all_25_first_attempt_PR_workflows_successful": true,
+      "job_success": 49,
+      "conditional_job_skip": 6,
+      "check_success": 50,
+      "conditional_check_skip": 6,
+      "complete_connector_decoded_logs": 49,
+      "original_artifact_ZIPs": 24,
+      "physical_members": 94,
+      "XML_members": 26,
+      "XML_FES": [
+        0,
+        0,
+        0
+      ],
+      "current_original_monthly_HTTP_cases": 19,
+      "current_original_demand_read_cases": 115,
+      "full_collector_report_SHA256": "f409641069c164ace4475061e14eece8226c15bc26cc4a652f3dd3562ce349a7",
+      "collector_input_manifest_SHA256": "3d85243db102d3deaba3554209fb2be6be31dc1895b47288bf535242c8b8d771",
+      "collector_private_seal_SHA256": "01238950805fe35364fdf85e81339c384fd95e4d33ac79ab57cf43ce5dc8c3f7",
+      "peer_candidate_full_report_SHA256": "a2f524e1f78f524376d3c63246194008f860d7e9d84a14c7c340b57ac2ca7c25",
+      "Root_physical_ZIP_XML_log_receipt": {
+        "path": "4DB4-ORIGINAL-ZIPS-XML-ROOT-READBACK-183.json",
+        "SHA256": "9abd099368dc7d20f02805c34a21cdccbdfc3ad882507f32a42b78a99cf69569"
+      },
+      "Root_all_1101_files_and_private_seal_receipt": {
+        "path": "4DB4-CI-SEALED-ROOT-CUSTODY-184.json",
+        "SHA256": "f58c2bce282bd010c804b4233689580d0a3ccae298fbe91825e8c12d92bf4902"
+      },
+      "Root_all_66_peer_files_receipt": {
+        "path": "4DB4-CANDIDATE-INDEPENDENT-ROOT-READBACK-182.json",
+        "SHA256": "9f98bb5c2b51ba46f0933161684de60e873d8c534380037da52560433a54c1e9"
+      },
+      "Root_own_current_candidate_reader_receipt": "4DB4-CANDIDATE-READBACK-181/RESULT.json"
+    },
+    "retained_qualifications": [
+      "Old CD5 first CI failure remains HOLD; none of its outcomes was promoted to this Source.",
+      "All six conditional skipped jobs/checks remain SKIP; unexpanded Host matrix is not an executed rehearsal.",
+      "Log-only test skips 104,29,1 and one offline PDF deselection remain explicit coverage limits; overlapping suites/subtests are not summed as unique executions.",
+      "Current frontend audit has two LOW path occurrences of one glob advisory, no exceptions/blocking advisories, no moderate/high/critical; only approved glob15.0.5 is retained. Backend known Pillow line and verified backport/strict audit are retained together.",
+      "Both current CodeQL observations are SUCCESS with no new changed-code alerts; no current neutral transition or entire-branch clean claim.",
+      "Four absent external runtime-identity warnings and inherited-intent negative probe trace are retained and qualified from current Source. No process/PID attribution is invented.",
+      "Metadata001 timeout and unavailable partial request bytes, metadata002 byte-verified local reuse of 49 same-head originals plus 33 new GETs, and all own data-reader/display/ZIP-prefix refusals remain preserved.",
+      "Candidate raw generated frontend bodies are not in the JSON-only original ZIP. Original successful two-build/verify/freeze/upload producer provenance is distinct from Root-observed native or Cloud execution.",
+      "Live financial capacity failure remains unresolved; this acceptance covers the bounded 22-path financial source slice and current Source CI, not complete operational finance access, Salla quantity equality, production sub-two-second latency, or global advertising cap activation."
+    ],
+    "authorized_next_action": "After independent caller review, construct one local sole-child intent-only B using these exact candidate bytes, fresh production J and source-ref A checks, and private-index/full-tree/CAS receipts. Review actual B before separate ordinary task-branch push. No Production branch merge or deployment authorized by this receipt.",
+    "current_B_exists": false,
+    "human_exact_version_publication_approval": false,
+    "native_Host_Code_Cloud_rehearsal": "NOT_RUN_FOR_THIS_SOURCE",
+    "Root_App_source_or_guard_lease_or_Production_changed": false,
+    "financial_advertising_provider_or_bulk_send_writes": false
+  },
+  "native_admin_metadata_reader": {
+    "state": "PROPOSAL_ONLY_INDEPENDENT_REVIEW_IN_PROGRESS_NOT_EXECUTED",
+    "proposal_bytes": 21226,
+    "proposal_SHA256": "7aabfbba0f8128b9a440ff2b7a619859ec4978e21b8b8919151d30e028bc5387",
+    "live_host_configuration_or_DB_read": false,
+    "Code_DB_equals_Production": "UNPROVEN",
+    "candidate_jobs_controller_origin": "UNPROVEN",
+    "first_review_finding": "Embedded-document equality order mismatch; successor required before execution"
+  },
+  "repository_ledger1006": {
+    "attempt": "REFUSED_403_COMMENT_LIMIT_2500",
+    "no_foreign_comment_edited": true,
+    "task_canonical_ledger": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8282728866"
+  },
+  "Root_custody_reader_refusal": {
+    "state": "OWN_DATA_READER_ONLY_CORRECTED",
+    "cause": "Original private ZIP member prefix corpus/ required explicit handling",
+    "original_refusal_retained": true,
+    "all1101_files_and_sealed_copies_verified_by_successor": true,
+    "Source_or_CI_rerun_or_production_change": false
+  }
 }
