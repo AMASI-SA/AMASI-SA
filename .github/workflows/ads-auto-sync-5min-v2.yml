@@ -60,6 +60,7 @@ jobs:
             integrations_control_center/__init__.py
       - name: Run focused tests
         working-directory: backend
+        shell: bash --noprofile --norc -euo pipefail {0}
         run: >-
           pytest -q
           tests/test_ads_auto_sync_scheduler_v2.py
@@ -73,6 +74,8 @@ jobs:
           tests/test_snapchat_native_tracking_diagnostics_v2.py::test_optional_signal_readiness_403_is_partial_without_false_zero
           tests/test_snapchat_native_tracking_diagnostics_v2.py::test_required_pixel_401_raises_reauth_and_writes_no_tracking_facts
           tests/test_snapchat_refresh_token_rotation_race.py
+          --junitxml=ads-auto-sync-backend.xml
+          2>&1 | tee ads-auto-sync-backend.log
       - name: Enforce provider-only isolation
         run: |
           FILE=backend/integrations_control_center/ads_auto_sync_scheduler.py
@@ -87,6 +90,16 @@ jobs:
             backend/integrations_control_center/snapchat_account_hourly_refresh.py
           grep -q 'day_start.*"00:00"' \
             backend/integrations_control_center/snapchat_dashboard_summary_routes.py
+
+      - name: Retain original PR scheduler backend evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: ads-auto-sync-v2-backend-originals
+          if-no-files-found: error
+          path: |
+            backend/ads-auto-sync-backend.xml
+            backend/ads-auto-sync-backend.log
 
   frontend-manual-spend:
     runs-on: ubuntu-24.04

@@ -200,11 +200,110 @@ class DecisionCollection:
         return DecisionCursor(self.parent, self.name, cursor)
 
 
-ORDER_FIELDS = "user_id order_number order_id salla_order_id created_at_utc order_created_at source_created_at order_date order_date_raw order_status payment_method payment_status payment_verified payment_fee_status actual_payment_fee actual_refund_amount actual_partial_refund_amount pending_refund_amount shipping_company shipping_cost shipping_city customer_shipping_amount subtotal discount tax total_amount currency original_currency original_total_amount exchange_rate_to_sar total_amount_sar accounting_currency currency_conversion_status currency_conversion_source products items mezan_profit profit_facts profit updated_at last_salla_direct_sync_at g47_salla_snapshot".split()
+ORDER_FIELDS = "user_id order_number order_id salla_order_id created_at_utc order_created_at source_created_at order_date order_date_raw order_status order_status_slug last_salla_direct_status_source_updated_at payment_method payment_status payment_verified payment_fee_status actual_payment_fee actual_refund_amount actual_partial_refund_amount pending_refund_amount shipping_company shipping_cost shipping_city customer_shipping_amount subtotal discount tax total_amount currency original_currency original_total_amount exchange_rate_to_sar total_amount_sar accounting_currency currency_conversion_status currency_conversion_source products items mezan_profit profit_facts profit updated_at last_salla_direct_sync_at g47_salla_snapshot".split()
 ORDER_PROJECTION = {"_id": 0, **{key: 1 for key in ORDER_FIELDS}, "actual_payment_vat": 1,
     **{"raw_by_source.salla_direct." + key: 1 for key in (
-        "id", "reference_id", "currency", "amounts.total", "amounts.tax", "amounts.shipping", "amounts.discount",
-        "exchange_rate", "date", "created_at", "updated_at", "payment_method", "payment_status", "paid_amount", "remaining_amount")}}
+        "id", "reference_id", "order_number", "currency", "amounts.total", "amounts.tax", "amounts.shipping", "amounts.discount",
+        "exchange_rate", "date", "created_at", "updated_at", "date_updated", "status", "status_slug",
+        "payment_method", "payment_status", "paid_amount", "remaining_amount")}}
+
+
+def _profitability_status_category(status, policy):
+    from order_status_policy import DEFAULT_POLICY, default_category_for
+
+    status = str(status or "").strip()
+    native = default_category_for(status)
+    # A financial policy override cannot revive an explicitly cancelled or
+    # returned order. Keep those lifecycle states visible even if payment is
+    # still pending or needs review.
+    if native in {"cancelled", "refunded"}:
+        return native
+    configured = policy.get(status or "__none__", native)
+    if configured in {"cancelled", "refunded"}:
+        return configured
+    normalized = " ".join(status.casefold().replace("_", " ").split())
+    known_pending = DEFAULT_POLICY.get(status, DEFAULT_POLICY.get(status.casefold())) == "pending"
+    awaiting_review = normalized in {
+        "under review", "in review", "awaiting review", "waiting review", "waiting for review", "pending review",
+        "قيد المراجعة", "انتظار المراجعة", "بانتظار المراجعة", "بإنتظار المراجعة",
+        "قيد المراجعه", "انتظار المراجعه", "بانتظار المراجعه", "بإنتظار المراجعه",
+    }
+    # Known unfinished states cannot be promoted to confirmed sales by a
+    # saved mapping. Other merchant-defined statuses retain the native policy.
+    if status in {"", "\\N"} or known_pending or awaiting_review:
+        return "pending"
+    return configured if configured in {"confirmed", "pending"} else "pending"
+
+
+def _profitability_status_values(value):
+    from preparation_receipt_status_message import _values
+
+    # The native selector gives a merchant's customized status precedence over
+    # its generic parent. Bound its supported input leaves before selecting;
+    # raw labels and malformed values never enter financial output or gaps.
+    effective = (value.get("customized") or value) if isinstance(value, dict) else value
+    leaves = [effective[key] for key in ("slug", "name", "label") if effective.get(key) is not None] if isinstance(effective, dict) else [effective]
+    if not leaves or any(not isinstance(leaf, str) or not leaf.strip() or len(leaf) > 240 for leaf in leaves):
+        return None
+    return _values(value) or None
+
+
+def _profitability_source_status_conflict(order, owner, category, policy, *, as_of):
+    from operational_payment_evidence import _instant
+    from salla_payment_collection import provider_order_page_current
+
+    if category != "confirmed":
+        return False  # Source observations never promote an unfinished order.
+    raw = (order.get("raw_by_source") or {}).get("salla_direct") or {}
+    root_slug = (_profitability_status_values(order["order_status_slug"])
+        if order.get("order_status_slug") is not None else set())
+    root_consistent = root_slug is not None and (
+        not root_slug or {_profitability_status_category(value, policy) for value in root_slug} == {"confirmed"})
+    if raw.get("status") is None and raw.get("status_slug") is None:
+        return not root_consistent  # Absent source proof cannot hide a saved contradiction.
+    snapshot = order.get("g47_salla_snapshot") or {}
+    # Only an explicit native status version can prove the embedded raw page
+    # predates the saved status. Generic order.updated_at is not that proof.
+    native_ids = [order[key] for key in ("order_id", "salla_order_id") if order.get(key) not in (None, "")]
+    reference = raw.get("reference_id") or raw.get("order_number")
+    same_order = (bool(native_ids) and raw.get("id") not in (None, "")
+        and str(raw.get("reference_id") or raw.get("order_number") or "") == str(order.get("order_number") or "")
+        and (raw.get("order_number") is None or str(raw["order_number"]) == str(reference))
+        and all(str(identity) == str(raw["id"]) for identity in native_ids))
+    try:
+        raw_version = _instant(raw.get("updated_at") or raw.get("date_updated"))
+        status_version = _instant(order.get("last_salla_direct_status_source_updated_at"))
+        cutoff = _instant(as_of) if as_of is not None else None
+        if cutoff is not None and ((status_version is not None and status_version > cutoff)
+                or (raw_version is not None and raw_version > cutoff)):
+            return True
+        if (same_order and isinstance(snapshot, dict)
+                and not any(snapshot.get(key) for key in ("cancelled", "component_pending", "requires_authoritative_refresh"))
+                and root_consistent and cutoff is not None and raw_version is not None
+                and status_version is not None and raw_version < status_version <= cutoff):
+            return False
+        if not provider_order_page_current(order, raw, owner=owner,
+                order_number=order.get("order_number"), provider_order_id=str(order.get("order_id") or order.get("salla_order_id") or "")):
+            return True
+    except (ValueError, TypeError, AttributeError):
+        return True
+    values = set()
+    custom = isinstance(raw.get("status"), dict) and raw["status"].get("customized")
+    for field in ("status", "status_slug"):
+        if raw.get(field) is not None:
+            selected = _profitability_status_values(raw[field])
+            if selected is None:
+                return True
+            if custom and field == "status_slug" and selected == {"under_review"}:
+                continue
+            values.update(selected)
+    # A top-level slug is also saved status evidence. As in native tracking,
+    # a generic under_review parent cannot override a current customized status.
+    if root_slug is None:
+        return True
+    if root_slug and not (custom and root_slug == {"under_review"}):
+        values.update(root_slug)
+    return {_profitability_status_category(value, policy) for value in values} != {"confirmed"}
 
 
 async def catalogue(db, owner, arguments):
@@ -238,7 +337,6 @@ async def catalogue(db, owner, arguments):
 async def load_facts(db, owner, period, arguments=None, products=None):
     from order_cost_authority import load_order_cost_authority, order_items, resolve_order_line_cost
     from order_currency import hydrate_order_currency_fields
-    from order_status_policy import default_category_for
     from awaiting_payment_eligibility import financial_cohort_eligibility
     from .ads_decision_profit import order_facts
     from operational_payment_evidence import _instant
@@ -300,7 +398,16 @@ async def load_facts(db, owner, period, arguments=None, products=None):
     projection = {**ORDER_PROJECTION, **dict.fromkeys(IMPORT_ORDER_FIELDS, 1)}
     cursor = db["unified_orders"].find(query, projection).sort("order_number", 1)
     facts, batch, issues, seen, created_instants = [], [], set(), set(), {}
+    seen_order_keys = set()
     async def prepare(rows):
+        # The native cost reader checks each bounded batch independently.
+        # Retain canonical identities for the whole request so another source
+        # number cannot count the same order again in a later batch.
+        for row in rows:
+            key = _order_key(row)
+            if not key or key in seen_order_keys:
+                fail("duplicate_order_identity", 409)
+            seen_order_keys.add(key)
         # The currency hydrator intentionally discards raw input. Keep the
         # narrow original projection for VAT/shipping and payment eligibility.
         originals = {str(row.get("order_number") or ""): row for row in rows}
@@ -316,9 +423,12 @@ async def load_facts(db, owner, period, arguments=None, products=None):
             if not number or number in seen:
                 fail("duplicate_order_identity", 409)
             seen.add(number)
-            category = policy.get(order.get("order_status"), default_category_for(order.get("order_status")))
+            category = _profitability_status_category(order.get("order_status"), policy)
+            if _profitability_source_status_conflict(order, owner, category, policy, as_of=period.get("now")):
+                category = "pending"
+                issues.add("order_status_source_conflict")
             eligibility = financial_cohort_eligibility(order, (order.get("raw_by_source") or {}).get("salla_direct") or {}, owner=owner)
-            if not eligibility["eligible"] or eligibility["review_required"]:
+            if category == "confirmed" and (not eligibility["eligible"] or eligibility["review_required"]):
                 category = "pending"
             costs = [resolve_order_line_cost(item, order_number=number, product_id=item.get("parent_product_id") or item.get("product_id"),
                 catalog_cost={"historical_cost_verified": False, "calculation_cost_available": False,

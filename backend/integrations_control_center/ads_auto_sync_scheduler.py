@@ -538,6 +538,62 @@ async def _start_run(
     return run_id
 
 
+def _meta_hourly_observation(value: Any) -> dict[str, Any]:
+    """Keep the existing Meta producer's diagnostics, never provider payloads."""
+    row = value if isinstance(value, dict) else {}
+    status = row.get("status")
+    saved = _strict_nonnegative_int(row.get("hourly_rows_saved"))
+    count = _strict_nonnegative_int(row.get("errors_count"))
+    raw_samples = row.get("error_samples", [])
+    skipped = status == "skipped" and row.get("reason") == "disabled"
+    valid = (isinstance(value, dict) and row.get("provider") == META_PROVIDER_ID
+             and isinstance(raw_samples, list) and (
+                 (isinstance(status, str) and status in {"complete", "partial", "failed"}
+                  and saved is not None and count is not None)
+                 or (skipped and (row.get("hourly_rows_saved") is None or saved is not None)
+                     and ("errors_count" not in row or count is not None))))
+    samples = []
+    for item in raw_samples[:10] if isinstance(raw_samples, list) else []:
+        if not isinstance(item, dict):
+            valid = False
+            continue
+        code = _safe_status_identifier(item.get("code"))
+        if code is None:
+            valid = False
+            continue
+        sample = {"kind": "hourly", "code": code}
+        if "ad_account_id" in item:
+            account = _safe_status_identifier(item["ad_account_id"])
+            if account is None:
+                valid = False
+            else:
+                sample["ad_account_id"] = account
+        samples.append(sample)
+    count = max(count or 0, len(raw_samples) if isinstance(raw_samples, list) else 0)
+    zone = row.get("timezone")
+    zone_valid = (isinstance(zone, str) and len(zone) <= 100
+                  and getattr(_timezone(zone), "key", None) == zone) if zone is not None else True
+    valid = valid and zone_valid
+    if not valid:
+        status, count = "invalid", max(count, 1)
+        if not any(item["code"] == "meta_hourly_result_invalid" for item in samples):
+            samples = samples[:9]
+            samples.append({"kind": "hourly", "code": "meta_hourly_result_invalid"})
+    elif status != "complete" and count == 0:
+        count = 1
+        samples.append({"kind": "hourly", "code": "meta_hourly_incomplete"})
+    elif count and status == "complete":
+        status = "partial"
+    observation = {"provider": META_PROVIDER_ID, "status": status,
+                   "hourly_rows_saved": saved, "errors_count": count,
+                   "error_samples": samples[:10]}
+    if zone is not None and zone_valid:
+        observation["timezone"] = zone
+    if skipped and valid:
+        observation["reason"] = "disabled"
+    return observation
+
+
 def _safe_summary(result: dict[str, Any]) -> dict[str, Any]:
     error_samples = []
     for item in list(result.get("error_samples") or result.get("errors") or [])[:10]:
@@ -601,6 +657,8 @@ def _safe_summary(result: dict[str, Any]) -> dict[str, Any]:
         }
         safe_financial_proof["coverage"] = safe_financial_coverage
     hourly = result.get("hourly")
+    meta_hourly = (_meta_hourly_observation(hourly)
+                   if isinstance(hourly, dict) and hourly.get("provider") == META_PROVIDER_ID else None)
     return {
         "date_from": result.get("date_from"),
         "date_to": result.get("date_to"),
@@ -625,7 +683,9 @@ def _safe_summary(result: dict[str, Any]) -> dict[str, Any]:
         "coverage": safe_coverage,
         "financial_proof": safe_financial_proof,
         "error_samples": error_samples,
-        **({"hourly": {
+        **({"hourly": {key: meta_hourly[key] for key in
+            ("status", "hourly_rows_saved", "errors_count", "timezone", "reason") if key in meta_hourly}}
+           if meta_hourly is not None else {"hourly": {
             key: hourly.get(key)
             for key in ("status", "report_date", "timezone", "source_dates",
                         "hourly_rows_saved", "errors_count")
@@ -1059,10 +1119,15 @@ async def _refresh_meta(
         # refresh path. This is part of the same canonical Meta scheduler run:
         # no second scheduler, OAuth flow, or parallel Meta sync pipeline.
         hourly = await _refresh_meta_hourly(db, user_id, end_date)
+        hourly = _meta_hourly_observation(hourly)
         result = {**result, "hourly": hourly}
-        status = str(result.get("status") or "complete")
-        if status not in {"complete", "partial"}:
-            status = "complete"
+        result = {**result,
+                  "errors_count": int(result.get("errors_count") or 0) + hourly["errors_count"],
+                  "error_samples": list(result.get("error_samples") or result.get("errors") or []) + hourly["error_samples"]}
+        daily_status = result.get("status")
+        status = daily_status if isinstance(daily_status, str) and daily_status in TERMINAL_STATUSES else "failed"
+        if status == "complete" and (hourly["status"] != "complete" or hourly["errors_count"]):
+            status = "partial"
         await _finish_run(
             db, user_id=user_id, run_id=run_id, status=status, result=result
         )

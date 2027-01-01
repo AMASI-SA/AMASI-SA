@@ -133,7 +133,9 @@ def _coverage_complete(snapshot: Any, window: Any) -> bool:
 def _scope_complete(scope: Any, *, store: bool = False) -> bool:
     if not isinstance(scope, dict):
         return False
-    if scope.get("cost_complete") is False:
+    # Legacy or malformed cost flags cannot certify an outcome, even when
+    # sales and spend are known and meet the recorded expectation.
+    if scope.get("cost_complete") is not True:
         return False
     required = (
         ("orders", "sales_sar")

@@ -18,7 +18,7 @@ from pymongo.errors import DuplicateKeyError
 from .google_ads_campaign_contract import GoogleCampaignDraft, GoogleCampaignActionInput, campaign_capabilities
 from .google_ads_client import GoogleAdsClient, identifier, problem
 from .google_ads_management import (DRAFTS, PROPOSALS, POLICIES, ANALYSES, account_client, available_accounts, digest,
-    ensure_google_management_indexes, execute_google_proposal, get_proposal, now, preview_google_action, principal, public_proposal, reconcile_google_proposal)
+    ensure_google_management_indexes, execute_google_proposal, get_proposal, now, preview_google_action, principal, public_proposal, reconcile_google_proposal, PUBLIC_FIELDS)
 from .google_ads_workspace import google_lookup, read_google_workspace
 
 KEY = re.compile(r"^[A-Za-z0-9_-]{1,128}$")
@@ -291,7 +291,7 @@ def attach_google_ads_management_routes(router, db, current_user, *, client_fact
             scope["account_id"] = identifier(account_id)
         if campaign_id:
             scope["campaign_id"] = identifier(campaign_id)
-        rows = await db[PROPOSALS].find(scope, {"_id": 0, "operations": 0, "before_snapshot": 0, "auth_epoch": 0}).sort("created_at", -1).to_list(length=limit)
+        rows = await db[PROPOSALS].find(scope, {**{key: 1 for key in PUBLIC_FIELDS}, "before_snapshot.campaign_budget.period": 1, "_id": 0}).sort("created_at", -1).to_list(length=limit)
         return {"items": [public_proposal(row) for row in rows]}
 
     @router.get(root + "/management/proposals/{proposal_id}")

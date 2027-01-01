@@ -80,13 +80,14 @@ def campaign_context(campaign):
 
 def campaign_item(row, metadata, observed_at):
     campaign, budget = row.get("campaign") or {}, row.get("campaignBudget") or {}
-    total = budget.get("period") == "CUSTOM_PERIOD"
-    amount = budget.get("totalAmountMicros") if total else budget.get("amountMicros")
+    period = budget.get("period")
+    mode = "TOTAL" if period == "CUSTOM_PERIOD" else "DAILY" if period == "DAILY" else None
+    amount = budget.get("totalAmountMicros") if mode == "TOTAL" else budget.get("amountMicros") if mode == "DAILY" else None
     return {"id": str(campaign.get("id") or ""), "campaign_id": str(campaign.get("id") or ""), "account_id": metadata["account_id"],
         "name": campaign.get("name"), "status": campaign.get("status"), "effective_status": campaign.get("primaryStatus"), "delivery_reasons": campaign.get("primaryStatusReasons") or [],
         "campaign_type": "APP" if campaign.get("advertisingChannelType") == "MULTI_CHANNEL" else campaign.get("advertisingChannelType"), "campaign_subtype": campaign.get("advertisingChannelSubType"),
         "resource_name": campaign.get("resourceName"), "budget_native": str(Decimal(str(amount)) / 1000000) if amount is not None else None,
-        "budget_mode": "TOTAL" if total else "DAILY", "bidding_strategy": campaign.get("biddingStrategyType"),
+        "budget_mode": mode, "bidding_strategy": campaign.get("biddingStrategyType"),
         "currency_code": metadata["currency_code"], "time_zone": metadata["time_zone"], "metrics": native_metrics(row),
         "source": "google_ads_api", "observed_at": observed_at, "raw_revision": digest(row), "campaign_context": campaign_context(campaign)}
 

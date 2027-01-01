@@ -199,3 +199,47 @@ test("typed campaign context normalizes the install alias and preserves Merchant
     expect(googleTypedCampaignContext({ app: { subtype: "ENGAGEMENT", app_id: "com.amasi.app" } }).app.subtype).toBe("ENGAGEMENT");
 });
 
+
+
+
+test.each([undefined, null, "UNKNOWN", "UNSPECIFIED"])("existing campaign unknown budget %s is labelled without a daily amount", async (mode) => {
+    api.get.mockImplementation((url) => Promise.resolve({ data: url.endsWith("/readiness") ? readiness : url.endsWith("/workspace") ? { accounts: [account], items: [{ ...campaign, campaign_type: "SEARCH", budget_mode: mode, budget_native: "999", budget: { daily_native: "999" } }] } : { items: [] } }));
+    await render();
+    const budget = container.querySelector('[data-testid="google-entities-table"] tbody tr').children[2];
+    expect(budget.textContent).toContain("نوع الميزانية غير معروف");
+    expect(budget.textContent).not.toContain("متوسط يومي");
+    expect(budget.textContent).not.toContain("999");
+    await act(async () => button("إدارة الحملة").click());
+    const action = container.querySelector('[aria-label="عملية إدارة جوجل"]');
+    await act(async () => { Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set.call(action, "set_budget"); action.dispatchEvent(new Event("change", { bubbles: true })); });
+    expect(container.querySelector('[aria-label="ميزانية إدارة جوجل"]').disabled).toBe(true);
+    expect(button("معاينة العملية في جوجل").disabled).toBe(true);
+    expect(api.post).not.toHaveBeenCalled();
+});
+
+
+test.each([["DAILY", "متوسط يومي"], ["TOTAL", "إجمالية"]])("known existing budget %s retains its label and amount", async (mode, label) => {
+    api.get.mockImplementation((url) => Promise.resolve({ data: url.endsWith("/readiness") ? readiness : url.endsWith("/workspace") ? { accounts: [account], items: [{ ...campaign, budget_mode: mode, budget_native: "139" }] } : { items: [] } }));
+    await render();
+    const budget = container.querySelector('[data-testid="google-entities-table"] tbody tr').children[2];
+    expect(budget.textContent).toContain(label);
+    expect(budget.textContent).toContain("139");
+    expect(budget.textContent).not.toContain("غير معروف");
+});
+
+
+
+test("legacy proposal read proof survives history selection instead of cached DAILY", async () => {
+    const legacy = { proposal_id: "old-budget", action: "set_budget", status: "previewed", account_id: "123", campaign_id: "456", currency: "SAR", confirmation_digest: "a".repeat(64), before: { name: campaign.name, campaign_type: "SEARCH", budget_mode: "DAILY" }, financial_bound: { budget_native: "25", budget_mode: "DAILY" }, native_budget_period_proof: { mode: null, known: false, source: "proposal_before_snapshot" } };
+    api.get.mockImplementation((url) => Promise.resolve({ data: url.endsWith("/readiness") ? readiness : url.endsWith("/workspace") ? { accounts: [account], items: [campaign] } : url.endsWith("/management/proposals") ? { items: [legacy] } : url.endsWith("/management/proposals/old-budget") ? legacy : { items: [] } }));
+    await render();
+    const history = button("سجل عمليات جوجل");
+    expect(history).toBeDefined();
+    await act(async () => history.click());
+    const open = container.querySelector('section[aria-label="تاريخ عمليات جوجل"] button');
+    expect(open).not.toBeNull();
+    await act(async () => open.click());
+    expect(container.textContent).toContain("نوع الميزانية غير معروف");
+    expect(button("اعتماد وتنفيذ في جوجل").disabled).toBe(true);
+    expect(api.post).not.toHaveBeenCalled();
+});
