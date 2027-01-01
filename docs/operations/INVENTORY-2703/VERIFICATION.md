@@ -1,7 +1,7 @@
 # Source and verification record
 
-Development is isolated on `codex/inventory-engine-2703`,
-[Draft PR2706](https://github.com/AMASI-SA/AMASI-SA/pull/2706), based on
+Development began isolated on `codex/inventory-engine-2703`,
+[original Draft PR2706](https://github.com/AMASI-SA/AMASI-SA/pull/2706), based on
 production0e42e04bd29ebad2734d4fc8abedffa865045391. Exact subsequent
 source/tree and CI identities are retained in PR checks/artifacts and #2703
 checkpoint comments. No merge, production write, lease, rehearsal, deployment
@@ -10,6 +10,20 @@ Upstream production6c357499c0e99d16861597bceba9cadc4fc84f08 (PR2704) was
 subsequently merged without conflicts. Its existing retry/read fixes and
 deterministic monthly fixture tests are preserved; new-source verification
 must cover this integrated base too.
+
+The current review branch is `codex/inventory-engine-2703-current-prod`, linked
+from #2703. Source b73bb26addd3cc8420c53eedaf379f821a86c399 has exact tree
+3e36f05a2d3d3094f594f2af7a6a35fd4b7b5159, identical to eb0ab35a468252fad33aa2968dcf4e46b50dd501,
+with production6c357499 as its direct parent. The old merge history changed
+intent ancestry and was rejected before Vite by the release classifier.
+The read-only unchanged `resolve_candidate_source_base` now passes; no guard
+waiver/edit, intent regeneration, reset, force-push or publication was used.
+Original source/branch/PR evidence remains preserved.
+
+Exact eb0ab35a Linux inventory CI53169157501 passed765 native cases plus22
+subtests and63UI cases, zero skips/errors/failures, on actual production
+constraints. The integrated local suite passed271 plus35subtests. These are
+content/source checkpoints, not automatic latest-head or deployment approval.
 
 ## Immutable hosted checkpoint
 

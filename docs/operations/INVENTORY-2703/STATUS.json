@@ -1,9 +1,10 @@
 {
   "task": "AMASI-SA/AMASI-SA#2703",
-  "branch": "codex/inventory-engine-2703",
+  "branch": "codex/inventory-engine-2703-current-prod",
   "original_base": "0e42e04bd29ebad2734d4fc8abedffa865045391",
   "base": "6c357499c0e99d16861597bceba9cadc4fc84f08",
-  "draft_pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2706",
+  "previous_draft_pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2706",
+  "review_reference": "Current Draft review is linked from https://github.com/AMASI-SA/AMASI-SA/issues/2703; original2706 and its branch remain preserved",
   "phase": "Native lifecycle, durable intake, observer, monitoring and exchange linkage implemented; exact-head CI/review and operational acceptance tracked in Draft PR",
   "production_changed": false,
   "deployment": "not authorized; not attempted; no lease or rehearsal",
@@ -43,12 +44,13 @@
       "each_actual_mongo_run": {"passed": 10, "failed": 3, "skipped": 0, "errors": 0},
       "classification": "Historical0e42/455f/924db failure: December2026 fixture assumptions on January2027. Upstream#2704 fixes the fixture clock and was integrated from6c357499; the latest merged-source gate is checked separately. No local financial-policy change."
     },
-    "exact_latest_head": "PR2706 checks and immutable #2703 checkpoint comments bind subsequent source/tree identities; this file is not a release identity"
+    "exact_latest_head": "Current Draft checks linked from #2703 and immutable checkpoint comments bind subsequent source/tree identities; this file is not a release identity"
   },
   "independent_review": "Corrected coalesced eligibility/status-shape and pilot-reader lineage/actor/time/quantity gaps; no second writer or authority granted. Service/wire integration has its own exact-head CI gate.",
   "frozen_wire": {"sha": "8af37eb61223af685696e89ca3741574570ca4cf", "file_sha256": "dbaa7f148e0c482c195e312a6322d3fdb3ced192bc05a14434fc811036a6e043", "bytes": 15460},
   "erp_service": "Default-OFF existing-HMAC thin fixed13 reader; SourceA/RG verified separately from nullable deploymentM; no grant/flag/runtime activation. Legacy ERP M gate requires external Root attestation.",
   "production_base_integration": "Merged6c357499 (PR2704) after fresh fetch; preserves upstream transaction-retry/read fixes and deterministic monthly fixtures. New MCP catalogue witnesses still leave quantities/coverage unknown; full historical audit remains unavailable.",
+  "review_history_transition": "Source b73bb26addd3cc8420c53eedaf379f821a86c399 is tree-identical to reviewed/tested eb0ab35a468252fad33aa2968dcf4e46b50dd501 (tree3e36f05a2d3d3094f594f2af7a6a35fd4b7b5159), carried directly onto production6c357499. Read-only resolve_candidate_source_base passes. Original merge history/PR2706 is preserved; no guard edit, intent freeze, lease, reset or force-push.",
   "test_profile_correction": "Initial Motor3.3.1/PyMongo4.6.3 runs were compatibility only; current drivers verified separately and Linux actual constraints passed. Local upstream Pillow13.0.0 remains a disclosed platform exception.",
   "continuity_1006": "comment refused HTTP403: issue exceeds2500comments; existing history preserved",
   "live_audit": "Bounded physical observation only; full last48h/open-order source and movement export unavailable through connected reader",
@@ -58,5 +60,5 @@
     "Confirm ERP writer/cutover contract, component/offer mappings and upstream checkout/stock ownership",
     "Approve exact inactive deployment, activation cutoff, correction batch and measured production SLO plan separately"
   ],
-  "next_safe_action": "Review Draft PR2706 current-head verification, then complete missing operational evidence and owner review before merge, release, live correction or activation."
+  "next_safe_action": "Review current Draft verification linked from #2703, then complete missing operational evidence and owner review before production merge, release, live correction or activation."
 }
