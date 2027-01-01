@@ -65,9 +65,16 @@ Frontend artifact tree:
 d988bf92c93949dd531192b23a1321b66efe85227ab8ba299cc65cc7ff8ba493.
 This candidate remains **unadopted; no intent B, own lease or publication**.
 
-Release queue still owned by financial Root #2704. Latest2563/8286510586 records
-the new green Deployment finished UI and original verify process running,
-without final verify3/inactive/handoff. No own /app access, lease, intent B,
+Release queue still owned by financial Root #2704. Latest
+[2563/8287536890](https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8287536890)
+records original verify exit0/verified=true/checks3 and status inactive, plus
+17:55 shared HEAD=origin=M6c357 and tracked-clean. No window has been handed
+off: the UI says green Deployment finished, while AGENTS names Deployment
+Succeeded literally. The owner was shown a specific pending question accepting
+equivalent green wording only with all identity/hash/verify3 conditions retained
+for each publication. No answer or acceptance is inferred. Financial Root was
+notified of the pending question; only explicit owner input can settle it.
+No own /app access, lease, intent B,
 merge or publication. Observatory2708 retains its earlier queue position. If
 Production advances before our turn, prepare a new current-base source/intent
 instead of reusing this base's identity.
