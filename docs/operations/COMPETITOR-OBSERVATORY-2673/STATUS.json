@@ -7,7 +7,7 @@
   "source_base_sha": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
   "status_branch": "codex/competitor-observatory-2673-ops",
   "status_branch_base_sha": "6b69ea5eaf2af9edce30b305a2a18424ebdaf1c7",
-  "observed_at_utc": "2027-01-01 20:59:24 UTC",
+  "observed_at_utc": "2027-01-01 21:12:52 UTC",
   "activation_checkpoint_update": {
     "configuration_epoch": 2,
     "equivalent_native_binding_active": true,
@@ -208,7 +208,7 @@
   "production_changed": true,
   "continuity_ledger": "Issue1006 is at platform comment limit; current task issue2673, Draft2683 and this separate unmerged Ops status branch hold continuation. Ops commits must not be merged into source A2 or after B.",
   "next_safe_action": "Collect and independently inspect2715 first-original CI from8fd0 onJ6c while2708 remains frozen/priority. Restore official direct access to Emergent /app for2708 original receiver guard/Git/jobs/scheduler gates before adoption/B/rehearsal/lease/merge/publish. No TinyFish setup under owner direct preference. No private config/identity cutover without old/new due_slot=None and original queued/running empty.",
-  "previous_status_checkpoint_sha": "95a0f7e9c50571dd6d682b59c357458ae504c3e5",
+  "previous_status_checkpoint_sha": "63a18ebef9e6cc4259c1489983d440762bd6a36a",
   "historical_frozen_B_sha": "0954a2e528eeb1d8e8fb09436219162bbad9ca7e",
   "intent_commit_B": "094d15a5acd10cc5f7c46eba69de98cec9ac1f2b",
   "frozen_B_final_checks": {
@@ -2066,14 +2066,20 @@
     },
     "first_original_CI": {
       "workflow_total": 9,
-      "last_snapshot_success": 3,
-      "last_snapshot_running": 6,
+      "last_snapshot_success": 8,
+      "last_snapshot_running": 1,
       "all_attempt1": true,
       "no_rerun_cancel": true,
-      "source_qualification": "PENDING original CI completion and evidence review",
+      "source_qualification": "PENDING final OperationalBalance result; no all-green claim",
       "observatory_run": 53198505041,
       "readiness_run": 53198504920,
-      "operational_run": 53198504929
+      "operational_run": 53198504929,
+      "remaining": "OperationalBalance backend job164739993870; no other failed/pending workflow",
+      "observatory_backend": 588,
+      "observatory_frontend": 129,
+      "observatory_frontend_suites": 10,
+      "build_success": true,
+      "CodeQL_transient_missing_Python_configuration_warning": "Resolved automatically when original Python analysis succeeded; no rerun."
     },
     "predecessor_success_failure_or_candidate_not_transferred": true,
     "main2708_source_and_priority_unchanged": true,
@@ -2081,7 +2087,32 @@
     "no_B_adoption_App_lease_merge_publish": true,
     "production_changed": false,
     "source_status_document": "docs/operations/COMPETITOR-OBSERVATORY-2673/REPORT-REFRESH-STATUS.json",
-    "release_requirement": "After2708 settles, requalify on its final production origin; current source CI is not shared native rehearsal or permission."
+    "release_requirement": "After2708 settles, requalify on its final production origin; current source CI is not shared native rehearsal or permission.",
+    "original_evidence": {
+      "full_logs_acquired_and_independently_matched": 18,
+      "raw_metadata_exact_head_run_attempt_match": true,
+      "original_artifacts_digest_size_CRC": 14,
+      "XML_cases_so_far": 2000,
+      "XML_failures_errors_skips": 0,
+      "partial_review_receipt_SHA256": "e20a7d1a0733590d9f30aca3f69009cf570ee1321c92682b40ffff2cef58c47f",
+      "old_results_not_transferred": true
+    },
+    "new_candidate": {
+      "artifact": 18423893841,
+      "ZIP_bytes": 519844,
+      "ZIP_SHA256": "4ae000e537dc7df6619f4153a46ae95b36ebc619628a495f92f0ae7642fab44c",
+      "JSON_bytes": 1823077,
+      "JSON_SHA256": "c549ac86d00c91b8e2e71223c2237b7595dbf83def54cd3be9099d615cd05bd4",
+      "expires_at": "2027-01-03T20:58:02Z",
+      "all_frontend1516_backend1803_control375_records_and3683_blobs_matched": true,
+      "critical_hashes6_matched": true,
+      "read_only_Git_review_receipt_SHA256": "b59ef454add7496d1c898c7dbe33cb74ec7def410b53af274677ee00a3e8b7cc",
+      "original_Linux_loader_job": 164739993258,
+      "original_Linux_loader_step11_success": true,
+      "runtime_release_id": "rg5-d21f6bd9a27fc562385e96fcfd9a3b37565f537accdcdd84efafcd1cf2a622d7",
+      "adopted": false,
+      "B_created": false
+    }
   },
   "custom_storefront_diagnosis": {
     "private_only": true,
@@ -2560,7 +2591,9 @@
       "activation_then_refresh_failed_with_original_capture_error": true,
       "blind_input_or_terminal_command": false,
       "native_gate_completed": false
-    }
+    },
+    "manual_Code_visibility_step_requested": true,
+    "manual_Code_visibility_step_completed": "PENDING user response; not inferred from elapsed time"
   },
   "historical_report_refresh_2705": {
     "PR": 2705,
