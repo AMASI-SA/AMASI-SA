@@ -1,5 +1,5 @@
 {
-  "state": "NEW_EMERGENT_GREEN_FINISHED_M6C35_ORIGINAL_VERIFY3_RUNNING_UI_LITERAL_LABEL_DIFFERENCE_RETAINED",
+  "state": "APPROVED_PUBLISH_TECHNICALLY_VERIFIED3_GUARD_INACTIVE_CHATGPT_READS_VERIFIED_LITERAL_UI_EXCEPTION_PENDING",
   "recorded_utc": "2027-01-01T16:04:28.150706+00:00",
   "parent_checkpoint": "fd55b66f4bc7fb40b4c612bc293abb20c3292345",
   "fresh_GitHub_Main": "0e42e04bd29ebad2734d4fc8abedffa865045391",
@@ -908,11 +908,11 @@
     },
     "app_source_updated": true,
     "lease_prepared": true,
-    "published": false,
-    "original_postpublish_verified": false,
+    "published": true,
+    "original_postpublish_verified": true,
     "authorization_comment": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8285744153",
     "merge_comment": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8285783265",
-    "next_safe_action": "Finish same original verify; retain actual UI wording, no success/three probes/inactive claim before original exit. No financial/provider/advertising writes or next release handoff.",
+    "next_safe_action": "Request concrete one-off owner acceptance of actual green finished UI wording for this already technically verified deployment, without another publish or global protocol change. Independent CPU-capacity preparation and Full40 readiness continue.",
     "original_app_build": {
       "command": "cd frontend && yarn build",
       "started_at": "2027-01-01T16:48:46.162033+00:00",
@@ -954,12 +954,78 @@
       }
     },
     "original_verify": {
-      "state": "running",
-      "launched_at": "2027-01-01T17:16:14.463038+00:00",
-      "runner_pid": 60186,
-      "one_original_invocation_internal_checks": 3,
-      "no_external_kill_timeout": true,
-      "exact_command": "python -B scripts/production_release_guard.py verify --url https://mezansalla.com"
+      "state": "finished",
+      "started_at": "2027-01-01T17:16:14.492024+00:00",
+      "finished_at": "2027-01-01T17:37:36.929812+00:00",
+      "exit_code": 0,
+      "verified": true,
+      "checks": 3,
+      "status_exit_code": 0,
+      "guard_active": false,
+      "stdout_bytes": 44535,
+      "stdout_sha256": "d3b248f73b217cf0edb9b4d0898f4bced9c7dfcbfcc94c7e76cf235bfdca2749",
+      "retained_first_probe_frontend_request_entries": 796,
+      "not_all_three_probe_request_total": true,
+      "no_external_kill_timeout": true
+    },
+    "original_archive": {
+      "bytes": 1542991,
+      "sha256": "212b264764fd4d68ab0bd81bd7adef1fbbf1af591c6f6717187f255a611f2890",
+      "zip_members": 68,
+      "manifest_input_bodies": 67,
+      "root_physically_read_all": true,
+      "independent_report_sha256": "051a3b3079e48eef27025888953912983a7f9760ac75408570add12104e61817"
+    },
+    "final_native_source": {
+      "observed_at": "2027-01-01T17:55:09.289171+00:00",
+      "head": "6c357499c0e99d16861597bceba9cadc4fc84f08",
+      "origin": "6c357499c0e99d16861597bceba9cadc4fc84f08",
+      "tracked_clean": true
+    },
+    "chatgpt_readonly": {
+      "serving_source": "4db4ad270b273a0df12ea8aefa06e7f1e630e003",
+      "producer_source": "4db4ad270b273a0df12ea8aefa06e7f1e630e003",
+      "financial_revision": 19351,
+      "summaries": 4,
+      "parties": 99,
+      "party_pages": [
+        50,
+        49
+      ],
+      "terminal": true,
+      "unique_party_keys": 99,
+      "page_snapshot_hash_match": true,
+      "final_revision_and_generation_match": true,
+      "status_hash_field_absent": true,
+      "data_complete": false,
+      "financial_coverage_complete": false,
+      "native_charge_export": {
+        "status": "blocked",
+        "outcome": "native_charge_export_cpu_capacity",
+        "phase": "unknown_not_returned"
+      },
+      "inventory_records": 24,
+      "inventory_generation_fence": true,
+      "inventory_terminal": true,
+      "inventory_cost_nulls": 24,
+      "inventory_valuation_nulls": 24,
+      "inventory_live_salla_equality_unproven": true,
+      "originals_bytes": 293074,
+      "originals_sha256": "c3c1c98322b89d0bc02b1a59b63dc70b6f7b5b3aadf2d8455018d5b9f1d6f4aa",
+      "first_manifest_connector_wall_ms": 4632,
+      "server_under_two_seconds_unproven": true,
+      "no_refresh_or_writes": true
+    },
+    "completion_condition": {
+      "literal_Deployment_Succeeded_observed": false,
+      "actual_UI_label": "Deployment finished",
+      "green": true,
+      "new_version": "aeded50",
+      "previous": "2826a2f",
+      "displayed_at": "Jan 1, 08:08 PM",
+      "one_off_owner_acceptance_requested": false,
+      "global_protocol_unchanged": true,
+      "release_window_handed_off": false
     }
   }
 }
