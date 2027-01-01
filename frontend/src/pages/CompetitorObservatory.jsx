@@ -155,6 +155,7 @@ export function ObservatoryWorkspace({ canManage = false, showOwnerLink = false 
     const previewController = useRef(null);
     const previewSequence = useRef(0);
     const mounted = useRef(true);
+    const displayedQuery = useRef(null);
     const values = useMemo(() => ({ source_id: sourceId, store, comparison,
         baseline_at: comparison === "custom" ? service.riyadhInputTime(baselineInput) : "",
         current_at: comparison === "custom" ? service.riyadhInputTime(currentInput) : "",
@@ -164,7 +165,11 @@ export function ObservatoryWorkspace({ canManage = false, showOwnerLink = false 
 
     useEffect(() => {
         const controller = new AbortController();
-        setLoading(true); setError(""); setReport(null); setHistory(null);
+        // A poll of the same query must not unmount cards, restart lazy image
+        // loads or abort the reader's independent product-history request.
+        const keepDisplayedReport = displayedQuery.current === values && customReady;
+        setLoading(!keepDisplayedReport); setError("");
+        if (!keepDisplayedReport) { setReport(null); setHistory(null); }
         const load = async () => {
             try {
                 const [sourceResult, reportResult, runResult, alertResult] = await Promise.all([
@@ -175,6 +180,7 @@ export function ObservatoryWorkspace({ canManage = false, showOwnerLink = false 
                 if (controller.signal.aborted) return;
                 setSources(sourceResult.sources || []); setSchedule(sourceResult.schedule || null);
                 setReport(reportResult); setRuns(runResult.runs || []); setAlerts(alertResult.alerts || []);
+                displayedQuery.current = reportResult ? values : null;
             } catch (failure) { if (!controller.signal.aborted) setError(service.observatoryError(failure, "تعذّر تحميل المرصد. أعد المحاولة للاطلاع على أحدث رصد.")); }
             finally { if (!controller.signal.aborted) setLoading(false); }
         };
