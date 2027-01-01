@@ -4,8 +4,30 @@
 
 This status branch is `codex/marketplace-hub-release-6c357-evidence`. It updates
 only this recovery record; source stays on the separate linear branch and
-Draft [#2711](https://github.com/AMASI-SA/AMASI-SA/pull/2711). Do not deploy this
+Draft [#2717](https://github.com/AMASI-SA/AMASI-SA/pull/2717). Do not deploy this
 evidence branch or merge status changes after freezing source A.
+
+### Completed source checks — 2027-01-02 00:44:39 Riyadh
+
+AMASI-SA/AMASI-SA #2677, Draft #2717, branch codex/marketplace-hub-release-891e2-linear.
+Source A a2871a7ff3ce2212ed5783c6225cb59bd51ef001, sole parent 891e2c579bbd1742b97c791d422524b0824c9ffa.
+All 36 GitHub workflows for this SHA passed on attempt 1. Of 67 check runs,
+61 succeeded and 6 were conditionally skipped. No pending checks or failures.
+The last three open workflows from the prior checkpoint passed, including
+[Stock Eligibility](https://github.com/AMASI-SA/AMASI-SA/actions/runs/53200973508),
+[Review Completion](https://github.com/AMASI-SA/AMASI-SA/actions/runs/53200973813)
+and [Operational Balance](https://github.com/AMASI-SA/AMASI-SA/actions/runs/53200973416).
+Backend job 164747810122 logged the exact A and 9840 passed plus 173 subtests,
+then 115 passed and 16 passed plus 18 subtests in separate suites. Warnings
+remain in the logs. The six skips include the B-only adapter rehearsal and
+manual deployment handoff. Candidate 18426965341 remains unadopted.
+
+The Observatory successor is Draft #2718 as documented in #2673/8291310692.
+No Marketplace assignment in #2563. Await the Observatory return and explicit
+financial coordinator handoff before any shared operation. Then check prior
+publication, operator ownership, current production, the original guard and
+worker state. Requalify the delta if the base moves. No shared access in this
+check, no B, lease, merge or publication. Production changed by this task — no.
 
 ### Source A evidence and coordination hold — 2027-01-02 Riyadh
 
