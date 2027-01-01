@@ -1,5 +1,5 @@
 {
-  "state": "OWNER_APPROVED_APP_M6C35_ORIGINAL_BUILD_EXIT0_PREPARE_NEXT",
+  "state": "APPROVED_PUBLICATION_STARTED_WAIT_EXPLICIT_SUCCESS_THEN_ORIGINAL_VERIFY3",
   "recorded_utc": "2027-01-01T16:04:28.150706+00:00",
   "parent_checkpoint": "fd55b66f4bc7fb40b4c612bc293abb20c3292345",
   "fresh_GitHub_Main": "0e42e04bd29ebad2734d4fc8abedffa865045391",
@@ -907,12 +907,12 @@
       "conditional_skipped_steps": 2
     },
     "app_source_updated": true,
-    "lease_prepared": false,
+    "lease_prepared": true,
     "published": false,
     "original_postpublish_verified": false,
     "authorization_comment": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8285744153",
     "merge_comment": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8285783265",
-    "next_safe_action": "Fresh original status, fetch/FF App to exact M, original yarn build without lease; materialization proof and CI then prepare/prepublish.",
+    "next_safe_action": "Await newer explicit Deployment Succeeded, then original verify once internally3 under persistent runner; no irreversible writes before both proofs.",
     "original_app_build": {
       "command": "cd frontend && yarn build",
       "started_at": "2027-01-01T16:48:46.162033+00:00",
@@ -922,6 +922,27 @@
       "frontend_artifact_tree_sha256": "ae7744f5f96c7c22350641fe8de7adab415ce37bd25dbfd2052ce0fe7bbcda8b",
       "tracked_clean": true,
       "guard_active": false
+    },
+    "prepare": {
+      "exit_code": 0,
+      "prepared_at": "2027-01-01T16:53:30.885988+00:00",
+      "finished_at": "2027-01-01T16:53:32.238165+00:00",
+      "actor": "AMASI-AI-MANAGEMENT-20261226-root",
+      "deployment_sha": "6c357499c0e99d16861597bceba9cadc4fc84f08",
+      "source_sha": "4db4ad270b273a0df12ea8aefa06e7f1e630e003",
+      "release_id": "rg5-66bb6a4a01c5ff08f5f1044bded20abcffb5a4ef78d179320ef0afb7011a5926"
+    },
+    "prepublish": {
+      "exit_code": 0,
+      "ready_to_publish": true,
+      "finished_at": "2027-01-01T16:55:27.289902+00:00"
+    },
+    "publication_started": {
+      "emergent_deployment_id": "25d755f2-e6f4-5e01-a4d5-eb2c4b100635",
+      "visible_started": "Jan 1, 07:55 PM",
+      "observed_stage": "Preparing Environment",
+      "baseline_publish": "100th / 2826a2f",
+      "explicit_success_observed": false
     }
   }
 }
