@@ -1,0 +1,95 @@
+{
+  "at": "2027-01-01 23:38:14 UTC",
+  "scope": "Existing authorized direct Mezan MCP read path; current deployed release only. No candidate deployment or native guard acceptance.",
+  "read_only": true,
+  "health": {
+    "ok": true,
+    "service": "mezan-mcp-gateway",
+    "access": "read-only",
+    "server_time": "2027-01-01T23:30:07.930420+00:00"
+  },
+  "deployed_release": {
+    "source_git_sha": "9d524ab36b4c11252746196b811f0fe5e5f05714",
+    "release_id": "rg5-713304af8604796e7aede208b3547b26b02592cf9c372693ae1f9b89766fd7c1",
+    "protocol_version": 5,
+    "verified_identity_available": true,
+    "boot_started_at": "2027-01-01T21:25:00.824778+00:00"
+  },
+  "manifest": {
+    "revision": 19368,
+    "native_logical_state_verified": false,
+    "financial_coverage_complete": false,
+    "native_read_scope": {
+      "kind": "storage_manifest",
+      "paths": [],
+      "selected_content_verified": false,
+      "complete_aggregate": false
+    }
+  },
+  "balances": {
+    "source_revision": 19368,
+    "snapshot_revision": 19368,
+    "current_for_revision": true,
+    "update_state": "ready",
+    "data_complete": false,
+    "financial_coverage_complete": false,
+    "source_as_of": "2027-01-01T22:20:26.472279+00:00",
+    "updated_at": "2027-01-01T23:28:49.396000+00:00",
+    "source_issue_count": 20058,
+    "parties_pagination": {
+      "expected_revision": 19368,
+      "revisions_match": true,
+      "snapshot_hash_match": true,
+      "records": 99,
+      "unique_party_currency_keys": 99,
+      "total": 99,
+      "last_next_offset": null,
+      "financial_coverage_complete": false
+    },
+    "summary_records": 4,
+    "totals_or_party_records_persisted": false
+  },
+  "native_charge_export": {
+    "status": "blocked",
+    "outcome": "native_charge_export_cpu_capacity",
+    "source_revision": 19368,
+    "producer_source_sha": "9d524ab36b4c11252746196b811f0fe5e5f05714",
+    "producer_release_id": "rg5-713304af8604796e7aede208b3547b26b02592cf9c372693ae1f9b89766fd7c1",
+    "attempted_at": "2027-01-01T23:28:49.464000+00:00",
+    "completed_at": "2027-01-01T23:28:51.190000+00:00",
+    "candidate_fix_live_proven": false
+  },
+  "inventory": {
+    "generation": "7dceb3880e4844afaa4af00d2b0b9da8",
+    "observed_at": "2027-01-01T23:32:17.186078+00:00",
+    "update_state": "ready",
+    "snapshot_complete": true,
+    "observation_complete": true,
+    "read_records": 24,
+    "total_records": 24,
+    "next_offset": null,
+    "unique_rows": 24,
+    "unknown_financial_unit_cost_count": 24,
+    "unknown_available_count": 0,
+    "data_complete": false,
+    "source_current": null,
+    "financial_revision": null,
+    "no_raw_item_records_persisted": true,
+    "scope": "All rows in this saved physical observation; no claim of complete Salla catalogue or authoritative financial valuation."
+  },
+  "access_limits": {
+    "native_app_terminal_attached": false,
+    "original_App_guard_available_in_Mezan_catalog": false,
+    "configured_ssh_alias": "amasi-ovh",
+    "ssh_authenticated_read_succeeded": true,
+    "app_directory_at_host_root": false,
+    "guard_at_original_host_path": false,
+    "host_probe_scope": "Only /app and /app/scripts/production_release_guard.py predicates on configured worker host; not a scan or assertion about containers.",
+    "Emergent_plugin_directory_search_results": 0,
+    "native_terminal_reference_question_pending": true
+  },
+  "native_App_rehearsal": false,
+  "lease_or_publish": false,
+  "financial_ad_or_worker_write": false,
+  "next": "Await the original Salla Analytics direct terminal/SSH/CLI reference. Preserve A/B and version-specific publish gates. Continue independent GitHub work; no browser automation requested or performed."
+}
