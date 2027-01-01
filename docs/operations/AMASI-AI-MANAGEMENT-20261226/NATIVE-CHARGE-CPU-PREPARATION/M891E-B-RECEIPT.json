@@ -1,0 +1,23 @@
+{
+  "at": "2027-01-01T22:08:04.540228+00:00",
+  "state": "INTENT_ONLY_B_VALIDATED_FIRST_ORIGINAL_B_CI_PENDING",
+  "source_A": "ac8e336641e598210a5960b531d923c3940bb276",
+  "base_J": "891e2c579bbd1742b97c791d422524b0824c9ffa",
+  "B": "a63ead3e64f6a65209464e308a1ab6d93f0d663d",
+  "B_tree": "083159e79d923e407aead93b8ae6602e23791170",
+  "branch": "codex/charge-payload-cpu-m891e-20270102",
+  "PR": 2719,
+  "candidate_artifact": 18426944082,
+  "candidate_JSON_sha256": "a7167c4d13d9b9253d279055e07fd98c5b7cfe3f53b2271a66c9fce6f4f7e98e",
+  "runtime_release_id": "rg5-228f39a6e41b475aeec10b507ccd944c4226bfd8da9c63d796605315c911c9c1",
+  "source_original_workflows_success": 11,
+  "source_original_attempt": 1,
+  "only_intent_after_A": true,
+  "B_CI": null,
+  "native_App_rehearsal": false,
+  "owner_approval": null,
+  "lease_or_publish": false,
+  "Production_changed": false,
+  "pushed": true,
+  "push_finished_at": "2027-01-01T22:08:11.885820+00:00"
+}
