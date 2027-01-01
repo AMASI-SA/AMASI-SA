@@ -7,7 +7,7 @@
   "source_base_sha": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
   "status_branch": "codex/competitor-observatory-2673-ops",
   "status_branch_base_sha": "6b69ea5eaf2af9edce30b305a2a18424ebdaf1c7",
-  "observed_at_utc": "2027-01-01T17:09:01Z",
+  "observed_at_utc": "2027-01-01T18:19:33Z",
   "activation_checkpoint_update": {
     "configuration_epoch": 2,
     "equivalent_native_binding_active": true,
@@ -207,8 +207,8 @@
   },
   "production_changed": true,
   "continuity_ledger": "Issue1006 is at platform comment limit; current task issue2673, Draft2683 and this separate unmerged Ops status branch hold continuation. Ops commits must not be merged into source A2 or after B.",
-  "next_safe_action": "Report exact2708/db118 source qualification and new candidate to supervisor/coordinator without repeating the existing window request. Await actual financial handoff+allocation/ACK; then refetch stableJ and run required native gates before any A/B. Preserve all active monitoring and15:00/23:00 schedule. New90day authorization is approved but unexecuted until a no-due/idle interval. Respect first-request429; pacing remains unverified and no additional bypass/retry is authorized by this evidence.",
-  "previous_status_checkpoint_sha": "0e3c543454c48278640b4b59512cfe1633550008",
+  "next_safe_action": "Restore Browser Use for this conversation or review the specifically requested original read-only native preflight evidence from the available Code operator. Verify current originalguardinactive, exact freshly fetchedJ6c357/branch/trackedclean and original work/scheduler conditions before any adoption/B/rehearsal. Source2708/db118 remains qualified/frozen and candidate unadopted. Do not reuse financial18:12 gates as receiver gates, do not infer general publication-wording waiver from cross-thread coordination, and do not change any lease/App/source yet. Worker90day cutover remains separately approved and pending no-due/idle interval; keep monitors unchanged.",
+  "previous_status_checkpoint_sha": "143e68cf40b76f38068172f5408d17d859fda676",
   "historical_frozen_B_sha": "0954a2e528eeb1d8e8fb09436219162bbad9ca7e",
   "intent_commit_B": "094d15a5acd10cc5f7c46eba69de98cec9ac1f2b",
   "frozen_B_final_checks": {
@@ -690,10 +690,10 @@
       2696
     ],
     "current_Main_after_fresh_fetch": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
-    "latest_read": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8286105464",
-    "coordination_state": "Financial2704 Deployment Started/Preparing at19:55Riyadh. Its Root lock remains held pending explicit Succeeded+original verify3+inactive+handoff; no observatory role.",
+    "latest_read": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8287686786",
+    "coordination_state": "Financial2704 explicitly closed and role allocated toObservatory; ACK posted. New receiver native gates not yet established.",
     "production_GitHub_head": "6c357499c0e99d16861597bceba9cadc4fc84f08",
-    "observatory_new_role_received": false
+    "observatory_new_role_received": true
   },
   "future_base_preflight": {
     "kind": "private_index_transfer_preflight_only",
@@ -1747,11 +1747,17 @@
     },
     "A_B_or_shared_release_work_started": false,
     "release_role": {
-      "current_owner": "Financial PR2704 actively publishing per2563/8286105464",
-      "actual_new_allocation_received": false,
-      "Root_ACK": false,
+      "current_owner": "Observatory2673/2708 explicitly allocated2563/8287686786",
+      "actual_new_allocation_received": true,
+      "Root_ACK": true,
       "already_requested_order": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8260474528",
-      "no_repeat_request": true
+      "no_repeat_request": true,
+      "allocation": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8287686786",
+      "ACK": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8288461025",
+      "fresh_shared_native_gates": "PENDING browser-control recovery or scoped original read-only operator evidence",
+      "production_lease_created_by_this_chat": false,
+      "return_role_to_financial_coordinator_after_completion": true,
+      "marketplace_after_return_preserved": true
     }
   },
   "current_real_UI_and_report_verification": {
@@ -2511,5 +2517,22 @@
     "proposed_retention_candidate_changed_by_this_probe": false,
     "no_retry_proxy_or_identity_bypass": true
   },
-  "latest_continuation_production_changed_by_this_chat": false
+  "latest_continuation_production_changed_by_this_chat": false,
+  "current_native_access_blocker": {
+    "observed_after_allocation": true,
+    "former_CUA_browser_namespace_removed": true,
+    "official_Windows_alternative_initialized": true,
+    "selected_Code_window_from_live_inventory": true,
+    "capture_error": "could not capture accessibility state for browser window5639006",
+    "single_recovery_refresh_and_screenshot_only_attempt_failed": true,
+    "blind_UI_input_or_hidden_browser_API_used": false,
+    "plugin_directory_checked": true,
+    "TinyFish_existing_Emergent_sign_in_not_verified": true,
+    "no_new_sign_in_or_paid_delegation_started": true,
+    "source_and_production_refs_fresh_fetched": "db118490d0382b81b72df69482009405dec9f1bb /6c357499c0e99d16861597bceba9cadc4fc84f08",
+    "read_only_native_preflight_requested": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8288503715",
+    "request_does_not_authorize_source_or_lease_or_publication_mutation": true,
+    "old_financial18_12_gate_not_reused_as_receiver_gate": true,
+    "source_candidate_B_App_or_guard_mutation": false
+  }
 }
