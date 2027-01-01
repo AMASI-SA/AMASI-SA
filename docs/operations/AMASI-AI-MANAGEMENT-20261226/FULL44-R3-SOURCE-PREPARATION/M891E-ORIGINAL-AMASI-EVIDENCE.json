@@ -1,0 +1,277 @@
+{
+  "at": "2027-01-01T21:53:53.085013+00:00",
+  "Source_A": "40667e2800c52d010418e4563a325a6384de312c",
+  "base_J": "891e2c579bbd1742b97c791d422524b0824c9ffa",
+  "run": 53203928578,
+  "artifact": 18426674427,
+  "zip_sha256": "cc1afd98e4ce2648dc7540e12261ae7eba9d868125eee0b1b0d8624ec9c34af6",
+  "CRC_OK": true,
+  "files": [
+    {
+      "name": "AMASI-SA/AMASI-SA/amasi-fee-contracts.xml",
+      "bytes": 6439,
+      "sha256": "b047bee4cf13e4ab31e9f33e0880552f4239b69b76a9dce6fc90daa357ca7293"
+    },
+    {
+      "name": "AMASI-SA/AMASI-SA/amasi-ai-contracts.xml",
+      "bytes": 298492,
+      "sha256": "415c7a5ff0857b07f245b6be86c6c9da21d728f9f7555ca03a8dfac6ad399235"
+    },
+    {
+      "name": "AMASI-SA/AMASI-SA/amasi-owner-navigation.xml",
+      "bytes": 3290,
+      "sha256": "37e0546d3edbe6e0078ae128513cd2a3d7353ff4f3e9487ca1eae5622d3fb042"
+    },
+    {
+      "name": "AMASI-SA/AMASI-SA/amasi-native-inventory.xml",
+      "bytes": 16648,
+      "sha256": "5a1dd883d33dad58d92c0edc1fdd6ef3d1f417e5ec74df267702a3b2913a7a88"
+    },
+    {
+      "name": "AMASI-SA/AMASI-SA/amasi-ai-contracts.log",
+      "bytes": 4888,
+      "sha256": "6be051f432b96afb804e93e75da4c51d511c7aa1b560fb7b44361fe0ac9aaffa"
+    },
+    {
+      "name": "AMASI-SA/AMASI-SA/amasi-issue-index-fees.xml",
+      "bytes": 26208,
+      "sha256": "a0e8a42e9d5b4229d8f207afe061b50144df4f94f1776e0213ee56f89b94a634"
+    },
+    {
+      "name": "AMASI-SA/AMASI-SA/amasi-issue-index-fees.log",
+      "bytes": 1746,
+      "sha256": "d48c9b50ee98b7923a2637124b3c294390233a86ad232298410ff6d474183058"
+    },
+    {
+      "name": "AMASI-SA/AMASI-SA/amasi-r6-products.xml",
+      "bytes": 8942,
+      "sha256": "8ae7a8e63852c603f5db1d3c233fd7f34c3a04f96921801347c0e24af771ce45"
+    },
+    {
+      "name": "AMASI-SA/AMASI-SA/amasi-r6-price-matrix.xml",
+      "bytes": 3513,
+      "sha256": "a7e094746d9b772f35392fc3d0513f5e3e9a7e84c743b1a689c7922fbb1a673f"
+    },
+    {
+      "name": "AMASI-SA/AMASI-SA/amasi-meta-hourly.xml",
+      "bytes": 8008,
+      "sha256": "a2a391cbeb3c1d9cb5c9b3556294e025a9416bafffd36c67c0963498a3578b11"
+    },
+    {
+      "name": "AMASI-SA/AMASI-SA/amasi-r246-meta-identity-proof.json",
+      "bytes": 735,
+      "sha256": "9b18510b919920073dc1f8444dc8e56a0cf7b93220f0760e3b677fa958511257"
+    },
+    {
+      "name": "_temp/amasi-r6-products.log",
+      "bytes": 99,
+      "sha256": "b02b16e89a9df1daba29e4ce52811829f45579f624ba4ef871e692194f37609f"
+    },
+    {
+      "name": "_temp/amasi-r6-price-matrix.log",
+      "bytes": 99,
+      "sha256": "712f9051458408cefec9f018808ab25d4a2e4744e4af6061a28e883e9c5a6594"
+    },
+    {
+      "name": "_temp/amasi-meta-hourly.log",
+      "bytes": 99,
+      "sha256": "a1b4cec9e5b1f8dd2d88fe7664d3230ac995a793b5aba09dd470f3cc84ab4f9b"
+    },
+    {
+      "name": "_temp/amasi-r6-matrix/test_private_preview_boundary_0/price-observation.json",
+      "bytes": 306,
+      "sha256": "63e8671db485fe6bc0b2f130995c093d06a9292068b92ba603c92ab78edac74c"
+    },
+    {
+      "name": "_temp/amasi-r6-matrix/test_private_preview_boundary_1/price-observation.json",
+      "bytes": 303,
+      "sha256": "4bee985f2da24df92c2751f4ea687c86858f5d0a57ac25def89c5f02ea0b577c"
+    },
+    {
+      "name": "_temp/amasi-r6-matrix/test_private_preview_boundary_10/price-observation.json",
+      "bytes": 365,
+      "sha256": "1aec35b1ec89f37053902e9a0df077bc9f9ece7a81776db21a8350a0c549ba66"
+    },
+    {
+      "name": "_temp/amasi-r6-matrix/test_private_preview_boundary_12/price-observation.json",
+      "bytes": 349,
+      "sha256": "ecaafb0147063232ede5d721a26d8773aa152c1ac5735e24b2a19538c605fd62"
+    },
+    {
+      "name": "_temp/amasi-r6-matrix/test_private_preview_boundary_11/price-observation.json",
+      "bytes": 370,
+      "sha256": "814f7861633647d43cee0ed75c5fe7dc729135074fa8ea9ded1b7d2121f2e707"
+    },
+    {
+      "name": "_temp/amasi-r6-matrix/test_private_preview_boundary_13/price-observation.json",
+      "bytes": 312,
+      "sha256": "1a732b4cf5a6bf2c284e38d49bceabc1af96a822087909e730c925aed594421c"
+    },
+    {
+      "name": "_temp/amasi-r6-matrix/test_private_preview_boundary_14/price-observation.json",
+      "bytes": 348,
+      "sha256": "499116466c6906ae14932644d9327489012af9246b2499e4bf3c36a0cdf6780c"
+    },
+    {
+      "name": "_temp/amasi-r6-matrix/test_private_preview_boundary_15/price-observation.json",
+      "bytes": 350,
+      "sha256": "857381b078051f9e388b462cd8b00596fd422c8a44c654bac68d8ed1873ebff4"
+    },
+    {
+      "name": "_temp/amasi-r6-matrix/test_private_preview_boundary_16/price-observation.json",
+      "bytes": 312,
+      "sha256": "7aef63fab1d8beee778927c6aeac3b5715baa420513f5a44885c67485611d7e0"
+    },
+    {
+      "name": "_temp/amasi-r6-matrix/test_private_preview_boundary_2/price-observation.json",
+      "bytes": 304,
+      "sha256": "40c0dd2a06ac92cb4927a1a52323ccfdfd432a2f1e918504edb88a389fe74b5e"
+    },
+    {
+      "name": "_temp/amasi-r6-matrix/test_private_preview_boundary_3/price-observation.json",
+      "bytes": 306,
+      "sha256": "210ed6445d87ca13c51e89f4a60485a1c2f910dcee45706f694abf0da88ad061"
+    },
+    {
+      "name": "_temp/amasi-r6-matrix/test_private_preview_boundary_4/price-observation.json",
+      "bytes": 314,
+      "sha256": "9d33ecf4c8f06f714910cae3a12cef36c0cd4fc5b35f51f6900f671a6b98090b"
+    },
+    {
+      "name": "_temp/amasi-r6-matrix/test_private_preview_boundary_5/price-observation.json",
+      "bytes": 359,
+      "sha256": "71063d536bc1937323a96c361a957f6cc3c22b6867c6fc37b2efac8c4accfe63"
+    },
+    {
+      "name": "_temp/amasi-r6-matrix/test_private_preview_boundary_6/price-observation.json",
+      "bytes": 288,
+      "sha256": "526af23fb1ca2b64dfcea1d0b4888fc03bb7f8d6f524c0bb42a5c27e6745977d"
+    },
+    {
+      "name": "_temp/amasi-r6-matrix/test_private_preview_boundary_7/price-observation.json",
+      "bytes": 293,
+      "sha256": "e30daeca0873d7c4ba7d52260b40c5d54e6a0c25edee718cd23736b7bd45fa12"
+    },
+    {
+      "name": "_temp/amasi-r6-matrix/test_private_preview_boundary_8/price-observation.json",
+      "bytes": 364,
+      "sha256": "93aea55e3a0b9535f5ea9786a18150765682667cea2792670997c085bc605524"
+    },
+    {
+      "name": "_temp/amasi-r6-matrix/test_private_preview_boundary_9/price-observation.json",
+      "bytes": 365,
+      "sha256": "13e79d273fb4c3193571e69d68c4cb3111d346bb067f07721fbb9bca7680b127"
+    },
+    {
+      "name": "_temp/amasi-r6-matrix/test_private_preview_boundary_current/price-observation.json",
+      "bytes": 312,
+      "sha256": "7aef63fab1d8beee778927c6aeac3b5715baa420513f5a44885c67485611d7e0"
+    },
+    {
+      "name": "AMASI-SA/AMASI-SA/amasi-native20001-identity-proof.json",
+      "bytes": 469,
+      "sha256": "8e09f60d58eb6bbd654864d91bf537ace467392049bfe52cfd5298c90eec0ee9"
+    },
+    {
+      "name": "AMASI-SA/AMASI-SA/amasi-profit-campaign.xml",
+      "bytes": 50065,
+      "sha256": "ac7e19c88f30ccd7c419ae273c1cff1f8a3e12dc4aa01422d2c536d2569c15fd"
+    },
+    {
+      "name": "AMASI-SA/AMASI-SA/amasi-profit-campaign.log",
+      "bytes": 1511,
+      "sha256": "72401a474416d354026e73f9155d306e542bc8d0316f67a2444b90d9337dc5db"
+    },
+    {
+      "name": "AMASI-SA/AMASI-SA/amasi-profit-campaign-identity-proof.json",
+      "bytes": 53305,
+      "sha256": "d5b3f4c48163f40a200cb99be84d2540f8d328ecea6a597f50545f55c4e93513"
+    }
+  ],
+  "groups": [
+    {
+      "file": "AMASI-SA/AMASI-SA/amasi-fee-contracts.xml",
+      "cases": 33,
+      "unique_full_identity": 33,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    {
+      "file": "AMASI-SA/AMASI-SA/amasi-ai-contracts.xml",
+      "cases": 1704,
+      "unique_full_identity": 1704,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    {
+      "file": "AMASI-SA/AMASI-SA/amasi-owner-navigation.xml",
+      "cases": 20,
+      "unique_full_identity": 20,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    {
+      "file": "AMASI-SA/AMASI-SA/amasi-native-inventory.xml",
+      "cases": 93,
+      "unique_full_identity": 93,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    {
+      "file": "AMASI-SA/AMASI-SA/amasi-issue-index-fees.xml",
+      "cases": 139,
+      "unique_full_identity": 139,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    {
+      "file": "AMASI-SA/AMASI-SA/amasi-r6-products.xml",
+      "cases": 55,
+      "unique_full_identity": 55,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    {
+      "file": "AMASI-SA/AMASI-SA/amasi-r6-price-matrix.xml",
+      "cases": 17,
+      "unique_full_identity": 17,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    {
+      "file": "AMASI-SA/AMASI-SA/amasi-meta-hourly.xml",
+      "cases": 42,
+      "unique_full_identity": 42,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    },
+    {
+      "file": "AMASI-SA/AMASI-SA/amasi-profit-campaign.xml",
+      "cases": 284,
+      "unique_full_identity": 284,
+      "failures": 0,
+      "errors": 0,
+      "skips": 0
+    }
+  ],
+  "global_unique_total": null,
+  "scope": "Original new-base Source AMASI only. No old Source acceptance transferred; remaining CI, B and native release gates are separate.",
+  "Production_changed": false,
+  "manifest_sha256": "90be7e82d258389e800a19b61ba402609dc031b40b3452adaa0ddfe0eb8acc90",
+  "independent_review_sha256": "112a53ff1047b4aa533e2b3535e9efa03789d94839cdff059e6583cee3abe568",
+  "scope286_within_main1704": true,
+  "original_Git33_and_new_retired_head3_overlap": true,
+  "actual_test_profit_deployment_prefix34_includes_retired_B1": true,
+  "R3_102_within_profit284": true,
+  "Golden_selected325_subset": true,
+  "native20001_exact_once": true,
+  "matrix17_original_observations_plus_current_alias_of16": true
+}
