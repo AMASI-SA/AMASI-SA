@@ -1,6 +1,6 @@
 {
-  "state": "CURRENT_4DB4_B_PREPARATION_LIVE_BALANCES_PAGINATION_VERIFIED_FEE_EXPORT_BLOCKED",
-  "checkpoint_record": "CHECKPOINT-84.json",
+  "state": "CURRENT_A19_INTENT_ONLY_B_PUSHED_NEW_CI_RUNNING_NATIVE_REHEARSAL_PENDING",
+  "checkpoint_record": "CHECKPOINT-85.json",
   "financial_Source": "12a27ff828a1a18f807b3543d8f7135409ae1182",
   "Draft_PR": 2660,
   "Source_CI": "30_ORIGINAL_WORKFLOW_SUCCESS_QUALIFIED",
@@ -9,8 +9,8 @@
   "intent_B": null,
   "publication_authority": false,
   "production_changed": false,
-  "next_safe_action": "Finish independent B-caller review, construct/review/push only the intent-only B and run its fresh governed checks. Use the actual supported Mezan tool evidence for current balances and native charge stage. Defer the unexecuted administrative reader; full financial completeness and production fee export remain unproved. Require original current controls, native rehearsal and exact-version owner publication approval before any production release.",
-  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-84.json",
+  "next_safe_action": "Close first exact A19 B CI from originals, including actually executed reviewed-intent Host jobs; run the original governed clean-clone rehearsal in an owned isolated Code clone after fresh original inactive guard. Keep /app source/lease unchanged. Require exact owner publication approval and current operational controls before any Production merge/publish. Continue the data-only next Full40 bridge; actual final Main/C03 and live fee completeness remain unproved.",
+  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-85.json",
   "followups_run": 52634608959,
   "financial_source_CI_started": true,
   "financial_Draft_PR": 2664,
@@ -109,10 +109,19 @@
       "receipt_SHA256": "3487a01b7cd492c8db792f6a1089e71b288f23fce9ff919615dbbd8dc641c0fc",
       "current_jobs_cycle_not_read": true
     },
-    "no_current_global_jobs_cycle_exclusion_proven": true
+    "no_current_global_jobs_cycle_exclusion_proven": true,
+    "latest_Root_Code_observation": {
+      "native_Git_observed_utc": "2027-01-01T14:32:15.133984+00:00",
+      "guard_active": false,
+      "App_HEAD": "0e42e04bd29ebad2734d4fc8abedffa865045391",
+      "tracked_clean": true,
+      "receipt_SHA256": "2a3396a6820dae61c0d5ead6b0021e74ae5eabe1c1802157fc13134c036c237e",
+      "UI_transcription_not_downloaded_original_file": true,
+      "not_current_jobs_cycle_exclusion_or_named_handoff_or_rehearsal": true
+    }
   },
   "current_financial_source": {
-    "state": "SOURCE_CI_ACCEPTED_FOR_B_PREPARATION_ONLY",
+    "state": "EXACT_INTENT_ONLY_B_PUSHED_FIRST_ORIGINAL_B_CI_RUNNING",
     "Source_A": "4db4ad270b273a0df12ea8aefa06e7f1e630e003",
     "sole_parent": "cd5cb39fb7ef25b6cfe72fed6d52d39358f1389d",
     "source_base_Main": "0e42e04bd29ebad2734d4fc8abedffa865045391",
@@ -128,7 +137,7 @@
     "upstream_intent_f245_unchanged_and_full_Main_interval_history_empty": true,
     "branch": "codex/amasi-finance-release-0e42-20261231",
     "PR": 2704,
-    "remote_PR_head": "4db4ad270b273a0df12ea8aefa06e7f1e630e003",
+    "remote_PR_head": "a19fe68b564dc4725951ddbe696b5b4968e0bb0b",
     "local_changed_body_SHA256": "8570c6be11eb3da28ec7539e006b1d1f3325f7cab57576855dd11bd1f7213ad6",
     "all_original15_definitions_and70_assertions_preserved": true,
     "six_new_month_year_Riyadh_boundary_cases": true,
@@ -139,7 +148,7 @@
     "caller_review_SHA256": "a939f7d3cffa7e02cf0dbc2848f4fd592279efc465191ee08fe116bb31aa8ef3",
     "Root_review178_SHA256": "d0fb7f833348d1b89bfd59670346c5efc66e086cfb1d6a6f7c707aa59b7ff025",
     "SourceCI_started": true,
-    "B": null,
+    "B": "a19fe68b564dc4725951ddbe696b5b4968e0bb0b",
     "publication_approval": false,
     "actual_object_review_pending": false,
     "actual_object_peer_report_SHA256": "8e0451b3161565fbba3b050ee140a10a16cda1c3cad495620ff3c9c913a926aa",
@@ -154,7 +163,7 @@
     "all7799_other_Main_records_exact": true,
     "all7820_other_CD5_records_exact": true,
     "new_Source_CI_acceptance": true,
-    "new_candidate_or_intent_B": null,
+    "new_candidate_or_intent_B": "a19fe68b564dc4725951ddbe696b5b4968e0bb0b",
     "current_publication_approval_received": false,
     "Root_technical_acceptance_SHA256": "4ac8274072f30908b96af6c4d917a7586ca8b41e0af0cff3c06dc69f9d6888be",
     "CI_first_original_closure": {
@@ -205,11 +214,29 @@
       "Root_actual_source_data_reviewed": true,
       "independent_data_scope_and_current_producer_reviewed": true,
       "generated_raw_frontend_bodies_not_acquired": true,
-      "adopted_as_B": false
-    }
+      "adopted_as_B": true,
+      "Source_A_identity_unchanged": true,
+      "B_CI_acceptance": false
+    },
+    "deployment_candidate_B": "a19fe68b564dc4725951ddbe696b5b4968e0bb0b",
+    "B_tree": "0b9cc42c7972ac270e0d4b03d609572b6b81d563",
+    "B_sole_parent": "4db4ad270b273a0df12ea8aefa06e7f1e630e003",
+    "only_A_to_B_changed_path": "release/release-intent-v5.json",
+    "all7820_outside_A_intent_records_exact": true,
+    "B_CI_acceptance": false,
+    "B_first_original_CI": {
+      "state": "ACQUISITION_AUTHORIZED_AFTER_ACTUAL_PUSH",
+      "Actions_head": "a19fe68b564dc4725951ddbe696b5b4968e0bb0b",
+      "runtime_Source": "4db4ad270b273a0df12ea8aefa06e7f1e630e003",
+      "outcomes": null,
+      "old_Source_results_transferred": false
+    },
+    "actual_B_peer_report_SHA256": "0ae7639a0909131fb48af46b162ce344b818b8729a4569df7093f11af38e7e13",
+    "actual_B_Root_review192_SHA256": "eae733c8578e120bb0ef271755f020a8d50316bf89ed566ae492e3597e118ba5",
+    "actual_B_normal_push_SHA256": "0dc608da5ed376da5821b4d64e5c8ef53784fc93a753443fb9e4924dd9db1812"
   },
   "current_financial_requalification": {
-    "state": "SOURCE_CI_ACCEPTED_FOR_B_PREPARATION_ONLY",
+    "state": "EXACT_INTENT_ONLY_B_PUSHED_FIRST_ORIGINAL_B_CI_RUNNING",
     "Source_A": "4db4ad270b273a0df12ea8aefa06e7f1e630e003",
     "sole_parent": "cd5cb39fb7ef25b6cfe72fed6d52d39358f1389d",
     "source_base_Main": "0e42e04bd29ebad2734d4fc8abedffa865045391",
@@ -225,7 +252,7 @@
     "upstream_intent_f245_unchanged_and_full_Main_interval_history_empty": true,
     "branch": "codex/amasi-finance-release-0e42-20261231",
     "PR": 2704,
-    "remote_PR_head": "4db4ad270b273a0df12ea8aefa06e7f1e630e003",
+    "remote_PR_head": "a19fe68b564dc4725951ddbe696b5b4968e0bb0b",
     "local_changed_body_SHA256": "8570c6be11eb3da28ec7539e006b1d1f3325f7cab57576855dd11bd1f7213ad6",
     "all_original15_definitions_and70_assertions_preserved": true,
     "six_new_month_year_Riyadh_boundary_cases": true,
@@ -236,7 +263,7 @@
     "caller_review_SHA256": "a939f7d3cffa7e02cf0dbc2848f4fd592279efc465191ee08fe116bb31aa8ef3",
     "Root_review178_SHA256": "d0fb7f833348d1b89bfd59670346c5efc66e086cfb1d6a6f7c707aa59b7ff025",
     "SourceCI_started": true,
-    "B": null,
+    "B": "a19fe68b564dc4725951ddbe696b5b4968e0bb0b",
     "publication_approval": false,
     "actual_object_review_pending": false,
     "actual_object_peer_report_SHA256": "8e0451b3161565fbba3b050ee140a10a16cda1c3cad495620ff3c9c913a926aa",
@@ -251,7 +278,7 @@
     "all7799_other_Main_records_exact": true,
     "all7820_other_CD5_records_exact": true,
     "new_Source_CI_acceptance": true,
-    "new_candidate_or_intent_B": null,
+    "new_candidate_or_intent_B": "a19fe68b564dc4725951ddbe696b5b4968e0bb0b",
     "current_publication_approval_received": false,
     "Root_technical_acceptance_SHA256": "4ac8274072f30908b96af6c4d917a7586ca8b41e0af0cff3c06dc69f9d6888be",
     "CI_first_original_closure": {
@@ -302,8 +329,26 @@
       "Root_actual_source_data_reviewed": true,
       "independent_data_scope_and_current_producer_reviewed": true,
       "generated_raw_frontend_bodies_not_acquired": true,
-      "adopted_as_B": false
-    }
+      "adopted_as_B": true,
+      "Source_A_identity_unchanged": true,
+      "B_CI_acceptance": false
+    },
+    "deployment_candidate_B": "a19fe68b564dc4725951ddbe696b5b4968e0bb0b",
+    "B_tree": "0b9cc42c7972ac270e0d4b03d609572b6b81d563",
+    "B_sole_parent": "4db4ad270b273a0df12ea8aefa06e7f1e630e003",
+    "only_A_to_B_changed_path": "release/release-intent-v5.json",
+    "all7820_outside_A_intent_records_exact": true,
+    "B_CI_acceptance": false,
+    "B_first_original_CI": {
+      "state": "ACQUISITION_AUTHORIZED_AFTER_ACTUAL_PUSH",
+      "Actions_head": "a19fe68b564dc4725951ddbe696b5b4968e0bb0b",
+      "runtime_Source": "4db4ad270b273a0df12ea8aefa06e7f1e630e003",
+      "outcomes": null,
+      "old_Source_results_transferred": false
+    },
+    "actual_B_peer_report_SHA256": "0ae7639a0909131fb48af46b162ce344b818b8729a4569df7093f11af38e7e13",
+    "actual_B_Root_review192_SHA256": "eae733c8578e120bb0ef271755f020a8d50316bf89ed566ae492e3597e118ba5",
+    "actual_B_normal_push_SHA256": "0dc608da5ed376da5821b4d64e5c8ef53784fc93a753443fb9e4924dd9db1812"
   },
   "next40_actual_M_data": {
     "state": "WIP_NOT_RUN_NOT_FINAL_SOURCE_OR_MAIN",
