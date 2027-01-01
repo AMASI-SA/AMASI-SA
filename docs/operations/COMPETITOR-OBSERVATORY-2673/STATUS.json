@@ -7,7 +7,7 @@
   "source_base_sha": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
   "status_branch": "codex/competitor-observatory-2673-ops",
   "status_branch_base_sha": "6b69ea5eaf2af9edce30b305a2a18424ebdaf1c7",
-  "observed_at_utc": "2027-01-01T15:23:05.652Z",
+  "observed_at_utc": "2027-01-01T15:44:23Z",
   "activation_checkpoint_update": {
     "configuration_epoch": 2,
     "equivalent_native_binding_active": true,
@@ -209,8 +209,8 @@
   },
   "production_changed": true,
   "continuity_ledger": "Issue1006 is at platform comment limit; current task issue2673, Draft2683 and this separate unmerged Ops status branch hold continuation. Ops commits must not be merged into source A2 or after B.",
-  "next_safe_action": "Retain source2707 at897844 and collect remaining first original CI/evidence; governed observatory626backend/126frontend/build and original artifact passed, but full source qualification remains pending. Keep2702 frozen, no role/lease/publish assumed. One-field private candidate remains unactivated: safe no-due interval AND idle jobs are insufficient by themselves because native enrollment always creates a new90day expiry; resolve exact duration through reviewed preservation support or action-time authorization before any cutover. Do not bypass identity binding or edit live DB. Keep all monitoring and schedule unchanged.",
-  "previous_status_checkpoint_sha": "721ea36a136350b0df0c4c21fc3fc3e8f014745a",
+  "next_safe_action": "Keep all existing monitoring active at15:00/23:00. Owner now explicitly approves a new90day observatory authorization, but candidate activation still requires due_slot=None for BOTH old/new policies, all old work finished, unchanged approved scope/definitions/history and fresh native identity/capability checks; no enrollment or new expiry assigned yet. Source2707 original CI is sealed9workflowSUCCESS/1financialFAIL, so retain Draft and coordinate approved dependency/base qualification without rerunning or copying other-source results. Keep2702 frozen and independent; no actual role received, no /app/lease/adoption/merge/publish.",
+  "previous_status_checkpoint_sha": "e3cbac67f4c382f620dfb99eed0e783b466face1",
   "historical_frozen_B_sha": "0954a2e528eeb1d8e8fb09436219162bbad9ca7e",
   "intent_commit_B": "094d15a5acd10cc5f7c46eba69de98cec9ac1f2b",
   "frozen_B_final_checks": {
@@ -691,7 +691,11 @@
       2695,
       2696
     ],
-    "current_Main_after_fresh_fetch": "6f37b4b3328ced92c1c1654beacb3f3694894d15"
+    "current_Main_after_fresh_fetch": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
+    "latest_read": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8284338024",
+    "coordination_state": "Financial coordinator89: isolated original rehearsal in progress; no role handoff/allocation or publication approval in that update",
+    "production_GitHub_head": "0e42e04bd29ebad2734d4fc8abedffa865045391",
+    "observatory_new_role_received": false
   },
   "future_base_preflight": {
     "kind": "private_index_transfer_preflight_only",
@@ -2184,7 +2188,13 @@
       "source_reviewed": "service_auth.py IdentityService.assign records expires_at = now + IDENTITY_LIFETIME, fixed90days; strict descriptor accepts no expiry field",
       "equivalent_rotation_preserving_existing_expiry_not_available_in_current_native_enrollment": true,
       "no_enrollment_or_policy_change_attempted": true,
-      "next_action": "Before activation, either reviewed support for retaining original expiry or action-time confirmation of the actual new enrollment duration is necessary. Do not silently extend duration or modify DB/credential records."
+      "next_action": "At the safe cutover, use authorized new90day duration with unchanged approved scope and capabilities; do not claim enrollment or a computed expiry before native assignment.",
+      "state": "OWNER_APPROVED_NEW_90_DAY_DURATION; native enrollment not performed",
+      "owner_explicit_new_90day_approval": true,
+      "scope_and_capabilities_unchanged": true,
+      "private_authorization_receipt_SHA256": "b8833c273e1f1970c6b72c3fabb40e6de8ba8ba2497bc65e0feb0ef56a168b20",
+      "prior_preserve_original_expiry_requirement_superseded_by_owner": true,
+      "new_native_expiry_not_yet_assigned": true
     }
   },
   "current_live_UI_report_followup_20270101": {
@@ -2232,8 +2242,8 @@
     "secondary_total_passed": 154,
     "secondary_failures_errors_skips": 0,
     "primary_original_workflows": 10,
-    "primary_original_workflows_success_at_observation": 6,
-    "primary_original_workflows_pending_at_observation": 4,
+    "primary_original_workflows_success_at_observation": 9,
+    "primary_original_workflows_pending_at_observation": 0,
     "all_attempt1": true,
     "rerun_cancel": false,
     "observatory_run": 53158009949,
@@ -2243,7 +2253,7 @@
     "backend_job": 164611918512,
     "backend_running_at_observation": false,
     "readiness_API_success": true,
-    "CI_acceptance": "PENDING original log/artifact review and remaining jobs",
+    "CI_acceptance": "HOLD_FAILED_ORIGINAL_SHARED_FINANCIAL_CI",
     "source_status_document": "docs/operations/COMPETITOR-OBSERVATORY-2673/NAVIGATION-RETRY-STATUS.json",
     "worker_config_image_policy_or_schedule_changed": false,
     "production_changed": false,
@@ -2254,7 +2264,7 @@
     "primary_Linux_frontend_suites": 10,
     "primary_Linux_build_success": true,
     "backend_API_success": true,
-    "original_logs_independently_matched": 2,
+    "original_logs_independently_matched": 20,
     "backend_artifact": 18408508542,
     "artifact_size_bytes": 13292,
     "artifact_ZIP_SHA256": "711f9317c9adc135c548a60f96003f04a2dbef517493b712ad996c9d7edfa4c6",
@@ -2263,6 +2273,55 @@
     "backend_log_SHA256": "6ef92684a8daaeb3d8c4b73fafed6a743139ff1231462b3731a48f95c517a6cf",
     "frontend_log_SHA256": "1576caf101952a5547743db744a315ed2f3c1dd7691f20b11a4e8a49ed4bd627",
     "evidence_index_SHA256": "e4985f14f96595362bbbb61fbd7646ca3e37c5b3c1a17ca22c6f78a08f08d65a",
-    "dependency_and_runner_warnings_preserved": true
+    "dependency_and_runner_warnings_preserved": true,
+    "primary_original_workflows_failed": 1,
+    "checks": {
+      "total": 26,
+      "success": 19,
+      "conditional_skipped": 6,
+      "failure": 1
+    },
+    "original_ZIPs_digest_size_CRC_verified": 16,
+    "all_raw_job_heads_run_ids_attempts_independently_matched": true,
+    "evidence_collector_preflight_note": "Normalized job DTO omitted head_sha; initial assertion stopped before acquisition. Raw job metadata then independently validated all20 source/run/attempt identities.",
+    "final_evidence_index_SHA256": "3e12185075c35d519bf89d39f4d7a20193d2139a91dd60b900b887f81e2dc0a2",
+    "shared_failure": {
+      "run": 53158009915,
+      "job": 164611918546,
+      "XML_cases": 9834,
+      "passed": 9831,
+      "failures": 3,
+      "errors": 0,
+      "skips": 0,
+      "subtests_passed": 173,
+      "original_warnings": 13,
+      "scope": "Same three existing driver-monthly tests: two1060.00 expectations yield1010.00 and rollover false; financial files unchanged by this source.",
+      "artifact": 18409856796,
+      "artifact_ZIP_SHA256": "0922791a693d23260f221371994900eb21045b5ffab13e4817008f80b4f09914",
+      "original_log_SHA256": "03c0aef3c8245b00c7b1a47b8126321c94a6f0aff267df34a5e27e859461be20",
+      "downstream_demand_read_shipping_not_run": true,
+      "financial_fix_exists_on_other_source": "4db4ad270b273a0df12ea8aefa06e7f1e630e003; no acceptance transferred"
+    },
+    "candidate_source_only_review": {
+      "artifact": 18408757503,
+      "ZIP_bytes": 519521,
+      "ZIP_SHA256": "f5255d5eb62f4789e649f999f503d8074c078efec6ccff4df1e6c4bba76f84f3",
+      "JSON_SHA256": "570735754ad9a3b203d6a4c25d74190f2c13019bd34e2aee2e07c05c3f7d984a",
+      "runtime_release_id": "rg5-6f8b9803080f2ca20e1b3d2f783248124498e141d076f9a7ae6dcb53dc81130b",
+      "frontend_manifest_records": 1516,
+      "backend_manifest_records": 1801,
+      "control_manifest_records": 375,
+      "independently_compared_unique_blobs": 3681,
+      "all_modes_oids_sizes_SHA256_match": true,
+      "all_6_critical_hashes_match": true,
+      "worktree_clean_before_after": true,
+      "native_Linux_loader_job": 164611918310,
+      "native_Linux_loader_step": 11,
+      "native_Linux_loader_success_and_original_log_digest_match": true,
+      "Windows_loader_not_retried": true,
+      "review_receipt_SHA256": "44e1058b0d472154b237ab3f2ad7e92cbef1f70b41953d440e0b734f4f270903",
+      "adopted": false,
+      "B_created": false
+    }
   }
 }
