@@ -149,6 +149,12 @@
           }
         ]
       }
+    },
+    "independent_source_review": {
+      "runtime_and_stock_identity": "No material defect found; runtime inventory matches371 and upstream3 blobs match891e",
+      "finding": "Cost-only PRs did not trigger bridge because workflow paths omitted3 cost modules and2 report suites",
+      "resolution": "Expanded existing inventory workflow paths to those modules/suites; no runtime/permission change",
+      "previous_d22_CI": "Historical only; corrected committed head requires original CI"
     }
   }
 }
