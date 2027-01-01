@@ -34,5 +34,16 @@
   "B_full_CI_accepted": false,
   "native_App_rehearsal": false,
   "production_changed": false,
-  "limits": "Original GitHub Linux clean-clone host adapter tests only; no current /app or Cloud Build/deployment/guard/verify acceptance."
+  "limits": "Original GitHub Linux clean-clone host adapter tests only; no current /app or Cloud Build/deployment/guard/verify acceptance.",
+  "independent_log_readback_sha256": "29370ee19e9b04bf770250a79e33a5c0f98db4ea2d7740cca842243ff1e6d217",
+  "recorded_scope": {
+    "original_GitHub_cleanclone_jobs_passed": true,
+    "generated_identity_absence_before_build_preserved": true,
+    "ignored_identity_diagnostics_per_host": 3,
+    "loopback_JSON_exact_body_MIME_and_cache_contract": true,
+    "literal_HTTP200_logged": false,
+    "JS_MIME_logged": false,
+    "actual_Emergent_Cloud_build_proven": false,
+    "App_or_production_gates": false
+  }
 }
