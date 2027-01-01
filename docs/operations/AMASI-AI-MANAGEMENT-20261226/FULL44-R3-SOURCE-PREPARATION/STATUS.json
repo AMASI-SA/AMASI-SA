@@ -1,5 +1,5 @@
 {
-  "updated_at_UTC": "2027-01-01 22:29:29 UTC",
+  "updated_at_UTC": "2027-01-01 22:30:27 UTC",
   "state": "INTENT_ONLY_B_PUSHED_ACTUAL45_SCOPE_PASS_FIRST_ORIGINAL_B_CI_PENDING",
   "source_A": "40667e2800c52d010418e4563a325a6384de312c",
   "tree": "82d39982f96aac64abf440ecd44e1569af41944d",
@@ -58,7 +58,7 @@
   "production_changed": false,
   "App_guard_financial_ad_worker_actions": false,
   "attachment_tool_limitation": "Both requested attaches rejected: thread attachment identity count exceeds100; Source and PR are persisted remotely.",
-  "next": "Collect first original B AMASI artifact and actual XML/identity proofs plus remaining original B rollup. Collect independent Readiness log review when returned. No Source/old B evidence transfer or successful-helper/test rerun; native /app and owner release gates remain separate.",
+  "next": "Collect exact B AMASI artifact and actual XML/identity proofs, then remaining first original B CI rollup. Independent strict45/graph and Readiness host20/24 log reviews are complete. No Source or old-B result transfer, B recreation, successful-helper/test rerun, /app or publish.",
   "B_scope_blocker": {
     "state": "RESOLVED_ON_CURRENT_B: original286 Source scope cases passed;actual strict complete45 Git-only scope passed exit0 on7e128 before push;original B CI still pending.",
     "source_literals": 44,
@@ -255,7 +255,7 @@
     "host20_job": 164771196908,
     "host24_job": 164771196941,
     "original_log_receipt": "M891E-B-READINESS-ORIGINAL-LOGS.json",
-    "independent_log_review": "Pending in full40_current_delta;collect returned report before acceptance.",
-    "native_App_rehearsal": false
+    "native_App_rehearsal": false,
+    "independent_log_readback_sha256": "8b96af621572b15b47748d1d6bd6bb363fc9e85b52e748014eae97e256fa5430"
   }
 }
