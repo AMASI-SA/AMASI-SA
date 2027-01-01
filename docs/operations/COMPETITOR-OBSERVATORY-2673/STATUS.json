@@ -210,7 +210,7 @@
   "production_changed": true,
   "continuity_ledger": "Issue1006 is at platform comment limit; current task issue2673, Draft2683 and this separate unmerged Ops status branch hold continuation. Ops commits must not be merged into source A2 or after B.",
   "next_safe_action": "Keep all existing monitoring active at15:00/23:00. Owner now explicitly approves a new90day observatory authorization, but candidate activation still requires due_slot=None for BOTH old/new policies, all old work finished, unchanged approved scope/definitions/history and fresh native identity/capability checks; no enrollment or new expiry assigned yet. Source2707 original CI is sealed9workflowSUCCESS/1financialFAIL, so retain Draft and coordinate approved dependency/base qualification without rerunning or copying other-source results. Keep2702 frozen and independent; no actual role received, no /app/lease/adoption/merge/publish.",
-  "previous_status_checkpoint_sha": "e3cbac67f4c382f620dfb99eed0e783b466face1",
+  "previous_status_checkpoint_sha": "2c8cd4969873a4b14180ae43efc5a681b6566df5",
   "historical_frozen_B_sha": "0954a2e528eeb1d8e8fb09436219162bbad9ca7e",
   "intent_commit_B": "094d15a5acd10cc5f7c46eba69de98cec9ac1f2b",
   "frozen_B_final_checks": {
@@ -2276,8 +2276,8 @@
     "dependency_and_runner_warnings_preserved": true,
     "primary_original_workflows_failed": 1,
     "checks": {
-      "total": 26,
-      "success": 19,
+      "total": 27,
+      "success": 20,
       "conditional_skipped": 6,
       "failure": 1
     },
@@ -2322,6 +2322,13 @@
       "review_receipt_SHA256": "44e1058b0d472154b237ab3f2ad7e92cbef1f70b41953d440e0b734f4f270903",
       "adopted": false,
       "B_created": false
-    }
+    },
+    "jobs": {
+      "total": 26,
+      "success": 19,
+      "conditional_skipped": 6,
+      "failure": 1
+    },
+    "job_and_check_counts_independently_read": true
   }
 }
