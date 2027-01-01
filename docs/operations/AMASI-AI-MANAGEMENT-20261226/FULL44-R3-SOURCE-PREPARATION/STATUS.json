@@ -1,5 +1,5 @@
 {
-  "updated_at_UTC": "2027-01-01 21:50:39 UTC",
+  "updated_at_UTC": "2027-01-01 22:00:40 UTC",
   "state": "SOURCE_A3_ON_M891E_PUSHED_PR2720_FIRST_ORIGINAL_CI_PENDING",
   "source_A": "40667e2800c52d010418e4563a325a6384de312c",
   "tree": "82d39982f96aac64abf440ecd44e1569af41944d",
@@ -32,7 +32,7 @@
     "new_R3_test_hashes_pinned_in_both_workflow_maps": true,
     "AMI34_and_fee_Golden_native_guards_preserved": true,
     "original_attempt": 1,
-    "state": "First original Source40667/J891e CI pending"
+    "state": "23/25 original Source workflows success;Stock andBalance pending at21:56UTC;attempt1"
   },
   "local_evidence": {
     "passed": 468,
@@ -47,9 +47,10 @@
     "runtime_sha256": "5ce726ae722ecb47172a2d117bc97d8c5de37d970fcc6e6c4b6bbfdcc52d40cd",
     "dedup_addendum_sha256": "74aac6ad204dbeb54a96c1ca59d2d216fde53f039aac2e5f6abe759fc3cfd5fe",
     "actual_CI_scope_sha256": "d9e8d16f38c1163a40b69bb5b314b9ba8f2bf21acb8fef79f0da4cd17704e87f",
-    "actual_source_identity_sha256": "d20b591d0f6f5d455ff20ac4cf03423fb16952ec7e453860fb1c47185541a143"
+    "actual_source_identity_sha256": "d20b591d0f6f5d455ff20ac4cf03423fb16952ec7e453860fb1c47185541a143",
+    "current_source_identity_retarget_local_sha256": "2c656c01b45f271edbdb9e947e0ff7365f43f9d22b741ee4fbd38f09add3f59c",
+    "prior_body_reviews_scope": "Historical pinned body reviews retained; no old CI/candidate acceptance transferred. New source identity/local and AMASI receipts are separate."
   },
-  "CPU2712_included": false,
   "B": null,
   "candidate_intent_adopted": false,
   "release_approval": null,
@@ -59,7 +60,7 @@
   "attachment_tool_limitation": "Both requested attaches rejected: thread attachment identity count exceeds100; Source and PR are persisted remotely.",
   "next": "Collect original new-source CI and artifacts on40667/J891e. Preserve2714 paths and new J intent; no A2 candidate reuse. Re-pin latest origin before any B.",
   "B_scope_blocker": {
-    "state": "Strict compatibility fix implemented and locally tested in new Source A2; original A2/B CI still required.",
+    "state": "Current exact-head metadata retargeted to PR2720 branch;original Source scope286 succeeded,including3 retired-head denials. Actual B45 and its original CI still required.",
     "source_literals": 44,
     "B_envelope_paths": 45,
     "same_exact_metadata": true,
@@ -73,7 +74,6 @@
     "proposal_manifest_sha256": "0947d8d777d6e4a62ec1f0d162d79dbe09b5283f1aedb1c77a207e6ddf67d6f6",
     "proposal_Ops_all13_exact": true
   },
-  "previous_A1": "9212a0e9c63f588e42290fa0af8e73e878ad82a8",
   "parent_sha": "891e2c579bbd1742b97c791d422524b0824c9ffa",
   "history_A1": {
     "source_A1": "9212a0e9c63f588e42290fa0af8e73e878ad82a8",
@@ -124,7 +124,7 @@
     }
   },
   "current_manifest": "M891E-SOURCE-MANIFEST.json",
-  "Code_UI_support": "Original Code Chrome window5639006 text readable at21:11UTC, terminal labels/input visible; no shell/guard/HEAD/jobs/scheduler roundtrip or role transfer. See CODE-ACCESS-READONLY-SUPPORT-20270101.json and2563#8291025411.",
+  "Code_UI_support": "Historical21:11UTC Code text read did not prove shell/guard/HEAD/jobs/scheduler. Current21:45UTC UI shows Chrome profile picker and no priorCode window;SDK rejected two profile opening inputs. No original command or shared gate read. See CODE-ACCESS-FOLLOWUP-20270101-2145.json.",
   "history_A2": {
     "source_A2": "0cf7136f7a95f94ed0a5f653cd5667a90c781e50",
     "base_M": "6c357499c0e99d16861597bceba9cadc4fc84f08",
@@ -164,5 +164,25 @@
     "candidate_artifact": 18426445482,
     "status": "Historical6c357 only. Fresh-origin guard prevented B before any intent write/commit when891e appeared."
   },
-  "reviewed_base_J": "891e2c579bbd1742b97c791d422524b0824c9ffa"
+  "reviewed_base_J": "891e2c579bbd1742b97c791d422524b0824c9ffa",
+  "CPU2719_optimization_included": false,
+  "current_candidate_data": {
+    "run": 53203928297,
+    "frontend_job": 164757150370,
+    "artifact": 18427248670,
+    "zip_sha256": "2b621628f814a6461bba910e1db11729804be3cdcecacfdf45d887dcf99ccca7",
+    "JSON_sha256": "c559e25d61248a0decac19272bab645f899745ea0e62b1ad1ef3b9f43f339254",
+    "release_id_as_data": "rg5-4d9f387fd340ba04ed446a4d769e122219cea2674afb05c92ea88da49e0f84e4",
+    "manifest_records": {
+      "frontend": 1516,
+      "backend": 1803,
+      "control": 375
+    },
+    "Git_data_exact": true,
+    "adopted": false,
+    "full_local_filesystem_loader": false,
+    "App_rehearsal": false,
+    "B": null,
+    "peer_review": "Pending"
+  }
 }
