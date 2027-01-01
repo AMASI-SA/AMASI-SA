@@ -293,7 +293,7 @@
     "current_app_guard_status": "unknown; old18:12 closeout belongs to2704",
     "merge_attempted": false,
     "deployment_attempted": false,
-    "deployment_B": null,
+    "deployment_B": "036337d9fb83a5e2b86526fdbf4debcbf4ded594",
     "deployment_M": null,
     "candidate_review": {
       "review": "PARTIAL; Git provenance and both Git-derived manifests match; full local filesystem validator rejected Windows0666 and is not accepted",
@@ -338,7 +338,8 @@
     "production_changed": false,
     "latest_coordination_confirmation": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8289902997",
     "connection_limit": "Mezan read-only connection and worker-host SSH do not provide Emergent/app terminal or guard; official/app access remains unavailable per20:11 update",
-    "independent_document_review": "No material contradiction in approval scope, preserved2708/2711 queue, unknown/app state, candidate-only RG and absent B/M; full local exit1 remains unaccepted; no tests rerun"
+    "independent_document_review": "No material contradiction in approval scope, preserved2708/2711 queue, unknown/app state, candidate-only RG and absent B/M; full local exit1 remains unaccepted; no tests rerun",
+    "candidate_review_is_historical_pre_B_snapshot": true
   },
   "salla_direct_followup": {
     "report": "SALLA-DIRECT-READ-20270101.md",
@@ -401,5 +402,33 @@
     "new_or_expanded_grants": 0,
     "corrections_approved": 0,
     "corrections_applied": 0
+  },
+  "intent_only_B_preparation": {
+    "report": "INTENT-B-20270101.md",
+    "source_A": "371f294b68dbf63eff07c932a72982c94a41eb34",
+    "source_J": "6c357499c0e99d16861597bceba9cadc4fc84f08",
+    "intent_only_B": "036337d9fb83a5e2b86526fdbf4debcbf4ded594",
+    "B_tree": "df3535cfadf78a7a5d9b29fc651cd821a523cf41",
+    "changed_paths": [
+      "release/release-intent-v5.json"
+    ],
+    "intent_git_blob_sha256": "dbbf46821957aeeae87b30d7ba1844d73c86ea97119b235c309cc42db5fa82ca",
+    "verify_release_intent_git": "PASS",
+    "full_filesystem_validator": "NOT accepted on Windows; original Linux B checks pending",
+    "candidate_RG": "rg5-1a02309b5d8c3ba8a2649ea9dcf1d865ad1ac4c523f95f699f15299797653736",
+    "production_changed": false,
+    "app_touched": false,
+    "lease_created": false,
+    "isolated_branch": "codex/inventory-2703-reviewed-intent-371f",
+    "pr_branch": "codex/inventory-engine-2703-current-prod",
+    "pr_head_B": "036337d9fb83a5e2b86526fdbf4debcbf4ded594",
+    "readiness_run_id": 53198851640,
+    "inventory_run_id": 53198851816,
+    "operational_run_id": 53198851581,
+    "exact_B_acceptance": "pending; no inheritance from A",
+    "shared_slot_consumed": false,
+    "full_local_filesystem_rejection_preserved": true,
+    "original_scope_review": "Independent review found isolated B preparation allowed; intent path already admitted by existing scope guard; no scope or source changes required",
+    "proof_file_sha256": "8c5bf53951816b9565f08aa31ba497ca2db0a41b5e2d268161b70b331dc4e452"
   }
 }

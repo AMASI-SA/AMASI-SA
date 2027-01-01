@@ -5,9 +5,9 @@
   "base": "6c357499c0e99d16861597bceba9cadc4fc84f08",
   "previous_draft_pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2706",
   "review_reference": "Current Draft review is linked from https://github.com/AMASI-SA/AMASI-SA/issues/2703; original2706 and its branch remain preserved",
-  "phase": "Owner conditional deployment approval verified for371f; release slot and fresh original/app gates unavailable; no merge or deployment; historical correction remains held",
+  "phase": "Intent-only B036337 prepared over approved sourceA371f; original B CI pending; shared/app release slot and guards remain unavailable; no production merge/deployment",
   "production_changed": false,
-  "deployment": "Conditionally authorized for371f only; not attempted; waiting coordinated window and fresh original/app gates; no lease/rehearsal",
+  "deployment": "Conditionally approved for sourceA371f; B036337 staged with exact original intent; original B gates pending; no shared/app/rehearsal/lease or publish",
   "correction": "preview only; no production backfill or provider stock push",
   "new_flags_default": "OFF",
   "verification": {
@@ -178,7 +178,7 @@
     "Fresh historical original hold/issue/custody identities and population closure; independent approval and tested exact correction rows before any balance change",
     "Future activation, live SLOs, checkout/component mappings, ERP cutoff and posting remain independently unapproved"
   ],
-  "next_safe_action": "Await explicit2709 slot handoff and official/app access, then original fresh origin/status/work gates before B/adoption/merge/rehearsal/lease/publish. Source371f/CI remain unchanged. For the independent audit obtain the existing dedicated provider item contract or authorized owner export plus fresh Native hold/issue/custody evidence; repeating the same direct detail reader for159 will not close its missing-item field gap.",
+  "next_safe_action": "Complete original exact-B Linux/readiness and PR gates; observe official project access without input first. Shared/app commands, rehearsal, lease and publication still require explicit slot handoff and fresh original guard/work/origin evidence. Do not repeat unchanged Core tests or infer live Source/HMAC activation.",
   "source_candidate_branch": "codex/inventory-engine-2703-current-prod",
   "code_candidate": {
     "sha": "371f294b68dbf63eff07c932a72982c94a41eb34",
@@ -208,7 +208,9 @@
     },
     "audit_branch_source_baseline": "8956b04bf00261aaa1ae2ac7eaf05db64a020b9f",
     "audit_branch_changes_are_docs_only": true,
-    "new_code_is_on_separate_source_branch": true
+    "new_code_is_on_separate_source_branch": true,
+    "pr_head_B": "036337d9fb83a5e2b86526fdbf4debcbf4ded594",
+    "B_acceptance": "pending; prior71+6 belong to A371f"
   },
   "audit": {
     "report": "AUDIT-48H-20270101.md",
@@ -345,7 +347,7 @@
     "current_app_guard_status": "unknown; old18:12 closeout belongs to2704",
     "merge_attempted": false,
     "deployment_attempted": false,
-    "deployment_B": null,
+    "deployment_B": "036337d9fb83a5e2b86526fdbf4debcbf4ded594",
     "deployment_M": null,
     "candidate_review": {
       "review": "PARTIAL; Git provenance and both Git-derived manifests match; full local filesystem validator rejected Windows0666 and is not accepted",
@@ -390,6 +392,35 @@
     "production_changed": false,
     "latest_coordination_confirmation": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8289902997",
     "connection_limit": "Mezan read-only connection and worker-host SSH do not provide Emergent/app terminal or guard; official/app access remains unavailable per20:11 update",
-    "independent_document_review": "No material contradiction in approval scope, preserved2708/2711 queue, unknown/app state, candidate-only RG and absent B/M; full local exit1 remains unaccepted; no tests rerun"
+    "independent_document_review": "No material contradiction in approval scope, preserved2708/2711 queue, unknown/app state, candidate-only RG and absent B/M; full local exit1 remains unaccepted; no tests rerun",
+    "candidate_review_is_historical_pre_B_snapshot": true
+  },
+  "intent_only_B_preparation": {
+    "report": "INTENT-B-20270101.md",
+    "source_A": "371f294b68dbf63eff07c932a72982c94a41eb34",
+    "source_J": "6c357499c0e99d16861597bceba9cadc4fc84f08",
+    "intent_only_B": "036337d9fb83a5e2b86526fdbf4debcbf4ded594",
+    "B_tree": "df3535cfadf78a7a5d9b29fc651cd821a523cf41",
+    "changed_paths": [
+      "release/release-intent-v5.json"
+    ],
+    "intent_git_blob_sha256": "dbbf46821957aeeae87b30d7ba1844d73c86ea97119b235c309cc42db5fa82ca",
+    "verify_release_intent_git": "PASS",
+    "full_filesystem_validator": "NOT accepted on Windows; original Linux B checks pending",
+    "candidate_RG": "rg5-1a02309b5d8c3ba8a2649ea9dcf1d865ad1ac4c523f95f699f15299797653736",
+    "production_changed": false,
+    "app_touched": false,
+    "lease_created": false,
+    "isolated_branch": "codex/inventory-2703-reviewed-intent-371f",
+    "pr_branch": "codex/inventory-engine-2703-current-prod",
+    "pr_head_B": "036337d9fb83a5e2b86526fdbf4debcbf4ded594",
+    "readiness_run_id": 53198851640,
+    "inventory_run_id": 53198851816,
+    "operational_run_id": 53198851581,
+    "exact_B_acceptance": "pending; no inheritance from A",
+    "shared_slot_consumed": false,
+    "full_local_filesystem_rejection_preserved": true,
+    "original_scope_review": "Independent review found isolated B preparation allowed; intent path already admitted by existing scope guard; no scope or source changes required",
+    "proof_file_sha256": "8c5bf53951816b9565f08aa31ba497ca2db0a41b5e2d268161b70b331dc4e452"
   }
 }
