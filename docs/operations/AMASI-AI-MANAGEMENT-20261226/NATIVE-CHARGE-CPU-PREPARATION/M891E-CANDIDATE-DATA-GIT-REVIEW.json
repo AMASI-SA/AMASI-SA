@@ -1,0 +1,51 @@
+{
+  "at": "2027-01-01T21:59:02.909243+00:00",
+  "state": "UNADOPTED_SOURCE_CANDIDATE_DATA_GIT_REVIEW_ONLY_REMAINING_SOURCE_CI_PENDING",
+  "Source_A": "ac8e336641e598210a5960b531d923c3940bb276",
+  "base_J": "891e2c579bbd1742b97c791d422524b0824c9ffa",
+  "run": 53203925090,
+  "frontend_job": 164757141198,
+  "artifact": 18426944082,
+  "zip_sha256": "02e29f264e2d21611ed3f0247013990df9e5b18f276188089f86f046a2092fef",
+  "CRC_OK": true,
+  "JSON_bytes": 1823077,
+  "JSON_sha256": "a7167c4d13d9b9253d279055e07fd98c5b7cfe3f53b2271a66c9fce6f4f7e98e",
+  "scopes": {
+    "backend_runtime_source": {
+      "file_count": 1803,
+      "manifest_sha256": "c99da17d4c1678a8a31ae322899d873c85f93ceebf99fc4e1fe9185eda6e6881",
+      "Git_records_and_delta_exact": true
+    },
+    "release_control_source": {
+      "file_count": 375,
+      "manifest_sha256": "6b4fba1f4a1cac3a7ab3fb4ee8b00d917cb13eda9dd27a839f4c0cba6d6dbd1d",
+      "Git_records_and_delta_exact": true
+    },
+    "frontend_source": {
+      "file_count": 1516,
+      "Git_records_exact": true,
+      "tree_sha256": "09342519a21a3811be33df8596733787cec980c0fc2b6cc286e750e74fe95e96"
+    }
+  },
+  "critical_Git_hashes_exact": true,
+  "runtime_mirrors_exact": true,
+  "candidate_release_id_as_data": "rg5-228f39a6e41b475aeec10b507ccd944c4226bfd8da9c63d796605315c911c9c1",
+  "full_local_filesystem_validation": false,
+  "native_App_rehearsal": false,
+  "adopted": false,
+  "B": null,
+  "Production_changed": false,
+  "limits": [
+    "The original Linux Source Readiness ran the full loader. This bounded data/Git reader does not call or bypass filesystem gates.",
+    "No old Source candidate, result or approval transferred. No Source-wide CI acceptance, B, /app, lease or production write."
+  ],
+  "original_frontend_job_log": {
+    "job": 164757141198,
+    "exit": 0,
+    "bytes": 929011,
+    "sha256": "f806bfae653f3063715dbf92f720a9f34fc0594b4afff68fea9ffa77498d87aa"
+  },
+  "independent_data_Git_readback_sha256": "92603c6ff8a0eff085030db67c7321f8973322ac4b53c4b734c187faa0580479",
+  "original_Source_Readiness_step": "Freeze candidate and load_candidate_release_intent success on exact Source in Linux CI; not /app or B rehearsal.",
+  "ignored_identity_messages": "Original log keeps FileNotFound diagnostics for ignored backend/release_identity.json in Source-candidate context; not a live validation result."
+}
