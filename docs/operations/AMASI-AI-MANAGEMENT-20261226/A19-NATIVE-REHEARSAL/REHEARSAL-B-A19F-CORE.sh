@@ -11,9 +11,9 @@ AMASI_J_SHA='0e42e04bd29ebad2734d4fc8abedffa865045391'
 AMASI_B_TREE='0b9cc42c7972ac270e0d4b03d609572b6b81d563'
 AMASI_RG='rg5-66bb6a4a01c5ff08f5f1044bded20abcffb5a4ef78d179320ef0afb7011a5926'
 AMASI_TASK_BRANCH='codex/amasi-finance-release-0e42-20261231'
-# Source AGENTS records historical Native Host Node20.20.2. A mismatch stops;
-# this is an expected input, not a claim of a current host observation.
-AMASI_EXPECTED_HOST_NODE='20.20.2'
+# Root observed Native Host Node24.19.0 at 2027-01-01T15:17:37Z.
+# Pin that actual dispatcher input; governed builds still use Node22.23.2.
+AMASI_EXPECTED_HOST_NODE='24.19.0'
 AMASI_CASE="$(mktemp -d /tmp/amasi-root-A19-native-v5.XXXXXXXX)"
 if test ! -e /app/.release-preserved; then mkdir /app/.release-preserved; fi
 test -d /app/.release-preserved

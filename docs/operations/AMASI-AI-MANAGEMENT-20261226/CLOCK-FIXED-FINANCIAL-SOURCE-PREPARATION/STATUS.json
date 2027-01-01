@@ -1,7 +1,7 @@
 {
-  "state": "CURRENT_A19_B_CI_RUNNING_CONCRETE_NATIVE_ORCHESTRATION_REVIEWED_NOT_STARTED",
-  "recorded_utc": "2027-01-01T15:12:28.173616+00:00",
-  "parent_checkpoint": "b1ec04a3b988751ef6ba77ccaa0617cba4a3f23d",
+  "state": "CURRENT_A19_NATIVE_PREFLIGHT_PASSED_OBSERVED_HOST24_HELPER_REVIEWED_NOT_STARTED",
+  "recorded_utc": "2027-01-01T15:19:25.770309+00:00",
+  "parent_checkpoint": "9d71e92c8c766d5cbf327e641db3b57fc08f3e16",
   "fresh_GitHub_Main": "0e42e04bd29ebad2734d4fc8abedffa865045391",
   "current_financial_source": {
     "state": "EXACT_INTENT_ONLY_B_PUSHED_FIRST_ORIGINAL_B_CI_RUNNING",
@@ -438,7 +438,7 @@
     "B_task_branch_pushed": true,
     "B_push_count": 1
   },
-  "next_safe_action": "Run fresh original guard/Git and resource preflight through Chrome Code, then fetch this exact immutable reviewed helper and verify its SHA before a single isolated native run. Keep App source/lease unchanged; collect B CI and native originals independently.",
+  "next_safe_action": "Use this exact new helper SHA only. Run a single isolated native rehearsal after current original gates remain valid; capture/download originals. No App source/lease/Production or financial write.",
   "Root_current_Source_CI_and_candidate_acceptance": {
     "state": "ROOT_ACCEPTED_4DB4_ORIGINAL_SOURCE_CI_AND_CURRENT_CANDIDATE_FOR_B_PREPARATION_ONLY",
     "Source_A": "4db4ad270b273a0df12ea8aefa06e7f1e630e003",
@@ -614,12 +614,12 @@
     "dynamic_expected_revision_and_complete_pagination": true
   },
   "native_rehearsal_preparation": {
-    "state": "ROOT_REVIEWED_B_BOUND_ORIGINAL_NATIVE_REHEARSAL_ORCHESTRATION_ONLY_NOT_EXECUTED",
+    "state": "ROOT_REVIEWED_SAME_ORIGINAL_REHEARSAL_WITH_OBSERVED_HOST24_INPUT_NOT_STARTED",
     "B": "a19fe68b564dc4725951ddbe696b5b4968e0bb0b",
     "A": "4db4ad270b273a0df12ea8aefa06e7f1e630e003",
     "base": "0e42e04bd29ebad2734d4fc8abedffa865045391",
-    "script_SHA256": "410c4e89fe344586eed7aa886b630f413a8d92170ccfaedf353c0914345b76fc",
-    "script_bytes": 13869,
+    "script_SHA256": "e89bbea64f9674404bd5507aac1ae3d2a532d008f8f96dd693ec2fe11d077e1a",
+    "script_bytes": 13859,
     "author_report_SHA256": "77fdef3a691f12045934e1aaa5de7edf0fbe37f5c008ddaee166437d546ec507",
     "helper_path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/A19-NATIVE-REHEARSAL/REHEARSAL-B-A19F-CORE.sh",
     "Root_full_script_and_report_read": true,
@@ -630,13 +630,57 @@
     "guard_lease_App_tracked_Source_Production_or_business_change": false,
     "local_HTTP": "NOT_EXECUTED_NO_PORT_OPENED",
     "Root_execution_conditions": [
-      "Host Node20.20.2/Yarn1.22.22 are expected inputs, not a current observation; mismatch stops for review.",
+      "Current native Host24.19.0/Yarn1.22.22 observed at15:17:37UTC; exact expected input, mismatch still stops. No host software was installed or upgraded by Root.",
       "Per-stage stdout/stderr/exit retained, only own cloned .git restored, no case deletion.",
       "Environment stage stdout includes pwd/versions then JSON and is not pure JSON.",
       "NATIVE-RESULT precedes sealing; actual outer exit and seal status plus archive readback are required, not NATIVE-RESULT alone.",
       "Download native original evidence privately to D and inspect hashes/CRC before acceptance; GitHub Host CI is not Emergent proof."
     ],
     "exact_publication_approval": false,
-    "native_rehearsal_acceptance": false
+    "native_rehearsal_acceptance": false,
+    "original_helper_SHA256": "410c4e89fe344586eed7aa886b630f413a8d92170ccfaedf353c0914345b76fc",
+    "native_preflight_SHA256": "d09c532c3ace11bedf0b5927f1d86fc2e1e260abec6b890bc58ef6acd7bd6e11",
+    "actual_host_node": "24.19.0",
+    "host_yarn": "1.22.22",
+    "native_python": "3.11.18",
+    "only_helper_change": "Expected host dispatcher input and explanatory comments20.20.2→observed24.19.0; no original Git/identity/build assertions changed.",
+    "Root_stopped_before_clone_on_old_expected_input": true,
+    "governed_Node22_23_2_and_Yarn1_22_22_unchanged": true,
+    "current_B_CI_Host24_success_is_separate_from_native_execution": true
+  },
+  "native_current_preflight": {
+    "state": "ACTUAL_NATIVE_CODE_PREFLIGHT_INACTIVE_CLEAN_J_HOST24_REVIEW_REQUIRED_BEFORE_REHEARSAL",
+    "browser": "Chrome",
+    "tab": "766765855",
+    "own_terminal": 2,
+    "original_guard_visible_JSON": {
+      "active": false
+    },
+    "original_guard_Command_Succeeded": true,
+    "native_observed_utc": "2027-01-01T15:17:37.799749+00:00",
+    "tmp_free_bytes": 276777988096,
+    "python": "3.11.18",
+    "cgroup_memory_max": 8589934592,
+    "cgroup_memory_current": 3592904704,
+    "git_HEAD": "0e42e04bd29ebad2734d4fc8abedffa865045391",
+    "branch": "hotfix/prod-snap-meta-final",
+    "tracked_clean": true,
+    "host_node": "24.19.0",
+    "host_yarn": "1.22.22",
+    "all_passive_probe_exits": 0,
+    "custody": "CUA visible stdout transcribed; not a downloaded native raw receipt.",
+    "rehearsal_started": false,
+    "reason_original_helper_not_launched": "Original helper expected historical Host20.20.2; actual Host24.19.0 observed before any clone/build.",
+    "Root_App_source_lease_Production_business_writes": false,
+    "UI_recovery": {
+      "initial_old_tab_bind_focus_timeout": true,
+      "own_new_tabs974_and979_failed_or_blank_closed": true,
+      "project_file_viewer_available": true,
+      "old_workbench_reconnected": true,
+      "two_AX_new_terminal_errors_before_confirmed_coordinate_creation": true,
+      "confirmed_new_terminal2_empty_prompt": true,
+      "foreign_terminal1_and_unsaved_editor_preserved": true,
+      "manual_takeover_not_requested": true
+    }
   }
 }
