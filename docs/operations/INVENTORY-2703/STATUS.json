@@ -178,7 +178,7 @@
     "Fresh historical original hold/issue/custody identities and population closure; independent approval and tested exact correction rows before any balance change",
     "Future activation, live SLOs, checkout/component mappings, ERP cutoff and posting remain independently unapproved"
   ],
-  "next_safe_action": "Diagnose exact-B eligibility failure using preserved original log/XML and a focused isolated Mongo test; keep approved A/B unchanged. Preserve separate Salla pagination-gap evidence. Shared/app gates and window handoff remain required before any release; no stock correction or activation.",
+  "next_safe_action": "Run at most one targeted rerun of original failed eligibility job on unchanged B036 after the saved positive/forced-stall diagnostics; preserve both outcomes and stop further retries if it fails. No shared/app or release action before eligible candidate plus window handoff.",
   "source_candidate_branch": "codex/inventory-engine-2703-current-prod",
   "code_candidate": {
     "sha": "371f294b68dbf63eff07c932a72982c94a41eb34",
@@ -492,7 +492,24 @@
       "xml_sha256": "a76aea399324b27b1b690b323bdbb62c7b7d24b5310356370f892569e36acc7d",
       "classification": "UNRESOLVED; original CI does not establish the exception code; no blind rerun, production change or acceptance",
       "next_step": "Read-only independent lease analysis, then a focused isolated-real-Mongo diagnostic preserving the original B source and assertions",
-      "production_changed": false
+      "production_changed": false,
+      "focused_real_mongo": {
+        "replica": "new isolated Mongo8.0.12 loopback27275",
+        "positive_diagnostic": "1pass/3.89s; copied assertion retains full result",
+        "forced_stall_negative_proof": "1pass/3.40s; .75s pause vs .5s testTTL -> operational_automation_lease_lost; original revision/manual movement preserved",
+        "original_CI_error_code_proven": false,
+        "source_unchanged": true,
+        "mongo_shutdown_exit": 0,
+        "baseline_monitor_limitation": "serial only; owner collection filter corrected only in the negative experiment"
+      },
+      "bounded_rerun": {
+        "job_id": 164741111079,
+        "max_new_attempts": 1,
+        "state": "planned after this durable checkpoint",
+        "head": "036337d9fb83a5e2b86526fdbf4debcbf4ded594",
+        "successful_checks_repeated": false,
+        "original_failure_preserved": true
+      }
     }
   },
   "official_access_observation": {
@@ -508,7 +525,9 @@
     "child_last_observation": "not executed; retained kernel reset after inactivity",
     "ui_input": "focus only on observed Code window; no typing, commands, data or authentication",
     "official_app_or_owner_access_proven": false,
-    "diagnostics_stopped": true
+    "diagnostics_stopped": true,
+    "owner_opened_Code_fresh_read": "PASS text-only Code5639006; no input or commands; not SHA/M/lease proof",
+    "MongoViewer_fresh_read": "FAIL one original read32769848: could not capture accessibility state; no query/role/project evidence"
   },
   "salla_identity_enumeration": {
     "capture_span_utc": [
