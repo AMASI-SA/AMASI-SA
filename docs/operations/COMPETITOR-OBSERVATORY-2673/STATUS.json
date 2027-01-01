@@ -7,7 +7,7 @@
   "source_base_sha": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
   "status_branch": "codex/competitor-observatory-2673-ops",
   "status_branch_base_sha": "6b69ea5eaf2af9edce30b305a2a18424ebdaf1c7",
-  "observed_at_utc": "2027-01-01T14:26:07.638268+00:00",
+  "observed_at_utc": "2027-01-01T15:23:05.652Z",
   "activation_checkpoint_update": {
     "configuration_epoch": 2,
     "equivalent_native_binding_active": true,
@@ -209,8 +209,8 @@
   },
   "production_changed": true,
   "continuity_ledger": "Issue1006 is at platform comment limit; current task issue2673, Draft2683 and this separate unmerged Ops status branch hold continuation. Ops commits must not be merged into source A2 or after B.",
-  "next_safe_action": "Preserve active epoch4 and scheduled15:00/23:00 monitoring. Review rejected native evidence separately, honor429 without bypass, and stage the one-field retention candidate only during a verified no-due/idle interval with unchanged authorization duration and preserved history. Source2705 remains Draft/shared original CI failure; no result transfer or same-head rerun. Source2702 awaits actual role allocation; do not touch /app, lease, A/B, merge or publish until its native gates apply.",
-  "previous_status_checkpoint_sha": "db5439ea684786a84a7805d384257b59c698c67f",
+  "next_safe_action": "Collect original CI evidence for new Draft2707 without reruns or result transfer; original financial clock blocker may recur on unchanged0e42, but do not preclassify the new run. This patch changes navigation only and does not solve real batch429 by itself. Reviewed2702/ea3 stays frozen awaiting actual release role; no /app/lease/adoption/merge/publish. Private retention candidate remains PREPARED_NOT_APPLIED until both old/new due_slot=None, old work idle and identity/capabilities/duration/history conditions pass. Keep all existing monitoring running.",
+  "previous_status_checkpoint_sha": "0c15ba5f2f96b6f91dc0ae5ca3f8539f92decbba",
   "historical_frozen_B_sha": "0954a2e528eeb1d8e8fb09436219162bbad9ca7e",
   "intent_commit_B": "094d15a5acd10cc5f7c46eba69de98cec9ac1f2b",
   "frozen_B_final_checks": {
@@ -1944,7 +1944,7 @@
     "canonical_continuation": "This current Ops checkpoint and latest issue comments supersede older private note headers which may still describe epoch3 or pending seven-store staging."
   },
   "latest_scheduled_collection_readback": {
-    "observed_at_utc": "2027-01-01T14:04:06.150Z",
+    "observed_at_utc": "2027-01-01T15:23:05.652Z",
     "source": "Native owner GET /api/competitor-observatory/runs and /sources plus visible report",
     "registered_lists": 21,
     "registered_distinct_stores": 15,
@@ -1968,7 +1968,7 @@
       "running": 0
     },
     "report_mixed_latest_success_rows": 19053,
-    "report_internal_alerts": 38,
+    "report_internal_alerts": 45,
     "report_rows_not_single_round_total": true,
     "full_live_acceptance_claim": false,
     "manual_requeue_backfill_import": false,
@@ -1979,7 +1979,8 @@
       "remote_evidence_missing",
       "collection_failed"
     ],
-    "report_rank_risers_current_not_rechecked": true
+    "all_visible_runs": 79,
+    "report_rank_risers": 240
   },
   "policy_cutover_diagnostic": {
     "branch": "codex/competitor-observatory-2673-policy-cutover",
@@ -2010,7 +2011,7 @@
     "issue_record": "https://github.com/AMASI-SA/AMASI-SA/issues/2673#issuecomment-8281375742"
   },
   "latest_worker_readback": {
-    "observed_at_utc": "2027-01-01T14:26:07.638268+00:00",
+    "observed_at_utc": "2027-01-01T15:21:52.594233+00:00",
     "preview_running": true,
     "preview_restart_count": 6,
     "preview_current_OOM": false,
@@ -2205,5 +2206,41 @@
     "export_cap_changed": false,
     "initial_read_only_style_checker_error_preserved": true,
     "no_native_manual_requeue_backfill_import": true
+  },
+  "current_navigation_retry_followup": {
+    "PR": 2707,
+    "draft": true,
+    "source": "897844cb1eacaba40054dce3523b7be2a21a7d36",
+    "base": "0e42e04bd29ebad2734d4fc8abedffa865045391",
+    "branch": "codex/competitor-observatory-2673-retry-after",
+    "changed_paths": 4,
+    "runtime_files": 1,
+    "behavior": "Do not automatically retry429. Short supported integer5xx waits honored within existing10second bound; long/date/unsupported directives return original response without shortening. Existing bounded transport retry and cancellation preserved.",
+    "source2702_and2705_unchanged": true,
+    "not_a_product_pagination_pacing_or_real429_resolution_claim": true,
+    "baseline_new_cases_failed": 18,
+    "baseline_new_cases_passed_controls": 20,
+    "baseline_log_SHA256": "c0ef3a131b36d8947cdbe7f05d918100e02d1b6d5b17c48ab8798cefae3bcc91",
+    "secondary_collector_navigation_passed": 103,
+    "secondary_neighbor_passed": 51,
+    "secondary_total_passed": 154,
+    "secondary_failures_errors_skips": 0,
+    "primary_original_workflows": 10,
+    "primary_original_workflows_success_at_observation": 4,
+    "primary_original_workflows_pending_at_observation": 6,
+    "all_attempt1": true,
+    "rerun_cancel": false,
+    "observatory_run": 53158009949,
+    "frontend_job": 164611918110,
+    "frontend_API_success": true,
+    "frontend_original_log_not_yet_read": true,
+    "backend_job": 164611918512,
+    "backend_running_at_observation": true,
+    "readiness_API_success": true,
+    "CI_acceptance": "PENDING original log/artifact review and remaining jobs",
+    "source_status_document": "docs/operations/COMPETITOR-OBSERVATORY-2673/NAVIGATION-RETRY-STATUS.json",
+    "worker_config_image_policy_or_schedule_changed": false,
+    "production_changed": false,
+    "release_B_merge_or_publish": false
   }
 }
