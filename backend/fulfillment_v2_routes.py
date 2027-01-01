@@ -543,6 +543,19 @@ async def _release_order_inventory_reservations(
     order_number: str,
     reason: str,
 ) -> None:
+    lifecycle_hold = await db[INVENTORY_RESERVATIONS].find_one({"user_id": user_id,
+        "order_number": order_number, "lifecycle_version": 1}, {"_id": 1})
+    if lifecycle_hold:
+        # A shipping blocker cannot release a physical commitment. Only a
+        # current canonical cancellation can authorize this legacy call site.
+        snapshot = await db.unified_orders.find_one({"user_id": user_id, "order_number": order_number}) or {}
+        watermark = snapshot.get("g47_salla_snapshot") or {}
+        if watermark.get("cancelled") and type(watermark.get("revision")) is int:
+            from inventory_reservation_lifecycle import reconcile_inventory_reservations
+            await reconcile_inventory_reservations(db, user_id=user_id, order_number=order_number,
+                source_revision=watermark["revision"], source_updated_at=watermark.get("source_updated_at"),
+                lines=[], cancelled=True, reason=reason)
+        return
     await db[INVENTORY_RESERVATIONS].update_many(
         {
             "user_id": user_id,
@@ -568,6 +581,11 @@ def _inventory_reservation_blockers(blockers: list[str]) -> list[str]:
     ]
 
 
+def _inventory_commitment_incomplete(result: dict[str, Any]) -> bool:
+    return bool(result.get("shortages") or result.get("exceptions") or result.get("stale_event")
+        or result.get("retry_required") or result.get("status") not in {"active", "not_reserved"})
+
+
 async def _persist_order_inventory_reservations(
     db: Any,
     *,
@@ -575,6 +593,23 @@ async def _persist_order_inventory_reservations(
     order_number: str,
     lines: list[dict[str, Any]],
 ) -> list[str]:
+    from inventory_order_intake import enabled as independent_inventory_enabled
+    from inventory_order_reconciliation import owns_order_inventory
+    owns_inventory = await owns_order_inventory(db, user_id=user_id, order_number=order_number)
+    if independent_inventory_enabled() and owns_inventory:
+        from inventory_order_reconciliation import reconcile_order_inventory
+        snapshot = await db.unified_orders.find_one({"user_id": user_id, "order_number": order_number}) or {}
+        watermark = snapshot.get("g47_salla_snapshot") or {}
+        if type(watermark.get("revision")) is not int:
+            raise HTTPException(409, detail={"code": "inventory_canonical_source_required"})
+        result = await reconcile_order_inventory(db, user_id=user_id,
+            order_number=order_number, source_revision=watermark["revision"],
+            source_updated_at=watermark.get("source_updated_at"))
+        if _inventory_commitment_incomplete(result):
+            raise HTTPException(409, detail={"code": "inventory_commitment_incomplete"})
+        return result["reservation_ids"]
+    if owns_inventory:
+        raise HTTPException(423, detail={"code": "inventory_lifecycle_requires_current_reconciliation"})
     if not isinstance(db, (OperationalDatabase, SessionDatabase)):
         async def reserve(scoped):
             return await _persist_order_inventory_reservations(
@@ -699,6 +734,23 @@ async def _consume_order_inventory_reservations(
             return await _consume_order_inventory_reservations(scoped, user_id=user_id,
                 order_numbers=order_numbers, actor_id=actor_id, batch_id=batch_id)
         return await operational_owner(db, user_id, consume)
+    # Disabling intake cannot send partial-issued rows back through the legacy
+    # all-or-nothing writer. Existing lifecycle origins keep their issue path.
+    lifecycle_holds = await db[INVENTORY_RESERVATIONS].find({"user_id": user_id,
+        "order_number": {"$in": order_numbers}, "lifecycle_version": 1},
+        {"_id": 0, "order_number": 1}).to_list(10001)
+    if len(lifecycle_holds) > 10000:
+        raise HTTPException(409, detail={"code": "inventory_issue_scope_reconciliation_required"})
+    if lifecycle_holds:
+        from inventory_reservation_lifecycle import consume_inventory_reservations
+        new_orders = sorted({row["order_number"] for row in lifecycle_holds})
+        count = await consume_inventory_reservations(db, user_id=user_id,
+            order_numbers=new_orders, actor_id=actor_id, batch_id=batch_id)
+        legacy_orders = sorted(set(order_numbers) - set(new_orders))
+        if legacy_orders:
+            count += await _consume_order_inventory_reservations(db, user_id=user_id,
+                order_numbers=legacy_orders, actor_id=actor_id, batch_id=batch_id)
+        return count
     reservations = await db[INVENTORY_RESERVATIONS].find(
         {
             "user_id": user_id,
@@ -1338,7 +1390,28 @@ async def build_order_fulfillment_decision(
     inventory_eligibility_blockers = _inventory_reservation_blockers(
         decision.get("blockers") or []
     )
-    if inventory_eligibility_blockers:
+    from inventory_order_intake import enabled as independent_inventory_enabled
+    from inventory_order_reconciliation import owns_order_inventory
+    owns_inventory = await owns_order_inventory(db, user_id=user_id, order_number=_text(order.order_number))
+    if independent_inventory_enabled() and owns_inventory:
+        from inventory_order_reconciliation import reconcile_order_inventory
+        snapshot = await db.unified_orders.find_one({"user_id": user_id,
+            "order_number": _text(order.order_number)}) or {}
+        watermark = snapshot.get("g47_salla_snapshot") or {}
+        if type(watermark.get("revision")) is not int:
+            raise HTTPException(409, detail={"code": "inventory_canonical_source_required"})
+        inventory_result = await reconcile_order_inventory(db, user_id=user_id,
+            order_number=_text(order.order_number), source_revision=watermark["revision"],
+            source_updated_at=watermark.get("source_updated_at"))
+        reservation_ids = inventory_result.get("reservation_ids") or []
+        decision["inventory_commitment"] = inventory_result
+        if _inventory_commitment_incomplete(inventory_result):
+            decision["blockers"] = list(dict.fromkeys([
+                *(decision.get("blockers") or []), "inventory_commitment_incomplete"]))
+            decision.update(ready_to_ship=False, route_stage="reviewed")
+    elif owns_inventory:
+        raise HTTPException(423, detail={"code": "inventory_lifecycle_requires_current_reconciliation"})
+    elif inventory_eligibility_blockers:
         await _release_order_inventory_reservations(
             db,
             user_id=user_id,
@@ -1493,6 +1566,8 @@ async def persist_component_source_snapshot(
     db: Any, *, user_id: str, order_number: str, payload: dict[str, Any],
     persist: Any, created_event: bool = False, authoritative_refresh: bool = False,
     allow_delivery_observation: bool = True, before_persist: Any = None,
+    allow_inventory_intake: bool = False,
+    inventory_received_at: Any = None,
 ) -> dict[str, Any]:
     """Fence the canonical write, not merely its later fulfillment callback.
 
@@ -1502,6 +1577,8 @@ async def persist_component_source_snapshot(
     versioned one. Replays still reach fulfillment to retry a durable intent.
     """
     version = component_provider_version(payload, created_event=created_event)
+    from inventory_order_reconciliation import source_intake_status
+    pending_review = source_intake_status(payload) == "pending_review"
     status = payload.get("status") or {}
     status = status.get("slug") or status.get("name") if isinstance(status, dict) else status
     cancelled = _text(status).lower() in {"cancel", "cancelled", "canceled", "refunded", "ملغي", "ملغى"}
@@ -1537,6 +1614,19 @@ async def persist_component_source_snapshot(
         if previous_version and (not version or version < previous_version or (
             version == previous_version and previous_cancelled and not cancelled
         )):
+            # A late, versioned pending-review event can prove eligibility
+            # without replacing newer canonical lines/status. Require the same
+            # source order and a coherent, non-cancelled current watermark.
+            if (allow_inventory_intake and pending_review and version and version < previous_version
+                    and not previous_cancelled and not watermark.get("requires_authoritative_refresh")
+                    and type(watermark.get("revision")) is int and watermark["revision"] > 0
+                    and component_provider_version(raw, created_event=True) == watermark.get("source_updated_at")
+                    and _text(raw.get("id")) and _text(raw.get("id")) == _text(payload.get("id"))):
+                from inventory_order_intake import enqueue_snapshot
+                await enqueue_snapshot(scoped, user_id=user_id, order_number=order_number,
+                    source_revision=watermark["revision"], source_updated_at=watermark.get("source_updated_at"),
+                    allow_new=True, received_at=inventory_received_at, pending_review=True,
+                    pending_review_source_updated_at=version)
             return {"stale": True, "created": False}
         from source_added_item_review import addition_observations
         review_workflow = await scoped["order_review_workflows"].find_one(query) or {}
@@ -1547,6 +1637,15 @@ async def persist_component_source_snapshot(
             "source_updated_at": version, "cancelled": cancelled,
             "revision": revision, "component_pending": True,
         }}})
+        # Commit reservation intent with the canonical version before optional
+        # attribution/accounting callbacks. Source-only historical refreshes
+        # can advance an existing opted-in job but cannot opt in a backlog.
+        from inventory_order_intake import enqueue_snapshot
+        await enqueue_snapshot(scoped, user_id=user_id, order_number=order_number,
+            source_revision=revision, source_updated_at=version,
+            allow_new=allow_inventory_intake and pending_review, received_at=inventory_received_at,
+            pending_review=pending_review,
+            force_existing=(current.get("inventory_order_intake") or {}).get("version") == 1)
         # A replay of an accepted contract must not become unavailable while
         # waiting for an optional/later fulfillment callback. Revalidate under
         # this same owner transaction; material changes remain pending.

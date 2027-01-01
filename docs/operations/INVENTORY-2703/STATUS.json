@@ -1,0 +1,62 @@
+{
+  "task": "AMASI-SA/AMASI-SA#2703",
+  "branch": "codex/inventory-engine-2703",
+  "original_base": "0e42e04bd29ebad2734d4fc8abedffa865045391",
+  "base": "6c357499c0e99d16861597bceba9cadc4fc84f08",
+  "draft_pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2706",
+  "phase": "Native lifecycle, durable intake, observer, monitoring and exchange linkage implemented; exact-head CI/review and operational acceptance tracked in Draft PR",
+  "production_changed": false,
+  "deployment": "not authorized; not attempted; no lease or rehearsal",
+  "correction": "preview only; no production backfill or provider stock push",
+  "new_flags_default": "OFF",
+  "verification": {
+    "hosted_checkpoint": {
+      "sha": "924db15e87f236c5b0b507d63e82ed54ff8f8537",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53158124452",
+      "native_passed": 605,
+      "subtests_passed": 22,
+      "ui_passed": 63,
+      "skips_errors_failures": 0,
+      "profile": "Linux/Python3.12 production constraints, including Pillow13.0.0+mezan.1"
+    },
+    "later_local_selections": {
+      "component_legacy_compatibility": {"passed": 139, "subtests_passed": 7},
+      "worker_plus_original_monitor": {"passed": 37},
+      "original_runner_team_diagnostics": {"passed": 6},
+      "transition_regressions": {"passed": 10, "subtests_passed": 5},
+      "actual_source_shapes_and_legacy_cutoff": {"passed": 7, "subtests_passed": 2},
+      "reader_raw_bytes_and_returns": {"passed": 42},
+      "combined_lifecycle_reader_return_exchange": {"passed": 100},
+      "inventory_plus_original_wire_protocols": {"passed": 258, "inventory_cases": 82},
+      "erp_inventory_edge_http": {"passed": 35},
+      "overlap_rule": "Do not sum selections or apply earlier success to later code automatically"
+    },
+    "earlier_windows_broad": {
+      "passed": 511,
+      "failed": 1,
+      "subtests_passed": 15,
+      "classification": "Original oplog proves initial acceptance failed after403s index DDL stall; source-only revalidation correctly refused blocked generation0 intent. Original transport exception unknown; failed evidence retained."
+    },
+    "unrelated_financial_ci": {
+      "baseline": "0e42e04bd29ebad2734d4fc8abedffa865045391",
+      "head": "455f7828a66aee5233585714ef2c370355e0dd52",
+      "each_actual_mongo_run": {"passed": 10, "failed": 3, "skipped": 0, "errors": 0},
+      "classification": "Historical0e42/455f/924db failure: December2026 fixture assumptions on January2027. Upstream#2704 fixes the fixture clock and was integrated from6c357499; the latest merged-source gate is checked separately. No local financial-policy change."
+    },
+    "exact_latest_head": "PR2706 checks and immutable #2703 checkpoint comments bind subsequent source/tree identities; this file is not a release identity"
+  },
+  "independent_review": "Corrected coalesced eligibility/status-shape and pilot-reader lineage/actor/time/quantity gaps; no second writer or authority granted. Service/wire integration has its own exact-head CI gate.",
+  "frozen_wire": {"sha": "8af37eb61223af685696e89ca3741574570ca4cf", "file_sha256": "dbaa7f148e0c482c195e312a6322d3fdb3ced192bc05a14434fc811036a6e043", "bytes": 15460},
+  "erp_service": "Default-OFF existing-HMAC thin fixed13 reader; SourceA/RG verified separately from nullable deploymentM; no grant/flag/runtime activation. Legacy ERP M gate requires external Root attestation.",
+  "production_base_integration": "Merged6c357499 (PR2704) after fresh fetch; preserves upstream transaction-retry/read fixes and deterministic monthly fixtures. New MCP catalogue witnesses still leave quantities/coverage unknown; full historical audit remains unavailable.",
+  "test_profile_correction": "Initial Motor3.3.1/PyMongo4.6.3 runs were compatibility only; current drivers verified separately and Linux actual constraints passed. Local upstream Pillow13.0.0 remains a disclosed platform exception.",
+  "continuity_1006": "comment refused HTTP403: issue exceeds2500comments; existing history preserved",
+  "live_audit": "Bounded physical observation only; full last48h/open-order source and movement export unavailable through connected reader",
+  "remaining_gates": [
+    "Review latest exact-head CI and independent findings; preserve classified unrelated failure evidence",
+    "Obtain authorized bounded same-window historical order/movement export and approve per-order correction preview",
+    "Confirm ERP writer/cutover contract, component/offer mappings and upstream checkout/stock ownership",
+    "Approve exact inactive deployment, activation cutoff, correction batch and measured production SLO plan separately"
+  ],
+  "next_safe_action": "Review Draft PR2706 current-head verification, then complete missing operational evidence and owner review before merge, release, live correction or activation."
+}

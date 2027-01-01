@@ -458,9 +458,12 @@ async def sync_order_from_verified_webhook(
         async def persist_snapshot(scoped):
             return await upsert_order(scoped, user_id, order_number, doc, source="salla_direct", raw=payload,
                                       shipping_snapshot=shipping_snapshot)
+        from inventory_order_intake import current_webhook_receipt
         result = await persist_component_source_snapshot(
             db, user_id=user_id, order_number=order_number, payload=payload,
             persist=persist_snapshot, created_event=event_name == "order.created",
+            allow_inventory_intake=True,
+            inventory_received_at=current_webhook_receipt(),
         )
         if result.get("blocked"):
             return {"attempted": True, "synced": False, "order_number": order_number, **result}

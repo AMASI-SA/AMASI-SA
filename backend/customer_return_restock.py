@@ -56,6 +56,8 @@ def movement_id(owner, case, issue):
 
 def matches(event, hold, index):
     """Validate a committed credit against the immutable debit, not its SKU alone."""
+    from inventory_reservation_lifecycle import issued_history
+    hold = issued_history(hold)
     a = hold["allocations"][index]
     identity = a.get("eligibility_identity") or {}
     issue = issue_id(hold, index)
@@ -72,7 +74,7 @@ def matches(event, hold, index):
             and event.get("reservation_id") == hold.get("id") and hold.get("id")
             and event.get("order_number") == hold["order_number"]
             and event.get("order_item_id") == hold.get("line_key")
-            and event.get("consumed_batch_id") == hold.get("consumed_batch_id")
+            and event.get("consumed_batch_id") == a.get("consumed_batch_id", hold.get("consumed_batch_id"))
             and event.get("product_id") == hold.get("mezan_product_id")
             and event.get("location_id") == a.get("location_id")
             and event.get("warehouse_id") == a.get("warehouse_id")
@@ -83,6 +85,8 @@ def matches(event, hold, index):
 
 def apply_credits(events, history, spent, seen):
     """Net validated customer returns only against their own ordinary issues."""
+    from inventory_reservation_lifecycle import issued_history
+    history = [issued_history(hold) for hold in history]
     events = [e for e in events if e.get("event_type") == EVENT]
     if not events:
         return
@@ -138,8 +142,10 @@ def inspected(case, request):
 
 
 async def original(db, owner, case, request, selected, remaining):
+    from inventory_reservation_lifecycle import issued_history
     hold = await unique(db[HOLDS], user_id=owner, order_number=case["order_number"],
                         line_key=request.order_item_id)
+    hold = issued_history(hold)
     check(hold.get("status") == "consumed" and hold.get("consumed_at") and hold.get("consumed_batch_id")
           and hold.get("id") and selected.get("product_id") and hold.get("mezan_product_id")
           and str(hold.get("product_id")) == str(selected["product_id"])
@@ -148,6 +154,9 @@ async def original(db, owner, case, request, selected, remaining):
     check(all(units(a.get("quantity")) for a in parts)
           and sum(a["quantity"] for a in parts) == hold["quantity"])
     index, a = one([(i, a) for i, a in enumerate(parts) if issue_id(hold, i) == request.original_issue_id])
+    # Partial handoffs can have distinct batches.  Read their original batch;
+    # the inspected-return writer and its authorization remain unchanged.
+    hold = {**hold, "consumed_batch_id": a.get("consumed_batch_id", hold["consumed_batch_id"])}
     check(a.get("receipt_id") == a.get("lot_id") == request.receipt_id
           and a.get("inventory_row_key") == "receipt:" + request.receipt_id
           and a.get("location_id") == request.location_id and a.get("warehouse_id"))
