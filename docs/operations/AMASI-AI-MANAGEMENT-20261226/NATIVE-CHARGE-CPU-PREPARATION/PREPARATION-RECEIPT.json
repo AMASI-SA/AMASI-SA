@@ -23,8 +23,8 @@
     "result": "thread attachment identity count exceeds 100",
     "remote_source_recoverable": true
   },
-  "updated_at_UTC": "2027-01-01 22:09:12 UTC",
-  "next": "Collect first original B CI for a63ead3e. Do not recreate B or reuse old f106. Native /app rehearsal, current guard/jobs/scheduler, version-specific owner approval and original publish gates still required.",
+  "updated_at_UTC": "2027-01-01 22:23:16 UTC",
+  "next": "Collect remaining first original B Stock/Balance results and AMASI body readback. Source11/Readiness clean-clone success is not full B or /app acceptance. No B recreation, production guard or publish.",
   "current_source": {
     "at": "2027-01-01T21:39:28.974652+00:00",
     "state": "ALL_11_SOURCE_ORIGINAL_WORKFLOWS_SUCCESS_ATTEMPT1_B_FROZEN",
@@ -300,5 +300,41 @@
     "Production_changed": false,
     "pushed": true,
     "push_finished_at": "2027-01-01T22:08:11.885820+00:00"
+  },
+  "current_B_CI": {
+    "at": "2027-01-01T22:21:39Z",
+    "success": 9,
+    "conditional_skip": 1,
+    "pending": 2,
+    "failures": 0,
+    "accepted": false,
+    "snapshot": "M891E-ORIGINAL-B-CI-SNAPSHOT.json"
+  },
+  "current_B_AMASI": {
+    "run": 53207017267,
+    "artifact": 18428357938,
+    "ZIP_sha256": "ba140310f0f318a5e1e6e5caf2ef435ee9e0237904eccf83e106b32678577a23",
+    "receipt": "M891E-B-ORIGINAL-AMASI-EVIDENCE.json",
+    "groups": {
+      "main": 1487,
+      "CPU_within_main": 8,
+      "fee": 33,
+      "owner_navigation": 20,
+      "inventory": 93,
+      "issue_fees": 139
+    },
+    "failures_errors_skipped": 0,
+    "raw_option44_absent": true,
+    "peer_review": "Pending"
+  },
+  "current_B_Readiness": {
+    "run": 53207017261,
+    "original_attempt": 1,
+    "success": true,
+    "host20_job": 164767457306,
+    "host24_job": 164767457347,
+    "receipt": "M891E-B-READINESS-ORIGINAL-LOGS.json",
+    "independent_readback_sha256": "29370ee19e9b04bf770250a79e33a5c0f98db4ea2d7740cca842243ff1e6d217",
+    "native_App_rehearsal": false
   }
 }
