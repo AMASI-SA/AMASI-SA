@@ -35,7 +35,15 @@
   "live_root_cause_proven": false,
   "live_fix_proven": false,
   "new_source_ci_pr_candidate": false,
-  "independent_review": "pending",
+  "independent_review": {
+    "verdict": "NO_BLOCKING_ISSUE_FOUND_IN_BOUNDED_TWO_FILE_STATIC_REVIEW",
+    "report_sha256": "48af24820ddff709bbe7e90e0143899e666de60b4f1dff6ddff508a442bb89e8",
+    "selected_manifest_pins_verified": 13,
+    "data_checks": 34,
+    "failed_data_checks": 0,
+    "source_or_test_executed": false,
+    "live_root_cause_or_fix_proven": false
+  },
   "continuation": {
     "kind": "current_thread_device_only_heartbeat",
     "status": "ACTIVE",
