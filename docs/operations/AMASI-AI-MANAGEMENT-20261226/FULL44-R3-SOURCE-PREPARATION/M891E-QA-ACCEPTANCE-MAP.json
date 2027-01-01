@@ -1,0 +1,180 @@
+{
+  "at": "2027-01-01T22:06:06.044811+00:00",
+  "task": "QA historical report to current Source acceptance/follow-up map",
+  "basis": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8291490838; body supplied in parent context, not fetched by this review",
+  "source_A": "40667e2800c52d010418e4563a325a6384de312c",
+  "local_base_J": "891e2c579bbd1742b97c791d422524b0824c9ffa",
+  "tree": "82d39982f96aac64abf440ecd44e1569af41944d",
+  "source_changed_paths": 44,
+  "source_clean": true,
+  "specification_verdict": "PARTIAL: bounded static traceability only; no fresh execution or live release acceptance.",
+  "engineering_verdict": "Bounded source review preserves unknown-cost, source identity, explicit-scope and readiness gates; not a whole-repository quality verdict.",
+  "evidence_level": "Source/test body inspection only. Existing test names are mapping targets, not tests executed by this reviewer.",
+  "rows": [
+    {
+      "id": 1,
+      "requirement": "Cost/fee coverage and optional name embroidery",
+      "static_result": "Partial: historical cost and fee unknowns remain explicit; current Source preserves the upstream optional-name report-estimate fix.",
+      "current_source_behavior": "Unknown historical shipping/payment/fee-VAT and operating expense coverage are emitted as gaps; missing cost evidence is not promoted to complete profit. Frozen native totals and bounded optional legacy details remain distinct.",
+      "locations": [
+        "backend/mezan_mcp/ads_decision_profit.py:331",
+        "backend/mezan_mcp/ads_decision_profit.py:355",
+        "backend/mezan_mcp/ads_decision_sources.py:420"
+      ],
+      "inherited_2714": {
+        "paths_preserved": [
+          "backend/report_option_identity.py",
+          "backend/tests/test_report_raw_option_recovery.py",
+          "release/release-intent-v5.json"
+        ],
+        "behavior": "An unconditionally visible optional name text field may be waived on proven omission/blank text; entered names and packaging remain costed; unusable option evidence remains unknown.",
+        "locations": [
+          "backend/report_option_identity.py:93",
+          "backend/report_option_identity.py:270",
+          "backend/order_cost_authority.py:366"
+        ],
+        "limit": "This is inherited report-estimate applicability logic, not a rewrite of accepted frozen financial cost authority. Tests explicitly preserve frozen authority and forbid ordinary financial catalog calculation from consuming attached report evidence."
+      },
+      "existing_tests_inspected": [
+        "test_mezan_mcp_profit_accuracy.py::test_missing_actual_charge_proof_keeps_profit_unknown_despite_raw_zero",
+        "test_mezan_mcp_profit_accuracy.py::test_native_frozen_product_breakdown_is_not_lost_or_repriced",
+        "test_mezan_mcp_legacy_cost_breakdown.py::test_unreconciled_partial_detail_never_claims_complete_cost",
+        "test_report_raw_option_recovery.py::test_existing_frozen_cost_authority_remains_unchanged",
+        "test_report_raw_option_recovery.py::test_financial_catalog_calculation_does_not_consume_report_evidence",
+        "test_report_raw_option_recovery.py::test_optional_name_cost_on_verified_order_line"
+      ],
+      "live_acceptance_still_required": "Compare finance manifest/balances on the same release/revision and source-as-of; use a permitted read of orders with blank/omitted/entered name choices and packaging. Verify native cost coverage without repricing historical snapshots or assuming report estimates certify order profit.",
+      "independent_followup": "Investigate remaining actual fee or frozen cost-source gaps through existing authority/ingestion paths only if source evidence still fails after the approved release. This Source does not populate absent native financial facts."
+    },
+    {
+      "id": 2,
+      "requirement": "Review/payment pending and pending refunds do not become confirmed profit",
+      "static_result": "Directly addressed in Source behavior; live outcome unverified.",
+      "current_source_behavior": "Known unfinished/review states cannot be promoted by saved confirmed mappings. Unresolved current Salla status/version conflicts demote an otherwise confirmed order to pending. Financial payment eligibility remains required. Pending refund amounts hold profit while executed-refund counts use actual refunds or terminal refunded lifecycle only.",
+      "locations": [
+        "backend/mezan_mcp/ads_decision_sources.py:212",
+        "backend/mezan_mcp/ads_decision_sources.py:251",
+        "backend/mezan_mcp/ads_decision_sources.py:426",
+        "backend/mezan_mcp/ads_decision_profit.py:229"
+      ],
+      "existing_tests_inspected": [
+        "test_mezan_mcp_profit_accuracy.py::test_review_and_in_progress_status_cannot_be_promoted_by_saved_confirmed_policy",
+        "test_mezan_mcp_profit_accuracy.py::test_completed_status_does_not_bypass_missing_awaiting_payment_proof",
+        "test_mezan_mcp_profit_accuracy.py::test_loaded_cohort_propagates_to_product_business_and_campaign_totals",
+        "test_mezan_mcp_profit_status_conflicts.py::test_current_source_review_or_cancel_conflict_cannot_confirm_profit",
+        "test_mezan_mcp_profit_status_conflicts.py::test_explicit_later_native_status_version_resolves_old_source_conflict",
+        "test_mezan_mcp_refund_execution_counts.py::test_pending_refund_holds_profit_without_counting_an_executed_refund",
+        "test_mezan_mcp_profit_guard_combination.py::test_public_http_same_call_holds_conflict_then_rejects_cross_batch_duplicate"
+      ],
+      "live_acceptance_still_required": "After release qualification, repeat bounded status comparisons and order/product/business/campaign profitability for one completed Riyadh period on the same current release. Check pending-review/payment exclusion, pending versus executed refund counts, and unknown final net profit where expenses are unproven.",
+      "independent_followup": "No additional code change justified by the historical QA result alone before observing the qualified new release."
+    },
+    {
+      "id": 3,
+      "requirement": "Inventory option availability matches Salla or has an explicit reconciliation gap",
+      "static_result": "Outside this 44-path delta; no stock reconciliation fix established.",
+      "current_source_behavior": "Existing inventory presentation uses a separate verified native physical-inventory generation and explicit variant/coverage gaps. Generation and observation age fences remain. It does not claim the finance snapshot is the same authority or perform live provider reconciliation.",
+      "locations": [
+        "backend/mezan_mcp/ads_decision_reports.py:79",
+        "backend/mezan_mcp/ads_decision_reports.py:219",
+        "backend/mezan_mcp/inventory_read.py:389",
+        "backend/mezan_mcp/inventory_read.py:443"
+      ],
+      "unchanged_paths": [
+        "backend/mezan_mcp/ads_decision_reports.py",
+        "backend/mezan_mcp/inventory_read.py",
+        "backend/mezan_mcp/inventory_evidence_read.py"
+      ],
+      "existing_tests_inspected": [
+        "test_mezan_mcp_ads_decision.py::test_scale_candidates_require_all_account_and_variant_stock_proof",
+        "test_mezan_mcp_ads_decision.py::test_executive_public_tool_uses_one_order_scan_for_all_periods_and_keeps_stock_gaps"
+      ],
+      "live_acceptance_still_required": "Compare the same selected product/variant, physical-versus-sellable stock definition, generation and observation time with Salla. Preserve a mismatch or missing reconciliation as explicit evidence rather than asserting equality from internal agreement.",
+      "independent_followup": "Coordinate with the separate inventory lane for final-base option-cost/capture seams and live stock reconciliation; do not duplicate or overwrite its source."
+    },
+    {
+      "id": 4,
+      "requirement": "Shared SAR15000 daily cap and campaign attribution without duplicate spend/order counting",
+      "static_result": "Read-path precision, identity and capacity handling are addressed; operational write-path cap acceptance is separate.",
+      "current_source_behavior": "Monitor uses the Riyadh day and exact account-hour spending, aggregates before public rounding, keeps incomplete total/remaining unknown, and distinguishes account spend from nested/lifetime budget observations. Campaign attribution accepts one canonical order with one confirmed owner across all platforms; unresolved/duplicate identity or cost/FX coverage keeps final campaign profitability unknown.",
+      "locations": [
+        "backend/mezan_mcp/ads_decision_marketing.py:16",
+        "backend/mezan_mcp/ads_decision_marketing.py:195",
+        "backend/mezan_mcp/ads_decision_marketing.py:288",
+        "backend/mezan_mcp/ads_decision_marketing.py:387",
+        "backend/mezan_mcp/ads_decision_marketing.py:668",
+        "backend/mezan_mcp/ads_decision_marketing.py:818"
+      ],
+      "existing_tests_inspected": [
+        "test_mezan_mcp_ads_shared_precision.py::test_all_four_providers_round_combined_native_spend_once",
+        "test_mezan_mcp_ads_shared_precision.py::test_daily_cap_alert_uses_the_unrounded_combined_spend",
+        "test_mezan_mcp_ads_decision_marketing.py::test_campaign_pending_orders_excluded_and_ad_spend_once",
+        "test_mezan_mcp_ads_decision_marketing.py::test_duplicate_order_claimed_by_two_platforms_is_excluded_from_both",
+        "test_mezan_mcp_ads_identity_integrity.py::test_duplicate_catalogue_identity_cannot_pick_a_profitable_parent",
+        "test_mezan_mcp_ads_order_identity_batches.py::test_loader_rejects_canonical_identity_reuse_with_distinct_order_numbers",
+        "test_mezan_budget_catalogue_capacity.py::test_native_500_control_501_partial_catalogue_preserves_spend"
+      ],
+      "write_path_limit": "automatic_spend_enforcement=false describes this read-only monitor. It is not evidence that native execution or authority guards are absent. Existing ai_ads_authority and cross-platform reservation/activation tests are outside this 44-path change; they were not qualified or activated by this review.",
+      "existing_write_path_references_not_accepted": [
+        "backend/mezan_mcp/ai_ads_authority.py:172",
+        "backend/tests/test_mezan_mcp_ai_ads_authority.py::test_concurrent_distinct_platform_increases_share_one_global_cap",
+        "backend/tests/test_mezan_mcp_ai_ads_authority.py::test_missing_other_platform_blocks_increase_without_zero_substitution"
+      ],
+      "live_acceptance_still_required": "Read one current complete Riyadh day across authorized connected accounts, compare all-platform coverage once and a complete-period attributed campaign. Operational shared-cap acceptance needs separately authorized evidence from the native write/reservation path; this Source does not activate it.",
+      "independent_followup": "Qualify the existing native authority/fence/reservation path under its own approved activation and budget evidence, reusing it rather than introducing another cap engine."
+    },
+    {
+      "id": 5,
+      "requirement": "Snapchat filtered hourly series matches totals or explicitly explains scope differences",
+      "static_result": "The alternative explicit-scope criterion is implemented; hourly data is not refiltered by this change.",
+      "current_source_behavior": "Campaign workspace adds scope_reconciliation for native totals/daily/hourly and Salla attribution separately. Filtered campaign totals versus account-hour charts yield different_scopes, same_scope=false and hourly_totals_scope_mismatch. Equality and common snapshot remain unverified even when scope names agree.",
+      "locations": [
+        "backend/mezan_mcp/snapchat_reporting.py:7",
+        "backend/mezan_mcp/snapchat_reporting.py:47",
+        "backend/mezan_mcp/snapchat_reporting.py:90"
+      ],
+      "existing_tests_inspected": [
+        "test_mezan_mcp_snapchat_reporting_scope.py::test_filtered_totals_do_not_claim_account_charts_match",
+        "test_mezan_mcp_snapchat_reporting_scope.py::test_missing_provenance_keeps_unfiltered_comparison_unverified",
+        "test_mezan_mcp_snapchat_reporting_scope.py::test_same_scope_does_not_prove_same_snapshot_or_equal_values",
+        "test_mezan_mcp_snapchat_reporting_scope.py::test_hourly_result_source_and_action_window_must_match"
+      ],
+      "live_acceptance_still_required": "For one completed source-timezone day, call the campaign workspace with and without campaign selection. The new scope explanation must actually appear in ChatGPT output with different totals/hourly scopes. That satisfies the QA alternative if observed; it does not certify equal values or a common snapshot.",
+      "independent_followup": "Only if the intended product behavior additionally requires campaign-filtered hourly data: prepare a separate native hourly granularity/filtering and provenance change after reviewing source availability. Do not describe this metadata-only fix as data refiltering."
+    },
+    {
+      "id": 6,
+      "requirement": "Decision and executive views withhold scaling on incomplete costs/attribution/stock/spending",
+      "static_result": "Existing fail-closed proposal gate is preserved; no execution authority or live readiness is established.",
+      "current_source_behavior": "Campaign financial eligibility alone is explicitly insufficient. scale_readiness requires complete campaigns, current stock generation/selected variant evidence, complete current spending and commitment catalogue, positive remaining cap and absence of cap/coverage alerts. Executive optional views keep unrequested campaign/inventory sections unproved and do not grant authority.",
+      "locations": [
+        "backend/mezan_mcp/ads_decision_marketing.py:784",
+        "backend/mezan_mcp/ads_decision_marketing.py:810",
+        "backend/mezan_mcp/ads_decision_reports.py:276",
+        "backend/mezan_mcp/ads_decision_read.py:181",
+        "backend/mezan_mcp/ai_executive.py:351"
+      ],
+      "existing_tests_inspected": [
+        "test_mezan_mcp_ads_decision.py::test_scale_candidates_require_all_account_and_variant_stock_proof",
+        "test_mezan_mcp_ads_decision_marketing.py::test_native_order_margin_does_not_certify_campaign_profit_or_scale",
+        "test_mezan_mcp_ads_decision_marketing.py::test_r2_attribution_gaps_keep_known_facts_without_final_campaign_profit",
+        "test_mezan_mcp_ai_executive.py::test_undated_or_source_incomplete_facts_never_become_zero_sales_or_profit"
+      ],
+      "live_acceptance_still_required": "Compare decision and executive views for the same explicit completed period and current release. Confirm missing-evidence reasons and withheld scaling, while separating current-day budget observations from selected-period economics.",
+      "independent_followup": "No need to relax this gate to make a dashboard green. Complete source evidence or qualify its native producer separately."
+    }
+  ],
+  "not_performed": [
+    "test execution",
+    "dependency changes",
+    "network fetch",
+    "Git mutation",
+    "source modification",
+    "/app or guard reads",
+    "financial/ad writes",
+    "worker activation",
+    "deployment or approval"
+  ],
+  "production_changed": false,
+  "next": "Root retains these as acceptance criteria and backlog boundaries. Re-observe only the separately approved qualified release; source/CI success alone does not close historical live QA findings."
+}
