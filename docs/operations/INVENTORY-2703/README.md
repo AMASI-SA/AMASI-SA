@@ -61,8 +61,15 @@ This is not integrated lifecycle or production acceptance.
 A disposable MongoDB replica set is available on loopback port 27273, set
 `rsInventory2703`. All integration fixtures must choose unique database names
 and remove only their own test database. No live URL/database is used. A
-dedicated test venv uses the repository's FastAPI 0.140.0, Motor 3.3.1,
-PyMongo 4.6.3 and Pydantic 2.13.4; broader dependency verification is pending.
+first compatibility test venv uses FastAPI 0.140.0, Motor 3.3.1,
+PyMongo 4.6.3 and Pydantic 2.13.4. Those Mongo driver versions came from the
+older original checkout and **are not the current production pins**. Initial
+"exact pin" labels were incorrect and are superseded by this correction.
+The separate production-driver profile now uses the reviewed branch's Motor
+3.7.1, PyMongo 4.18.3, AnyIO 4.14.2, FastAPI 0.140.0 and Pydantic 2.13.4.
+Windows uses upstream Pillow 13.0.0; the Linux-only 13.0.0+mezan.1 extension
+cannot be claimed as locally verified. The dedicated Linux CI workflow installs
+the production-constrained test manifest, including that vendored Pillow.
 
 Historical Salla cache is not same-interval provider evidence. Live order
 coverage, incident-specific cause and the 10-second/5-minute production SLO
@@ -74,6 +81,14 @@ using the dedicated environment and real loopback Mongo. It includes canonical
 intake, fulfillment/lifecycle contracts, webhook inbox, source refresh and
 product inventory rules. New service and UI suites are still undergoing final
 combined verification; do not add overlapping suite counts.
+
+The broader compatibility-profile run then passed **505 cases and 15
+subtests**, zero skips/failures/errors, on a real replica set plus a separate
+standalone. Targeted current production-driver runs passed 33 planner/pipeline
+cases and 69 intake/component/ingress cases (overlap is not added to the broad
+count). The final broad current-driver run is in progress. Vite compilation and
+33 monitoring UI cases passed. Final acceptance remains pending until the
+integrated source and newly added exchange linkage are checked.
 
 A bounded read-only live observation confirmed running source
 `2e81f3886a3b8907dd44027e60a3c2599ad4a24d` and saved inventory generation
@@ -90,8 +105,25 @@ expose their complete reservation/movement identities. Consequently the full
 historical per-order audit remains blocked on an authorized bounded export or
 reader; no live remediation is approved or attempted. The existing product
 connector can refresh credentials, so it was not used to claim a pure GET-only
-same-interval provider comparison. The new default-off observer is being
-implemented with a fixed GET-only, no-refresh boundary instead.
+same-interval provider comparison. The new default-off observer uses a fixed
+GET-only, no-refresh boundary instead, with existing credentials and branch
+mappings. Its bounded five-minute observations are not executable sync plans.
+Stock/mapping/credential drift, unlimited quantities, source warnings and
+unproven component/kit-parent mappings remain explicitly unverified/partial.
+No live observer or setting was activated.
+
+Native last-unit tests prove atomic allocation in Mezan. A read-only observer
+does not enforce Salla checkout across independent offers sharing components.
+Do not claim that activation alone prevents every upstream oversale. Complete
+component/offer mappings and the approved upstream stock/checkout ownership
+contract remain rollout acceptance requirements; no blind quantity PUT is a
+substitute for them.
+
+Exchange review identified a pre-existing gap: the financial exchange register
+does not link/create a canonical replacement order, and a financial shipping
+status is not physical issue proof. A bounded additive link to an **existing**
+replacement order is being implemented. It reuses that order's reservation and
+handoff identity rather than create an order, hold, issue or posting again.
 
 The mandatory #1006 checkpoint comment was attempted and GitHub refused it
 with HTTP 403 because that shared issue already exceeds 2500 comments. Its

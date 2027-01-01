@@ -316,3 +316,109 @@ class PendingComponentMongoTests(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(lifecycle["generation"], 7)
         self.assertTrue(lifecycle["accepted"])
         self.assertEqual(lifecycle["state"], "reserved")
+
+    async def test_existing_native_plan_keeps_original_frozen_bundle_on_catalog_edit(self):
+        await self.define([self.item("a")])
+        await self.lot("a", qty=3)
+        await self.lot("b", qty=3)
+        order = self.order()
+        await self.source(order)
+        await stock.reserve_component_stock(self.db, merchant_id="owner", order_id="order",
+            source_version=1, source_created_at=AT, lines=[{"order_line_id": "bundle", "product_id": "root", "quantity": 2}])
+        before = await self.db[stock.PLANS].find_one({"order_id": "order"})
+        await self.define([self.item("b")], revision=1)
+        await self.reserve(order)
+        lifecycle = await self.db[intake.LIFECYCLES].find_one({"order_number": "order"})
+        self.assertEqual(lifecycle["bundle_intake_snapshots"]["bundle"]["frozen_definitions"],
+                         before["bundle_snapshots"]["bundle"]["frozen_definitions"])
+        rows = await self.units()
+        self.assertEqual({a["inventory_identity"]["product_id"] for row in rows for a in row["allocations"]}, {"a"})
+
+    async def mapped_source(self, items, revision=1):
+        from order_engine.mapper import map_salla_order
+        raw = {"id": "native-order", "reference_id": "order", "date": AT, "updated_at": AT,
+               "status": {"slug": "under_review"}, "payment_method": "cod", "items": items}
+        order = map_salla_order(raw)
+        await self.source(order, revision=revision)
+        await self.db.unified_orders.update_one({"order_number": "order"},
+            {"$set": {"raw_by_source.salla_direct": raw}})
+        return order, raw
+
+    async def test_generated_canonical_id_cannot_reserve_or_prove_an_old_line_was_removed(self):
+        from inventory_order_reconciliation import validate_source_items
+        await self.recipe(quantity=10)
+        initial = [{"id": "recipe", "product_id": "a", "name": "Recipe", "quantity": 2}]
+        order, raw = await self.mapped_source(initial)
+        await self.reserve(order, decision=validate_source_items(order, raw))
+        before = await self.units()
+        edited = [{"product_id": "a", "name": "Recipe", "quantity": 2},
+                  {"id": "valid", "product_id": "a", "name": "Valid recipe", "quantity": 1}]
+        order, raw = await self.mapped_source(edited, revision=2)
+        self.assertIn(":generated:", order.items[0].order_item_id)
+        decision = validate_source_items(order, raw)
+        result = await self.reserve(order, revision=2, decision=decision)
+        rows = await self.units()
+        self.assertEqual(before, [r for r in rows if r["order_line_id"] == before[0]["order_line_id"]])
+        self.assertFalse(any(":generated:" in r["order_line_id"] for r in rows))
+        self.assertEqual(sum(Decimal(a["quantity"]) for row in rows for a in row["allocations"]), 6)
+        self.assertIn("inventory_source_line_identity_required", {r["code"] for r in result["exceptions"]})
+
+    async def test_canonical_default_quantity_cannot_reduce_an_existing_component_hold(self):
+        from inventory_order_reconciliation import validate_source_items
+        await self.recipe(quantity=10)
+        order, raw = await self.mapped_source([
+            {"id": "recipe", "product_id": "a", "name": "Recipe", "quantity": 2}])
+        await self.reserve(order, decision=validate_source_items(order, raw))
+        before = await self.units()
+        order, raw = await self.mapped_source([
+            {"id": "recipe", "product_id": "a", "name": "Recipe"},
+            {"id": "valid", "product_id": "a", "name": "Valid recipe", "quantity": 1}], revision=2)
+        self.assertEqual(order.items[0].quantity, 1)
+        decision = validate_source_items(order, raw)
+        self.assertFalse(decision["source_identity_uncertain"])
+        result = await self.reserve(order, revision=2, decision=decision)
+        rows = await self.units()
+        self.assertEqual(before, [r for r in rows if r["order_line_id"] == before[0]["order_line_id"]])
+        self.assertEqual(sum(Decimal(a["quantity"]) for row in rows for a in row["allocations"]), 6)
+        self.assertIn("inventory_source_quantity_required", {r["code"] for r in result["exceptions"]})
+
+    async def test_new_component_line_with_invalid_source_quantity_has_no_native_units(self):
+        from inventory_order_reconciliation import validate_source_items
+        await self.recipe(quantity=10)
+        order, raw = await self.mapped_source([
+            {"id": "invalid", "product_id": "a", "name": "Recipe", "quantity": "not-a-number"},
+            {"id": "valid", "product_id": "a", "name": "Valid recipe", "quantity": 1}])
+        self.assertEqual(order.items[0].quantity, 1)
+        result = await self.reserve(order, decision=validate_source_items(order, raw))
+        rows = await self.units()
+        self.assertEqual({r["order_line_id"] for r in rows}, {order.items[1].order_item_id})
+        self.assertEqual(sum(Decimal(a["quantity"]) for row in rows for a in row["allocations"]), 2)
+        self.assertIn("inventory_source_quantity_required", {r["code"] for r in result["exceptions"]})
+
+    async def test_mapping_repair_retries_same_source_with_a_new_operational_generation(self):
+        from inventory_order_reconciliation import validate_source_items
+        await self.recipe(quantity=10)
+        order, raw = await self.mapped_source([
+            {"id": "valid", "product_id": "a", "name": "Valid recipe", "quantity": 1},
+            {"id": "missing", "product_id": "unmapped", "name": "Unmapped recipe", "quantity": 2}])
+        decision = validate_source_items(order, raw)
+        result = await self.reserve(order, decision=decision)
+        self.assertIn("component_product_mapping_required", {r["code"] for r in result["exceptions"]})
+        first = await self.units()
+        self.assertEqual(len(first), 1)
+        await self.db[stock.PRODUCTS].insert_one({"user_id": "owner", "id": "unmapped",
+            "mezan_product_id": "unmapped", "salla_product_id": "unmapped", "name": "Repaired recipe"})
+        await self.db[stock.PRODUCT_BINDINGS].insert_one({"user_id": "owner", "id": "repaired-binding",
+            "salla_product_id": "unmapped", "resource_id": "material", "quantity": 1})
+        result = await self.reserve(order, decision=decision)
+        self.assertEqual(result["exceptions"], [])
+        rows = await self.units()
+        self.assertEqual(first, [r for r in rows if r["order_line_id"] == order.items[0].order_item_id])
+        self.assertEqual(sum(Decimal(a["quantity"]) for row in rows for a in row["allocations"]), 4)
+        plan = await self.db[stock.PLANS].find_one({"order_id": "order"})
+        self.assertEqual(plan["source_version"]["value"], 2)
+        source = await self.db.unified_orders.find_one({"order_number": "order"})
+        self.assertEqual(source["g47_salla_snapshot"]["revision"], 1)
+        await self.reserve(order, decision=decision)
+        self.assertEqual(rows, await self.units())
+        self.assertEqual((await self.db[stock.PLANS].find_one({"order_id": "order"}))["source_version"]["value"], 2)

@@ -5,7 +5,7 @@ from types import SimpleNamespace
 import pytest
 from fastapi import HTTPException
 
-from inventory_order_reconciliation import select_line_stock, intake_status
+from inventory_order_reconciliation import select_line_stock, intake_status, validate_source_items
 
 
 def row(key="lot-a", quantity=100, variant="red", specs=None):
@@ -84,6 +84,24 @@ def test_absent_variant_cannot_select_an_arbitrary_sibling():
         select_line_stock(source, {"salla_product_id": "10", "mezan_product_id": "product-a"},
             [row("red", 1, "red"), row("blue", 1, "blue")])
     assert exc.value.detail["code"] == "inventory_variant_identity_required"
+
+
+@pytest.mark.parametrize("quantity", [None, True, False, "bad", 0, -1, float("inf")])
+def test_display_quantity_defaults_cannot_authorize_stock(quantity):
+    source = item()
+    source.source_item_id = "source-line"
+    source.quantity = 1
+    result = validate_source_items(SimpleNamespace(items=[source]), {"items": [{"id": "source-line", "quantity": quantity}]})
+    assert result["source_line_errors"][source.order_item_id] == "inventory_source_quantity_required"
+
+
+def test_generated_display_identity_is_not_a_physical_line_identity():
+    source = item()
+    source.source_item_id = None
+    source.order_item_id = "salla:order:generated:hash"
+    result = validate_source_items(SimpleNamespace(items=[source]), {"items": [{"quantity": 2}]})
+    assert result["source_identity_uncertain"] is True
+    assert result["source_line_errors"][source.order_item_id] == "inventory_source_line_identity_required"
 
 
 def test_customization_must_match_finished_physical_stock():

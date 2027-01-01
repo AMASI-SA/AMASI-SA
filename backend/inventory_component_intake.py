@@ -18,7 +18,7 @@ from fastapi import HTTPException
 
 from operational_atomic import operational_owner
 from stock_component_consumption_service import (
-    PLANS, UNITS, PRODUCTS, RECEIPTS, _lines, _recipe, _recipe_shortages,
+    PLANS, UNITS, PRODUCTS, RECEIPTS, _digest, _lines, _recipe, _recipe_shortages,
     _rows, _now, _text, reserve_component_stock, release_component_stock,
 )
 
@@ -75,6 +75,8 @@ async def reserve_pending_components(
                     "shortages": [], "historical": True}
         created = component_source_time(getattr(order, "created_at", None))
         captures = deepcopy(previous.get("bundle_intake_snapshots") or {})
+        for key, frozen in (plan.get("bundle_snapshots") or {}).items():
+            captures.setdefault(key, deepcopy(frozen))
         reporting = deepcopy(previous.get("reporting_cost_snapshots") or {})
         blocked_bundles = deepcopy(previous.get("bundle_financial_blocked") or {})
         valid, preserved, exceptions, component_ids, bundle_ids = [], [], [], [], []
@@ -82,9 +84,25 @@ async def reserve_pending_components(
         # sibling before its own mapping is inspected.
         item_ids = [_text(getattr(item, "order_item_id", None)) for item in order.items]
         identity_counts = Counter(item_ids)
-        uncertain_identity = any(not key or identity_counts[key] != 1 for key in item_ids)
+        source_errors = (decision or {}).get("source_line_errors") or {}
+        if not isinstance(source_errors, dict):
+            raise HTTPException(409, detail={"code": "component_source_validation_required"})
+        uncertain_identity = (any(not key or identity_counts[key] != 1 for key in item_ids)
+                              or (decision or {}).get("source_identity_uncertain") is True)
         from types import SimpleNamespace
         for item, line_id in zip(order.items, item_ids):
+            source_error = source_errors.get(line_id)
+            if ":generated:" in line_id:
+                source_error = "inventory_source_line_identity_required"
+            if source_error or line_id in source_errors:
+                exceptions.append(_exception(line_id or None, source_error))
+                if source_error == "inventory_source_line_identity_required":
+                    uncertain_identity = True
+                if line_id in old_lines:
+                    preserved.append(line_id)
+                    if line_id in (plan.get("bundle_snapshots") or {}):
+                        bundle_ids.append(line_id)
+                continue
             if not line_id or identity_counts[line_id] != 1:
                 exceptions.append(_exception(line_id or None, "component_order_line_identity_required"))
                 if line_id in old_lines:
@@ -162,6 +180,17 @@ async def reserve_pending_components(
             return {"bundle_line_ids": bundle_ids, "component_line_ids": component_ids,
                     "blocked_line_ids": [r["order_line_id"] for r in exceptions if r["order_line_id"]],
                     "exceptions": exceptions, "shortages": []}
+        if plan:
+            desired = _lines(valid)
+            desired.extend(old_lines[key] for key in sorted(set(preserved)))
+            desired.sort(key=lambda row: row["order_line_id"])
+            fingerprint = _digest({"lines": desired, "warehouse_ids": plan.get("warehouse_ids") or []})
+            if fingerprint != plan.get("input_hash"):
+                # A repaired mapping can validate an originally blocked line
+                # without another provider event. Advance the operational plan
+                # generation only when its verified inputs actually changed.
+                generation = max(generation, int(previous.get("generation") or 0) + 1,
+                                 int((plan.get("source_version") or {}).get("value") or 0) + 1)
         # This marker carries only inventory acceptance. It cannot make the
         # existing execution ticket accepted or clear component_pending.
         await scoped[LIFECYCLES].update_one({"_id": identity}, {"$set": {
@@ -176,7 +205,7 @@ async def reserve_pending_components(
             inventory_only=True, preserve_line_ids=sorted(set(preserved)),
         )
         keep_acceptance = (previous.get("accepted") is True and previous.get("snapshot_revision") == source_revision
-                           and result.get("duplicate") is True)
+                           and result.get("duplicate") is True and not exceptions and not uncertain_identity)
         patch = {"plan_id": result["plan_id"], "updated_at": _now()}
         if not keep_acceptance:
             patch.update(state="inventory_reserved_awaiting_review", accepted=False, retry_required=True,

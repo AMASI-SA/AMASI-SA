@@ -589,7 +589,9 @@ async def _persist_order_inventory_reservations(
     lines: list[dict[str, Any]],
 ) -> list[str]:
     from inventory_order_intake import enabled as independent_inventory_enabled
-    if independent_inventory_enabled():
+    from inventory_order_reconciliation import owns_order_inventory
+    owns_inventory = await owns_order_inventory(db, user_id=user_id, order_number=order_number)
+    if independent_inventory_enabled() and owns_inventory:
         from inventory_order_reconciliation import reconcile_order_inventory
         snapshot = await db.unified_orders.find_one({"user_id": user_id, "order_number": order_number}) or {}
         watermark = snapshot.get("g47_salla_snapshot") or {}
@@ -601,8 +603,7 @@ async def _persist_order_inventory_reservations(
         if result.get("exceptions") or result.get("shortages") or result.get("stale_event"):
             raise HTTPException(409, detail={"code": "inventory_commitment_incomplete"})
         return result["reservation_ids"]
-    if await db[INVENTORY_RESERVATIONS].find_one({"user_id": user_id, "order_number": order_number,
-            "lifecycle_version": 1}, {"_id": 1}):
+    if owns_inventory:
         raise HTTPException(423, detail={"code": "inventory_lifecycle_requires_current_reconciliation"})
     if not isinstance(db, (OperationalDatabase, SessionDatabase)):
         async def reserve(scoped):
@@ -723,20 +724,28 @@ async def _consume_order_inventory_reservations(
     batch_id: str,
 ) -> int:
     """Deduct reserved units from their physical locations once handed off."""
-    from inventory_order_intake import enabled as independent_inventory_enabled
-    # Disabling intake cannot send partial-issued rows back through the legacy
-    # all-or-nothing writer. Existing lifecycle origins keep their issue path.
-    lifecycle_hold = await db[INVENTORY_RESERVATIONS].find_one({"user_id": user_id,
-        "order_number": {"$in": order_numbers}, "lifecycle_version": 1}, {"_id": 1})
-    if independent_inventory_enabled() or lifecycle_hold:
-        from inventory_reservation_lifecycle import consume_inventory_reservations
-        return await consume_inventory_reservations(db, user_id=user_id,
-            order_numbers=order_numbers, actor_id=actor_id, batch_id=batch_id)
     if not isinstance(db, (OperationalDatabase, SessionDatabase)):
         async def consume(scoped):
             return await _consume_order_inventory_reservations(scoped, user_id=user_id,
                 order_numbers=order_numbers, actor_id=actor_id, batch_id=batch_id)
         return await operational_owner(db, user_id, consume)
+    # Disabling intake cannot send partial-issued rows back through the legacy
+    # all-or-nothing writer. Existing lifecycle origins keep their issue path.
+    lifecycle_holds = await db[INVENTORY_RESERVATIONS].find({"user_id": user_id,
+        "order_number": {"$in": order_numbers}, "lifecycle_version": 1},
+        {"_id": 0, "order_number": 1}).to_list(10001)
+    if len(lifecycle_holds) > 10000:
+        raise HTTPException(409, detail={"code": "inventory_issue_scope_reconciliation_required"})
+    if lifecycle_holds:
+        from inventory_reservation_lifecycle import consume_inventory_reservations
+        new_orders = sorted({row["order_number"] for row in lifecycle_holds})
+        count = await consume_inventory_reservations(db, user_id=user_id,
+            order_numbers=new_orders, actor_id=actor_id, batch_id=batch_id)
+        legacy_orders = sorted(set(order_numbers) - set(new_orders))
+        if legacy_orders:
+            count += await _consume_order_inventory_reservations(db, user_id=user_id,
+                order_numbers=legacy_orders, actor_id=actor_id, batch_id=batch_id)
+        return count
     reservations = await db[INVENTORY_RESERVATIONS].find(
         {
             "user_id": user_id,
@@ -1377,7 +1386,9 @@ async def build_order_fulfillment_decision(
         decision.get("blockers") or []
     )
     from inventory_order_intake import enabled as independent_inventory_enabled
-    if independent_inventory_enabled():
+    from inventory_order_reconciliation import owns_order_inventory
+    owns_inventory = await owns_order_inventory(db, user_id=user_id, order_number=_text(order.order_number))
+    if independent_inventory_enabled() and owns_inventory:
         from inventory_order_reconciliation import reconcile_order_inventory
         snapshot = await db.unified_orders.find_one({"user_id": user_id,
             "order_number": _text(order.order_number)}) or {}
@@ -1394,8 +1405,7 @@ async def build_order_fulfillment_decision(
             decision["blockers"] = list(dict.fromkeys([
                 *(decision.get("blockers") or []), "inventory_commitment_incomplete"]))
             decision.update(ready_to_ship=False, route_stage="reviewed")
-    elif await db[INVENTORY_RESERVATIONS].find_one({"user_id": user_id,
-            "order_number": _text(order.order_number), "lifecycle_version": 1}, {"_id": 1}):
+    elif owns_inventory:
         raise HTTPException(423, detail={"code": "inventory_lifecycle_requires_current_reconciliation"})
     elif inventory_eligibility_blockers:
         await _release_order_inventory_reservations(
@@ -1614,7 +1624,8 @@ async def persist_component_source_snapshot(
         from inventory_order_intake import enqueue_snapshot
         await enqueue_snapshot(scoped, user_id=user_id, order_number=order_number,
             source_revision=revision, source_updated_at=version,
-            allow_new=allow_inventory_intake, received_at=inventory_received_at)
+            allow_new=allow_inventory_intake, received_at=inventory_received_at,
+            force_existing=(current.get("inventory_order_intake") or {}).get("version") == 1)
         # A replay of an accepted contract must not become unavailable while
         # waiting for an optional/later fulfillment callback. Revalidate under
         # this same owner transaction; material changes remain pending.

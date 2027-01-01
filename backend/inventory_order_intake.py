@@ -84,22 +84,45 @@ def _identity(value: Any) -> str:
     return value
 
 
+def _pending_job(previous: dict, *, revision: int, source_time: str | None,
+                 at: datetime, receipt: datetime, receipt_basis: str) -> dict:
+    job = {
+        "version": VERSION, "state": "pending", "priority": 0, "source_revision": revision,
+        "source_updated_at": source_time,
+        "first_received_at": previous.get("first_received_at", receipt),
+        "first_received_basis": previous.get("first_received_basis", receipt_basis),
+        "received_at": receipt, "queued_at": at, "next_attempt_at": at,
+        "receipt_basis": receipt_basis,
+        "attempts": 0, "total_attempts": previous.get("total_attempts", 0), "lease_until": at,
+    }
+    for key in ("last_success_at", "first_reserved_at", "first_reservation_latency_ms",
+                "first_reservation_target_met", "first_reservation_receipt_basis"):
+        if key in previous:
+            job[key] = previous[key]
+    return job
+
+
 async def enqueue_snapshot(
     db: Any, *, user_id: str, order_number: str, source_revision: int,
     source_updated_at: Any = None, allow_new: bool = False,
     received_at: Any = None, now: datetime | None = None,
+    force_existing: bool = False,
 ) -> dict[str, Any]:
     """Join the canonical write; only ``allow_new=True`` enrolls an order.
 
     A newer source replaces the pending work and invalidates an older worker's
     completion token. Replaying the same revision leaves its receipt time,
     attempts, lease and result intact. This function deliberately makes no
-    provider request or stock mutation.
+    provider request or stock mutation. ``force_existing`` lets the canonical
+    source writer maintain an already opted-in job while execution is paused;
+    it can never enroll an order, even when ``allow_new`` is also supplied.
     """
-    if not enabled():
+    active = enabled()
+    if not active and not force_existing:
         return {"queued": False, "reason": "inventory_intake_disabled"}
     owner, number = _identity(user_id), _identity(order_number)
-    if type(source_revision) is not int or source_revision < 1 or type(allow_new) is not bool:
+    if (type(source_revision) is not int or source_revision < 1
+            or type(allow_new) is not bool or type(force_existing) is not bool):
         raise ValueError("inventory_intake_source_revision_required")
     at = _time(now, default=_utcnow())
     receipt = _time(received_at, default=at)
@@ -113,25 +136,12 @@ async def enqueue_snapshot(
     previous = current.get(FIELD) or {}
     if previous and previous.get("version") != VERSION:
         raise ValueError("inventory_intake_job_version_unsupported")
-    if not previous and not allow_new:
+    if not previous and (not allow_new or force_existing or not active):
         return {"queued": False, "reason": "inventory_intake_not_opted_in"}
     if type(previous.get("source_revision")) is int and previous["source_revision"] >= source_revision:
         return {"queued": True, "duplicate": True, "source_revision": previous["source_revision"]}
-    job = {
-        "version": VERSION, "state": "pending", "priority": 0, "source_revision": source_revision,
-        "source_updated_at": source_time,
-        "first_received_at": previous.get("first_received_at", receipt),
-        "first_received_basis": previous.get("first_received_basis",
-            "webhook_ingress" if received_at is not None else "canonical_commit"),
-        "received_at": receipt, "queued_at": at, "next_attempt_at": at,
-        "receipt_basis": "webhook_ingress" if received_at is not None else "canonical_commit",
-        "attempts": 0, "total_attempts": previous.get("total_attempts", 0),
-        "lease_until": at,
-    }
-    for key in ("last_success_at", "first_reserved_at", "first_reservation_latency_ms",
-                "first_reservation_target_met", "first_reservation_receipt_basis"):
-        if key in previous:
-            job[key] = previous[key]
+    job = _pending_job(previous, revision=source_revision, source_time=source_time, at=at, receipt=receipt,
+                       receipt_basis="webhook_ingress" if received_at is not None else "canonical_commit")
     changed = await db.unified_orders.update_one(
         {**selector, "g47_salla_snapshot.revision": source_revision}, {"$set": {FIELD: job}},
     )
@@ -188,14 +198,51 @@ def _result_summary(result: dict[str, Any]) -> dict[str, Any]:
     return summary
 
 
-async def _process(db: Any, item: dict[str, Any], processor: Processor | None) -> dict[str, Any]:
+async def _catch_up_claim(db: Any, item: dict[str, Any], at: datetime) -> bool:
+    """Repair only this existing claim after a paused source writer advanced.
+
+    The current source revision and live claim token are read and compared in
+    the same owner transaction as the replacement metadata. A successor claim
+    or newer source write makes this CAS fail/retry; neither authorizes an old
+    worker to reserve stock. No unopted order can enter this path.
+    """
+    if not enabled():
+        return False
+    from operational_atomic import operational_owner
+
+    async def catch_up(scoped):
+        if not enabled():
+            return False
+        selector = {**_claim_filter(item), f"{FIELD}.lease_until": {"$gt": at}}
+        current = await scoped.unified_orders.find_one(selector, {FIELD: 1, "g47_salla_snapshot": 1})
+        if not current:
+            return False
+        watermark = current.get("g47_salla_snapshot") or {}
+        revision = watermark.get("revision")
+        if type(revision) is not int or revision <= item[FIELD]["source_revision"]:
+            return False
+        source = watermark.get("source_updated_at")
+        source_time = _time(source).isoformat() if source is not None else None
+        job = _pending_job(current[FIELD], revision=revision, source_time=source_time,
+                           at=at, receipt=at, receipt_basis="resume_catchup")
+        job.update(catchup_from_revision=item[FIELD]["source_revision"], catchup_at=at)
+        changed = await scoped.unified_orders.update_one(
+            {**selector, "g47_salla_snapshot.revision": revision}, {"$set": {FIELD: job}},
+        )
+        return getattr(changed, "matched_count", 0) == 1
+
+    return await operational_owner(db, item["user_id"], catch_up)
+
+
+async def _process(db: Any, item: dict[str, Any], processor: Processor | None, *, clock=None) -> dict[str, Any]:
+    watermark = item.get("g47_salla_snapshot") or {}
+    if watermark.get("revision") != item[FIELD]["source_revision"]:
+        await _catch_up_claim(db, item, _time((clock or _utcnow)()))
+        return {"state": "source_changed", "retry_required": True,
+                "error_code": "inventory_intake_source_changed"}
     if processor is None:
         from inventory_order_reconciliation import reconcile_order_inventory
         processor = reconcile_order_inventory
-    watermark = item.get("g47_salla_snapshot") or {}
-    if watermark.get("revision") != item[FIELD]["source_revision"]:
-        return {"state": "source_changed", "retry_required": True,
-                "error_code": "inventory_intake_source_changed"}
     return await processor(
         db, user_id=item["user_id"], order_number=item["order_number"],
         source_revision=item[FIELD]["source_revision"],
@@ -262,7 +309,7 @@ async def run_once(
         counts["claimed"] += 1
         error = None
         try:
-            result = await asyncio.wait_for(_process(db, item, processor), PROCESSING_TIMEOUT_SECONDS)
+            result = await asyncio.wait_for(_process(db, item, processor, clock=clock), PROCESSING_TIMEOUT_SECONDS)
             if not isinstance(result, dict):
                 raise ValueError("inventory_intake_result_invalid")
         except asyncio.CancelledError:

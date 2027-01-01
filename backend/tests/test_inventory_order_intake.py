@@ -268,3 +268,106 @@ class InventoryIntakeMongoTests(unittest.IsolatedAsyncioTestCase):
             return {"status": "cancelled", "state": "cancelled", "component_intake": {"reconciliation_required": True}}
         await intake.run_once(self.db, now=AT, processor=cancelled)
         self.assertEqual((await self.job())["state"], "done")
+
+    async def test_reenabled_worker_catches_up_existing_jobs_to_current_update_and_cancellation(self):
+        from operational_atomic import operational_owner
+        for number in ("updated", "cancelled", "historical"):
+            await self.seed(number)
+        for number in ("updated", "cancelled"):
+            await self.enqueue(number)
+        with patch.dict(os.environ, {intake.FLAG: "false"}):
+            for number in ("updated", "cancelled"):
+                async def source_commit(scoped):
+                    await scoped.unified_orders.update_one({"user_id": "owner", "order_number": number}, {"$set": {
+                        "g47_salla_snapshot.revision": 2,
+                        "g47_salla_snapshot.cancelled": number == "cancelled",
+                        "g47_salla_snapshot.source_updated_at": (AT + timedelta(seconds=1)).isoformat(),
+                    }})
+                    return await intake.enqueue_snapshot(scoped, user_id="owner", order_number=number,
+                        source_revision=2, now=AT + timedelta(seconds=1))
+                self.assertFalse((await operational_owner(self.db, "owner", source_commit))["queued"])
+                self.assertEqual((await self.job(number))["source_revision"], 1)
+        seen = []
+        async def processor(db, **values):
+            seen.append((values["order_number"], values["source_revision"]))
+            self.assertEqual(values["source_revision"], 2)
+            source = await db.unified_orders.find_one({"order_number": values["order_number"]})
+            if source["g47_salla_snapshot"].get("cancelled"):
+                return {"status": "cancelled", "state": "cancelled"}
+            return await self.accepted()
+        result = await intake.run_once(self.db, now=AT + timedelta(seconds=2), processor=processor)
+        self.assertEqual(result["done"], 2)
+        self.assertEqual(set(seen), {("updated", 2), ("cancelled", 2)})
+        self.assertEqual((await self.job("cancelled"))["state"], "retired")
+        self.assertEqual((await self.job("updated"))["receipt_basis"], "resume_catchup")
+        self.assertEqual((await self.job("updated"))["first_received_at"], AT)
+        self.assertNotIn(intake.FIELD, await self.db.unified_orders.find_one({"order_number": "historical"}))
+
+    async def test_paused_source_can_wake_only_existing_retired_jobs_without_running_them(self):
+        from operational_atomic import operational_owner
+        await self.seed()
+        await self.seed("historical")
+        await self.enqueue()
+        async def terminal(*args, **kwargs):
+            return {"state": "cancelled"}
+        await intake.run_once(self.db, now=AT, processor=terminal)
+        self.assertEqual((await self.job())["state"], "retired")
+        with patch.dict(os.environ, {intake.FLAG: "false"}):
+            async def source_commit(scoped):
+                await scoped.unified_orders.update_one({"user_id": "owner", "order_number": "n"},
+                    {"$set": {"g47_salla_snapshot.revision": 2}})
+                return await intake.enqueue_snapshot(scoped, user_id="owner", order_number="n", source_revision=2,
+                    force_existing=True, now=AT + timedelta(seconds=1))
+            self.assertTrue((await operational_owner(self.db, "owner", source_commit))["queued"])
+            rejected = await intake.enqueue_snapshot(self.db, user_id="owner", order_number="historical", source_revision=1,
+                force_existing=True, allow_new=True, now=AT + timedelta(seconds=1))
+            self.assertFalse(rejected["queued"])
+            self.assertTrue((await intake.run_once(self.db, now=AT + timedelta(seconds=2), processor=self.accepted))["disabled"])
+        self.assertEqual((await self.job())["state"], "pending")
+        self.assertEqual((await self.job())["source_revision"], 2)
+        self.assertNotIn(intake.FIELD, await self.db.unified_orders.find_one({"order_number": "historical"}))
+        self.assertEqual((await intake.run_once(self.db, now=AT + timedelta(seconds=2), processor=self.accepted))["done"], 1)
+
+    async def test_stale_claim_cannot_replace_successor_when_catching_up(self):
+        await self.seed()
+        await self.enqueue()
+        stale = await intake._claim(self.db, AT)
+        await self.db.unified_orders.update_one({"order_number": "n"}, {"$set": {"g47_salla_snapshot.revision": 2}})
+        successor = await intake._claim(self.db, AT + timedelta(seconds=91))
+        self.assertFalse(await intake._catch_up_claim(self.db, stale, AT + timedelta(seconds=91)))
+        self.assertEqual((await self.job())["claim_token"], successor[intake.FIELD]["claim_token"])
+        self.assertTrue(await intake._catch_up_claim(self.db, successor, AT + timedelta(seconds=91)))
+        self.assertEqual((await self.job())["source_revision"], 2)
+        self.assertEqual((await self.job())["state"], "pending")
+
+    async def test_expired_claim_cannot_catch_up_until_reclaimed(self):
+        await self.seed()
+        await self.enqueue()
+        expired = await intake._claim(self.db, AT)
+        await self.db.unified_orders.update_one({"order_number": "n"}, {"$set": {"g47_salla_snapshot.revision": 2}})
+        self.assertFalse(await intake._catch_up_claim(self.db, expired, AT + timedelta(seconds=91)))
+        self.assertEqual((await self.job())["source_revision"], 1)
+        seen = []
+        async def processor(db, **values):
+            seen.append(values["source_revision"])
+            return await self.accepted()
+        self.assertEqual((await intake.run_once(self.db, now=AT + timedelta(seconds=91), processor=processor))["done"], 1)
+        self.assertEqual(seen, [2])
+
+    async def test_concurrent_new_source_and_catchup_never_process_an_old_revision(self):
+        from operational_atomic import operational_owner
+        await self.seed()
+        await self.enqueue()
+        item = await intake._claim(self.db, AT)
+        await self.db.unified_orders.update_one({"order_number": "n"}, {"$set": {"g47_salla_snapshot.revision": 2}})
+        async def source_commit(scoped):
+            await scoped.unified_orders.update_one({"user_id": "owner", "order_number": "n"},
+                {"$set": {"g47_salla_snapshot.revision": 3}})
+        await asyncio.gather(intake._catch_up_claim(self.db, item, AT + timedelta(seconds=1)),
+                             operational_owner(self.db, "owner", source_commit))
+        seen = []
+        async def processor(db, **values):
+            seen.append(values["source_revision"])
+            return await self.accepted()
+        self.assertEqual((await intake.run_once(self.db, now=AT + timedelta(seconds=2), processor=processor))["done"], 1)
+        self.assertEqual(seen, [3])

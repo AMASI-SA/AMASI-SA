@@ -58,6 +58,49 @@ def intake_status(order: Any) -> str:
     return "outside_intake"
 
 
+def validate_source_items(order: Any, raw: dict) -> dict:
+    """Display fallbacks never authorize a physical quantity or line identity."""
+    raw_items = raw.get("items")
+    if not isinstance(raw_items, list):
+        raw_items = []
+    indexed: dict[str, list[dict]] = {}
+    uncertain = len(raw_items) != len(order.items)
+    for source in raw_items:
+        if not isinstance(source, dict):
+            uncertain = True
+            continue
+        key = _text(source.get("id") or source.get("item_id") or source.get("order_item_id"))
+        if not key:
+            uncertain = True
+        else:
+            indexed.setdefault(key, []).append(source)
+    errors = {}
+    for item in order.items:
+        key = _text(getattr(item, "source_item_id", None))
+        matches = indexed.get(key) or []
+        if not key or len(matches) != 1 or ":generated:" in _text(item.order_item_id):
+            errors[item.order_item_id] = "inventory_source_line_identity_required"
+            uncertain = True
+            continue
+        value = matches[0].get("quantity")
+        try:
+            if value is None or isinstance(value, bool):
+                raise ValueError
+            quantity = _number(value)
+            if quantity <= 0 or quantity != _number(item.quantity):
+                raise ValueError
+        except (ValueError, HTTPException):
+            errors[item.order_item_id] = "inventory_source_quantity_required"
+    return {"source_line_errors": errors, "source_identity_uncertain": uncertain}
+
+
+def _source_line(item: Any) -> dict:
+    return {"order_item_id": item.order_item_id, "quantity": item.quantity,
+        "salla_product_id": _text(getattr(item, "parent_product_id", None) or getattr(item, "product_id", None)) or None,
+        "variant_id": _text(getattr(item, "variant_id", None)) or None,
+        "order_specifications": order_item_specifications(item)}
+
+
 def select_line_stock(item: Any, product: dict, rows: list[dict], *,
                       issued_quantity: Any = 0, preparation_required: bool = False) -> dict:
     """Allocate the available delta using exact product/variant/options identity.
@@ -123,6 +166,8 @@ async def plan_order_inventory(db: Any, *, user_id: str, order: Any,
 
     if len(order.items) > MAX_LINES:
         raise HTTPException(409, detail={"code": "inventory_order_scope_reconciliation_required"})
+    canonical = await db.unified_orders.find_one({"user_id": user_id, "order_number": _text(order.order_number)}) or {}
+    source_validation = validate_source_items(order, (canonical.get("raw_by_source") or {}).get("salla_direct") or {})
     product_ids = {_text(getattr(i, "parent_product_id", None) or getattr(i, "product_id", None))
                    for i in order.items} - {""}
     products = await db[PRODUCTS].find({"user_id": user_id,
@@ -149,10 +194,17 @@ async def plan_order_inventory(db: Any, *, user_id: str, order: Any,
     lines, exceptions = [], []
     for item in order.items:
         key = _text(item.order_item_id)
+        source_error = source_validation["source_line_errors"].get(key)
+        if source_error:
+            lines.append({**_source_line(item), "order_item_id": "" if source_error == "inventory_source_line_identity_required" else key,
+                          "quantity": item.quantity, "inventory_exception": source_error})
+            exceptions.append({"line_key": None if source_error == "inventory_source_line_identity_required" else key,
+                               "code": source_error})
+            continue
         if key in bundle_ids:
             # The offer is not an additional unit; native component units own
             # its frozen leaf/option quantities and the shared physical pool.
-            lines.append({"order_item_id": key, "quantity": item.quantity,
+            lines.append({**_source_line(item),
                           "requires_branch_inventory": False, "bundle": True})
             continue
         pid = _text(getattr(item, "parent_product_id", None) or item.product_id)
@@ -165,7 +217,7 @@ async def plan_order_inventory(db: Any, *, user_id: str, order: Any,
         elif any(product.get(k) for k in ("deleted", "archived", "deleted_at", "is_deleted", "is_archived")):
             error = "inventory_product_inactive"
         if error:
-            lines.append({"order_item_id": key, "quantity": item.quantity, "inventory_exception": error})
+            lines.append({**_source_line(item), "inventory_exception": error})
             exceptions.append({"line_key": key, "code": error})
             continue
         ids = {pid, _text(product.get("mezan_product_id"))} - {""}
@@ -181,7 +233,7 @@ async def plan_order_inventory(db: Any, *, user_id: str, order: Any,
         if not tracked:
             # Cost-only services/gift/packaging and supplier-only lines have no
             # physical commitment until their inventory is explicitly enabled.
-            lines.append({"order_item_id": key, "quantity": item.quantity,
+            lines.append({**_source_line(item),
                           "requires_branch_inventory": False, "nonstock": True})
             continue
         hold = own_holds.get(key) or {}
@@ -191,10 +243,12 @@ async def plan_order_inventory(db: Any, *, user_id: str, order: Any,
                 preparation_required=profile.get("fulfillment_type") == "requires_preparation")
         except HTTPException as exc:
             error = exc.detail.get("code", "inventory_line_invalid") if isinstance(exc.detail, dict) else "inventory_line_invalid"
-            line = {"order_item_id": key, "quantity": item.quantity, "inventory_exception": error}
+            line = {**_source_line(item), "inventory_exception": error}
             exceptions.append({"line_key": key, "code": error})
         lines.append(line)
-    return {"lines": lines, "exceptions": exceptions, "bundle_line_ids": sorted(bundle_ids)}
+    if source_validation["source_identity_uncertain"] and not any(not row.get("order_item_id") for row in lines):
+        lines.append({"order_item_id": "", "quantity": 1, "inventory_exception": "inventory_source_line_identity_required"})
+    return {"lines": lines, "exceptions": exceptions, "bundle_line_ids": sorted(bundle_ids), **source_validation}
 
 
 def _created(value: Any) -> datetime:
@@ -205,6 +259,29 @@ def _created(value: Any) -> datetime:
         return result.astimezone(timezone.utc)
     except (ValueError, TypeError):
         raise HTTPException(409, detail={"code": "inventory_intake_cutoff_required"})
+
+
+async def owns_order_inventory(db: Any, *, user_id: str, order_number: str) -> bool:
+    """Select one writer per order; prospective activation cannot adopt history."""
+    query = {"user_id": user_id, "order_number": order_number}
+    if await db.mezan_inventory_reservations_v2.find_one({**query, "lifecycle_version": 1}, {"_id": 1}):
+        return True
+    decision = await db.mezan_fulfillment_decisions_v2.find_one(query, {"inventory_source_fence": 1}) or {}
+    if decision.get("inventory_source_fence"):
+        return True
+    source = await db.unified_orders.find_one(query) or {}
+    if (source.get("inventory_order_intake") or {}).get("version") != 1:
+        return False
+    settings = await db.settings.find_one({"user_id": user_id}) or {}
+    cutoff = (settings.get("g47_inventory") or {}).get("pending_review_reservations_starts_at")
+    if not cutoff:
+        return True  # Explicit new intent fails closed on missing activation proof.
+    raw = (source.get("raw_by_source") or {}).get("salla_direct") or {}
+    created = source.get("order_date") or source.get("created_at") or raw.get("date") or raw.get("created_at")
+    try:
+        return _created(created) >= _created(cutoff)
+    except HTTPException:
+        return True  # Unknown creation identity must not fall into the old writer.
 
 
 async def reconcile_order_inventory(db: Any, *, user_id: str, order_number: str,
@@ -267,6 +344,12 @@ async def reconcile_order_inventory(db: Any, *, user_id: str, order_number: str,
         held = len(result.get("reservation_ids") or []) + int(components.get("reservation_count") or 0)
         result.update(reservation_count=held, shortage_count=len(result["shortages"]),
                       exception_count=len(result["exceptions"]), reservation_completed=held > 0)
+        if status != "cancelled":
+            tracked = [line for line in plan["lines"] if line.get("requires_branch_inventory")]
+            fully_issued = bool(tracked) and all(_number(line.get("issued_quantity", 0)) >= _number(line["quantity"])
+                                                for line in tracked)
+            result["inventory_job_terminal"] = bool(fully_issued and not held and not result["shortages"]
+                and not result["exceptions"] and not components.get("reconciliation_required"))
         result["state"] = ("partially_reserved" if held and (result["shortages"] or result["exceptions"])
                            else "reserved" if held else result.get("status", "not_reserved"))
         # The direct-demand fence is also used for stale-event rejection.

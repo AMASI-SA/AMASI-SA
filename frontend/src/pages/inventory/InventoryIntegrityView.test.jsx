@@ -107,3 +107,15 @@ test('commit-based timing stays separate from actual order arrival timing',async
   await render();
   expect(host.textContent).toContain('قياسات تبدأ من حفظ الطلب؛ لا تثبت زمن الحجز من وصوله');
 });
+
+test('stale partial Salla observation displays explicit gaps and has no correction action',async()=>{
+  const data=response();
+  data.salla_observation={status:'partial',current_at_read:false,scope_complete:false,difference_rows:1,
+    comparisons:[{salla_product_id:'11',salla_branch_id:'1',native_available:8,salla_quantity:10,difference:2}],
+    issues:[{code:'inventory_observation_kit_parent_coverage_unverified'}]};
+  loadInventoryIntegrity.mockResolvedValue(data);
+  await render();
+  expect(host.textContent).toContain('لا تعتمد هذه المقارنة كرصيد حالي');
+  expect(host.textContent).toContain('التغطية جزئية');
+  expect(host.textContent).toContain('لا تخصم رصيدًا ولا ترسل تصحيحًا إلى سلة');
+});

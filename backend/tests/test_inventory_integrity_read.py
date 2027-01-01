@@ -174,3 +174,18 @@ def test_canonical_commit_latency_does_not_claim_arrival_sla():
     assert result["orders"][0]["canonical_commit_to_reserve_seconds"] == 0.25
     assert result["slo"]["canonical_commit_measured_orders"] == 1
     assert result["slo"]["measured_orders"] == 0 and result["slo"]["unmeasured_orders"] == 1
+
+
+def test_observer_report_is_read_only_sanitized_and_invalidated_by_changed_inventory():
+    report = {"kind": "inventory_integrity_observation", "read_only": True, "executable": False,
+        "status": "differences", "source_current": True, "source_revision": 10, "mapping_revision": 2,
+        "completed_at": NOW.isoformat(), "scope_complete": True, "difference_rows": 1,
+        "access_token": "private-token", "comparisons": [{"salla_product_id": "11", "native_available": 8,
+            "salla_quantity": 10, "difference": 2, "private_note": "private-customer"}]}
+    current = scenario(observer_report=report, mapping_revision=2)["salla_observation"]
+    assert current["current_at_read"] and current["comparisons"][0]["difference"] == 2
+    assert "private" not in json.dumps(current)
+    stale = scenario(observer_report=report, mapping_revision=3)["salla_observation"]
+    assert not stale["current_at_read"]
+    report["executable"] = True
+    assert scenario(observer_report=report, mapping_revision=2)["salla_observation"] is None

@@ -36,6 +36,7 @@ READ_SOURCES = frozenset({
     "mezan_component_consumption_units_v1", "mz2_inventory_cost_states", "mezan_inventory_receipts_v2",
     "mz2_atomic_owners", "warehouse_location_events", "mz2_opening_inventory_initializations",
     "mz2_standalone_inventory_entries_v1", "mezan_salla_opening_reviews_v1", "mezan_bundle_definitions_v2",
+    "mezan_salla_inventory_sync_runs_v2", "mezan_salla_branch_mappings_v2",
 })
 
 
@@ -178,8 +179,42 @@ def _queue(row):
     }
 
 
+def public_observer_report(report, *, revision, mapping_revision, observed_at):
+    if (not isinstance(report, dict) or report.get("kind") != "inventory_integrity_observation"
+            or report.get("read_only") is not True or report.get("executable") is not False):
+        return None
+    completed = timestamp(report.get("completed_at"))
+    now = timestamp(observed_at)
+    age = (now - completed).total_seconds() if now and completed else None
+    rows = []
+    for row in (report.get("comparisons") or [])[:2000]:
+        if not isinstance(row, dict):
+            continue
+        rows.append({**{key: identity(row.get(key)) for key in ("salla_branch_id", "warehouse_id", "salla_product_id", "variant_id")},
+            "native_available": numeric(row.get("native_available")), "salla_quantity": numeric(row.get("salla_quantity")),
+            "salla_unlimited": row.get("salla_unlimited") if type(row.get("salla_unlimited")) is bool else None,
+            "difference": signed_numeric(row.get("difference")), "state": code(row.get("state"))})
+    source_revision = report.get("source_revision") if type(report.get("source_revision")) is int else None
+    original_mapping = report.get("mapping_revision") if type(report.get("mapping_revision")) is int else None
+    return {"kind": "inventory_integrity_observation", "read_only": True, "executable": False,
+        "status": report.get("status") if report.get("status") in {"matched", "differences", "partial", "unverified"} else "unverified",
+        "started_at": iso(report.get("started_at")), "completed_at": iso(report.get("completed_at")),
+        "source_revision": source_revision, "mapping_revision": original_mapping,
+        "current_at_read": report.get("source_current") is True and source_revision == revision
+            and original_mapping == mapping_revision and age is not None and 0 <= age <= 360,
+        "observation_age_seconds": int(age) if age is not None and age >= 0 else None,
+        "scope_complete": report.get("scope_complete") is True,
+        "coverage": "native_product_lots_in_configured_branches",
+        "difference_rows": report.get("difference_rows") if type(report.get("difference_rows")) is int else None,
+        "component_rows_unmapped": report.get("component_rows_unmapped") if type(report.get("component_rows_unmapped")) is int else None,
+        "kit_definitions_unmapped": report.get("kit_definitions_unmapped") if type(report.get("kit_definitions_unmapped")) is int else None,
+        "comparisons": rows, "issues": [{"code": code(row.get("code")) or "inventory_observation_unavailable"}
+            for row in (report.get("issues") or [])[:2000] if isinstance(row, dict)]}
+
+
 def project_integrity(*, stock, orders, decisions, reservations, units, events, revision,
-                      observed_at, orders_complete=True, history_complete=True, next_cursor=None):
+                      observed_at, orders_complete=True, history_complete=True, next_cursor=None,
+                      observer_report=None, mapping_revision=None):
     """Pure projection: unknown source/quantity evidence stays unknown."""
     by_order, direct, component = {}, defaultdict(list), defaultdict(list)
     duplicate_decisions = {key for key, count in Counter(row.get("order_number") for row in decisions).items() if count > 1}
@@ -323,6 +358,8 @@ def project_integrity(*, stock, orders, decisions, reservations, units, events, 
         "window_complete": orders_complete, "history_window_complete": history_complete,
         "next_cursor": next_cursor, "orders": projected, "balances": balances, "movements": movements,
         "correction_preview": correction_preview,
+        "salla_observation": public_observer_report(observer_report, revision=revision,
+            mapping_revision=mapping_revision, observed_at=observed_at),
         "summary": {"orders_observed": len(projected), "orders_with_findings": sum(bool(row["findings"]) for row in projected),
                     "shortage_lines": sum(len(row["shortages"]) for row in projected),
                     "queue_pending": sum(row["queue"]["state"] in {"pending", "queued", "retry", "failed", "error", "processing"} for row in projected)},
@@ -368,6 +405,10 @@ async def _read_integrity(db, owner, *, order_number=None, cursor=None, clock=No
             stock = await _projection(reads, owner)
             owners = await reads["mz2_atomic_owners"].find({"_id": owner}, {"revision": 1}).limit(2).to_list(2)
             revision = owners[0].get("revision") if len(owners) == 1 and type(owners[0].get("revision")) is int else None
+            from inventory_salla_observer import document_id, RUNS, MAPPINGS, CONTROL
+            observer = await reads[RUNS].find({"_id": document_id(owner), "user_id": owner, "kind": CONTROL}, {"last_report": 1}).limit(2).to_list(2)
+            mapping = await reads[MAPPINGS].find({"user_id": owner}, {"revision": 1}).limit(2).to_list(2)
+            mapping_revision = mapping[0].get("revision") if len(mapping) == 1 and type(mapping[0].get("revision")) is int else None
             orders = await reads["unified_orders"].find(query, order_columns).sort([("order_date", -1), ("order_number", -1)]).limit(PAGE_SIZE + 1).to_list(PAGE_SIZE + 1)
             orders_complete = len(orders) <= PAGE_SIZE
             orders = orders[:PAGE_SIZE]
@@ -388,4 +429,6 @@ async def _read_integrity(db, owner, *, order_number=None, cursor=None, clock=No
             return await prepare_in_thread(project_integrity, stock=stock, orders=orders, decisions=decisions,
                 reservations=holds[:ALLOCATION_LIMIT], units=units[:ALLOCATION_LIMIT], events=events[:HISTORY_LIMIT],
                 revision=revision, observed_at=observed, orders_complete=orders_complete,
-                history_complete=complete, next_cursor=_next_cursor(orders[-1]) if not orders_complete and orders else None)
+                history_complete=complete, next_cursor=_next_cursor(orders[-1]) if not orders_complete and orders else None,
+                observer_report=observer[0].get("last_report") if len(observer) == 1 else None,
+                mapping_revision=mapping_revision)

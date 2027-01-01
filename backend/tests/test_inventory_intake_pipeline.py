@@ -187,6 +187,98 @@ class InventoryIntakePipeline(unittest.IsolatedAsyncioTestCase):
         self.assertEqual(decision["inventory_source_fence"]["shortages"][0]["missing_quantity"], 2)
         self.assertEqual(await self.balance(), (0, 0, 0))
 
+    async def seed_legacy_hold(self, number="legacy"):
+        raw = self.payload(number, 1, "in_progress", date="2025-01-01T00:00:00+00:00")
+        await self.source(raw, allow_new=False)
+        await self.db.mezan_inventory_reservations_v2.insert_one({"id": "legacy-hold", "user_id": "owner",
+            "order_number": number, "line_key": "legacy-line", "status": "active", "quantity": 1,
+            "product_id": "1001", "mezan_product_id": "local-product", "allocations": [{
+                "inventory_row_key": "receipt:lot", "location_id": "bin", "warehouse_id": "warehouse",
+                "receipt_id": "lot", "item_index": 0, "quantity": 1}]})
+
+    async def test_prospective_activation_preserves_untouched_legacy_shipping(self):
+        from inventory_order_reconciliation import owns_order_inventory
+        await self.seed_legacy_hold()
+        self.assertFalse(await owns_order_inventory(self.db, user_id="owner", order_number="legacy"))
+        self.assertEqual(await _consume_order_inventory_reservations(self.db, user_id="owner",
+            order_numbers=["legacy"], actor_id="carrier", batch_id="legacy-batch"), 1)
+        self.assertEqual(await self.balance(), (99, 0, 99))
+        hold = await self.db.mezan_inventory_reservations_v2.find_one({"id": "legacy-hold"})
+        self.assertNotIn("lifecycle_version", hold)
+
+    async def test_mixed_batch_uses_one_owner_transaction_and_each_orders_original_writer(self):
+        await self.source(self.payload())
+        await self.drain()
+        await self.seed_legacy_hold()
+        self.assertEqual(await self.balance(), (100, 3, 97))
+        self.assertEqual(await _consume_order_inventory_reservations(self.db, user_id="owner",
+            order_numbers=["order", "legacy"], actor_id="carrier", batch_id="mixed-batch"), 2)
+        self.assertEqual(await self.balance(), (97, 0, 97))
+        self.assertEqual(await _consume_order_inventory_reservations(self.db, user_id="owner",
+            order_numbers=["order", "legacy"], actor_id="carrier", batch_id="mixed-batch"), 0)
+
+    async def test_mixed_batch_failure_rolls_back_both_writers(self):
+        from fastapi import HTTPException
+        await self.source(self.payload())
+        await self.drain()
+        await self.seed_legacy_hold()
+        await self.db.mezan_inventory_reservations_v2.update_one({"id": "legacy-hold"}, {"$set": {
+            "allocations.0.receipt_id": "missing-receipt"}})
+        with self.assertRaises(HTTPException):
+            await _consume_order_inventory_reservations(self.db, user_id="owner",
+                order_numbers=["order", "legacy"], actor_id="carrier", batch_id="mixed-batch")
+        self.assertEqual(await self.balance(), (100, 3, 97))
+        self.assertEqual(await self.db.warehouse_location_events.count_documents({"event_type": "inventory_issue"}), 0)
+
+    async def test_disable_keeps_pending_and_component_only_orders_owned(self):
+        from fastapi import HTTPException
+        from fulfillment_v2_routes import build_order_fulfillment_decision, _persist_order_inventory_reservations
+        from inventory_order_reconciliation import owns_order_inventory
+        from order_engine.repository import MongoOrderRepository
+        from order_engine.service import get_order
+        await self.source(self.payload())
+        # First, an opted-in pending job before its first successful hold.
+        with patch.dict(os.environ, {"MEZAN_INVENTORY_PENDING_REVIEW_ENABLED": "false"}):
+            self.assertTrue(await owns_order_inventory(self.db, user_id="owner", order_number="order"))
+            with self.assertRaises(HTTPException) as exc:
+                await _persist_order_inventory_reservations(self.db, user_id="owner", order_number="order", lines=[])
+            self.assertEqual(exc.exception.status_code, 423)
+        # Then a component-only commitment fence, with no product hold row.
+        await self.db.mezan_fulfillment_decisions_v2.insert_one({"user_id": "owner", "order_number": "order",
+            "inventory_source_fence": {"source_revision": 1, "status": "not_reserved"}})
+        order = await get_order(MongoOrderRepository(self.db), user_id="owner", order_number="order")
+        with patch.dict(os.environ, {"MEZAN_INVENTORY_PENDING_REVIEW_ENABLED": "false"}):
+            with self.assertRaises(HTTPException) as exc:
+                await build_order_fulfillment_decision(self.db, user_id="owner", order=order)
+            self.assertEqual(exc.exception.status_code, 423)
+        self.assertEqual(await self.balance(), (100, 0, 100))
+
+    async def test_incomplete_source_line_preserves_prior_hold_without_reserving_display_defaults(self):
+        await self.source(self.payload())
+        await self.drain()
+        self.stamp = "2027-01-01T02:00:00+00:00"
+        raw = self.payload()
+        raw["items"][0].pop("id")
+        raw["items"][0].pop("quantity")
+        raw["items"].append({"id": "valid-sibling", "product_id": "1001", "variant_id": "v1",
+            "sku": "SKU-1", "name": "Synthetic product", "quantity": 1})
+        await self.source(raw)
+        await self.drain()
+        self.assertEqual(await self.balance(), (100, 3, 97))
+        holds = await self.db.mezan_inventory_reservations_v2.find({"status": "active"}).to_list(10)
+        self.assertEqual(len(holds), 2)
+        self.assertFalse(any(":generated:" in row["line_key"] for row in holds))
+        decision = await self.db.mezan_fulfillment_decisions_v2.find_one({"order_number": "order"})
+        self.assertTrue(decision["inventory_source_fence"]["exceptions"])
+
+    async def test_missing_source_quantity_cannot_create_a_unit_from_default_one(self):
+        raw = self.payload()
+        raw["items"][0].pop("quantity")
+        await self.source(raw)
+        await self.drain()
+        self.assertEqual(await self.balance(), (100, 0, 100))
+        self.assertEqual(await self.db.mezan_component_consumption_units_v1.count_documents({}), 0)
+
     async def test_historical_new_webhook_remains_preview_only(self):
         self.created = "2025-01-01T00:00:00+00:00"
         await self.source(self.payload())
