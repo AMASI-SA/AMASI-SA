@@ -70,10 +70,13 @@ Release queue still owned by financial Root #2704. Latest
 records original verify exit0/verified=true/checks3 and status inactive, plus
 17:55 shared HEAD=origin=M6c357 and tracked-clean. No window has been handed
 off: the UI says green Deployment finished, while AGENTS names Deployment
-Succeeded literally. The owner was shown a specific pending question accepting
-equivalent green wording only with all identity/hash/verify3 conditions retained
-for each publication. No answer or acceptance is inferred. Financial Root was
-notified of the pending question; only explicit owner input can settle it.
+Succeeded literally. After reviewing that exact distinction, the owner explicitly
+answered: "اعتماد العبارة الخضراء مع بقاء جميع شروط التحقق". The question expressly
+retained exact identity/hash matching and verify3 for each publication. This
+approves equivalent green Deployment finished wording only; no guard condition
+or financial/advertising permission changes. The actual answer was sent to
+financial Root and recorded in2563. Window handoff is still required and is
+not inferred from this wording approval; Observatory2708 retains its prior turn.
 No own /app access, lease, intent B,
 merge or publication. Observatory2708 retains its earlier queue position. If
 Production advances before our turn, prepare a new current-base source/intent
