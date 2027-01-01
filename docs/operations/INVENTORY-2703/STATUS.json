@@ -116,6 +116,16 @@
     "final_A": null,
     "new_B": null,
     "new_CI": "not run",
-    "live_changes": false
+    "live_changes": false,
+    "local_verification": {
+      "report_identity_and_raw_recovery": {
+        "passed": 92,
+        "skipped": 0,
+        "exit": 0
+      },
+      "new_bridge_collected": 12,
+      "new_bridge_pure_passed": 4,
+      "new_bridge_real_mongo": "pending root execution"
+    }
   }
 }

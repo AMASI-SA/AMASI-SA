@@ -75,6 +75,9 @@ jobs:
             backend/tests/test_inventory_order_reconciliation.py \
             backend/tests/test_inventory_order_intake.py \
             backend/tests/test_inventory_component_intake.py \
+            backend/tests/test_inventory_option_cost_bridge.py \
+            backend/tests/test_report_option_identity.py \
+            backend/tests/test_report_raw_option_recovery.py \
             backend/tests/test_inventory_reservation_lifecycle.py \
             backend/tests/test_inventory_intake_pipeline.py \
             backend/tests/test_inventory_pending_review_transition.py \
@@ -116,6 +119,9 @@ jobs:
           assert len(rows) >= 500, len(rows)
           bad = [r.attrib for r in rows if any(r.find(k) is not None for k in ('skipped','failure','error'))]
           assert not bad, bad
+          expected = {'test_inventory_option_cost_bridge', 'test_report_option_identity', 'test_report_raw_option_recovery'}
+          observed = {part for row in rows for part in row.attrib.get('classname', '').split('.')}
+          assert expected <= observed, f'Missing requalification suites: {sorted(expected - observed)}'
           print(f'{len(rows)} cases passed, zero skips/errors/failures')
           PY
       - uses: actions/upload-artifact@v4
