@@ -122,7 +122,7 @@ export default function CampaignHoverBadge({ badge, campaign, report, order }) {
     const nativeName = report?.commerce_scope !== "salla_utm_label" && report?.campaign_name !== report?.campaign_id
         ? report?.campaign_name : null;
     const fallback = campaign?.campaignName || campaign?.campaignDisplay;
-    const displayName = nativeName || (campaign?.campaignId && fallback !== campaign.rawCampaign
+    const displayName = nativeName || ((campaign?.campaignId || campaign?.campaignName) && fallback !== campaign.rawCampaign
         && fallback !== campaign.campaignId ? fallback : null) || "اسم الحملة غير متوفر";
     const popupWidth = position?.width;
     useLayoutEffect(() => {
