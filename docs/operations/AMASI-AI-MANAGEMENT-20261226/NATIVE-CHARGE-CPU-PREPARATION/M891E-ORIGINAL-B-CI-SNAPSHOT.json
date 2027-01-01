@@ -1,8 +1,6 @@
 {
-  "at": "2027-01-01T22:10:16.217186+00:00",
+  "at": "2027-01-01T22:21:39.461052+00:00",
   "B": "a63ead3e64f6a65209464e308a1ab6d93f0d663d",
-  "source_A": "ac8e336641e598210a5960b531d923c3940bb276",
-  "base_J": "891e2c579bbd1742b97c791d422524b0824c9ffa",
   "runs": [
     {
       "id": 53207017200,
@@ -14,39 +12,6 @@
       "conclusion": null,
       "run_attempt": 1,
       "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53207017200"
-    },
-    {
-      "id": 53207017244,
-      "name": "Mobile Order Tracking",
-      "event": "pull_request",
-      "head_sha": "a63ead3e64f6a65209464e308a1ab6d93f0d663d",
-      "head_branch": "codex/charge-payload-cpu-m891e-20270102",
-      "status": "in_progress",
-      "conclusion": null,
-      "run_attempt": 1,
-      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53207017244"
-    },
-    {
-      "id": 53207017254,
-      "name": "CodeQL",
-      "event": "pull_request",
-      "head_sha": "a63ead3e64f6a65209464e308a1ab6d93f0d663d",
-      "head_branch": "codex/charge-payload-cpu-m891e-20270102",
-      "status": "in_progress",
-      "conclusion": null,
-      "run_attempt": 1,
-      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53207017254"
-    },
-    {
-      "id": 53207017195,
-      "name": "G47 Focused Integration",
-      "event": "pull_request",
-      "head_sha": "a63ead3e64f6a65209464e308a1ab6d93f0d663d",
-      "head_branch": "codex/charge-payload-cpu-m891e-20270102",
-      "status": "in_progress",
-      "conclusion": null,
-      "run_attempt": 1,
-      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53207017195"
     },
     {
       "id": 53207017217,
@@ -82,17 +47,6 @@
       "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53207017258"
     },
     {
-      "id": 53207017245,
-      "name": "Security Gate",
-      "event": "pull_request",
-      "head_sha": "a63ead3e64f6a65209464e308a1ab6d93f0d663d",
-      "head_branch": "codex/charge-payload-cpu-m891e-20270102",
-      "status": "in_progress",
-      "conclusion": null,
-      "run_attempt": 1,
-      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53207017245"
-    },
-    {
       "id": 53207017190,
       "name": "Operational Balance Web",
       "event": "pull_request",
@@ -102,17 +56,6 @@
       "conclusion": null,
       "run_attempt": 1,
       "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53207017190"
-    },
-    {
-      "id": 53207017267,
-      "name": "AMASI AI management contracts",
-      "event": "pull_request",
-      "head_sha": "a63ead3e64f6a65209464e308a1ab6d93f0d663d",
-      "head_branch": "codex/charge-payload-cpu-m891e-20270102",
-      "status": "in_progress",
-      "conclusion": null,
-      "run_attempt": 1,
-      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53207017267"
     },
     {
       "id": 53207017237,
@@ -126,21 +69,79 @@
       "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53207017237"
     },
     {
+      "id": 53207017244,
+      "name": "Mobile Order Tracking",
+      "event": "pull_request",
+      "head_sha": "a63ead3e64f6a65209464e308a1ab6d93f0d663d",
+      "head_branch": "codex/charge-payload-cpu-m891e-20270102",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53207017244"
+    },
+    {
       "id": 53207017261,
       "name": "Mezan Release Readiness",
       "event": "pull_request",
       "head_sha": "a63ead3e64f6a65209464e308a1ab6d93f0d663d",
       "head_branch": "codex/charge-payload-cpu-m891e-20270102",
-      "status": "in_progress",
-      "conclusion": null,
+      "status": "completed",
+      "conclusion": "success",
       "run_attempt": 1,
       "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53207017261"
+    },
+    {
+      "id": 53207017245,
+      "name": "Security Gate",
+      "event": "pull_request",
+      "head_sha": "a63ead3e64f6a65209464e308a1ab6d93f0d663d",
+      "head_branch": "codex/charge-payload-cpu-m891e-20270102",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53207017245"
+    },
+    {
+      "id": 53207017254,
+      "name": "CodeQL",
+      "event": "pull_request",
+      "head_sha": "a63ead3e64f6a65209464e308a1ab6d93f0d663d",
+      "head_branch": "codex/charge-payload-cpu-m891e-20270102",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53207017254"
+    },
+    {
+      "id": 53207017195,
+      "name": "G47 Focused Integration",
+      "event": "pull_request",
+      "head_sha": "a63ead3e64f6a65209464e308a1ab6d93f0d663d",
+      "head_branch": "codex/charge-payload-cpu-m891e-20270102",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53207017195"
+    },
+    {
+      "id": 53207017267,
+      "name": "AMASI AI management contracts",
+      "event": "pull_request",
+      "head_sha": "a63ead3e64f6a65209464e308a1ab6d93f0d663d",
+      "head_branch": "codex/charge-payload-cpu-m891e-20270102",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53207017267"
     }
   ],
+  "success_workflows": 9,
+  "skipped_workflows": 1,
+  "pending_workflows": 2,
+  "failed_workflows": [],
   "B_full_CI_accepted": false,
-  "skipped_not_executed": true,
   "App_rehearsal": false,
   "owner_approval": null,
   "publish": false,
-  "peer_B_identity_sha256": "3b7a5b041e75509d73fac53d178e358aed3d8b867d3b98fce3348ee0a63747c1"
+  "skipped_not_executed": true
 }
