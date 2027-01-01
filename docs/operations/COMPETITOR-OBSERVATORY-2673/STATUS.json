@@ -7,7 +7,7 @@
   "source_base_sha": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
   "status_branch": "codex/competitor-observatory-2673-ops",
   "status_branch_base_sha": "6b69ea5eaf2af9edce30b305a2a18424ebdaf1c7",
-  "observed_at_utc": "2027-01-01T14:01:19.110595+00:00",
+  "observed_at_utc": "2027-01-01T14:26:07.638268+00:00",
   "activation_checkpoint_update": {
     "configuration_epoch": 2,
     "equivalent_native_binding_active": true,
@@ -170,11 +170,14 @@
     "latest_shared_production_reference": "0e42e04bd29ebad2734d4fc8abedffa865045391; mergedQoyod2701. Publication/lease role remains with its owner; no Root live-state or guard claim."
   },
   "remaining": [
-    "Source2702/ea3 original CI and candidate review complete; actual role allocation, fresh native gates, stable origin and candidate validity required before A/B adoption.",
-    "Night scheduled slot2026-12-31T20:00Z:19of21 complete accepted; one incomplete quarantine and one collection failure remain. Do not retry manually or count late duplicate captures as independent scheduled periods.",
-    "Current15:00Riyadh scheduled slot2027-01-01T12:00Z still processing; preserve outcomes. Independently audit each accepted list's images, ranks, history and reports before declaring full live acceptance.",
-    "Policy cutover duplication reproduced on isolated actual Mongo; no live correction, history rewrite or new policy switch. Any further transition must satisfy supervisor no-due-slot and idle-work conditions plus native identity/capability validation.",
-    "Custom storefront generic compatibility still requires separate implementation/tests; original remaining category registration follows reviewed server fix."
+    "Reviewed2702/ea3 stays frozen and independent. Actual named role allocation/ACK, fresh native gates, stable origin and nonexpired candidate required before A/B; no new role received.",
+    "Current15:00Riyadh native slot2027-01-01T12:00Z finished18/21complete;2quarantine+1failure retained. Previous night19/21. Resolve rejected captures without bypassing429 or importing diagnostic results.",
+    "One-field private retention candidate prepared/validated, NOT applied. Wait for BOTH policies due_slot=None and finished old jobs; preserve existing authorization duration, definitions and history; subsequent native scheduled success still required.",
+    "Policy cutover duplicate historical runs remain acknowledged and unmodified; do not count them as independent scheduled periods.",
+    "Custom SSR storefront stays unregistered; real first-page/order/terminal proof and separate adapter review needed. Original remaining category follows reviewed server fix.",
+    "UI2705: observatory588backend/129frontend/build pass, shared financial3FAIL retained; coordinator fixed its separate test clock fixture. Fresh source qualification after approved dependency/base decision needed; no rerun or financial edits here.",
+    "Preview role running but restart count6; bounded logs show HTTP/transport errors, exact restart cause remains unproven. Collection running/restart0 and four existing monitors active, unchanged.",
+    "Live images/history/XLSX sampling verified, not all-store/full-image acceptance. All-lists XLSX exceeds existing5000 cap; select a store/list."
   ],
   "merge": {
     "performed": true,
@@ -206,8 +209,8 @@
   },
   "production_changed": true,
   "continuity_ledger": "Issue1006 is at platform comment limit; current task issue2673, Draft2683 and this separate unmerged Ops status branch hold continuation. Ops commits must not be merged into source A2 or after B.",
-  "next_safe_action": "Inspect the exact running private retention diagnostic without relaunching it; preserve each original result and do not import it or change epoch4. Keep permanent monitoring running. Source2705 remains Draft with shared financial CI blocker reported to coordinator; no rerun, financial edit, B or publish. Reviewed source2702 remains independent and awaits actual role allocation/native gates. Custom SSR storefront stays unregistered until genuine first-page/order/terminal evidence is supported by a separate reviewed adapter.",
-  "previous_status_checkpoint_sha": "1ca83a97a219140e276e0a5a367c000619b1d6a2",
+  "next_safe_action": "Preserve active epoch4 and scheduled15:00/23:00 monitoring. Review rejected native evidence separately, honor429 without bypass, and stage the one-field retention candidate only during a verified no-due/idle interval with unchanged authorization duration and preserved history. Source2705 remains Draft/shared original CI failure; no result transfer or same-head rerun. Source2702 awaits actual role allocation; do not touch /app, lease, A/B, merge or publish until its native gates apply.",
+  "previous_status_checkpoint_sha": "db5439ea684786a84a7805d384257b59c698c67f",
   "historical_frozen_B_sha": "0954a2e528eeb1d8e8fb09436219162bbad9ca7e",
   "intent_commit_B": "094d15a5acd10cc5f7c46eba69de98cec9ac1f2b",
   "frozen_B_final_checks": {
@@ -1941,7 +1944,7 @@
     "canonical_continuation": "This current Ops checkpoint and latest issue comments supersede older private note headers which may still describe epoch3 or pending seven-store staging."
   },
   "latest_scheduled_collection_readback": {
-    "observed_at_utc": "2027-01-01T12:45:40Z",
+    "observed_at_utc": "2027-01-01T14:04:06.150Z",
     "source": "Native owner GET /api/competitor-observatory/runs and /sources plus visible report",
     "registered_lists": 21,
     "registered_distinct_stores": 15,
@@ -1958,16 +1961,25 @@
     "new12_lists_with_complete_night_capture": 11,
     "current_slot_utc": "2027-01-01T12:00:00+00:00",
     "current_slot_status_at_observation": {
-      "succeeded": 6,
-      "queued": 14,
-      "running": 1
+      "succeeded": 18,
+      "quarantined": 2,
+      "failed": 1,
+      "queued": 0,
+      "running": 0
     },
-    "report_mixed_latest_success_rows": 19047,
-    "report_rank_risers": 432,
-    "report_internal_alerts": 28,
+    "report_mixed_latest_success_rows": 19053,
+    "report_internal_alerts": 38,
     "report_rows_not_single_round_total": true,
     "full_live_acceptance_claim": false,
-    "manual_requeue_backfill_import": false
+    "manual_requeue_backfill_import": false,
+    "current_slot_unique_sources": 21,
+    "current_slot_complete_sort_verified_succeeded": 18,
+    "current_slot_rejected_codes": [
+      "remote_capture_incomplete",
+      "remote_evidence_missing",
+      "collection_failed"
+    ],
+    "report_rank_risers_current_not_rechecked": true
   },
   "policy_cutover_diagnostic": {
     "branch": "codex/competitor-observatory-2673-policy-cutover",
@@ -1998,22 +2010,23 @@
     "issue_record": "https://github.com/AMASI-SA/AMASI-SA/issues/2673#issuecomment-8281375742"
   },
   "latest_worker_readback": {
-    "observed_at_utc": "2027-01-01T12:56:25.860373+00:00",
+    "observed_at_utc": "2027-01-01T14:26:07.638268+00:00",
     "preview_running": true,
-    "preview_restart_count": 4,
+    "preview_restart_count": 6,
     "preview_current_OOM": false,
-    "preview_last_started_at": "2027-01-01T09:38:27.376027287Z",
+    "preview_last_started_at": "2027-01-01T13:40:30.842903181Z",
     "preview_log_error_counts": {
       "worker_http_rejected": 2,
-      "worker_transport_unavailable": 2
+      "worker_transport_unavailable": 4
     },
+    "preview_log_SHA256": "e74914d45c4bdb019f104af0f181664ac652f737f81dbd9ea7e6c1fa361730fb",
     "preview_restart_full_root_cause_unproven": true,
     "collection_running": true,
     "collection_restart_count": 0,
     "collection_OOM": false,
     "four_existing_monitors_active": true,
     "four_existing_monitors_same_original_PIDs": true,
-    "no_restart_stop_remove_or_new_launch_performed": true
+    "no_restart_stop_remove_or_new_permanent_launch_performed": true
   },
   "current_report_refresh_followup": {
     "PR": 2705,
@@ -2057,7 +2070,9 @@
       "artifact": 18404451326,
       "ZIP_SHA256": "bcbc377ecff711c26bccf637a9deeba7f4cb01e2542f4f0160891651176175ca",
       "original_log_SHA256": "d1ff74f40ecc9bd8be36ee1f55b92a6bddf80eb597307c3c5253a10c6fea17eb",
-      "coordinator_notified": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8282628602"
+      "coordinator_notified": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8282628602",
+      "coordinator_followup": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8282728866",
+      "coordinator_repaired_clock_fixture_on_separate_source": "4db4ad270b273a0df12ea8aefa06e7f1e630e003; its CI must not be transferred to2705"
     },
     "original_completed_success_job_logs_independently_matched": 18,
     "original_success_artifacts_digest_size_CRC_verified": 14,
@@ -2092,7 +2107,7 @@
     "standalone_probes_all_exited": true
   },
   "private_retention_diagnostic": {
-    "state": "running;diagnostic only, not native acceptance",
+    "state": "COMPLETED diagnostic only; not native acceptance",
     "started_at_utc": "2027-01-01T14:01:19.110595+00:00",
     "container": "obs2673-retained-global-diag-20270101",
     "container_id": "3fbd8001f19959fd297372151e5d5e49e21951346aabbcb1869d8ea4f4cdf096",
@@ -2107,6 +2122,88 @@
     "first_launch_SSH_45second_timeout_preserved": true,
     "first_launch_absence_verified_at_utc": "2027-01-01T13:58:35.742472+00:00",
     "second_launch_only_after_absence_proof": true,
-    "results_not_yet_claimed": true
+    "results_not_yet_claimed": false,
+    "container_exit_code": 0,
+    "container_OOM": false,
+    "result_A": {
+      "products": 3550,
+      "complete": true,
+      "sort_verified": true,
+      "api_order_matches": true,
+      "exhausted": true,
+      "terminal_confirmed": true,
+      "pages": 237,
+      "request_count": 312,
+      "duration_seconds": 244.20998008782044,
+      "max_live_DOM_cards": 165,
+      "retired_cards": 3400,
+      "errors": 0,
+      "result_file_SHA256": "486fef872098ab691e4f779d1ab36c3fad65ed665235c50804263d2cd0673ea9",
+      "offline_existing_transport_and_qualification": "PASS 3550 complete/sort verified; no native submission"
+    },
+    "result_B": {
+      "products": 1380,
+      "complete": false,
+      "sort_verified": false,
+      "reason": "batch_failed",
+      "list_HTTP_status": 429,
+      "pages": 92,
+      "request_count": 263,
+      "duration_seconds": 88.71274675708264,
+      "result_file_SHA256": "ab25f12114e441da9a3001b508fef755aeaf58f394a289a64a6534b0548accf5",
+      "offline_existing_transport_and_qualification": "REJECTED remote_capture_incomplete; no retry or bypass"
+    },
+    "original_results_locally_copied_and_SHA256_matched": true,
+    "native_acceptance_or_history_import": false
+  },
+  "private_retention_candidate": {
+    "state": "PREPARED_NOT_APPLIED",
+    "prepared_at_utc": "2027-01-01T14:25:39.338391+00:00",
+    "changed_fields": 1,
+    "change": "Only successful diagnostic profile max_retained_cards 0 to150; other profile remains unchanged",
+    "web_policy_equal": true,
+    "other_configuration_structurally_equal": true,
+    "profile_count": 17,
+    "schedule_times": [
+      "15:00",
+      "23:00"
+    ],
+    "base_file_SHA256": "77a3a8b59520c2586030bbd8980f6e72d327286f63dff3e33508fc681b135c44",
+    "candidate_config_file_SHA256": "77f52836b5d995a4c67ef3e1d4f8e62f241a07b82f4d84e3088a4a4e77931f01",
+    "descriptor_file_SHA256": "beaf1f378f6afc7a4ad0a32dae4cfc96abe93140bee7d912d60f8621ff125972",
+    "verification_SHA256": "beab71877fc449b0f168b38dfb5d3e708be89a66b69d5cde6d2299d37cf6668c",
+    "private_files_outside_repository": true,
+    "active_config_policy_worker_credential_changes": false,
+    "activation_requirements": [
+      "No due slot for BOTH policies, all old work finished, ample buffer before next15:00",
+      "Native identity and capabilities revalidated, existing authorization expiry preserved without silent extension",
+      "Source definitions/history preserved and later scheduled native result independently qualified"
+    ]
+  },
+  "current_live_UI_report_followup_20270101": {
+    "state": "PARTIAL_NATIVE_ACCEPTANCE",
+    "UI": "Existing production remains unchanged; polling fix2705 not deployed",
+    "registered_lists": 21,
+    "enabled_lists": 21,
+    "current_round_accepted": 18,
+    "first_page_sample_images": 24,
+    "first_page_sample_loaded": 24,
+    "first_page_sample_broken": 0,
+    "all_stored_images_rendered_claim": false,
+    "sampled_product_native_history_points": 3,
+    "history_native_times_match_captures": true,
+    "native_single_list_XLSX_rows": 2125,
+    "native_XLSX_SHA256": "cce161f41c94dcfc09d0df93e7b28fad814d2cb5d399cfdc45327a9d6c76f9eb",
+    "XLSX_ranks_unique_contiguous": true,
+    "XLSX_known_deltas_correct": true,
+    "XLSX_hosts_match_registered_host": true,
+    "XLSX_no_formula_cells": true,
+    "XLSX_RTL": true,
+    "current_capture_utc": "2027-01-01T12:26:24.111000+00:00",
+    "baseline_capture_utc": "2026-12-31T21:05:24.517000+00:00",
+    "all_lists_XLSX_19053_rows_refused_at_documented_5000_limit": true,
+    "export_cap_changed": false,
+    "initial_read_only_style_checker_error_preserved": true,
+    "no_native_manual_requeue_backfill_import": true
   }
 }
