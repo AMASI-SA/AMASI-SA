@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "CURRENT_A19_B_CI_RUNNING_FULL40_DATA_BRIDGE_REVIEWED_FINANCE_USAGE_GUIDE_PUBLISHED",
+  "status": "CURRENT_A19_B_CI_RUNNING_CONCRETE_NATIVE_ORCHESTRATION_REVIEWED_NOT_STARTED",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
@@ -100,7 +100,7 @@
       ]
     },
     "release": {
-      "state": "CURRENT_A19_B_CI_RUNNING_FULL40_DATA_BRIDGE_REVIEWED_FINANCE_USAGE_GUIDE_PUBLISHED",
+      "state": "CURRENT_A19_B_CI_RUNNING_CONCRETE_NATIVE_ORCHESTRATION_REVIEWED_NOT_STARTED",
       "open": [
         "Financial2660 original first CI running; priority G47 success reported, full original acceptance pending. Shared production window awaits official2657 inactive then2659/Qoyod handoff; no new financial publication authorization.",
         "Future separate R2/R4/R6 recipe02 held for explicit R6 optimize refusal; all six functional candidates remain frozen. Source/SDK/native NOT_RUN for that future subject.",
@@ -143,7 +143,7 @@
     "Current2662 publishing under paid-ready-2662; wait original explicitSucceeded/verify3/inactive and Nabil native assignment/Qoyod handoff before Root Host window.",
     "23 inventory values remain financially_pending and actual budget/financial completeness unproved. Preserve R246 and independent Meta fixes; no estimate-to-cost promotion or ad/worker activation."
   ],
-  "next_safe_action": "Continue first original A19 B CI and concrete native rehearsal preparation without /app source or lease. Use the published dynamic finance tool guide. Keep final Main/C03, financial completeness and exact publication approval unproved.",
+  "next_safe_action": "Run fresh original guard/Git and resource preflight through Chrome Code, then fetch this exact immutable reviewed helper and verify its SHA before a single isolated native run. Keep App source/lease unchanged; collect B CI and native originals independently.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2607",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "98d7bfc2f300619d0a0b743f4ac3f769f0694ae5",
@@ -306,7 +306,7 @@
     "v5_release_readiness": "BLOCKED WIP lineage contains inherited intent merge; final source A requires a clean reviewed lineage from current production with task delta excluding inherited intent",
     "dashboard_runtime_gate": "FAILURE historical JSON metadata mismatch; baseline under independent verification; no golden update or gate waiver"
   },
-  "current_checkpoint": "CURRENT_A19_B_CI_RUNNING_FULL40_DATA_BRIDGE_REVIEWED_FINANCE_USAGE_GUIDE_PUBLISHED",
+  "current_checkpoint": "CURRENT_A19_B_CI_RUNNING_CONCRETE_NATIVE_ORCHESTRATION_REVIEWED_NOT_STARTED",
   "production_git_update_observed": {
     "head": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
     "preserve_changes": [
@@ -9812,7 +9812,7 @@
     "independent_actual_peer_sha256": "e5f1f668b234df63dc1a51c0ac58fe6938c0cde99ab20f34fe35e09be3040ff7",
     "actual_acceptance": "CURRENT-B3B593-RELEASE/MAIN-STAGING/COLD-RELOCATION-INPUTS/RELOCATION-ACTUAL-ACCEPTANCE-01.json"
   },
-  "state": "CURRENT_A19_B_CI_RUNNING_FULL40_DATA_BRIDGE_REVIEWED_FINANCE_USAGE_GUIDE_PUBLISHED",
+  "state": "CURRENT_A19_B_CI_RUNNING_CONCRETE_NATIVE_ORCHESTRATION_REVIEWED_NOT_STARTED",
   "current_production_baseline": {
     "GitHub_Main": "0e42e04bd29ebad2734d4fc8abedffa865045391",
     "live_current_status_not_reverified_by_Root": true
@@ -9932,7 +9932,7 @@
     "actual_B_Root_review192_SHA256": "eae733c8578e120bb0ef271755f020a8d50316bf89ed566ae492e3597e118ba5",
     "actual_B_normal_push_SHA256": "0dc608da5ed376da5821b4d64e5c8ef53784fc93a753443fb9e4924dd9db1812"
   },
-  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-86.json",
+  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-87.json",
   "pinned_J6_static_input_acceptance": "FINANCIAL-RECONCILIATION/J6-INPUT-ACCEPTANCE-01.json",
   "historical_current_checkpoint_before_f166_success": "QUALIFIED_CURRENT_B_NATIVE_REHEARSAL_ACCEPTED_OWNER_PUBLICATION_APPROVAL_PENDING",
   "current_followups_source": {
@@ -11098,5 +11098,31 @@
     "SHA256": "bb0cb9483998b5cdfa880e85bafbf57e916c2cb50c608abd847b9fa958f2a8c2",
     "no_live_amounts_aliases_or_job_keys": true,
     "dynamic_expected_revision_and_complete_pagination": true
+  },
+  "native_rehearsal_preparation": {
+    "state": "ROOT_REVIEWED_B_BOUND_ORIGINAL_NATIVE_REHEARSAL_ORCHESTRATION_ONLY_NOT_EXECUTED",
+    "B": "a19fe68b564dc4725951ddbe696b5b4968e0bb0b",
+    "A": "4db4ad270b273a0df12ea8aefa06e7f1e630e003",
+    "base": "0e42e04bd29ebad2734d4fc8abedffa865045391",
+    "script_SHA256": "410c4e89fe344586eed7aa886b630f413a8d92170ccfaedf353c0914345b76fc",
+    "script_bytes": 13869,
+    "author_report_SHA256": "77fdef3a691f12045934e1aaa5de7edf0fbe37f5c008ddaee166437d546ec507",
+    "helper_path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/A19-NATIVE-REHEARSAL/REHEARSAL-B-A19F-CORE.sh",
+    "Root_full_script_and_report_read": true,
+    "fixed_public_origin": "https://mezansalla.com",
+    "original_workflow_assertions_included": true,
+    "external_preflight_required": "Original /app guard status inactive; fresh App HEAD J/branch/tracked-clean; check adequate private workspace capacity before clone.",
+    "scope": "Own /tmp seed/clone/cache; new private untracked /app/.release-preserved evidence; original package entrypoint/build/verify/packages only.",
+    "guard_lease_App_tracked_Source_Production_or_business_change": false,
+    "local_HTTP": "NOT_EXECUTED_NO_PORT_OPENED",
+    "Root_execution_conditions": [
+      "Host Node20.20.2/Yarn1.22.22 are expected inputs, not a current observation; mismatch stops for review.",
+      "Per-stage stdout/stderr/exit retained, only own cloned .git restored, no case deletion.",
+      "Environment stage stdout includes pwd/versions then JSON and is not pure JSON.",
+      "NATIVE-RESULT precedes sealing; actual outer exit and seal status plus archive readback are required, not NATIVE-RESULT alone.",
+      "Download native original evidence privately to D and inspect hashes/CRC before acceptance; GitHub Host CI is not Emergent proof."
+    ],
+    "exact_publication_approval": false,
+    "native_rehearsal_acceptance": false
   }
 }

@@ -1,6 +1,6 @@
 {
-  "state": "CURRENT_A19_B_CI_RUNNING_FULL40_DATA_BRIDGE_REVIEWED_FINANCE_USAGE_GUIDE_PUBLISHED",
-  "checkpoint_record": "CHECKPOINT-86.json",
+  "state": "CURRENT_A19_B_CI_RUNNING_CONCRETE_NATIVE_ORCHESTRATION_REVIEWED_NOT_STARTED",
+  "checkpoint_record": "CHECKPOINT-87.json",
   "financial_Source": "12a27ff828a1a18f807b3543d8f7135409ae1182",
   "Draft_PR": 2660,
   "Source_CI": "30_ORIGINAL_WORKFLOW_SUCCESS_QUALIFIED",
@@ -9,8 +9,8 @@
   "intent_B": null,
   "publication_authority": false,
   "production_changed": false,
-  "next_safe_action": "Continue first original A19 B CI and concrete native rehearsal preparation without /app source or lease. Use the published dynamic finance tool guide. Keep final Main/C03, financial completeness and exact publication approval unproved.",
-  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-86.json",
+  "next_safe_action": "Run fresh original guard/Git and resource preflight through Chrome Code, then fetch this exact immutable reviewed helper and verify its SHA before a single isolated native run. Keep App source/lease unchanged; collect B CI and native originals independently.",
+  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-87.json",
   "followups_run": 52634608959,
   "financial_source_CI_started": true,
   "financial_Draft_PR": 2664,
@@ -587,5 +587,31 @@
     "SHA256": "bb0cb9483998b5cdfa880e85bafbf57e916c2cb50c608abd847b9fa958f2a8c2",
     "no_live_amounts_aliases_or_job_keys": true,
     "dynamic_expected_revision_and_complete_pagination": true
+  },
+  "native_rehearsal_preparation": {
+    "state": "ROOT_REVIEWED_B_BOUND_ORIGINAL_NATIVE_REHEARSAL_ORCHESTRATION_ONLY_NOT_EXECUTED",
+    "B": "a19fe68b564dc4725951ddbe696b5b4968e0bb0b",
+    "A": "4db4ad270b273a0df12ea8aefa06e7f1e630e003",
+    "base": "0e42e04bd29ebad2734d4fc8abedffa865045391",
+    "script_SHA256": "410c4e89fe344586eed7aa886b630f413a8d92170ccfaedf353c0914345b76fc",
+    "script_bytes": 13869,
+    "author_report_SHA256": "77fdef3a691f12045934e1aaa5de7edf0fbe37f5c008ddaee166437d546ec507",
+    "helper_path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/A19-NATIVE-REHEARSAL/REHEARSAL-B-A19F-CORE.sh",
+    "Root_full_script_and_report_read": true,
+    "fixed_public_origin": "https://mezansalla.com",
+    "original_workflow_assertions_included": true,
+    "external_preflight_required": "Original /app guard status inactive; fresh App HEAD J/branch/tracked-clean; check adequate private workspace capacity before clone.",
+    "scope": "Own /tmp seed/clone/cache; new private untracked /app/.release-preserved evidence; original package entrypoint/build/verify/packages only.",
+    "guard_lease_App_tracked_Source_Production_or_business_change": false,
+    "local_HTTP": "NOT_EXECUTED_NO_PORT_OPENED",
+    "Root_execution_conditions": [
+      "Host Node20.20.2/Yarn1.22.22 are expected inputs, not a current observation; mismatch stops for review.",
+      "Per-stage stdout/stderr/exit retained, only own cloned .git restored, no case deletion.",
+      "Environment stage stdout includes pwd/versions then JSON and is not pure JSON.",
+      "NATIVE-RESULT precedes sealing; actual outer exit and seal status plus archive readback are required, not NATIVE-RESULT alone.",
+      "Download native original evidence privately to D and inspect hashes/CRC before acceptance; GitHub Host CI is not Emergent proof."
+    ],
+    "exact_publication_approval": false,
+    "native_rehearsal_acceptance": false
   }
 }
