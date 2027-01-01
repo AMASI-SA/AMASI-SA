@@ -9,6 +9,7 @@ from uuid import uuid4
 import httpx
 import pytest
 from fastapi import FastAPI
+from fastapi import HTTPException
 from motor.motor_asyncio import AsyncIOMotorClient
 from pymongo.monitoring import CommandListener
 
@@ -124,6 +125,143 @@ def test_real_order_pages_are_bounded_and_include_old_open_orders_without_claimi
         numbers = [row["order_number"] for row in first["orders"] + second["orders"]]
         assert len(numbers) == len(set(numbers)) == 105
         assert "old-open" in numbers and "old-closed" not in numbers
+    run(scenario)
+
+
+def test_real_old_terminal_commitments_expand_coverage_without_writes_or_inactive_foreign_rows():
+    async def scenario(db, trace):
+        await seed(db)
+        await db.unified_orders.insert_many([
+            {"user_id": "owner", "order_number": number, "order_status_slug": status,
+             "order_date": "2020-01-01T00:00:00+00:00"} for number, status in (
+                ("old-delivered", "delivered"), ("old-completed", "completed"), ("old-cancelled", "cancelled"),
+                ("old-component", "completed"), ("released", "delivered"), ("consumed", "completed"),
+                ("foreign-hold", "completed"), ("foreign-unit", "completed"))])
+        await db.mezan_inventory_reservations_v2.insert_many([
+            {"user_id": "owner", "id": "hold-" + number, "order_number": number, "status": "active",
+             "requested_quantity": 3, "issued_quantity": 2, "reserved_quantity": 1, "allocations": []}
+            for number in ("old-delivered", "old-completed", "old-cancelled")] + [
+            {"user_id": "owner", "order_number": "released", "status": "released"},
+            {"user_id": "owner", "order_number": "consumed", "status": "consumed"},
+            {"user_id": "other", "order_number": "foreign-hold", "status": "active"}])
+        await db.mezan_component_consumption_units_v1.insert_many([
+            {"user_id": "owner", "id": "old-unit", "order_id": "old-component", "state": "reserved", "allocations": []},
+            {"user_id": "owner", "order_id": "released", "state": "released"},
+            {"user_id": "owner", "order_id": "consumed", "state": "consumed"},
+            {"user_id": "other", "order_id": "foreign-unit", "state": "reserved"}])
+        before = await originals(db)
+        trace.names.clear()
+        result = await reader.read_integrity(db, "owner", clock=NOW)
+        assert not set(trace.names).intersection({"insert", "update", "delete", "findAndModify", "createIndexes", "aggregate"})
+        observed = {row["order_number"]: row for row in result["orders"]}
+        assert set(observed) == {"100", "old-delivered", "old-completed", "old-cancelled", "old-component"}
+        for number in ("old-delivered", "old-completed", "old-cancelled"):
+            assert observed[number]["holds"][0]["state"] == "active"
+            assert observed[number]["holds"][0]["reserved_quantity"] == 1
+            assert observed[number]["holds"][0]["issued_quantity"] == 2
+        assert observed["old-component"]["holds"][0]["state"] == "reserved"
+        assert "cancelled_order_active_reservation" in observed["old-cancelled"]["findings"]
+        assert result["window_complete"] and result["stock_write_performed"] is False
+        assert await originals(db) == before
+    run(scenario)
+
+
+def test_real_active_commitment_deduplication_and_null_date_pagination(monkeypatch):
+    async def scenario(db, trace):
+        await seed(db)
+        await db.unified_orders.insert_many([
+            {"user_id": "owner", "order_number": number, "order_status_slug": "delivered", **date}
+            for number, date in (("dated", {"order_date": "2020-01-01T00:00:00+00:00"}),
+                                 ("empty-date", {"order_date": ""}), ("undated-c", {"order_date": None}),
+                                 ("undated-b", {}), ("undated-a", {}))])
+        for number in ("dated", "empty-date", "undated-c", "undated-b", "undated-a"):
+            await db.mezan_inventory_reservations_v2.insert_many([
+                {"user_id": "owner", "id": number + suffix, "order_number": number, "status": "active"}
+                for suffix in ("-1", "-2")])
+            await db.mezan_component_consumption_units_v1.insert_one({"user_id": "owner", "id": number + "-unit",
+                "order_id": number, "state": "reserved"})
+        monkeypatch.setattr(reader, "PAGE_SIZE", 2)
+        before = await originals(db)
+        numbers, cursor = [], None
+        for index in range(3):
+            result = await reader.read_integrity(db, "owner", clock=NOW, cursor=cursor)
+            assert len(result["orders"]) == 2
+            numbers.extend(row["order_number"] for row in result["orders"])
+            assert all(len(row["holds"]) == 3 for row in result["orders"] if row["order_number"] != "100")
+            cursor = result["next_cursor"]
+            assert result["window_complete"] is (index == 2)
+        assert cursor is None and numbers == ["100", "dated", "empty-date", "undated-c", "undated-b", "undated-a"]
+        assert await originals(db) == before
+    run(scenario)
+
+
+@pytest.mark.parametrize("kind,reference", [("product", "missing-order"), ("component", "missing-order"),
+    ("product", None), ("component", {"invalid": "reference"}), ("component", "foreign-only")])
+def test_real_unresolved_active_reference_fails_closed_and_does_not_break_exact_order(kind, reference):
+    async def scenario(db, trace):
+        await seed(db)
+        await db.unified_orders.insert_one({"user_id": "other", "order_number": "foreign-only"})
+        if kind == "product":
+            await db.mezan_inventory_reservations_v2.insert_one({"user_id": "owner", "status": "active", "order_number": reference})
+        else:
+            await db.mezan_component_consumption_units_v1.insert_one({"user_id": "owner", "state": "reserved", "order_id": reference})
+        before = await originals(db)
+        with pytest.raises(HTTPException) as error:
+            await reader.read_integrity(db, "owner", clock=NOW)
+        assert error.value.status_code == 503
+        assert error.value.detail == {"code": "inventory_integrity_active_commitments_incomplete"}
+        result = await reader.read_integrity(db, "owner", order_number="100", clock=NOW)
+        assert [row["order_number"] for row in result["orders"]] == ["100"] and result["window_complete"]
+        assert await originals(db) == before
+    run(scenario)
+
+
+@pytest.mark.parametrize("budget", ["ACTIVE_COMMITMENT_LIMIT", "ACTIVE_REFERENCE_BYTES"])
+def test_real_active_reference_coverage_budget_cannot_return_a_partial_complete_audit(monkeypatch, budget):
+    async def scenario(db, trace):
+        await seed(db)
+        await db.unified_orders.insert_one({"user_id": "owner", "order_number": "old-unit", "order_status_slug": "completed",
+            "order_date": "2020-01-01T00:00:00+00:00"})
+        await db.mezan_component_consumption_units_v1.insert_one({"user_id": "owner", "order_id": "old-unit", "state": "reserved"})
+        monkeypatch.setattr(reader, budget, 1)
+        before = await originals(db)
+        with pytest.raises(HTTPException) as error:
+            await reader.read_integrity(db, "owner", clock=NOW)
+        assert error.value.status_code == 503
+        assert error.value.detail == {"code": "inventory_integrity_active_commitments_incomplete"}
+        result = await reader.read_integrity(db, "owner", order_number="100", clock=NOW)
+        assert [row["order_number"] for row in result["orders"]] == ["100"]
+        assert await originals(db) == before
+    run(scenario)
+
+
+def test_real_active_membership_and_holds_share_the_stock_snapshot(monkeypatch):
+    async def scenario(db, trace):
+        await seed(db)
+        await db.unified_orders.insert_one({"user_id": "owner", "order_number": "old-active", "order_status_slug": "delivered",
+            "order_date": "2020-01-01T00:00:00+00:00"})
+        await db.mezan_inventory_reservations_v2.insert_one({"user_id": "owner", "id": "old-hold", "order_number": "old-active",
+            "status": "active", "allocations": [{"inventory_row_key": "receipt:lot", "location_id": "loc", "lot_id": "lot", "quantity": 1}]})
+        stock_read, release = asyncio.Event(), asyncio.Event()
+        original = reader._projection
+
+        async def paused(*args, **kwargs):
+            result = await original(*args, **kwargs)
+            stock_read.set()
+            await release.wait()
+            return result
+
+        monkeypatch.setattr(reader, "_projection", paused)
+        reading = asyncio.create_task(reader.read_integrity(db, "owner", clock=NOW))
+        await asyncio.wait_for(stock_read.wait(), 10)
+        await db.mezan_inventory_reservations_v2.update_one({"id": "old-hold"}, {"$set": {"status": "released"}})
+        release.set()
+        result = await reading
+        old = next(row for row in result["orders"] if row["order_number"] == "old-active")
+        assert old["holds"][0]["state"] == "active" and result["balances"][0]["reserved"] == 3
+        fresh = await reader.read_integrity(db, "owner", clock=NOW)
+        assert [row["order_number"] for row in fresh["orders"]] == ["100"]
+        assert fresh["balances"][0]["reserved"] == 2
     run(scenario)
 
 
