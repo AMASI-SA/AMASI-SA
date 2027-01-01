@@ -597,6 +597,7 @@ def _restore_permit(value):
 
 
 async def reserve_native_action(db, owner, permit, budget_evidence, *, now=None):
+    """Refuse late admission; retain any reservation whose CAS already committed."""
     current = _now(now)
     amount, identity = _validate_permit(permit, owner, current)
     day = current.astimezone(RIYADH).date().isoformat()
@@ -607,7 +608,10 @@ async def reserve_native_action(db, owner, permit, budget_evidence, *, now=None)
         _fail("ai_ads_budget_coverage_incomplete")
     for _ in range(16):
         previous = await _load(db, owner)
-        _require_active(previous, current)
+        # Reuse the final fence's time rules for this verified observation.
+        # Keep the entry day: delayed evidence cannot become a new day's proof.
+        clock_bucket = {"source_as_of": observation["as_of"]} if observation is not None else {}
+        current = _recheck_native_dispatch_clock(previous, owner, permit, day, clock_bucket, now)
         grant = _grant_for(previous, permit, current)
         _, _, existing = _find_claim(previous, reservation_id)
         if existing:
@@ -623,6 +627,7 @@ async def reserve_native_action(db, owner, permit, budget_evidence, *, now=None)
                 prior_bucket["claims"][reservation_id]["native_permit"] = _stored_permit(permit)
                 if not await _cas(db, owner, previous, refreshed):
                     continue
+                _recheck_native_dispatch_clock(previous, owner, permit, day, prior_bucket, now)
             return {**_public_claim(existing), "idempotent_replay": True}
         if amount > _halalas(grant["max_action_commitment_sar"]):
             _fail("ai_ads_agent_action_cap_exceeded")
@@ -662,6 +667,7 @@ async def reserve_native_action(db, owner, permit, budget_evidence, *, now=None)
             "native_permit": _stored_permit(permit)}
         bucket["claims"][reservation_id] = claim
         if await _cas(db, owner, previous, row):
+            _recheck_native_dispatch_clock(previous, owner, permit, day, bucket, now)
             return _public_claim(claim)
     _fail("ai_ads_control_busy", 503)
 

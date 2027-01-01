@@ -48,14 +48,21 @@ def enabled():
 
 
 def descriptor(factory):
+    identity = {"type": "string", "minLength": 1, "maxLength": 128,
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_.:-]*$"}
     return factory("mezan_inventory_snapshot", "Native inventory quantities and costs",
                    "Read a separately saved physical-stock observation without building or writing. "
                    "Start with status then pass its expected_generation for items. "
                    "A generation is an inventory observation, not a financial revision or live stock guarantee. "
                    "Null cost and availability mean unproven; declared operational opening cost is not "
-                   "authoritative inventory valuation. No customer text, financial posting or ERP transfer.",
-                   {"section": {"type": "string", "enum": ["status", "items"], "default": "status"},
+                   "authoritative inventory valuation. No customer text, financial posting or ERP transfer. "
+                   "Optional product_evidence uses one exact saved SKU/native product and optional native variant "
+                   "with expected_generation; structural headers do not calculate quantities or prove stock coverage.",
+                   {"section": {"type": "string", "enum": ["status", "items", "product_evidence"], "default": "status"},
                     "expected_generation": {"type": "string", "pattern": "^[a-f0-9]{32}$"},
+                    "sku": {**identity, "description": "Exact saved parent SKU, only for product_evidence."},
+                    "product_id": {**identity, "description": "Exact native mezan_product_id, only for product_evidence."},
+                    "variant_id": {**identity, "description": "Exact native variant ID, only for product_evidence."},
                     "offset": {"type": "integer", "minimum": 0, "maximum": MAX_ROWS, "default": 0},
                     "limit": {"type": "integer", "minimum": 1, "maximum": PAGE_SIZE, "default": 25}})
 
@@ -364,10 +371,12 @@ async def read_ready(db, principal, arguments):
                 reads.fail("inventory_snapshot_invalid", 503)
         fresh = complete and age <= MAX_AGE
         section = arguments.get("section", "status")
+        if section != "product_evidence" and any(key in arguments for key in ("sku", "product_id", "variant_id")):
+            reads.fail("inventory_evidence_section_required", 422)
         expected = arguments.get("expected_generation")
         if expected is not None and expected != generation:
             reads.fail("inventory_generation_changed")
-        if section == "items" and expected is None:
+        if section in {"items", "product_evidence"} and expected is None:
             reads.fail("inventory_generation_required", 422)
         state = row.get("update_state")
         state = state if state in {"building", "ready", "failed"} else "pending"
@@ -421,10 +430,27 @@ async def read_ready(db, principal, arguments):
                 reads.fail("inventory_snapshot_invalid", 503)
             result.update(section=section, records=records, offset=offset,
                           next_offset=end if end < count else None)
-        await reads.authorize(db, principal, deadline=deadline)
+        elif section == "product_evidence":
+            if not fresh:
+                reads.fail("inventory_snapshot_not_ready")
+            from .inventory_evidence_read import inspect_product
+            evidence = await inspect_product(db, owner, arguments, status=result, deadline=deadline, release=release)
+            result.update(section=section, evidence=evidence, complete=False,
+                          data_complete=False, physical_inventory_complete=False)
+        authorized_after = await reads.authorize(db, principal, deadline=deadline)
+        if section == "product_evidence" and authorized_after != owner:
+            reads.fail("owner_binding_invalid", 403)
         after = await reads.bounded_read(db[COLLECTION], query, {"schema": 1, "ready": 1}, deadline=deadline) or {}
         if after.get("schema") != row.get("schema") or after.get("ready") != row.get("ready"):
             reads.fail("inventory_generation_changed")
+        if section == "product_evidence":
+            if reads.release_identity() != release:
+                reads.fail("release_changed", 409)
+            if time.monotonic() >= deadline:
+                reads.fail("read_timeout", 503)
+            close_age = (datetime.now(timezone.utc) - observed).total_seconds()
+            if not 0 <= close_age <= MAX_AGE:
+                reads.fail("inventory_observation_expired", 409)
         if len(json.dumps(result, ensure_ascii=True, allow_nan=False).encode()) > 1024 * 1024:
             reads.fail("response_capacity", 503)
         return result

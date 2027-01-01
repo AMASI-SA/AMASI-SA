@@ -661,3 +661,85 @@ def test_invalid_new_statement_authority_cannot_fall_back_to_old_native_wallet_a
     assert result["available"] is False
     assert "fee_total" not in result
     assert snapshot == before
+
+
+
+@pytest.mark.parametrize("issues,reason", [
+    ([], None),
+    ([{"code": "inventory_cost_unknown", "order_id": "one"}], None),
+    ([{"code": "provider_statement_refund_alias_review", "provider": "other", "order_id": "one"}], None),
+    ([{"code": "provider_statement_refund_alias_review", "provider": "tabby", "source_id": "provider:one"}], "provider_statement_refund_alias_review"),
+    ([{"code": "provider_statement_refund_alias_review", "provider": "tabby", "source_id": "provider:provider:one"}], None),
+    ([{"code": "provider_statement_refund_alias_review", "provider": "tabby", "order_id": "other", "source_id": "provider:one"}], None),
+    ([{"code": "provider_statement_refund_alias_review", "provider": "tabby", "order_id": 0, "source_id": "provider:one"}], "provider_statement_refund_alias_review"),
+    ([{"code": "provider_statement_refund_alias_review", "provider": ["tabby"], "order_id": "one"}], None),
+    ([7, {"code": "provider_statement_refund_alias_review", "provider": "tabby", "order_id": "one"}], "provider_statement_fee_source_invalid"),
+    ([{"code": "provider_statement_refund_alias_review", "provider": "tabby", "order_id": "one"}, 7], "provider_statement_refund_alias_review"),
+    (None, "provider_statement_fee_review_required"),
+    ({}, None),
+])
+def test_bounded_issue_index_or_legacy_fallback_matches_full_reducer_result(issues, reason):
+    state, _ = tabby_state()
+    accept(state, accepted_event(state))
+    state["engine"]["issues"] = deepcopy(issues)
+    before = deepcopy(state)
+    legacy = project(state)
+    bounded = build_operational_statement_fee_index(OWNER, state, ["order-one"], accepted_as_of=NOW, issue_work_limit=1000)
+    assert bounded == legacy and state == before
+    if reason:
+        assert bounded["order-one"]["available"] is False and bounded["order-one"]["reason_code"] == reason
+    else:
+        assert bounded["order-one"]["available"] is True and bounded["order-one"]["fee_total"] == "8.05"
+
+
+def test_issue_index_is_invocation_local_and_cannot_be_supplied_empty_by_caller():
+    state, _ = tabby_state()
+    accept(state, accepted_event(state))
+    first = build_operational_statement_fee_index(OWNER, state, ["order-one"], accepted_as_of=NOW, issue_work_limit=100)
+    assert first["order-one"]["available"] is True
+    state["engine"]["issues"].append({"code": "provider_statement_refund_alias_review", "provider": "tabby", "order_id": "one"})
+    state["_issue_review_work"] = set()  # Untrusted extra state cannot inject an empty proof.
+    again = build_operational_statement_fee_index(OWNER, state, ["order-one"], accepted_as_of=NOW, issue_work_limit=100)
+    assert again["order-one"]["reason_code"] == "provider_statement_refund_alias_review"
+    with pytest.raises(TypeError):
+        build_operational_statement_fee_index(OWNER, state, ["order-one"], accepted_as_of=NOW, issue_review_index=set())
+
+
+def test_structural_index_and_lookup_work_are_both_charged_without_reset():
+    import dashboard_operational_statement_fees as fees
+    state, _ = tabby_state()
+    accept(state, accepted_event(state))
+    state["engine"]["issues"] = [{"code": "unrelated"}, {"code": "unrelated"}]
+    with pytest.raises(fees._IssueWorkCapacity):
+        build_operational_statement_fee_index(OWNER, state, ["order-one"], accepted_as_of=NOW, issue_work_limit=2)
+    assert build_operational_statement_fee_index(OWNER, state, ["order-one"], accepted_as_of=NOW, issue_work_limit=3) == project(state)
+    state["engine"]["issues"] = [{"code": "unrelated"}, 7]
+    with pytest.raises(fees._IssueWorkCapacity):
+        build_operational_statement_fee_index(OWNER, state, ["order-one"], accepted_as_of=NOW, issue_work_limit=4)
+    assert build_operational_statement_fee_index(OWNER, state, ["order-one"], accepted_as_of=NOW, issue_work_limit=100) == project(state)
+
+
+def test_unproved_structure_keeps_the_old_product_guard_before_context(monkeypatch):
+    import dashboard_operational_statement_fees as fees
+    state, _ = tabby_state()
+    accept(state, accepted_event(state))
+    state["engine"]["issues"] = [7, {"code": "unrelated"}, {"code": "unrelated"}]
+    def forbidden(*args, **kwargs):
+        pytest.fail("Old product guard must refuse this unproved shape before preparing context")
+    monkeypatch.setattr(fees, "prepare_statement_fee_context", forbidden)
+    with pytest.raises(fees._IssueWorkCapacity):
+        build_operational_statement_fee_index(OWNER, state, ["order-one", "other-2", "other-3"], accepted_as_of=NOW, issue_work_limit=8)
+
+
+def test_index_scan_uses_the_supplied_original_checkpoint_without_swallowing_valueerror():
+    state, _ = tabby_state()
+    accept(state, accepted_event(state))
+    state["engine"]["issues"] = [{"code": "unrelated"} for _ in range(129)]
+    seen = []
+    error = ValueError("original-checkpoint-refusal")
+    def stop():
+        seen.append(True)
+        raise error
+    with pytest.raises(ValueError) as failure:
+        build_operational_statement_fee_index(OWNER, state, ["order-one"], accepted_as_of=NOW, issue_work_limit=1000, issue_checkpoint=stop)
+    assert failure.value is error and seen == [True]
