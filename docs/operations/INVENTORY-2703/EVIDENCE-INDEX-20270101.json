@@ -120,5 +120,51 @@
   "order_comparison_from": "2027-01-01T18:12:06.102Z",
   "order_comparison_to": "2027-01-01T18:14:34.377Z",
   "contains_customer_rows": false,
-  "contains_credentials": false
+  "contains_credentials": false,
+  "followup": {
+    "report": "FOLLOWUP-ORIGINS-20270101.md",
+    "private_artifact_manifest_sha256": "06e35c49f99bfe6210d16899f9540974ab83bf764a7796bde338afb41363b823",
+    "private_artifact_records": [
+      {
+        "file": "AMASI-PILOT13-1798806933-5-manifest.json",
+        "bytes": 16716,
+        "sha256": "b8ead44a796ef95efb81b959a4d63fce618bbb6ff13808abe218863196433b68"
+      },
+      {
+        "file": "AMASI-PILOT13-1798806933-5-originals.json",
+        "bytes": 228573,
+        "sha256": "932393d63fa76006c1c3e926c2d611931e4ff781dec647a2d951c38a6f25a316"
+      },
+      {
+        "file": "case-preview.private.json",
+        "bytes": 6413,
+        "sha256": "2eac62dbfbf513b9663442a05d0f83ac0bad16a9e4b2e49744a592d66a67db49"
+      },
+      {
+        "file": "expanded-review.private.csv",
+        "bytes": 392345,
+        "sha256": "48dac6e98feca0920e20fd8ae97d4996b601f2131cc4bfacff81d5840df902d7"
+      },
+      {
+        "file": "verification.private.json",
+        "bytes": 6761,
+        "sha256": "edbf9a858c8ce36002693018c3df0258bd1a600ed97db93dfea84b3a278186db"
+      }
+    ],
+    "historical_snapshot_captured_at": "2027-01-01T12:35:33.552443Z",
+    "historical_source_A": "2e81f3886a3b8907dd44027e60a3c2599ad4a24d",
+    "historical_records": 39,
+    "full_original_records": 33,
+    "projected_records": 6,
+    "verified_source_file_pins": 21,
+    "old_active_reservation_references_outside_prior_cohort": 3,
+    "expanded_union_candidates": 2542,
+    "fresh_hold_identity_proven": false,
+    "scope_complete": false,
+    "conditional_case_previews": 4,
+    "approved_quantity_corrections": 0,
+    "applied_corrections": 0,
+    "source_followup_branch": "codex/inventory-2703-active-commitment-audit",
+    "source_followup_hosted_acceptance": "pending"
+  }
 }

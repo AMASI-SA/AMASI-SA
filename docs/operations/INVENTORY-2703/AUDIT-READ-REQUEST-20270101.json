@@ -11,6 +11,8 @@
   "selection": [
     "orders_created_in_window_using_original_provider_timestamp_not_display_day",
     "older_orders_open_or_unknown_as_of_T0_under_explicit_status_policy",
+    "any_owner_active_reservation_or_reserved_component_unit_even_if_order_status_is_terminal_or_outside_window",
+    "orders_with_unresolved_inventory_custody_issue_or_return_reconciliation",
     "original_movement_and_lot_closure_of_selected_orders_even_if_origin_predates_window",
     "subsequent_source_updates_until_capture_separately_from_T0_state"
   ],
@@ -20,6 +22,7 @@
     "product_variant_option_ids_quantities_units_and_mapping_revisions",
     "frozen_component_plans_units_bundle_leaves_and_actual_allocations",
     "active_reservations_and_release_cancellation_origins",
+    "fresh_exact_hold_identity_status_quantity_and_source_control_revisions_before_any_release_or_issue",
     "original_issue_ids_allocation_indices_issue_operation_ranges_and_custody_time",
     "inspected_return_origins_original_issue_links_and_cumulative_returned_quantities",
     "referenced_receipt_lot_location_and_physical_return_proofs",
