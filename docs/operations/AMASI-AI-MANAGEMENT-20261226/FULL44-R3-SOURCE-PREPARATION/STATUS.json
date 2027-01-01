@@ -1,5 +1,5 @@
 {
-  "updated_at_UTC": "2027-01-01 23:23:31 UTC",
+  "updated_at_UTC": "2027-01-01 23:43:23 UTC",
   "state": "REPOSITORY_B_CI_QUALIFIED_NATIVE_APP_AND_OWNER_APPROVAL_PENDING",
   "source_A": "40667e2800c52d010418e4563a325a6384de312c",
   "tree": "82d39982f96aac64abf440ecd44e1569af41944d",
@@ -58,7 +58,7 @@
   "production_changed": false,
   "App_guard_financial_ad_worker_actions": false,
   "attachment_tool_limitation": "Both requested attaches rejected: thread attachment identity count exceeds100; Source and PR are persisted remotely.",
-  "next": "Repository CI and exact B artifact reviews are complete. Preserve A/B/intent and do not rerun successful tests or builders. Continue GitHub-only boundary/coordination work. Native App rehearsal requires the authorized role, current original guard/jobs/scheduler and restored access; no publish before exact-version approval.",
+  "next": "Await original Salla Analytics direct terminal/SSH/CLI reference. Preserve qualified A/B and exact-version approval requirements; follow actual shared-role handoff. Continue isolated GitHub work, without browser control or treating MCP/worker SSH as original App guard.",
   "B_scope_blocker": {
     "state": "RESOLVED_ON_CURRENT_B: original286 Source scope cases passed;actual strict complete45 Git-only scope passed exit0 on7e128 before push;original B CI still pending.",
     "source_literals": 44,
@@ -279,5 +279,16 @@
     },
     "failures_errors_skips": 0,
     "no_combined_unique_total": true
+  },
+  "direct_connection_check": "DIRECT-CONNECTION-CHECK-20270101-2330.json",
+  "release_handoff": "REPOSITORY-CI-HANDOFF-DIRECT-ACCESS-20270101.ar.md",
+  "direct_access_status": {
+    "Mezan_MCP_reads_verified": true,
+    "current_live_source": "9d524ab36b4c11252746196b811f0fe5e5f05714",
+    "candidate_not_deployed": true,
+    "original_App_terminal_available": false,
+    "SSH_alias_root_App_path_present": false,
+    "original_terminal_reference_question_pending": true,
+    "Computer_Use_resumed": false
   }
 }
