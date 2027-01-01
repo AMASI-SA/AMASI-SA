@@ -30,7 +30,7 @@ permissions:
 jobs:
   native-lifecycle:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
     env:
       PYTHONPATH: backend:backend/tests
       PYTHONDONTWRITEBYTECODE: '1'

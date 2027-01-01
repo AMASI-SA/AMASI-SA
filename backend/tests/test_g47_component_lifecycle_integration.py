@@ -696,12 +696,31 @@ class ComponentRouteTests(unittest.IsolatedAsyncioTestCase):
 
     async def test_lookup_newer_nonmaterial_snapshot_preserves_acceptance(self):
         payload = self.source_payload(status="in_progress")
-        self.assertTrue((await self.webhook(payload))["synced"])
+        intake = await self.webhook(payload)
+        self.assertTrue(intake["synced"], intake)
         before = await self.db[fulfillment.COMPONENT_LIFECYCLES].find_one({})
         inventory = {name: await self.db[name].find({}).to_list(100) for name in (PLANS, UNITS, LOCATIONS)}
         payload["updated_at"] = LATER
         result = await self.refresh(payload, allow_auto_fulfillment=False)
-        self.assertTrue(result["auto_fulfillment"]["component_revalidation"]["accepted"])
+        accepted = result["auto_fulfillment"]["component_revalidation"]["accepted"]
+        diagnostic = None
+        if not accepted:
+            from order_engine.repository import MongoOrderRepository
+            current_source = await self.db.unified_orders.find_one({"order_number": payload["reference_id"]}) or {}
+            current_order = await order_service.get_order(MongoOrderRepository(self.db),
+                user_id="owner", order_number=payload["reference_id"])
+            current_plan = await self.db[PLANS].find_one({"order_id": payload["reference_id"]}) or {}
+            diagnostic = {"initial_intake": intake.get("auto_fulfillment"),
+                "initial_lifecycle": {key: before.get(key) for key in (
+                    "accepted", "retry_required", "state", "generation", "snapshot_revision",
+                    "source_fingerprint", "source_updated_at", "error_code")},
+                "revalidation": result["auto_fulfillment"]["component_revalidation"],
+                "current_watermark": current_source.get("g47_salla_snapshot"),
+                "current_fingerprint": fulfillment.component_order_fingerprint(current_order),
+                "current_provider_version": fulfillment.component_provider_version(
+                    (current_source.get("raw_by_source") or {}).get("salla_direct") or {}, created_event=True),
+                "plan": {key: current_plan.get(key) for key in ("state", "source_version", "reconciliation_required")}}
+        self.assertTrue(accepted, diagnostic)
         current = await self.db[fulfillment.COMPONENT_LIFECYCLES].find_one({})
         self.assertEqual(current["source_updated_at"], fulfillment.component_source_time(LATER))
         self.assertEqual(current["generation"], before["generation"])
