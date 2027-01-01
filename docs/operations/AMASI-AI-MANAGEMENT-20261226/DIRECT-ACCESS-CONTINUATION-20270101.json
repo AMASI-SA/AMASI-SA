@@ -1,0 +1,15 @@
+{
+  "verified": true,
+  "status": "ACTIVE",
+  "rrule": "RRULE:FREQ=HOURLY;INTERVAL=1",
+  "target_thread_id": "01a2b2b2-703e-7933-827d-627d614c18df",
+  "prompt_sha256": "ffd22a32b92ed9d6de8d8c7d172d470c1714ea88c5cc2cef7ed689e3ee030742",
+  "config_sha256": "982b9aba2275364caaf39b48bc106632436da40d8fc6436ff863105ed176049b",
+  "device_only": true,
+  "requires_device_and_Codex_running": true,
+  "desktop_control_enabled": false,
+  "direct_read_and_GitHub_continuation": true,
+  "checkpoint": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8293843191",
+  "original_native_terminal_reference_question_pending": true,
+  "handoff": "REPOSITORY-CI-HANDOFF-DIRECT-ACCESS-20270101.ar.md"
+}
