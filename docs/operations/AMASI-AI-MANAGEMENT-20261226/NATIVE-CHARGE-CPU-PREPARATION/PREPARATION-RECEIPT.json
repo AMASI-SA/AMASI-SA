@@ -1,0 +1,39 @@
+{
+  "state": "REVIEWABLE_PREPARATION_ONLY",
+  "patch": {
+    "bytes": 10043,
+    "sha256": "88752d3b12f9422ceef39a01eae01a23722339d05ccbd248e6fb8d44ad14feba",
+    "git_blob": "533785c1f464e012ea059a42eff12616db2148c5"
+  },
+  "report_sha256": "af403e28583f30747138a5532ce1cce2f121f11d1e1a8c6914b3f146b52faeec",
+  "manifest": {
+    "files": 53,
+    "bytes_physically_read": 416418,
+    "sha256": "985639542a9f71bf31f57f877579a36da7c5547dc2bc22421440dbc59684dce9"
+  },
+  "synthetic_only": {
+    "python": "Windows 3.13.15",
+    "baseline_new_regression": {
+      "tests": 1,
+      "failures": 1,
+      "errors": 0,
+      "skipped": 0,
+      "expected_failure": true
+    },
+    "patched": {
+      "tests": 8,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0
+    },
+    "rows": 17,
+    "canonical_encodings_before": 34,
+    "canonical_encodings_after": 17
+  },
+  "max_cpu_seconds_unchanged": 1.5,
+  "raw_M_final_source_bound": false,
+  "live_root_cause_proven": false,
+  "live_fix_proven": false,
+  "new_source_ci_pr_candidate": false,
+  "independent_review": "pending"
+}
