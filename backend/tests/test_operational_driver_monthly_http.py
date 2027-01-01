@@ -11,6 +11,18 @@ from .test_operational_balance_workspace import BASE, grant, resource, run
 MONTHS = BASE + "/courier-months/driver"
 
 
+@pytest.fixture(autouse=True)
+def monthly_http_clock(monkeypatch):
+    """Own the synthetic business clock; leave global product clocks intact."""
+    import operational_balance_workspace as workspace
+    import operational_driver_monthly_routes as routes
+
+    clock = {"now": "2026-12-20T12:00:00+00:00"}
+    monkeypatch.setattr(routes, "now", lambda: clock["now"])
+    monkeypatch.setattr(workspace, "now", lambda: clock["now"])
+    return clock
+
+
 async def setup(db):
     await db.store_drivers.insert_one({"user_id": "owner", "id": "driver", "name": "موصل تجريبي", "status": "active"})
     state = await db[STATES].find_one({"_id": "owner"})
@@ -279,4 +291,94 @@ def test_archived_and_arbitrary_cross_month_statements_and_pdf_share_frozen_hist
         assert printed.status_code == 200 and printed.content.startswith(b"%PDF-")
         assert captured[-1]["opening_balance"] == "1000.00" and captured[-1]["closing_balance"] == "1100.00"
         assert [row["amount"] for row in captured[-1]["items"] if row["id"] == "nov-fee"] == ["200.00"]
+    run(scenario)
+
+
+@pytest.mark.parametrize("stamp,current,future", [
+    ("2026-11-30T20:59:59+00:00", "2026-11", "2026-12"),
+    ("2026-11-30T21:00:00+00:00", "2026-12", "2027-01"),
+    ("2026-12-31T20:59:59+00:00", "2026-12", "2027-01"),
+    ("2026-12-31T21:00:00+00:00", "2027-01", "2027-02"),
+])
+def test_public_month_admission_uses_riyadh_month_and_year_boundary(
+        stamp, current, future, monthly_http_clock):
+    async def scenario(db, client):
+        await setup(db)
+        monthly_http_clock["now"] = stamp
+        await db[STATES].update_one({"_id": "owner"}, {"$set": {"engine.as_of": stamp}})
+        before = await db[STATES].find_one({"_id": "owner"})
+
+        response = await client.get(MONTHS)
+        assert response.status_code == 200, response.text
+        assert response.json()["month"] == current
+        denied = await client.get(MONTHS, params={"month": future})
+        assert denied.status_code == 422, denied.text
+        assert denied.json()["detail"]["code"] == "operational_driver_month_unavailable"
+
+        assert await db[STATES].find_one({"_id": "owner"}) == before
+        assert await db[ARCHIVES].count_documents({}) == 0
+        assert await db.general_ledger.count_documents({}) == 0
+    run(scenario)
+
+
+@pytest.mark.parametrize("stamp,effective,december_closing", [
+    ("2026-12-31T20:59:59+00:00", "2026-12", "1060.00"),
+    ("2026-12-31T21:00:00+00:00", "2027-01", "1010.00"),
+])
+def test_late_correction_crosses_riyadh_year_boundary_without_rewriting_history(
+        stamp, effective, december_closing, monthly_http_clock):
+    async def scenario(db, client):
+        await setup(db)
+        november = await monthly(client, "2026-11")
+        closed = await client.post(MONTHS + "/2026-11/close", json=close_payload(november))
+        assert closed.status_code == 200, closed.text
+        frozen = await monthly(client, "2026-11")
+        archive_before = await db[ARCHIVES].find_one({})
+        pages_before = await db[PAGES].find({}).sort("_id", 1).to_list(length=None)
+        monthly_http_clock["now"] = stamp
+        await db[STATES].update_one({"_id": "owner"}, {"$set": {
+            "engine.obligations.nov-fee.confirmed": "250.00", "engine.as_of": stamp},
+            "$inc": {"revision": 1}})
+        before = await db[STATES].find_one({"_id": "owner"})
+
+        december = await monthly(client, "2026-12")
+        assert december["opening"]["net"] == "1100.00"
+        assert december["closing"]["net"] == december_closing
+        current = await monthly(client, effective)
+        assert current["closing"]["net"] == "1060.00"
+        page = await entries(client, current)
+        assert page.status_code == 200, page.text
+        adjustments = [row for row in page.json()["items"] if row["reason"] == "late_period_adjustment"]
+        assert len(adjustments) == 1
+        assert adjustments[0]["amount"] == "50.00"
+        assert adjustments[0]["source_entry_id"] == "nov-fee"
+        assert adjustments[0]["source_month"] == "2026-11"
+        assert adjustments[0]["effective_month"] == effective
+        assert adjustments[0]["business_date"] == ("2026-12-31" if effective == "2026-12" else "2027-01-01")
+
+        statement = await client.get(BASE + "/statements/store_driver/driver", params={
+            "date_from": "2026-12-01", "date_to": "2026-12-31"})
+        assert statement.status_code == 200, statement.text
+        assert statement.json()["opening_balance"] == "1100.00"
+        assert statement.json()["closing_balance"] == december_closing
+        if effective == "2027-01":
+            assert current["opening"]["net"] == "1010.00"
+            assert current["can_rollover"] is True
+            assert current["rollover_months"] == ["2026-12"]
+            assert december["can_rollover"] is False
+            january_statement = await client.get(BASE + "/statements/store_driver/driver", params={
+                "date_from": "2027-01-01", "date_to": "2027-01-31"})
+            assert january_statement.status_code == 200, january_statement.text
+            assert january_statement.json()["opening_balance"] == "1010.00"
+            assert january_statement.json()["closing_balance"] == "1060.00"
+
+        still_frozen = await monthly(client, "2026-11")
+        assert still_frozen["snapshot_id"] == frozen["snapshot_id"]
+        assert still_frozen["closing"] == frozen["closing"]
+        assert await db[STATES].find_one({"_id": "owner"}) == before
+        assert await db[ARCHIVES].find_one({}) == archive_before
+        assert await db[PAGES].find({}).sort("_id", 1).to_list(length=None) == pages_before
+        assert await db[ARCHIVES].count_documents({}) == 1
+        assert await db.general_ledger.count_documents({}) == 0
+        assert await db.store_delivery_settlements.count_documents({}) == 0
     run(scenario)

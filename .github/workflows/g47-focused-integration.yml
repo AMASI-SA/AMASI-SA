@@ -30,6 +30,7 @@ jobs:
     timeout-minutes: 25
     env:
       MZ2_TEST_MONGO_URI: mongodb://127.0.0.1:27018/?replicaSet=g47test
+      OPERATIONAL_TEST_MONGO_URI: mongodb://127.0.0.1:27018/?replicaSet=g47test
       MZ2_TEST_STANDALONE_URI: mongodb://127.0.0.1:27019/?directConnection=true
       PYTHONDONTWRITEBYTECODE: "1"
     defaults:
@@ -135,8 +136,11 @@ jobs:
           test -f tests/test_g47_supplier_payment_integration.py
           python -m pytest --noconftest -p no:cacheprovider -q --tb=short \
             tests/test_g47*.py tests/test_stock_component_consumption.py \
+            tests/test_mz2_atomic_recovery.py \
             tests/test_bundle_catalog_v2.py tests/test_bundle_fulfillment_v2.py tests/test_sold_bundles_v2.py \
             tests/test_bundle_slot_choices.py \
+            tests/test_paid_bundle_files.py tests/test_bundle_estimate_choices.py tests/test_stock_order_files.py tests/test_opening_stock_policy_compat.py \
+            tests/test_customer_return_restock.py tests/test_inventory_pilot_handoff.py tests/test_pilot13_restock_coverage.py \
             tests/test_product_bundle_policy.py tests/test_bundle_composition_lifecycle.py \
             tests/test_bundle_composition_acceptance.py \
             --junitxml="$RUNNER_TEMP/g47-backend.xml"
@@ -219,10 +223,36 @@ jobs:
           expected = {path.stem for path in Path("tests").glob("test_g47*.py")} | {"test_stock_component_consumption"}
           expected |= {"test_bundle_catalog_v2", "test_bundle_fulfillment_v2", "test_sold_bundles_v2"}
           expected |= {"test_bundle_slot_choices"}
+          expected |= {"test_paid_bundle_files", "test_bundle_estimate_choices", "test_stock_order_files", "test_opening_stock_policy_compat"}
+          expected |= {"test_customer_return_restock", "test_inventory_pilot_handoff", "test_pilot13_restock_coverage"}
           expected |= {"test_product_bundle_policy", "test_bundle_composition_lifecycle"}
           expected |= {"test_bundle_composition_acceptance"}
+          expected |= {"test_mz2_atomic_recovery"}
           observed = {part for row in cases for part in row.attrib.get("classname", "").split(".")}
           assert expected <= observed, f"Suites without executed cases: {sorted(expected - observed)}"
+          recovery_names = {
+              "test_aborted_transient_commit_retries_one_native_sale",
+              "test_unknown_commit_result_is_not_blindly_replayed",
+              "test_ambiguous_commit_labels_preserve_unknown_result_boundary",
+              "test_nontransient_commit_failure_aborts_without_retry",
+              "test_transient_commit_retry_rechecks_owner_write_pause",
+              "test_transient_commit_retry_has_finite_attempt_budget",
+              "test_expired_retry_admission_does_not_start_another_transaction",
+              "test_unlabelled_commit_conflict_does_not_authorize_retry",
+              "test_cancelled_commit_is_not_replayed",
+          }
+          for name in recovery_names:
+              selected = [row for row in cases
+                          if row.attrib.get("name") == name
+                          and "test_mz2_atomic_recovery" in row.attrib.get("classname", "").split(".")
+                          and row.attrib.get("classname", "").split(".")[-1] == "AtomicRecoveryTests"]
+              assert len(selected) == 1, f"Native financial recovery case missing or duplicated: {name}"
+          canary_name = "test_aborted_transient_commit_retries_paid_bundle_stock_once"
+          canary = [row for row in cases
+                    if row.attrib.get("name") == canary_name
+                    and "test_paid_bundle_files" in row.attrib.get("classname", "").split(".")
+                    and row.attrib.get("classname", "").split(".")[-1] == "PaidBundle"]
+          assert len(canary) == 1, "PaidBundle aborted-commit stock canary missing or duplicated"
           print(f"G47: {len(cases)} executed test cases, zero skips/failures/errors")
           PY
       - name: Retain G47 backend test evidence
