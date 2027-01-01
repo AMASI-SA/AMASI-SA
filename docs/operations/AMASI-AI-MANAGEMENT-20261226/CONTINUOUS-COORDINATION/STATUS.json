@@ -1,6 +1,6 @@
 {
-  "state": "CURRENT_A19_INTENT_ONLY_B_PUSHED_NEW_CI_RUNNING_NATIVE_REHEARSAL_PENDING",
-  "checkpoint_record": "CHECKPOINT-85.json",
+  "state": "CURRENT_A19_B_CI_RUNNING_FULL40_DATA_BRIDGE_REVIEWED_FINANCE_USAGE_GUIDE_PUBLISHED",
+  "checkpoint_record": "CHECKPOINT-86.json",
   "financial_Source": "12a27ff828a1a18f807b3543d8f7135409ae1182",
   "Draft_PR": 2660,
   "Source_CI": "30_ORIGINAL_WORKFLOW_SUCCESS_QUALIFIED",
@@ -9,8 +9,8 @@
   "intent_B": null,
   "publication_authority": false,
   "production_changed": false,
-  "next_safe_action": "Close first exact A19 B CI from originals, including actually executed reviewed-intent Host jobs; run the original governed clean-clone rehearsal in an owned isolated Code clone after fresh original inactive guard. Keep /app source/lease unchanged. Require exact owner publication approval and current operational controls before any Production merge/publish. Continue the data-only next Full40 bridge; actual final Main/C03 and live fee completeness remain unproved.",
-  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-85.json",
+  "next_safe_action": "Continue first original A19 B CI and concrete native rehearsal preparation without /app source or lease. Use the published dynamic finance tool guide. Keep final Main/C03, financial completeness and exact publication approval unproved.",
+  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-86.json",
   "followups_run": 52634608959,
   "financial_source_CI_started": true,
   "financial_Draft_PR": 2664,
@@ -558,5 +558,34 @@
     "financial_rows_aliases_and_amounts_not_committed": true,
     "private_qualified_readback_SHA256": "45b160fa19b847945360ca4d8f0f0fe959e2940b726d34c709ddefb2bd2c7ea0",
     "native_admin_configuration_or_DB_reader_executed": false
+  },
+  "next40_component_WIP": {
+    "state": "ROOT_REVIEWED_HYPOTHETICAL_MODEL_ONLY_NOT_FINAL_MAIN_SOURCE_OR_C03",
+    "records": 7828,
+    "root": "6934ecb176685a52a611581b73fdd9179af61b22",
+    "backend": "f8acb96d370c3e8272c97084941e708d782a574b",
+    "frontend": "6d6142c1d3aac8499b1822cc12c765ce28060081",
+    "modified": 33,
+    "added": 7,
+    "all7788_other_current_B_records_exact": true,
+    "base_B": "a19fe68b564dc4725951ddbe696b5b4968e0bb0b",
+    "all40_preimages_by_exact_immutable_records": true,
+    "all40_selected_raw_bodies_and_modes_OIDs_exact": true,
+    "all174_files_Root_physically_verified": true,
+    "Root195_SHA256": "91a1ea8eb210474916cf9b9e9a9a74d3b6c76258a0096b4ced37ea5d3158013f",
+    "report_SHA256": "1c853cd54f4db8c44032eb9a93c9112412a1cf63b387eb5c9f04e2ffa9c1b72d",
+    "monthly_and_B_intent_preserved": true,
+    "frozen_patch_bytes": 340525,
+    "frozen_patch_SHA256": "53d19cf60b65cc9bacc6b2d29b5ac917a3ebc84fec6c3c5d4fe17c19d022f349",
+    "actual_final_Main": null,
+    "C03": null,
+    "Source_or_CI_acceptance": false,
+    "next_action": "Rebind to actual financial Main after approved release; no runtime/test acceptance or B intent retagging."
+  },
+  "finance_usage_guide": {
+    "path": "LIVE-FINANCIAL-ACCESS-20270101/CHATGPT-READ-GUIDE.ar.md",
+    "SHA256": "bb0cb9483998b5cdfa880e85bafbf57e916c2cb50c608abd847b9fa958f2a8c2",
+    "no_live_amounts_aliases_or_job_keys": true,
+    "dynamic_expected_revision_and_complete_pagination": true
   }
 }
