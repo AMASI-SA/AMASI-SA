@@ -664,7 +664,7 @@ async def collect_loaded_page(page, profile: dict, network: NetworkEvidence, *, 
 
 
 async def navigate_public_page(page, url: str):
-    """At most two idempotent navigation attempts, within the outer worker deadline."""
+    """At most two attempts; never retry 429 or shorten a merchant retry directive."""
     for attempt in range(2):
         try:
             response = await page.goto(url, wait_until="domcontentloaded", timeout=45000)
@@ -675,12 +675,15 @@ async def navigate_public_page(page, url: str):
                 raise
             await page.wait_for_timeout(1000)
             continue
-        if response and response.status in {429, 500, 502, 503, 504} and attempt == 0:
+        if response and response.status in {500, 502, 503, 504} and attempt == 0:
             headers = await response.all_headers()
-            try:
-                delay = min(max(float(headers.get("retry-after", "2")), 1), 10)
-            except ValueError:
-                delay = 2
+            directive = headers.get("retry-after", "2").strip(" \t")
+            # Decline the retry if its requested wait cannot fit the existing
+            # ten-second bound. HTTP dates and malformed values also return
+            # the original failure; they must not become an early retry.
+            if not re.fullmatch(r"[0-9]{1,10}", directive) or int(directive) > 10:
+                return response, attempt + 1
+            delay = max(int(directive), 1)
             await page.wait_for_timeout(delay * 1000)
             continue
         return response, attempt + 1
