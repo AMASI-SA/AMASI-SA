@@ -7,6 +7,46 @@ only this recovery record; source stays on the separate linear branch and
 Draft [#2711](https://github.com/AMASI-SA/AMASI-SA/pull/2711). Do not deploy this
 evidence branch or merge status changes after freezing source A.
 
+### 2027-01-01 19:04 UTC — source ready; shared access blocked
+
+Fresh remote read confirms source3e and Production J6c357 unchanged. Original
+PR2711 checks remain61pass+6conditional skips,67total, no failed/pending checks.
+An independent read-only overlap review and Root's own Git comparison find no
+shared paths between the nine Observatory2708 runtime/test paths at
+db118490d0382b81b72df69482009405dec9f1bb and Marketplace's131-path net diff.
+The four shared integration files are unchanged by that Observatory source.
+Marketplace3e still contains the prior J versions of the six existing
+Observatory files and lacks its three additions: it does not incorporate2708.
+After Production M settles, port only J6c357..3e onto M; preserve all M files
+and use a fresh source/intent and verification. Never replace M with3e's tree.
+
+Observatory acknowledged its assigned shared turn in
+[2563/8288461025](https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8288461025).
+Its limited original-reading assistance request is
+[2563/8288503715](https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8288503715).
+Root attempted only to observe the already returned Chrome Code window:
+Computer Use list_windows succeeded; get_window_state failed with
+"could not capture accessibility state for browser window5639006". A fresh
+window selection and one screenshot-only recovery attempt failed identically.
+No UI input, remote command, freshfetch in/app, source edit, rehearsal, B,
+lease, merge or publication followed. The financial and Observatory owners
+were notified. Their turn remains allocated, not abandoned.
+
+The current tool catalogue has no Browser Use capability. The official plugin
+directory search offered no confirmed equivalent for this local authenticated
+session. Existing TinyFish includes a named Mezan deployment session, but has
+no recorded Emergent sign-in; it was not run or connected without user input.
+The owner was asked only how access can be restored; merge/publish and the
+green Deployment finished wording approvals remain valid and are not being
+requested again. No manual workaround or release-gate weakening is permitted.
+
+Next safe action: restore an authorized browser connection or receive original
+operator evidence for the Observatory's requested read-only checks. Complete
+the Observatory's coordinated turn, then receive an explicit Marketplace
+handoff and requalify against actual current origin. No source A/B adoption
+or live channel/financial/advertising operation at this checkpoint.
+Production source/runtime changed by this task: **no**.
+
 Current source: `3e5528c987e025b4bd63748f2593b1a8b7d3ec8a`, based on reviewed J
 `6c357499c0e99d16861597bceba9cadc4fc84f08`. History J..HEAD for the intent is
 empty, intent/control/lockfile bytes remain inherited, and independent review
