@@ -1,5 +1,5 @@
 {
-  "state": "CURRENT_FINANCIAL_CD5_PR2704_FIRST_CI_QOYOD_ROLE_REMAINS_UNTIL_NAMED_RETURN",
+  "state": "CURRENT_CD5_FIRST_CI_AND_LIVE_BASELINE_CAPACITY_TRACE_NEXT40_PREPARED_NOT_RUN",
   "checkpoint_record": "CHECKPOINT-43.json",
   "historical_financial_source": "e738f0fed439050f85750f76e559ddfb2b699ee1",
   "historical_source_base": "b9bfa7fe59b3aef714523aa34c76eb2811aac19a",
@@ -35,10 +35,10 @@
     "source": "f166a1adb13d8ae2c99cf3ce4be5342a8fe95266",
     "no_release_authority": true
   },
-  "next_safe_action": "Collect only first currentcd5 original runs/logs/artifacts/XML and newcandidate; assess errors/skips/warnings without reruns or olde28 transfer. Review source-bound evidence before intent-onlyB. Root may prepare Source/GitHubCI independently, but no App/native shared rehearsal/lease/publish during Qoyod role. Require explicit verified return plus fresh original operational gates before shared actions. Update release ordering for reviewed2702 without automatic allocation. Current financial publication requires its own exact-version approval after a concrete reviewed A/B and package proof.",
+  "next_safe_action": "Complete only first currentCD5 CI originals, qualify candidate independent scope/producer review and retain skips/warnings. Resolve the newly observed baseline financial capacity path against this exact Source before Root acceptance or B freeze. Caller165 is prepared and independently reviewed but not run; no Root166 or B exists. Preserve Full40 WIP data-only preparation and QA gaps. Recover existing Code through authorized UI; obtain fresh original operational controls before shared work and exact-version human approval before any publication. No repeated completed publish/verify or business write.",
   "production_changed": false,
   "pinned_J6_static_input_acceptance": "FINANCIAL-RECONCILIATION/J6-INPUT-ACCEPTANCE-01.json",
-  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-80.json",
+  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-81.json",
   "current_financial_Source": {
     "source_A": "12a27ff828a1a18f807b3543d8f7135409ae1182",
     "source_tree": "677f6afc4d9292456e4abcb1b2da17b6bdc57233",
@@ -875,7 +875,7 @@
     "no_rerun_or_global_unique_total": true
   },
   "current_financial_source": {
-    "state": "CURRENT_CD5_SOURCE_FROZEN_FIRST_ORIGINAL_CI_PENDING",
+    "state": "CURRENT_CD5_FIRST_CI_23_SUCCESS_2_RUNNING_CANDIDATE_DATA_VERIFIED_CAPACITY_TRACE_PENDING",
     "Source_A": "cd5cb39fb7ef25b6cfe72fed6d52d39358f1389d",
     "sole_parent": "0e42e04bd29ebad2734d4fc8abedffa865045391",
     "tree": "cd68e7f7aadbbb3ab5088c035ed7561160d40a0e",
@@ -900,7 +900,60 @@
     "peer_location_addendum_SHA256": "cba236c8a38a8508e2eb4d5a4282e4273a58b87c34491d0ea919f58bdafe4676",
     "independent_review_scope": "Caller static text and actual raw commit/7821Gitrecords/body21/parent/intent history; not Source execution or runtime acceptance",
     "old_e28_Source_and_all_originals_retained_as_history_only": true,
-    "no_old_PASS_artifact_native_or_approval_transfer": true
+    "no_old_PASS_artifact_native_or_approval_transfer": true,
+    "current_candidate_data": {
+      "artifact": 18401820749,
+      "producer_run": 53139202153,
+      "producer_job": 164552862479,
+      "JSON_SHA256": "9870b1285470e283cbef1d6558d9ba8671f90678ed4d8959115c5c18e0d60491",
+      "original_ZIP_SHA256": "bcedd2fd90373098553bf8010935fc2eda3e200c948e5d645972f5a2430bc3e5",
+      "Git_blob": "4b257611e6459d0ba91d9ce754a8e4264e4d9223",
+      "release_id": "rg5-31f9544428d1a95e633433b7384843d4bd8876a8a3e476367abd84ec04d6da9e",
+      "physical_rows": {
+        "backend_runtime_source": 1803,
+        "frontend_source": 1516,
+        "release_control_source": 375
+      },
+      "physical_unique_bodies": 3683,
+      "Root_data_body_and_internal_binding_accepted": true,
+      "independent_scope_producer_review_pending": true,
+      "Source_CI_acceptance": false,
+      "generated_Host_Cloud_or_runtime_proof": false
+    },
+    "CI_first_snapshot": {
+      "Source_A": "cd5cb39fb7ef25b6cfe72fed6d52d39358f1389d",
+      "base": "0e42e04bd29ebad2734d4fc8abedffa865045391",
+      "tree": "cd68e7f7aadbbb3ab5088c035ed7561160d40a0e",
+      "PR": 2704,
+      "cycle": 5,
+      "observed_utc": "2027-01-01T12:53:13.816348+00:00",
+      "runs": 25,
+      "run_status": {
+        "success": 23,
+        "in_progress": 2
+      },
+      "jobs": 55,
+      "job_status": {
+        "success": 47,
+        "in_progress": 2,
+        "skipped": 6
+      },
+      "checks": 56,
+      "check_status": {
+        "skipped": 6,
+        "success": 48,
+        "in_progress": 2
+      },
+      "completed_log_requests": 44,
+      "artifacts": 17,
+      "alerts": [],
+      "all_runs_completed": false,
+      "PR_base_matches_J": true,
+      "merge_preview": "42fbf88d7769637b998c53e21d1fe11047b46960",
+      "merge_preview_tree_and_parents_match_frozen_tuple": true,
+      "Source_or_CI_action": false,
+      "prior_outcomes_transferred": false
+    }
   },
   "first_integrated_CI": {
     "collector_reported_workflows": 25,
@@ -1485,10 +1538,14 @@
     "return_required": "Explicit return to financial coordinator after exact separately authorized publication, required newer UI success proof, original verify3/current exact identity/hashes and matching lease closure/status inactive, and end of shared source/publication work. If held or failed, preserve evidence and return explicit state without clearing foreign locks or retrying unknown jobs.",
     "assignment": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8259302986",
     "acknowledgement": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8259340918",
-    "no_verified_return_received_by_Root": true
+    "no_verified_return_received_by_Root": true,
+    "owner_Ops_reports_completed2701_publish_verify3_and_inactive": true,
+    "owner_newer_cross_chat_coordination_restricted": true,
+    "Root_no_further_coordination_message_sent_this_phase": true,
+    "no_fresh_App_guard_or_jobs_or_cycle_yet": true
   },
   "current_financial_requalification": {
-    "state": "CURRENT_CD5_SOURCE_FROZEN_FIRST_ORIGINAL_CI_PENDING",
+    "state": "CURRENT_CD5_FIRST_CI_23_SUCCESS_2_RUNNING_CANDIDATE_DATA_VERIFIED_CAPACITY_TRACE_PENDING",
     "Source_A": "cd5cb39fb7ef25b6cfe72fed6d52d39358f1389d",
     "sole_parent": "0e42e04bd29ebad2734d4fc8abedffa865045391",
     "tree": "cd68e7f7aadbbb3ab5088c035ed7561160d40a0e",
@@ -1513,7 +1570,60 @@
     "peer_location_addendum_SHA256": "cba236c8a38a8508e2eb4d5a4282e4273a58b87c34491d0ea919f58bdafe4676",
     "independent_review_scope": "Caller static text and actual raw commit/7821Gitrecords/body21/parent/intent history; not Source execution or runtime acceptance",
     "old_e28_Source_and_all_originals_retained_as_history_only": true,
-    "no_old_PASS_artifact_native_or_approval_transfer": true
+    "no_old_PASS_artifact_native_or_approval_transfer": true,
+    "current_candidate_data": {
+      "artifact": 18401820749,
+      "producer_run": 53139202153,
+      "producer_job": 164552862479,
+      "JSON_SHA256": "9870b1285470e283cbef1d6558d9ba8671f90678ed4d8959115c5c18e0d60491",
+      "original_ZIP_SHA256": "bcedd2fd90373098553bf8010935fc2eda3e200c948e5d645972f5a2430bc3e5",
+      "Git_blob": "4b257611e6459d0ba91d9ce754a8e4264e4d9223",
+      "release_id": "rg5-31f9544428d1a95e633433b7384843d4bd8876a8a3e476367abd84ec04d6da9e",
+      "physical_rows": {
+        "backend_runtime_source": 1803,
+        "frontend_source": 1516,
+        "release_control_source": 375
+      },
+      "physical_unique_bodies": 3683,
+      "Root_data_body_and_internal_binding_accepted": true,
+      "independent_scope_producer_review_pending": true,
+      "Source_CI_acceptance": false,
+      "generated_Host_Cloud_or_runtime_proof": false
+    },
+    "CI_first_snapshot": {
+      "Source_A": "cd5cb39fb7ef25b6cfe72fed6d52d39358f1389d",
+      "base": "0e42e04bd29ebad2734d4fc8abedffa865045391",
+      "tree": "cd68e7f7aadbbb3ab5088c035ed7561160d40a0e",
+      "PR": 2704,
+      "cycle": 5,
+      "observed_utc": "2027-01-01T12:53:13.816348+00:00",
+      "runs": 25,
+      "run_status": {
+        "success": 23,
+        "in_progress": 2
+      },
+      "jobs": 55,
+      "job_status": {
+        "success": 47,
+        "in_progress": 2,
+        "skipped": 6
+      },
+      "checks": 56,
+      "check_status": {
+        "skipped": 6,
+        "success": 48,
+        "in_progress": 2
+      },
+      "completed_log_requests": 44,
+      "artifacts": 17,
+      "alerts": [],
+      "all_runs_completed": false,
+      "PR_base_matches_J": true,
+      "merge_preview": "42fbf88d7769637b998c53e21d1fe11047b46960",
+      "merge_preview_tree_and_parents_match_frozen_tuple": true,
+      "Source_or_CI_action": false,
+      "prior_outcomes_transferred": false
+    }
   },
   "next40_actual_M_data": {
     "state": "WIP_NOT_RUN_NOT_FINAL_SOURCE_OR_MAIN",
@@ -1599,6 +1709,10 @@
     "fresh_2702_original_CI_and_review_not_accepted_by_Root": true,
     "2702_release_role_not_assigned": true,
     "no_automatic_next_handoff_or_lease": true,
-    "current_workers_monitors_and_unknown_holds_preserved": true
+    "current_workers_monitors_and_unknown_holds_preserved": true,
+    "observatory_latest_reference": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8281231125",
+    "observatory_owner_reports_first10_workflows_success": true,
+    "observatory_originals_not_accepted_by_Root": true,
+    "observatory_new_role_or_ACK": false
   }
 }

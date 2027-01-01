@@ -1,6 +1,6 @@
 {
   "task_id": "AMASI-AI-MANAGEMENT-20261226",
-  "status": "CURRENT_FINANCIAL_CD5_PR2704_FIRST_CI_QOYOD_ROLE_REMAINS_UNTIL_NAMED_RETURN",
+  "status": "CURRENT_CD5_FIRST_CI_AND_LIVE_BASELINE_CAPACITY_TRACE_NEXT40_PREPARED_NOT_RUN",
   "branch": "codex/mezan-ads-readonly-20261226",
   "base_commit": "b373a008ac806660499c47238d0db0b615325836",
   "latest_production_base_merged": "465bbdf65f34fec318e53338edc4eeaac5a3c1e9",
@@ -100,7 +100,7 @@
       ]
     },
     "release": {
-      "state": "CURRENT_FINANCIAL_CD5_PR2704_FIRST_CI_QOYOD_ROLE_REMAINS_UNTIL_NAMED_RETURN",
+      "state": "CURRENT_CD5_FIRST_CI_AND_LIVE_BASELINE_CAPACITY_TRACE_NEXT40_PREPARED_NOT_RUN",
       "open": [
         "Financial2660 original first CI running; priority G47 success reported, full original acceptance pending. Shared production window awaits official2657 inactive then2659/Qoyod handoff; no new financial publication authorization.",
         "Future separate R2/R4/R6 recipe02 held for explicit R6 optimize refusal; all six functional candidates remain frozen. Source/SDK/native NOT_RUN for that future subject.",
@@ -143,7 +143,7 @@
     "Current2662 publishing under paid-ready-2662; wait original explicitSucceeded/verify3/inactive and Nabil native assignment/Qoyod handoff before Root Host window.",
     "23 inventory values remain financially_pending and actual budget/financial completeness unproved. Preserve R246 and independent Meta fixes; no estimate-to-cost promotion or ad/worker activation."
   ],
-  "next_safe_action": "Collect only first currentcd5 original runs/logs/artifacts/XML and newcandidate; assess errors/skips/warnings without reruns or olde28 transfer. Review source-bound evidence before intent-onlyB. Root may prepare Source/GitHubCI independently, but no App/native shared rehearsal/lease/publish during Qoyod role. Require explicit verified return plus fresh original operational gates before shared actions. Update release ordering for reviewed2702 without automatic allocation. Current financial publication requires its own exact-version approval after a concrete reviewed A/B and package proof.",
+  "next_safe_action": "Complete only first currentCD5 CI originals, qualify candidate independent scope/producer review and retain skips/warnings. Resolve the newly observed baseline financial capacity path against this exact Source before Root acceptance or B freeze. Caller165 is prepared and independently reviewed but not run; no Root166 or B exists. Preserve Full40 WIP data-only preparation and QA gaps. Recover existing Code through authorized UI; obtain fresh original operational controls before shared work and exact-version human approval before any publication. No repeated completed publish/verify or business write.",
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2607",
   "continuation_issue": "https://github.com/AMASI-SA/AMASI-SA/issues/2563",
   "last_remote_checkpoint": "98d7bfc2f300619d0a0b743f4ac3f769f0694ae5",
@@ -306,7 +306,7 @@
     "v5_release_readiness": "BLOCKED WIP lineage contains inherited intent merge; final source A requires a clean reviewed lineage from current production with task delta excluding inherited intent",
     "dashboard_runtime_gate": "FAILURE historical JSON metadata mismatch; baseline under independent verification; no golden update or gate waiver"
   },
-  "current_checkpoint": "CURRENT_FINANCIAL_CD5_PR2704_FIRST_CI_QOYOD_ROLE_REMAINS_UNTIL_NAMED_RETURN",
+  "current_checkpoint": "CURRENT_CD5_FIRST_CI_AND_LIVE_BASELINE_CAPACITY_TRACE_NEXT40_PREPARED_NOT_RUN",
   "production_git_update_observed": {
     "head": "9263e6b7e0badb1a23b01f172b1c6a97732de2c8",
     "preserve_changes": [
@@ -9812,13 +9812,13 @@
     "independent_actual_peer_sha256": "e5f1f668b234df63dc1a51c0ac58fe6938c0cde99ab20f34fe35e09be3040ff7",
     "actual_acceptance": "CURRENT-B3B593-RELEASE/MAIN-STAGING/COLD-RELOCATION-INPUTS/RELOCATION-ACTUAL-ACCEPTANCE-01.json"
   },
-  "state": "CURRENT_FINANCIAL_CD5_PR2704_FIRST_CI_QOYOD_ROLE_REMAINS_UNTIL_NAMED_RETURN",
+  "state": "CURRENT_CD5_FIRST_CI_AND_LIVE_BASELINE_CAPACITY_TRACE_NEXT40_PREPARED_NOT_RUN",
   "current_production_baseline": {
     "GitHub_Main": "0e42e04bd29ebad2734d4fc8abedffa865045391",
     "live_current_status_not_reverified_by_Root": true
   },
   "current_financial_source": {
-    "state": "CURRENT_CD5_SOURCE_FROZEN_FIRST_ORIGINAL_CI_PENDING",
+    "state": "CURRENT_CD5_FIRST_CI_23_SUCCESS_2_RUNNING_CANDIDATE_DATA_VERIFIED_CAPACITY_TRACE_PENDING",
     "Source_A": "cd5cb39fb7ef25b6cfe72fed6d52d39358f1389d",
     "sole_parent": "0e42e04bd29ebad2734d4fc8abedffa865045391",
     "tree": "cd68e7f7aadbbb3ab5088c035ed7561160d40a0e",
@@ -9843,9 +9843,62 @@
     "peer_location_addendum_SHA256": "cba236c8a38a8508e2eb4d5a4282e4273a58b87c34491d0ea919f58bdafe4676",
     "independent_review_scope": "Caller static text and actual raw commit/7821Gitrecords/body21/parent/intent history; not Source execution or runtime acceptance",
     "old_e28_Source_and_all_originals_retained_as_history_only": true,
-    "no_old_PASS_artifact_native_or_approval_transfer": true
+    "no_old_PASS_artifact_native_or_approval_transfer": true,
+    "current_candidate_data": {
+      "artifact": 18401820749,
+      "producer_run": 53139202153,
+      "producer_job": 164552862479,
+      "JSON_SHA256": "9870b1285470e283cbef1d6558d9ba8671f90678ed4d8959115c5c18e0d60491",
+      "original_ZIP_SHA256": "bcedd2fd90373098553bf8010935fc2eda3e200c948e5d645972f5a2430bc3e5",
+      "Git_blob": "4b257611e6459d0ba91d9ce754a8e4264e4d9223",
+      "release_id": "rg5-31f9544428d1a95e633433b7384843d4bd8876a8a3e476367abd84ec04d6da9e",
+      "physical_rows": {
+        "backend_runtime_source": 1803,
+        "frontend_source": 1516,
+        "release_control_source": 375
+      },
+      "physical_unique_bodies": 3683,
+      "Root_data_body_and_internal_binding_accepted": true,
+      "independent_scope_producer_review_pending": true,
+      "Source_CI_acceptance": false,
+      "generated_Host_Cloud_or_runtime_proof": false
+    },
+    "CI_first_snapshot": {
+      "Source_A": "cd5cb39fb7ef25b6cfe72fed6d52d39358f1389d",
+      "base": "0e42e04bd29ebad2734d4fc8abedffa865045391",
+      "tree": "cd68e7f7aadbbb3ab5088c035ed7561160d40a0e",
+      "PR": 2704,
+      "cycle": 5,
+      "observed_utc": "2027-01-01T12:53:13.816348+00:00",
+      "runs": 25,
+      "run_status": {
+        "success": 23,
+        "in_progress": 2
+      },
+      "jobs": 55,
+      "job_status": {
+        "success": 47,
+        "in_progress": 2,
+        "skipped": 6
+      },
+      "checks": 56,
+      "check_status": {
+        "skipped": 6,
+        "success": 48,
+        "in_progress": 2
+      },
+      "completed_log_requests": 44,
+      "artifacts": 17,
+      "alerts": [],
+      "all_runs_completed": false,
+      "PR_base_matches_J": true,
+      "merge_preview": "42fbf88d7769637b998c53e21d1fe11047b46960",
+      "merge_preview_tree_and_parents_match_frozen_tuple": true,
+      "Source_or_CI_action": false,
+      "prior_outcomes_transferred": false
+    }
   },
-  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-80.json",
+  "latest_checkpoint_record": "CONTINUOUS-COORDINATION/CHECKPOINT-81.json",
   "pinned_J6_static_input_acceptance": "FINANCIAL-RECONCILIATION/J6-INPUT-ACCEPTANCE-01.json",
   "historical_current_checkpoint_before_f166_success": "QUALIFIED_CURRENT_B_NATIVE_REHEARSAL_ACCEPTED_OWNER_PUBLICATION_APPROVAL_PENDING",
   "current_followups_source": {
@@ -10286,7 +10339,7 @@
     "proof_limit": "Seven read requests, one revision refusal plus single bounded restart. API identity/read success are not deployment completion proof. No refresh/build/recalc/sync or write."
   },
   "current_financial_release": {
-    "state": "CURRENT_CD5_SOURCE_FROZEN_FIRST_ORIGINAL_CI_PENDING",
+    "state": "CURRENT_CD5_FIRST_CI_23_SUCCESS_2_RUNNING_CANDIDATE_DATA_VERIFIED_CAPACITY_TRACE_PENDING",
     "Source_A": "cd5cb39fb7ef25b6cfe72fed6d52d39358f1389d",
     "sole_parent": "0e42e04bd29ebad2734d4fc8abedffa865045391",
     "tree": "cd68e7f7aadbbb3ab5088c035ed7561160d40a0e",
@@ -10311,7 +10364,60 @@
     "peer_location_addendum_SHA256": "cba236c8a38a8508e2eb4d5a4282e4273a58b87c34491d0ea919f58bdafe4676",
     "independent_review_scope": "Caller static text and actual raw commit/7821Gitrecords/body21/parent/intent history; not Source execution or runtime acceptance",
     "old_e28_Source_and_all_originals_retained_as_history_only": true,
-    "no_old_PASS_artifact_native_or_approval_transfer": true
+    "no_old_PASS_artifact_native_or_approval_transfer": true,
+    "current_candidate_data": {
+      "artifact": 18401820749,
+      "producer_run": 53139202153,
+      "producer_job": 164552862479,
+      "JSON_SHA256": "9870b1285470e283cbef1d6558d9ba8671f90678ed4d8959115c5c18e0d60491",
+      "original_ZIP_SHA256": "bcedd2fd90373098553bf8010935fc2eda3e200c948e5d645972f5a2430bc3e5",
+      "Git_blob": "4b257611e6459d0ba91d9ce754a8e4264e4d9223",
+      "release_id": "rg5-31f9544428d1a95e633433b7384843d4bd8876a8a3e476367abd84ec04d6da9e",
+      "physical_rows": {
+        "backend_runtime_source": 1803,
+        "frontend_source": 1516,
+        "release_control_source": 375
+      },
+      "physical_unique_bodies": 3683,
+      "Root_data_body_and_internal_binding_accepted": true,
+      "independent_scope_producer_review_pending": true,
+      "Source_CI_acceptance": false,
+      "generated_Host_Cloud_or_runtime_proof": false
+    },
+    "CI_first_snapshot": {
+      "Source_A": "cd5cb39fb7ef25b6cfe72fed6d52d39358f1389d",
+      "base": "0e42e04bd29ebad2734d4fc8abedffa865045391",
+      "tree": "cd68e7f7aadbbb3ab5088c035ed7561160d40a0e",
+      "PR": 2704,
+      "cycle": 5,
+      "observed_utc": "2027-01-01T12:53:13.816348+00:00",
+      "runs": 25,
+      "run_status": {
+        "success": 23,
+        "in_progress": 2
+      },
+      "jobs": 55,
+      "job_status": {
+        "success": 47,
+        "in_progress": 2,
+        "skipped": 6
+      },
+      "checks": 56,
+      "check_status": {
+        "skipped": 6,
+        "success": 48,
+        "in_progress": 2
+      },
+      "completed_log_requests": 44,
+      "artifacts": 17,
+      "alerts": [],
+      "all_runs_completed": false,
+      "PR_base_matches_J": true,
+      "merge_preview": "42fbf88d7769637b998c53e21d1fe11047b46960",
+      "merge_preview_tree_and_parents_match_frozen_tuple": true,
+      "Source_or_CI_action": false,
+      "prior_outcomes_transferred": false
+    }
   },
   "next_native_Google_WIP": {
     "comparison_A": "88ea6d54a2b1596f84823145027c92ca2d1f6043",
@@ -10514,7 +10620,7 @@
   "current_native_Code_rehearsal": {
     "current_Source": "cd5cb39fb7ef25b6cfe72fed6d52d39358f1389d",
     "state": "NOT_RUN",
-    "prior_proofs_not_transferred": true
+    "original_current_terminal_access_not_proven": true
   },
   "current_B_security_qualification": {
     "current_Source": "cd5cb39fb7ef25b6cfe72fed6d52d39358f1389d",
@@ -10546,10 +10652,14 @@
     "return_required": "Explicit return to financial coordinator after exact separately authorized publication, required newer UI success proof, original verify3/current exact identity/hashes and matching lease closure/status inactive, and end of shared source/publication work. If held or failed, preserve evidence and return explicit state without clearing foreign locks or retrying unknown jobs.",
     "assignment": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8259302986",
     "acknowledgement": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8259340918",
-    "no_verified_return_received_by_Root": true
+    "no_verified_return_received_by_Root": true,
+    "owner_Ops_reports_completed2701_publish_verify3_and_inactive": true,
+    "owner_newer_cross_chat_coordination_restricted": true,
+    "Root_no_further_coordination_message_sent_this_phase": true,
+    "no_fresh_App_guard_or_jobs_or_cycle_yet": true
   },
   "current_financial_requalification": {
-    "state": "CURRENT_CD5_SOURCE_FROZEN_FIRST_ORIGINAL_CI_PENDING",
+    "state": "CURRENT_CD5_FIRST_CI_23_SUCCESS_2_RUNNING_CANDIDATE_DATA_VERIFIED_CAPACITY_TRACE_PENDING",
     "Source_A": "cd5cb39fb7ef25b6cfe72fed6d52d39358f1389d",
     "sole_parent": "0e42e04bd29ebad2734d4fc8abedffa865045391",
     "tree": "cd68e7f7aadbbb3ab5088c035ed7561160d40a0e",
@@ -10574,7 +10684,60 @@
     "peer_location_addendum_SHA256": "cba236c8a38a8508e2eb4d5a4282e4273a58b87c34491d0ea919f58bdafe4676",
     "independent_review_scope": "Caller static text and actual raw commit/7821Gitrecords/body21/parent/intent history; not Source execution or runtime acceptance",
     "old_e28_Source_and_all_originals_retained_as_history_only": true,
-    "no_old_PASS_artifact_native_or_approval_transfer": true
+    "no_old_PASS_artifact_native_or_approval_transfer": true,
+    "current_candidate_data": {
+      "artifact": 18401820749,
+      "producer_run": 53139202153,
+      "producer_job": 164552862479,
+      "JSON_SHA256": "9870b1285470e283cbef1d6558d9ba8671f90678ed4d8959115c5c18e0d60491",
+      "original_ZIP_SHA256": "bcedd2fd90373098553bf8010935fc2eda3e200c948e5d645972f5a2430bc3e5",
+      "Git_blob": "4b257611e6459d0ba91d9ce754a8e4264e4d9223",
+      "release_id": "rg5-31f9544428d1a95e633433b7384843d4bd8876a8a3e476367abd84ec04d6da9e",
+      "physical_rows": {
+        "backend_runtime_source": 1803,
+        "frontend_source": 1516,
+        "release_control_source": 375
+      },
+      "physical_unique_bodies": 3683,
+      "Root_data_body_and_internal_binding_accepted": true,
+      "independent_scope_producer_review_pending": true,
+      "Source_CI_acceptance": false,
+      "generated_Host_Cloud_or_runtime_proof": false
+    },
+    "CI_first_snapshot": {
+      "Source_A": "cd5cb39fb7ef25b6cfe72fed6d52d39358f1389d",
+      "base": "0e42e04bd29ebad2734d4fc8abedffa865045391",
+      "tree": "cd68e7f7aadbbb3ab5088c035ed7561160d40a0e",
+      "PR": 2704,
+      "cycle": 5,
+      "observed_utc": "2027-01-01T12:53:13.816348+00:00",
+      "runs": 25,
+      "run_status": {
+        "success": 23,
+        "in_progress": 2
+      },
+      "jobs": 55,
+      "job_status": {
+        "success": 47,
+        "in_progress": 2,
+        "skipped": 6
+      },
+      "checks": 56,
+      "check_status": {
+        "skipped": 6,
+        "success": 48,
+        "in_progress": 2
+      },
+      "completed_log_requests": 44,
+      "artifacts": 17,
+      "alerts": [],
+      "all_runs_completed": false,
+      "PR_base_matches_J": true,
+      "merge_preview": "42fbf88d7769637b998c53e21d1fe11047b46960",
+      "merge_preview_tree_and_parents_match_frozen_tuple": true,
+      "Source_or_CI_action": false,
+      "prior_outcomes_transferred": false
+    }
   },
   "next40_actual_M_data": {
     "state": "WIP_NOT_RUN_NOT_FINAL_SOURCE_OR_MAIN",
@@ -10660,6 +10823,27 @@
     "fresh_2702_original_CI_and_review_not_accepted_by_Root": true,
     "2702_release_role_not_assigned": true,
     "no_automatic_next_handoff_or_lease": true,
-    "current_workers_monitors_and_unknown_holds_preserved": true
+    "current_workers_monitors_and_unknown_holds_preserved": true,
+    "observatory_latest_reference": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8281231125",
+    "observatory_owner_reports_first10_workflows_success": true,
+    "observatory_originals_not_accepted_by_Root": true,
+    "observatory_new_role_or_ACK": false
+  },
+  "current_ChatGPT_baseline": {
+    "state": "READ_ONLY_CHATGPT_BASELINE_ON_CURRENT_QOYOD_A2E81_NOT_CD5_PUBLICATION_OR_ACCEPTANCE",
+    "running_Source": "2e81f3886a3b8907dd44027e60a3c2599ad4a24d",
+    "running_release_id": "rg5-6283940ea607ed723ede1d5f7db8a9e5387917adc8b450fc7b2a2a350439900a",
+    "health_readonly_production_ok": true,
+    "finance_manifest_responds_but_coverage_incomplete": true,
+    "balances_current_for_revision": false,
+    "balances_update_state": "failed",
+    "balances_error": "finance_mcp_capacity_exceeded",
+    "native_charge_export_status": "unknown",
+    "inventory_status_and_one_generation_pinned_item_page_responded": true,
+    "inventory_observation_complete_and_recent": true,
+    "inventory_costs_remain_unknown": true,
+    "not_under2s_proof": "Observed tool round trip includes connector/network; no production backend performance acceptance",
+    "raw_payloads_private_only": true,
+    "next": "Bounded cached-code trace of existing native-export fallback versus actual baseline failure before treating current Source as product-ready. No recalculation or force refresh."
   }
 }
