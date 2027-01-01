@@ -620,5 +620,21 @@
     "production_changed_by_task": false,
     "runtime_compatibility_proven": false,
     "deployment_approval_transferred": false
+  },
+  "salla_original159_current_status_review": {
+    "scope": "known original159 only, separate observations; not atomic or T0",
+    "crosswalk_sha256": "a83431e2fa4abe2456b37f97ced2594c02dafc707d1ef2a080f41ae88034a7b8",
+    "source_pins_verified_by_root": 23,
+    "current_slugs": {
+      "under_review": 77,
+      "in_progress": 67,
+      "completed": 6,
+      "delivering": 4,
+      "payment_pending": 4,
+      "delivered": 1
+    },
+    "customized_ids_available": 0,
+    "all_execution_deltas_null": true,
+    "scope_complete": false
   }
 }
