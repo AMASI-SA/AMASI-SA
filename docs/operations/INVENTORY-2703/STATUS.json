@@ -115,6 +115,17 @@
         "skips_errors_failures": 0,
         "artifact_id": 18421485795,
         "note": "Selection overlaps other suites; do not add test counts."
+      },
+      "environment_limits": {
+        "test_scope": "Explicit inventory dependency subset constrained by repository backend/requirements.txt; not a complete deployed-runtime attestation",
+        "requirements_and_release_lock_git_blob": "8a4e175ed5c4c2e18bf505f4ed9ac9d41de2a634",
+        "emergentintegrations_source_pin": "0.1.2",
+        "requirements_unchanged_from_production6c": true,
+        "emergentintegrations_requested_by_native_subset": false,
+        "emergentintegrations_install_shown_in_native_log": false,
+        "actual_deployed_wheel_identity_proven": false,
+        "new_install_or_ci_for_this_note": false,
+        "reported_platform_rewrite_not_independently_verified": true
       }
     }
   },
@@ -214,7 +225,8 @@
       "fresh_origin_closure_complete": false,
       "approved_deltas": 0,
       "applied_corrections": 0,
-      "not_a_new_live_observation": true
+      "not_a_new_live_observation": true,
+      "independent_review": "24 observed rows and9+2 triage entries matched; quantities are units, not counts of reservation identities; no execution implied"
     }
   },
   "baseline_code_candidate": {
