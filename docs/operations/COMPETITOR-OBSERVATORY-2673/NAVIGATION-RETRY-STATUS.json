@@ -1,0 +1,44 @@
+{
+  "task_id": "2673",
+  "branch": "codex/competitor-observatory-2673-retry-after",
+  "base_sha": "0e42e04bd29ebad2734d4fc8abedffa865045391",
+  "state": "DRAFT_SYNTHETICALLY_VERIFIED_NOT_DEPLOYED",
+  "scope": "Bounded public-page navigation retries only; independent of reviewed source2702 and UI2705.",
+  "defect": "A first429 was automatically retried; a503 Retry-After9999 was shortened to10seconds, and malformed/date directives became a2second retry.",
+  "behavior": [
+    "429 returns the original response after one navigation without a retry or guessed wait.",
+    "500/502/503/504 can retry once only when no Retry-After was supplied or its ASCII integer seconds fit the existing10second bound.",
+    "Long waits, HTTP dates and unsupported directives return the original failure, without shortening the requested wait.",
+    "Transport retry remains bounded and cancellation propagates without another navigation."
+  ],
+  "secondary_local_verification": {
+    "environment": "Windows Python3.13 isolated task venv; synthetic browser boundaries, no live requests",
+    "RED_new_cases_failed": 18,
+    "RED_new_cases_passed_controls": 20,
+    "RED_stdout_SHA256": "c0ef3a131b36d8947cdbe7f05d918100e02d1b6d5b17c48ab8798cefae3bcc91",
+    "GREEN_navigation_and_collector_cases": 103,
+    "GREEN_XML_SHA256": "6b04a1c31b382e834e5ecb65bbf484daf9eeb8f522c7a83cb221a18571d3c89a",
+    "neighbor_observation_remote_validation_child_preview_cases": 51,
+    "neighbor_XML_SHA256": "c152a35942206c059bca5fe0312c0e0766bcf8eb4d024455a1239fb818a68a5d",
+    "GREEN_total": 154,
+    "failures_errors_skips": 0,
+    "original_evidence_outside_repository": true,
+    "git_diff_check": "PASS"
+  },
+  "standards_references": [
+    "https://www.rfc-editor.org/rfc/rfc9110.html#section-10.2.3",
+    "https://www.rfc-editor.org/rfc/rfc6585.html#section-4"
+  ],
+  "limitations": [
+    "This does not pace product pagination, retry failed collection batches or prove any real merchant collection now completes.",
+    "HTTP-date retry directives are deliberately deferred; date parsing and persistent cross-run cooldown are not introduced.",
+    "Existing shared financial test-clock failure on base0e42 remains outside this patch; separate financial source fixes do not qualify this head."
+  ],
+  "primary_CI": "PENDING_FIRST_ORIGINAL_RUN",
+  "worker_image_or_active_private_configuration_changed": false,
+  "schedule_changed": false,
+  "history_import_manual_requeue_or_backfill": false,
+  "production_changed": false,
+  "release_or_merge_authorization_created_by_this_record": false,
+  "next_safe_action": "Push a recoverable source checkpoint and open a separate Draft PR; collect original CI evidence without reruns or result transfer. Keep2702 frozen and independent, active monitoring unchanged, and private retention candidate unactivated until its safe cutover conditions hold."
+}
