@@ -699,6 +699,8 @@ class ComponentRouteTests(unittest.IsolatedAsyncioTestCase):
         intake = await self.webhook(payload)
         self.assertTrue(intake["synced"], intake)
         before = await self.db[fulfillment.COMPONENT_LIFECYCLES].find_one({})
+        self.assertTrue((before or {}).get("accepted") is True, {"initial_intake": intake.get("auto_fulfillment"),
+            "initial_lifecycle": {key: (before or {}).get(key) for key in ("accepted", "retry_required", "state", "generation", "error_code")}})
         inventory = {name: await self.db[name].find({}).to_list(100) for name in (PLANS, UNITS, LOCATIONS)}
         payload["updated_at"] = LATER
         result = await self.refresh(payload, allow_auto_fulfillment=False)

@@ -61,6 +61,12 @@ Check physical unchanged, exact independent held quantities, explicit shortages
 and unchanged shipping gates. Verify repeated events, order edit/cancel and
 handoff exactly once using original movement identities. Untouched legacy
 shipments retain their original writer, including a mixed legacy/new batch.
+Include pending-review to processing before worker execution, matching late
+pending-review events against a newer canonical source and supported raw
+status shapes. A known cart/payment/progress parent cannot gain a first entry
+from a stale display label. After a verified review entry, commitment persists
+until explicit cancellation/refund or approved release; later payment/address
+changes do not silently free it. Quantities always come from current source.
 
 Monitor receipt-basis-aware latency, due-job age/queue depth, retry/errors,
 source mismatches and physical/reservation consistency. Accept the healthy

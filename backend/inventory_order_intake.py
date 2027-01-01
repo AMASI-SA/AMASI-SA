@@ -96,7 +96,7 @@ def _pending_job(previous: dict, *, revision: int, source_time: str | None,
         "attempts": 0, "total_attempts": previous.get("total_attempts", 0), "lease_until": at,
     }
     for key in ("last_success_at", "first_reserved_at", "first_reservation_latency_ms",
-                "first_reservation_target_met", "first_reservation_receipt_basis"):
+                "first_reservation_target_met", "first_reservation_receipt_basis", "pending_review_entry"):
         if key in previous:
             job[key] = previous[key]
     return job
@@ -106,7 +106,8 @@ async def enqueue_snapshot(
     db: Any, *, user_id: str, order_number: str, source_revision: int,
     source_updated_at: Any = None, allow_new: bool = False,
     received_at: Any = None, now: datetime | None = None,
-    force_existing: bool = False,
+    force_existing: bool = False, pending_review: bool = False,
+    pending_review_source_updated_at: Any = None,
 ) -> dict[str, Any]:
     """Join the canonical write; only ``allow_new=True`` enrolls an order.
 
@@ -122,11 +123,13 @@ async def enqueue_snapshot(
         return {"queued": False, "reason": "inventory_intake_disabled"}
     owner, number = _identity(user_id), _identity(order_number)
     if (type(source_revision) is not int or source_revision < 1
-            or type(allow_new) is not bool or type(force_existing) is not bool):
+            or type(allow_new) is not bool or type(force_existing) is not bool or type(pending_review) is not bool):
         raise ValueError("inventory_intake_source_revision_required")
     at = _time(now, default=_utcnow())
     receipt = _time(received_at, default=at)
     source_time = _time(source_updated_at).isoformat() if source_updated_at is not None else None
+    review_source_time = (_time(pending_review_source_updated_at).isoformat()
+        if pending_review_source_updated_at is not None else source_time)
     selector = {"user_id": owner, "order_number": number}
     current = await db.unified_orders.find_one(selector, {FIELD: 1, "g47_salla_snapshot": 1})
     if not current:
@@ -138,10 +141,15 @@ async def enqueue_snapshot(
         raise ValueError("inventory_intake_job_version_unsupported")
     if not previous and (not allow_new or force_existing or not active):
         return {"queued": False, "reason": "inventory_intake_not_opted_in"}
-    if type(previous.get("source_revision")) is int and previous["source_revision"] >= source_revision:
+    learning_review_entry = pending_review and not previous.get("pending_review_entry")
+    if (type(previous.get("source_revision")) is int and previous["source_revision"] >= source_revision
+            and not (previous["source_revision"] == source_revision and learning_review_entry)):
         return {"queued": True, "duplicate": True, "source_revision": previous["source_revision"]}
     job = _pending_job(previous, revision=source_revision, source_time=source_time, at=at, receipt=receipt,
                        receipt_basis="webhook_ingress" if received_at is not None else "canonical_commit")
+    if pending_review and not job.get("pending_review_entry"):
+        job["pending_review_entry"] = {"source_revision": source_revision, "source_updated_at": review_source_time,
+            "received_at": receipt, "receipt_basis": job["receipt_basis"]}
     changed = await db.unified_orders.update_one(
         {**selector, "g47_salla_snapshot.revision": source_revision}, {"$set": {FIELD: job}},
     )
@@ -274,10 +282,11 @@ async def _settle(
                            "reservation_target_met": latency_ms <= TARGET_SECONDS * 1000})
             if not job.get("first_reserved_at"):
                 values["first_reserved_at"] = at
-                first_latency = max(0, round((at - _mongo_time(job["first_received_at"])).total_seconds() * 1000))
+                entry = job.get("pending_review_entry") or {}
+                first_latency = max(0, round((at - _mongo_time(entry.get("received_at", job["first_received_at"]))).total_seconds() * 1000))
                 values["first_reservation_latency_ms"] = first_latency
                 values["first_reservation_target_met"] = first_latency <= TARGET_SECONDS * 1000
-                values["first_reservation_receipt_basis"] = job.get("first_received_basis", "canonical_commit")
+                values["first_reservation_receipt_basis"] = entry.get("receipt_basis", job.get("first_received_basis", "canonical_commit"))
     values.update({"lease_until": at, "completed_at": at, "last_result": _result_summary(result)})
     update: dict[str, Any] = {"$set": {f"{FIELD}.{key}": value for key, value in values.items()},
                               "$unset": {f"{FIELD}.claim_token": ""}}

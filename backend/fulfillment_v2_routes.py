@@ -581,6 +581,11 @@ def _inventory_reservation_blockers(blockers: list[str]) -> list[str]:
     ]
 
 
+def _inventory_commitment_incomplete(result: dict[str, Any]) -> bool:
+    return bool(result.get("shortages") or result.get("exceptions") or result.get("stale_event")
+        or result.get("retry_required") or result.get("status") not in {"active", "not_reserved"})
+
+
 async def _persist_order_inventory_reservations(
     db: Any,
     *,
@@ -600,7 +605,7 @@ async def _persist_order_inventory_reservations(
         result = await reconcile_order_inventory(db, user_id=user_id,
             order_number=order_number, source_revision=watermark["revision"],
             source_updated_at=watermark.get("source_updated_at"))
-        if result.get("exceptions") or result.get("shortages") or result.get("stale_event"):
+        if _inventory_commitment_incomplete(result):
             raise HTTPException(409, detail={"code": "inventory_commitment_incomplete"})
         return result["reservation_ids"]
     if owns_inventory:
@@ -1400,8 +1405,7 @@ async def build_order_fulfillment_decision(
             source_updated_at=watermark.get("source_updated_at"))
         reservation_ids = inventory_result.get("reservation_ids") or []
         decision["inventory_commitment"] = inventory_result
-        if (inventory_result.get("shortages") or inventory_result.get("exceptions")
-                or inventory_result.get("stale_event") or inventory_result.get("status") == "blocked"):
+        if _inventory_commitment_incomplete(inventory_result):
             decision["blockers"] = list(dict.fromkeys([
                 *(decision.get("blockers") or []), "inventory_commitment_incomplete"]))
             decision.update(ready_to_ship=False, route_stage="reviewed")
@@ -1573,6 +1577,8 @@ async def persist_component_source_snapshot(
     versioned one. Replays still reach fulfillment to retry a durable intent.
     """
     version = component_provider_version(payload, created_event=created_event)
+    from inventory_order_reconciliation import source_intake_status
+    pending_review = source_intake_status(payload) == "pending_review"
     status = payload.get("status") or {}
     status = status.get("slug") or status.get("name") if isinstance(status, dict) else status
     cancelled = _text(status).lower() in {"cancel", "cancelled", "canceled", "refunded", "ملغي", "ملغى"}
@@ -1608,6 +1614,19 @@ async def persist_component_source_snapshot(
         if previous_version and (not version or version < previous_version or (
             version == previous_version and previous_cancelled and not cancelled
         )):
+            # A late, versioned pending-review event can prove eligibility
+            # without replacing newer canonical lines/status. Require the same
+            # source order and a coherent, non-cancelled current watermark.
+            if (allow_inventory_intake and pending_review and version and version < previous_version
+                    and not previous_cancelled and not watermark.get("requires_authoritative_refresh")
+                    and type(watermark.get("revision")) is int and watermark["revision"] > 0
+                    and component_provider_version(raw, created_event=True) == watermark.get("source_updated_at")
+                    and _text(raw.get("id")) and _text(raw.get("id")) == _text(payload.get("id"))):
+                from inventory_order_intake import enqueue_snapshot
+                await enqueue_snapshot(scoped, user_id=user_id, order_number=order_number,
+                    source_revision=watermark["revision"], source_updated_at=watermark.get("source_updated_at"),
+                    allow_new=True, received_at=inventory_received_at, pending_review=True,
+                    pending_review_source_updated_at=version)
             return {"stale": True, "created": False}
         from source_added_item_review import addition_observations
         review_workflow = await scoped["order_review_workflows"].find_one(query) or {}
@@ -1624,7 +1643,8 @@ async def persist_component_source_snapshot(
         from inventory_order_intake import enqueue_snapshot
         await enqueue_snapshot(scoped, user_id=user_id, order_number=order_number,
             source_revision=revision, source_updated_at=version,
-            allow_new=allow_inventory_intake, received_at=inventory_received_at,
+            allow_new=allow_inventory_intake and pending_review, received_at=inventory_received_at,
+            pending_review=pending_review,
             force_existing=(current.get("inventory_order_intake") or {}).get("version") == 1)
         # A replay of an accepted contract must not become unavailable while
         # waiting for an optional/later fulfillment callback. Revalidate under

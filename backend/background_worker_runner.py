@@ -170,6 +170,8 @@ async def run():
         tasks = await start_tasks(server.db, wake_event=wake_event, assembly_wake_event=assembly_wake_event,
                                  read_wake_event=read_wake_event)
         await add_team_review_task(server.db, tasks)
+        from inventory_worker_runtime import start_tasks as start_inventory_tasks
+        tasks.extend(await start_inventory_tasks(server.db))
         monitors = [asyncio.create_task(parent_closed(wake_event, assembly_wake_event, read_wake_event), name='parent-closed'),
                     asyncio.create_task(stop.wait(), name='stop-signal'),
                     asyncio.create_task(heartbeat(server.db, tasks), name='heartbeat')]

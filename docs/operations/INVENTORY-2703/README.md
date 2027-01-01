@@ -18,6 +18,11 @@ preserved in the original checkout. The release protocol is not being run.
   sync does not adopt the backlog. Pending review is the intake trigger,
   independent of COD, payment, address, notes and supplier shipping readiness.
   Unpaid/abandoned orders outside pending review are not newly reserved.
+  The first verified pending-review entry remains durable across later status
+  updates, paused workers and coalesced revisions. A matching older versioned
+  receipt can establish that entry without replacing newer canonical data.
+  After entry, the commitment continues until explicit cancellation/refund or
+  an approved release; a later payment/address/status change cannot erase it.
 - Resolve each line independently by authoritative product/variant/options
   identity. Shared physical stock is depleted in one planning pool; valid
   partial allocations stay held and their shortage remains explicit. Frozen
@@ -51,47 +56,45 @@ preserved in the original checkout. The release protocol is not being run.
 
 ## Acceptance evidence
 
-Initial focused planner check: 9 cases passed on a local Python environment;
-it covers COD/address-independent intake, outside-review unpaid exclusion,
-exact variant, partial stock, shared-pool depletion, issued-unit replay,
-SKU-only rejection, customization and cancellation. The first execution
-failed because the new module did not exist; implementation then passed.
-This is not integrated lifecycle or production acceptance.
+The independent [Draft PR2706](https://github.com/AMASI-SA/AMASI-SA/pull/2706)
+contains the source candidate. Exact head/tree identities, subsequent CI and
+review outcomes are recorded in its checks and the immutable #2703 checkpoint
+comments. This document is not a deployed release identity.
 
-A disposable MongoDB replica set is available on loopback port 27273, set
-`rsInventory2703`. All integration fixtures must choose unique database names
-and remove only their own test database. No live URL/database is used. A
-first compatibility test venv uses FastAPI 0.140.0, Motor 3.3.1,
-PyMongo 4.6.3 and Pydantic 2.13.4. Those Mongo driver versions came from the
-older original checkout and **are not the current production pins**. Initial
-"exact pin" labels were incorrect and are superseded by this correction.
-The separate production-driver profile now uses the reviewed branch's Motor
-3.7.1, PyMongo 4.18.3, AnyIO 4.14.2, FastAPI 0.140.0 and Pydantic 2.13.4.
-Windows uses upstream Pillow 13.0.0; the Linux-only 13.0.0+mezan.1 extension
-cannot be claimed as locally verified. The dedicated Linux CI workflow installs
-the production-constrained test manifest, including that vendored Pillow.
+Linux/Python3.12 verification of checkpoint
+`455f7828a66aee5233585714ef2c370355e0dd52` passed **527 cases plus 15
+subtests**, zero skips/errors/failures, and **63 UI cases** in
+[run53152583043](https://github.com/AMASI-SA/AMASI-SA/actions/runs/53152583043).
+It installed the actual production constraints, including vendored
+Pillow13.0.0+mezan.1. Later source fixes require their own exact-head CI;
+that earlier success must not be applied to a newer commit automatically.
+
+All local integration databases are unique disposable fixtures on loopback
+replica set `rsInventory2703` (27273), plus a separate standalone (27274).
+The current-driver profile uses Motor3.7.1, PyMongo4.18.3, AnyIO4.14.2,
+FastAPI0.140.0 and Pydantic2.13.4. Windows uses upstream Pillow13.0.0;
+it cannot verify the Linux-only vendored build. Initial compatibility runs
+used older Motor3.3.1/PyMongo4.6.3 from the original checkout. Initial
+"exact pin" labels were incorrect; their 505-case success is compatibility
+evidence, not current production-dependency acceptance.
 
 Historical Salla cache is not same-interval provider evidence. Live order
 coverage, incident-specific cause and the 10-second/5-minute production SLO
 remain unverified until separately measured. Do not claim that local tests
 prove the current production balances or all marketplace checkouts.
 
-The first integrated regression checkpoint passed 150 cases and 8 subtests
-using the dedicated environment and real loopback Mongo. It includes canonical
-intake, fulfillment/lifecycle contracts, webhook inbox, source refresh and
-product inventory rules. New service and UI suites are still undergoing final
-combined verification; do not add overlapping suite counts.
-
-The broader compatibility-profile run then passed **505 cases and 15
-subtests**, zero skips/failures/errors, on a real replica set plus a separate
-standalone. Targeted current production-driver runs passed 33 planner/pipeline
-cases and 69 intake/component/ingress cases (overlap is not added to the broad
-count). The final broad current-driver run is in progress. Vite compilation and
-33 monitoring UI cases initially passed, then the combined monitoring/exchange
-UI passed 63 cases and a fresh Vite build. The coordinator's latest exchange,
-pipeline and strict-source run passed 48 cases. Final broad acceptance is still
-blocked by the nonmaterial-snapshot assertion described in the matrix; targeted
-and class reruns have not reproduced its initial failure.
+The earlier broad Windows current-driver run passed511 plus15subtests and
+failed one legacy nonmaterial-snapshot assertion. Original Mongo/oplog evidence
+now establishes that initial component acceptance never succeeded after a
+403-second index-creation stall: generation0, acceptedFalse, retryRequired,
+zero plan/unit mutations. The subsequent source-only revalidation correctly
+refused that blocked intent. The exact original transport exception was not
+retained. Failure-only diagnostics and an explicit initial-acceptance test
+precondition preserve this distinction; no retry or assertion was suppressed.
+See [verification evidence](VERIFICATION.md) for introduced regressions fixed,
+the independently reproduced baseline CI failures and remaining gates. Do not
+add overlapping test selections together. The combined UI suite passed63
+cases and Vite compilation passed; exact candidate CI remains authoritative.
 
 A bounded read-only live observation confirmed running source
 `2e81f3886a3b8907dd44027e60a3c2599ad4a24d` and saved inventory generation

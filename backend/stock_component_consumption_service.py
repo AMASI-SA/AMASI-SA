@@ -534,13 +534,40 @@ async def _reserve_plan_lines(scoped: Any, owner: str, plan: dict, lines: list[d
 def _recipe_shortages(row: dict) -> list[dict]:
     if row.get("prebuilt") or row.get("bundle_leaves"):
         return []
+    demands = row.get("resource_demands")
+    native = "inventory_shortages" in row
+    if not native and (demands is None or demands == []):
+        # Legacy reservations recorded physical allocations without a frozen
+        # recipe. Their existing lot/provenance/deduction guards remain the
+        # authority; today's recipe cannot supply missing historic identities.
+        return []
+    if not isinstance(demands, list):
+        _fail("recipe_demand_invalid")
+    allocations = row.get("allocations", [])
+    if not isinstance(allocations, list):
+        _fail("allocation_identity_invalid")
+    if native:
+        if not isinstance(row["inventory_shortages"], list):
+            _fail("inventory_shortage_evidence_invalid")
+        # Zero-stock recipes are valid only with no physical commitment and no
+        # shortage evidence. Native incomplete units cannot take the legacy path.
+        if not demands and (allocations or row["inventory_shortages"]):
+            _fail("recipe_demand_invalid")
     demanded, allocated = {}, {}
-    for demand in row.get("resource_demands") or []:
+    for demand in demands:
+        if (not isinstance(demand, dict)
+                or any(not isinstance(demand.get(key), str) or not demand[key].strip()
+                       for key in ("binding_id", "resource_id"))):
+            _fail("recipe_demand_invalid")
         key = (demand["binding_id"], demand["resource_id"])
-        demanded[key] = demanded.get(key, Decimal(0)) + quantity_decimal(demand["quantity"], positive=True)
-    for allocation in row.get("allocations") or []:
+        demanded[key] = demanded.get(key, Decimal(0)) + quantity_decimal(demand.get("quantity"), positive=True)
+    for allocation in allocations:
+        if (not isinstance(allocation, dict)
+                or any(not isinstance(allocation.get(key), str) or not allocation[key].strip()
+                       for key in ("binding_id", "resource_id"))):
+            _fail("allocation_identity_invalid")
         key = (allocation["binding_id"], allocation["resource_id"])
-        allocated[key] = allocated.get(key, Decimal(0)) + quantity_decimal(allocation["quantity"], positive=True)
+        allocated[key] = allocated.get(key, Decimal(0)) + quantity_decimal(allocation.get("quantity"), positive=True)
     if any(key not in demanded or amount > demanded[key] for key, amount in allocated.items()):
         _fail("allocation_exceeds_requirement")
     return [{"binding_id": key[0], "resource_id": key[1], "missing_quantity": str(amount - allocated.get(key, 0))}

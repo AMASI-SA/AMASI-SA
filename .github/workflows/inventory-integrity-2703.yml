@@ -10,9 +10,11 @@ on:
       - 'backend/operational_salla_release.py'
       - 'backend/salla_integration/webhook_*.py'
       - 'backend/background_worker_runtime.py'
+      - 'backend/background_worker_runner.py'
       - 'backend/server.py'
       - 'backend/operational_atomic.py'
       - 'backend/tests/test_inventory_*'
+      - 'backend/tests/test_supplier_component_consumption_deferral.py'
       - 'backend/tests/requirements-inventory-integrity.txt'
       - 'frontend/src/pages/inventory/InventoryIntegrityView*'
       - 'frontend/src/pages/InventoryWorkspace.jsx'
@@ -72,11 +74,15 @@ jobs:
             backend/tests/test_inventory_component_intake.py \
             backend/tests/test_inventory_reservation_lifecycle.py \
             backend/tests/test_inventory_intake_pipeline.py \
+            backend/tests/test_inventory_pending_review_transition.py \
+            backend/tests/test_inventory_status_source_shapes.py \
             backend/tests/test_inventory_integrity_read.py \
             backend/tests/test_inventory_integrity_mongo.py \
             backend/tests/test_inventory_salla_observer.py \
+            backend/tests/test_inventory_worker_runtime.py \
             backend/tests/test_inventory_exchange_link.py \
             backend/tests/test_stock_component_consumption.py \
+            backend/tests/test_supplier_component_consumption_deferral.py \
             backend/tests/test_bundle_fulfillment_v2.py \
             backend/tests/test_g47_component_lifecycle_integration.py \
             backend/tests/test_customer_return_restock.py \
@@ -99,7 +105,7 @@ jobs:
           python - <<'PY'
           import xml.etree.ElementTree as ET
           rows = list(ET.parse('inventory-2703-tests.xml').iter('testcase'))
-          assert len(rows) >= 250, len(rows)
+          assert len(rows) >= 500, len(rows)
           bad = [r.attrib for r in rows if any(r.find(k) is not None for k in ('skipped','failure','error'))]
           assert not bad, bad
           print(f'{len(rows)} cases passed, zero skips/errors/failures')

@@ -40,22 +40,43 @@ def _number(value: Any) -> Decimal:
         raise HTTPException(409, detail={"code": "inventory_quantity_invalid"})
 
 
+def _intake_status(values: list[Any], *, cancelled: bool = False) -> str:
+    values = [_text(value).casefold().replace("-", "_").replace(" ", "_") for value in values]
+    if cancelled or set(values) & {"cancel", "cancelled", "canceled", "refunded", "ملغي", "ملغى", "مسترجع"}:
+        return "cancelled"
+    # A stale display label cannot turn a known cart/payment/progress state
+    # into its first review entry. Unknown custom slugs may retain an explicit
+    # review parent/native name, as supported by the canonical source mapper.
+    if values and values[0] in {
+        "pending_payment", "awaiting_payment", "payment_pending", "unpaid", "abandoned", "cart", "draft",
+        "processing", "in_progress", "reviewed", "completed", "delivered", "shipped", "delivering",
+        "بانتظار_الدفع", "بإنتظار_الدفع", "قيد_التنفيذ", "جاري_التنفيذ",
+        "تمت_المراجعة", "تم_المراجعة", "تم_التنفيذ", "تم_التوصيل", "تم_الشحن",
+    }:
+        return "outside_intake"
+    if set(values) & {"under_review", "pending_review", "waiting_review", "review_pending",
+                 "بانتظار_المراجعة", "بإنتظار_المراجعة", "انتظار_المراجعة"}:
+        return "pending_review"
+    return "outside_intake"
+
+
+def source_intake_status(raw: dict) -> str:
+    """Recognize the authoritative receipt before a later status coalesces it."""
+    status = raw.get("status")
+    native = (status.get("name") or status.get("customized")) if isinstance(status, dict) else status
+    primary = (status.get("slug") if isinstance(status, dict) else None) or raw.get("status_slug") or native
+    return _intake_status([primary, native],
+        cancelled=bool(raw.get("cancelled_at") or raw.get("refunded_at")))
+
+
 def intake_status(order: Any) -> str:
     """Reserve pending-review orders regardless of payment/address readiness.
 
     Unpaid carts and pending-payment orders outside review do not gain a hold.
     A refund releases a remaining hold; it never proves returned physical stock.
     """
-    values = {_text(getattr(order, k, None)).casefold().replace("-", "_").replace(" ", "_")
-              for k in ("status", "status_native")}
-    if values & {"cancel", "cancelled", "canceled", "refunded", "ملغي", "ملغى", "مسترجع"}:
-        return "cancelled"
-    if getattr(order, "cancelled_at", None) or getattr(order, "refunded_at", None):
-        return "cancelled"
-    if values & {"under_review", "pending_review", "waiting_review", "review_pending",
-                 "بانتظار_المراجعة", "بإنتظار_المراجعة", "انتظار_المراجعة"}:
-        return "pending_review"
-    return "outside_intake"
+    return _intake_status([getattr(order, k, None) for k in ("status", "status_native")],
+        cancelled=bool(getattr(order, "cancelled_at", None) or getattr(order, "refunded_at", None)))
 
 
 def validate_source_items(order: Any, raw: dict) -> dict:
@@ -277,7 +298,11 @@ async def owns_order_inventory(db: Any, *, user_id: str, order_number: str) -> b
     if not cutoff:
         return True  # Explicit new intent fails closed on missing activation proof.
     raw = (source.get("raw_by_source") or {}).get("salla_direct") or {}
-    created = source.get("order_date") or source.get("created_at") or raw.get("date") or raw.get("created_at")
+    # The root order_date is a display day from the real Salla producer, not
+    # the original creation instant. Use the same source timezone parser as
+    # the canonical DTO so a pre-cutoff legacy order keeps its original writer.
+    from order_engine.mapper import _parse_datetime
+    created = _parse_datetime(raw.get("date") or raw.get("created_at") or raw.get("order_date"))
     try:
         return _created(created) >= _created(cutoff)
     except HTTPException:
@@ -309,7 +334,13 @@ async def reconcile_order_inventory(db: Any, *, user_id: str, order_number: str,
         previous = await scoped.mezan_fulfillment_decisions_v2.find_one(query) or {}
         fence = previous.get("inventory_source_fence") or {}
         if status == "outside_intake" and not fence:
-            return {"status": "outside_intake", "reservation_ids": []}
+            # A pending-review receipt can be superseded by a processing/status
+            # refresh before the worker starts. Keep the eligibility event,
+            # while planning quantities/options exclusively from this revision.
+            entry = (source.get("inventory_order_intake") or {}).get("pending_review_entry") or {}
+            entered = entry.get("source_revision") if isinstance(entry, dict) else None
+            if type(entered) is not int or not 1 <= entered <= source_revision:
+                return {"status": "outside_intake", "state": "outside_intake", "reservation_ids": []}
         if status != "cancelled" and not fence:
             settings = await scoped.settings.find_one({"user_id": user_id}) or {}
             # This release needs its own approved activation boundary. Reusing
