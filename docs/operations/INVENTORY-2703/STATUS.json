@@ -1,11 +1,11 @@
 {
   "task": "AMASI-SA/AMASI-SA#2703",
-  "branch": "codex/inventory-2703-active-commitment-audit",
+  "branch": "codex/inventory-2703-on-891e-20270101",
   "original_base": "0e42e04bd29ebad2734d4fc8abedffa865045391",
   "base": "6c357499c0e99d16861597bceba9cadc4fc84f08",
   "previous_draft_pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2706",
   "review_reference": "Current Draft review is linked from https://github.com/AMASI-SA/AMASI-SA/issues/2703; original2706 and its branch remain preserved",
-  "phase": "Native lifecycle, durable intake, observer, monitoring and exchange linkage implemented; exact-head CI/review and operational acceptance tracked in Draft PR",
+  "phase": "WIP requalification on891e; new bridge tests and exact-head acceptance pending",
   "production_changed": false,
   "deployment": "not authorized; not attempted; no lease or rehearsal",
   "correction": "preview only; no production backfill or provider stock push",
@@ -21,15 +21,37 @@
       "profile": "Linux/Python3.12 production constraints, including Pillow13.0.0+mezan.1"
     },
     "later_local_selections": {
-      "component_legacy_compatibility": {"passed": 139, "subtests_passed": 7},
-      "worker_plus_original_monitor": {"passed": 37},
-      "original_runner_team_diagnostics": {"passed": 6},
-      "transition_regressions": {"passed": 10, "subtests_passed": 5},
-      "actual_source_shapes_and_legacy_cutoff": {"passed": 7, "subtests_passed": 2},
-      "reader_raw_bytes_and_returns": {"passed": 42},
-      "combined_lifecycle_reader_return_exchange": {"passed": 100},
-      "inventory_plus_original_wire_protocols": {"passed": 258, "inventory_cases": 82},
-      "erp_inventory_edge_http": {"passed": 35},
+      "component_legacy_compatibility": {
+        "passed": 139,
+        "subtests_passed": 7
+      },
+      "worker_plus_original_monitor": {
+        "passed": 37
+      },
+      "original_runner_team_diagnostics": {
+        "passed": 6
+      },
+      "transition_regressions": {
+        "passed": 10,
+        "subtests_passed": 5
+      },
+      "actual_source_shapes_and_legacy_cutoff": {
+        "passed": 7,
+        "subtests_passed": 2
+      },
+      "reader_raw_bytes_and_returns": {
+        "passed": 42
+      },
+      "combined_lifecycle_reader_return_exchange": {
+        "passed": 100
+      },
+      "inventory_plus_original_wire_protocols": {
+        "passed": 258,
+        "inventory_cases": 82
+      },
+      "erp_inventory_edge_http": {
+        "passed": 35
+      },
       "overlap_rule": "Do not sum selections or apply earlier success to later code automatically"
     },
     "earlier_windows_broad": {
@@ -41,13 +63,22 @@
     "unrelated_financial_ci": {
       "baseline": "0e42e04bd29ebad2734d4fc8abedffa865045391",
       "head": "455f7828a66aee5233585714ef2c370355e0dd52",
-      "each_actual_mongo_run": {"passed": 10, "failed": 3, "skipped": 0, "errors": 0},
+      "each_actual_mongo_run": {
+        "passed": 10,
+        "failed": 3,
+        "skipped": 0,
+        "errors": 0
+      },
       "classification": "Historical0e42/455f/924db failure: December2026 fixture assumptions on January2027. Upstream#2704 fixes the fixture clock and was integrated from6c357499; the latest merged-source gate is checked separately. No local financial-policy change."
     },
     "exact_latest_head": "Current Draft checks linked from #2703 and immutable checkpoint comments bind subsequent source/tree identities; this file is not a release identity"
   },
   "independent_review": "Corrected coalesced eligibility/status-shape and pilot-reader lineage/actor/time/quantity gaps; no second writer or authority granted. Service/wire integration has its own exact-head CI gate.",
-  "frozen_wire": {"sha": "8af37eb61223af685696e89ca3741574570ca4cf", "file_sha256": "dbaa7f148e0c482c195e312a6322d3fdb3ced192bc05a14434fc811036a6e043", "bytes": 15460},
+  "frozen_wire": {
+    "sha": "8af37eb61223af685696e89ca3741574570ca4cf",
+    "file_sha256": "dbaa7f148e0c482c195e312a6322d3fdb3ced192bc05a14434fc811036a6e043",
+    "bytes": 15460
+  },
   "erp_service": "Default-OFF existing-HMAC thin fixed13 reader; SourceA/RG verified separately from nullable deploymentM; no grant/flag/runtime activation. Legacy ERP M gate requires external Root attestation.",
   "production_base_integration": "Merged6c357499 (PR2704) after fresh fetch; preserves upstream transaction-retry/read fixes and deterministic monthly fixtures. New MCP catalogue witnesses still leave quantities/coverage unknown; full historical audit remains unavailable.",
   "review_history_transition": "Source b73bb26addd3cc8420c53eedaf379f821a86c399 is tree-identical to reviewed/tested eb0ab35a468252fad33aa2968dcf4e46b50dd501 (tree3e36f05a2d3d3094f594f2af7a6a35fd4b7b5159), carried directly onto production6c357499. Read-only resolve_candidate_source_base passes. Original merge history/PR2706 is preserved; no guard edit, intent freeze, lease, reset or force-push.",
@@ -73,5 +104,18 @@
     "frozen_pilot13_and_wire_unchanged": true,
     "production_changed": false
   },
-  "next_safe_action": "Finish independent review and preserve the delta on its task branch, then advance Draft2709 for hosted actual-Mongo acceptance of that exact new head. Do not inherit baseline CI. Historical correction and deployment still require fresh originals and separate owner approval."
+  "next_safe_action": "Complete new option-cost/component bridge on isolated real Mongo, independently review and qualify this exact source, then original A/B gates; no live balances/flags/deployment.",
+  "requalification": {
+    "base": "891e2c579bbd1742b97c791d422524b0824c9ffa",
+    "transplanted_source_head": "62b8a22032450984d8a4f61c2a9131e28558c38f",
+    "transplanted_tree": "1e3294f1adc5cc3087212eca3e2c9b97f7c43a6e",
+    "old_source": "371f294b68dbf63eff07c932a72982c94a41eb34",
+    "inventory_delta62_exact": true,
+    "production3_blobs_exact": true,
+    "old_B_imported": false,
+    "final_A": null,
+    "new_B": null,
+    "new_CI": "not run",
+    "live_changes": false
+  }
 }
