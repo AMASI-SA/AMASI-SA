@@ -1,10 +1,10 @@
 {
-  "updated_at_UTC": "2027-01-01 21:20:46 UTC",
-  "state": "ACTUAL_SOURCE_A2_PUSHED_FIRST_ORIGINAL_CI_RUNNING",
-  "source_A": "0cf7136f7a95f94ed0a5f653cd5667a90c781e50",
-  "tree": "7a0788438eb0d23ad223bdba24e8d4bc2523c0ab",
-  "branch": "codex/amasi-profit-campaign-integration-20270101-r3-m6c35",
-  "draft_pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2713",
+  "updated_at_UTC": "2027-01-01 21:50:39 UTC",
+  "state": "SOURCE_A3_ON_M891E_PUSHED_PR2720_FIRST_ORIGINAL_CI_PENDING",
+  "source_A": "40667e2800c52d010418e4563a325a6384de312c",
+  "tree": "82d39982f96aac64abf440ecd44e1569af41944d",
+  "branch": "codex/amasi-profit-campaign-integration-20270102-m891e",
+  "draft_pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2720",
   "changed_paths": 44,
   "tree_records": 7832,
   "outside_scope_exact_records": 7788,
@@ -25,24 +25,23 @@
     ]
   },
   "CI_contract": {
-    "exact_head": "codex/amasi-profit-campaign-integration-20270101-r3-m6c35",
+    "exact_head": "codex/amasi-profit-campaign-integration-20270102-m891e",
     "literal_paths": 44,
     "dedicated_profit_campaign_modules": 10,
     "new_R3_modules": 4,
     "new_R3_test_hashes_pinned_in_both_workflow_maps": true,
     "AMI34_and_fee_Golden_native_guards_preserved": true,
     "original_attempt": 1,
-    "state": "23original workflows success/2in_progress at21:15UTC; no final Source-wide acceptance"
+    "state": "First original Source40667/J891e CI pending"
   },
   "local_evidence": {
-    "scope_passed": 283,
-    "new_real_synthetic_Git_cases": 33,
-    "exit_code": 0,
+    "passed": 468,
+    "scope_cases": 286,
+    "pure_profitability": 138,
+    "raw_option_recovery": 44,
     "failures_errors_skipped": 0,
-    "python": "Windows3.13.15",
-    "elapsed_seconds": 180.36,
-    "XML_classname_limit": "Local classname empty; original CI identities remain required.",
-    "prior_A1_results_transferred": false
+    "python": "Windows3.13.15 pinned profitability venv",
+    "old_CI_or_candidate_transferred": false
   },
   "independent_reviews": {
     "runtime_sha256": "5ce726ae722ecb47172a2d117bc97d8c5de37d970fcc6e6c4b6bbfdcc52d40cd",
@@ -58,7 +57,7 @@
   "production_changed": false,
   "App_guard_financial_ad_worker_actions": false,
   "attachment_tool_limitation": "Both requested attaches rejected: thread attachment identity count exceeds100; Source and PR are persisted remotely.",
-  "next": "Collect first original A2 CI, preserve any failures and exact scope/AMASI/Golden/native evidence. Only then qualify its new candidate and intent-only B. No A1 artifact reuse. Re-pin origin before future release preparation.",
+  "next": "Collect original new-source CI and artifacts on40667/J891e. Preserve2714 paths and new J intent; no A2 candidate reuse. Re-pin latest origin before any B.",
   "B_scope_blocker": {
     "state": "Strict compatibility fix implemented and locally tested in new Source A2; original A2/B CI still required.",
     "source_literals": 44,
@@ -75,8 +74,7 @@
     "proposal_Ops_all13_exact": true
   },
   "previous_A1": "9212a0e9c63f588e42290fa0af8e73e878ad82a8",
-  "parent_sha": "9212a0e9c63f588e42290fa0af8e73e878ad82a8",
-  "reviewed_base_M": "6c357499c0e99d16861597bceba9cadc4fc84f08",
+  "parent_sha": "891e2c579bbd1742b97c791d422524b0824c9ffa",
   "history_A1": {
     "source_A1": "9212a0e9c63f588e42290fa0af8e73e878ad82a8",
     "parent_M": "6c357499c0e99d16861597bceba9cadc4fc84f08",
@@ -125,37 +123,46 @@
       "historical617_transferred": false
     }
   },
-  "current_manifest": "SOURCE-A2-MANIFEST.json",
-  "original_AMASI_A2": {
+  "current_manifest": "M891E-SOURCE-MANIFEST.json",
+  "Code_UI_support": "Original Code Chrome window5639006 text readable at21:11UTC, terminal labels/input visible; no shell/guard/HEAD/jobs/scheduler roundtrip or role transfer. See CODE-ACCESS-READONLY-SUPPORT-20270101.json and2563#8291025411.",
+  "history_A2": {
     "source_A2": "0cf7136f7a95f94ed0a5f653cd5667a90c781e50",
-    "run": 53198793986,
-    "job": 164740924230,
-    "artifact": 18426240201,
-    "zip_sha256": "724aac5f8786eb31811d482ae8695721740241a956f3a2f0d4d9acdb1b5bc3b9",
-    "manifest_sha256": "5c3332f9303a4a005a8f964390a429dcecc841e2af197c3e9ef07b86d180cf7b",
-    "files": 36,
-    "groups": {
-      "main": 1701,
-      "scope_within_main": 283,
-      "new_real_Git_cases_within_scope": 33,
-      "profit_campaign": 284,
-      "R3_within_profit_campaign": 102,
-      "fee": 33,
-      "native_inventory": 93,
-      "owner_navigation": 20,
-      "issue_fees": 139,
-      "products": 55,
-      "price_matrix": 17,
-      "meta_hourly": 42
+    "base_M": "6c357499c0e99d16861597bceba9cadc4fc84f08",
+    "tree": "7a0788438eb0d23ad223bdba24e8d4bc2523c0ab",
+    "all25_source_CI_success": true,
+    "original_AMASI_A2": {
+      "source_A2": "0cf7136f7a95f94ed0a5f653cd5667a90c781e50",
+      "run": 53198793986,
+      "job": 164740924230,
+      "artifact": 18426240201,
+      "zip_sha256": "724aac5f8786eb31811d482ae8695721740241a956f3a2f0d4d9acdb1b5bc3b9",
+      "manifest_sha256": "5c3332f9303a4a005a8f964390a429dcecc841e2af197c3e9ef07b86d180cf7b",
+      "files": 36,
+      "groups": {
+        "main": 1701,
+        "scope_within_main": 283,
+        "new_real_Git_cases_within_scope": 33,
+        "profit_campaign": 284,
+        "R3_within_profit_campaign": 102,
+        "fee": 33,
+        "native_inventory": 93,
+        "owner_navigation": 20,
+        "issue_fees": 139,
+        "products": 55,
+        "price_matrix": 17,
+        "meta_hourly": 42
+      },
+      "failures_errors_skipped": 0,
+      "selected_identities": 325,
+      "native20001_exact_once": true,
+      "observations": 17,
+      "current_alias": "observation16 exact alias, not additional case",
+      "independent_review_sha256": "e52946b8f515f4b2e69a4f71777a7e58eacdf20c9f9b2573bdde6e800160753b",
+      "scope": "Original A2 evidence only; no A1 transfer or combined unique total; Source-wide CI and actual B/native release acceptance still pending.",
+      "Production_changed": false
     },
-    "failures_errors_skipped": 0,
-    "selected_identities": 325,
-    "native20001_exact_once": true,
-    "observations": 17,
-    "current_alias": "observation16 exact alias, not additional case",
-    "independent_review_sha256": "e52946b8f515f4b2e69a4f71777a7e58eacdf20c9f9b2573bdde6e800160753b",
-    "scope": "Original A2 evidence only; no A1 transfer or combined unique total; Source-wide CI and actual B/native release acceptance still pending.",
-    "Production_changed": false
+    "candidate_artifact": 18426445482,
+    "status": "Historical6c357 only. Fresh-origin guard prevented B before any intent write/commit when891e appeared."
   },
-  "Code_UI_support": "Original Code Chrome window5639006 text readable at21:11UTC, terminal labels/input visible; no shell/guard/HEAD/jobs/scheduler roundtrip or role transfer. See CODE-ACCESS-READONLY-SUPPORT-20270101.json and2563#8291025411."
+  "reviewed_base_J": "891e2c579bbd1742b97c791d422524b0824c9ffa"
 }
