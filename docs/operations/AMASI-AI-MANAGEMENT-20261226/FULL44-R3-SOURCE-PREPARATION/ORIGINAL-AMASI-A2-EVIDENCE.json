@@ -1,0 +1,31 @@
+{
+  "source_A2": "0cf7136f7a95f94ed0a5f653cd5667a90c781e50",
+  "run": 53198793986,
+  "job": 164740924230,
+  "artifact": 18426240201,
+  "zip_sha256": "724aac5f8786eb31811d482ae8695721740241a956f3a2f0d4d9acdb1b5bc3b9",
+  "manifest_sha256": "5c3332f9303a4a005a8f964390a429dcecc841e2af197c3e9ef07b86d180cf7b",
+  "files": 36,
+  "groups": {
+    "main": 1701,
+    "scope_within_main": 283,
+    "new_real_Git_cases_within_scope": 33,
+    "profit_campaign": 284,
+    "R3_within_profit_campaign": 102,
+    "fee": 33,
+    "native_inventory": 93,
+    "owner_navigation": 20,
+    "issue_fees": 139,
+    "products": 55,
+    "price_matrix": 17,
+    "meta_hourly": 42
+  },
+  "failures_errors_skipped": 0,
+  "selected_identities": 325,
+  "native20001_exact_once": true,
+  "observations": 17,
+  "current_alias": "observation16 exact alias, not additional case",
+  "independent_review_sha256": "e52946b8f515f4b2e69a4f71777a7e58eacdf20c9f9b2573bdde6e800160753b",
+  "scope": "Original A2 evidence only; no A1 transfer or combined unique total; Source-wide CI and actual B/native release acceptance still pending.",
+  "Production_changed": false
+}
