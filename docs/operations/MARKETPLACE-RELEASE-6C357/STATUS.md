@@ -37,12 +37,33 @@ test invocation is preserved locally and is not a release input; tracked files
 are clean. Dependency cleanup was rejected by automatic approval review, so
 the non-destructive D alternative was used; no source/user files were deleted.
 
-Current-head original CI:36 workflows,30 success and6 in progress at this
-checkpoint, no failures. Marketplace53172517489 already succeeded; final logs,
-artifact digests and every required head check remain to inspect. No final
-all-CI success is claimed yet. Only queued waits for the two superseded own
+Current-head original CI: **36 workflows SUCCESS;61 checks PASS and6 conditional
+SKIP**, with no pending/failure. Marketplace53172517489 logs were read:
+1256backend+44subtests,153frontend/9suites,7901modules built. Its artifact18415156737
+has digest sha256:a1f92e06bd464660e907d62631836516706a3393a7660ba08079353185e78097.
+OperationalBalance53172517189 logs were read:9840backend+173subtests,
+115demand-read,16shipping+18subtests and2048frontend/129suites. Counts from
+overlapping suites are not added. Only queued waits for the two superseded own
 sources4e/d39 were cancelled; their completed results are preserved. None of
 the current source's checks or another project's runs was cancelled or rerun.
+
+The original source-readiness run53172517196 automatically built the candidate
+twice and ran official Linux candidate validation successfully. Host20/24
+engine/dispatcher contracts passed; actual clean-clone adapter rehearsals remain
+conditional until reviewed B and have not yet passed for this release.
+Candidate artifact18413879508:527780bytes,ZIP CRC passed,
+sha256:cefe771062572fac3f4f2c7493caaf4b0b924c99a173cef182f4e48b54355e66.
+Its JSON has1851423bytes and SHA256
+841e73596ffdf94febfe7e6b4fe6dee7650ceb8d863e8bad1ad189d2aa72f74a.
+Root independently rederived1530Frontend,1843Backend and379Control manifest
+records from Git and matched them, alongside critical hashes, identity and
+reproducibility proof. Windows validation is Git/JSON only, not a substitution
+for the Linux filesystem-mode check. Node22.23.2/Yarn1.22.22 and the reviewed
+public client origin match. Candidate runtime identity:
+rg5-100c69e34ad77f78daab1c8f3db6329336b32f847cc71a63b247889199ac4dbe.
+Frontend artifact tree:
+d988bf92c93949dd531192b23a1321b66efe85227ab8ba299cc65cc7ff8ba493.
+This candidate remains **unadopted; no intent B, own lease or publication**.
 
 Release queue still owned by financial Root #2704. Latest2563/8286510586 records
 the new green Deployment finished UI and original verify process running,
