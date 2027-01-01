@@ -91,6 +91,35 @@ Observatory and explicit coordination handoff, with the additional2709 request
 queued separately. No original status, intent B, lease, merge or publication
 was performed by Marketplace during these connection attempts.
 
+The owner then requested the terminal/cloud browser, followed by the terminal
+explicitly. Root used the terminal: local Windows has no /app, and the native
+app-terminal query reports no session attached. Saved Codex Cloud configurations
+are default configurations, not evidence of an existing Emergent /app computer.
+The local SSH config has one Host stanza (amasi-ovh), no Includes and no Emergent
+HostName. A bounded existing SSH connection with BatchMode and strict host-key
+checking succeeded, exit0: Linux; app_exists=false; guard_exists=false. There is
+no configured Emergent CLI or matching deployment environment-variable name.
+No remote path, service, worker or browser configuration was changed. No key,
+credential value or browser store was exposed or copied.
+
+A separate read-only source review, followed by Root's own document/workflow
+read, found no repository SSH/CLI client for the Emergent workspace. The
+production workflow's manual-redeploy job emits a handoff; it does not publish
+or create a lease. The adapter builds/validates inside its current workspace,
+and a local guard status cannot stand in for the original /app guard. This
+source inspection does not claim to inventory undocumented provider features.
+
+Under the owner's earlier cloud-browser choice, Root prepared a secure TinyFish
+sign-in handoff for the existing deployment context. setup_started=false was
+returned with a user-controlled setup link; the user must sign in and Save
+profile. No saved-session confirmation or automation run was received. The
+private handoff URL remains only in this conversation, never in this record or
+GitHub. The later terminal request was executed as described above, without
+claiming it reached Emergent. Shared-turn ordering and all publication approvals
+are unchanged. Next: an actual authorized Emergent workspace connection, then
+original coordinated reading; no substitute deployment to the SSH worker.
+Production source/runtime changed by this task: **no**.
+
 Current source: `3e5528c987e025b4bd63748f2593b1a8b7d3ec8a`, based on reviewed J
 `6c357499c0e99d16861597bceba9cadc4fc84f08`. History J..HEAD for the intent is
 empty, intent/control/lockfile bytes remain inherited, and independent review
