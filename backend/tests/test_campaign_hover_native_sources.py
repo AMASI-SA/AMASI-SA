@@ -342,3 +342,52 @@ async def test_explicit_zero_native_spend_not_confused_with_missing():
     assert row["spend_sar"] == row["cpa_sar"] == 0 and row["roas"] is None
     db["mezan_tiktok_entity_daily_v2"].rows[0]["rows"][0]["spend_native"] = None
     assert (await read(db))["spend_sar"] is None
+
+
+@pytest.mark.asyncio
+async def test_ad_cohorts_do_not_duplicate_campaign_spend():
+    db = fixture("snapchat", "USD", "America/Los_Angeles")
+    snap(db)
+    base = dict(user_id="owner", ad_account_id="account-1")
+    db["mezan_snapchat_entities_v2"].rows = [
+        dict(base, entity_type="campaign", external_id=CID, display_name="bisht kids"),
+        dict(base, entity_type="ad_squad", external_id="g", campaign_id=CID),
+        dict(base, entity_type="ad", external_id="a", display_name="black", ad_squad_id="g"),
+        dict(base, entity_type="ad", external_id="b", display_name="blue", ad_squad_id="g")]
+    facts = db["mezan_snapchat_performance_account_day_v3"].rows
+    facts.extend([dict(facts[0], entity_type="ad", external_id=k, spend_sar=v,
+                       source_mode=native.SNAP_AD_SOURCE, campaign_id=CID,
+                       stored_granularity="ACCOUNT_LOCAL_TOTAL_DAY")
+                  for k, v in (("a", 20), ("b", 55))])
+    rows = [order("bisht kids", str(i), "2026-11-13T10:00:00+00:00") for i in range(3)]
+    rows[0]["raw_by_source"]["salla_direct"]["utm_content"] = "black"
+    rows[1]["raw_by_source"]["salla_direct"]["ad_id"] = "b"
+    db["unified_orders"].rows = rows
+    report = await read(db, label_key("bisht kids", "snapchat"))
+    assert report["orders"] == 3 and report["spend_sar"] == 75
+    assert report["campaign_only_orders"] == 1
+    assert [(r["ad_id"], r["sales_sar"], r["spend_sar"]) for r in report["ads"]] == [
+        ("a", 375, 20), ("b", 375, 55)]
+    assert all(r["net_profit_sar"] is None for r in report["ads"])
+
+
+def test_ambiguous_content_or_invalid_id_stays_on_campaign():
+    from order_engine.campaign_hover_ads import match_ad
+    assert match_ad({"utm_content": "black"}, {"a": "black", "b": "black"}) is None
+    assert match_ad({"ad_id": "unknown", "utm_content": "black"}, {"a": "black"}) is None
+
+
+@pytest.mark.asyncio
+async def test_tiktok_ad_spend_is_not_inherited_from_campaign():
+    db = fixture()
+    tiktok(db)
+    db["unified_orders"].rows[0]["raw_by_source"]["salla_direct"]["ad_id"] = "77"
+    for name, array in (("mezan_tiktok_entities_v2", "entities"), ("mezan_tiktok_entity_daily_v2", "rows")):
+        rows = db[name].rows
+        rows.append({**rows[0], "entity_type": "ad", array: [
+            dict(entity_id="77", campaign_id=CID, entity_name="test", spend_native=11)]})
+    report = await read(db)
+    assert report["ads"][0]["spend_sar"] == 11
+    assert report["ads"][0]["sales_sar"] == 375
+    db["mezan_tiktok_entity_daily_v2"].rows.pop()
+    assert (await read(db))["ads"][0]["spend_sar"] is None

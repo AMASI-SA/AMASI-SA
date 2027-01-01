@@ -1,7 +1,7 @@
 """Read-only, bounded campaign-day snapshots. Hover only displays prefetched data.
 
 Salla commerce and provider spend have independent availability. Campaign
-identity comes from explicit identifiers, never names or spend availability.
+identity uses platform IDs or unique exact Snapchat catalog labels.
 """
 from __future__ import annotations
 
@@ -191,6 +191,14 @@ async def read_campaign_hover(db: Any, user_id: str, campaign_ids: list[str],
                          "timezone": row.get("timezone") or prior.get("timezone"),
                          "currency_native": row.get("currency") or prior.get("currency_native")}
         internal.setdefault(key[1], key)
+    from .campaign_hover_ads import breakdown, snapchat_aliases
+    requested = list(campaign_ids)
+    aliases = await snapchat_aliases(db, user_id, labels, accounts)
+    campaign_ids = list(dict.fromkeys([*requested, *aliases.values()]))
+    for resolved in aliases.values():
+        result.setdefault(resolved, _blank(resolved))
+        if resolved not in platform_ids:
+            platform_ids.append(resolved)
     windows = {key: _window(now, account.get("timezone")) for key, account in accounts.items()}
     dates = sorted({value[1] for value in windows.values() if value})
     if not dates and not labels:
@@ -336,6 +344,10 @@ async def read_campaign_hover(db: Any, user_id: str, campaign_ids: list[str],
         # No fuzzy/normalized name join and no reliance on product/display names.
         cids.update(cid for cid, (label_provider, label) in labels.items()
                     if raw_provider == label_provider and raw_labels == {label})
+        for scope in cids.intersection(aliases):
+            resolved = aliases[scope]
+            if usable.get(resolved, (None,))[0] == raw_provider and not (set(campaign_id_candidates(order)) - raw_labels - {resolved}):
+                cids.add(resolved)
         at = parse_salla_datetime(raw_order.get("date")) or parse_salla_datetime(raw_order.get("created_at")) or _timestamp(row.get("order_date"))
         status = _text(row.get("order_status") or raw_order.get("status")).lower()
         if at is None:
@@ -443,7 +455,13 @@ async def read_campaign_hover(db: Any, user_id: str, campaign_ids: list[str],
         if record["sales_sar"] is not None and amount is not None and amount > 0:
             record["roas"] = round(record["sales_sar"] / amount, 2)
         record["status"] = "available" if all(record[k] is not None for k in ("orders", "pieces", "sales_sar", "spend_sar")) else "partial"
-    await enrich_campaign_profit(db, user_id, result, cohorts, now, operating_scope=operating_scope)
+    children, subsets = await breakdown(db, user_id, result, cohorts, accounts, windows, now)
+    await enrich_campaign_profit(db, user_id, {**result, **children}, {**cohorts, **subsets},
+                                 now, operating_scope=operating_scope)
+    for scope, resolved in aliases.items():
+        if result[resolved].get("provider") == "snapchat" and result[resolved].get("account_id"):
+            result[scope] = {**result[resolved], "scope_key": scope, "commerce_scope": "exact_catalog_label"}
+    result = {cid: result[cid] for cid in requested}
     return {"as_of": now.isoformat(), "campaigns": result,
             "sources_complete": {"campaign_catalog": catalog_ok, "raw_spend": raw_ok,
                                  "native_spend": all(source_health), "salla": commerce_ok}}

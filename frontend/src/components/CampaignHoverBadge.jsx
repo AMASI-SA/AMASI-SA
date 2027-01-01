@@ -167,6 +167,19 @@ export default function CampaignHoverBadge({ badge, campaign, report }) {
                     {report?.date && <span> · <bdi dir="ltr">{report.date}</bdi></span>}
                 </div>
                 {report?.commerce_scope === "salla_utm_label" && <div className="mb-2 text-[10px] font-bold text-amber-700">تجميع اسم التتبع في سلة · غير مربوط إعلانياً</div>}
+                {report?.commerce_scope === "exact_catalog_label" && <div>مطابقة اسم الحملة في سناب</div>}
+                {report?.ads?.length > 0 && <div className="mb-2">
+                    <div className="font-bold">تفصيل الإعلانات ضمن إجمالي الحملة</div>
+                    {report.ads.map(ad => <div key={ad.ad_id} className="my-1 rounded bg-slate-50 p-2 leading-5">
+                        <b className="break-all">{ad.ad_name}</b> · {ad.orders} طلب
+                        <div className="break-all text-[10px]" dir="ltr">{ad.ad_id}</div>
+                        <div>الصرف {money(ad.spend_sar)} · المبيعات {money(ad.sales_sar)}</div>
+                        <div>تكلفة المنتجات {money(ad.product_cost_sar)}</div>
+                        <div>صافي الربح {ad.net_profit_available ? money(ad.net_profit_sar) + " · تقديري" : "غير مكتمل"}</div>
+                    </div>)}
+                    {report.campaign_only_orders > 0 && <div>طلبات محسوبة للحملة فقط دون توزيع على الإعلانات · {report.campaign_only_orders}</div>}
+                    <div className="mt-2 font-bold">إجمالي الحملة</div>
+                </div>}
                 <table className="w-full border-collapse"><tbody>{rows.map(([label, value, emphasized]) =>
                     <tr key={label} className={`border-t ${emphasized ? "border-slate-300 bg-slate-50" : "border-slate-100"}`}>
                         <th className={`py-1.5 text-right ${emphasized ? "font-black text-slate-900" : "font-medium text-slate-600"}`}>{label}</th>
