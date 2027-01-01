@@ -425,7 +425,7 @@
     "readiness_run_id": 53198851640,
     "inventory_run_id": 53198851816,
     "operational_run_id": 53198851581,
-    "exact_B_acceptance": "Original Linux Release Readiness SUCCESS; full PR rollup pending",
+    "exact_B_acceptance": "PARTIAL: original Linux readiness PASS; eligibility FAIL; full B acceptance withheld",
     "shared_slot_consumed": false,
     "full_local_filesystem_rejection_preserved": true,
     "original_scope_review": "Independent review found isolated B preparation allowed; intent path already admitted by existing scope guard; no scope or source changes required",
@@ -480,9 +480,27 @@
         "production_changed": false
       },
       "artifact_review_sha256": "473462570a709ba3b573676def8e650d363feff3b80984bc62eaafb8bbd0c6ac",
-      "full_pr_rollup": "pending;71pass2pending6non-success/conditional at last observation",
+      "full_pr_rollup": "72pass/1fail/6conditional skips at final observation; no pending",
       "production_verification": false,
       "official_M": null
+    },
+    "eligibility_failure": {
+      "run_id": 53198851623,
+      "job_id": 164741111079,
+      "head": "036337d9fb83a5e2b86526fdbf4debcbf4ded594",
+      "result": "FAIL",
+      "passed": 7892,
+      "failed": 1,
+      "subtests_passed": 97,
+      "skipped": 0,
+      "case": "tests/test_operational_balance_automation_mongo.py::test_real_mongo_owner_opt_in_serial_lease_and_single_atomic_result[long-uncheckpointed-source]",
+      "assertion": "line102: outcome failed instead of success; returned error_code was not printed by the original assertion",
+      "artifact_id": 18426139109,
+      "archive_sha256": "58d254ec9a3b736c26b05aeb55d2755ae3594a316553069f0f977f5adda4f3fc",
+      "xml_sha256": "a76aea399324b27b1b690b323bdbb62c7b7d24b5310356370f892569e36acc7d",
+      "classification": "UNRESOLVED; original CI does not establish the exception code; no blind rerun, production change or acceptance",
+      "next_step": "Read-only independent lease analysis, then a focused isolated-real-Mongo diagnostic preserving the original B source and assertions",
+      "production_changed": false
     }
   },
   "official_access_observation": {
@@ -499,5 +517,44 @@
     "ui_input": "focus only on observed Code window; no typing, commands, data or authentication",
     "official_app_or_owner_access_proven": false,
     "diagnostics_stopped": true
+  },
+  "salla_identity_enumeration": {
+    "capture_span_utc": [
+      "2027-01-01T21:19:16Z",
+      "2027-01-01T21:29:37Z"
+    ],
+    "reported_rows": 242,
+    "observed_row_occurrences": 242,
+    "pages": 17,
+    "unique_ids": 241,
+    "duplicate_extra_occurrences": 1,
+    "fixed_window_unique_ids": 158,
+    "original159_seen_in_page_union": 158,
+    "original159_not_seen_in_page_union": 1,
+    "independent_reference_lookup_recovered": 1,
+    "independent_lookup_inside_fixed_window": true,
+    "independent_lookup_capture_utc": [
+      "2027-01-01T21:35:15Z",
+      "2027-01-01T21:35:17Z"
+    ],
+    "lookup_merged_into_enumeration": false,
+    "first_page_validation_unchanged": true,
+    "local_day_unique_counts": {
+      "2026-12-30": 88,
+      "2026-12-31": 79,
+      "2027-01-01": 74
+    },
+    "before_fixed_window": 69,
+    "at_or_after_fixed_window_end": 14,
+    "atomic": false,
+    "scope_complete": false,
+    "item_identity_complete": false,
+    "manifest_sha256": "ab387465c9508ba7b2f888efc453c2daac97e04a5bf2d7b045d537d1ad396423",
+    "summary_sha256": "68a504a215075b3105490b504ddafa9cab6c560e72a778b20e6ac9b640812356",
+    "independent_lookup_manifest_sha256": "69ac8617578eae2154e6be50e93303cdc27b532e3b2c671d8191ab14ee844e41",
+    "independent_lookup_projection_sha256": "4a0c600240c74b82cacddd28e61881b2c47063279d45b4e1e0d33c072d751c12",
+    "root_verification": "PASS: 18 page-projection hashes, summary/source/manifest, recomputed 242/241/158 and separate lookup membership/time",
+    "provider_writes": 0,
+    "production_changed": false
   }
 }
