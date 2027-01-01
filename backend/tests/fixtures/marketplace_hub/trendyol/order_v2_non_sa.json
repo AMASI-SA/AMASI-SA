@@ -1,0 +1,43 @@
+{
+  "provenance": {
+    "source_url": "https://developers.trendyol.com/v3.0/docs/2-get-shipment-packages",
+    "reviewed_on": "2026-12-30",
+    "api_version": "International Order V2; mandatory 2026-10-15",
+    "fixture_kind": "published-response-shape-sanitized-subset",
+    "sanitization": "Order/package/line/product identities and title are synthetic. Personal/contact/address fields omitted. Original sample RO country and TRY currency retained to prevent false Saudi qualification.",
+    "country_evidence": "Published example is RO/TRY and is a negative Saudi fixture, never an approved KSA response."
+  },
+  "response": {
+    "totalElements": 1,
+    "totalPages": 1,
+    "page": 0,
+    "size": 1,
+    "content": [
+      {
+        "orderNumber": "SYN-TRENDYOL-ORDER-1",
+        "orderCountryCode": "RO",
+        "supplierId": 99999999,
+        "shipmentPackageId": 3330001,
+        "currencyCode": "TRY",
+        "shipmentPackageStatus": "Delivered",
+        "status": "Delivered",
+        "lastModifiedDate": 1762865408581,
+        "lines": [
+          {
+            "quantity": 1,
+            "stockCode": "SYN-STOCK-BLUE",
+            "productName": "Synthetic blue product",
+            "contentId": 1239001,
+            "productSize": "One Size",
+            "productColor": "Green",
+            "currencyCode": "TRY",
+            "lineId": 4765001,
+            "barcode": "SYN-BARCODE-BLUE",
+            "orderLineItemStatusName": "Delivered",
+            "lineUnitPrice": 498.9
+          }
+        ]
+      }
+    ]
+  }
+}

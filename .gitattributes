@@ -1,0 +1,5 @@
+# Preserve the recovered local bundle bytes on Windows and Linux.
+backend/integrations/marketplaces/__init__.py text eol=lf
+backend/integrations/marketplaces/core.py text eol=lf
+backend/integrations/marketplaces/noon_statements.py text eol=lf
+backend/tests/test_marketplace_channels_v1.py text eol=lf
