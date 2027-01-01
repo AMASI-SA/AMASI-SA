@@ -7,7 +7,7 @@
   "source_base_sha": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
   "status_branch": "codex/competitor-observatory-2673-ops",
   "status_branch_base_sha": "6b69ea5eaf2af9edce30b305a2a18424ebdaf1c7",
-  "observed_at_utc": "2027-01-01 22:21:23 UTC",
+  "observed_at_utc": "2027-01-01T22:34:00Z",
   "activation_checkpoint_update": {
     "configuration_epoch": 2,
     "equivalent_native_binding_active": true,
@@ -208,7 +208,7 @@
   "production_changed": true,
   "continuity_ledger": "Issue1006 is at platform comment limit; current task issue2673, Draft2683 and this separate unmerged Ops status branch hold continuation. Ops commits must not be merged into source A2 or after B.",
   "next_safe_action": "Coordinate current qualified2718/bfaf onJ891e with exact2714 owner closure and explicit role confirmation/ACK. Inspect original native work/scheduler quiet-window gate, preserve sanitized read-only evidence, then recheck guard/origin immediately before allowed A/B steps. Do not infer handoff from inactive guard or createB/rehearse/prepare/merge/publish before current conditions pass. Requalify2715 UI patch after main release settles; private90-day/config cutover still needs actual due_slot=None and all prior work complete.",
-  "previous_status_checkpoint_sha": "930658658aaddbb0d1a306143dbd9e386340a611",
+  "previous_status_checkpoint_sha": "04cddf427412a1a46a8391f0a909100316c94f20",
   "historical_frozen_B_sha": "0954a2e528eeb1d8e8fb09436219162bbad9ca7e",
   "intent_commit_B": "094d15a5acd10cc5f7c46eba69de98cec9ac1f2b",
   "frozen_B_final_checks": {
@@ -1746,8 +1746,40 @@
       "AX_original_receipt_SHA256": "04937a317e98f8248e757ae0f280000af16161f4cfd4d479666a12fece212b76",
       "input_program_SHA256": "4fbe9d3b236be8ac918d3cccd04b28a09de7f2ef5b0928c4f9b0e102c594f458",
       "existing_untracked_and_unsaved_files_preserved": true,
-      "work_and_scheduler_state": "PENDING original quiet-window checks",
-      "guard_inactive_not_treated_as_role_handoff": true
+      "work_and_scheduler_state": "Native authenticated GET reads completed; bounded reference-review scope only; not all manual jobs/locks",
+      "guard_inactive_not_treated_as_role_handoff": true,
+      "latest_fresh_read": {
+        "at_utc": "2027-01-01T22:33:17.741826+00:00",
+        "guard_exit": 0,
+        "active": false,
+        "fresh_fetch_exit": 0,
+        "App_HEAD": "891e2c579bbd1742b97c791d422524b0824c9ffa",
+        "origin_HEAD": "891e2c579bbd1742b97c791d422524b0824c9ffa",
+        "branch": "hotfix/prod-snap-meta-final",
+        "tracked_changes": "",
+        "all_command_exits": 0,
+        "AX_original_receipt_SHA256": "42c5e73726d7f762df67e91acf69fafbb7befb9de905299857b4f1c7c1aaf23a"
+      }
+    },
+    "native_receiver_quiet_reads": {
+      "observed_at": "2027-01-01T22:32:51.524Z",
+      "representation": "Authenticated native GET rendered DOM, not raw HTTP wire bytes",
+      "cycle_status": "idle",
+      "cycle_phase": "complete",
+      "next_due_at": "2027-01-01T23:45:28.422000+00:00",
+      "reference_read_only": true,
+      "reference_truncated": false,
+      "reference_rows": 318,
+      "reference_active_count": 0,
+      "reference_status_counts": {
+        "succeeded": 283,
+        "needs_review": 35
+      },
+      "scope": "Bound owner reference-review jobs only; not all jobs or locks",
+      "cycle_DOM_original_SHA256": "d919f8981bf6aa067d82f4ed91e28250f1e7b02b1d7c48c28068712c476f9198",
+      "reference_DOM_original_SHA256": "2953bee8b7f014f9552794044e40981aa504ebdbb1df9e0e1ce2ff5197d96b3a",
+      "originals_private": true,
+      "no_mutating_request": true
     }
   },
   "current_real_UI_and_report_verification": {
