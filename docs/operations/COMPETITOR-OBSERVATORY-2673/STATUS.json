@@ -7,7 +7,7 @@
   "source_base_sha": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
   "status_branch": "codex/competitor-observatory-2673-ops",
   "status_branch_base_sha": "6b69ea5eaf2af9edce30b305a2a18424ebdaf1c7",
-  "observed_at_utc": "2027-01-01 21:25:34 UTC",
+  "observed_at_utc": "2027-01-01 21:35:27 UTC",
   "activation_checkpoint_update": {
     "configuration_epoch": 2,
     "equivalent_native_binding_active": true,
@@ -208,7 +208,7 @@
   "production_changed": true,
   "continuity_ledger": "Issue1006 is at platform comment limit; current task issue2673, Draft2683 and this separate unmerged Ops status branch hold continuation. Ops commits must not be merged into source A2 or after B.",
   "next_safe_action": "Collect2718/bfaf first-original CI and its own new candidate onJ891e while preserving2714. Await exact owner closure of the reported active shared lease plus current-source coordination/ACK and fresh native guard/Git/jobs/scheduler gates before shared work. Do not adopt prior2708/2715 candidates or reuse their results. Requalify2715 UI patch after the main observatory release settles. Private config/identity cutover still requires original due_slot and empty-work gates; worker/schedule unchanged.",
-  "previous_status_checkpoint_sha": "09c0233b98a5a82d9eefc2d8bc893495e214cd14",
+  "previous_status_checkpoint_sha": "0dc42677c462d5c1b3990b6f8d76aca0eeba7052",
   "historical_frozen_B_sha": "0954a2e528eeb1d8e8fb09436219162bbad9ca7e",
   "intent_commit_B": "094d15a5acd10cc5f7c46eba69de98cec9ac1f2b",
   "frozen_B_final_checks": {
@@ -672,7 +672,8 @@
     "no_lease_clear_abort_or_shared_input_by_this_chat": true,
     "coordination_update": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8291211609",
     "main_requalification_PR": 2718,
-    "queue_order_requires_exact_owner_closure_and_explicit_reconfirmation": true
+    "queue_order_requires_exact_owner_closure_and_explicit_reconfirmation": true,
+    "exact_owner_closure_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2714#issuecomment-8291419448"
   },
   "future_base_preflight": {
     "kind": "private_index_transfer_preflight_only",
@@ -1640,12 +1641,56 @@
       "resume_transfer": "PASS"
     },
     "first_original_CI": {
-      "status": "PENDING",
-      "prior_results_transferred": false,
-      "no_rerun_cancel": true
+      "status": "PENDING remaining original workflows",
+      "workflow_total": 10,
+      "workflow_success_latest": 7,
+      "workflow_pending_latest": 3,
+      "all_attempt1": true,
+      "no_rerun_cancel_or_prior_result_transfer": true,
+      "observatory_run": 53201893905,
+      "observatory_backend_job": 164750719133,
+      "observatory_frontend_job": 164750718971,
+      "observatory_backend_cases": 641,
+      "observatory_backend_actual_Mongo": true,
+      "observatory_backend_XML_failure_error_skip": 0,
+      "observatory_frontend_cases": 127,
+      "observatory_frontend_suites": 10,
+      "build_success": true,
+      "backend_artifact": 18425863753,
+      "backend_ZIP_bytes": 13990,
+      "backend_ZIP_SHA256": "00431d7924f62dd084208111eca0124d4fd0173fad89cda6aed3acfbce96bf89",
+      "independent_original_logs_matched_so_far": 16,
+      "original_artifacts_digest_size_CRC_verified_so_far": 10,
+      "captured_XML_records_so_far": 961,
+      "primary3_review_receipt_SHA256": "f32730e3bc18ab4d53fb45df8a5c1405b14aa1738fb1aa7cd623150743090b89",
+      "partial16_review_receipt_SHA256": "abf4acde0f0e7377a1b996561e77b628b2284310bcafe813b468d5f994bda6b9"
     },
     "candidate_for_this_source": {
-      "status": "PENDING",
+      "status": "SOURCE_DATA_GIT_REVIEW_PASS; NOT_ADOPTED",
+      "artifact": 18426965754,
+      "source": "bfafef07bf53de0007b280ed2386c8428e9114fc",
+      "base": "891e2c579bbd1742b97c791d422524b0824c9ffa",
+      "expires_at": "2027-01-03T21:26:21Z",
+      "ZIP_bytes": 519832,
+      "ZIP_SHA256": "57e3cdd0e6dfe0bcb75db825ca75d9307315b5b1725b87f68836f6d88284ad37",
+      "JSON_bytes": 1823077,
+      "JSON_SHA256": "673fba7559163fcd76b8fd2137b218c6ae6e3a2a9b48942375f5b08360e89bb2",
+      "manifest_counts": {
+        "frontend": 1516,
+        "backend": 1803,
+        "control": 375,
+        "unique_blobs": 3683
+      },
+      "all_Git_modes_IDs_sizes_SHA256_match": true,
+      "all6_critical_hashes_match": true,
+      "inherited_J_intent_unchanged": true,
+      "worktree_clean_before_after": true,
+      "original_Linux_loader_job": 164750718949,
+      "original_Linux_loader_step": 11,
+      "original_Linux_loader_success": true,
+      "Windows_loader_not_retried": true,
+      "runtime_release_id": "rg5-f8427155baf4e00dba1ca2d4ce8ad8a173ca1db708d8dddd9f119a8a32f84940",
+      "read_only_review_receipt_SHA256": "534fba217b15fc9a3b088ef3303b14c2be6777bcd55c279f30f286c860525ed9",
       "adopted": false,
       "B_created": false
     },
@@ -2509,7 +2554,7 @@
       "native_gate_completed": false
     },
     "manual_Code_visibility_step_requested": true,
-    "manual_Code_visibility_step_completed": "PENDING user response; not inferred from elapsed time",
+    "manual_Code_visibility_step_completed": "DEFERRED while other release guard reported active; pending closure/coordination before shared input",
     "latest_reader_support": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8291025411",
     "own_text_capture_after_reader_recovery": "Failed after kernel initialization and one window-reselection recovery; no input/native command",
     "read_only_support_followup": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8291128820"
