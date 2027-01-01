@@ -209,8 +209,8 @@
   },
   "production_changed": true,
   "continuity_ledger": "Issue1006 is at platform comment limit; current task issue2673, Draft2683 and this separate unmerged Ops status branch hold continuation. Ops commits must not be merged into source A2 or after B.",
-  "next_safe_action": "Collect original CI evidence for new Draft2707 without reruns or result transfer; original financial clock blocker may recur on unchanged0e42, but do not preclassify the new run. This patch changes navigation only and does not solve real batch429 by itself. Reviewed2702/ea3 stays frozen awaiting actual release role; no /app/lease/adoption/merge/publish. Private retention candidate remains PREPARED_NOT_APPLIED until both old/new due_slot=None, old work idle and identity/capabilities/duration/history conditions pass. Keep all existing monitoring running.",
-  "previous_status_checkpoint_sha": "0c15ba5f2f96b6f91dc0ae5ca3f8539f92decbba",
+  "next_safe_action": "Retain source2707 at897844 and collect remaining first original CI/evidence; governed observatory626backend/126frontend/build and original artifact passed, but full source qualification remains pending. Keep2702 frozen, no role/lease/publish assumed. One-field private candidate remains unactivated: safe no-due interval AND idle jobs are insufficient by themselves because native enrollment always creates a new90day expiry; resolve exact duration through reviewed preservation support or action-time authorization before any cutover. Do not bypass identity binding or edit live DB. Keep all monitoring and schedule unchanged.",
+  "previous_status_checkpoint_sha": "721ea36a136350b0df0c4c21fc3fc3e8f014745a",
   "historical_frozen_B_sha": "0954a2e528eeb1d8e8fb09436219162bbad9ca7e",
   "intent_commit_B": "094d15a5acd10cc5f7c46eba69de98cec9ac1f2b",
   "frozen_B_final_checks": {
@@ -2179,7 +2179,13 @@
       "No due slot for BOTH policies, all old work finished, ample buffer before next15:00",
       "Native identity and capabilities revalidated, existing authorization expiry preserved without silent extension",
       "Source definitions/history preserved and later scheduled native result independently qualified"
-    ]
+    ],
+    "activation_expiry_constraint": {
+      "source_reviewed": "service_auth.py IdentityService.assign records expires_at = now + IDENTITY_LIFETIME, fixed90days; strict descriptor accepts no expiry field",
+      "equivalent_rotation_preserving_existing_expiry_not_available_in_current_native_enrollment": true,
+      "no_enrollment_or_policy_change_attempted": true,
+      "next_action": "Before activation, either reviewed support for retaining original expiry or action-time confirmation of the actual new enrollment duration is necessary. Do not silently extend duration or modify DB/credential records."
+    }
   },
   "current_live_UI_report_followup_20270101": {
     "state": "PARTIAL_NATIVE_ACCEPTANCE",
@@ -2226,21 +2232,37 @@
     "secondary_total_passed": 154,
     "secondary_failures_errors_skips": 0,
     "primary_original_workflows": 10,
-    "primary_original_workflows_success_at_observation": 4,
-    "primary_original_workflows_pending_at_observation": 6,
+    "primary_original_workflows_success_at_observation": 6,
+    "primary_original_workflows_pending_at_observation": 4,
     "all_attempt1": true,
     "rerun_cancel": false,
     "observatory_run": 53158009949,
     "frontend_job": 164611918110,
     "frontend_API_success": true,
-    "frontend_original_log_not_yet_read": true,
+    "frontend_original_log_not_yet_read": false,
     "backend_job": 164611918512,
-    "backend_running_at_observation": true,
+    "backend_running_at_observation": false,
     "readiness_API_success": true,
     "CI_acceptance": "PENDING original log/artifact review and remaining jobs",
     "source_status_document": "docs/operations/COMPETITOR-OBSERVATORY-2673/NAVIGATION-RETRY-STATUS.json",
     "worker_config_image_policy_or_schedule_changed": false,
     "production_changed": false,
-    "release_B_merge_or_publish": false
+    "release_B_merge_or_publish": false,
+    "primary_Linux_observatory_backend": 626,
+    "primary_Linux_new_navigation_cases": 38,
+    "primary_Linux_frontend": 126,
+    "primary_Linux_frontend_suites": 10,
+    "primary_Linux_build_success": true,
+    "backend_API_success": true,
+    "original_logs_independently_matched": 2,
+    "backend_artifact": 18408508542,
+    "artifact_size_bytes": 13292,
+    "artifact_ZIP_SHA256": "711f9317c9adc135c548a60f96003f04a2dbef517493b712ad996c9d7edfa4c6",
+    "artifact_CRC_XML_cases": 626,
+    "artifact_failures_errors_skips": 0,
+    "backend_log_SHA256": "6ef92684a8daaeb3d8c4b73fafed6a743139ff1231462b3731a48f95c517a6cf",
+    "frontend_log_SHA256": "1576caf101952a5547743db744a315ed2f3c1dd7691f20b11a4e8a49ed4bd627",
+    "evidence_index_SHA256": "e4985f14f96595362bbbb61fbd7646ca3e37c5b3c1a17ca22c6f78a08f08d65a",
+    "dependency_and_runner_warnings_preserved": true
   }
 }
