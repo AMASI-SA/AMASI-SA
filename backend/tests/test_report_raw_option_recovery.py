@@ -242,3 +242,72 @@ def test_unbilled_estimate_distinguishes_explicit_absence_from_unusable_provider
         unpriced = calculate_catalog_line_cost(item, current_report=True, use_recorded_choices=True, **kwargs)
         assert unpriced["calculation_cost_available"] is False
         assert "base_cost_or_fx_missing" in unpriced["missing_cost_reasons"]
+
+
+@pytest.mark.parametrize("kind", ["text", "textarea"])
+@pytest.mark.parametrize("binding", ["__option__", "filled"])
+@pytest.mark.parametrize("answers,expected", [
+    ([], 118),
+    ([{"option_id": "name", "value": ""}], 118),
+    ([{"option_id": "name", "value": "   "}], 118),
+    ([{"option_id": "name", "value": "اسم"}], 128),
+    (None, None),
+    ([{"id": "ambiguous"}], None),
+])
+def test_optional_name_cost_on_verified_order_line(kind, binding, answers, expected):
+    order, raw = fixture()
+    item = order["products"][0]
+    source = raw["raw_by_source"]["salla_direct"]["items"][0]
+    source["options"] = answers
+    attach_report_option_evidence([order], [raw])
+    field = {"id": "name", "name": "الاسم على السديري", "type": kind,
+             "required": False, "values": []}
+    kwargs = dict(product={"options": [field]}, profile={"base_cost": 115},
+                  product_bindings=[{"id": "bag-link", "resource_id": "bag"}],
+                  resources={"bag": {"unit_cost": 3}, "emb": {"unit_cost": 10}},
+                  option_bindings=[{"id": "name-link", "option_id": "name",
+                                    "option_name": field["name"], "value_id": binding,
+                                    "mode": "resource", "resource_id": "emb"}])
+
+    def calculate():
+        return calculate_catalog_line_cost(item, current_report=True,
+                                           use_recorded_choices=True, **kwargs)
+
+    result = calculate()
+    assert result["calculation_cost_available"] is (expected is not None)
+    if expected is not None:
+        assert result["line_total"] == 2 * expected
+    if answers == []:
+        field["required"] = True
+        assert not calculate()["calculation_cost_available"]
+        field["required"] = False
+        field["visibility"] = "on_condition"
+        assert not calculate()["calculation_cost_available"]
+
+
+def test_embroidery_total_across_products_keeps_paid_names_and_packaging():
+    total = 0
+    for label, base, count, value in (
+        ("الاسم على السديري", 65, 1, "اسم"),
+        ("اسم الطفل", 115, 5, "اسم"),
+        ("الاسم على السديري", 115, 1, None),
+    ):
+        order, raw = fixture()
+        item = order["products"][0]
+        source = raw["raw_by_source"]["salla_direct"]["items"][0]
+        item["quantity"] = source["quantity"] = count
+        if value:
+            source["options"].append({"option_id": "name", "value": value})
+        attach_report_option_evidence([order], [raw])
+        result = calculate_catalog_line_cost(
+            item, current_report=True, use_recorded_choices=True,
+            product={"options": [{"id": "name", "name": label, "type": "text",
+                                  "required": False, "values": []}]},
+            profile={"base_cost": base},
+            product_bindings=[{"id": "bag-link", "resource_id": "bag"}],
+            resources={"bag": {"unit_cost": 3}},
+            option_bindings=[{"id": "name-link", "option_id": "name", "option_name": label,
+                              "value_id": "__option__", "mode": "direct", "direct_amount": 10}])
+        assert result["calculation_cost_available"]
+        total += result["line_total"]
+    assert total == 836
