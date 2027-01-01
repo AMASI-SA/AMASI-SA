@@ -87,8 +87,11 @@ subtests**, zero skips/failures/errors, on a real replica set plus a separate
 standalone. Targeted current production-driver runs passed 33 planner/pipeline
 cases and 69 intake/component/ingress cases (overlap is not added to the broad
 count). The final broad current-driver run is in progress. Vite compilation and
-33 monitoring UI cases passed. Final acceptance remains pending until the
-integrated source and newly added exchange linkage are checked.
+33 monitoring UI cases initially passed, then the combined monitoring/exchange
+UI passed 63 cases and a fresh Vite build. The coordinator's latest exchange,
+pipeline and strict-source run passed 48 cases. Final broad acceptance is still
+blocked by the nonmaterial-snapshot assertion described in the matrix; targeted
+and class reruns have not reproduced its initial failure.
 
 A bounded read-only live observation confirmed running source
 `2e81f3886a3b8907dd44027e60a3c2599ad4a24d` and saved inventory generation
@@ -121,9 +124,14 @@ substitute for them.
 
 Exchange review identified a pre-existing gap: the financial exchange register
 does not link/create a canonical replacement order, and a financial shipping
-status is not physical issue proof. A bounded additive link to an **existing**
-replacement order is being implemented. It reuses that order's reservation and
-handoff identity rather than create an order, hold, issue or posting again.
+status is not physical issue proof. The bounded additive link now binds an
+**existing** replacement order. It reuses that order's reservation and handoff
+identity rather than create an order, hold, issue or posting again. Immutable
+metadata has unique owner/case/order/source/request identities and an
+insert-only operational capability; actual existing `save_exchange` output and
+inspected-return/issue/replay were tested. Different SKU/variant is supported;
+many-to-many or different-unit-count conversions remain explicit review cases,
+not automatically approved inventory math.
 
 The mandatory #1006 checkpoint comment was attempted and GitHub refused it
 with HTTP 403 because that shared issue already exceeds 2500 comments. Its

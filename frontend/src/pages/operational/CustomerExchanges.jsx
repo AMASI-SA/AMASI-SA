@@ -1,9 +1,10 @@
-import React, {useEffect, useRef, useState} from 'react';
+import React, {lazy, Suspense, useEffect, useRef, useState} from 'react';
 import {operationalApi as api, requestId, messageFor} from './api';
 import {Field, Notice} from './OpeningBalances';
 import {visibleOperationalRead} from './visibleOperationalRead';
 import './operational.css';
 import OperationalToolBack from './OperationalToolBack';
+const ExchangeInventoryBinding=lazy(()=>import('../inventory/ExchangeInventoryBinding'));
 
 const localTime = () => {const d=new Date();return new Date(d.getTime()-d.getTimezoneOffset()*60000).toISOString().slice(0,16);};
 const emptyPayment = () => ({amount:'',bank_id:'',reference:'',paid_at:localTime(),existing_movement_id:null});
@@ -49,6 +50,7 @@ function ExchangeForm({context}){
   const lock=useRef(false),search=useRef(0);
   const readLane=useRef({pending:null}),quoteLane=useRef({pending:null}),orderLane=useRef({pending:null});
   const [revision,setRevision]=useState(0),[orderRead,setOrderRead]=useState(null);
+  const [inventoryCase,setInventoryCase]=useState(null);
   const writable=context.status==='active'&&context.permissions?.move;
   const disabled=!writable||busy||loading||!!pending||!!restored.error;
   useEffect(()=>visibleOperationalRead(async config=>{
@@ -139,6 +141,8 @@ function ExchangeForm({context}){
         {c.purchases.map(p=><p key={p.id}>فاتورة {p.invoice_number} · {p.supplier_name} · صافي {p.net} + ضريبة {p.tax} = {p.gross} ريال</p>)}
         {c.contributions.map(p=><p key={p.movement_id}>مساهمة {p.amount} ريال · {p.bank_name} · {p.reference}</p>)}
         <nav><button disabled={disabled||c.purchase_status==='purchased'} onClick={()=>openCase(c,'purchase')}>شراء بدل</button><button disabled={disabled} onClick={()=>openCase(c,'contribution')}>تسجيل مساهمة العميل</button><button disabled={disabled||c.shipping.status==='completed'} onClick={()=>openCase(c,'shipping_completed')}>تأكيد تنفيذ الشحنة</button></nav>
+        {context.can_manage_inventory_opening===true&&<button type="button" disabled={busy||loading} onClick={()=>setInventoryCase(c.id)}>متابعة مخزون البدل</button>}
+        {inventoryCase===c.id&&context.can_manage_inventory_opening===true&&<Suspense fallback={<p role="status">جارٍ فتح متابعة مخزون البدل…</p>}><ExchangeInventoryBinding key={scope+':'+c.id} caseId={c.id} sessionScope={scope} onClose={()=>setInventoryCase(null)}/></Suspense>}
       </article>)}
     </section>
   </main>;

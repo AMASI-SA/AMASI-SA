@@ -3333,6 +3333,8 @@ from inventory_stocktake_routes import make_inventory_stocktake_router
 api.include_router(make_inventory_stocktake_router(db, current_user))
 from inventory_integrity_routes import make_inventory_integrity_router
 api.include_router(make_inventory_integrity_router(db, current_user))
+from inventory_exchange_link_routes import make_inventory_exchange_link_router
+api.include_router(make_inventory_exchange_link_router(db, current_user))
 attach_settlements_routes(api, db)
 attach_accounts_routes(api, db)
 attach_transfers_routes(api, db)
@@ -3862,6 +3864,8 @@ async def _global_startup() -> None:
     await ensure_recurring_obligation_indexes(db)
     await ensure_counterparties_indexes(db)
     await ensure_purchase_invoices_indexes(db)
+    from inventory_exchange_link import ensure_indexes as ensure_inventory_exchange_link_indexes
+    await ensure_inventory_exchange_link_indexes(db)
     await ensure_custom_app_indexes(db)
     await ensure_ad_account_indexes(db)
     await ensure_financial_provider_app_indexes(db)

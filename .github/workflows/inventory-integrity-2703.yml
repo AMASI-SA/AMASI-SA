@@ -11,12 +11,16 @@ on:
       - 'backend/salla_integration/webhook_*.py'
       - 'backend/background_worker_runtime.py'
       - 'backend/server.py'
+      - 'backend/operational_atomic.py'
       - 'backend/tests/test_inventory_*'
       - 'backend/tests/requirements-inventory-integrity.txt'
       - 'frontend/src/pages/inventory/InventoryIntegrityView*'
       - 'frontend/src/pages/InventoryWorkspace.jsx'
       - 'frontend/src/pages/operational/InventoryWorkspace.test.jsx'
       - 'frontend/src/services/inventoryIntegrity.js'
+      - 'frontend/src/pages/inventory/ExchangeInventoryBinding*'
+      - 'frontend/src/pages/operational/CustomerExchanges*'
+      - 'frontend/src/services/exchangeInventory.js'
       - '.github/workflows/inventory-integrity-2703.yml'
   workflow_dispatch:
 
@@ -71,6 +75,7 @@ jobs:
             backend/tests/test_inventory_integrity_read.py \
             backend/tests/test_inventory_integrity_mongo.py \
             backend/tests/test_inventory_salla_observer.py \
+            backend/tests/test_inventory_exchange_link.py \
             backend/tests/test_stock_component_consumption.py \
             backend/tests/test_bundle_fulfillment_v2.py \
             backend/tests/test_g47_component_lifecycle_integration.py \
@@ -126,16 +131,19 @@ jobs:
         env:
           CI: 'true'
         run: >-
-          yarn test --watchAll=false --runInBand --testMatch '**/src/**/*.test.jsx'
+          yarn test --watchAll=false --runInBand --testMatch '**/src/**/*.test.{js,jsx}'
           --runTestsByPath src/pages/inventory/InventoryIntegrityView.test.jsx
           src/pages/operational/InventoryWorkspace.test.jsx
+          src/pages/inventory/ExchangeInventoryBinding.test.jsx
+          src/pages/operational/CustomerExchanges.test.jsx
+          src/services/exchangeInventory.test.js
           --json --outputFile=inventory-2703-ui.json
       - name: Require executed UI tests
         working-directory: frontend
         run: |
           node - <<'JS'
           const r = require('./inventory-2703-ui.json');
-          if (!r.success || r.numPassedTests < 30 || r.numPendingTests || r.numTodoTests || r.numFailedTests) process.exit(1);
+          if (!r.success || r.numPassedTests < 50 || r.numPendingTests || r.numTodoTests || r.numFailedTests) process.exit(1);
           console.log(`${r.numPassedTests} UI cases passed without skips`);
           JS
       - uses: actions/upload-artifact@v4

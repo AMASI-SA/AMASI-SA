@@ -2,13 +2,13 @@
   "task": "AMASI-SA/AMASI-SA#2703",
   "branch": "codex/inventory-engine-2703",
   "base": "0e42e04bd2",
-  "phase": "WIP: native lifecycle/intake/observer verified in compatibility profile; production-driver acceptance and exchange linkage in progress",
+  "phase": "WIP: native lifecycle, observer and exchange linkage implemented; broad current-driver regression inconsistency under investigation",
   "production_changed": false,
   "deployment": "not authorized; not attempted",
   "correction": "preview only; no production backfill",
-  "verification": {"compatibility_cases": 505, "subtests": 15, "result": "passed", "production_driver_focused_cases": [33, 69], "ui_cases": 33, "vite_build": "passed", "final_combined": "pending"},
+  "verification": {"compatibility_cases": 505, "compatibility_subtests": 15, "production_driver_broad": {"passed": 511, "failed": 1, "subtests_passed": 15}, "production_driver_focused_cases": [33, 69, 48], "ui_cases": 63, "vite_build": "passed", "final_combined": "blocked: nonmaterial snapshot assertion not yet explained"},
   "test_profile_correction": "initial driver pins came from older checkout; current-driver profile Motor3.7.1/PyMongo4.18.3/AnyIO4.14.2 now verified in focused cases; local Pillow13.0.0 differs from Linux13.0.0+mezan.1",
   "continuity_1006": "comment refused HTTP403: issue exceeds2500comments; existing history preserved",
   "live_audit": "bounded physical observation only; full48h/open-order audit unavailable through connector",
-  "next_safe_action": "Finish existing-order exchange metadata linkage; verify final combined current-driver source and Linux CI before PR readiness."
+  "next_safe_action": "Resolve or classify the broad current-driver nonmaterial-snapshot failure with retained diagnostics; run Linux production-constrained CI and independent review before PR readiness."
 }
