@@ -127,6 +127,58 @@ def _issued(hold: dict) -> list[dict]:
              "consumed_by": hold.get("consumed_by")} for part in hold.get("allocations") or []]
 
 
+def _issue_hash_value(value: Any) -> Any:
+    if isinstance(value, datetime):
+        # Mongo's default datetime view is naive UTC. Normalize this trusted
+        # persisted value identically to a timezone-aware read of the same BSON.
+        if value.tzinfo is None:
+            value = value.replace(tzinfo=timezone.utc)
+        return value.astimezone(timezone.utc).isoformat()
+    if isinstance(value, dict):
+        return {key: _issue_hash_value(part) for key, part in value.items()}
+    if isinstance(value, list):
+        return [_issue_hash_value(part) for part in value]
+    return value
+
+
+def legacy_issue_allocations_hash(parts: list[dict]) -> str:
+    """Hash an original legacy issue prefix without numeric/BSON ambiguity.
+
+    The allocation order is significant: existing return issue identities use
+    the reservation Mongo identity plus this immutable allocation index.
+    """
+    if (not isinstance(parts, list) or not parts or len(parts) > MAX_LINES
+            or any(not isinstance(part, dict) for part in parts)):
+        _fail("inventory_legacy_issue_origin_invalid")
+    normalized = _issue_hash_value(deepcopy(parts))
+    for part in normalized:
+        part["quantity"] = format(_number(part.get("quantity"), positive=True).normalize(), "f")
+    return _hash(normalized)
+
+
+def _legacy_issue_origin(hold: dict, issues: list[dict]) -> dict | None:
+    if hold.get("lifecycle_version") == VERSION or hold.get("status") != "consumed" or not issues:
+        return None
+    if "legacy_issue_origin" in hold:
+        _fail("inventory_legacy_issue_origin_conflict")
+    reservation_id, mongo_id = _text(hold.get("id")), hold.get("_id")
+    if not reservation_id or mongo_id is None:
+        _fail("inventory_legacy_issue_origin_identity_required")
+    revision = hold.get("source_revision")
+    if revision is not None and (type(revision) is not int or revision < 0):
+        _fail("inventory_legacy_issue_origin_context_invalid")
+    context = {}
+    for key in ("consumed_at", "consumed_batch_id", "consumed_by", "source_updated_at"):
+        value = _issue_hash_value(hold.get(key))
+        if value is not None and not isinstance(value, str):
+            _fail("inventory_legacy_issue_origin_context_invalid")
+        context[key] = value or None
+    return {"version": 1, "allocation_start": 0, "allocation_count": len(issues),
+        "allocations_hash": legacy_issue_allocations_hash(issues),
+        "reservation_id": reservation_id, "reservation_mongo_id": str(mongo_id),
+        "source_revision": revision, **context}
+
+
 def _sum(parts: list[dict]) -> Decimal:
     return sum((_number(part["quantity"], positive=True) for part in parts), Decimal(0))
 
@@ -249,7 +301,7 @@ async def reconcile_inventory_reservations(
                     await _validated_allocations(scoped, owner, number, key, line,
                         max(Decimal(0), wanted - issued),
                         ignored_line_keys=candidates | removed, pin=False)
-                prepared[key] = (wanted, issues, issued, identity)
+                prepared[key] = (wanted, issues, issued, identity, _legacy_issue_origin(old, issues))
             except HTTPException as exc:
                 errors[key] = exc.detail.get("code") if isinstance(exc.detail, dict) else _text(exc.detail)
         ignored = set(prepared) | removed
@@ -268,7 +320,7 @@ async def reconcile_inventory_reservations(
                 continue
             if line.get("requires_branch_inventory") is not True and not old:
                 continue
-            wanted, issues, issued, identity = prepared[key]
+            wanted, issues, issued, identity, legacy_origin = prepared[key]
             # A failure after preflight is a transaction conflict, not a line
             # exclusion: abort all prior replacements so no overlap can commit.
             allocations = (await _validated_allocations(scoped, owner, number, key,
@@ -291,6 +343,8 @@ async def reconcile_inventory_reservations(
             if issues:
                 patch.update(consumed_at=issues[-1].get("consumed_at"),
                              consumed_batch_id=issues[-1].get("consumed_batch_id"))
+            if legacy_origin is not None:
+                patch["legacy_issue_origin"] = legacy_origin
             old_parts = _active(old)
             changed = old_parts != allocations or old.get("requested_quantity") != patch["requested_quantity"]
             row = await _save_hold(scoped, row_selector, old, patch)
@@ -303,7 +357,7 @@ async def reconcile_inventory_reservations(
                 shortages.append({"line_key": key, "requested_quantity": _stored(wanted),
                     "reserved_quantity": _stored(held), "issued_quantity": _stored(issued),
                     "missing_quantity": _stored(wanted - held - issued)})
-            if changed:
+            if changed and (legacy_origin is None or old_parts or allocations):
                 await _event(scoped, owner=owner, number=number, hold=row,
                     kind="inventory_reservation_amended" if old_parts else "inventory_reserved",
                     before=old_parts, after=allocations, actor_id=actor_id,

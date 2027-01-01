@@ -10,10 +10,10 @@
   "new_flags_default": "OFF",
   "verification": {
     "hosted_checkpoint": {
-      "sha": "455f7828a66aee5233585714ef2c370355e0dd52",
-      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53152583043",
-      "native_passed": 527,
-      "subtests_passed": 15,
+      "sha": "924db15e87f236c5b0b507d63e82ed54ff8f8537",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53158124452",
+      "native_passed": 605,
+      "subtests_passed": 22,
       "ui_passed": 63,
       "skips_errors_failures": 0,
       "profile": "Linux/Python3.12 production constraints, including Pillow13.0.0+mezan.1"
@@ -24,6 +24,10 @@
       "original_runner_team_diagnostics": {"passed": 6},
       "transition_regressions": {"passed": 10, "subtests_passed": 5},
       "actual_source_shapes_and_legacy_cutoff": {"passed": 7, "subtests_passed": 2},
+      "reader_raw_bytes_and_returns": {"passed": 42},
+      "combined_lifecycle_reader_return_exchange": {"passed": 100},
+      "inventory_plus_original_wire_protocols": {"passed": 258, "inventory_cases": 82},
+      "erp_inventory_edge_http": {"passed": 35},
       "overlap_rule": "Do not sum selections or apply earlier success to later code automatically"
     },
     "earlier_windows_broad": {
@@ -40,7 +44,9 @@
     },
     "exact_latest_head": "PR2706 checks and immutable #2703 checkpoint comments bind subsequent source/tree identities; this file is not a release identity"
   },
-  "independent_review": "Found and corrected coalesced pending-review eligibility loss; expanded source-shape/status precedence coverage; no additional concrete writer/claim/cancel/worker boundary issue reported",
+  "independent_review": "Corrected coalesced eligibility/status-shape and pilot-reader lineage/actor/time/quantity gaps; no second writer or authority granted. Service/wire integration has its own exact-head CI gate.",
+  "frozen_wire": {"sha": "8af37eb61223af685696e89ca3741574570ca4cf", "file_sha256": "dbaa7f148e0c482c195e312a6322d3fdb3ced192bc05a14434fc811036a6e043", "bytes": 15460},
+  "erp_service": "Default-OFF existing-HMAC thin fixed13 reader; SourceA/RG verified separately from nullable deploymentM; no grant/flag/runtime activation. Legacy ERP M gate requires external Root attestation.",
   "test_profile_correction": "Initial Motor3.3.1/PyMongo4.6.3 runs were compatibility only; current drivers verified separately and Linux actual constraints passed. Local upstream Pillow13.0.0 remains a disclosed platform exception.",
   "continuity_1006": "comment refused HTTP403: issue exceeds2500comments; existing history preserved",
   "live_audit": "Bounded physical observation only; full last48h/open-order source and movement export unavailable through connected reader",

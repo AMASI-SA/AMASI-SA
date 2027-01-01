@@ -21,6 +21,17 @@ This is evidence for that checkpoint, not automatic proof for later source.
 
 ## Follow-up source corrections
 
+Checkpoint924db15e87f236c5b0b507d63e82ed54ff8f8537 / tree
+f819bb9eb72e426e3af75a6e2a4454aecc1ce3be passed605 cases plus22subtests and63UI
+cases in [run53158124452](https://github.com/AMASI-SA/AMASI-SA/actions/runs/53158124452),
+with production-constrained Linux dependencies and zero skips/errors/failures.
+All repository checks completed:69success,6conditionally skipped,1failed
+financial job with the same three independently reproduced baseline failures
+(9831pass/3fail plus173subtests). Stock eligibility passed7893 plus97subtests.
+Review-completion's affected contract step passed1101 plus596subtests.
+These overlap and are not combined totals. Follow-up ERP reader/service code
+must obtain its own exact-head report, not inherit924db's success.
+
 - Canonical legacy worker composition is byte-identical to the production
   `background_worker_runtime.py`. New inventory jobs compose separately in
   the existing managed child, with its parent-death supervision, heartbeat,
@@ -53,6 +64,22 @@ This is evidence for that checkpoint, not automatic proof for later source.
   instant/timezone, not the producer's root display day. The old-cohort test
   proves a queued historical order leaves its original hold unchanged and
   the legacy handoff still issues once, without new lifecycle attribution.
+- Joint ERP review found that the existing fixed-cohort reader rejected new
+  partial-issue fields. Its conditional v3 compatibility now separates active
+  and issued allocations, proves native-envelope/slice identity and retains
+  positive legacy-adoption origins without creating physical events. Independent
+  review also closed actor/time and individual-positive-quantity proof gaps.
+  Actual-Mongo reader/raw-byte/return cases passed42; the combined native
+  lifecycle/reader/return/exchange selection passed100. A thin independently
+  default-OFF HMAC read edge reuses the same helper; it has separate tests/CI.
+  The pure inventory wire was frozen at8af37eb61223af685696e89ca3741574570ca4cf;
+  its82 tests plus original protocol regressions passed258. Original financial
+  wire limits and modules remain unchanged. The final thin-edge selection
+  passed35 actual-Mongo HTTP cases, including fresh owner/paused-control reads,
+  durable nonce/rate controls, exact raw bytes, strict manifest types, source/
+  profile drift, response-overhead413, unresolved409 and unavailable503. Inbound
+  invalid/oversize headers/body remain401 before admission. All new code still
+  needs its exact-head CI record. See [ERP contract](ERP-SOURCE-CONTRACT.md).
 
 ## Preserved Windows failure diagnosis
 

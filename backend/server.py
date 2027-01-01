@@ -3780,6 +3780,9 @@ app.state.erp_order_period_routes_mounted = mount_erp_order_period(api, db)
 # Reconciled monetary facts use an independent default-off source capability.
 from erp_order_source.financial_routes import mount_erp_financial_source_if_enabled as mount_erp_financial_source
 app.state.erp_financial_source_routes_mounted = mount_erp_financial_source(api, db)
+# Original pilot inventory evidence has an independent, default-off read scope.
+from erp_order_source.inventory_routes import mount_erp_inventory_source_if_enabled as mount_erp_inventory_source
+app.state.erp_inventory_source_routes_mounted = mount_erp_inventory_source(api, db)
 app.include_router(api)
 
 # CORS — production origins are explicit and never fall back to wildcard.

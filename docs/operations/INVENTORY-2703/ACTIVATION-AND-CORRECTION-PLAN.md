@@ -28,6 +28,12 @@ new switches OFF until the owner approves the exact candidate and this plan.
    source, existing source movement IDs remain unchanged, and the ERP native
    destination must not create a second hold, physical decrement, opening
    replay or financial posting. ERP cutover T must be explicitly approved.
+   Review [the source contract](ERP-SOURCE-CONTRACT.md): ERP must explicitly
+   validate private-v3/22pins and original issue crosswalks before lifecycle
+   evidence is accepted. Draft persistence ACK is not a Native stock effect.
+   The default-OFF purpose-specific service read edge does not activate an
+   existing grant or permit copying owner JWT credentials to a worker. SourceA
+   and deploymentM remain separate; unknown M needs the official Root sidecar.
 
 ## Deployment, still inactive
 
@@ -37,11 +43,12 @@ package/deployed identity proofs. No release rehearsal, lease or publication
 has been performed in this task. Completion requires newer visible Deployment
 Succeeded and all official deployed probes; starting a deployment is not proof.
 
-Deploy the reviewed source with all three new flags OFF:
+Deploy the reviewed source with all new flags OFF:
 
 - `MEZAN_INVENTORY_PENDING_REVIEW_ENABLED`
 - `MEZAN_INVENTORY_SALLA_OBSERVATION_ENABLED`
 - `MEZAN_INVENTORY_EXCHANGE_LINK_ENABLED`
+- `MEZAN_ERP_INVENTORY_SOURCE_ENABLED`
 
 Validate owner-only private GET views, unchanged employee/preparation/shipping
 paths, disabled write capabilities and current release identity. The source

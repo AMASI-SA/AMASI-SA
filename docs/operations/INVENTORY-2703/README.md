@@ -41,6 +41,9 @@ preserved in the original checkout. The release protocol is not being run.
   and release are source events, not ERP stock documents. No second physical
   decrement, GL/SLE writer, opening replay or integration callback is added.
   Coordination: [ERP462](https://github.com/AMASI-SA/mezan-erp-core/issues/462#issuecomment-8281541059).
+  The [ERP source contract](ERP-SOURCE-CONTRACT.md) distinguishes native and
+  derived issue origins, bounded pilot13 schemas, original supplier receipts,
+  Draft versus physical-effect ACK, and the proposed service read edge.
 
 ## Implementation sequence
 

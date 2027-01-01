@@ -5,7 +5,10 @@ No transaction, allocation, movement or database collaborator is mocked.
 """
 import asyncio
 from copy import deepcopy
+from datetime import datetime, timezone
 from decimal import Decimal
+import hashlib
+import json
 import os
 from pathlib import Path
 import sys
@@ -19,11 +22,11 @@ from motor.motor_asyncio import AsyncIOMotorClient
 
 from inventory_reservation_lifecycle import (
     DECISIONS, EVENTS, LOCATIONS, RESERVATIONS, consume_inventory_reservations,
-    issued_history, reconcile_inventory_reservations,
+    issued_history, legacy_issue_allocations_hash, reconcile_inventory_reservations,
 )
 from operational_atomic import operational_owner
 from product_inventory_rules import build_inventory_configuration_key
-from fulfillment_v2_routes import ensure_fulfillment_indexes
+from fulfillment_v2_routes import ensure_fulfillment_indexes, _consume_order_inventory_reservations
 
 STAMP = "2040-01-01T00:00:00+00:00"
 LATER = "2040-01-01T00:01:00+00:00"
@@ -62,6 +65,21 @@ class InventoryLifecycleRules(unittest.TestCase):
         self.assertEqual(view["status"], "consumed")
         self.assertEqual(view["consumed_batch_id"], "second")
         self.assertEqual(hold["quantity"], 4)
+
+    def test_legacy_origin_hash_normalizes_quantity_and_bson_time_without_reordering(self):
+        parts = [{"receipt_id": "a", "quantity": 1.0, "consumed_at": datetime(2040, 1, 1)},
+                 {"receipt_id": "b", "quantity": Decimal("2.00")}]
+        equivalent = [{"receipt_id": "a", "quantity": 1, "consumed_at": datetime(2040, 1, 1, tzinfo=timezone.utc)},
+                      {"receipt_id": "b", "quantity": 2}]
+        normalized = [{"receipt_id": "a", "quantity": "1", "consumed_at": STAMP},
+                      {"receipt_id": "b", "quantity": "2"}]
+        expected = hashlib.sha256(json.dumps(normalized, sort_keys=True, ensure_ascii=False,
+            separators=(",", ":")).encode()).hexdigest()
+        self.assertEqual(legacy_issue_allocations_hash(parts), expected)
+        self.assertEqual(legacy_issue_allocations_hash(equivalent), expected)
+        self.assertNotEqual(legacy_issue_allocations_hash(list(reversed(parts))), expected)
+        with self.assertRaises(HTTPException):
+            legacy_issue_allocations_hash([])
 
 
 @unittest.skipUnless(os.environ.get("MZ2_TEST_MONGO_URI"), "requires local replica set")
@@ -124,6 +142,21 @@ class InventoryLifecycleMongo(unittest.IsolatedAsyncioTestCase):
     async def issue(self, batch="handoff", orders=None, **extra):
         return await consume_inventory_reservations(self.db, user_id="owner", order_numbers=orders or ["order"],
             actor_id="employee", batch_id=batch, **extra)
+
+    async def seed_legacy_consumed(self):
+        allocations = [{"inventory_row_key": "receipt:lot", "location_id": "location",
+            "receipt_id": "lot", "lot_id": "lot", "warehouse_id": "warehouse",
+            "item_index": 0, "quantity": 1} for _ in range(2)]
+        await self.db[RESERVATIONS].insert_one({"id": "legacy-hold", "user_id": "owner",
+            "order_number": "order", "line_key": "line", "status": "active", "quantity": 2,
+            "product_id": "1001", "mezan_product_id": "local-product", "variant_id": "v1",
+            "sku": "SKU-1", "allocations": allocations, "source_revision": 0,
+            "source_updated_at": "2039-12-31T23:59:00+00:00"})
+        self.assertEqual(await _consume_order_inventory_reservations(self.db, user_id="owner",
+            order_numbers=["order"], actor_id="legacy-employee", batch_id="legacy-handoff"), 1)
+        self.assertEqual(await self.physical(), 98)
+        self.assertEqual(await self.db[EVENTS].count_documents({}), 0)
+        return await self.hold()
 
     async def hold(self, key="line", order="order"):
         return await self.db[RESERVATIONS].find_one({"user_id": "owner", "order_number": order, "line_key": key})
@@ -364,6 +397,123 @@ class InventoryLifecycleMongo(unittest.IsolatedAsyncioTestCase):
         self.assertEqual((await self.hold())["issued_allocations"], original)
         self.assertEqual(await self.issue("new-batch"), 0)
         self.assertEqual(await self.physical(), 98)
+
+    async def test_legacy_origin_is_immutable_across_adoption_native_issue_amendment_and_cancel(self):
+        from customer_return_restock import issue_id
+        legacy = await self.seed_legacy_consumed()
+        original_ids = [issue_id(legacy, index) for index in range(2)]
+        expected_prefix = [{**deepcopy(part), "consumed_at": legacy["consumed_at"],
+            "consumed_batch_id": legacy["consumed_batch_id"], "consumed_by": legacy["consumed_by"]}
+            for part in legacy["allocations"]]
+        await self.source("order", 2)
+        result = await self.reconcile([self.line(2, allocated=0)], revision=2)
+        self.assertEqual(result["exceptions"], [])
+        adopted = await self.hold()
+        origin = deepcopy(adopted["legacy_issue_origin"])
+        self.assertEqual(origin, {"version": 1, "allocation_start": 0, "allocation_count": 2,
+            "allocations_hash": legacy_issue_allocations_hash(expected_prefix),
+            "reservation_id": legacy["id"], "reservation_mongo_id": str(legacy["_id"]),
+            "consumed_at": legacy["consumed_at"], "consumed_batch_id": "legacy-handoff",
+            "consumed_by": "legacy-employee", "source_revision": 0,
+            "source_updated_at": "2039-12-31T23:59:00+00:00"})
+        self.assertEqual(adopted["issued_allocations"], expected_prefix)
+        self.assertEqual([issue_id(adopted, index) for index in range(2)], original_ids)
+        self.assertEqual(await self.physical(), 98)
+        self.assertEqual(await self.db[EVENTS].count_documents({}), 0)
+        await self.reconcile([self.line(2, allocated=0)], revision=2)
+        self.assertEqual((await self.hold())["legacy_issue_origin"], origin)
+        self.assertEqual(await self.db[EVENTS].count_documents({}), 0)
+
+        await self.source("order", 3, LATER)
+        await self.reconcile([self.line(5, allocated=3)], revision=3, stamp=LATER)
+        self.assertEqual(await self.issue("new-partial", line_quantities={"order": {"line": 1}}), 1)
+        self.assertEqual(await self.issue("new-partial", line_quantities={"order": {"line": 1}}), 0)
+        issued = await self.hold()
+        self.assertEqual(issued["issued_allocations"][:2], expected_prefix)
+        self.assertEqual(issued["legacy_issue_origin"], origin)
+        self.assertEqual(issued["issue_operations"][0]["allocation_start"], 2)
+        self.assertEqual(issued["issue_operations"][0]["allocation_count"], 1)
+        self.assertEqual((issued["issued_quantity"], issued["reserved_quantity"], await self.physical()), (3, 2, 97))
+        self.assertEqual([issue_id(issued, index) for index in range(2)], original_ids)
+
+        await self.source("order", 4, LATER)
+        await self.reconcile([self.line(6, allocated=3)], revision=4, stamp=LATER)
+        before_cancel = await self.hold()
+        self.assertEqual(before_cancel["legacy_issue_origin"], origin)
+        self.assertEqual(before_cancel["issued_allocations"][:2], expected_prefix)
+        self.assertEqual(legacy_issue_allocations_hash(before_cancel["issued_allocations"][:2]), origin["allocations_hash"])
+        await self.source("order", 5, LATER, cancelled=True)
+        await self.reconcile([], revision=5, stamp=LATER, cancelled=True)
+        cancelled = await self.hold()
+        self.assertEqual(cancelled["legacy_issue_origin"], origin)
+        self.assertEqual(cancelled["issued_allocations"], before_cancel["issued_allocations"])
+        self.assertEqual([issue_id(cancelled, index) for index in range(2)], original_ids)
+        self.assertEqual((cancelled["issued_quantity"], cancelled["reserved_quantity"], await self.physical()), (3, 0, 97))
+        events = await self.db[EVENTS].count_documents({})
+        await self.reconcile([], revision=5, stamp=LATER, cancelled=True)
+        self.assertEqual(await self.issue("after-cancel"), 0)
+        self.assertEqual(await self.db[EVENTS].count_documents({}), events)
+        self.assertEqual(await self.db[EVENTS].count_documents({"event_type": "inventory_issue"}), 1)
+        self.assertEqual(await self.db.accounting_general_ledger_v2.count_documents({}), 0)
+
+    async def test_legacy_origin_keeps_unknown_original_context_explicit(self):
+        legacy = await self.seed_legacy_consumed()
+        await self.db[RESERVATIONS].update_one({"_id": legacy["_id"]}, {"$unset": {
+            "consumed_at": "", "consumed_batch_id": "", "consumed_by": "",
+            "source_revision": "", "source_updated_at": ""}})
+        await self.source("order", 2)
+        await self.reconcile([self.line(2, allocated=0)], revision=2)
+        hold = await self.hold()
+        origin = hold["legacy_issue_origin"]
+        for key in ("consumed_at", "consumed_batch_id", "consumed_by", "source_revision", "source_updated_at"):
+            self.assertIn(key, origin)
+            self.assertIsNone(origin[key])
+        self.assertEqual(origin["allocation_count"], 2)
+        self.assertEqual(origin["allocations_hash"], legacy_issue_allocations_hash(hold["issued_allocations"]))
+        self.assertEqual(await self.physical(), 98)
+        self.assertEqual(await self.db[EVENTS].count_documents({}), 0)
+
+    async def test_already_v1_missing_native_operation_never_gains_legacy_origin(self):
+        await self.reconcile()
+        await self.issue("native-before-gap")
+        hold = await self.hold()
+        prefix = deepcopy(hold["issued_allocations"])
+        await self.db[RESERVATIONS].update_one({"_id": hold["_id"]}, {"$unset": {"issue_operations": ""}})
+        await self.source("order", 2)
+        await self.reconcile([self.line(4, allocated=2)], revision=2)
+        self.assertEqual(await self.issue("native-after-gap", line_quantities={"order": {"line": 1}}), 1)
+        await self.source("order", 3, LATER, cancelled=True)
+        await self.reconcile([], revision=3, stamp=LATER, cancelled=True)
+        updated = await self.hold()
+        self.assertNotIn("legacy_issue_origin", updated)
+        self.assertEqual(updated["issued_allocations"][:len(prefix)], prefix)
+        self.assertEqual(updated["issue_operations"][0]["allocation_start"], len(prefix))
+        self.assertEqual(await self.physical(), 97)
+
+    async def test_cancellation_does_not_convert_unchanged_legacy_consumed_row(self):
+        legacy = await self.seed_legacy_consumed()
+        await self.source("order", 2, LATER, cancelled=True)
+        await self.reconcile([], revision=2, stamp=LATER, cancelled=True)
+        self.assertEqual(await self.hold(), legacy)
+        self.assertNotIn("legacy_issue_origin", await self.hold())
+        self.assertEqual(await self.physical(), 98)
+        self.assertEqual(await self.db[EVENTS].count_documents({}), 0)
+
+    async def test_legacy_origin_conversion_aborts_with_its_existing_owner_transaction(self):
+        legacy = await self.seed_legacy_consumed()
+        await self.source("order", 2)
+
+        async def abort(scoped):
+            await reconcile_inventory_reservations(scoped, user_id="owner", order_number="order",
+                source_revision=2, source_updated_at=STAMP, lines=[self.line(2, allocated=0)])
+            raise RuntimeError("synthetic abort after origin conversion")
+
+        with self.assertRaisesRegex(RuntimeError, "synthetic abort"):
+            await operational_owner(self.db, "owner", abort)
+        self.assertEqual(await self.hold(), legacy)
+        self.assertEqual(await self.physical(), 98)
+        self.assertEqual(await self.db[EVENTS].count_documents({}), 0)
+        self.assertIsNone(await self.db[DECISIONS].find_one({"user_id": "owner", "order_number": "order"}))
 
     async def test_missing_or_duplicate_line_identity_preserves_legacy_holds(self):
         await self.reconcile()
