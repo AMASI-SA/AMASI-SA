@@ -1,0 +1,168 @@
+{
+  "status": "PRIVATE_DATA_ONLY_UNAPPLIED_UNEXECUTED",
+  "base_A": "9212a0e9c63f588e42290fa0af8e73e878ad82a8",
+  "base_tree": "41166a86ddd1a479b66a70244e74d6256d7c3212",
+  "proposed_paths": [
+    {
+      "path": "scripts/amasi_ai_scope_profile.py",
+      "preimage_sha256": "730a2dbdfc4d64f2061f03f3d2e3bead7c87b4571e263ba4e0d5a81503a5ee4d",
+      "candidate_data_file": "scope-script.py.txt",
+      "candidate_sha256": "77d63c47b3409c2da5d933bbb5698d8dd2f894eab3c3f0506a583af379025d95"
+    },
+    {
+      "path": "backend/tests/test_amasi_ai_scope_profile.py",
+      "preimage_sha256": "0fbdf996115ad49e383b0898a4715c97515578fa130ca57e31291862bd842c74",
+      "candidate_data_file": "scope-tests.py.txt",
+      "candidate_sha256": "aeab5da42fe5a7e3d3d6a634bcc3603a5c79d9c71a4a74bbb698bbd6f76e99ea"
+    },
+    {
+      "path": ".github/workflows/snapchat-settings-management-v2.yml",
+      "preimage_sha256": "32eca7de9d02c297ade9a0ec4fff09441a9826555bc92bccb86c3e842f208558",
+      "candidate_data_file": "snap-workflow.yml.txt",
+      "candidate_sha256": "d773116eae6a24fd20777d3c8c2ad694e5b1a7217c138dbc294f3c411fe434ac"
+    }
+  ],
+  "files": [
+    {
+      "name": "BASE-FILES.json",
+      "bytes": 604,
+      "sha256": "aaf91f383f01c5a4a32c81101b4da63f09041d5ea5adafc7e4128ef1cf417318"
+    },
+    {
+      "name": "DEPENDENCIES.json",
+      "bytes": 2314,
+      "sha256": "77d33ab4defc1483b0553369acec17e86fd4eb772ea21ee53e0b9becbdcb5220"
+    },
+    {
+      "name": "implementation-fragment.py.txt",
+      "bytes": 8619,
+      "sha256": "e21e044cc5d50f9e84494edfce2fac9f3856133d092546acf3b5766141531177"
+    },
+    {
+      "name": "PROPOSAL.patch",
+      "bytes": 29732,
+      "sha256": "ccaf6c6f4f6a4c9dd0d95e1eae8da208baf59e035eb5de40b910b409ce0fb36f"
+    },
+    {
+      "name": "README.md",
+      "bytes": 3626,
+      "sha256": "aa9beae056a160c97708518787ac417d40cf1d0d63a7638bca42a7aa55c809c5"
+    },
+    {
+      "name": "REVIEW-GUIDE.md",
+      "bytes": 3274,
+      "sha256": "7522305557a3be364b469a371776757230003dd95cc3b7bf444935adc9c69785"
+    },
+    {
+      "name": "scope-script.py.txt",
+      "bytes": 32355,
+      "sha256": "77d63c47b3409c2da5d933bbb5698d8dd2f894eab3c3f0506a583af379025d95"
+    },
+    {
+      "name": "scope-tests.py.txt",
+      "bytes": 59969,
+      "sha256": "aeab5da42fe5a7e3d3d6a634bcc3603a5c79d9c71a4a74bbb698bbd6f76e99ea"
+    },
+    {
+      "name": "snap-workflow.yml.txt",
+      "bytes": 26635,
+      "sha256": "d773116eae6a24fd20777d3c8c2ad694e5b1a7217c138dbc294f3c411fe434ac"
+    },
+    {
+      "name": "STATIC-REVIEW.json",
+      "bytes": 3157,
+      "sha256": "8c2272219ec9660e9daddb306ca0ac42d4a1af585084e5d25f2208164789422e"
+    },
+    {
+      "name": "synthetic-git-tests.py.txt",
+      "bytes": 17680,
+      "sha256": "071258670207c4265988deb3358f5426ac0e3c682d23ea8ae2e47207fe97b9ef"
+    }
+  ],
+  "static_only": {
+    "status": "STATIC PROPOSAL ONLY; NOT APPLIED OR EXECUTED",
+    "checks": {
+      "only_three_Root_shared_paths": true,
+      "source_allowlist44_unchanged": true,
+      "all_event_metadata_unchanged": true,
+      "all_prior_script_functions_except_CLI_dispatch_unchanged": true,
+      "all_prior_test_functions_unchanged": true,
+      "all_prior_test_source_text_retained_prefix": true,
+      "Snap_backend_frontend_tests_and_environments_exact": true,
+      "Snap_checkout_and_fetch_depth_header_exact": true,
+      "Snap_legacy_and_other_profiles_after_scope_unchanged": true,
+      "no_guard_import_or_call": true,
+      "no_new_skips_or_xfails": true,
+      "existing_git_verifier_called": true,
+      "existing_full_history_data_verifier_called": true,
+      "no_loader_or_build_or_operational_guard_calls": true,
+      "candidate_line_endings_match_base_LF": true
+    },
+    "added_tests": [
+      {
+        "name": "test_profit_deployment_real_git_accepts_exact45_without_ignored_inputs_or_writes",
+        "planned_parameter_cases_from_AST_only": 2
+      },
+      {
+        "name": "test_profit_deployment_accepts_only_tree_equivalent_actual_pr_merge",
+        "planned_parameter_cases_from_AST_only": 1
+      },
+      {
+        "name": "test_profit_deployment_rejects_invalid_tracked_v5_metadata",
+        "planned_parameter_cases_from_AST_only": 8
+      },
+      {
+        "name": "test_profit_deployment_reuses_real_verifier_to_reject_git_manifest_tampering",
+        "planned_parameter_cases_from_AST_only": 2
+      },
+      {
+        "name": "test_profit_deployment_rejects_allowed_source_change_after_A",
+        "planned_parameter_cases_from_AST_only": 1
+      },
+      {
+        "name": "test_profit_deployment_rejects_intent_touch_and_revert_in_full_history",
+        "planned_parameter_cases_from_AST_only": 1
+      },
+      {
+        "name": "test_profit_deployment_rejects_invalid_prior_J_envelope",
+        "planned_parameter_cases_from_AST_only": 3
+      },
+      {
+        "name": "test_profit_deployment_rejects_false_event_metadata_despite_proof_flags",
+        "planned_parameter_cases_from_AST_only": 5
+      },
+      {
+        "name": "test_profit_deployment_rejects_incomplete_or_expanded_full_PR_claims",
+        "planned_parameter_cases_from_AST_only": 3
+      },
+      {
+        "name": "test_profit_deployment_rejects_forged_head_and_stale_fetched_base",
+        "planned_parameter_cases_from_AST_only": 1
+      },
+      {
+        "name": "test_profit_deployment_rejects_non_equivalent_merge_or_foreign_checkout",
+        "planned_parameter_cases_from_AST_only": 2
+      },
+      {
+        "name": "test_profit_deployment_rejects_dirty_tracked_intent_without_reading_local_proof",
+        "planned_parameter_cases_from_AST_only": 1
+      },
+      {
+        "name": "test_profit_deployment_rejects_duplicate_tracked_JSON_fields",
+        "planned_parameter_cases_from_AST_only": 1
+      },
+      {
+        "name": "test_profit_deployment_actual_workflow_routes_all45_and_forces_original_suites",
+        "planned_parameter_cases_from_AST_only": 2
+      }
+    ],
+    "planned_test_functions": 14,
+    "planned_parameter_cases_from_AST_only": 33,
+    "not_evidence": "AST syntax/text inspection is not test execution, collection, compatibility, runtime or release acceptance."
+  },
+  "Root_worktree_changed": false,
+  "Git_refs_or_index_changed": false,
+  "Source_or_tests_executed": false,
+  "network_or_CI_or_publish": false,
+  "owner_release_approval": null
+}
