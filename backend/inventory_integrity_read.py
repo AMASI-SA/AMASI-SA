@@ -14,6 +14,7 @@ from decimal import Decimal, InvalidOperation
 import json
 import re
 
+from bson import BSON
 from fastapi import HTTPException
 from pymongo.read_concern import ReadConcern
 from pymongo.errors import PyMongoError
@@ -27,6 +28,8 @@ SCHEMA = "inventory-integrity-v1"
 PAGE_SIZE = 100
 HISTORY_LIMIT = 500
 ALLOCATION_LIMIT = 10000
+ACTIVE_COMMITMENT_LIMIT = 10000
+ACTIVE_REFERENCE_BYTES = 4 * 1024 * 1024
 IDENTIFIER = re.compile(r"[A-Za-z0-9_.:-]{1,180}\Z")
 CODE = re.compile(r"[A-Za-z0-9_:-]{1,100}\Z")
 TERMINAL = ["cancelled", "canceled", "deleted", "refunded", "returned", "completed", "delivered"]
@@ -93,7 +96,9 @@ def _cursor(value):
         if len(value) > 600:
             raise ValueError
         parts = json.loads(base64.urlsafe_b64decode(value + "=" * (-len(value) % 4)))
-        if not isinstance(parts, list) or len(parts) != 2 or not isinstance(parts[0], str) or len(parts[0]) > 100 or not identity(parts[1]):
+        if (not isinstance(parts, list) or len(parts) != 2
+                or (parts[0] is not None and (not isinstance(parts[0], str) or len(parts[0]) > 100))
+                or not identity(parts[1])):
             raise ValueError
         return parts
     except Exception:
@@ -101,7 +106,8 @@ def _cursor(value):
 
 
 def _next_cursor(row):
-    return base64.urlsafe_b64encode(json.dumps([str(row.get("order_date") or ""), row["order_number"]], separators=(",", ":")).encode()).decode().rstrip("=")
+    date = str(row["order_date"]) if row.get("order_date") is not None else None
+    return base64.urlsafe_b64encode(json.dumps([date, row["order_number"]], separators=(",", ":")).encode()).decode().rstrip("=")
 
 
 class _ReadSnapshot:
@@ -379,6 +385,46 @@ async def read_integrity(db, owner, *, order_number=None, cursor=None, clock=Non
         raise HTTPException(503, detail={"code": "inventory_integrity_snapshot_unavailable"}) from None
 
 
+async def _active_order_numbers(reads, owner):
+    """Expand coverage from native live commitments, never from issued history.
+
+    Project references only, share the audit snapshot/deadline, and fail closed
+    rather than certify a truncated set or a commitment without an owner order.
+    """
+    numbers, count, remaining = set(), 0, ACTIVE_REFERENCE_BYTES
+
+    def incomplete():
+        raise HTTPException(503, detail={"code": "inventory_integrity_active_commitments_incomplete"})
+
+    for collection, field, active in (
+            ("mezan_inventory_reservations_v2", "order_number", {"status": "active"}),
+            ("mezan_component_consumption_units_v1", "order_id", {"state": "reserved"})):
+        cursor = reads[collection].find({"user_id": owner, **active}, {"_id": 0, field: 1})
+        cursor = cursor.limit(ACTIVE_COMMITMENT_LIMIT + 1).batch_size(PAGE_SIZE)
+        try:
+            async for row in cursor:
+                count += 1
+                remaining -= len(BSON.encode(row))
+                number = row.get(field)
+                if (count > ACTIVE_COMMITMENT_LIMIT or remaining < 0
+                        or not isinstance(number, str) or not identity(number)):
+                    incomplete()
+                numbers.add(number)
+        finally:
+            await cursor.close()
+    numbers = sorted(numbers)
+    # Small exact membership queries avoid a wide orphan-detection read. Both
+    # sides retain the tenant predicate; a foreign order cannot resolve a hold.
+    for offset in range(0, len(numbers), PAGE_SIZE):
+        batch = numbers[offset:offset + PAGE_SIZE]
+        rows = await reads["unified_orders"].find({"user_id": owner, "order_number": {"$in": batch}},
+            {"_id": 0, "order_number": 1}).limit(len(batch) + 1).to_list(len(batch) + 1)
+        remaining -= sum(len(BSON.encode(row)) for row in rows)
+        if remaining < 0 or len(rows) != len(batch) or {row.get("order_number") for row in rows} != set(batch):
+            incomplete()
+    return numbers
+
+
 async def _read_integrity(db, owner, *, order_number=None, cursor=None, clock=None):
     if order_number is not None and not identity(order_number):
         raise HTTPException(422, detail={"code": "inventory_integrity_order_invalid"})
@@ -394,14 +440,21 @@ async def _read_integrity(db, owner, *, order_number=None, cursor=None, clock=No
             {"inventory_order_intake.state": {"$in": ["pending", "queued", "retry", "failed", "processing", "error"]}},
         ]
     if before:
-        query["$and"] = [{"$or": [{"order_date": {"$lt": before[0]}},
-            {"order_date": before[0], "order_number": {"$lt": before[1]}}]}]
+        # Missing/null dates sort after string dates. Keep them reachable and
+        # preserve their order-number tie break on subsequent pages.
+        query["$and"] = [{"order_date": None, "order_number": {"$lt": before[1]}} if before[0] is None else
+            {"$or": [{"order_date": {"$lt": before[0]}},
+                {"order_date": before[0], "order_number": {"$lt": before[1]}}, {"order_date": None}]}]
     order_columns = {"order_number": 1, "order_date": 1, "order_status_slug": 1,
                      "g47_salla_snapshot.revision": 1, "g47_salla_snapshot.cancelled": 1,
                      "g47_salla_snapshot.source_updated_at": 1, "inventory_order_intake": 1}
     async with await db.client.start_session() as session:
         async with session.start_transaction(read_concern=ReadConcern("snapshot")):
             reads = _ReadSnapshot(db, session)
+            if not order_number:
+                active_numbers = await _active_order_numbers(reads, owner)
+                if active_numbers:
+                    query["$or"].append({"order_number": {"$in": active_numbers}})
             stock = await _projection(reads, owner)
             owners = await reads["mz2_atomic_owners"].find({"_id": owner}, {"revision": 1}).limit(2).to_list(2)
             revision = owners[0].get("revision") if len(owners) == 1 and type(owners[0].get("revision")) is int else None

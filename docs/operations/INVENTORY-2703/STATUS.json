@@ -1,6 +1,6 @@
 {
   "task": "AMASI-SA/AMASI-SA#2703",
-  "branch": "codex/inventory-engine-2703-current-prod",
+  "branch": "codex/inventory-2703-active-commitment-audit",
   "original_base": "0e42e04bd29ebad2734d4fc8abedffa865045391",
   "base": "6c357499c0e99d16861597bceba9cadc4fc84f08",
   "previous_draft_pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2706",
@@ -60,5 +60,18 @@
     "Confirm ERP writer/cutover contract, component/offer mappings and upstream checkout/stock ownership",
     "Approve exact inactive deployment, activation cutoff, correction batch and measured production SLO plan separately"
   ],
-  "next_safe_action": "Review current Draft verification linked from #2703, then complete missing operational evidence and owner review before production merge, release, live correction or activation."
+  "active_commitment_followup": {
+    "baseline": "8956b04bf00261aaa1ae2ac7eaf05db64a020b9f",
+    "report": "ACTIVE-COMMITMENT-AUDIT-20270101.md",
+    "scope": "Read-only default audit includes old terminal owner orders with active product holds or reserved component units; fail closed on unresolved references or bounds; null-date pagination",
+    "root_unit_passed": 27,
+    "root_unit_exit": 0,
+    "independent_review": "No material defect found;27 unit cases independently passed;18 real-Mongo cases skipped locally and are not acceptance evidence",
+    "real_mongo_collected": 18,
+    "real_mongo_executed_for_followup": false,
+    "hosted_exact_head": "pending; do not inherit baseline CI",
+    "frozen_pilot13_and_wire_unchanged": true,
+    "production_changed": false
+  },
+  "next_safe_action": "Finish independent review and preserve the delta on its task branch, then advance Draft2709 for hosted actual-Mongo acceptance of that exact new head. Do not inherit baseline CI. Historical correction and deployment still require fresh originals and separate owner approval."
 }
