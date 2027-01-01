@@ -5,7 +5,7 @@
   "base": "6c357499c0e99d16861597bceba9cadc4fc84f08",
   "previous_draft_pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2706",
   "review_reference": "Current Draft review is linked from https://github.com/AMASI-SA/AMASI-SA/issues/2703; original2706 and its branch remain preserved",
-  "phase": "Historical39-record evidence verified and2542 candidates preserved; read-scope fix passed actual-Mongo788+22subtests/UI63; numeric corrections held for fresh movement identities",
+  "phase": "Source371f acceptance complete:71success/6conditional skips; audit2542 candidates and9-difference/four-case approval plan prepared; numerical corrections held for fresh original identities and population closure",
   "production_changed": false,
   "deployment": "not authorized; not attempted; no lease or rehearsal",
   "correction": "preview only; no production backfill or provider stock push",
@@ -71,7 +71,7 @@
       },
       "classification": "Historical0e42/455f/924db failure: December2026 fixture assumptions on January2027. Upstream#2704 fixes the fixture clock and was integrated from6c357499; the latest merged-source gate is checked separately. No local financial-policy change."
     },
-    "exact_latest_head": "Current Draft checks linked from #2703 and immutable checkpoint comments bind subsequent source/tree identities; this file is not a release identity",
+    "exact_latest_head": "371f294b68dbf63eff07c932a72982c94a41eb34/treea714eda609071e67a2e5058185cb1d1dee494c19; fresh exact-head native/eligibility/broad acceptance and full71+6 rollup; not a deployment identity",
     "active_commitment_followup": {
       "source": "371f294b68dbf63eff07c932a72982c94a41eb34",
       "tree": "a714eda609071e67a2e5058185cb1d1dee494c19",
@@ -103,7 +103,25 @@
       "independent_review": "No material defect in source delta or public audit-plan consistency; private evidence verified separately by root",
       "source_base_classifier_exit": 0,
       "source_base_classifier_resolved": "6c357499c0e99d16861597bceba9cadc4fc84f08",
-      "full_pr_checks": "pending; native and UI acceptance complete",
+      "full_pr_checks": {
+        "success": 71,
+        "conditionally_skipped": 6,
+        "failed": 0,
+        "pending": 0,
+        "total": 77,
+        "source": "371f294b68dbf63eff07c932a72982c94a41eb34",
+        "base": "6c357499c0e99d16861597bceba9cadc4fc84f08",
+        "private_rollup_bytes": 12330,
+        "private_rollup_sha256": "3e1d0ba1173d6d29092820d9a6f252e01f149ae3279e5c26972de3b3d49d2932",
+        "conditional_skip_names": [
+          "Emergent manual redeploy required",
+          "Emergent Host Node ${{ matrix.host-node }} clean-clone adapter rehearsal",
+          "Backend settings and zero-write regressions",
+          "Frontend Snapchat settings tests and build",
+          "Publication backend and existing write guards",
+          "Publication frontend and existing media flow"
+        ]
+      },
       "production_changed": false,
       "deployment_attempted": false,
       "stock_eligibility": {
@@ -126,6 +144,18 @@
         "actual_deployed_wheel_identity_proven": false,
         "new_install_or_ci_for_this_note": false,
         "reported_platform_rewrite_not_independently_verified": true
+      },
+      "broad_compatibility": {
+        "source": "371f294b68dbf63eff07c932a72982c94a41eb34",
+        "run_id": 53186472658,
+        "job_id": 164701774102,
+        "passed": 9840,
+        "subtests_passed": 173,
+        "demand_read_passed": 115,
+        "shipping_passed": 16,
+        "shipping_subtests_passed": 18,
+        "artifact_id": 18420669065,
+        "note": "Fresh job log reviewed for371f; selections overlap and are not added."
       }
     }
   },
@@ -147,7 +177,7 @@
     "Resolve branch/variant/component semantics and original-movement-specific differences before numerical correction",
     "Approve exact future cutoff, correction rows, measured live SLOs and ERP cutover independently; no activation implied"
   ],
-  "next_safe_action": "Record final exact-head PR rollup; obtain fresh owner original hold/issue/custody evidence and scoped historical closure through existing authorized export/library before approving numeric corrections. No production merge/release/flags/writes are authorized.",
+  "next_safe_action": "Review code371f and the staged approval method; obtain fresh owner originals for exact hold/issue/custody identities plus scoped historical population closure before approving any numerical correction. Official release package/runtime proof, deployment, flags, Salla writes and ERP cutover remain separate unapproved gates.",
   "source_candidate_branch": "codex/inventory-engine-2703-current-prod",
   "code_candidate": {
     "sha": "371f294b68dbf63eff07c932a72982c94a41eb34",
@@ -155,12 +185,25 @@
     "pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2709",
     "source_branch": "codex/inventory-engine-2703-current-prod",
     "checks": {
-      "native_actual_mongo_and_ui": "success",
-      "full_rollup": "pending",
-      "success": 70,
+      "success": 71,
       "conditionally_skipped": 6,
       "failed": 0,
-      "pending": 1
+      "pending": 0,
+      "total": 77,
+      "source": "371f294b68dbf63eff07c932a72982c94a41eb34",
+      "base": "6c357499c0e99d16861597bceba9cadc4fc84f08",
+      "private_rollup_bytes": 12330,
+      "private_rollup_sha256": "3e1d0ba1173d6d29092820d9a6f252e01f149ae3279e5c26972de3b3d49d2932",
+      "conditional_skip_names": [
+        "Emergent manual redeploy required",
+        "Emergent Host Node ${{ matrix.host-node }} clean-clone adapter rehearsal",
+        "Backend settings and zero-write regressions",
+        "Frontend Snapchat settings tests and build",
+        "Publication backend and existing write guards",
+        "Publication frontend and existing media flow"
+      ],
+      "full_rollup": "complete",
+      "native_actual_mongo_and_ui": "success"
     },
     "audit_branch_source_baseline": "8956b04bf00261aaa1ae2ac7eaf05db64a020b9f",
     "audit_branch_changes_are_docs_only": true,
@@ -212,7 +255,7 @@
       "approved_quantity_corrections": 0,
       "applied_corrections": 0,
       "source_followup_branch": "codex/inventory-2703-active-commitment-audit",
-      "source_followup_hosted_acceptance": "PASS native788+22subtests/UI63; full rollup pending",
+      "source_followup_hosted_acceptance": "PASS exact371f native788+22subtests/UI63 and full71success/6conditional skips; zero failure or pending",
       "source_head": "371f294b68dbf63eff07c932a72982c94a41eb34"
     },
     "difference_triage": {

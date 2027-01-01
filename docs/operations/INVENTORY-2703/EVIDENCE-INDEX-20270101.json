@@ -165,7 +165,7 @@
     "approved_quantity_corrections": 0,
     "applied_corrections": 0,
     "source_followup_branch": "codex/inventory-2703-active-commitment-audit",
-    "source_followup_hosted_acceptance": "PASS native788+22subtests/UI63; full rollup pending"
+    "source_followup_hosted_acceptance": "PASS exact371f native788+22subtests/UI63 and full71success/6conditional skips; zero failure or pending"
   },
   "source_followup_verification": {
     "source": "371f294b68dbf63eff07c932a72982c94a41eb34",
@@ -198,7 +198,25 @@
     "independent_review": "No material defect in source delta or public audit-plan consistency; private evidence verified separately by root",
     "source_base_classifier_exit": 0,
     "source_base_classifier_resolved": "6c357499c0e99d16861597bceba9cadc4fc84f08",
-    "full_pr_checks": "pending; native and UI acceptance complete",
+    "full_pr_checks": {
+      "success": 71,
+      "conditionally_skipped": 6,
+      "failed": 0,
+      "pending": 0,
+      "total": 77,
+      "source": "371f294b68dbf63eff07c932a72982c94a41eb34",
+      "base": "6c357499c0e99d16861597bceba9cadc4fc84f08",
+      "private_rollup_bytes": 12330,
+      "private_rollup_sha256": "3e1d0ba1173d6d29092820d9a6f252e01f149ae3279e5c26972de3b3d49d2932",
+      "conditional_skip_names": [
+        "Emergent manual redeploy required",
+        "Emergent Host Node ${{ matrix.host-node }} clean-clone adapter rehearsal",
+        "Backend settings and zero-write regressions",
+        "Frontend Snapchat settings tests and build",
+        "Publication backend and existing write guards",
+        "Publication frontend and existing media flow"
+      ]
+    },
     "production_changed": false,
     "deployment_attempted": false,
     "stock_eligibility": {
@@ -221,6 +239,18 @@
       "actual_deployed_wheel_identity_proven": false,
       "new_install_or_ci_for_this_note": false,
       "reported_platform_rewrite_not_independently_verified": true
+    },
+    "broad_compatibility": {
+      "source": "371f294b68dbf63eff07c932a72982c94a41eb34",
+      "run_id": 53186472658,
+      "job_id": 164701774102,
+      "passed": 9840,
+      "subtests_passed": 173,
+      "demand_read_passed": 115,
+      "shipping_passed": 16,
+      "shipping_subtests_passed": 18,
+      "artifact_id": 18420669065,
+      "note": "Fresh job log reviewed for371f; selections overlap and are not added."
     }
   },
   "difference_triage": {
