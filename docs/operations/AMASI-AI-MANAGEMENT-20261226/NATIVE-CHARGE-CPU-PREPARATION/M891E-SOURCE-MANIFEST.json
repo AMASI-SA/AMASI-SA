@@ -1,0 +1,59 @@
+{
+  "at": "2027-01-01T21:39:28.974652+00:00",
+  "state": "NEW_BASE_SOURCE_PUSHED_LOCAL_PASS_FIRST_ORIGINAL_CI_PENDING",
+  "base_J": "891e2c579bbd1742b97c791d422524b0824c9ffa",
+  "prior_reviewed_source": "ceae8915100f0ae3b8621c7b359d7f7e037a9657",
+  "branch": "codex/charge-payload-cpu-m891e-20270102",
+  "worktree": "D:/CodexWorktrees/amasi-charge-cpu-m891e-20270102",
+  "tree": "101cb9ae9d89c97e4eaf9998a065ac40a986f0a8",
+  "count": 3,
+  "outside_J_exact_records": 7819,
+  "protected_2714_paths_exact": true,
+  "old_CI_candidate_or_approval_transferred": false,
+  "Source_A": "ac8e336641e598210a5960b531d923c3940bb276",
+  "local_checks": {
+    "passed": 52,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "python": "Windows3.13.15 pinned profitability venv",
+    "scope": "CPU8 plus raw-option recovery44"
+  },
+  "CI": null,
+  "B": null,
+  "App_or_guard_action": false,
+  "Production_changed": false,
+  "files": [
+    {
+      "path": ".github/workflows/amasi-ai-management.yml",
+      "record": [
+        "100644",
+        "blob",
+        "49f5ceafc118a104259eb554c613af3d1601fd84"
+      ],
+      "sha256": "1d6357d3171c2354708a5653a6ec25ecc4f2b7e92a823c148bf32d697134cf8e"
+    },
+    {
+      "path": "backend/operational_order_charge_export.py",
+      "record": [
+        "100644",
+        "blob",
+        "af9c0a0d63837768d468a9fbbdb29fb3ce4d3cd0"
+      ],
+      "sha256": "ee684a6a01a98cfd1873a35a46f119d548e12468cb103f3fd7d2fe4149ac8ac1"
+    },
+    {
+      "path": "backend/tests/test_operational_order_charge_payload_encoding.py",
+      "record": [
+        "100644",
+        "blob",
+        "673eaa44f356f7d7b25ff9f3da061801c0d6d3a8"
+      ],
+      "sha256": "8a08f2b5f152716238b26eef2c998c91f82a7bebe5302cbe052bcfa216ac1740"
+    }
+  ],
+  "pushed": true,
+  "push_finished_at": "2027-01-01T21:39:34.755374+00:00",
+  "PR": 2719,
+  "first_CI_required": true
+}
