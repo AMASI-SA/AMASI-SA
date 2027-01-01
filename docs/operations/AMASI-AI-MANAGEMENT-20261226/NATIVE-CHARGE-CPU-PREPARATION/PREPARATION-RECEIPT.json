@@ -23,8 +23,8 @@
     "result": "thread attachment identity count exceeds 100",
     "remote_source_recoverable": true
   },
-  "updated_at_UTC": "2027-01-01 23:23:28 UTC",
-  "next": "Repository CI and exact B artifact reviews are complete. Preserve A/B/intent and do not rerun successful tests or builders. Continue GitHub-only boundary/coordination work. Native App rehearsal requires the authorized role, current original guard/jobs/scheduler and restored access; no publish before exact-version approval.",
+  "updated_at_UTC": "2027-01-01 23:43:21 UTC",
+  "next": "Await original Salla Analytics direct terminal/SSH/CLI reference. Preserve qualified A/B and exact-version approval requirements; follow actual shared-role handoff. Continue isolated GitHub work, without browser control or treating MCP/worker SSH as original App guard.",
   "current_source": {
     "at": "2027-01-01T21:39:28.974652+00:00",
     "state": "ALL_11_SOURCE_ORIGINAL_WORKFLOWS_SUCCESS_ATTEMPT1_B_FROZEN",
@@ -345,5 +345,16 @@
   "Code_UI_status": "User stopped Computer Use using physical Escape during current access check. No navigation or terminal command was submitted; no more Computer Use in this turn. Original App guard/HEAD/jobs/scheduler remain unverified.",
   "continuation_scope": "GitHub and isolated work only; do not resume Computer Use automatically after the user's stop. Await a new explicit request for desktop control.",
   "release_approval": null,
-  "native_App_rehearsal": false
+  "native_App_rehearsal": false,
+  "direct_connection_check": "DIRECT-CONNECTION-CHECK-20270101-2330.json",
+  "release_handoff": "REPOSITORY-CI-HANDOFF-DIRECT-ACCESS-20270101.ar.md",
+  "direct_access_status": {
+    "Mezan_MCP_reads_verified": true,
+    "current_live_source": "9d524ab36b4c11252746196b811f0fe5e5f05714",
+    "candidate_not_deployed": true,
+    "original_App_terminal_available": false,
+    "SSH_alias_root_App_path_present": false,
+    "original_terminal_reference_question_pending": true,
+    "Computer_Use_resumed": false
+  }
 }
