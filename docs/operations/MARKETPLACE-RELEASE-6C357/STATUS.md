@@ -30,6 +30,17 @@ J and applies its exact net tree difference, excluding the unchanged intent.
 Before these status-only clarifications, its complete index tree was checked
 identical to4e9320. Fresh source tests/CI are required for this successor.
 
+The first Windows current-base run on4e closed with1276passed/1failed/14errors
+and0skips. The failure was a public fixture whose working-copy CRLF bytes
+differed from the correct Git blob/provenance. The fixture subtree now has an
+explicit LF attribute, preserving canonical Git bytes across checkouts. The14
+Mongo fixture errors were traced to error28/No space left on device in the
+owned disposable Mongo logs, not treated as a passing run. New local tests use
+a unique disposable directory on D. Automatic approval review rejected removal
+of dependencies installed for the superseded preparation with "blocked by
+policy" and no detailed reason; they remain preserved. The non-destructive
+alternative redirects test files to D. Fresh current-source results are required.
+
 Historical isolated evidence only: original1256backend/153frontend/build CI
 53167506288 succeeded; local1264/175 and106real-Mongo cases passed. These do
 not prove the integrated current-base source. Fresh integrated tests, review,
