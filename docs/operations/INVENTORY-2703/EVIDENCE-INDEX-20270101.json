@@ -513,10 +513,12 @@
       "bounded_rerun": {
         "job_id": 164741111079,
         "max_new_attempts": 1,
-        "state": "planned after this durable checkpoint",
+        "state": "requested once successfully; original job now164758185172 in_progress",
         "head": "036337d9fb83a5e2b86526fdbf4debcbf4ded594",
         "successful_checks_repeated": false,
-        "original_failure_preserved": true
+        "original_failure_preserved": true,
+        "new_job_id": 164758185172,
+        "scope": "historical B036 on6c only; not acceptance on891e"
       }
     }
   },
@@ -575,5 +577,56 @@
     "root_verification": "PASS: 18 page-projection hashes, summary/source/manifest, recomputed 242/241/158 and separate lookup membership/time",
     "provider_writes": 0,
     "production_changed": false
+  },
+  "current_origin_requalification": {
+    "mode": "virtual git merge-tree only; no commit/branch/worktree or governed release candidate",
+    "old_base": "6c357499c0e99d16861597bceba9cadc4fc84f08",
+    "fresh_production": "891e2c579bbd1742b97c791d422524b0824c9ffa",
+    "approved_inventory_source": "371f294b68dbf63eff07c932a72982c94a41eb34",
+    "virtual_tree": "1e3294f1adc5cc3087212eca3e2c9b97f7c43a6e",
+    "upstream_paths": [
+      "backend/report_option_identity.py",
+      "backend/tests/test_report_raw_option_recovery.py",
+      "release/release-intent-v5.json"
+    ],
+    "inventory_delta_paths": 62,
+    "overlap": [],
+    "blobs": {
+      "backend/inventory_pilot_handoff.py": {
+        "expected_origin": "371f294b68dbf63eff07c932a72982c94a41eb34",
+        "sha256": "887ddfc88843cf3768d2368516386056ad65d681cf546a265c6a8ba2bbe064dd",
+        "bytes": 66311,
+        "exact": true
+      },
+      "backend/erp_order_source/inventory_wire.py": {
+        "expected_origin": "371f294b68dbf63eff07c932a72982c94a41eb34",
+        "sha256": "dbaa7f148e0c482c195e312a6322d3fdb3ced192bc05a14434fc811036a6e043",
+        "bytes": 15460,
+        "exact": true
+      },
+      "backend/report_option_identity.py": {
+        "expected_origin": "891e2c579bbd1742b97c791d422524b0824c9ffa",
+        "sha256": "40577470697a3ee49bf28e6671a127f7380d49811a264c49548c71aa1034874a",
+        "bytes": 15181,
+        "exact": true
+      },
+      "backend/tests/test_report_raw_option_recovery.py": {
+        "expected_origin": "891e2c579bbd1742b97c791d422524b0824c9ffa",
+        "sha256": "12c49a9e67471ce8bee0b626a95d7391aad4007c6058c6d264b24b08ffc3698b",
+        "bytes": 16621,
+        "exact": true
+      },
+      "release/release-intent-v5.json": {
+        "expected_origin": "891e2c579bbd1742b97c791d422524b0824c9ffa",
+        "sha256": "2d252b2fdfef250e914c28e9cad6ddd62e9762c80b5579d6aadf87c25efad360",
+        "bytes": 1823077,
+        "exact": true
+      }
+    },
+    "branch_HEAD": "036337d9fb83a5e2b86526fdbf4debcbf4ded594",
+    "tracked_clean": true,
+    "production_changed_by_task": false,
+    "runtime_compatibility_proven": false,
+    "deployment_approval_transferred": false
   }
 }
