@@ -1,0 +1,18 @@
+{
+  "previous_code_UI_readable_at": "2027-01-01T21:11:02Z",
+  "at_UTC": "2027-01-01 21:51:58 UTC",
+  "role": "Observatory2708; no handoff",
+  "Code5639006_currently_returned": false,
+  "current_Chrome_window": 526202,
+  "current_page": "Chrome profile picker; Store profile matches prior project window label",
+  "input_attempts": 2,
+  "input_error": "call get_window_state before using this window",
+  "fresh_capture_between_attempts": true,
+  "successful_profile_open_confirmed": false,
+  "Code_reopened": false,
+  "shell_commands_typed": 0,
+  "original_guard_HEAD_jobs_scheduler_obtained": false,
+  "App_source_or_lease_change": false,
+  "privacy": "No credentials or raw browser buffers retained",
+  "Production_changed": false
+}
