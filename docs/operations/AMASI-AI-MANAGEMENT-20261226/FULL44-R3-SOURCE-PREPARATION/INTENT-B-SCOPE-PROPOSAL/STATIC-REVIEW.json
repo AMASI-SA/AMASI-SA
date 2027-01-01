@@ -1,0 +1,81 @@
+{
+  "status": "STATIC PROPOSAL ONLY; NOT APPLIED OR EXECUTED",
+  "checks": {
+    "only_three_Root_shared_paths": true,
+    "source_allowlist44_unchanged": true,
+    "all_event_metadata_unchanged": true,
+    "all_prior_script_functions_except_CLI_dispatch_unchanged": true,
+    "all_prior_test_functions_unchanged": true,
+    "all_prior_test_source_text_retained_prefix": true,
+    "Snap_backend_frontend_tests_and_environments_exact": true,
+    "Snap_checkout_and_fetch_depth_header_exact": true,
+    "Snap_legacy_and_other_profiles_after_scope_unchanged": true,
+    "no_guard_import_or_call": true,
+    "no_new_skips_or_xfails": true,
+    "existing_git_verifier_called": true,
+    "existing_full_history_data_verifier_called": true,
+    "no_loader_or_build_or_operational_guard_calls": true,
+    "candidate_line_endings_match_base_LF": true
+  },
+  "added_tests": [
+    {
+      "name": "test_profit_deployment_real_git_accepts_exact45_without_ignored_inputs_or_writes",
+      "planned_parameter_cases_from_AST_only": 2
+    },
+    {
+      "name": "test_profit_deployment_accepts_only_tree_equivalent_actual_pr_merge",
+      "planned_parameter_cases_from_AST_only": 1
+    },
+    {
+      "name": "test_profit_deployment_rejects_invalid_tracked_v5_metadata",
+      "planned_parameter_cases_from_AST_only": 8
+    },
+    {
+      "name": "test_profit_deployment_reuses_real_verifier_to_reject_git_manifest_tampering",
+      "planned_parameter_cases_from_AST_only": 2
+    },
+    {
+      "name": "test_profit_deployment_rejects_allowed_source_change_after_A",
+      "planned_parameter_cases_from_AST_only": 1
+    },
+    {
+      "name": "test_profit_deployment_rejects_intent_touch_and_revert_in_full_history",
+      "planned_parameter_cases_from_AST_only": 1
+    },
+    {
+      "name": "test_profit_deployment_rejects_invalid_prior_J_envelope",
+      "planned_parameter_cases_from_AST_only": 3
+    },
+    {
+      "name": "test_profit_deployment_rejects_false_event_metadata_despite_proof_flags",
+      "planned_parameter_cases_from_AST_only": 5
+    },
+    {
+      "name": "test_profit_deployment_rejects_incomplete_or_expanded_full_PR_claims",
+      "planned_parameter_cases_from_AST_only": 3
+    },
+    {
+      "name": "test_profit_deployment_rejects_forged_head_and_stale_fetched_base",
+      "planned_parameter_cases_from_AST_only": 1
+    },
+    {
+      "name": "test_profit_deployment_rejects_non_equivalent_merge_or_foreign_checkout",
+      "planned_parameter_cases_from_AST_only": 2
+    },
+    {
+      "name": "test_profit_deployment_rejects_dirty_tracked_intent_without_reading_local_proof",
+      "planned_parameter_cases_from_AST_only": 1
+    },
+    {
+      "name": "test_profit_deployment_rejects_duplicate_tracked_JSON_fields",
+      "planned_parameter_cases_from_AST_only": 1
+    },
+    {
+      "name": "test_profit_deployment_actual_workflow_routes_all45_and_forces_original_suites",
+      "planned_parameter_cases_from_AST_only": 2
+    }
+  ],
+  "planned_test_functions": 14,
+  "planned_parameter_cases_from_AST_only": 33,
+  "not_evidence": "AST syntax/text inspection is not test execution, collection, compatibility, runtime or release acceptance."
+}
