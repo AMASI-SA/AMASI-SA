@@ -745,3 +745,34 @@ def test_analysis_dates_require_real_dates_and_bounded_ordered_period():
         with pytest.raises(ValidationError):
             GoogleAIAnalysisInput(account_id=ACCOUNT, date_from=date_from, date_to=date_to)
 
+
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("mode", ["MISSING", None, "UNKNOWN", "UNSPECIFIED", "FUTURE_PERIOD"])
+async def test_analysis_preserves_unknown_budget_and_excludes_budget_dependent_actions(mode):
+    facts = campaign_facts()
+    facts["permitted_actions"] = ["CHANGE_BUDGET", "CHANGE_BIDDING", "RESUME_CAMPAIGN", "PAUSE_CAMPAIGN"]
+    if mode == "MISSING":
+        facts["campaigns"][0].pop("budget_mode")
+    else:
+        facts["campaigns"][0]["budget_mode"] = mode
+    client = ModelClient(analysis_output())
+    result = await analyze_google_campaigns(NoDB(), OWNER, analysis_body(), facts=facts, client_factory=lambda: client)
+    payload = json.loads(client.calls[0]["input"])
+    campaign = payload["campaigns"][0]
+    assert campaign["budget_mode"] is None and campaign["budget_native"] is None
+    assert campaign["budget_ceiling_native"] is None
+    assert not {"CHANGE_BUDGET", "CHANGE_BIDDING", "RESUME_CAMPAIGN"} & set(campaign["allowed_actions"])
+    assert "PAUSE_CAMPAIGN" in campaign["allowed_actions"] and result["provider_writes"] == 0
+    assert "campaign_budget_period_unverified:11" in result["limitations"]
+
+
+@pytest.mark.asyncio
+async def test_model_cannot_restore_budget_change_when_native_period_is_unknown():
+    facts = campaign_facts()
+    facts["campaigns"][0].pop("budget_mode")
+    client = ModelClient(analysis_output("CHANGE_BUDGET", "100"))
+    with pytest.raises(HTTPException) as error:
+        await analyze_google_campaigns(NoDB(), OWNER, analysis_body(), facts=facts, client_factory=lambda: client)
+    assert error.value.detail["code"] == "google_ai_recommendation_action_not_permitted"

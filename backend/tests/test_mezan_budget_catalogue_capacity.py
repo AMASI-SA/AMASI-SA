@@ -35,9 +35,12 @@ class ReadAudit(monitoring.CommandListener):
     """Record command metadata/counts only, never source documents or tokens."""
     def __init__(self):
         self.lock = Lock()
-        self.requests, self.batches = [], []
+        self.requests, self.batches, self.closures = [], [], []
 
     def started(self, event):
+        if event.command_name == "killCursors":
+            with self.lock:
+                self.closures.append({"database": event.database_name, "collection": event.command["killCursors"]})
         if event.command_name == "find":
             command = event.command
             with self.lock:
@@ -59,6 +62,7 @@ class ReadAudit(monitoring.CommandListener):
         with self.lock:
             self.requests.clear()
             self.batches.clear()
+            self.closures.clear()
 
     def capture(self, database, collection):
         with self.lock:
@@ -66,6 +70,10 @@ class ReadAudit(monitoring.CommandListener):
                      if row["database"] == database and row["collection"] == collection],
                     sum(row["rows"] for row in self.batches if row["namespace"] == database + "." + collection))
 
+
+    def closed(self, database, collection):
+        with self.lock:
+            return sum(row["database"] == database and row["collection"] == collection for row in self.closures)
 
 @pytest.fixture
 def audit():
@@ -92,8 +100,8 @@ async def snapshot(db, **changes):
             yield DecisionDatabase(db, OWNER, session=session, **changes)
 
 
-async def documents(db):
-    return {name: await db[name].find({}).sort("_id", 1).to_list(1100)
+async def documents(db, limit=1100):
+    return {name: await db[name].find({}).sort("_id", 1).to_list(limit)
             for name in await db.list_collection_names()}
 
 
@@ -154,7 +162,8 @@ async def seed(db, platform, *, hourly=False, count=500):
 def check_read_audit(audit, db, name, platform, expected_rows):
     calls, returned_rows = audit.capture(db.name, name)
     assert len(calls) == 1 and returned_rows == expected_rows
-    assert calls[0]["limit"] == 501
+    # Snapshot Snapchat uses the unchanged shared 20,000-row guard; Meta keeps its optional 500-row catalogue.
+    assert calls[0]["limit"] == (20001 if platform == "snapchat" else 501)
     assert calls[0]["projection"] == marketing.COLLECTION_PROJECTIONS[name]
     expected = {"user_id": OWNER, "ad_account_id": AID}
     expected.update({"date": {"$gte": "2026-12-24", "$lte": "2026-12-26"}} if platform == "meta" else
@@ -188,9 +197,14 @@ async def test_native_500_control_501_partial_catalogue_preserves_spend(db, audi
     assert result["read_only"] is True and result["unknown_is_zero"] is False
     assert result["automatic_spend_enforcement"] is False
     assert result["budgets"]["complete"] is False and len(result["budgets"]["items"]) == 100
-    gap = next(row for row in result["budgets"]["gaps"] if row["reason"] == "saved_budget_catalogue_capacity")
-    assert gap["platform"] == platform and gap["account_id"] == AID
-    assert gap["source_limit"] == 500 and gap["observed_rows"] == 501
+    if platform == "meta":
+        gap = next(row for row in result["budgets"]["gaps"] if row["reason"] == "saved_budget_catalogue_capacity")
+        assert gap["platform"] == platform and gap["account_id"] == AID
+        assert gap["source_limit"] == 500 and gap["observed_rows"] == 501
+    else:
+        assert not any(row["reason"] == "saved_budget_catalogue_capacity" for row in result["budgets"]["gaps"])
+        assert all(row["configured_limit_only"] is True and row["authority_eligible"] is False
+                   for row in result["budgets"]["items"])
     assert result["budgets"]["aggregation"] == control["budgets"]["aggregation"]
     assert all(row["entity_id"] in {"owned-" + str(i) for i in range(501)}
                and row["account_id"] == AID and row["amount_native"] == row["amount_sar"] == 10
@@ -273,7 +287,8 @@ async def test_original_http_harness_keeps_three_public_tools_read_only(h, platf
             payload = wire["result"]["structuredContent"]
             budget = payload if tool == "mezan_ads_budget_monitor" else payload["budget"]
             assert budget["budgets"]["complete"] is False and len(budget["budgets"]["items"]) == 100
-            assert any(gap["reason"] == "saved_budget_catalogue_capacity" for gap in budget["budgets"]["gaps"])
+            capacity_gap = any(gap["reason"] == "saved_budget_catalogue_capacity" for gap in budget["budgets"]["gaps"])
+            assert capacity_gap is (platform == "meta")
             assert budget["total_spend_sar"] is None and budget["remaining_sar"] is None
             assert budget["unknown_is_zero"] is False and budget["automatic_spend_enforcement"] is False
             assert payload["read_only"] is True and payload["read_budget"]["maximum_bytes"] == 16 * 1024 * 1024
@@ -379,3 +394,29 @@ async def test_unrelated_source_exceptions_are_never_reclassified_as_catalogue_c
             await marketing.budget_monitor(scoped, OWNER, period_for({}, NOW), scopes=SCOPES)
     assert caught.value is error
     assert await documents(db) == before
+
+
+@pytest.mark.asyncio
+async def test_snapchat_20001_native_rows_refuse_shared_capacity_and_close_cursor(db, audit):
+    # This is a real 20,001-row sentinel, not a claim that 20,000 catalogue
+    # records fit: account/settings/hourly reads share the same native budget.
+    name = await seed(db, "snapchat", count=20001)
+    before = await documents(db, limit=20020)
+    assert len(before[name]) == 20008  # owned sentinel plus seven excluded scope controls
+    audit.clear()
+    async with snapshot(db) as scoped:
+        with pytest.raises(HTTPException) as caught:
+            await marketing.budget_monitor(scoped, OWNER, period_for({}, NOW), scopes=SCOPES)
+        assert scoped.rows > 20000 and scoped.bytes < 16 * 1024 * 1024
+    assert caught.value.status_code == 503
+    assert caught.value.detail == {"code": "finance_mcp_decision_source_capacity"}
+    calls, returned_rows = audit.capture(db.name, name)
+    assert len(calls) == 1 and calls[0]["limit"] == 20001
+    assert calls[0]["projection"] == marketing.COLLECTION_PROJECTIONS[name]
+    assert calls[0]["filter"] == {"user_id": OWNER, "ad_account_id": AID, "active": True,
+        "entity_type": {"$in": ["campaign", "ad_squad"]}}
+    assert 0 < returned_rows <= 20001
+    assert audit.closed(db.name, name) == 1
+    assert sources.MAX_ROWS == 20000 and sources.MAX_BYTES == 16 * 1024 * 1024
+    assert sources.MAX_SECONDS == 15
+    assert await documents(db, limit=20020) == before

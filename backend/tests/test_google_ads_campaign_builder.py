@@ -915,3 +915,37 @@ def test_duplicate_does_not_invent_eu_political_declaration_from_unspecified_sou
         duplicate_campaign_draft(before, CUSTOMER, "Unknown declaration")
     assert any(gap["field"] == "campaign.containsEuPoliticalAdvertising" for gap in error.value.details)
 
+
+
+
+@pytest.mark.parametrize("period", ["MISSING", None, "UNKNOWN", "UNSPECIFIED", "FUTURE_PERIOD"])
+@pytest.mark.parametrize("action", ["set_budget", "add_group"])
+def test_existing_campaign_builder_never_defaults_unknown_native_period(period, action):
+    before = snapshot()
+    if period == "MISSING":
+        before["campaign_budget"].pop("period")
+    else:
+        before["campaign_budget"]["period"] = period
+    changes = {"budget_native": "25"} if action == "set_budget" else {"group": draft_for()["groups"][0]}
+    with pytest.raises(GoogleCampaignBuildError) as error:
+        build_update_operations(action, CUSTOMER, before, changes)
+    assert error.value.code == "google_budget_period_unsupported"
+
+
+@pytest.mark.parametrize("period,field", [("DAILY", "amountMicros"), ("CUSTOM_PERIOD", "totalAmountMicros")])
+def test_known_existing_budget_update_keeps_native_field(period, field):
+    before = snapshot()
+    before["campaign_budget"]["period"] = period
+    operations = build_update_operations("set_budget", CUSTOMER, before, {"budget_native": "25.123456"})
+    update = operations[0]["campaignBudgetOperation"]
+    assert update["updateMask"] == field and update["update"][field] == "25123456"
+    assert ("totalAmountMicros" if field == "amountMicros" else "amountMicros") not in update["update"]
+
+
+def test_new_campaign_default_stays_daily_but_unknown_write_enum_is_rejected():
+    value = draft_for()
+    value.pop("budget_mode")
+    assert GoogleCampaignDraft.model_validate(value).budget_mode == "DAILY"
+    for unknown in (None, "UNKNOWN", "UNSPECIFIED"):
+        with pytest.raises(ValidationError):
+            GoogleCampaignDraft.model_validate({**value, "budget_mode": unknown})

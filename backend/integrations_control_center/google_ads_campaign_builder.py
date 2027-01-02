@@ -828,6 +828,8 @@ def _context_draft(before: dict[str, Any], customer_id: str, campaign: dict[str,
     if not isinstance(budget, dict) or budget.get("resourceName") != campaign.get("campaignBudget"):
         raise GoogleCampaignBuildError("google_budget_snapshot_required", "A fresh budget bound to this campaign is required.")
     owned_resource(budget["resourceName"], customer_id, "campaignBudgets")
+    if budget.get("period") not in ("DAILY", "CUSTOM_PERIOD"):
+        raise GoogleCampaignBuildError("google_budget_period_unsupported", "A proven native budget period is required for existing campaign context.")
     mode = "TOTAL" if budget.get("period") == "CUSTOM_PERIOD" else "DAILY"
     criteria = before.get("criteria", [])
     if kind == "DEMAND_GEN":
@@ -1013,7 +1015,7 @@ def build_update_operations(action: str, customer_id: str, before: dict[str, Any
         reference = owned_resource(budget["resourceName"], customer_id, "campaignBudgets")
         if budget.get("explicitlyShared") is not False or int(budget.get("referenceCount") or 1) > 1:
             raise GoogleCampaignBuildError("google_shared_budget_requires_scope", "This action cannot change a shared budget affecting other campaigns; approve the complete shared-budget scope separately.")
-        period = budget.get("period", "DAILY")
+        period = budget.get("period")
         if period not in {"DAILY", "CUSTOM_PERIOD"}:
             raise GoogleCampaignBuildError("google_budget_period_unsupported", "The provider budget period is unsupported.")
         field = "totalAmountMicros" if period == "CUSTOM_PERIOD" else "amountMicros"
