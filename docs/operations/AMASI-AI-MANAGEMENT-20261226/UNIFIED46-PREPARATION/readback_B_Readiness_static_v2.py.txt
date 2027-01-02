@@ -1,0 +1,87 @@
+"""Read original B artifacts; do not build, test, serve or invoke a guard."""
+import datetime
+import hashlib
+import io
+import json
+from pathlib import Path, PurePosixPath
+import tarfile
+import zipfile
+
+ROOT = Path(__file__).parent
+QA = ROOT.parent / 'qa_current_acceptance/B-READINESS-53226096023'
+target = ROOT / 'B-READINESS-ROOT-READBACK.json'
+assert not target.exists(), 'Inspect the recorded readback; do not repeat a success.'
+api = json.loads((ROOT / 'B-READINESS-FRESH-ARTIFACT-API.json').read_bytes())
+raw_review = (QA / 'INDEPENDENT-B-READINESS-TWO-HOST-REVIEW.json').read_bytes()
+assert hashlib.sha256(raw_review).hexdigest() == '4a1416bda042f1790f67dc5ebf10011219d043329a114c75c78e46175f5358f1'
+peer = json.loads(raw_review)
+assert peer['head_B'] == api['B'] and peer['run'] == 53226096023 and peer['attempt'] == 1
+assert peer['workflow_conclusion'] == 'success'
+canon = lambda value: json.dumps(value, sort_keys=True, separators=(',', ':'), ensure_ascii=False)
+rows, hostfiles = [], []
+for artifact in api['artifacts']:
+    archive = QA / 'original-artifacts' / str(artifact['id']) / (str(artifact['id']) + '.zip')
+    raw = archive.read_bytes()
+    assert len(raw) == artifact['size_in_bytes']
+    assert 'sha256:' + hashlib.sha256(raw).hexdigest() == artifact['digest']
+    row = {'artifact': artifact['id'], 'name': artifact['name'],
+           'ZIP_sha256': hashlib.sha256(raw).hexdigest(), 'ZIP_bytes': len(raw)}
+    with zipfile.ZipFile(archive) as zipped:
+        assert zipped.testzip() is None
+        assert len(zipped.namelist()) == len(set(zipped.namelist()))
+        row.update(CRC_OK=True, ZIP_members=len(zipped.namelist()))
+        if 'generated-outputs-host-' in artifact['name']:
+            assert set(zipped.namelist()) == {'mezan-generated-release-v5.tar.gz', 'mezan-generated-release-v5.sha256'}
+            gzip = zipped.read('mezan-generated-release-v5.tar.gz')
+            assert zipped.read('mezan-generated-release-v5.sha256').decode().split()[0] == hashlib.sha256(gzip).hexdigest()
+            files = {}
+            with tarfile.open(fileobj=io.BytesIO(gzip), mode='r:gz') as tar:
+                members = tar.getmembers()
+                assert len(members) == 406 and len({m.name for m in members}) == 406
+                for member in members:
+                    path = PurePosixPath(member.name)
+                    assert not path.is_absolute() and '..' not in path.parts
+                    assert member.isdir() or member.isfile()
+                    if member.isfile():
+                        files[member.name] = tar.extractfile(member).read()
+                        assert len(files[member.name]) == member.size
+            assert len(files) == 400
+            assert sum(name.startswith('frontend/build/') for name in files) == 397
+            assert hashlib.sha256(files['release/release-intent-v5.json']).hexdigest() == '3f5b1d79cabe801c75d7d23e1a9a330da745c09bd524e0e11d263b215a05b68d'
+            intent = json.loads(files['release/release-intent-v5.json'])
+            identity = json.loads(files['backend/release_identity.json'])
+            raw_proof = files['frontend/.release/reproducible-build.json']
+            proof = json.loads(raw_proof)
+            embedded_proof = intent['frontend_reproducibility']
+            # The existing reader adds proof_file metadata to the raw proof.
+            assert set(embedded_proof) == set(proof) | {'proof_file'}
+            assert canon(proof) == canon({key: value for key, value in embedded_proof.items() if key != 'proof_file'})
+            assert canon(embedded_proof['proof_file']) == canon({
+                'path': 'frontend/.release/reproducible-build.json',
+                'bytes': len(raw_proof), 'sha256': hashlib.sha256(raw_proof).hexdigest()})
+            assert canon(identity) == canon(intent['runtime_identity'])
+            assert identity['source_git_sha'] == '64f6fb2d5497dc67c2256563dca6d1cabff2aa2d'
+            assert identity['source_base_git_sha'] == '891e2c579bbd1742b97c791d422524b0824c9ffa'
+            assert identity['release_id'] == 'rg5-e42afa7b3adecb5a2a456041b292ab42a7ec154ffea4abb50a686b38a7578cf6'
+            assert hashlib.sha256(files['frontend/build/build-meta.json']).hexdigest() == '20e1be4c83955b3159a5da027a86e3525cbc55ce933f85081356f28eebb97855'
+            hostfiles.append(files)
+            row.update(tar_members=406, regular_files=400, frontend_files=397,
+                typed_identity_exact_intent=True, typed_proof_content_and_file_metadata_exact_intent=True,
+                intent_and_build_meta_hashes_exact=True, tar_sha256=hashlib.sha256(gzip).hexdigest())
+    rows.append(row)
+assert len(rows) == 4 and len(hostfiles) == 2
+assert hostfiles[0].keys() == hostfiles[1].keys()
+assert all(hostfiles[0][name] == hostfiles[1][name] for name in hostfiles[0])
+out = {'at': datetime.datetime.now(datetime.timezone.utc).isoformat(), 'B': api['B'],
+    'run': 53226096023, 'Source_A': peer['runtime_Source_A'], 'base_J': peer['runtime_base_J'],
+    'Readiness_review_sha256': hashlib.sha256(raw_review).hexdigest(),
+    'Root_connected_API_digest_size_CRC_rechecked_for_all4': True, 'artifacts': rows,
+    'all400_regular_file_bytes_identical_between_hosts': True, 'all397_frontend_files_read_by_Root': True,
+    'full_isolated_package_digests_reconstructed_by_independent_QA': True,
+    'first_Root_static_verifier_failure_preserved': 'B-READINESS-ROOT-ATTEMPT01-FAILURE.json',
+    'proof_summary_schema_resolved_against_existing_reader_without_product_change': True,
+    'no_local_build_test_HTTP_or_guard_rerun': True, 'native_App_or_production_verification': False}
+target.write_text(json.dumps(out, indent=2) + '\n', encoding='utf-8')
+print(json.dumps({'Root_readback': str(target), 'sha256': hashlib.sha256(target.read_bytes()).hexdigest(),
+    'artifacts': 4, 'regular_files_per_host': 400, 'frontend_files_per_host': 397,
+    'cross_host_bytes_exact': True, 'native_App': False}))
