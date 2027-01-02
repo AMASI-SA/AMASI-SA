@@ -1,3 +1,4 @@
+import { nativeHierarchy } from "../lib/nativeHierarchy";
 import { useId, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 
@@ -60,7 +61,7 @@ function explanation(campaign, report) {
     return "بعض بيانات التقرير غير مكتملة؛ القيم غير المعروفة لا تُستبدل بصفر.";
 }
 
-export default function CampaignHoverBadge({ badge, campaign, report }) {
+export default function CampaignHoverBadge({ badge, campaign, report, order }) {
     const ref = useRef(null);
     const tooltipRef = useRef(null);
     const tooltipId = useId();
@@ -104,7 +105,7 @@ export default function CampaignHoverBadge({ badge, campaign, report }) {
     const covered = accountTime(report?.spend_as_of, report?.timezone);
     const operatingFrom = report?.operating_basis?.date_from || report?.operating_basis?.date;
     const operatingTo = report?.operating_basis?.date_to || operatingFrom;
-    const displayName = campaign?.campaignName || report?.campaign_name || campaign?.campaignDisplay || "الحملة غير محددة";
+    const { ad, displayName } = nativeHierarchy(order, campaign, report);
     const popupWidth = position?.width;
     useLayoutEffect(() => {
         if (!isShown) return undefined;
@@ -125,7 +126,7 @@ export default function CampaignHoverBadge({ badge, campaign, report }) {
             window.removeEventListener("scroll", place, true);
             observer?.disconnect();
         };
-    }, [isShown, popupWidth, report, displayName]);
+    }, [isShown, popupWidth, report, displayName, ad]);
     return <>
         <span
             ref={ref} role="button" tabIndex={0}
@@ -167,6 +168,15 @@ export default function CampaignHoverBadge({ badge, campaign, report }) {
                     {report?.date && <span> · <bdi dir="ltr">{report.date}</bdi></span>}
                 </div>
                 {report?.commerce_scope === "salla_utm_label" && <div className="mb-2 text-[10px] font-bold text-amber-700">تجميع اسم التتبع في سلة · غير مربوط إعلانياً</div>}
+                {report?.commerce_scope === "exact_catalog_label" && <div>مطابقة اسم الحملة في سناب</div>}
+                {ad && <div className="mb-2 rounded bg-slate-50 p-2 leading-5">
+                    {ad.group_name && <div>المجموعة · <b>{ad.group_name}</b></div>}
+                    <div>الإعلان · <b>{ad.ad_name}</b></div>
+                    <div>{ad.orders} طلب · الصرف {money(ad.spend_sar)}</div>
+                    <div>المبيعات {money(ad.sales_sar)} · تكلفة المنتجات {money(ad.product_cost_sar)}</div>
+                    <div>صافي ربح الإعلان {ad.net_profit_available ? money(ad.net_profit_sar) + " · تقديري" : "غير مكتمل"}</div>
+                    <div className="mt-2 font-bold">إجمالي الحملة</div>
+                </div>}
                 <table className="w-full border-collapse"><tbody>{rows.map(([label, value, emphasized]) =>
                     <tr key={label} className={`border-t ${emphasized ? "border-slate-300 bg-slate-50" : "border-slate-100"}`}>
                         <th className={`py-1.5 text-right ${emphasized ? "font-black text-slate-900" : "font-medium text-slate-600"}`}>{label}</th>
