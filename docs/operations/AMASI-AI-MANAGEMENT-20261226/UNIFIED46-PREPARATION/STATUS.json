@@ -1,6 +1,6 @@
 {
   "at": "2027-01-02 14:06:41 UTC",
-  "state": "B033_HISTORICAL_NEW_BASE_ME931_REQUALIFICATION_IN_PROGRESS",
+  "state": "B033_HISTORICAL_SUPERSEDED_BY_ME931_DRAFT2727",
   "base_J": "891e2c579bbd1742b97c791d422524b0824c9ffa",
   "branch": "codex/amasi-unified-finance-20270102-m891e",
   "worktree": "D:/CodexWorktrees/amasi-unified-finance-m891e-20270102",
@@ -22,7 +22,7 @@
   "old_qualified_versions_preserved": true,
   "native_App_or_lease_or_publish": false,
   "financial_ad_or_worker_write": false,
-  "next": "Prepare isolated source on M and new original qualification without taking inventory native role. Await explicit role return for original App gates.",
+  "next": "Read successor STATUS and new Source evidence. This file retains historical B033/891e qualification only. Inventory2721 retains native role; no financial role return or publish approval.",
   "actual_source46_exit": 0,
   "expected_baseline_refusal_exit": 1,
   "Full41_and_CPU2_exact": true,
@@ -340,5 +340,11 @@
     "scope": "Preserve every upstream inventory blob/mode and the new baseline intent; overlay prior 46 source bodies, update only exact head metadata and rejection tests, independently review and test before a new source commit. No old CI or intent acceptance transfer.",
     "base_M": "e9316b0aee1935f91fd6f404b24fdfd23a373450",
     "primary_checkpoint": "BASE-ADVANCE-ME931-20270102.json"
+  },
+  "successor": {
+    "Source_A": "d025a9defcbfe572720f31d015ee928fa25113b0",
+    "PR": 2727,
+    "status_path": "docs/operations/AMASI-AI-MANAGEMENT-20261226/UNIFIED46-ME931-PREPARATION/STATUS.json",
+    "initial_status_commit": "021c16527f064bfa10673a2af9508074fc7aff05"
   }
 }
