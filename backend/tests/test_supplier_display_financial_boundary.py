@@ -5,13 +5,22 @@ excludes those transport fields from the historic native financial payload hash.
 Close now checks earlier invoices for the same piece and charge component
 before posting. The transactional duplicate tests cover this pinned change.
 The remaining posting/integrity/display functions stay pinned independently.
-accounting_atomic is pinned to current Production 8c9ef8cd, unchanged here.
+Base e9316b0 extracted the prior 8c9ef8cd transaction retry loop.
+Pin both files including the shared admission and unknown-commit checks.
 """
 import ast, hashlib
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[2]
-FUNCTION_HASHES = {'_supplier_invoice_display_line_key': '64779fc542f11dd3c351df68c6efc5f57db88ea4c948f3e937dafe28a27aa9b1', 'group_supplier_invoice_lines_for_display': 'edeb2b45b1439694e7d840ad78cb8b21bd7b823a698088c375a8fa1825111885', 'build_supplier_receiving_invoice': 'f60f25b5b4d17c8bf8d3371105359cbde12d5693f62dbb986f5d20a424188549', 'supplier_service_completion_update': '3326f9585d0e6dc18e171d74f78d8ef076421fcac4050680e06ff45f8d555b80', 'close_session': '5fc8017493eb15659c144bb2196a1accebce030fe894555f5e7a11d9df3f4137'}
-FILE_HASHES = {'backend/supplier_native_invoice_v2.py': '7e1bb858ff05204343b73eea742097233006a80d43acc26976a507c51e37aff5', 'backend/supplier_invoice_integrity.py': 'b260f64f2d498c90f0f054303032aef931e9b70a49b22fb8b2f27b5fd306e91e', 'backend/supplier_receiving_read_scope.py': 'e9480d68245aea3fb5a5dff5d053e4c16771968a0a8ad8d6d5c412a2b4ace8a4', 'backend/accounting_atomic.py': '3bac96bdf253fc4a58f43bfa05a9343c0f1351be4563e047736af1bb458e189d'}
+FUNCTION_HASHES = {'_supplier_invoice_display_line_key': '64779fc542f11dd3c351df68c6efc5f57db88ea4c948f3e937dafe28a27aa9b1', 'group_supplier_invoice_lines_for_display': 'edeb2b45b1439694e7d840ad78cb8b21bd7b823a698088c375a8fa1825111885', 'build_supplier_receiving_invoice': '2311cdfef0a58d26d3247358ff98bda214b736be1eff6d2a1444eed1836c79ac', 'supplier_service_completion_update': '3326f9585d0e6dc18e171d74f78d8ef076421fcac4050680e06ff45f8d555b80', 'close_session': '5fc8017493eb15659c144bb2196a1accebce030fe894555f5e7a11d9df3f4137'}
+# Selected customer prices change the invoice builder's delta target only.
+# Pin the full receiving path as well as the original close and posting guards.
+FUNCTION_HASHES.update({
+    "_invoice_group_key": "9b99dd5e1adb8a060effbd8f5c10f4b5e26cfa4465e94166ab40ca8002f2c102",
+    "_supplier_product_reference_price": "5d6eaf85b198ac9c3cb5ccf9a30a37eea92d13be236d94dfa0aebdfec64b66d0",
+    "_choice_price_change": "5da4823cca1208c365fea5588e35663e2fc401e8f97fab5abd1e94014d7178ab",
+    "apply_supplier_invoice_price_changes": "c16171bdb2e295ea5b0c0e9f89a35a764af96cd3c05327bf46f2628befc5e3ca",
+})
+FILE_HASHES = {'backend/supplier_native_invoice_v2.py': '7e1bb858ff05204343b73eea742097233006a80d43acc26976a507c51e37aff5', 'backend/supplier_invoice_integrity.py': 'b260f64f2d498c90f0f054303032aef931e9b70a49b22fb8b2f27b5fd306e91e', 'backend/supplier_receiving_read_scope.py': 'e9480d68245aea3fb5a5dff5d053e4c16771968a0a8ad8d6d5c412a2b4ace8a4', 'backend/accounting_atomic.py': '899459a6553e2bc26547b8de8c1009197f37f8bb50f15714b03f7c47d741c389', 'backend/mongo_transaction_retry.py': '9b43ffb300a72094a351e3ca8fca8b81243efce3a2a4586672d17bd72ba3a50a'}
 
 def test_approved_close_posting_and_service_linkage_are_unchanged():
     source=(ROOT/"backend/supplier_receiving_routes.py").read_text(encoding="utf-8")
@@ -116,3 +125,13 @@ def test_approved_close_posting_and_service_linkage_are_unchanged():
     assert actual==FUNCTION_HASHES
     for path,expected in FILE_HASHES.items():
         assert hashlib.sha256((ROOT/path).read_text(encoding="utf-8").encode()).hexdigest()==expected,path
+
+
+def test_customer_price_boundary(monkeypatch):
+    # The financial workflow selects this module explicitly.
+    monkeypatch.syspath_prepend(str(ROOT / "backend" / "tests"))
+    import test_customer_choice_price as checks
+    checks.test_customer_choice_base_and_extras()
+    checks.test_reference_matches_customer_value_without_base()
+    checks.test_choice_invoice_keeps_base_and_requires_permission()
+    checks.test_choice_receipt_only_updates_matched_binding()

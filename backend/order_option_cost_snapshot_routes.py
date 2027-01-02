@@ -7,6 +7,7 @@ component's current cost is edited later.
 """
 from __future__ import annotations
 
+import math
 import uuid
 from datetime import datetime, timezone
 from typing import Any, Callable
@@ -62,6 +63,7 @@ def resolve_base_unit_cost(
     """Resolve a line's base cost with the Mezan V2 → Salla fallback rule.
 
     An explicit zero is a real Mezan cost and must never fall back to Salla.
+    Salla zero is an unset fallback, never proof of a free product.
     Variant costs take precedence over their corresponding product base cost.
     """
     profile = profile or {}
@@ -92,14 +94,14 @@ def resolve_base_unit_cost(
             if variant.get(cost_key) in (None, ""):
                 continue
             parsed = _number(variant.get(cost_key))
-            if parsed is not None:
+            if parsed is not None and math.isfinite(parsed) and parsed > 0:
                 return parsed, "salla_variant_fallback"
 
     for cost_key in ("cost_price_from_salla", "cost_price", "cost"):
         if product.get(cost_key) in (None, ""):
             continue
         parsed = _number(product.get(cost_key))
-        if parsed is not None:
+        if parsed is not None and math.isfinite(parsed) and parsed > 0:
             return parsed, "salla_product_fallback"
     return None, "missing"
 

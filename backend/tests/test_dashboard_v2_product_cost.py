@@ -548,3 +548,25 @@ def test_snapchat_nested_v2_metrics_are_aggregated_without_entity_double_countin
     assert result["revenue"] == 100
     assert result["roas"] == 4
     assert result["cost_per_order"] == 6.25
+
+
+def test_zero_salla_fallback_is_missing_for_product_and_selected_variant():
+    for zero in (0, "0.00", {"amount": 0}, None, "", -1, "NaN", "Infinity"):
+        for key in ("cost_price_from_salla", "cost_price", "cost"):
+            product = {key: zero, "variants": [{"id": "v", key: zero}]}
+            result = classify_base_unit_cost({"variant_id": "v"}, {}, product)
+            assert result["source"] == "missing"
+            assert result["unit_cost"] is None
+            assert not result["calculation_cost_available"]
+            assert not result["uses_salla_fallback"]
+
+
+def test_positive_fallback_and_explicit_mezan_zero_keep_precedence():
+    item = {"variant_id": "v"}
+    product = {"cost_price": 90, "variants": [{"id": "v", "cost_price": 0}]}
+    assert resolve_base_unit_cost(item, {}, product) == (90, "salla_product_fallback")
+    product["variants"][0]["cost_price"] = {"amount": 45}
+    assert resolve_base_unit_cost(item, {}, product) == (45, "salla_variant_fallback")
+    assert resolve_base_unit_cost(item, {"base_cost": 0}, product) == (0, "mezan_v2_base")
+    profile = {"variant_costs": {"v": 0}, "base_cost": 40}
+    assert resolve_base_unit_cost(item, profile, product) == (0, "mezan_v2_variant")

@@ -8,28 +8,32 @@ from datetime import timedelta
 SNAP_SOURCE = "snapchat_ads_manager_account_timezone_conversion_v8:account_day_v3"
 
 
-async def _array_snapshots(db, collection, query, array, id_field, ids, fields):
+SNAP_AD_SOURCE = "snapchat_ads_manager_account_timezone_conversion_v8:ad_active_campaign_account_day_total_v4"
+
+
+async def _array_snapshots(db, collection, query, array, id_field, ids, fields, *, capacity=None):
     if not ids:
         return [], True
+    capacity = capacity or len(ids)
     # Snapshot counts and returned elements are independently bounded. Do not
     # fetch entire 5,000-entity catalogues into the request worker.
     project = {field: 1 for field in fields}
     project.update(_id=0, selected={"$slice": [{"$filter": {
         "input": {"$ifNull": ["$" + array, []]}, "as": "item",
         "cond": {"$in": ["$$item." + id_field, ids]},
-    }}, len(ids) + 1]})
+    }}, capacity + 1]})
     try:
         rows = await db[collection].aggregate([
             {"$match": query}, {"$limit": 251}, {"$project": project},
         ], maxTimeMS=1500, allowDiskUse=False).to_list(251)
     except Exception:
         return [], False
-    if len(rows) > 250 or any(len(row.get("selected", [])) > len(ids) for row in rows):
+    if len(rows) > 250 or any(len(row.get("selected", [])) > capacity for row in rows):
         return [], False
     return rows, True
 
 
-async def read_native_campaign_sources(db, user_id, ids, accounts, windows, now):
+async def read_native_campaign_sources(db, user_id, ids, accounts, windows, now, *, level="campaign"):
     from .campaign_hover import _read, _amount, _timestamp, _text
     if not ids:
         return [], [], True
@@ -44,11 +48,11 @@ async def read_native_campaign_sources(db, user_id, ids, accounts, windows, now)
     if by_provider["snapchat"]:
         rows, complete = await _read(db, "mezan_snapchat_performance_account_day_v3", {
             "user_id": user_id, "ad_account_id": {"$in": by_provider["snapchat"]},
-            "entity_type": "campaign", "external_id": {"$in": ids},
-            "date": {"$in": dates}, "source_mode": SNAP_SOURCE,
-            "action_report_time": "conversion", "stored_granularity": "ACCOUNT_LOCAL_DAY",
+            "entity_type": level, "external_id": {"$in": ids},
+            "date": {"$in": dates}, "source_mode": SNAP_AD_SOURCE if level == "ad" else SNAP_SOURCE,
+            "action_report_time": "conversion", "stored_granularity": "ACCOUNT_LOCAL_TOTAL_DAY" if level == "ad" else "ACCOUNT_LOCAL_DAY",
         }, {"_id": 0, "ad_account_id": 1, "external_id": 1, "date": 1,
-            "date_timezone": 1, "account_timezone": 1, "spend_sar": 1,
+            "campaign_id": 1, "date_timezone": 1, "account_timezone": 1, "spend_sar": 1,
             "spend_native": 1, "currency": 1, "provider_window_start": 1,
             "provider_window_end": 1, "updated_at": 1})
         health &= complete
@@ -75,7 +79,7 @@ async def read_native_campaign_sources(db, user_id, ids, accounts, windows, now)
             if end > ceiling:
                 continue
             spends.append((cid, key, {
-                "spend_sar": row.get("spend_sar"), "spend_native": row.get("spend_native"),
+                "campaign_id": row.get("campaign_id"), "spend_sar": row.get("spend_sar"), "spend_native": row.get("spend_native"),
                 "currency_native": row.get("currency"), "fetched_at": row.get("updated_at"),
                 "coverage_end_utc": min(end, stamp).isoformat(),
                 "spend_coverage": "account_day_observed",
@@ -85,7 +89,7 @@ async def read_native_campaign_sources(db, user_id, ids, accounts, windows, now)
 
     if by_provider["tiktok"]:
         base = {"user_id": user_id, "ad_account_id": {"$in": by_provider["tiktok"]},
-                "entity_type": "campaign", "complete": True, "source_mode": "tiktok_native_hierarchy_v2"}
+                "entity_type": level, "complete": True, "source_mode": "tiktok_native_hierarchy_v2"}
         rows, complete = await _array_snapshots(db, "mezan_tiktok_entities_v2", base,
             "entities", "entity_id", ids, ["ad_account_id", "observed_at"])
         health &= complete
@@ -110,7 +114,7 @@ async def read_native_campaign_sources(db, user_id, ids, accounts, windows, now)
                     "currency_native": accounts[key].get("currency_native"),
                     "fetched_at": row.get("observed_at")}))
 
-    if by_provider["google"]:
+    if level == "campaign" and by_provider["google"]:
         # Period facts establish identity independently of today's spend. Only
         # an exact one-day snapshot may supply the campaign-day spend value.
         rows, complete = await _array_snapshots(db, "mezan_google_ads_campaign_factsets_v1", {

@@ -781,7 +781,7 @@ function SourceBadge({ order, campaignReport }) {
     else if (source.includes("meta") || source.includes("facebook") || source.includes("instagram") || source === "fb" || source === "ig") badge = { label: "ميتا", mark: source.includes("instagram") ? <Instagram className="h-3 w-3" /> : "∞", className: "border-blue-500 bg-blue-500 text-white" };
     else if (source.includes("google") || source.includes("adwords") || source.includes("gads")) badge = { label: "جوجل", mark: "G", className: "border-blue-200 bg-white text-blue-600" };
     if (!badge) return null;
-    return <CampaignHoverBadge badge={badge} campaign={resolveOrderCampaign(order)} report={campaignReport} />;
+    return <CampaignHoverBadge order={order} badge={badge} campaign={resolveOrderCampaign(order)} report={campaignReport} />;
 }
 
 const ORDER_STATUS_AR = {
