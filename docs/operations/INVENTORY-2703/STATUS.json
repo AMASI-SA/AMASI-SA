@@ -5,9 +5,9 @@
   "base": "6c357499c0e99d16861597bceba9cadc4fc84f08",
   "previous_draft_pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2706",
   "review_reference": "https://github.com/AMASI-SA/AMASI-SA/pull/2721",
-  "phase": "New published record337ba14 and green UI completion17:46Riyadh observed; original verify one process42921 running since14:51:58Z; do not repeat; lease not yet proven closed, no13 read/activation/balances",
+  "phase": "2721 one publication: original verify3 PASS and post-status inactive; exact deployed M/A/RG proven; UI wording acceptance pending via ERP Root; no fresh13/config/engine/balances/ERP/T",
   "production_changed": true,
-  "deployment": "One authorized publication submitted after native gates; new green Deployment finished337ba14 observed; original verify PID42921 pending; UI wording acceptance pending; no second publication",
+  "deployment": "One authorized publication; native original verify0/checks3 and post-status0/inactive proven; green Deployment finished337ba14 UI wording acceptance pending; no second publication",
   "correction": "preview only; no production backfill or provider stock push",
   "new_flags_default": "OFF",
   "verification": {
@@ -71,7 +71,7 @@
       },
       "classification": "Historical0e42/455f/924db failure: December2026 fixture assumptions on January2027. Upstream#2704 fixes the fixture clock and was integrated from6c357499; the latest merged-source gate is checked separately. No local financial-policy change."
     },
-    "exact_latest_head": "A=e2f3a4327c7e1b946d2ba62e860f427bb6fd03b0 full71+6; B=b6f5f03d291e5945dddb14af48368bc269448a41 full73+6; M_git=e9316b0aee1935f91fd6f404b24fdfd23a373450 treeB; deployed runtime identity awaits original verify",
+    "exact_latest_head": "A=e2f3a4327c7e1b946d2ba62e860f427bb6fd03b0 full71+6; B=b6f5f03d291e5945dddb14af48368bc269448a41 full73+6; M=e9316b0aee1935f91fd6f404b24fdfd23a373450 treeB; original runtime verify0/checks3 matches A/M/RG",
     "active_commitment_followup": {
       "source": "371f294b68dbf63eff07c932a72982c94a41eb34",
       "tree": "a714eda609071e67a2e5058185cb1d1dee494c19",
@@ -1636,12 +1636,12 @@
     "app_fast_forward_exit": 0,
     "app_HEAD_matches_M": true,
     "app_tracked_clean": true,
-    "app_adapter": "PASS attempt3 + explicit frontend/package verifiers;53-file originals packet verified; own prepare/prepublish0 then one publication; verify pending",
+    "app_adapter": "PASS attempt3 + explicit frontend/package verifiers; original failures retained; prepare/prepublish0, one publication, original verify3 and post-status inactive PASS",
     "old_generated_paths_preserved": 4,
     "old_generated_preservation_root": "/app/.release-preserved/INVENTORY2721-PREBUILD-o0wqzqc9",
     "publish_attempted": true,
     "deployment_success_proven": false,
-    "runtime_M_proven": false,
+    "runtime_M_proven": true,
     "engine_flags_changed": false,
     "balances_changed": false,
     "ERP_posting": false,
@@ -1649,7 +1649,7 @@
     "coordination_comment": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8308458118"
   },
   "production_git_changed": true,
-  "production_runtime_changed_by_task": null,
+  "production_runtime_changed_by_task": true,
   "production_business_balances_changed": false,
   "app_adapter_failure_20270102": {
     "started_at": "2027-01-02T14:00:10.963848+00:00",
@@ -1737,7 +1737,7 @@
     "config_changed": false
   },
   "current_owned_release_lease": {
-    "active": true,
+    "active": false,
     "actor": "codex-inventory-2703-2721-01a2d152",
     "protocol_version": 5,
     "source_git_sha": "e2f3a4327c7e1b946d2ba62e860f427bb6fd03b0",
@@ -1748,14 +1748,21 @@
     "original_stdout_stderr_exit_saved": true,
     "prepublish_or_publish_done": true,
     "coordination_comment": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8309056540",
-    "next_action": "Wait for sole original verify PID42921; then original post-status and final evidence; do not repeat verify or publication",
+    "next_action": "Lease closed; window coordination returned; resolve UI wording through ERP Root before authorized13 readiness; no implied new lease/config/publication",
     "prepublish_final_exit": 0,
     "verify_process_pid": 42921,
-    "verify_started_at": "2027-01-02T14:51:58.404554+00:00"
+    "verify_started_at": "2027-01-02T14:51:58.404554+00:00",
+    "verify_completed": true,
+    "verify_exit": 0,
+    "verify_checks": 3,
+    "closed_by": "sole successful original verify, no abort or clear",
+    "post_status_exit": 0,
+    "post_status_active": false,
+    "post_status_observed_at": "2027-01-02T15:11:34.823521+00:00"
   },
-  "production_change_scope": "Reviewed Git production source/app checkout updated; publication submitted; runtime acceptance pending; no business stock or financial writes",
+  "production_change_scope": "Reviewed Git/app and deployed runtime changed with native original identity proof; no stock or financial business writes, movement flags or engine activation",
   "publication_2721": {
-    "stage": "new green Deployment finished UI entry + new published record; original verify in progress",
+    "stage": "original verify3 PASS and post-status inactive; UI completion wording acceptance pending",
     "clicks": 1,
     "UI_started_label": "Deployment Started Jan 2, 05:30 PM Asia/Riyadh",
     "observed_at_utc": "2027-01-02T14:31:21.879Z",
@@ -1767,8 +1774,8 @@
     "prepublish_immediately_before_final_click_exit": 0,
     "newer_success_proven": false,
     "original_verify_started": true,
-    "original_verify_completed": false,
-    "lease_inactive_proven": false,
+    "original_verify_completed": true,
+    "lease_inactive_proven": true,
     "fixed13_read_after_publish_done": false,
     "balances_changed": false,
     "engine_or_ERP_activated": false,
@@ -1782,7 +1789,48 @@
     "original_verify_started_at": "2027-01-02T14:51:58.404554+00:00",
     "original_verify_invocations": 1,
     "runtime_acceptance_pending": true,
-    "UI_completion_wording_acceptance": "pending specific2721 acceptance via ERP Root; no Deployment Succeeded literal observed"
+    "UI_completion_wording_acceptance": "pending specific2721 acceptance via ERP Root; no Deployment Succeeded literal observed",
+    "M_deployed": "e9316b0aee1935f91fd6f404b24fdfd23a373450",
+    "original_verify_exit": 0,
+    "original_verify_checks": 3,
+    "originals_report": "COMPLETION-2721-20270102.md",
+    "window_return_coordination_comment": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8309877419"
   },
-  "production_runtime_change_status": "Publication submitted and new UI completion observed; exact runtime identity not yet proven by original verifier"
+  "production_runtime_change_status": "Exact deployed A/M/RG proven by original verify3; UI completion wording acceptance pending",
+  "native_release_2721_completion": {
+    "report": "COMPLETION-2721-20270102.md",
+    "verify_invocations": 1,
+    "verify_pid": 42921,
+    "verify_started_at": "2027-01-02T14:51:58.404554+00:00",
+    "verify_finished_at": "2027-01-02T15:07:59.003003+00:00",
+    "verify_exit": 0,
+    "verified": true,
+    "checks": 3,
+    "frontend_requests_per_probe": 802,
+    "frontend_artifact_tree_sha256": "1d3fbde4cc15ca1066557c9cd4e7428c1971325cb8922f4d51ea7966ed68efa3",
+    "boot_started_at_observations": [
+      "2027-01-02T14:46:10.185527+00:00",
+      "2027-01-02T14:46:11.094109+00:00"
+    ],
+    "post_status_exit": 0,
+    "post_status_active": false,
+    "post_status_observed_at": "2027-01-02T15:11:34.823521+00:00",
+    "archive_bytes": 11828530,
+    "archive_sha256": "87df797b4d2e3c82ec601f0f3977eb64fe86bf7ec27e3b0d3017c21097a39ecf",
+    "manifest_sha256": "810e19462e5fe1c096b9e842d632dd3e9e99e63af415671eec9b2a1367825a0d",
+    "original_files_verified": 73,
+    "root_review_sha256": "00d20399c1593138e265fba1c522a4c5ef4a1b522e3a9601492d1886922c2fdc",
+    "raw_Settings_or_environment_dump_included": false,
+    "UI_completion_label_acceptance": "pending specific2721 owner acceptance via ERP Root",
+    "coordination_comment": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8309877419"
+  },
+  "fixed13_read_preparation_20270102": {
+    "manifest_sha256": "11043d64f160ee2f3577b85b9f51a2281bccb2df8a75946c642c687bc1c580ed",
+    "rows": 13,
+    "selectors_from": "historical12:35 helper.products only, no quantities copied",
+    "data_requests_executed": false,
+    "approved_delta": null,
+    "scope_extended": false,
+    "note": "Prepared exact Owner/Salla selectors and unit/variant/base/branch evidence limits; no new connector or permission"
+  }
 }
