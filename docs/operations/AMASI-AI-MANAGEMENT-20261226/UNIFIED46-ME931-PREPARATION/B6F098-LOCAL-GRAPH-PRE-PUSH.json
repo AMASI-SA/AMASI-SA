@@ -1,0 +1,109 @@
+{
+  "state": "WIP_B6F098_LOCAL_GRAPH_AND_SCOPE47_PASSED_INDEPENDENT_REVIEW_PENDING_NOT_PUSHED",
+  "files": [
+    {
+      "path": "SOURCE-B-LOCAL-RECEIPT.json",
+      "sha256": "4eb11d994ad34bd59a448bf9fc6205c63483e6dc2af16d33f040f75e10d1b1f1",
+      "data": {
+        "at": "2027-01-02T15:26:59.572414+00:00",
+        "state": "LOCAL_B_FROZEN_SCOPE47_PASSED_NOT_PUSHED",
+        "Source_A": "d025a9defcbfe572720f31d015ee928fa25113b0",
+        "base_M": "e9316b0aee1935f91fd6f404b24fdfd23a373450",
+        "source_tree": "bd6dacfeccdba7f892092e2f6fc7f56a48267394",
+        "branch": "codex/amasi-unified-finance-20270102-me931",
+        "candidate_sha256": "ad83153c87568d23b5df22499dfc2a39cc5562999dfac610df8bc857fc6d94f5",
+        "release_id": "rg5-93f664d6c11f069c83f4c87f87e97dd78abc115c62c79b4d891b418c781efc0e",
+        "helper_sha256": "fc336b3d7620e49d528ffac5313ed489b33e26769fb7126d21e1237a17d643ef",
+        "optimized": false,
+        "candidate_written": true,
+        "B": "6f0989031988c614bc9e7a498f25febd3ef25f8a",
+        "scope47_passed": true,
+        "completed": true,
+        "pushed": false,
+        "B_CI": null,
+        "owner_publish_approval": false,
+        "native_App_or_guard_or_publish": false,
+        "step": "complete-local-B-only",
+        "edge": "after",
+        "seven_current_roles_accepted": true,
+        "qualification_sha256": "872f3b393efcf6b7d0d85cebdeb44e095d6f1eb55250c6ef0689f06f6864d1e6",
+        "last_returncode": 0,
+        "prospective_B_tree": "a1f05294058a75358883ac459b03fd7669f53aa3",
+        "source_paths": 46,
+        "envelope_paths": 47,
+        "nonintent_exact_A": 7878
+      }
+    },
+    {
+      "path": "B6F098-ROOT-GRAPH-READBACK.json",
+      "sha256": "6b35f008ead07dc3578e18188c9f70ec88db3a03d3e3f1f50adbf2f7f45f4e33",
+      "data": {
+        "at": "2027-01-02T15:29:07.044525+00:00",
+        "verdict": "ROOT_LOCAL_B_GRAPH_INTENT_AND_ORIGINAL_SCOPE47_READBACK_PASSED_NOT_PUSHED",
+        "Source_A": "d025a9defcbfe572720f31d015ee928fa25113b0",
+        "base_M": "e9316b0aee1935f91fd6f404b24fdfd23a373450",
+        "B": "6f0989031988c614bc9e7a498f25febd3ef25f8a",
+        "tree": "a1f05294058a75358883ac459b03fd7669f53aa3",
+        "A_sole_parent_M": true,
+        "B_sole_parent_A": true,
+        "tree_records": 7879,
+        "nonintent_exact_A": 7878,
+        "A_to_B_changed_paths": [
+          "release/release-intent-v5.json"
+        ],
+        "M_to_B_paths": 47,
+        "source_paths": 46,
+        "intent_sha256": "ad83153c87568d23b5df22499dfc2a39cc5562999dfac610df8bc857fc6d94f5",
+        "runtime_release_id_as_data": "rg5-93f664d6c11f069c83f4c87f87e97dd78abc115c62c79b4d891b418c781efc0e",
+        "branch_clean": true,
+        "original_scope_exit": 0,
+        "original_scope_stdout_sha256": "31aea69f514484d231fafa73578d55a2523954b59a43f8e2d1accb28ea60f16d",
+        "original_scope_metadata_exact_B_M_branch": true,
+        "scope_CLI_or_helper_rerun": false,
+        "new_CI_or_push": false,
+        "native_App_or_guard_or_publish": false,
+        "independent_QA_pending": true
+      }
+    },
+    {
+      "path": "LOCAL-B-INTENT-FREEZE-ATTEMPT01/local-scope-metadata.json",
+      "sha256": "473b7db92f0c064f8e51c3f419ece18c9c733444da77f7977b6c1f36889127e6",
+      "data": {
+        "GITHUB_REPOSITORY": "AMASI-SA/AMASI-SA",
+        "PULL_REQUEST_HEAD_REPOSITORY": "AMASI-SA/AMASI-SA",
+        "PULL_REQUEST_BASE_REPOSITORY": "AMASI-SA/AMASI-SA",
+        "PULL_REQUEST_HEAD_REF": "codex/amasi-unified-finance-20270102-me931",
+        "PULL_REQUEST_BASE_REF": "hotfix/prod-snap-meta-final",
+        "GITHUB_EVENT_NAME": "pull_request",
+        "PULL_REQUEST_BASE_SHA": "e9316b0aee1935f91fd6f404b24fdfd23a373450",
+        "PULL_REQUEST_HEAD_SHA": "6f0989031988c614bc9e7a498f25febd3ef25f8a"
+      }
+    },
+    {
+      "path": "LOCAL-B-INTENT-FREEZE-ATTEMPT01/actual-scope47-Git-only.command.json",
+      "sha256": "47ce44c1035e0f605615c2ac48499f61b87a137d14efcfcfcb755743f05707c4",
+      "data": {
+        "argv": [
+          "C:\\Users\\amasi\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+          "-B",
+          "scripts/amasi_ai_scope_profile.py",
+          "check-profit-campaign-deployment-paths",
+          "--paths-nul",
+          "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\root\\LOCAL-B-INTENT-FREEZE-ATTEMPT01\\actual-M-to-B-paths.nul"
+        ],
+        "cwd": "D:\\CodexWorktrees\\amasi-unified-finance-me931-20270102",
+        "timeout": 180
+      }
+    },
+    {
+      "path": "LOCAL-B-INTENT-FREEZE-ATTEMPT01/actual-scope47-Git-only.returncode.json",
+      "sha256": "067fd603355b38e4ba4a5c3014b04994865fcee137b41a3e06a841b40fe1f084",
+      "data": {
+        "returncode": 0
+      }
+    }
+  ],
+  "actual_scope_stdout": "{\"ok\": true, \"profile\": \"amasi-profit-campaign-integration-20261231\", \"validated_paths\": 47}\n",
+  "actual_scope_stderr_empty": true,
+  "no_helper_or_scope_repetition": true
+}
