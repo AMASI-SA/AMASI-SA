@@ -1,0 +1,133 @@
+{
+  "B": "033a544381ef77eabd5723483b5ca86a8b4089a9",
+  "Source_A": "64f6fb2d5497dc67c2256563dca6d1cabff2aa2d",
+  "base_J": "891e2c579bbd1742b97c791d422524b0824c9ffa",
+  "rows": [
+    {
+      "run": 53226095923,
+      "artifact": 18436357524,
+      "review_sha256": "55be185316070b53cdc3405bd7b356ac72f632a8985d27e1f7d965942230b5f2",
+      "ZIP_sha256": "9d6ae22456941d7116cbd69ddc57e8ca123378f958e54a226a9285aa97979a9c",
+      "ZIP_bytes": 63773,
+      "ZIP_members": 36,
+      "CRC_OK": true,
+      "groups_separate_not_summed": [
+        {
+          "member": "AMASI-SA/AMASI-SA/amasi-ai-contracts.xml",
+          "cases": 1720,
+          "unique_full_identities": true,
+          "failures_errors_skips": 0,
+          "xml_sha256": "931d2a8c27d0ffb8c20263d6d533621a271bbd58550674225d155f1ad58401a8",
+          "CPU8": 8,
+          "raw_option44": 0,
+          "option_identity48": 0
+        },
+        {
+          "member": "AMASI-SA/AMASI-SA/amasi-fee-contracts.xml",
+          "cases": 33,
+          "unique_full_identities": true,
+          "failures_errors_skips": 0,
+          "xml_sha256": "7869ed0e16695377e57cb6f7eb1e22024d619ce899723591ca75f74c76e5c772",
+          "CPU8": 0,
+          "raw_option44": 0,
+          "option_identity48": 0
+        },
+        {
+          "member": "AMASI-SA/AMASI-SA/amasi-owner-navigation.xml",
+          "cases": 20,
+          "unique_full_identities": true,
+          "failures_errors_skips": 0,
+          "xml_sha256": "c8792706be4f50d0dae37b3e408a6b94495ccd8b74dc8c09a0c2fe8eae957f44",
+          "CPU8": 0,
+          "raw_option44": 0,
+          "option_identity48": 0
+        },
+        {
+          "member": "AMASI-SA/AMASI-SA/amasi-native-inventory.xml",
+          "cases": 93,
+          "unique_full_identities": true,
+          "failures_errors_skips": 0,
+          "xml_sha256": "5977a280da8c4f8e2ecf3dff4b9b45920ed9463aa96833fad64c9fe78b307a2b",
+          "CPU8": 0,
+          "raw_option44": 0,
+          "option_identity48": 0
+        },
+        {
+          "member": "AMASI-SA/AMASI-SA/amasi-issue-index-fees.xml",
+          "cases": 139,
+          "unique_full_identities": true,
+          "failures_errors_skips": 0,
+          "xml_sha256": "f4e5e5c1c1fb34121bb512d6ec766affbfe38ed48b6c75c0fb01d34c334af4f1",
+          "CPU8": 0,
+          "raw_option44": 0,
+          "option_identity48": 0
+        },
+        {
+          "member": "AMASI-SA/AMASI-SA/amasi-r6-products.xml",
+          "cases": 55,
+          "unique_full_identities": true,
+          "failures_errors_skips": 0,
+          "xml_sha256": "e177c303c367f30d53189764fad2cbbdf82743ffcbdc8333d20a93ab0892d28b",
+          "CPU8": 0,
+          "raw_option44": 0,
+          "option_identity48": 0
+        },
+        {
+          "member": "AMASI-SA/AMASI-SA/amasi-r6-price-matrix.xml",
+          "cases": 17,
+          "unique_full_identities": true,
+          "failures_errors_skips": 0,
+          "xml_sha256": "2f47f66111a96c22d61e63123299cd12fb74e535fc38f9467383de59a16ccc8e",
+          "CPU8": 0,
+          "raw_option44": 0,
+          "option_identity48": 0
+        },
+        {
+          "member": "AMASI-SA/AMASI-SA/amasi-meta-hourly.xml",
+          "cases": 42,
+          "unique_full_identities": true,
+          "failures_errors_skips": 0,
+          "xml_sha256": "39f1bac83e25e4d48bf4d67c14b4eac5b607702d7d3f97d466c044691be8ccc0",
+          "CPU8": 0,
+          "raw_option44": 0,
+          "option_identity48": 0
+        },
+        {
+          "member": "AMASI-SA/AMASI-SA/amasi-profit-campaign.xml",
+          "cases": 284,
+          "unique_full_identities": true,
+          "failures_errors_skips": 0,
+          "xml_sha256": "50be3ba2cb93375773e3393fa6ddbec92f46a8f3bfadde3d103ca0eca8e1d33d",
+          "CPU8": 0,
+          "raw_option44": 0,
+          "option_identity48": 0
+        }
+      ]
+    },
+    {
+      "run": 53226096061,
+      "artifact": 18436074287,
+      "review_sha256": "c06f88b2bf543c64678bb618a8b599ed1b351417dbc84a5a19129cb98b459cd1",
+      "ZIP_sha256": "4f196027ee0e447da7d46b2d6ad6bcac7347d452495917709fa61803c6e99e29",
+      "ZIP_bytes": 6910,
+      "ZIP_members": 1,
+      "CRC_OK": true,
+      "groups_separate_not_summed": [
+        {
+          "member": "salla-products-projection.xml",
+          "cases": 316,
+          "unique_full_identities": true,
+          "failures_errors_skips": 0,
+          "xml_sha256": "eb7e48362415e58cc69573d69c71d0c63f84656883dafd349351e3c26a553e87",
+          "CPU8": 0,
+          "raw_option44": 44,
+          "option_identity48": 48
+        }
+      ]
+    }
+  ],
+  "at": "2027-01-02 01:13:36 UTC",
+  "fresh_connected_API_head_run_digest_size_matched": true,
+  "native_App_or_release_acceptance": false,
+  "source_CI_transfer": false
+}
