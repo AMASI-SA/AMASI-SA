@@ -1,0 +1,341 @@
+{
+  "verdict": "PASS_BOUNDED_ORIGINAL_UNIFIED_SOURCE_AMASI_EXECUTION_REVIEW_NOT_RELEASE_ACCEPTANCE",
+  "Source_A": "64f6fb2d5497dc67c2256563dca6d1cabff2aa2d",
+  "parent_J": "891e2c579bbd1742b97c791d422524b0824c9ffa",
+  "Source_tree": "3df945454fddd81da7d33132c712ea888a453cb2",
+  "PR": 2725,
+  "workflow_path": ".github/workflows/amasi-ai-management.yml",
+  "workflow_current_source_sha256": "dbca7952a592d1a12784b8e389d3b273d4075d14418132be233f5b0732e20a49",
+  "run": 53222325098,
+  "attempt": 1,
+  "status": "completed",
+  "conclusion": "success",
+  "job": 164815693517,
+  "job_listed_steps": 23,
+  "job_listed_steps_all_success": true,
+  "original_checkout_output": [
+    {
+      "line": 128,
+      "text": "HEAD is now at 64f6fb2 feat: unify charge encoding and actual profit evidence"
+    },
+    {
+      "line": 131,
+      "text": "64f6fb2d5497dc67c2256563dca6d1cabff2aa2d"
+    }
+  ],
+  "artifact": 18433624008,
+  "artifact_ZIP_sha256": "fa62839042f0112c202a4b7736b608b5cc7c2f2aafa91ba1f16447db9a8d8e61",
+  "saved_API_digest_size_match_and_CRC_OK": true,
+  "artifact_member_count": 36,
+  "artifact_manifest_sha256": "858515bcdb5a41c9f63d7e39ee33534490abef0f095e5451cd97821ddfc407d7",
+  "source_body_manifest_sha256": "830a7805047394b528d755bb70a1753083bc7bf309150b688475b95e0646c837",
+  "named_workflow_groups_separate_not_summed": [
+    {
+      "step": "Verify bounded financial reads, attribution, ownership and restart fences",
+      "XML": "amasi-ai-contracts.xml",
+      "XML_sha256": "11d7c52696364268b74efa3319bbb1ee9f657cfc1d65c5778661997d4c6aa011",
+      "cases": 1720,
+      "distinct_full_classname_name": 1720,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "selected_module_set_exact_workflow": true,
+      "selected_files": [
+        "backend/tests/test_mezan_mcp_ads_decision.py",
+        "backend/tests/test_mezan_mcp_ai_executive.py",
+        "backend/tests/test_mezan_mcp_ads_order_cost_evidence.py",
+        "backend/tests/test_mezan_mcp_order_cost_components.py",
+        "backend/tests/test_mezan_ai_ads_budget_evidence.py",
+        "backend/tests/test_mezan_ai_ads_exposure_evidence.py",
+        "backend/tests/test_snapchat_native_budget_observations.py",
+        "backend/tests/test_meta_management_readiness.py",
+        "backend/tests/test_mezan_mcp_ads_decision_marketing.py",
+        "backend/tests/test_native_ads_hourly_evidence.py",
+        "backend/tests/test_mezan_product_profitability_catalogue_json.py",
+        "backend/tests/test_mezan_budget_catalogue_capacity.py",
+        "backend/tests/test_mezan_mcp_ads_inventory.py",
+        "backend/tests/test_mezan_mcp_ads_platforms.py",
+        "backend/tests/test_mezan_mcp_google_conversion_diagnostics.py",
+        "backend/tests/test_mezan_mcp_finance_stream.py",
+        "backend/tests/test_operational_preparation_cpu_budget.py",
+        "backend/tests/test_operational_finance_native_export.py",
+        "backend/tests/test_operational_order_charge_export.py",
+        "backend/tests/test_operational_order_charge_payload_encoding.py",
+        "backend/tests/test_operational_order_charge_supervision.py",
+        "backend/tests/test_mezan_ai_team_runtime.py",
+        "backend/tests/test_mezan_ai_team_worker_hook.py",
+        "backend/tests/test_mezan_ai_team_plans.py",
+        "backend/tests/test_mezan_mcp_ai_team.py",
+        "backend/tests/test_mezan_mcp_ai_market.py",
+        "backend/tests/test_mezan_mcp_ai_market_gateway.py",
+        "backend/tests/test_verify_amasi_ai_mcp.py",
+        "backend/tests/test_amasi_ai_scope_profile.py",
+        "backend/tests/test_operational_monitor_worker_service.py",
+        "backend/tests/test_ai_management_routes.py",
+        "backend/tests/test_web_page_catalog_security.py",
+        "backend/tests/test_review_acceptance_requirements.py",
+        "backend/tests/test_mezan_mcp_ai_ads_authority.py",
+        "backend/tests/test_mezan_ai_ads_native_hooks.py"
+      ]
+    },
+    {
+      "step": "Verify the strict immutable fee-contract extension",
+      "XML": "amasi-fee-contracts.xml",
+      "XML_sha256": "d4afb0015ec96bee8427dd9066f58e44537be0f06992e7c8c2468fd821662e06",
+      "cases": 33,
+      "distinct_full_classname_name": 33,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "selected_module_set_exact_workflow": true,
+      "selected_files": [
+        "backend/tests/test_dashboard_runtime_fee_contract.py"
+      ]
+    },
+    {
+      "step": "Verify the owner-only navigation inventory",
+      "XML": "amasi-owner-navigation.xml",
+      "XML_sha256": "bbf24e04d0194ebed4ac6ad4de10f47174ae997604240a1c4d36a9a84e39b5f0",
+      "cases": 20,
+      "distinct_full_classname_name": 20,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "selected_module_set_exact_workflow": true,
+      "selected_files": [
+        "backend/tests/test_web_legacy_page_policy.py",
+        "backend/tests/test_web_page_access.py"
+      ]
+    },
+    {
+      "step": "Verify native physical inventory and its original Linux resource checks",
+      "XML": "amasi-native-inventory.xml",
+      "XML_sha256": "1db95243fea16e684b83a663077f5dae041ed907c64f957b019a78480d4d882a",
+      "cases": 93,
+      "distinct_full_classname_name": 93,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "selected_module_set_exact_workflow": true,
+      "selected_files": [
+        "backend/tests/test_operational_balance_inventory_projection.py",
+        "backend/tests/test_operational_salla_release.py"
+      ]
+    },
+    {
+      "step": "Verify bounded issue-index parity and existing provider actual-source contracts",
+      "XML": "amasi-issue-index-fees.xml",
+      "XML_sha256": "72b0e1982e5a4738561de7bb6fa70ce4305d840df7dccb25e1836fa44e9a1de7",
+      "cases": 139,
+      "distinct_full_classname_name": 139,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "selected_module_set_exact_workflow": true,
+      "selected_files": [
+        "backend/tests/test_dashboard_operational_statement_fees.py",
+        "backend/tests/test_dashboard_statement_payment_fees.py",
+        "backend/tests/test_provider_fee_statement_actual_sources.py"
+      ]
+    },
+    {
+      "step": "Verify integrated profitability and campaign evidence",
+      "XML": "amasi-profit-campaign.xml",
+      "XML_sha256": "52437d35c3f418b84470c6054db17f05a0457427b1dc1c7d8e77c6f66961b202",
+      "cases": 284,
+      "distinct_full_classname_name": 284,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "selected_module_set_exact_workflow": true,
+      "selected_files": [
+        "backend/tests/test_mezan_mcp_profit_accuracy.py",
+        "backend/tests/test_mezan_mcp_ads_identity_integrity.py",
+        "backend/tests/test_mezan_mcp_ads_order_identity_batches.py",
+        "backend/tests/test_mezan_mcp_ads_shared_precision.py",
+        "backend/tests/test_mezan_mcp_snapchat_reporting_scope.py",
+        "backend/tests/test_snapchat_decision_outcomes_v1.py",
+        "backend/tests/test_mezan_mcp_legacy_cost_breakdown.py",
+        "backend/tests/test_mezan_mcp_profit_guard_combination.py",
+        "backend/tests/test_mezan_mcp_profit_status_conflicts.py",
+        "backend/tests/test_mezan_mcp_refund_execution_counts.py"
+      ]
+    },
+    {
+      "step": "Verify the existing product preview bridge and gateway regressions",
+      "XML": "amasi-r6-products.xml",
+      "XML_sha256": "2c9270d13618bcf0a0144febfe5e627c9b8c0ae60624ef6d433959327d7f0d66",
+      "cases": 55,
+      "distinct_full_classname_name": 55,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "selected_module_set_exact_workflow": true,
+      "selected_files": [
+        "backend/tests/test_mezan_mcp_products_write.py",
+        "backend/tests/test_mezan_mcp_products_gateway_writes.py"
+      ]
+    },
+    {
+      "step": "Observe the unchanged product price characterization matrix",
+      "XML": "amasi-r6-price-matrix.xml",
+      "XML_sha256": "d79bb73ae431548b170b7b7e458c43cd649b50f12c785140993f6b98b5d45066",
+      "cases": 17,
+      "distinct_full_classname_name": 17,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "selected_module_set_exact_workflow": true,
+      "selected_files": [
+        "backend/tests/test_mezan_mcp_products_price_matrix.py"
+      ]
+    },
+    {
+      "step": "Verify the exact Meta hourly status regressions from repository root",
+      "XML": "amasi-meta-hourly.xml",
+      "XML_sha256": "1bf209f7b44232650d39a87a17727bb342c7ab4d14d7b74286924860c043f9ae",
+      "cases": 42,
+      "distinct_full_classname_name": 42,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "selected_module_set_exact_workflow": true,
+      "selected_files": [
+        "backend/tests/test_meta_dashboard_hourly_canonical_sync.py"
+      ]
+    }
+  ],
+  "CPU8": {
+    "current_test_body_sha256": "8a08f2b5f152716238b26eef2c998c91f82a7bebe5302cbe052bcfa216ac1740",
+    "actual_full_identities": [
+      [
+        "backend.tests.test_operational_order_charge_payload_encoding",
+        "test_one_canonical_encoding_per_payload_keeps_values_proofs_and_idempotency"
+      ],
+      [
+        "backend.tests.test_operational_order_charge_payload_encoding",
+        "test_oversized_payload_stays_explicitly_unavailable_without_partial_proof"
+      ],
+      [
+        "backend.tests.test_operational_order_charge_payload_encoding",
+        "test_duplicate_order_number_keeps_original_identity_denial"
+      ],
+      [
+        "backend.tests.test_operational_order_charge_payload_encoding",
+        "test_nonfinite_and_unsupported_projected_values_remain_denied[nan]"
+      ],
+      [
+        "backend.tests.test_operational_order_charge_payload_encoding",
+        "test_nonfinite_and_unsupported_projected_values_remain_denied[invalid1]"
+      ],
+      [
+        "backend.tests.test_operational_order_charge_payload_encoding",
+        "test_original_cpu_ceiling_still_refuses_without_reset_or_increase"
+      ],
+      [
+        "backend.tests.test_operational_order_charge_payload_encoding",
+        "test_original_cooperative_cancellation_still_propagates"
+      ],
+      [
+        "backend.tests.test_operational_order_charge_payload_encoding",
+        "test_source_revision_race_during_encoding_remains_denied"
+      ]
+    ],
+    "subset_of_main": true,
+    "limit": "Original current Source synthetic encoder/guard cases; no live CPU root-cause or throughput claim."
+  },
+  "unified_scope": {
+    "actual_scope_cases": 294,
+    "current_test_body_sha256": "e4ba3bb2869e4456823eb538860d7b2cffd3fbcd411c1b0424a93defde9620a3",
+    "all_declared_source_test_function_bases_represented": true,
+    "declared_function_count": 45,
+    "literal_family_profile": "amasi-profit-campaign-integration-20261231",
+    "exact_head_branch": "codex/amasi-unified-finance-20270102-m891e",
+    "Source46_literals_equal_actual_J_to_A_delta": true,
+    "synthetic47_positive_original_case_names": [
+      "test_profit_deployment_real_git_accepts_exact47_without_ignored_inputs_or_writes[1]",
+      "test_profit_deployment_real_git_accepts_exact47_without_ignored_inputs_or_writes[2]"
+    ],
+    "limit": "Actual Source46 matches the literal set; B47 is exercised in synthetic Git cases only. No actual B exists/gets acceptance from this Source run."
+  },
+  "profitability": {
+    "dedicated_actual_cases": 284,
+    "full_identity_proof_matches_original_XML_and_log": true,
+    "all10_pinned_test_bodies_match_current_Source": true,
+    "R3_102_subset": {
+      "test_mezan_mcp_legacy_cost_breakdown": 34,
+      "test_mezan_mcp_profit_guard_combination": 18,
+      "test_mezan_mcp_profit_status_conflicts": 43,
+      "test_mezan_mcp_refund_execution_counts": 7
+    }
+  },
+  "selected325": {
+    "actual_distinct_full_identities": 325,
+    "exact_reference_counter_current_Source": true,
+    "reference_body_sha256": "e8450058d9dad437a8bdec6b44812a59d99f1000519f89ff869e8dd1b2c648e6",
+    "original_marketing_reference_sha256": "668a91eb817093f18c0c019b58ad846f1a93459d4ee85b711e06b320ff49f437",
+    "explicit_reviewed_marketing_override_current_body_sha256": "ee6f2501da3ca2346ed718431a0e341971de8cfc67083a3d82ab26651e26e7c9",
+    "not_additive_to_group_totals": true
+  },
+  "native20001": {
+    "actual_full_identity": [
+      "backend.tests.test_mezan_budget_catalogue_capacity",
+      "test_snapchat_20001_native_rows_refuse_shared_capacity_and_close_cursor"
+    ],
+    "one_current_main_case": true,
+    "current_XML_hash_proof_exact": true
+  },
+  "matrix": {
+    "numbered_cases": 17,
+    "current_alias_exactly_case16": true,
+    "never_case18": true,
+    "outcomes": {
+      "ready": 7,
+      "HTTPException": 8,
+      "ValueError": 2
+    },
+    "provider_mutations_all_zero": true,
+    "catalogue_unchanged_all": true,
+    "characterization_only_all": true
+  },
+  "rawoption44": {
+    "current_Source_body_sha256": "12c49a9e67471ce8bee0b626a95d7391aad4007c6058c6d264b24b08ffc3698b",
+    "AMI_cases": 0,
+    "classification": "Not selected/present in this AMASI artifact; not passed or skipped here.",
+    "followup": "Separate original current Source G47 read authorized; will be reported in SOURCE-G47-53222325106, with no local or AMASI total transfer."
+  },
+  "actual_logged_proof_objects": {
+    "amasi-profit-campaign-identity-proof.json": {
+      "matches_actual_log_JSON_at_line": 741,
+      "artifact_sha256": "6d23ed0e0e1ae8b95cb26c918ed22c8c07d713792567ed40a752b224d1d87b03"
+    },
+    "amasi-r246-meta-identity-proof.json": {
+      "matches_actual_log_JSON_at_line": 863,
+      "artifact_sha256": "9b18510b919920073dc1f8444dc8e56a0cf7b93220f0760e3b677fa958511257"
+    },
+    "amasi-native20001-identity-proof.json": {
+      "matches_actual_log_JSON_at_line": 906,
+      "artifact_sha256": "023b4d594272366f05b1e24f8b3c8f770550530e4ae41df32d2b9b94fd1e5de2"
+    }
+  },
+  "raw_job_log_sha256": "6424c3a8a60b86807a7ecc9dcd5647b58e4c1b6cb8e4981eb4a958a855e927b9",
+  "limits": [
+    "Exact Source A64f6 original attempt1 only. No2719/2720/old Source/local result is transferred.",
+    "All9 XML invocations are reported separately; CPU8/scope294/R3_102/selected325/native20001/matrix17 are subsets, not extra unique totals. All XML failure/error/skip counts are0.",
+    "No source-wide26-workflow rollup, Readiness QA acceptance, B freeze/adoption, owner approval, original /app/guard/publish/verify or live financial/provider/ad operation is given.",
+    "Only read-only GitHub connector/gh GET and cached Git source-byte/AST/data comparisons were performed. Initial gh ANSI refusal is retained and raw bytes were subsequently captured with allow-escape-sequences to private file. No CI/test/source-helper rerun or remote/source/index/ref/worktree/App mutation."
+  ],
+  "base_J": "891e2c579bbd1742b97c791d422524b0824c9ffa",
+  "checks": {
+    "exact_Source_A_API_job_checkout_and_cached_tree": true,
+    "exact_base_J_cached_sole_parent_and_PR_metadata": true,
+    "original_run53222325098_attempt1_job164815693517_success": true,
+    "artifact18433624008_API_head_digest_size_CRC_and36_bodies_exact": true,
+    "current_Source_workflow_and66_snapshotted_test_context_bodies": true,
+    "all_named_XML_groups_full_identity_unique_and_no_fail_error_skip": true,
+    "CPU8_current_original_once": true,
+    "unified_scope294_Source46_and_synthetic47_current_original": true,
+    "profit284_R3_102_reference325_native20001_matrix17_current_original": true,
+    "rawoption44_absence_in_this_AMASI_correctly_reported_without_transfer": true
+  }
+}
