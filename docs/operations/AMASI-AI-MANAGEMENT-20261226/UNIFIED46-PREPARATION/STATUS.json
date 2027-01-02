@@ -1,6 +1,6 @@
 {
-  "at": "2027-01-02 00:10:06 UTC",
-  "state": "WIP_UNIFIED_RUNTIME_AND_AMI_OVERLAID_SCOPE_PACKET_PENDING",
+  "at": "2027-01-02 00:17:00 UTC",
+  "state": "STAGED_SOURCE46_LOCAL_TESTS_AND_ACTUAL_TREE_REVIEW_RUNNING",
   "base_J": "891e2c579bbd1742b97c791d422524b0824c9ffa",
   "branch": "codex/amasi-unified-finance-20270102-m891e",
   "worktree": "D:/CodexWorktrees/amasi-unified-finance-m891e-20270102",
@@ -43,5 +43,15 @@
   "old_qualified_versions_preserved": true,
   "native_App_or_lease_or_publish": false,
   "financial_ad_or_worker_write": false,
-  "next": "Review/apply the bounded scope/test packet, run actual source46 command and focused integrated checks, then freeze/push new Source A only after clean graph/body readback. Fresh original CI and candidate must be produced for new A; no old artifacts reused."
+  "next": "Collect the running focused check once; collect actual staged-source peer review; verify original snapshots and fresh origin before new Source A commit/push. No new B or old CI/candidate adoption.",
+  "staged_tree": "3df945454fddd81da7d33132c712ea888a453cb2",
+  "local_process": {
+    "session_id": 77546,
+    "state": "running",
+    "receipt": "D:/CodexTaskEvidence/AMASI/UNIFIED_FINANCE_20270102/root/LOCAL-FOCUSED"
+  },
+  "actual_source46_exit": 0,
+  "expected_baseline_refusal_exit": 1,
+  "Full41_and_CPU2_exact": true,
+  "outside7787_exact": true
 }
