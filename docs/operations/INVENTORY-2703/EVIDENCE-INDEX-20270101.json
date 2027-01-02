@@ -1437,14 +1437,30 @@
     "release_handoff_requested": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8293669781",
     "release_handoff_accepted": false,
     "publisher_previous_closeout_proven": false,
-    "current_live_app_guard_status": null,
+    "current_live_app_guard_status": {
+      "active": false,
+      "exit": 0,
+      "proof": "CHROME-ACCESS-20270102.md",
+      "saved_at_utc": "2027-01-02T00:03:15.264Z",
+      "representation": "native browser terminal AX, not separate raw stdout/stderr",
+      "fresh_before_release_required": true
+    },
     "Code_taken_or_changed": false,
     "merge_or_publish_attempted": false,
     "M": null,
     "correction_or_activation_or_T_approved": false,
     "latest_release_coordination_checked_at": "2027-01-01T23:41:00Z",
     "last_coordination_comment": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8293737079",
-    "explicit_handoff_still_absent": true
+    "explicit_handoff_still_absent": true,
+    "later_private_Code_access_recovered": true,
+    "later_live_app_guard_status_observed": {
+      "active": false,
+      "exit": 0,
+      "representation": "native terminal AX; saved2027-01-02T00:03:15.264Z; not byte-exact stdout/stderr"
+    },
+    "latest_Code_status_report": "CHROME-ACCESS-20270102.md",
+    "foreign_Code_tab_taken": false,
+    "private_Code_read_only_view_available": true
   },
   "current_official_UI_movement_projection": {
     "report": "OFFICIAL-UI-READ-20270101.md",
@@ -1484,5 +1500,40 @@
     "direct_API_auth_or_flags_or_business_writes": false,
     "approved_delta": null,
     "execution_authorized": false
+  },
+  "native_Chrome_Code_guard_read_20270102": {
+    "schema": "mezan2703-chrome-native-access-v1",
+    "saved_at_utc": "2027-01-02T00:03:15.264Z",
+    "browser": "Chrome extension",
+    "project": "Salla Analytics",
+    "published_domain_observed": "mezansalla.com",
+    "project_identity_proven": true,
+    "private_Code_access_recovered": true,
+    "foreign_tab_taken": false,
+    "workspace": "/app",
+    "terminal": "Terminal 3 newly created; existing Terminal1/2 left intact",
+    "status_command": "cd /app && python scripts/production_release_guard.py status",
+    "status_observed": {
+      "active": false
+    },
+    "status_exit_marker": 0,
+    "status_actor_sha_RG_fields_returned": false,
+    "workspace_HEAD": "891e2c579bbd1742b97c791d422524b0824c9ffa",
+    "branch": "hotfix/prod-snap-meta-final",
+    "tracked_clean": true,
+    "guard_sha256": "4e56f1f60f5f79931658b8f95a0aeb2269471025ca84f7e5b651cd284806349a",
+    "guard_hash_compared_to_repository_source_J": true,
+    "representation": "Native UI terminal AX; not byte-exact stdout/stderr capture",
+    "separate_stdout_stderr_captured": false,
+    "live_publisher_M_proven": false,
+    "window_handoff_accepted": false,
+    "prepare_prepublish_verify_publish_count": 0,
+    "tracked_source_flags_auth_or_business_writes": false,
+    "password_or_cookie_or_token_copied": false,
+    "report": "CHROME-ACCESS-20270102.md",
+    "private_manifest_sha256": "791acb01fd7f7da6b927aa90f0a7a5d09046c742be89cfc5c0bf4ef6e001a52c",
+    "root_manifest_files_verified": 4,
+    "status_not_a_future_lease_guarantee": true,
+    "checkout_HEAD_is_not_deployment_M": true
   }
 }

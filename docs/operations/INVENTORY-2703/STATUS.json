@@ -5,9 +5,9 @@
   "base": "6c357499c0e99d16861597bceba9cadc4fc84f08",
   "previous_draft_pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2706",
   "review_reference": "https://github.com/AMASI-SA/AMASI-SA/pull/2721",
-  "phase": "Source2721/e2f/Bb6f accepted73+6; specific owner publication approval verified; release handoff BLOCKED; historical39 audit complete, current raw movements/holds incomplete; all correction deltas null",
+  "phase": "Source2721/e2f/Bb6f accepted73+6 and publication approved; original ChromeCode access recovered with native inactive status/exit0 and clean891e; coordinated handoff pending; current raw inventory coverage incomplete; corrections null",
   "production_changed": false,
-  "deployment": "Specific owner approval for merge/default-OFF publication2721 verified from original user message; awaiting explicit2563 handoff and original live release gates; no Source/app/lease/merge/publish or activation performed",
+  "deployment": "Specific owner publication approval2721 verified; native Chrome Code recovered, original status inactive/exit0 and clean891e observed; explicit coordinated handoff and release gates remain; no Main/app-source/lease/merge/publish/flags or balance changes",
   "correction": "preview only; no production backfill or provider stock push",
   "new_flags_default": "OFF",
   "verification": {
@@ -178,7 +178,7 @@
     "Fresh historical original hold/issue/custody identities and population closure; independent approval and tested exact correction rows before any balance change",
     "Future activation, live SLOs, checkout/component mappings, ERP cutoff and posting remain independently unapproved"
   ],
-  "next_safe_action": "Await explicit coordinated handoff for2721 after2708/2711 and previous-publisher closeout. Then read original/app production_release_guard.py status before any app mutation/rehearsal; require inactive, fresh origin/HEAD/branch/clean/work state, original v5 rehearsal/prepare/prepublish. No approval question repetition, no foreign lease change. Complete source-specific fresh13 origins after verified authorized deployment; no balances, movement flags, correction, ERP posting or T without later approval.",
+  "next_safe_action": "Obtain explicit2721 release handoff in2563 after2708/2711. Original private Chrome Code access now works: salla-analytics → Manage/domain mezansalla.com → Code → native VS Code link. At actual handoff reread original guard status and require inactive, fresh origin/HEAD/branch/clean/work-state and qualified A/B/J; only then original v5 rehearsal/prepare/prepublish and separately approved publish. Preserve foreign leases/tabs and untracked files. No repeated approval request, no balance corrections, movement flags, ERP posting or T.",
   "source_candidate_branch": "codex/inventory-2703-on-891e-20270101",
   "code_candidate": {
     "sha": "e2f3a4327c7e1b946d2ba62e860f427bb6fd03b0",
@@ -725,7 +725,7 @@
     "basis": "Mezan inventory read release field; not original publisher verify3/M attestation and not source371f publication"
   },
   "current_remaining_gates": [
-    "Explicit release handoff2721 in2563 after2708/2711 and previous publisher closeout; Code remains unclaimed and live guard state unknown",
+    "Explicit coordinated2721 handoff after2708/2711; original Code channel recovered and latest native status observed inactive/exit0, without acquiring a release slot",
     "After handoff only: live original inactive guard and fresh approved A/B/J eligibility, tree-equivalent mergeM, original v5 rehearsal/prepare/prepublish, newer success + verify3 + inactive and independent officialM",
     "Fresh raw order items/options/frozen components/holds/issues/custody/returns and complete48h+older-open+active-hold membership",
     "Explicit branch/unit/shared-pool mapping and authoritative costs; supplier receiving DTO remains unavailable",
@@ -1447,14 +1447,30 @@
     "release_handoff_requested": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8293669781",
     "release_handoff_accepted": false,
     "publisher_previous_closeout_proven": false,
-    "current_live_app_guard_status": null,
+    "current_live_app_guard_status": {
+      "active": false,
+      "exit": 0,
+      "proof": "CHROME-ACCESS-20270102.md",
+      "saved_at_utc": "2027-01-02T00:03:15.264Z",
+      "representation": "native browser terminal AX, not separate raw stdout/stderr",
+      "fresh_before_release_required": true
+    },
     "Code_taken_or_changed": false,
     "merge_or_publish_attempted": false,
     "M": null,
     "correction_or_activation_or_T_approved": false,
     "latest_release_coordination_checked_at": "2027-01-01T23:41:00Z",
     "last_coordination_comment": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8293737079",
-    "explicit_handoff_still_absent": true
+    "explicit_handoff_still_absent": true,
+    "later_private_Code_access_recovered": true,
+    "later_live_app_guard_status_observed": {
+      "active": false,
+      "exit": 0,
+      "representation": "native terminal AX; saved2027-01-02T00:03:15.264Z; not byte-exact stdout/stderr"
+    },
+    "latest_Code_status_report": "CHROME-ACCESS-20270102.md",
+    "foreign_Code_tab_taken": false,
+    "private_Code_read_only_view_available": true
   },
   "current_official_UI_movement_projection": {
     "report": "OFFICIAL-UI-READ-20270101.md",
@@ -1494,5 +1510,40 @@
     "direct_API_auth_or_flags_or_business_writes": false,
     "approved_delta": null,
     "execution_authorized": false
+  },
+  "native_Chrome_Code_guard_read_20270102": {
+    "schema": "mezan2703-chrome-native-access-v1",
+    "saved_at_utc": "2027-01-02T00:03:15.264Z",
+    "browser": "Chrome extension",
+    "project": "Salla Analytics",
+    "published_domain_observed": "mezansalla.com",
+    "project_identity_proven": true,
+    "private_Code_access_recovered": true,
+    "foreign_tab_taken": false,
+    "workspace": "/app",
+    "terminal": "Terminal 3 newly created; existing Terminal1/2 left intact",
+    "status_command": "cd /app && python scripts/production_release_guard.py status",
+    "status_observed": {
+      "active": false
+    },
+    "status_exit_marker": 0,
+    "status_actor_sha_RG_fields_returned": false,
+    "workspace_HEAD": "891e2c579bbd1742b97c791d422524b0824c9ffa",
+    "branch": "hotfix/prod-snap-meta-final",
+    "tracked_clean": true,
+    "guard_sha256": "4e56f1f60f5f79931658b8f95a0aeb2269471025ca84f7e5b651cd284806349a",
+    "guard_hash_compared_to_repository_source_J": true,
+    "representation": "Native UI terminal AX; not byte-exact stdout/stderr capture",
+    "separate_stdout_stderr_captured": false,
+    "live_publisher_M_proven": false,
+    "window_handoff_accepted": false,
+    "prepare_prepublish_verify_publish_count": 0,
+    "tracked_source_flags_auth_or_business_writes": false,
+    "password_or_cookie_or_token_copied": false,
+    "report": "CHROME-ACCESS-20270102.md",
+    "private_manifest_sha256": "791acb01fd7f7da6b927aa90f0a7a5d09046c742be89cfc5c0bf4ef6e001a52c",
+    "root_manifest_files_verified": 4,
+    "status_not_a_future_lease_guarantee": true,
+    "checkout_HEAD_is_not_deployment_M": true
   }
 }
