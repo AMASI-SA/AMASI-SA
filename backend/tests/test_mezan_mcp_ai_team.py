@@ -489,3 +489,209 @@ async def test_owner_instruction_first_save_replay_lookup_after_restart(h, monke
         assert await client[h.db.name][runtime.MEMORY].count_documents({}) == 1
     finally:
         client.close()
+
+
+# Pure public-consumer coverage for the completed task -> saved observation link.
+# HTTP identity/release are synthetic; original finance authorization and readers run.
+from types import SimpleNamespace
+from mongomock_motor import AsyncMongoMockClient
+from mezan_mcp.gateway import make_mezan_mcp_router
+from mezan_mcp.google_ads import BINDINGS, binding_id
+from mezan_mcp.security import sanitize_output
+
+_R4_LINK_OWNER = "r4-owner-a"
+_R4_LINK_OTHER = "r4-owner-b"
+_R4_LINK_ISSUER = "https://r4-unit.example.test/"
+_R4_LINK_REQUEST_KEY = "r4-task-memory-link-6"
+
+
+@pytest_asyncio.fixture
+async def _r4_link_consumer(monkeypatch):
+    monkeypatch.setenv("MEZAN_MCP_FINANCE_READ_ENABLED", "true")
+    monkeypatch.setenv("MEZAN_MCP_AI_MEMORY_WRITE_ENABLED", "false")
+    monkeypatch.setenv("MEZAN_AI_TEAM_WORKER_ENABLED", "false")
+    monkeypatch.setenv("MEZAN_MCP_OAUTH_ISSUER", _R4_LINK_ISSUER)
+    monkeypatch.setattr(finance_read, "release_identity", lambda: {
+        "source_git_sha": "b" * 40, "release_id": "rg5-" + "a" * 64})
+    client = AsyncMongoMockClient()
+    db = client.r4_public_consumer_fixture
+    state = SimpleNamespace(db=db, owner=_R4_LINK_OWNER, calls=0, public_responses=[])
+    for owner in [_R4_LINK_OWNER, _R4_LINK_OTHER]:
+        await db.users.insert_one({"id": owner, "role": "owner", "is_active": True})
+        await db[BINDINGS].insert_one({"_id": binding_id(_R4_LINK_ISSUER, "subject-" + owner, owner),
+            "issuer": _R4_LINK_ISSUER, "subject": "subject-" + owner, "tenant_id": owner,
+            "actor_id": owner, "enabled": True, "finance_read_enabled": True})
+    def use_owner(owner):
+        state.owner = owner
+        monkeypatch.setenv("MEZAN_MCP_FINANCE_OWNER_BINDING", json.dumps({"schema_version": 1,
+            "issuer": _R4_LINK_ISSUER, "subject": "subject-" + owner, "tenant_id": owner,
+            "actor_id": owner, "enabled": True}))
+    use_owner(_R4_LINK_OWNER)
+    async def authenticated(_request):
+        return Principal("subject-" + state.owner, state.owner, frozenset({"mezan:read", finance_read.SCOPE}))
+    app = FastAPI()
+    app.include_router(make_mezan_mcp_router(db, auth_dependency=authenticated))
+    try:
+        async with httpx.AsyncClient(transport=httpx.ASGITransport(app=app), base_url="https://r4-unit.example.test") as http:
+            async def raw_call(name, arguments):
+                state.calls += 1
+                response = await http.post("/api/ai/mcp", json={"jsonrpc": "2.0", "id": state.calls,
+                    "method": "tools/call", "params": {"name": name, "arguments": arguments}},
+                    headers={"Authorization": "Bearer synthetic-fixture"})
+                envelope = response.json()
+                state.public_responses.append({"http_status": response.status_code, "envelope": envelope})
+                return envelope
+            async def call(name, arguments):
+                return (await raw_call(name, arguments))["result"]
+            state.call, state.raw_call, state.use_owner = call, raw_call, use_owner
+            yield state
+    finally:
+        client.close()
+
+
+@pytest.mark.asyncio
+async def test_completed_task_reference_retrieves_owner_observation_without_privacy_bypass(_r4_link_consumer, tmp_path):
+    h = _r4_link_consumer
+    fixture = {"request_key": _R4_LINK_REQUEST_KEY}
+    task_id = runtime.key(_R4_LINK_OWNER, "task:" + fixture["request_key"])
+    record_id = runtime.key(_R4_LINK_OWNER, "task-observation:" + task_id)
+    fixture.update(task_id=task_id, record_id=record_id)
+    assert sanitize_output(record_id) != record_id
+    private_text = "buyer@example.test 0551234567 access_token=privateValue " + record_id
+    task = {"_id": task_id, "task_id": task_id, "user_id": _R4_LINK_OWNER, "kind": "team_digest",
+        "status": "completed", "attempts": 1, "created_at": runtime.now(),
+        "source_observation_id": record_id, "result": {"complete": False, "body": private_text}}
+    memory = {"_id": record_id, "record_id": record_id, "user_id": _R4_LINK_OWNER,
+        "record_type": "system_observation", "authority": "native_saved_observation",
+        "approval_status": "not_applicable", "execution_authority": False,
+        "title": "team_digest", "body": private_text, "task_id": task_id,
+        "result": {"record_id": record_id, "complete": False, "body": private_text},
+        "source": "mezan_ai_team_runtime:team_digest", "created_at": runtime.now()}
+    wrong_task_id = runtime.key(_R4_LINK_OWNER, "task:wrong-observation-association")
+    wrong_task = {**deepcopy(task), "_id": wrong_task_id, "task_id": wrong_task_id}
+    await h.db[runtime.TASKS].insert_many([task, wrong_task])
+    await h.db[runtime.MEMORY].insert_one(memory)
+    before_tasks = await h.db[runtime.TASKS].find({}).sort("_id", 1).to_list(10)
+    before_memory = await h.db[runtime.MEMORY].find({}).to_list(10)
+
+    listed = await h.call("mezan_ai_tasks", {"task_id": task_id})
+    assert listed["isError"] is False
+    public_task = listed["structuredContent"]["tasks"][0]
+    assert public_task["task_id"] == task_id
+    direct = await h.call("mezan_ai_memory_get", {"record_id": record_id})
+    assert direct["isError"] is False
+    public_record = direct["structuredContent"]["record"]
+    assert public_record["record_id"] == record_id
+    assert public_record["execution_authority"] is False
+    assert public_record["result"]["record_id"] == sanitize_output(record_id)
+    assert all(value not in repr([public_task, public_record]) for value in
+               ["buyer@example.test", "0551234567", "privateValue"])
+
+    absent_id = record_id[:-1] + ("a" if record_id[-1] != "a" else "b")
+    absent = await h.call("mezan_ai_memory_get", {"record_id": absent_id})
+    assert absent["isError"] is False and absent["structuredContent"]["record"] is None
+    wrong = await h.call("mezan_ai_tasks", {"task_id": wrong_task_id})
+    assert wrong["isError"] is False
+    assert wrong["structuredContent"]["tasks"][0]["source_observation_id"] == sanitize_output(record_id)
+    h.use_owner(_R4_LINK_OTHER)
+    foreign = await h.call("mezan_ai_memory_get", {"record_id": record_id})
+    assert foreign["isError"] is False and foreign["structuredContent"]["record"] is None
+    h.use_owner(_R4_LINK_OWNER)
+    follow_envelope = await h.raw_call("mezan_ai_memory_get", {"record_id": public_task["source_observation_id"]})
+    follow = follow_envelope.get("result")
+    after_tasks = await h.db[runtime.TASKS].find({}).sort("_id", 1).to_list(10)
+    after_memory = await h.db[runtime.MEMORY].find({}).to_list(10)
+    assert before_tasks == after_tasks and before_memory == after_memory
+    witness = {"fixture": fixture, "public_calls": h.calls, "tasks": listed, "direct_memory": direct,
+        "wrong_reference": absent, "mismatched_task_association": wrong, "foreign_owner": foreign,
+        "follow_returned_reference": follow, "follow_original_envelope": follow_envelope,
+        "original_public_responses": h.public_responses,
+        "seeded_native_row_shapes_follow_complete_contract": True,
+        "read_calls_left_stored_documents_unchanged": True,
+        "release_and_HTTP_auth_are_synthetic_but_finance_authorize_is_unmodified": True,
+        "PII_redaction_controls_passed": True}
+    (tmp_path / "consumer-link-witness-private.json").write_text(json.dumps(witness, default=str, indent=2) + "\n", encoding="utf-8")
+    assert follow is not None and follow["isError"] is False, "completed_task_returned_observation_reference_is_not_retrievable"
+    assert follow["structuredContent"]["record"]["record_id"] == public_record["record_id"]
+
+
+def _r4_completed_link_row():
+    task_id = runtime.key(_R4_LINK_OWNER, "task:" + _R4_LINK_REQUEST_KEY)
+    observation_id = runtime.key(_R4_LINK_OWNER, "task-observation:" + task_id)
+    assert sanitize_output(observation_id) != observation_id
+    return {"_id": task_id, "task_id": task_id, "user_id": _R4_LINK_OWNER,
+        "kind": "team_digest", "status": "completed", "source_observation_id": observation_id,
+        "schedule_id": observation_id, "parameters": {"source_observation_id": observation_id},
+        "plan_context": {"body": "buyer@example.test 0551234567"},
+        "result": {"source_observation_id": observation_id, "body": "access_token=privateValue"},
+        "lease_token": "private-lease", "checkpoint": {"private": "private-checkpoint"},
+        "request_hash": "private-request"}
+
+
+def test_completed_observation_key_restore_is_top_level_only_and_keeps_projection():
+    row = _r4_completed_link_row()
+    original = deepcopy(row)
+    result = runtime.public_task(row)
+    observation_id = row["source_observation_id"]
+    assert row == original
+    assert result["source_observation_id"] == observation_id
+    assert result["parameters"]["source_observation_id"] == sanitize_output(observation_id)
+    assert result["result"]["source_observation_id"] == sanitize_output(observation_id)
+    assert result["schedule_id"] == sanitize_output(observation_id)
+    assert not {"_id", "user_id", "lease_token", "checkpoint", "request_hash"} & result.keys()
+    assert all(value not in repr(result) for value in ["buyer@example.test", "0551234567", "privateValue", "private-lease", "private-checkpoint", "private-request"])
+    assert result["provider_writes"] is False and result["paid_model_calls"] is False
+    assert len(runtime.canonical(result).encode()) <= 32768
+    row["result"]["body"] = "x" * 32769
+    with pytest.raises(ValueError, match="task_result_capacity"):
+        runtime.public_task(row)
+
+
+@pytest.mark.parametrize("shape", ["queued", "running", "retry_wait", "failed", "missing_status",
+    "missing_owner", "empty_owner", "foreign_owner", "non_string_owner", "bson_owner",
+    "missing_task", "missing_id", "mismatched_task", "mismatched_id", "bson_task", "bson_id",
+    "non_hex_observation", "uppercase_observation", "missing_observation", "non_string_observation", "bson_observation"])
+def test_observation_key_exemption_rejects_uncompleted_unbound_or_untyped_rows(shape):
+    from bson.code import Code
+    row = _r4_completed_link_row()
+    if shape in {"queued", "running", "retry_wait", "failed"}:
+        row["status"] = shape
+    elif shape == "missing_status":
+        row.pop("status")
+    elif shape == "missing_owner":
+        row.pop("user_id")
+    elif shape == "empty_owner":
+        row["user_id"] = ""
+    elif shape == "foreign_owner":
+        row["user_id"] = _R4_LINK_OTHER
+    elif shape == "non_string_owner":
+        row["user_id"] = [row["user_id"]]
+    elif shape == "bson_owner":
+        row["user_id"] = Code(row["user_id"])
+    elif shape == "missing_task":
+        row.pop("task_id")
+    elif shape == "missing_id":
+        row.pop("_id")
+    elif shape == "mismatched_task":
+        row["task_id"] = row["_id"] = runtime.key(_R4_LINK_OWNER, "task:other-association")
+    elif shape == "mismatched_id":
+        row["_id"] = runtime.key(_R4_LINK_OWNER, "task:other-native-id")
+    elif shape == "bson_task":
+        row["task_id"] = Code(row["task_id"])
+    elif shape == "bson_id":
+        row["_id"] = Code(row["_id"])
+    elif shape == "non_hex_observation":
+        row["source_observation_id"] = row["source_observation_id"][:-1] + "g"
+    elif shape == "uppercase_observation":
+        row["source_observation_id"] = row["source_observation_id"].upper()
+    elif shape == "missing_observation":
+        row.pop("source_observation_id")
+    elif shape == "non_string_observation":
+        row["source_observation_id"] = 149
+    elif shape == "bson_observation":
+        row["source_observation_id"] = Code(row["source_observation_id"])
+    original = deepcopy(row)
+    result = runtime.public_task(row)
+    assert row == original
+    assert result["source_observation_id"] == sanitize_output(row.get("source_observation_id"))
+    assert result["provider_writes"] is False and result["paid_model_calls"] is False

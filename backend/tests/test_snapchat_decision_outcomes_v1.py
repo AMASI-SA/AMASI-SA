@@ -597,6 +597,54 @@ async def test_incomplete_cost_data_is_recorded_as_inconclusive(monkeypatch):
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize("side", ["baseline", "post"])
+@pytest.mark.parametrize("scope", ["campaign", "account", "store"])
+@pytest.mark.parametrize(
+    "cost_proof",
+    ["missing", None, "true", 0, 1, False, True],
+    ids=["missing", "null", "string", "zero", "one", "false", "true"],
+)
+async def test_outcome_requires_explicit_cost_proof_before_scoring_sales(
+    monkeypatch, side, scope, cost_proof
+):
+    db = DB()
+    baseline, post = snapshot(), snapshot(multiplier=1.4)
+    selected = baseline if side == "baseline" else post
+    for comparison in selected["windows"]:
+        if cost_proof == "missing":
+            comparison[scope].pop("cost_complete")
+        else:
+            comparison[scope]["cost_complete"] = cost_proof
+    decision = await make_decision(
+        db,
+        baseline=baseline,
+        expected={"metrics": [{"scope": "campaign", "metric": "sales_sar", "direction": "increase"}]},
+    )
+
+    async def capture(*args, **kwargs):
+        return deepcopy(post)
+
+    monkeypatch.setattr(outcomes, "capture_decision_baseline", capture)
+    result = await outcomes.evaluate_ad_decision(
+        db, "owner-1", decision, now=DECISION_AT + timedelta(hours=48)
+    )
+    evaluation = result["evaluations"][0]
+
+    if cost_proof is True:
+        assert evaluation["data_completeness"]["complete"] is True
+        assert evaluation["outcome_status"] == "successful"
+        assert evaluation["expected_vs_actual"]["basis"] == "explicit_expected_outcome"
+        assert evaluation["appended"] is True
+    else:
+        assert evaluation["data_completeness"]["complete"] is False
+        assert f"{side}_{scope}_metrics_incomplete" in evaluation["caveats"]
+        assert evaluation["outcome_status"] == "inconclusive"
+        assert evaluation["expected_vs_actual"]["basis"] == "data_completeness_gate"
+        assert evaluation["appended"] is False
+        assert evaluation["retryable"] is True
+
+
+@pytest.mark.asyncio
 async def test_due_runner_is_tenant_scoped_and_can_target_one_decision(monkeypatch):
     db = DB()
     await make_decision(db, decision_id="one", expected={"sales_direction": "increase"})

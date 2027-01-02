@@ -495,3 +495,93 @@ test.each([
     expect(api.post).not.toHaveBeenCalled();
 });
 
+
+
+
+test.each([undefined, null, "UNKNOWN", "UNSPECIFIED"])("existing budget editor refuses unknown period %s even on direct submit", async (mode) => {
+    await render({ selection: { mode: "edit", action: "set_budget", accountId: "123", campaignId: "456", campaignType: "SEARCH", currency: "SAR", budgetMode: mode, changes: { budget_native: "25" } } });
+    expect(container.textContent).toContain("نوع الميزانية غير معروف");
+    expect(container.querySelector('[aria-label="ميزانية إدارة جوجل"]').disabled).toBe(true);
+    expect(button("معاينة العملية في جوجل").disabled).toBe(true);
+    await submit();
+    expect(api.post).not.toHaveBeenCalled();
+});
+
+
+test.each([["DAILY", "متوسط الميزانية اليومية الجديد"], ["TOTAL", "الميزانية الإجمالية الجديدة"]])("existing proven %s period remains editable without writing an unknown enum", async (mode, label) => {
+    api.post.mockResolvedValue({ data: { ...preview, action: "set_budget", campaign_id: "456", before: { budget_mode: mode } } });
+    await render({ selection: { mode: "edit", action: "set_budget", accountId: "123", campaignId: "456", campaignType: "SEARCH", currency: "SAR", budgetMode: mode } });
+    expect(container.textContent).toContain(label);
+    expect(container.querySelector('[aria-label="ميزانية إدارة جوجل"]').disabled).toBe(false);
+    await change("ميزانية إدارة جوجل", "25.12");
+    await submit();
+    expect(api.post).toHaveBeenCalledTimes(1);
+    expect(api.post.mock.calls[0][1]).toMatchObject({ action: "set_budget", changes: { budget_native: "25.12" } });
+    expect(api.post.mock.calls[0][1].changes).not.toHaveProperty("budget_mode");
+});
+
+
+test("legacy preview financial bound cannot hide its unknown source period", async () => {
+    const old = { ...preview, action: "set_budget", campaign_id: "456", before: { budget_mode: null }, financial_bound: { budget_native: "25", budget_mode: "DAILY" } };
+    await render({ selection: { mode: "edit", action: "set_budget", accountId: "123", campaignId: "456", campaignType: "SEARCH", budgetMode: "DAILY", proposal: old } });
+    expect(container.textContent).toContain("نوع ميزانية الحملة غير معروف");
+    expect(container.textContent).not.toContain("متوسط يومي وفق قواعد جوجل");
+    await act(async () => container.querySelector('[aria-label="اعتماد معاينة جوجل المحددة"]').click());
+    const execute = button("اعتماد وتنفيذ في جوجل");
+    expect(execute.disabled).toBe(true);
+    await act(async () => execute.click());
+    expect(api.post).not.toHaveBeenCalled();
+});
+
+
+test("brand-new campaign retains the legitimate DAILY draft default", () => {
+    expect(googleDefaultDraft("123").budget_mode).toBe("DAILY");
+});
+
+
+
+test("real legacy DAILY cache cannot override explicit unknown raw-period proof", async () => {
+    const old = { ...preview, action: "set_budget", campaign_id: "456", before: { budget_mode: "DAILY", budget_native: "20" }, financial_bound: { budget_native: "25", budget_mode: "DAILY" }, native_budget_period_proof: { mode: null, known: false, source: "proposal_before_snapshot" } };
+    await render({ selection: { mode: "edit", action: "set_budget", accountId: "123", campaignId: "456", campaignType: "SEARCH", budgetMode: "DAILY", proposal: old } });
+    expect(container.textContent).toContain("نوع الميزانية غير معروف");
+    expect(container.textContent).not.toContain("متوسط يومي وفق قواعد جوجل");
+    expect(container.querySelector('[aria-label="ميزانية إدارة جوجل"]')).toBeNull();
+    const approval = container.querySelector('[aria-label="اعتماد معاينة جوجل المحددة"]');
+    expect(approval.disabled).toBe(true);
+    await act(async () => approval.click());
+    expect(button("اعتماد وتنفيذ في جوجل").disabled).toBe(true);
+    await act(async () => button("اعتماد وتنفيذ في جوجل").click());
+    await act(async () => button("العودة للتعديل").click());
+    expect(container.querySelector('[aria-label="ميزانية إدارة جوجل"]').disabled).toBe(true);
+    expect(button("معاينة العملية في جوجل").disabled).toBe(true);
+    await submit();
+    expect(api.post).not.toHaveBeenCalled();
+});
+
+
+test.each([["DAILY", "متوسط يومي وفق قواعد جوجل"], ["TOTAL", "إجمالية لعمر الحملة"]])("native proposal proof %s drives the review and preserves approval", async (mode, label) => {
+    const proven = { ...preview, action: "set_budget", campaign_id: "456", before: { budget_mode: "DAILY" }, financial_bound: { budget_native: "25", budget_mode: "DAILY" }, native_budget_period_proof: { mode, known: true, source: "proposal_before_snapshot" } };
+    api.post.mockResolvedValue({ data: { ...proven, status: "completed", verified: true } });
+    await render({ selection: { mode: "edit", action: "set_budget", accountId: "123", campaignId: "456", campaignType: "SEARCH", budgetMode: "DAILY", proposal: proven } });
+    expect(container.textContent).toContain(label);
+    expect(container.textContent).not.toContain("نوع الميزانية غير معروف");
+    const approval = container.querySelector('[aria-label="اعتماد معاينة جوجل المحددة"]');
+    expect(approval.disabled).toBe(false);
+    await act(async () => approval.click());
+    expect(button("اعتماد وتنفيذ في جوجل").disabled).toBe(false);
+    await act(async () => button("اعتماد وتنفيذ في جوجل").click());
+    expect(api.post).toHaveBeenCalledTimes(1);
+    expect(api.post.mock.calls[0][1]).toEqual({ confirmation_digest: proven.confirmation_digest });
+});
+
+
+test.each(["create", "edit"])("new-create financial approval needs no existing-campaign snapshot proof when opened as %s", async (mode) => {
+    const fresh = { ...preview, financial_bound: { budget_native: "25", budget_mode: "DAILY" } };
+    api.post.mockResolvedValue({ data: { ...fresh, status: "completed", verified: true } });
+    await render({ selection: { ...selection, mode, action: "create_campaign", proposal: fresh } });
+    expect(container.textContent).toContain("متوسط يومي وفق قواعد جوجل");
+    await act(async () => container.querySelector('[aria-label="اعتماد معاينة جوجل المحددة"]').click());
+    expect(button("اعتماد وتنفيذ في جوجل").disabled).toBe(false);
+    await act(async () => button("اعتماد وتنفيذ في جوجل").click());
+    expect(api.post).toHaveBeenCalledTimes(1);
+});
