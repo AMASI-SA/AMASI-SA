@@ -1,0 +1,39 @@
+{
+  "at": "2027-01-02 13:27:23 UTC",
+  "state": "COORDINATOR_RETURN_ACKNOWLEDGED_INVENTORY2721_ASSIGNED_RECEIVER_ACK_AND_NATIVE_GATES_PENDING",
+  "origin_observed": "891e2c579bbd1742b97c791d422524b0824c9ffa",
+  "origin_observation_at": "2027-01-02 13:24:30 UTC",
+  "sources": {
+    "observatory_return": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8307656456",
+    "previous_Marketplace_holder_clarification": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8307790698",
+    "current_Marketplace_priority_relinquishment": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8307822092",
+    "coordinator_assignment": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8307880965"
+  },
+  "receiver": {
+    "task": 2721,
+    "thread": "01a2d152-df79-7a32-8314-9a0fe0128b2d",
+    "A": "e2f3a4327c7e1b946d2ba62e860f427bb6fd03b0",
+    "B": "b6f5f03d291e5945dddb14af48368bc269448a41",
+    "base_J": "891e2c579bbd1742b97c791d422524b0824c9ffa",
+    "ACK_received": false,
+    "native_Guard_current_state_verified_by_Root": false
+  },
+  "financial2725": {
+    "B": "033a544381ef77eabd5723483b5ca86a8b4089a9",
+    "window_reserved": false,
+    "new_owner_publish_approval": false,
+    "native_actions": false
+  },
+  "limits": {
+    "coordination_only": true,
+    "no_claim_of_global_inactive_or_prior_publish_success": true,
+    "no_new_publication_authorization": true,
+    "recipient_must_use_own_verified_owner_approval_and_original_gates": true,
+    "all_inventory_movement_correction_engine_ERP_flags_remain_OFF": true,
+    "no_balance_adjustment_ERP_posting_or_T": true,
+    "no_foreign_abort_clear_or_interruption": true,
+    "no_CI_Core_or_successful_verify_rerun": true,
+    "Main_App_guard_or_production_changed_by_Root": false
+  },
+  "next": "Receiver acknowledges assignment and reads original current project/status/jobs/scheduler/Git/platform before any shared change. Stop on foreign active lease/publish. Requalify if origin/candidate advances. Return role explicitly to coordination after verified completion or blocking handoff; no automatic priority restoration for Observatory or Marketplace."
+}
