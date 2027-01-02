@@ -7,7 +7,7 @@
   "source_base_sha": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
   "status_branch": "codex/competitor-observatory-2673-ops",
   "status_branch_base_sha": "6b69ea5eaf2af9edce30b305a2a18424ebdaf1c7",
-  "observed_at_utc": "2027-01-02T00:53:17.006Z",
+  "observed_at_utc": "2027-01-02 13:14:48 UTC",
   "activation_checkpoint_update": {
     "configuration_epoch": 2,
     "equivalent_native_binding_active": true,
@@ -49,7 +49,7 @@
   },
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2694",
   "draft": false,
-  "state": "SOURCE2724_QUALIFIED_REAL_WAIT_PREPARED_NO_ACTIVE_REGISTERED_RUNS_REVIEW_PENDING",
+  "state": "INDEPENDENT_WORK_CONTINUES_RELEASE_WINDOW_RETURNED_TO_COORDINATOR",
   "development_acceptance": {
     "reviewed_source_sha": "42cfebf7b83fbd47bb13cdd8ba64b9ebc3c72fc2",
     "original_delivery_sha": "bc299d8440cfa8abf76c985117eae89cd262942d",
@@ -207,8 +207,8 @@
   },
   "production_changed": true,
   "continuity_ledger": "Issue1006 is at platform comment limit; current task issue2673, Draft2683 and this separate unmerged Ops status branch hold continuation. Ops commits must not be merged into source A2 or after B.",
-  "next_safe_action": "Supervisor review of exact2724 source/image/private wait plan and source release sequencing; no more public store requests before14:07:01Z, no publish before review/current native gates.",
-  "previous_status_checkpoint_sha": "cb8f845ca9fcabb405e46d8e3f46456c51234778",
+  "next_safe_action": "Coordinator may pass released window to next project immediately; observatory works independently and requests a new window only after current-base readiness.",
+  "previous_status_checkpoint_sha": "18eb7c25085a1de7c56b00b90a58262b4096c17a",
   "historical_frozen_B_sha": "0954a2e528eeb1d8e8fb09436219162bbad9ca7e",
   "intent_commit_B": "094d15a5acd10cc5f7c46eba69de98cec9ac1f2b",
   "frozen_B_final_checks": {
@@ -344,7 +344,11 @@
       "acceptance": "Historical only. Final upstream2692 and fresh exact A/B qualification required; no green result substitutes for the security failure."
     }
   },
-  "release_coordination": "ObservatoryRoot holds sole current publication role per8251764797 and8251861883. A66a and intent-onlyB094 qualified under8245062881; current nativegates refreshed. Financial2695/2696 remain separate/unmerged; return role explicitly after verified deployment, closed matching guard and sharedworkend.",
+  "release_coordination": {
+    "window_reserved_by_observatory": false,
+    "current_window_handoff": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8307656456",
+    "current_disposition": "OWNED_WINDOW_RETURNED_TO_COORDINATOR_NOT_RESERVED"
+  },
   "production_writes_or_activation_by_this_chat": false,
   "runtime_worker_image": {
     "source_git_sha": "4d40c57172ebfe43fa430d2eef43d08e757f86ba",
@@ -2635,7 +2639,7 @@
     "latest_reader_support": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8291025411",
     "own_text_capture_after_reader_recovery": "Failed after kernel initialization and one window-reselection recovery; no input/native command",
     "read_only_support_followup": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8291128820",
-    "status": "RESOLVED_DIRECT_CHROME_BROWSER_CLIENT; no Windows automation used for native commands",
+    "status": "RECURRED_PREVIEW_WORKSPACE_ASLEEP_PORTAL_SIGN_IN; current guard command not executed",
     "recovery": {
       "official_client": "Bundled chrome browser-client setupBrowserRuntime via Node REPL",
       "direct_Chrome_connection_confirmed": true,
@@ -2650,7 +2654,8 @@
       "latest_recovery": "Cannot reconnect resolved through one visible Reload Window, fresh AX indices and a new own Terminal2; stale input attempts sent no text",
       "private_connection_reference_saved": true,
       "latest_coordination": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8294266545"
-    }
+    },
+    "current_window_release_does_not_wait_for_access": true
   },
   "historical_report_refresh_2705": {
     "PR": 2705,
@@ -2957,14 +2962,10 @@
     "old_image_redaction_does_not_preserve_past429_status": true,
     "no_retroactive_inference_all21_causes": true,
     "next": [
-      "Supervisor review of qualified2724 and exact worker image/state activation plan",
-      "Respect observed provider not-before2027-01-02T14:07:01Z; no additional store probes or retry/identity/network changes",
-      "Coordinate approved image/shared real wait activation before original12:00Z claims; keep current identity/config/epoch4/schedule. due_slot supports same-day late restart; do not replay any already finished original run. Retention/90day renewal remains a separate pending authorized change.",
-      "Resolve actual2714 close/current source role reference; frozen2718 unchanged and no repeated old verify",
-      "If origin advances, fresh qualification and candidate/image review",
-      "Apply approved identity/retention cutover only at due_slot=None with all old jobs finished; preserve source IDs/history",
-      "Native gates and one guarded deployment after review; verify3/inactive/handoff",
-      "Accept only the next eligible original scheduled capture; no diagnostic catalog import"
+      "Continue independent diagnosis/review/testing with genuine provider wait; no shared release reservation",
+      "At readiness, fresh production base and complete source/CI/candidate requalification",
+      "Request a new window; former2708 allocation is released",
+      "After supervisor review/native gates, guarded publish/activation/original capture verification"
     ],
     "native_changes": false,
     "identity_policy_schedule_or_worker_process_changes": false,
@@ -3359,10 +3360,50 @@
     },
     "no_public_store_probes_before_utc": "2027-01-02T14:07:01Z",
     "supervisor_review_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2724#issuecomment-8294969472",
-    "coordination_request": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8294983353"
+    "coordination_request": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8294983353",
+    "release_window_reserved": false,
+    "no_automatic_window_reacquisition": true
   },
   "continuation_ledger_1006": {
     "latest_comment_attempt": "403 Commenting disabled on issues with more than2500comments",
     "fallback": "Task2673 and dedicated Ops branch preserve this checkpoint; no unrelated comment was overwritten"
-  }
+  },
+  "release_window_handoff": {
+    "owner": "Arafat",
+    "instruction": "Immediate return of release window; independent task continues; no new owner confirmation",
+    "recorded_at_utc": "2027-01-02 13:14:48 UTC",
+    "disposition": "OWNED_WINDOW_RETURNED_TO_COORDINATOR_NOT_RESERVED",
+    "coordinator": "Financial release coordinator in issue2563",
+    "coordination_record": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8307656456",
+    "effective_without_waiting_for_provider_or_observatory_completion": true,
+    "recipient_acknowledgement": "Pending coordinator assignment; no acceptance inferred",
+    "automatic_window_reacquisition": false,
+    "task_complete": false,
+    "independent_work_continues": true,
+    "source_preserved": "1453039d010c4b9246e1eb83e19f36002f93bcbe",
+    "source2718_preserved": true,
+    "source2715_preserved": true,
+    "fresh_local_remote_head_match_and_clean": true,
+    "fresh_origin": "891e2c579bbd1742b97c791d422524b0824c9ffa",
+    "original_CI_seal_SHA256": "3f9626a2970e26f32425bc0cb1374e393902a92d83fa28a44c4ce5b2a82de00d",
+    "private_image_evidence_and_wait_plan_preserved": true,
+    "current_revision_lease_B_merge_or_publish_created_by_this_chat": false,
+    "current_revision_pending_publication_started_by_this_chat": false,
+    "last_successful_original_guard_read": {
+      "at": "2027-01-02T00:46:40.927537+00:00",
+      "exit": 0,
+      "active": false
+    },
+    "current_native_guard_state": "UNVERIFIED_ACCESS_BLOCKED; old observation not current",
+    "current_global_platform_pending_publication_state": "UNVERIFIED_ACCESS_BLOCKED",
+    "access_blocker": "Own old Code connection lost; fresh same project Code shows Ready to start your preview/Wake up servers; portal sign-in required. No native command executed, no account guessed.",
+    "current_Code_page_original_SHA256": "4e7efe7a934c4ca7b100d4165f027b818f9376fe08aabe3f7ed4d78c1ba5bf20",
+    "abort_or_clear_executed": false,
+    "foreign_guard_touched": false,
+    "App_worker_identity_policy_schedule_monitor_or_Production_mutation": false,
+    "next_publisher_must_read_original_guard_and_platform_state": true,
+    "technical_gates_not_waived": true,
+    "future_release": "After actual readiness, fresh latest-base source/CI/candidate/intent qualification, new window request, supervisor review, native gates/rehearsal, guarded publish/verify3, activation and actual original capture acceptance"
+  },
+  "historical_release_coordination_before_window_return": "ObservatoryRoot holds sole current publication role per8251764797 and8251861883. A66a and intent-onlyB094 qualified under8245062881; current nativegates refreshed. Financial2695/2696 remain separate/unmerged; return role explicitly after verified deployment, closed matching guard and sharedworkend."
 }
