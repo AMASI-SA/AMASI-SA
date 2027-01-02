@@ -32,6 +32,9 @@ BANK_REVIEW_PAGE = "intelligence.bank_review"
 
 PAGES = (
     OBSERVATORY_WEB_PAGE,
+    {"id": "marketplace.hub", "section": "marketplace", "section_label": "قنوات البيع",
+     "label": "قنوات البيع التجريبية", "to": "/marketplace-hub",
+     "write_label": "إدارة الحسابات والعينات والمطابقات الاصطناعية فقط"},
     {"id": PRODUCTS_PAGE, "section": "products", "label": "إدارة المنتجات",
      "to": "/products-v2", "write_label": "حفظ مسودات تعديل بيانات المنتج"},
     {"id": INVENTORY_PAGE, "section": "products", "label": "المخزون", "to": "/inventory-v2", "aliases": ["/inventory-v2?tab=stock"]},
@@ -213,6 +216,12 @@ def enforce_web_catalog_access(user: dict[str, Any], path: str, method: str, que
     enforce_legacy_web_pages(modes, path, method, query)
     enforce_web_employee_tool_boundary(user, path, method)
     normalized = path.rstrip("/")
+    if normalized.startswith("/api/marketplace-hub"):
+        if method == "GET" and normalized in {"/api/marketplace-hub/overview", "/api/marketplace-hub/orders", "/api/marketplace-hub/proposals/overview", "/api/marketplace-hub/fulfillment/preview", "/api/marketplace-hub/catalog/preview"}:
+            return require_page_mode(modes, "marketplace.hub")
+        if method == "POST" and normalized in {"/api/marketplace-hub/accounts", "/api/marketplace-hub/mappings", "/api/marketplace-hub/demo", "/api/marketplace-hub/reviews/resolve", "/api/marketplace-hub/proposals/demo"}:
+            return require_page_mode(modes, "marketplace.hub", write=True)
+        raise HTTPException(403, detail={"code": "web_page_operation_not_available"})
     if method == "GET" and re.fullmatch(
         r"/api/orders-v2/assisted-salla/bank-review/"
         r"(?:worklist|[A-Za-z0-9_-]{8,100}|manual-[0-9a-f]{32}/receipt)",

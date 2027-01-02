@@ -1,0 +1,64 @@
+{
+  "api_version": "2026-01-01",
+  "source_repository": "amzn/selling-partner-api-models",
+  "source_commit": "10eac466f123c27de317e8a60c206f631ac779a6",
+  "source_url": "https://github.com/amzn/selling-partner-api-models/blob/10eac466f123c27de317e8a60c206f631ac779a6/models/orders-api-model/orders_2026-01-01.json",
+  "source_model_sha256": "9910e2438296980eb74201e63a5ce31c946590303b7e0a1daba264a426ee13a8",
+  "source_json_pointer": "/paths/~1orders~12026-01-01~1orders~1{orderId}/get/responses/200/examples/application~1json",
+  "source_example_canonical_sha256": "fd91d0f9779a4eb122156db90817d98be1ee222282f9d8507be38c32330ec58c",
+  "source_license": "Apache-2.0",
+  "source_license_url": "https://github.com/amzn/selling-partner-api-models/blob/10eac466f123c27de317e8a60c206f631ac779a6/LICENSE",
+  "source_marketplace_id": "A1F83G8C2ARO7P",
+  "source_currency": "GBP",
+  "public_example_is_saudi": false,
+  "projection_removed": [
+    "buyer",
+    "recipient",
+    "orderAliases",
+    "programs",
+    "associatedOrders",
+    "packages",
+    "fulfillmentOrders",
+    "tax/payment/expense/promotion and other unneeded optional fields",
+    "product.asin/condition/serialNumbers/customization",
+    "item.proceeds/promotion/packing/shipping"
+  ],
+  "synthetic_replacements": [
+    {
+      "path": "/order/orderId",
+      "reason": "synthetic identifier or title replacement"
+    },
+    {
+      "path": "/order/orderItems/0/orderItemId",
+      "reason": "synthetic identifier or title replacement"
+    },
+    {
+      "path": "/order/orderItems/0/product/sellerSku",
+      "reason": "synthetic identifier or title replacement"
+    },
+    {
+      "path": "/order/orderItems/0/product/title",
+      "reason": "synthetic identifier or title replacement"
+    }
+  ],
+  "files": {
+    "get_order_public_example_sanitized.json": {
+      "kind": "official_public_example_projection_sanitized",
+      "sha256": "e8aeab474d7659bae7e99dd3b1aafca37ba53b30f7a934bb648d08d3909e08bc",
+      "same_market_and_currency_as_official": true
+    },
+    "get_order_saudi_synthetic_derivative.json": {
+      "kind": "synthetic_saudi_derivative_not_official_saudi_example",
+      "sha256": "9133833ce313ed2908cf3d4b8896daa50d75e0bfe4251a74f3957771ebb94bef",
+      "synthetic_field_changes_from_sanitized_example": [
+        "/order/salesChannel/marketplaceId",
+        "/order/salesChannel/marketplaceName",
+        "/order/proceeds/grandTotal/currencyCode",
+        "/order/orderItems/0/product/price/unitPrice/currencyCode"
+      ]
+    }
+  },
+  "live_provider_requests": 0,
+  "authentication_tested": false,
+  "no_cancellation_return_or_variant_evidence_added": true
+}
