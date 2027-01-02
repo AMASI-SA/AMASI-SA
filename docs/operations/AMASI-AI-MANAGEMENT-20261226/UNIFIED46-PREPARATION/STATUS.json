@@ -1,6 +1,6 @@
 {
-  "at": "2027-01-02 00:19:25 UTC",
-  "state": "STAGED_SOURCE46_LOCAL484_PASS_ACTUAL_SOURCE_PEER_REVIEW_PENDING",
+  "at": "2027-01-02 00:23:43 UTC",
+  "state": "UNIFIED_SOURCE_A_PUSHED_DRAFT2725_FIRST_ORIGINAL_SOURCE_CI_PENDING",
   "base_J": "891e2c579bbd1742b97c791d422524b0824c9ffa",
   "branch": "codex/amasi-unified-finance-20270102-m891e",
   "worktree": "D:/CodexWorktrees/amasi-unified-finance-m891e-20270102",
@@ -50,10 +50,18 @@
   "old_qualified_versions_preserved": true,
   "native_App_or_lease_or_publish": false,
   "financial_ad_or_worker_write": false,
-  "next": "Collect independent actual staged-source review. Recheck source bytes, old worktrees, and fresh origin before new Source A commit/push. New original Source CI/candidate/B remain required.",
+  "next": "Collect first original Source64f6 CI and exact artifacts. No old XML/candidate/result transfer, no new B until fresh Source qualification/Readiness/candidate readback and origin recheck.",
   "staged_tree": "3df945454fddd81da7d33132c712ea888a453cb2",
   "actual_source46_exit": 0,
   "expected_baseline_refusal_exit": 1,
   "Full41_and_CPU2_exact": true,
-  "outside7787_exact": true
+  "outside7787_exact": true,
+  "Source_A": "64f6fb2d5497dc67c2256563dca6d1cabff2aa2d",
+  "parent_J": "891e2c579bbd1742b97c791d422524b0824c9ffa",
+  "tree": "3df945454fddd81da7d33132c712ea888a453cb2",
+  "PR": 2725,
+  "PR_url": "https://github.com/AMASI-SA/AMASI-SA/pull/2725",
+  "worktree_clean": true,
+  "pushed": true,
+  "staged_peer_sha256": "5ae8dec9d806e1228edca5001403706c3295be268b1e76646947b778441acae0"
 }
