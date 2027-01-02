@@ -1,6 +1,6 @@
 {
-  "at": "2027-01-02 15:41:43 UTC",
-  "state": "B6F098_PUSHED_DRAFT2727_ORIGINAL_B_CI_AND_INVENTORY_DISPATCH_PENDING",
+  "at": "2027-01-02 16:00:59 UTC",
+  "state": "B6F098_BLOCKED_ORIGINAL_STOCK_ELIGIBILITY_CI_FAILURE_DIAGNOSIS_IN_PROGRESS",
   "repo": "AMASI-SA/AMASI-SA",
   "base_M": "e9316b0aee1935f91fd6f404b24fdfd23a373450",
   "Source_A": "d025a9defcbfe572720f31d015ee928fa25113b0",
@@ -86,11 +86,9 @@
     "helper_V1_findings_preserved": true,
     "helper_V2": "e5ee1a540a5176125513c32f9c3ed1f623bf893c63ad74f8e15f5880a33ec931"
   },
-  "active_agents": 3,
+  "active_agents": 1,
   "agent_work": [
-    "B original AMASI/G47 and actual scope47 consumer artifacts",
-    "B original Readiness Host clean-clone and B inventory dispatch artifacts",
-    "B original global event/run/job/check rollup"
+    "original failed Stock Eligibility diagnosis and full CI final status preservation"
   ],
   "coordination": {
     "current_native_receiver": "inventory_source_read_config_same_M",
@@ -113,13 +111,22 @@
     "publisher_thread": "01a2d152-df79-7a32-8314-9a0fe0128b2d",
     "receiver_ACK_pending": true,
     "inventory_previous_UI_closure_accepted_comment": 8310165898,
-    "next_named_recipient_after_explicit_return": "observatory2730"
+    "next_named_recipient_after_explicit_return": "observatory2730",
+    "post_source_config_read_window": {
+      "recipient": "Root ERP",
+      "max_minutes": 5,
+      "max_calls": 1,
+      "call_timeout_seconds": 45,
+      "start": "only after complete original verify3/inactive packet handoff",
+      "lease_held": false,
+      "record": 8310602553
+    }
   },
   "native_App_or_guard_or_prepare_or_publish": false,
   "owner_publish_approval_for_this_version": false,
   "financial_ad_worker_write": false,
   "source_checkpoint_commit": "0142a18568c160693b1de1905c8984e77fa175a3",
-  "next": "Review new original B runs and artifacts only, deriving actual check/job counts and conditional skips. Root must independently accept exact current B Readiness and runtime SourceA/M/JSON/RG evidence; no Source acceptance transfer. Await original direct App access and explicit native slot assignment before native gates; no version-specific publish approval yet.",
+  "next": "Read exact original failing test/assertion and preserved artifacts; classify cause using evidence and bounded Git body comparison, then plan an appropriate fix on a new reviewed source. Never turn an unexpected failure into a pass or repeat CI to change its color.",
   "automation": {
     "at": "2027-01-02T14:27:50.939684+00:00",
     "automation_id": "dac0e57b-3722-42c2-b62d-99a511baa6ed",
@@ -231,7 +238,40 @@
     ],
     "checks_or_job_totals_not_assumed": true,
     "Source_results_transferred": false,
-    "all_initial_attempts1": true
+    "all_initial_attempts1": true,
+    "blocking_failure": {
+      "at": "2027-01-02 16:00:59 UTC",
+      "state": "B6F098_ORIGINAL_CI_BLOCKED_STOCK_ELIGIBILITY_FIRST_ATTEMPT_FAILURE",
+      "B": "6f0989031988c614bc9e7a498f25febd3ef25f8a",
+      "Source_A": "d025a9defcbfe572720f31d015ee928fa25113b0",
+      "base_M": "e9316b0aee1935f91fd6f404b24fdfd23a373450",
+      "run": 53318758992,
+      "job": 165122345637,
+      "attempt": 1,
+      "conclusion": "failure",
+      "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53318758992",
+      "failed_steps": [
+        {
+          "number": 7,
+          "name": "Run all Eligibility acceptance suites with real transactions"
+        },
+        {
+          "number": 8,
+          "name": "Require executed passing tests with no skips"
+        }
+      ],
+      "Root_primary_run_and_job_list_verified": true,
+      "original_failure_preserved": true,
+      "root_cause": "PENDING_ORIGINAL_LOG_DIAGNOSIS_NO_RACE_OR_BASELINE_INFERENCE",
+      "B_repository_qualified": false,
+      "manual_rerun_or_exception": false,
+      "merge_App_or_lease_or_publish": false,
+      "Source_success_transferred": false,
+      "other_original_artifact_reviews_complete_but_not_full_B_acceptance": true,
+      "active_diagnosis_agent": "full40_current_delta",
+      "native_queue_unchanged": "source-read config same M -> bounded ERP read5min -> explicit Observatory2730 handoff",
+      "next": "Read exact original failing test/assertion and preserved artifacts; classify cause using evidence and bounded Git body comparison, then plan an appropriate fix on a new reviewed source. Never turn an unexpected failure into a pass or repeat CI to change its color."
+    }
   },
   "actual_local_B47_exit": 0,
   "B_nonintent_exact_A": 7878,
@@ -333,5 +373,6 @@
     "semantic_or_live_compatibility_not_claimed": true,
     "no_automatic_merge_or_old_intent_reuse": true,
     "next": "Preserve every upstream change and requalify finance on the actual new production base if Observatory merges; keep approved source-read flag/configuration through any later native publication."
-  }
+  },
+  "B_repository_qualified": false
 }
