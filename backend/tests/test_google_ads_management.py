@@ -545,3 +545,141 @@ async def test_provider_account_metadata_drift_rejects_ai_preview_before_validat
         await gateway.preview_google_action(db, OWNER, action, ai_source=source)
     assert error.value.detail["code"] == "google_ai_recommendation_account_changed"
     assert provider.preflights == provider.writes == 0
+
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("period", ["MISSING", None, "UNKNOWN", "UNSPECIFIED", "FUTURE_PERIOD"])
+@pytest.mark.parametrize("action,changes,code", [("enable", {}, "google_ads_budget_period_required"), ("set_budget", {"budget_native": "25"}, "google_budget_period_unsupported")])
+async def test_public_preview_refuses_unproved_native_period_before_validation_or_proposal(db, provider, period, action, changes, code):
+    if period == "MISSING":
+        provider.snapshot["campaign_budget"].pop("period")
+    else:
+        provider.snapshot["campaign_budget"]["period"] = period
+    before = gateway.human_snapshot(provider.snapshot)
+    assert before["budget_mode"] is None and before["budget_native"] is None
+    body = GoogleCampaignActionInput(action=action, account_id=ACCOUNT, campaign_id="100", changes=changes, idempotency_key=uuid.uuid4().hex)
+    with pytest.raises(HTTPException) as error:
+        await gateway.preview_google_action(db, OWNER, body)
+    assert error.value.detail["code"] == code
+    assert provider.preflights == provider.writes == 0
+    assert await db[gateway.PROPOSALS].count_documents({}) == 0
+
+
+async def _stored_legacy_daily_proposal_with_missing_native_period(db, provider):
+    body = GoogleCampaignActionInput(action="enable", account_id=ACCOUNT, campaign_id="100", changes={}, idempotency_key=uuid.uuid4().hex)
+    proposal = await gateway.preview_google_action(db, OWNER, body)
+    row = await db[gateway.PROPOSALS].find_one({"proposal_id": proposal["proposal_id"]}, {"_id": 0})
+    provider.snapshot["campaign_budget"].pop("period")
+    # Characterize a valid legacy preview that normalized missing period to DAILY.
+    row["before_snapshot"] = copy.deepcopy(provider.snapshot)
+    row["before_digest"] = gateway.digest(row["before_snapshot"])
+    row["confirmation_digest"] = gateway.digest(gateway.immutable(row))
+    await db[gateway.PROPOSALS].update_one({"proposal_id": row["proposal_id"]}, {"$set": row})
+    return body, row
+
+
+@pytest.mark.asyncio
+async def test_idempotent_preview_cannot_reuse_legacy_assumed_daily_period(db, provider):
+    body, row = await _stored_legacy_daily_proposal_with_missing_native_period(db, provider)
+    assert row["financial_bound"]["budget_mode"] == "DAILY"
+    with pytest.raises(HTTPException) as error:
+        await gateway.preview_google_action(db, OWNER, body)
+    assert error.value.detail["code"] == "google_ads_budget_period_required"
+    assert provider.preflights == 1 and provider.writes == 0
+
+
+@pytest.mark.asyncio
+async def test_valid_legacy_approval_cannot_dispatch_using_assumed_daily_period(db, provider):
+    _, row = await _stored_legacy_daily_proposal_with_missing_native_period(db, provider)
+    with pytest.raises(HTTPException) as error:
+        await gateway.execute_google_proposal(db, OWNER, row["proposal_id"], row["confirmation_digest"])
+    assert error.value.detail["code"] == "google_ads_budget_period_required"
+    assert provider.writes == 0 and provider.preflights == 1
+    current = await db[gateway.PROPOSALS].find_one({"proposal_id": row["proposal_id"]})
+    assert current["submission_started"] is False
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("action,changes", [("pause", {}), ("rename", {"name": "Safe name change"})])
+async def test_unknown_period_does_not_block_non_budget_safety_and_name_actions(db, provider, action, changes):
+    provider.snapshot["campaign_budget"].pop("period")
+    body = GoogleCampaignActionInput(action=action, account_id=ACCOUNT, campaign_id="100", changes=changes, idempotency_key=uuid.uuid4().hex)
+    proposal = await gateway.preview_google_action(db, OWNER, body)
+    assert proposal["before"]["budget_mode"] is None and proposal["financial_bound"] is None
+    result = await gateway.execute_google_proposal(db, OWNER, proposal["proposal_id"], proposal["confirmation_digest"])
+    assert result["status"] == "completed" and result["verified"] is True
+    assert provider.preflights == provider.writes == 1
+
+
+
+@pytest.mark.parametrize("period,mode", [("MISSING", None), (None, None), ("UNKNOWN", None), ("UNSPECIFIED", None), ("FUTURE_PERIOD", None), ("DAILY", "DAILY"), ("CUSTOM_PERIOD", "TOTAL")])
+def test_public_proposal_uses_raw_period_proof_without_mutating_legacy_row(period, mode):
+    raw = {"campaign_budget": {"resourceName": f"customers/{ACCOUNT}/campaignBudgets/200", "amountMicros": "20000000"}}
+    if period != "MISSING":
+        raw["campaign_budget"]["period"] = period
+    row = {"campaign_id": "100", "before": {"budget_mode": "DAILY", "budget_native": "20", "name": "Legacy"},
+           "financial_bound": {"budget_mode": "DAILY", "budget_native": "25"}, "before_snapshot": raw,
+           "confirmation_digest": "a" * 64, "operations": [{"private": True}], "auth_epoch": "private-credential-epoch"}
+    original = copy.deepcopy(row)
+    public = gateway.public_proposal(row)
+    assert public["native_budget_period_proof"] == {"mode": mode, "known": mode is not None, "source": "proposal_before_snapshot"}
+    assert public["before"]["budget_mode"] == mode
+    assert public["before"]["budget_native"] == ("20" if mode else None)
+    assert public["confirmation_digest"] == row["confirmation_digest"] and public["financial_bound"] == row["financial_bound"]
+    assert not {"before_snapshot", "operations", "auth_epoch"} & public.keys()
+    assert row == original and gateway.digest(gateway.immutable(row)) == gateway.digest(gateway.immutable(original))
+
+
+@pytest.mark.asyncio
+async def test_legacy_getter_and_history_derive_unknown_proof_and_keep_storage_and_tenant_scope(db, provider):
+    _, row = await _stored_legacy_daily_proposal_with_missing_native_period(db, provider)
+    assert row["before"]["budget_mode"] == row["financial_bound"]["budget_mode"] == "DAILY"
+    assert "period" not in row["before_snapshot"]["campaign_budget"]
+    before = await db[gateway.PROPOSALS].find_one({"proposal_id": row["proposal_id"]}, {"_id": 0})
+    foreign = {**copy.deepcopy(row), "user_id": "owner-b", "proposal_id": uuid.uuid4().hex, "idempotency_key": uuid.uuid4().hex}
+    await db[gateway.PROPOSALS].insert_one(foreign)
+    async def current_user():
+        return {"id": "owner-a", "role": "owner"}
+    app, router = FastAPI(), APIRouter(prefix="/integrations-v2")
+    attach_google_ads_management_routes(router, db, current_user)
+    app.include_router(router)
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app), base_url="http://test") as client:
+        get = await client.get(f"/integrations-v2/google_ads/management/proposals/{row['proposal_id']}")
+        history = await client.get("/integrations-v2/google_ads/management/proposals", params={"account_id": ACCOUNT, "campaign_id": "100", "limit": 1})
+        assert (await client.get(f"/integrations-v2/google_ads/management/proposals/{foreign['proposal_id']}")).status_code == 404
+    assert get.status_code == history.status_code == 200
+    assert [item["proposal_id"] for item in history.json()["items"]] == [row["proposal_id"]]
+    for public in (get.json(), history.json()["items"][0]):
+        assert public["native_budget_period_proof"] == {"mode": None, "known": False, "source": "proposal_before_snapshot"}
+        assert public["before"]["budget_mode"] is None and public["before"]["budget_native"] is None
+        assert public["financial_bound"]["budget_mode"] == "DAILY" and public["confirmation_digest"] == row["confirmation_digest"]
+        assert not {"before_snapshot", "operations", "auth_epoch"} & public.keys()
+    after = await db[gateway.PROPOSALS].find_one({"proposal_id": row["proposal_id"]}, {"_id": 0})
+    assert after == before
+    assert provider.preflights == 1 and provider.writes == 0
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("period,mode", [("DAILY", "DAILY"), ("CUSTOM_PERIOD", "TOTAL")])
+async def test_getter_and_history_preserve_proven_native_daily_or_total_without_provider_calls(db, provider, period, mode):
+    provider.snapshot["campaign_budget"].update(period=period, totalAmountMicros="20000000")
+    body = GoogleCampaignActionInput(action="enable", account_id=ACCOUNT, campaign_id="100", changes={}, idempotency_key=uuid.uuid4().hex)
+    proposal = await gateway.preview_google_action(db, OWNER, body)
+    before = await db[gateway.PROPOSALS].find_one({"proposal_id": proposal["proposal_id"]}, {"_id": 0})
+    async def current_user():
+        return {"id": "owner-a", "role": "owner"}
+    app, router = FastAPI(), APIRouter(prefix="/integrations-v2")
+    attach_google_ads_management_routes(router, db, current_user)
+    app.include_router(router)
+    async with httpx.AsyncClient(transport=httpx.ASGITransport(app), base_url="http://test") as client:
+        get = await client.get(f"/integrations-v2/google_ads/management/proposals/{proposal['proposal_id']}")
+        history = await client.get("/integrations-v2/google_ads/management/proposals", params={"account_id": ACCOUNT, "campaign_id": "100"})
+    assert get.status_code == history.status_code == 200
+    for public in (get.json(), history.json()["items"][0]):
+        assert public["native_budget_period_proof"] == {"mode": mode, "known": True, "source": "proposal_before_snapshot"}
+        assert public["before"]["budget_mode"] == mode and public["before"]["budget_native"] == "20"
+        assert public["confirmation_digest"] == proposal["confirmation_digest"]
+        assert not {"before_snapshot", "operations", "auth_epoch"} & public.keys()
+    assert await db[gateway.PROPOSALS].find_one({"proposal_id": proposal["proposal_id"]}, {"_id": 0}) == before
+    assert provider.preflights == 1 and provider.writes == 0
