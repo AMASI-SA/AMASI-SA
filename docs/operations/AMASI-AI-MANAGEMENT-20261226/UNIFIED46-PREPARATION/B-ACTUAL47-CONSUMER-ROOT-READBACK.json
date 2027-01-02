@@ -1,0 +1,25 @@
+{
+  "at": "2027-01-02T01:07:26.647557+00:00",
+  "B": "033a544381ef77eabd5723483b5ca86a8b4089a9",
+  "Source_A": "64f6fb2d5497dc67c2256563dca6d1cabff2aa2d",
+  "base_J": "891e2c579bbd1742b97c791d422524b0824c9ffa",
+  "run": 53226096147,
+  "attempt": 1,
+  "job": 164827960754,
+  "review_sha256": "3badf80773b2fdf69eca41d8c456840588a189a2c65aec18a76018a12a145b86",
+  "original_log_sha256": "8896a00cf7a512c5fb7f7911f7511f0f38d01a1b710e287a814c2dc510a9a29c",
+  "actual47_original_logged_result_occurrences": 1,
+  "checkout": {
+    "kind": "GitHub PR synthetic merge",
+    "sha": "47514bb86f0ed56b86d1b3888fc48998a14b17dd",
+    "parents": [
+      "891e2c579bbd1742b97c791d422524b0824c9ffa",
+      "033a544381ef77eabd5723483b5ca86a8b4089a9"
+    ],
+    "tree": "6f85c0d2e1cf3ff5845fe3921ae675ebf93cfa34",
+    "tree_equals_B": "API tree equal cached B tree; literal checkout is C, not B"
+  },
+  "direct_GitHub_merge_API_parents_and_B_tree_independently_verified_by_Root": true,
+  "AMI_synthetic_scope_not_used_as_actual_CI_execution": true,
+  "native_App_or_release_acceptance": false
+}
