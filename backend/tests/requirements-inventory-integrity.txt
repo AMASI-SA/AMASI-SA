@@ -1,0 +1,32 @@
+# Runtime dependencies are constrained by the reviewed production manifest.
+-c ../requirements.txt
+pytest
+pytest-asyncio==1.5.0
+fastapi
+pydantic
+pymongo
+motor
+httpx
+python-dotenv
+email-validator
+PyJWT
+bcrypt
+passlib
+python-multipart
+cryptography
+rsa
+requests
+aiohttp
+openpyxl
+reportlab
+arabic-reshaper
+python-bidi
+pillow
+tzdata
+PyYAML
+xlsxwriter
+python-dateutil
+respx
+qrcode
+PyMuPDF==1.28.2
+mongomock-motor==0.0.36

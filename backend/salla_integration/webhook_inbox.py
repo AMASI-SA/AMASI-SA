@@ -273,12 +273,14 @@ async def _process(db: Any, item: dict, *, processor: Processor | None, clock) -
         if getattr(bound, "matched_count", 0) != 1:
             raise _LeaseLost()
         pinned_owner = current_owner
-    if processor is None:
-        from .easy_mode_webhook import dispatch_event
-        result = await dispatch_event(db, event, raise_on_processing_error=True,
-                                      expected_user_id=pinned_owner)
-    else:
-        result = await processor(db, event)
+    from inventory_order_intake import verified_webhook_receipt
+    with verified_webhook_receipt(item.get("first_received_at") or item.get("created_at")):
+        if processor is None:
+            from .easy_mode_webhook import dispatch_event
+            result = await dispatch_event(db, event, raise_on_processing_error=True,
+                                          expected_user_id=pinned_owner)
+        else:
+            result = await processor(db, event)
     if not isinstance(result, dict) or result.get("ok") is not True:
         raise _RetryProcessing("processing_not_confirmed")
     if processor is None and name == "order.status.updated":

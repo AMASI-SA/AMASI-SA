@@ -148,6 +148,83 @@ async def test_healthy_consumption_and_retry_keep_existing_stock_semantics(datab
 
 
 @pytest.mark.asyncio
+@pytest.mark.parametrize("native", [False, True])
+@pytest.mark.parametrize("defer_unavailable", [False, True])
+async def test_incomplete_frozen_recipe_never_uses_legacy_compatibility(database, native, defer_unavailable):
+    db = database
+    await seed(db)
+    patch = {"resource_demands": [{"binding_id": "recipe", "resource_id": "component", "quantity": "3"}],
+             "allocations.0.binding_id": "recipe"}
+    if native:
+        patch["inventory_shortages"] = [{"binding_id": "recipe", "resource_id": "component", "missing_quantity": "1"}]
+    await db.raw[stock.UNITS].update_one({}, {"$set": patch})
+    before = await snapshot(db)
+
+    if defer_unavailable:
+        assert await consume(db, defer_unavailable=True) == {"deferred": True, "reason": "component_inventory_shortage"}
+    else:
+        with pytest.raises(HTTPException) as error:
+            await consume(db)
+        assert error.value.status_code == 409
+        assert error.value.detail["code"] == "component_inventory_shortage"
+
+    assert db.writes == []
+    assert await snapshot(db) == before
+
+
+@pytest.mark.asyncio
+@pytest.mark.parametrize("case, code", [
+    ("empty_demands", "component_recipe_demand_invalid"),
+    ("missing_demands", "component_recipe_demand_invalid"),
+    ("malformed_demands", "component_recipe_demand_invalid"),
+    ("demand_identity_missing", "component_recipe_demand_invalid"),
+    ("allocation_identity_missing", "component_allocation_identity_invalid"),
+    ("shortage_without_demand", "component_recipe_demand_invalid"),
+    ("malformed_shortage_evidence", "component_inventory_shortage_evidence_invalid"),
+])
+@pytest.mark.parametrize("defer_unavailable", [False, True])
+async def test_native_recipe_evidence_cannot_be_misclassified_as_legacy(database, case, code, defer_unavailable):
+    db = database
+    await seed(db)
+    demand = {"binding_id": "recipe", "resource_id": "component", "quantity": "2"}
+    patch = {"inventory_shortages": []}
+    if case == "missing_demands":
+        await db.raw[stock.UNITS].update_one({}, {"$unset": {"resource_demands": ""}})
+    elif case == "malformed_demands":
+        patch["resource_demands"] = {}
+    elif case == "demand_identity_missing":
+        patch["resource_demands"] = [{"resource_id": "component", "quantity": "2"}]
+    elif case == "allocation_identity_missing":
+        patch["resource_demands"] = [demand]
+    elif case == "shortage_without_demand":
+        patch.update(allocations=[], inventory_shortages=[{"binding_id": "recipe", "resource_id": "component", "missing_quantity": "2"}])
+    elif case == "malformed_shortage_evidence":
+        patch.update(resource_demands=[demand], inventory_shortages=None)
+    await db.raw[stock.UNITS].update_one({}, {"$set": patch})
+    before = await snapshot(db)
+
+    with pytest.raises(HTTPException) as error:
+        await consume(db, defer_unavailable=defer_unavailable)
+
+    assert error.value.status_code == 409
+    assert error.value.detail["code"] == code
+    assert db.writes == []
+    assert await snapshot(db) == before
+
+
+@pytest.mark.asyncio
+async def test_native_zero_stock_recipe_does_not_invent_a_physical_demand(database):
+    db = database
+    await seed(db)
+    await db.raw[stock.UNITS].update_one({}, {"$set": {"allocations": [], "inventory_shortages": []}})
+
+    result = await consume(db)
+
+    assert result["units"][0]["state"] == "consumed"
+    assert (await db.raw[stock.LOCATIONS].find_one({}))["occupancy"]["total_quantity"] == 10
+
+
+@pytest.mark.asyncio
 @pytest.mark.parametrize("case, reason", [
     ("missing_plan", "component_reservation_missing"),
     ("cancelled_plan", "component_order_cancelled"),

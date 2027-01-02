@@ -30,6 +30,7 @@ _OWNED = frozenset({
 })
 _STOCK_PDFS = "stock_preparation_documents_v1"
 _PROFILES = {
+    "inventory_exchange_link": frozenset({"mezan_inventory_exchange_links_v1"}),
     "customer_return_restock": frozenset({"warehouse_locations", "warehouse_location_events", "return_cases"}),
     "warehouse_lifecycle": frozenset({"warehouse_locations_cabinets", "warehouse_locations", "warehouse_location_events"}),
     "purchase_receiving": frozenset({"mz2_inventory_purchase_receipts_v1", "warehouse_locations", "mezan_inventory_receipts_v2", "warehouse_location_events", "operational_balance_states_v1"}),
@@ -268,6 +269,49 @@ def _reject(state, code="operational_financial_write_forbidden"):
     raise HTTPException(409, detail={"code": code})
 
 
+def _inventory_exchange_link_document(doc, owner):
+    """One immutable relationship, with no financial/stock mutation capability."""
+    fields = {"_id", "id", "user_id", "schema_version", "case_id", "case_revision",
+        "original_order_id", "original_order_number", "replacement_order_id", "replacement_order_number",
+        "source_revision", "source_updated_at", "lines", "return_case_id", "request_id", "request_hash",
+        "linked_by", "linked_at", "effect"}
+    if (not isinstance(doc, dict) or set(doc) != fields or doc.get("user_id") != owner
+            or doc.get("linked_by") != owner or type(doc.get("schema_version")) is not int
+            or doc["schema_version"] != 1 or doc.get("effect") != "metadata_only"
+            or type(doc.get("source_revision")) is not int or doc["source_revision"] < 1):
+        return False
+    def identifier(value):
+        return isinstance(value, str) and value == value.strip() and 0 < len(value) <= 256 and not re.search(r"[\x00-\x1f\x7f]", value)
+    if (any(not isinstance(doc.get(k), str) or not re.fullmatch(r"[0-9a-f]{64}", doc[k])
+            for k in ("_id", "id", "case_revision", "request_hash")) or doc["_id"] != doc["id"]
+            or not isinstance(doc.get("request_id"), str) or not re.fullmatch(
+                r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}", doc["request_id"])
+            or any(not identifier(doc.get(k)) for k in ("case_id", "original_order_id", "original_order_number",
+                "replacement_order_id", "replacement_order_number"))
+            or doc["original_order_number"] == doc["replacement_order_number"]
+            or doc["return_case_id"] is not None and not identifier(doc["return_case_id"])):
+        return False
+    for key in ("linked_at", "source_updated_at"):
+        if key == "source_updated_at" and doc[key] is None:
+            continue
+        try:
+            stamp = doc[key] if isinstance(doc[key], datetime) else datetime.fromisoformat(doc[key].replace("Z", "+00:00"))
+            if stamp.tzinfo is None or stamp.utcoffset() is None:
+                return False
+        except (AttributeError, TypeError, ValueError):
+            return False
+    if not isinstance(doc["lines"], list) or not 1 <= len(doc["lines"]) <= 100:
+        return False
+    for line in doc["lines"]:
+        if (not isinstance(line, dict) or set(line) != {"original_item_id", "source_line_id", "order_item_id",
+                "quantity", "product_id", "variant_id"}
+                or any(not identifier(line[k]) for k in ("original_item_id", "source_line_id", "order_item_id", "product_id"))
+                or line["variant_id"] is not None and not identifier(line["variant_id"])
+                or type(line["quantity"]) is not int or not 1 <= line["quantity"] <= 100000):
+            return False
+    return True
+
+
 def reject_financial_entry():
     """Financial helpers cannot escalate a restricted transaction capability."""
     state = _ACTIVE.get()
@@ -364,6 +408,11 @@ class _Collection:
             name = self.__collection.name
             if name not in _PROFILES[self.__state["profile"]]:
                 _reject(self.__state)
+            if self.__state["profile"] == "inventory_exchange_link":
+                if (method != "insert_one" or kwargs or len(args) != 1
+                        or not _inventory_exchange_link_document(args[0], self.__owner)):
+                    _reject(self.__state)
+                return await self.__collection.insert_one(args[0], session=self.__session)
             if self.__state["profile"] == "customer_return_restock":
                 from customer_return_restock import authorized
                 expected = "insert_one" if name == "warehouse_location_events" else "update_one"

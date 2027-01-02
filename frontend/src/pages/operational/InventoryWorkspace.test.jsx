@@ -10,6 +10,7 @@ jest.mock('./InventoryAvailability', () => ({context,view}) => <div data-testid=
 jest.mock('../../services/inventoryStocktakes',()=>({loadInventoryStocktakeContext:jest.fn(),loadInventoryStocktakeMovements:jest.fn()}));
 jest.mock('../../components/inventory/suite/InventoryMovementsView',()=>({allowed})=>allowed?<div data-testid="movements"/>:null);
 jest.mock('../inventory/StocktakeWorkbench',()=>({mode})=><div data-testid="count-workbench" data-mode={mode}/>);
+jest.mock('../inventory/InventoryIntegrityView',()=>({allowed})=>allowed?<div data-testid="inventory-integrity"/>:null);
 jest.mock('./StandaloneInventoryEntry', () => () => <div data-testid="opening" />);
 jest.mock('./InventoryPurchases', () => ({mode='purchase'}) => <div data-testid={mode} />);
 let host, root;
@@ -24,7 +25,7 @@ const render = async (route='/inventory-v2') => act(async () => root.render(<Mem
 test('starts with the native daily center projection and preserves inventory readiness controls', async () => {
   await render(); expect(host.querySelector('[data-testid="stock"]').getAttribute('data-view')).toBe('home');
   expect(host.querySelector('[data-testid="purchase"]')).toBeNull();
-  expect(host.textContent).toContain('ربط هذه المرحلة بحجز وصرف طلبات العملاء مؤجل');
+  expect(host.textContent).toContain('المتاح للبيع يراعي الحجز والموقوف من الكمية الفعلية');
   expect(api.context).toHaveBeenCalledTimes(1);
 });
 test('opens the existing purchase and opening screens only on explicit navigation', async () => {
@@ -47,11 +48,19 @@ test('finance embedding keeps one navigation shell and preserves its origin acro
   expect(query.get('from')).toBe('operational-tools'); expect(query.get('tab')).toBe('purchase');
   expect(api.context).toHaveBeenCalledTimes(1);
 });
-test.each(['opening','purchase','purchases','stock','stocktake','adjustments','movements'])('direct tab %s cannot bypass permissions', async tab => {
+test.each(['opening','purchase','purchases','stock','stocktake','adjustments','movements','integrity'])('direct tab %s cannot bypass permissions', async tab => {
   api.context.mockResolvedValue({session_scope:'limited',permissions:{}});
   await render('/inventory-v2?tab='+tab);
-  expect(host.querySelector('[data-testid="stock"], [data-testid="opening"], [data-testid="purchase"], [data-testid="reports"], [data-testid="count-workbench"], [data-testid="movements"]')).toBeNull();
+  expect(host.querySelector('[data-testid="stock"], [data-testid="opening"], [data-testid="purchase"], [data-testid="reports"], [data-testid="count-workbench"], [data-testid="movements"], [data-testid="inventory-integrity"]')).toBeNull();
   expect(host.textContent).toContain('غير متاحة ضمن صلاحيات المخزون');
+});
+
+test('owner opens the read-only integrity tab explicitly',async()=>{
+  await render();
+  expect(host.querySelector('[data-testid="inventory-integrity"]')).toBeNull();
+  await act(async()=>[...host.querySelectorAll('button')].find(button=>button.textContent==='سلامة المخزون').click());
+  expect(host.querySelector('[data-testid="inventory-integrity"]')).not.toBeNull();
+  expect(host.querySelector('[data-testid="stock"]')).toBeNull();
 });
 test('read-only user can review invoices without mounting purchase form', async () => {
   api.context.mockResolvedValue({session_scope:'reader',permissions:{reports:true}});
