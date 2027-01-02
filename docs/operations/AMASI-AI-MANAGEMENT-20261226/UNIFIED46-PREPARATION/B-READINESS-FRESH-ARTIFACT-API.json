@@ -1,0 +1,48 @@
+{
+  "recorded_at": "2027-01-02 01:16:07 UTC",
+  "source": "connected GitHub run artifact collection",
+  "run": 53226096023,
+  "B": "033a544381ef77eabd5723483b5ca86a8b4089a9",
+  "artifacts": [
+    {
+      "id": 18436996263,
+      "name": "release-v5-generated-outputs-host-24.19.0",
+      "digest": "sha256:f036d5f8ebf258673c230b4bd59fbad1fd880ffb212d24afcbb48de0dd2431ec",
+      "size_in_bytes": 4149451,
+      "workflow_run": {
+        "id": 53226096023,
+        "head_sha": "033a544381ef77eabd5723483b5ca86a8b4089a9"
+      }
+    },
+    {
+      "id": 18436064784,
+      "name": "release-v5-clean-clone-evidence-host-24.19.0",
+      "digest": "sha256:c7bb7869140b31440102b701ef6ff7ea58f2a34d8c5185c1b1026f44436f1cda",
+      "size_in_bytes": 66014,
+      "workflow_run": {
+        "id": 53226096023,
+        "head_sha": "033a544381ef77eabd5723483b5ca86a8b4089a9"
+      }
+    },
+    {
+      "id": 18435847767,
+      "name": "release-v5-generated-outputs-host-20.20.2",
+      "digest": "sha256:4c5208a124638a688c0de1a783efe7aef4cb48c9a13a40098575590dd95ba826",
+      "size_in_bytes": 4149234,
+      "workflow_run": {
+        "id": 53226096023,
+        "head_sha": "033a544381ef77eabd5723483b5ca86a8b4089a9"
+      }
+    },
+    {
+      "id": 18435663004,
+      "name": "release-v5-clean-clone-evidence-host-20.20.2",
+      "digest": "sha256:404bbb8be41a53465cee3768a1fffdef01b5da0dea00f06dc13d03d1cf67d7e5",
+      "size_in_bytes": 66010,
+      "workflow_run": {
+        "id": 53226096023,
+        "head_sha": "033a544381ef77eabd5723483b5ca86a8b4089a9"
+      }
+    }
+  ]
+}
