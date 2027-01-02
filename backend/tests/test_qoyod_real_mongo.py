@@ -48,6 +48,45 @@ async def real_db():
     client.close()
 
 
+@pytest.mark.asyncio
+async def test_full_invoice_sync_identity_lookup_does_not_scan_archive(real_db):
+    """Reproduce the missing index, then exercise normal startup repair."""
+    db, _ = real_db
+    assert db.name.startswith('qoyod_test_')
+    await db.qoyod_invoices.insert_many([
+        {'user_id': 'main', 'qoyod_invoice_id': str(i),
+         'salla_order_id': f'qoyod-sync:{i}'}
+        for i in range(1, 16001)
+    ])
+    # A provider identity may have historical duplicates. The lookup index
+    # must not impose a new uniqueness constraint or remove either record.
+    await db.qoyod_invoices.insert_one({
+        'user_id': 'main', 'qoyod_invoice_id': '15999',
+        'salla_order_id': 'historical-duplicate',
+    })
+    name = 'qoyod_invoice_provider_id_lookup'
+    if name in await db.qoyod_invoices.index_information():
+        await db.qoyod_invoices.drop_index(name)
+    query = {'user_id': 'main', 'qoyod_invoice_id': '15999'}
+
+    async def explain():
+        plan = await db.command('explain', {
+            'find': 'qoyod_invoices', 'filter': query,
+        }, verbosity='executionStats')
+        return plan['executionStats']
+
+    baseline = await explain()
+    assert baseline['nReturned'] == 2
+    assert baseline['totalDocsExamined'] >= 16000
+    await ensure_qoyod_indexes(db)
+    await ensure_qoyod_indexes(db)
+    repaired = await explain()
+    assert repaired['nReturned'] == 2
+    assert repaired['totalDocsExamined'] <= 2
+    assert repaired['totalKeysExamined'] <= 2
+    assert await db.qoyod_invoices.count_documents(query) == 2
+
+
 def spawn(db, children, action, label):
     path = Path(__file__).with_name('qoyod_mongo_process_worker.py')
     child = subprocess.Popen([sys.executable, str(path), db.name, action, label],

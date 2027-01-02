@@ -518,6 +518,14 @@ async def ensure_qoyod_indexes(db) -> None:
     )
 
     # --- qoyod_invoices ---
+    # Every mirror upsert uses this exact tenant/provider identity. Without
+    # its own index, a full refresh scans the tenant archive for every invoice.
+    # Keep this non-unique: historical duplicate rows remain reviewable.
+    await db.qoyod_invoices.create_index(
+        [("user_id", pymongo.ASCENDING),
+         ("qoyod_invoice_id", pymongo.ASCENDING)],
+        name="qoyod_invoice_provider_id_lookup",
+    )
     for field, name in (
         ('reference', 'qoyod_invoice_reference'),
         ('qoyod_official_reference', 'qoyod_invoice_official_reference'),
