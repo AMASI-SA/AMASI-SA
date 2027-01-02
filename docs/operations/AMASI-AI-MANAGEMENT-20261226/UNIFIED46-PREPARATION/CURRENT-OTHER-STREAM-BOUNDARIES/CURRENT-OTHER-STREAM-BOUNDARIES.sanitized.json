@@ -1,0 +1,460 @@
+{
+  "verdict": "Current remote origins and static file/data boundaries established; no integration execution or regression verdict",
+  "checked_at_UTC": {
+    "current_time": "2027-01-02 00:41:41 UTC"
+  },
+  "production_source_of_truth_at_snapshot": "891e2c579bbd1742b97c791d422524b0824c9ffa",
+  "checks": {
+    "fresh_remote_PR_heads_stable_during_review": true,
+    "fresh_production_base891e": true,
+    "unified_source_tree_and46_cached_API_agree": true,
+    "inventory_source64_B65_current_A_B_match": true,
+    "hover_source11_B12_actual_API_compares": true,
+    "all_source_path_intersections_empty": true,
+    "all_future_B_intersections_only_intent": true,
+    "Root9_shared_files_not_touched_by_other_source_deltas": true,
+    "shared_cost_authority_and_bundle_reader_bytes_unchanged": true,
+    "remote_hover_bodies_blob_hashes_match": true,
+    "hover_shared_profit_and_scope_same_as891e": true
+  },
+  "current_heads": {
+    "unified": {
+      "PR": 2725,
+      "url": "https://github.com/AMASI-SA/AMASI-SA/pull/2725",
+      "source": "64f6fb2d5497dc67c2256563dca6d1cabff2aa2d",
+      "source_tree": "3df945454fddd81da7d33132c712ea888a453cb2",
+      "source_paths": 46,
+      "B_at_final_snapshot": null,
+      "future_B_paths": 47
+    },
+    "inventory": {
+      "PR": 2721,
+      "url": "https://github.com/AMASI-SA/AMASI-SA/pull/2721",
+      "source": "e2f3a4327c7e1b946d2ba62e860f427bb6fd03b0",
+      "source_tree": "cd4143025337f2d030f87d893b5062aedb9a9070",
+      "B": "b6f5f03d291e5945dddb14af48368bc269448a41",
+      "B_tree": "04bf9325e5c17bb4d7dbc5233b3c09e9d19dc650",
+      "source_paths": 64,
+      "B_paths": 65,
+      "intent": {
+        "ref": "b6f5f03d291e5945dddb14af48368bc269448a41",
+        "blob": "3cb1b34340f6ff1173a907822ffb0508fc8c4672",
+        "source": "e2f3a4327c7e1b946d2ba62e860f427bb6fd03b0",
+        "base": "891e2c579bbd1742b97c791d422524b0824c9ffa",
+        "branch": "hotfix/prod-snap-meta-final",
+        "protocol": 5,
+        "schema": 2,
+        "RG": "rg5-e2d8a9cf866b05ec4bee54b1edffdc102eaf7a66b660c5a94e6f5913e5a4c16b",
+        "url": "https://github.com/AMASI-SA/AMASI-SA/blob/b6f5f03d291e5945dddb14af48368bc269448a41/release/release-intent-v5.json"
+      }
+    },
+    "hover": {
+      "PR": 2723,
+      "url": "https://github.com/AMASI-SA/AMASI-SA/pull/2723",
+      "source": "169a1ad24c903ddd7d74f7fa8de3339b83127b1c",
+      "source_tree": "a01e69bcead298b6132f16d8e98d14f235767800",
+      "B": "e768a242eef5f37da224ebbec694794b964736c2",
+      "B_tree": "2c65d1d6e69d86b8a97c6e679c24d7871b8e555c",
+      "source_paths": 11,
+      "B_paths": 12,
+      "intent": {
+        "ref": "e768a242eef5f37da224ebbec694794b964736c2",
+        "blob": "267f8e17c01a353448786e0c02f82f02a14cc83a",
+        "source": "169a1ad24c903ddd7d74f7fa8de3339b83127b1c",
+        "base": "891e2c579bbd1742b97c791d422524b0824c9ffa",
+        "branch": "hotfix/prod-snap-meta-final",
+        "protocol": 5,
+        "schema": 2,
+        "RG": "rg5-5f0234c4361bfe67adebe4676131f1805df1f24d376d88a5aa69385de422e9df",
+        "url": "https://github.com/AMASI-SA/AMASI-SA/blob/e768a242eef5f37da224ebbec694794b964736c2/release/release-intent-v5.json"
+      }
+    },
+    "superseded_hover": {
+      "PR": 2722,
+      "url": "https://github.com/AMASI-SA/AMASI-SA/pull/2722",
+      "state": "closed",
+      "merged": false,
+      "head_sha": "345e5c046ab14c209d328a08acdc8589f8b50b9d",
+      "use_for_latest_boundary": false
+    }
+  },
+  "file_boundaries": {
+    "unified_source46": [
+      ".github/workflows/ads-auto-sync-5min-v2.yml",
+      ".github/workflows/amasi-ai-management.yml",
+      ".github/workflows/google-ads-full-management.yml",
+      ".github/workflows/snapchat-settings-management-v2.yml",
+      "backend/integrations_control_center/ads_auto_sync_scheduler.py",
+      "backend/integrations_control_center/google_ads_ai.py",
+      "backend/integrations_control_center/google_ads_campaign_builder.py",
+      "backend/integrations_control_center/google_ads_management.py",
+      "backend/integrations_control_center/google_ads_routes.py",
+      "backend/integrations_control_center/google_ads_workspace.py",
+      "backend/integrations_control_center/snapchat_decision_outcomes.py",
+      "backend/mezan_ai_team_runtime.py",
+      "backend/mezan_mcp/ads_decision_marketing.py",
+      "backend/mezan_mcp/ads_decision_profit.py",
+      "backend/mezan_mcp/ads_decision_sources.py",
+      "backend/mezan_mcp/products_write.py",
+      "backend/mezan_mcp/snapchat_reporting.py",
+      "backend/operational_order_charge_export.py",
+      "backend/tests/r246_meta_expected_identities.json",
+      "backend/tests/test_amasi_ai_scope_profile.py",
+      "backend/tests/test_google_ads_ai.py",
+      "backend/tests/test_google_ads_campaign_builder.py",
+      "backend/tests/test_google_ads_management.py",
+      "backend/tests/test_google_ads_workspace.py",
+      "backend/tests/test_meta_dashboard_hourly_canonical_sync.py",
+      "backend/tests/test_mezan_budget_catalogue_capacity.py",
+      "backend/tests/test_mezan_mcp_ads_decision_marketing.py",
+      "backend/tests/test_mezan_mcp_ads_identity_integrity.py",
+      "backend/tests/test_mezan_mcp_ads_order_identity_batches.py",
+      "backend/tests/test_mezan_mcp_ads_shared_precision.py",
+      "backend/tests/test_mezan_mcp_ai_team.py",
+      "backend/tests/test_mezan_mcp_legacy_cost_breakdown.py",
+      "backend/tests/test_mezan_mcp_products_price_matrix.py",
+      "backend/tests/test_mezan_mcp_products_write.py",
+      "backend/tests/test_mezan_mcp_profit_accuracy.py",
+      "backend/tests/test_mezan_mcp_profit_guard_combination.py",
+      "backend/tests/test_mezan_mcp_profit_status_conflicts.py",
+      "backend/tests/test_mezan_mcp_refund_execution_counts.py",
+      "backend/tests/test_mezan_mcp_snapchat_reporting_scope.py",
+      "backend/tests/test_operational_order_charge_payload_encoding.py",
+      "backend/tests/test_snapchat_decision_outcomes_v1.py",
+      "frontend/src/components/marketing/GoogleAdsWorkspace.jsx",
+      "frontend/src/components/marketing/GoogleAdsWorkspace.test.jsx",
+      "frontend/src/components/marketing/GoogleCampaignComposer.jsx",
+      "frontend/src/components/marketing/GoogleCampaignComposer.test.jsx",
+      "scripts/amasi_ai_scope_profile.py"
+    ],
+    "inventory_source64": [
+      ".github/workflows/inventory-integrity-2703.yml",
+      "backend/background_worker_runner.py",
+      "backend/customer_return_restock.py",
+      "backend/erp_order_source/inventory_routes.py",
+      "backend/erp_order_source/inventory_service.py",
+      "backend/erp_order_source/inventory_wire.py",
+      "backend/fulfillment_v2_routes.py",
+      "backend/inventory_component_intake.py",
+      "backend/inventory_exchange_link.py",
+      "backend/inventory_exchange_link_routes.py",
+      "backend/inventory_integrity_read.py",
+      "backend/inventory_integrity_routes.py",
+      "backend/inventory_order_intake.py",
+      "backend/inventory_order_reconciliation.py",
+      "backend/inventory_pilot_handoff.py",
+      "backend/inventory_reservation_lifecycle.py",
+      "backend/inventory_salla_observer.py",
+      "backend/inventory_stocktake_service.py",
+      "backend/inventory_worker_runtime.py",
+      "backend/operational_atomic.py",
+      "backend/operational_salla_release.py",
+      "backend/salla_integration/webhook_inbox.py",
+      "backend/salla_integration/webhook_order_sync.py",
+      "backend/server.py",
+      "backend/stock_component_consumption_service.py",
+      "backend/tests/requirements-inventory-integrity.txt",
+      "backend/tests/test_erp_inventory_source_service.py",
+      "backend/tests/test_erp_inventory_source_wire.py",
+      "backend/tests/test_g47_component_lifecycle_integration.py",
+      "backend/tests/test_inventory_component_intake.py",
+      "backend/tests/test_inventory_exchange_link.py",
+      "backend/tests/test_inventory_intake_pipeline.py",
+      "backend/tests/test_inventory_integrity_mongo.py",
+      "backend/tests/test_inventory_integrity_read.py",
+      "backend/tests/test_inventory_option_cost_bridge.py",
+      "backend/tests/test_inventory_order_intake.py",
+      "backend/tests/test_inventory_order_reconciliation.py",
+      "backend/tests/test_inventory_pending_review_transition.py",
+      "backend/tests/test_inventory_pilot_lifecycle_compatibility.py",
+      "backend/tests/test_inventory_reservation_lifecycle.py",
+      "backend/tests/test_inventory_salla_observer.py",
+      "backend/tests/test_inventory_status_source_shapes.py",
+      "backend/tests/test_inventory_worker_runtime.py",
+      "backend/tests/test_stock_component_consumption.py",
+      "backend/tests/test_supplier_component_consumption_deferral.py",
+      "docs/operations/INVENTORY-2703/ACCEPTANCE-MATRIX.md",
+      "docs/operations/INVENTORY-2703/ACTIVATION-AND-CORRECTION-PLAN.md",
+      "docs/operations/INVENTORY-2703/ACTIVE-COMMITMENT-AUDIT-20270101.md",
+      "docs/operations/INVENTORY-2703/ERP-SOURCE-CONTRACT.md",
+      "docs/operations/INVENTORY-2703/README.md",
+      "docs/operations/INVENTORY-2703/REQUALIFICATION-891e-20270101.md",
+      "docs/operations/INVENTORY-2703/STATUS.json",
+      "docs/operations/INVENTORY-2703/VERIFICATION.md",
+      "frontend/src/pages/InventoryWorkspace.jsx",
+      "frontend/src/pages/inventory/ExchangeInventoryBinding.jsx",
+      "frontend/src/pages/inventory/ExchangeInventoryBinding.test.jsx",
+      "frontend/src/pages/inventory/InventoryIntegrityView.jsx",
+      "frontend/src/pages/inventory/InventoryIntegrityView.test.jsx",
+      "frontend/src/pages/operational/CustomerExchanges.jsx",
+      "frontend/src/pages/operational/CustomerExchanges.test.jsx",
+      "frontend/src/pages/operational/InventoryWorkspace.test.jsx",
+      "frontend/src/services/exchangeInventory.js",
+      "frontend/src/services/exchangeInventory.test.js",
+      "frontend/src/services/inventoryIntegrity.js"
+    ],
+    "hover_source11": [
+      "backend/order_engine/campaign_hover.py",
+      "backend/order_engine/campaign_hover_ads.py",
+      "backend/order_engine/campaign_hover_native_sources.py",
+      "backend/tests/test_campaign_hover_daily.py",
+      "backend/tests/test_campaign_hover_native_sources.py",
+      "frontend/src/components/CampaignHoverBadge.jsx",
+      "frontend/src/components/CampaignHoverNativeSources.test.jsx",
+      "frontend/src/lib/nativeHierarchy.js",
+      "frontend/src/pages/AdvancedDashboard.jsx",
+      "frontend/src/pages/OrderDetailsV2.jsx",
+      "frontend/src/pages/OrdersV2.jsx"
+    ],
+    "source_intersections": {
+      "unified_inventory": [],
+      "unified_hover": [],
+      "inventory_hover": []
+    },
+    "future_B_intersections": {
+      "unified_inventory": [
+        "release/release-intent-v5.json"
+      ],
+      "unified_hover": [
+        "release/release-intent-v5.json"
+      ],
+      "inventory_hover": [
+        "release/release-intent-v5.json"
+      ]
+    },
+    "Root_owned_shared9": [
+      ".github/workflows/amasi-ai-management.yml",
+      ".github/workflows/snapchat-settings-management-v2.yml",
+      "backend/mezan_mcp/ads_decision_marketing.py",
+      "backend/mezan_mcp/ads_decision_sources.py",
+      "backend/tests/test_amasi_ai_scope_profile.py",
+      "backend/tests/test_mezan_mcp_ads_identity_integrity.py",
+      "backend/tests/test_mezan_mcp_ads_order_identity_batches.py",
+      "backend/tests/test_mezan_mcp_ads_shared_precision.py",
+      "scripts/amasi_ai_scope_profile.py"
+    ],
+    "other_source_intersection_with_Root9": []
+  },
+  "ownership_contract": [
+    "Root alone owns unified coordination, the46 source scope and shared financial/CI files. This report proposes no change to those paths.",
+    "Inventory owns its physical reservation/consumption/lifecycle/server/wire changes; it must not independently edit unified MCP profit/status/scope controls.",
+    "Hover owns its readonly campaign/ad cohort and UI/native hierarchy changes; it must not import estimated hover numbers as MCP confirmed profit or allocate campaign spend without evidence.",
+    "order_cost_authority and bundle_reporting_cost are unchanged common code; reporting_cost_snapshots/frozen component plans are shared persisted-data contracts despite disjoint source files."
+  ],
+  "semantic_observations": [
+    {
+      "id": "S01",
+      "classification": "STATIC_INTERFACE_COMPATIBILITY; NOT_EXECUTED",
+      "topic": "Frozen reporting cost, reservations and statuses",
+      "observation": "All three use the existing order_cost_authority path. Inventory writes/carries reporting_cost_snapshots and frozen bundle definitions; immutable first proof and legacy capture gates remain in the reviewed writer body. The shared cost authority and bundle-cost modules are byte-identical in inventory and unified source. Its actual-cost branch still requires complete consumed units; reservation alone is not actual-cost evidence.",
+      "evidence": [
+        {
+          "ref": "e2f3a4327c7e1b946d2ba62e860f427bb6fd03b0",
+          "path": "backend/fulfillment_v2_routes.py",
+          "line": 1907,
+          "url": "https://github.com/AMASI-SA/AMASI-SA/blob/e2f3a4327c7e1b946d2ba62e860f427bb6fd03b0/backend/fulfillment_v2_routes.py#L1907"
+        },
+        {
+          "ref": "e2f3a4327c7e1b946d2ba62e860f427bb6fd03b0",
+          "path": "backend/inventory_component_intake.py",
+          "line": 79,
+          "url": "https://github.com/AMASI-SA/AMASI-SA/blob/e2f3a4327c7e1b946d2ba62e860f427bb6fd03b0/backend/inventory_component_intake.py#L79"
+        },
+        {
+          "ref": "64f6fb2d5497dc67c2256563dca6d1cabff2aa2d",
+          "path": "backend/order_cost_authority.py",
+          "line": 863,
+          "url": "https://github.com/AMASI-SA/AMASI-SA/blob/64f6fb2d5497dc67c2256563dca6d1cabff2aa2d/backend/order_cost_authority.py#L863"
+        },
+        {
+          "ref": "64f6fb2d5497dc67c2256563dca6d1cabff2aa2d",
+          "path": "backend/order_cost_authority.py",
+          "line": 534,
+          "url": "https://github.com/AMASI-SA/AMASI-SA/blob/64f6fb2d5497dc67c2256563dca6d1cabff2aa2d/backend/order_cost_authority.py#L534"
+        },
+        {
+          "ref": "e2f3a4327c7e1b946d2ba62e860f427bb6fd03b0",
+          "path": "backend/tests/test_inventory_option_cost_bridge.py",
+          "line": 228,
+          "url": "https://github.com/AMASI-SA/AMASI-SA/blob/e2f3a4327c7e1b946d2ba62e860f427bb6fd03b0/backend/tests/test_inventory_option_cost_bridge.py#L228"
+        }
+      ],
+      "limit": "Existing written tests were read only. No reservation replay, DB snapshot migration, physical execution, source freshness, or end-to-end profitability result was tested in this review.",
+      "future_owner_decision": "On any later integration, preserve first-proof identity/quantity/options/history markers and expected-versus-actual cost stage; reservation state must not promote financial order confirmation."
+    },
+    {
+      "id": "S02",
+      "classification": "STATIC_METRIC_BOUNDARY; NO_PROVEN_REGRESSION",
+      "topic": "Hover estimation versus MCP confirmed profitability",
+      "observation": "Hover pricing explicitly requests current_profitability_estimate=True and can use current catalog estimates under the common authority. Unified MCP requests False and requires historical/native proof. Hover is an estimation surface with its own coverage flags; a finite estimated hover amount is not the same metric as MCP confirmed/strict profit.",
+      "evidence": [
+        {
+          "ref": "169a1ad24c903ddd7d74f7fa8de3339b83127b1c",
+          "path": "backend/order_engine/campaign_hover_profit.py",
+          "line": 177,
+          "url": "https://github.com/AMASI-SA/AMASI-SA/blob/169a1ad24c903ddd7d74f7fa8de3339b83127b1c/backend/order_engine/campaign_hover_profit.py#L177"
+        },
+        {
+          "ref": "64f6fb2d5497dc67c2256563dca6d1cabff2aa2d",
+          "path": "backend/mezan_mcp/ads_decision_sources.py",
+          "line": 420,
+          "url": "https://github.com/AMASI-SA/AMASI-SA/blob/64f6fb2d5497dc67c2256563dca6d1cabff2aa2d/backend/mezan_mcp/ads_decision_sources.py#L420"
+        },
+        {
+          "ref": "64f6fb2d5497dc67c2256563dca6d1cabff2aa2d",
+          "path": "backend/order_cost_authority.py",
+          "line": 1083,
+          "url": "https://github.com/AMASI-SA/AMASI-SA/blob/64f6fb2d5497dc67c2256563dca6d1cabff2aa2d/backend/order_cost_authority.py#L1083"
+        }
+      ],
+      "limit": "The hover profit helper is byte-identical to891e; this is not a newly demonstrated regression from2723 or the unified source. No numeric order or UI session was run."
+    },
+    {
+      "id": "S03",
+      "classification": "STATIC_CONSISTENCY_QUESTION; NOT_AN_EXECUTED_FAILURE",
+      "topic": "pending_refund_amount and order/status cohort",
+      "observation": "Unified projects pending_refund_amount and disables confirmation for pending refunds; it also applies source-status conflict handling and financial_cohort_eligibility. Hover COST_ORDER_PROJECTION lacks pending_refund_amount and its adjustment guard covers cancelled/refunded/actual refund fields. Hover commerce uses account-day attribution/date membership and textual cancel/refund exclusion. Thus an otherwise covered pending-refund/review order could be treated differently by the two metrics.",
+      "evidence": [
+        {
+          "ref": "64f6fb2d5497dc67c2256563dca6d1cabff2aa2d",
+          "path": "backend/mezan_mcp/ads_decision_sources.py",
+          "line": 203,
+          "url": "https://github.com/AMASI-SA/AMASI-SA/blob/64f6fb2d5497dc67c2256563dca6d1cabff2aa2d/backend/mezan_mcp/ads_decision_sources.py#L203"
+        },
+        {
+          "ref": "64f6fb2d5497dc67c2256563dca6d1cabff2aa2d",
+          "path": "backend/mezan_mcp/ads_decision_profit.py",
+          "line": 234,
+          "url": "https://github.com/AMASI-SA/AMASI-SA/blob/64f6fb2d5497dc67c2256563dca6d1cabff2aa2d/backend/mezan_mcp/ads_decision_profit.py#L234"
+        },
+        {
+          "ref": "64f6fb2d5497dc67c2256563dca6d1cabff2aa2d",
+          "path": "backend/mezan_mcp/ads_decision_sources.py",
+          "line": 430,
+          "url": "https://github.com/AMASI-SA/AMASI-SA/blob/64f6fb2d5497dc67c2256563dca6d1cabff2aa2d/backend/mezan_mcp/ads_decision_sources.py#L430"
+        },
+        {
+          "ref": "169a1ad24c903ddd7d74f7fa8de3339b83127b1c",
+          "path": "backend/order_engine/campaign_hover_profit.py",
+          "line": 17,
+          "url": "https://github.com/AMASI-SA/AMASI-SA/blob/169a1ad24c903ddd7d74f7fa8de3339b83127b1c/backend/order_engine/campaign_hover_profit.py#L17"
+        },
+        {
+          "ref": "169a1ad24c903ddd7d74f7fa8de3339b83127b1c",
+          "path": "backend/order_engine/campaign_hover_profit.py",
+          "line": 222,
+          "url": "https://github.com/AMASI-SA/AMASI-SA/blob/169a1ad24c903ddd7d74f7fa8de3339b83127b1c/backend/order_engine/campaign_hover_profit.py#L222"
+        },
+        {
+          "ref": "169a1ad24c903ddd7d74f7fa8de3339b83127b1c",
+          "path": "backend/order_engine/campaign_hover.py",
+          "line": 357,
+          "url": "https://github.com/AMASI-SA/AMASI-SA/blob/169a1ad24c903ddd7d74f7fa8de3339b83127b1c/backend/order_engine/campaign_hover.py#L357"
+        }
+      ],
+      "introduced_by_current_hover_proven": false,
+      "numeric_effect_proven": false,
+      "future_owner_decision": "If a future merge is intended to make hover and MCP share confirmed financial meaning, ask the hover/financial owners to settle the metric contract and later verify representative pending-refund/review/frozen-reservation cases. No fix or new fixture was written here."
+    },
+    {
+      "id": "S04",
+      "classification": "STATIC_AD_COHORT_CONTRACT; NOT_EXECUTED",
+      "topic": "Nested ad cohort and spend",
+      "observation": "Ad children are subsets of each campaign cohort, matched by one verified ad ID or one unambiguous exact content label in the native scoped catalog. Unassigned orders stay on campaign_only_orders. Ad spend is read as ad facts and remains unknown when not uniquely evidenced; campaign spend is not divided among ads. Current-day cohort and the selected executive operating-ratio period are separately labeled.",
+      "evidence": [
+        {
+          "ref": "169a1ad24c903ddd7d74f7fa8de3339b83127b1c",
+          "path": "backend/order_engine/campaign_hover_ads.py",
+          "line": 81,
+          "url": "https://github.com/AMASI-SA/AMASI-SA/blob/169a1ad24c903ddd7d74f7fa8de3339b83127b1c/backend/order_engine/campaign_hover_ads.py#L81"
+        },
+        {
+          "ref": "169a1ad24c903ddd7d74f7fa8de3339b83127b1c",
+          "path": "backend/order_engine/campaign_hover_ads.py",
+          "line": 117,
+          "url": "https://github.com/AMASI-SA/AMASI-SA/blob/169a1ad24c903ddd7d74f7fa8de3339b83127b1c/backend/order_engine/campaign_hover_ads.py#L117"
+        },
+        {
+          "ref": "169a1ad24c903ddd7d74f7fa8de3339b83127b1c",
+          "path": "backend/order_engine/campaign_hover_ads.py",
+          "line": 120,
+          "url": "https://github.com/AMASI-SA/AMASI-SA/blob/169a1ad24c903ddd7d74f7fa8de3339b83127b1c/backend/order_engine/campaign_hover_ads.py#L120"
+        },
+        {
+          "ref": "169a1ad24c903ddd7d74f7fa8de3339b83127b1c",
+          "path": "backend/order_engine/campaign_hover.py",
+          "line": 458,
+          "url": "https://github.com/AMASI-SA/AMASI-SA/blob/169a1ad24c903ddd7d74f7fa8de3339b83127b1c/backend/order_engine/campaign_hover.py#L458"
+        }
+      ],
+      "limit": "No attribution cardinality, live provider spend, completeness or actual ad/order membership was measured."
+    },
+    {
+      "id": "S05",
+      "classification": "STATIC_UI_LABEL_AND_FORMAT_OBSERVATION",
+      "topic": "What the user would see in the hover body",
+      "observation": "The ad child shows ad.net_profit_sar only when net_profit_available, always appends the Arabic estimated label, otherwise shows incomplete. Finite money is formatted to2 decimal places plus SAR. The campaign row instead shows insufficient cost/incomplete or report.net_profit_sar; its estimated suffix depends on provisional/spend coverage flags. No numeric customer amount is observed here.",
+      "ad_child_label": "صافي ربح الإعلان · تقديري",
+      "campaign_row_label": "صافي الأرباح",
+      "format": "toLocaleString en-US minimumFractionDigits=2 maximumFractionDigits=2 + ر.س",
+      "missing_labels": [
+        "غير مكتمل",
+        "ناقص التكلفة"
+      ],
+      "evidence": [
+        {
+          "ref": "169a1ad24c903ddd7d74f7fa8de3339b83127b1c",
+          "path": "frontend/src/components/CampaignHoverBadge.jsx",
+          "line": 6,
+          "url": "https://github.com/AMASI-SA/AMASI-SA/blob/169a1ad24c903ddd7d74f7fa8de3339b83127b1c/frontend/src/components/CampaignHoverBadge.jsx#L6"
+        },
+        {
+          "ref": "169a1ad24c903ddd7d74f7fa8de3339b83127b1c",
+          "path": "frontend/src/components/CampaignHoverBadge.jsx",
+          "line": 88,
+          "url": "https://github.com/AMASI-SA/AMASI-SA/blob/169a1ad24c903ddd7d74f7fa8de3339b83127b1c/frontend/src/components/CampaignHoverBadge.jsx#L88"
+        },
+        {
+          "ref": "169a1ad24c903ddd7d74f7fa8de3339b83127b1c",
+          "path": "frontend/src/components/CampaignHoverBadge.jsx",
+          "line": 177,
+          "url": "https://github.com/AMASI-SA/AMASI-SA/blob/169a1ad24c903ddd7d74f7fa8de3339b83127b1c/frontend/src/components/CampaignHoverBadge.jsx#L177"
+        }
+      ],
+      "limit": "Estimated ad labeling is confirmed from source text; it does not demonstrate a rendered screen or justify describing estimation/confirmed differences as a proven financial regression."
+    }
+  ],
+  "intent_handoff_contract": {
+    "current_other_B_intent_blob_ids": [
+      "3cb1b34340f6ff1173a907822ffb0508fc8c4672",
+      "267f8e17c01a353448786e0c02f82f02a14cc83a"
+    ],
+    "intent_same_path_different_source_bound_bodies": true,
+    "implication": "Source file disjointness permits static preimage planning only. Each frozen B is bound to its own A/J/manifests/RG; no ours/theirs intent resolution can retain both identities. If another stream changes production first, requalify unified source on the real new base, preserve their source, run fresh required checks/build, and freeze a new B.",
+    "no_cross_stream_merge_in_current_batch": true,
+    "no_B_adoption_or_publish_authority_from_PR_descriptions": true
+  },
+  "proven_regressions": [],
+  "executed_tests": [],
+  "later_review_topics_only": [
+    "Native pending/refund/status agreement only if owners require shared confirmed metric semantics.",
+    "First frozen cost proof versus new reservation/partial consumption/cancellation/returns after actual integration.",
+    "Ad matching scope, unknown spend, parent-versus-child non-additive display and executive operating-ratio scope."
+  ],
+  "source_material": {
+    "cached_body_manifest": "CACHED-SOURCE-READBACKS.json",
+    "remote_primary_snapshot": "REMOTE-READ-SNAPSHOT.sanitized.json",
+    "final_remote_heads": "FINAL-REMOTE-HEADS.sanitized.json",
+    "remote_hover_UI_shared_bodies": "UI-SHARED-READBACK.sanitized.json",
+    "shared_authority_same_bytes": true,
+    "shared_bundle_same_bytes": true,
+    "hover_profit_same_blob_as891e": "e58d0eed610471f328f75eef99203f857513001d",
+    "hover_scope_same_blob_as891e": "721202c17cc5bcb32012a355faa81ab9207bade8"
+  },
+  "sanitization": "Report excludes user emails, credentials, customer/order values and approval/deployment claims copied from PR descriptions. All financial observations are source-level conditions or labels only.",
+  "limits": [
+    "Read-only GitHub GET/plugin and cached Git/text/AST only. No source/ref/index/remote writes, CI query/dispatch, tests/helper/loader, App/guard, live finance/ad/provider actions or other conversation contact.",
+    "No claim that latest PR body approval/guard/window statements were independently observed. Current metadata/code/intent bodies were read directly; no release/CI/native acceptance is granted.",
+    "No fixes or new fixtures were created. Root is not merging inventory or hover heads into the current unified batch; this evidence can be linked to their owners only when Root makes a later integration decision."
+  ]
+}
