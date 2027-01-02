@@ -1,0 +1,126 @@
+{
+  "status": "PRIVATE_PROPOSAL_DATA_UNAPPLIED_UNEXECUTED",
+  "Full_source_A": "40667e2800c52d010418e4563a325a6384de312c",
+  "CPU_source_A": "ac8e336641e598210a5960b531d923c3940bb276",
+  "base_J": "891e2c579bbd1742b97c791d422524b0824c9ffa",
+  "new_exact_head": "codex/amasi-unified-finance-20270102-m891e",
+  "family_profile_name_kept": "amasi-profit-campaign-integration-20261231",
+  "source_paths": 46,
+  "future_B_paths": 47,
+  "two_paths_only": [
+    {
+      "path": "scripts/amasi_ai_scope_profile.py",
+      "preimage_sha256": "9e423ca4df2673eaffe00b3ef9f7d1b6dc717e4559b7fea7ca8651a02fbd8e46",
+      "data_file": "scope-script.py.txt",
+      "proposal_sha256": "c184c60ca36f0c3e10e6cadfc9ab0aed9099d461ce82647271005ec3d928109b"
+    },
+    {
+      "path": "backend/tests/test_amasi_ai_scope_profile.py",
+      "preimage_sha256": "696ab51d3e49b33388b08e6c4ef6b3c397b76bb38fc8db36db5a9c4e9e5069e4",
+      "data_file": "scope-tests.py.txt",
+      "proposal_sha256": "e4ba3bb2869e4456823eb538860d7b2cffd3fbcd411c1b0424a93defde9620a3"
+    }
+  ],
+  "files": [
+    {
+      "name": "BASELINE-PREFLIGHT.json",
+      "bytes": 6883,
+      "sha256": "f1e54777e974349d52b6233594e510d4ac0c6e6cbd8631c59d5f29e1fc20d19e"
+    },
+    {
+      "name": "MERGE-INSTRUCTIONS.md",
+      "bytes": 2191,
+      "sha256": "250bf8bb9387d81a598175360963e3ac32eac146499a67b173e3cb9db41d4924"
+    },
+    {
+      "name": "README.md",
+      "bytes": 3196,
+      "sha256": "9edd38ec5c09cade7c09145092f900874061261882e365f4efd1400c9c42957a"
+    },
+    {
+      "name": "scope-script.py.txt",
+      "bytes": 32460,
+      "sha256": "c184c60ca36f0c3e10e6cadfc9ab0aed9099d461ce82647271005ec3d928109b"
+    },
+    {
+      "name": "scope-tests.py.txt",
+      "bytes": 61229,
+      "sha256": "e4ba3bb2869e4456823eb538860d7b2cffd3fbcd411c1b0424a93defde9620a3"
+    },
+    {
+      "name": "SCOPE46-B47-PROPOSAL.patch",
+      "bytes": 12502,
+      "sha256": "a841834a7445678a442ecbd5c11e17433cfe9ef5dd885934ec9363374698ce58"
+    },
+    {
+      "name": "STATIC-READBACK.json",
+      "bytes": 2772,
+      "sha256": "05ced1c9b17af19fd295d4256f87484c9fce0dbae916e688382bb3312c154711"
+    }
+  ],
+  "static_only": {
+    "status": "INERT_PROPOSAL_ONLY_NOT_APPLIED_NOT_EXECUTED",
+    "checks": {
+      "exact_two_new_literal_grants": true,
+      "independent_test_tuple_exact46_unique": true,
+      "family_profile_name_unchanged": true,
+      "exact_head_only_metadata_change": true,
+      "test_env_matches_exact_unified_metadata": true,
+      "legacy_purchase_ads_limits_and_grants_AST_unchanged": true,
+      "all_operational_functions_unchanged_after_count_labels_only": true,
+      "legacy_test_text_before_integration_unchanged": true,
+      "all_three_old_heads_denied_once_each_in_all_three_boundaries": true,
+      "new_extra_and_truncated_denials_present": true,
+      "only_new_authorized_runtime_left_denial_list_with_two_adjacent_denials": true,
+      "old_export_test_and_financial_safety_denials_remain": true,
+      "bogus_proof_flags_test_bodies_kept": true,
+      "actual47_expected_in_existing_real_Git_CLI_and_shell_tests": true,
+      "no_guard_fcntl_or_new_imports": true,
+      "proposal_LF_only": true
+    },
+    "retired_head_denial_counts": {
+      "test_profit_campaign_profile_rejects_wrong_branch_base_repository_or_event": {
+        "codex/amasi-profit-campaign-integration-20270102-m891e": 1,
+        "codex/charge-payload-cpu-m891e-20270102": 1,
+        "codex/amasi-profit-campaign-integration-20270101-r3-m6c35": 1
+      },
+      "test_profit_campaign_workflow_checks_complete_scope_without_legacy_or_profile_union": {
+        "codex/amasi-profit-campaign-integration-20270102-m891e": 1,
+        "codex/charge-payload-cpu-m891e-20270102": 1,
+        "codex/amasi-profit-campaign-integration-20270101-r3-m6c35": 1
+      },
+      "test_profit_deployment_rejects_false_event_metadata_despite_proof_flags": {
+        "codex/amasi-profit-campaign-integration-20270102-m891e": 1,
+        "codex/charge-payload-cpu-m891e-20270102": 1,
+        "codex/amasi-profit-campaign-integration-20270101-r3-m6c35": 1
+      }
+    },
+    "literal_param_list_changes": {
+      "test_profit_campaign_profile_rejects_wrong_branch_base_repository_or_event": {
+        "old_literal_cases": 13,
+        "new_literal_cases": 15
+      },
+      "test_profit_campaign_workflow_checks_complete_scope_without_legacy_or_profile_union": {
+        "old_literal_cases": 14,
+        "new_literal_cases": 17
+      },
+      "test_profit_deployment_rejects_false_event_metadata_despite_proof_flags": {
+        "old_literal_cases": 6,
+        "new_literal_cases": 8
+      },
+      "test_profit_campaign_profile_rejects_undeclared_release_financial_worker_or_adjacent_path": {
+        "old_literal_cases": 56,
+        "new_literal_cases": 57
+      }
+    },
+    "planned_parameter_case_delta_AST_only": 8,
+    "baseline_scope_cases_reference_only": 286,
+    "planned_scope_case_count_not_collected": 294,
+    "required_new_Source_paths": 46,
+    "future_B_paths": 47,
+    "workflow_modified_by_this_packet": false
+  },
+  "old_sources_refs_and_Root_worktree_changed": false,
+  "source_or_tests_run": false,
+  "commit_push_network_App_or_publish": false
+}
