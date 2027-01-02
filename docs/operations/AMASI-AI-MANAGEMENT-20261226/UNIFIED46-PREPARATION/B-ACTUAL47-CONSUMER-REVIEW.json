@@ -1,0 +1,142 @@
+{
+  "verdict": "PASS_BOUNDED_ORIGINAL_B_ACTUAL47_CONSUMER_SCOPE_LOG_REVIEW_NOT_RELEASE_ACCEPTANCE",
+  "CI_head_B": "033a544381ef77eabd5723483b5ca86a8b4089a9",
+  "Source_A": "64f6fb2d5497dc67c2256563dca6d1cabff2aa2d",
+  "base_J": "891e2c579bbd1742b97c791d422524b0824c9ffa",
+  "B_tree": "6f85c0d2e1cf3ff5845fe3921ae675ebf93cfa34",
+  "run": 53226096147,
+  "attempt": 1,
+  "job": 164827960754,
+  "artifact": null,
+  "checks": {
+    "exact_B_run_API_attempt1_pull_request_success": true,
+    "scope_job_exact_B_head_and_all_steps_success": true,
+    "actual_checkout_is_PR_merge_C_not_literal_B": true,
+    "merge_API_parents_J_B_and_tree_exact_B": true,
+    "workflow_and_helper_match_current_B_SourceA_bytes": true,
+    "logged_scope_environment_exact_J_B_and_unified_branch": true,
+    "workflow_deployment_command_selected_for_intent_change_under_set_euo_pipefail": true,
+    "original_logged_scope_result_ok_profile47_exact_once": true,
+    "Git_J_to_B_actual47_paths_readback": true,
+    "no_CLI_reexecution_or_scope_expansion": true
+  },
+  "created_utc": "2027-01-02T01:04:17.360648+00:00",
+  "workflow_path": ".github/workflows/snapchat-settings-management-v2.yml",
+  "workflow_sha256": "d773116eae6a24fd20777d3c8c2ad694e5b1a7217c138dbc294f3c411fe434ac",
+  "helper_sha256": "c184c60ca36f0c3e10e6cadfc9ab0aed9099d461ce82647271005ec3d928109b",
+  "job_listed_steps": 5,
+  "actual_scope_output": {
+    "ok": true,
+    "profile": "amasi-profit-campaign-integration-20261231",
+    "validated_paths": 47
+  },
+  "scope_output_original_line_1_based": 3899,
+  "command": "python scripts/amasi_ai_scope_profile.py check-profit-campaign-deployment-paths --paths-nul \"${changed_paths_nul}\"",
+  "command_success_evidence": "Original ok=true/validated_paths47 plus entire scope step success under bash set-euo pipefail; no literal exit-code line is invented.",
+  "checkout": {
+    "kind": "GitHub PR synthetic merge",
+    "sha": "47514bb86f0ed56b86d1b3888fc48998a14b17dd",
+    "parents": [
+      "891e2c579bbd1742b97c791d422524b0824c9ffa",
+      "033a544381ef77eabd5723483b5ca86a8b4089a9"
+    ],
+    "tree": "6f85c0d2e1cf3ff5845fe3921ae675ebf93cfa34",
+    "tree_equals_B": "API tree equal cached B tree; literal checkout is C, not B"
+  },
+  "Git_J_B_actual47_paths": [
+    ".github/workflows/ads-auto-sync-5min-v2.yml",
+    ".github/workflows/amasi-ai-management.yml",
+    ".github/workflows/google-ads-full-management.yml",
+    ".github/workflows/snapchat-settings-management-v2.yml",
+    "backend/integrations_control_center/ads_auto_sync_scheduler.py",
+    "backend/integrations_control_center/google_ads_ai.py",
+    "backend/integrations_control_center/google_ads_campaign_builder.py",
+    "backend/integrations_control_center/google_ads_management.py",
+    "backend/integrations_control_center/google_ads_routes.py",
+    "backend/integrations_control_center/google_ads_workspace.py",
+    "backend/integrations_control_center/snapchat_decision_outcomes.py",
+    "backend/mezan_ai_team_runtime.py",
+    "backend/mezan_mcp/ads_decision_marketing.py",
+    "backend/mezan_mcp/ads_decision_profit.py",
+    "backend/mezan_mcp/ads_decision_sources.py",
+    "backend/mezan_mcp/products_write.py",
+    "backend/mezan_mcp/snapchat_reporting.py",
+    "backend/operational_order_charge_export.py",
+    "backend/tests/r246_meta_expected_identities.json",
+    "backend/tests/test_amasi_ai_scope_profile.py",
+    "backend/tests/test_google_ads_ai.py",
+    "backend/tests/test_google_ads_campaign_builder.py",
+    "backend/tests/test_google_ads_management.py",
+    "backend/tests/test_google_ads_workspace.py",
+    "backend/tests/test_meta_dashboard_hourly_canonical_sync.py",
+    "backend/tests/test_mezan_budget_catalogue_capacity.py",
+    "backend/tests/test_mezan_mcp_ads_decision_marketing.py",
+    "backend/tests/test_mezan_mcp_ads_identity_integrity.py",
+    "backend/tests/test_mezan_mcp_ads_order_identity_batches.py",
+    "backend/tests/test_mezan_mcp_ads_shared_precision.py",
+    "backend/tests/test_mezan_mcp_ai_team.py",
+    "backend/tests/test_mezan_mcp_legacy_cost_breakdown.py",
+    "backend/tests/test_mezan_mcp_products_price_matrix.py",
+    "backend/tests/test_mezan_mcp_products_write.py",
+    "backend/tests/test_mezan_mcp_profit_accuracy.py",
+    "backend/tests/test_mezan_mcp_profit_guard_combination.py",
+    "backend/tests/test_mezan_mcp_profit_status_conflicts.py",
+    "backend/tests/test_mezan_mcp_refund_execution_counts.py",
+    "backend/tests/test_mezan_mcp_snapchat_reporting_scope.py",
+    "backend/tests/test_operational_order_charge_payload_encoding.py",
+    "backend/tests/test_snapchat_decision_outcomes_v1.py",
+    "frontend/src/components/marketing/GoogleAdsWorkspace.jsx",
+    "frontend/src/components/marketing/GoogleAdsWorkspace.test.jsx",
+    "frontend/src/components/marketing/GoogleCampaignComposer.jsx",
+    "frontend/src/components/marketing/GoogleCampaignComposer.test.jsx",
+    "release/release-intent-v5.json",
+    "scripts/amasi_ai_scope_profile.py"
+  ],
+  "raw_log": {
+    "bytes": 550300,
+    "sha256": "8896a00cf7a512c5fb7f7911f7511f0f38d01a1b710e287a814c2dc510a9a29c"
+  },
+  "originals": [
+    {
+      "name": "run-api.json",
+      "bytes": 12381,
+      "sha256": "e3e5005d0837811e79b6dd6819a31ac5e790247edac57a8e7c15b19671bc1fc7"
+    },
+    {
+      "name": "jobs-api.json",
+      "bytes": 6981,
+      "sha256": "7ce5be336a98db8431cf882d2b8912361ce705d69934ed6847ffb59605d5bcc3"
+    },
+    {
+      "name": "checkout-merge-api.json",
+      "bytes": 2600,
+      "sha256": "136baff03e68b057650f8b2baa96e506c53a7387792e5e5c39ec404539bd2927"
+    },
+    {
+      "name": "scope-job-original.log",
+      "bytes": 550300,
+      "sha256": "8896a00cf7a512c5fb7f7911f7511f0f38d01a1b710e287a814c2dc510a9a29c"
+    },
+    {
+      "name": "workflow-current-B.yml",
+      "bytes": 26635,
+      "sha256": "d773116eae6a24fd20777d3c8c2ad694e5b1a7217c138dbc294f3c411fe434ac"
+    },
+    {
+      "name": "scope-helper-current-B.py",
+      "bytes": 32460,
+      "sha256": "c184c60ca36f0c3e10e6cadfc9ab0aed9099d461ce82647271005ec3d928109b"
+    },
+    {
+      "name": "SCOPE-LOG-EXCERPT.json",
+      "bytes": 1954,
+      "sha256": "9d9288eb4a535642a094c236f618805ab892fe28056c09aad4c324e2fe90771d"
+    }
+  ],
+  "limits": [
+    "Only the actual scope-guard consumer step is reviewed. API lists the other Snapchat jobs success, but their tests/build/runtime/provider behavior are not independently accepted here.",
+    "This actual47 is separate from AMASI main Scope294 synthetic Git cases and Root local actual47; no evidence is attributed to another invocation.",
+    "No new CLI/test/helper execution, collection, CI rerun, scope/metadata relaxation, source/ref/remote/App/guard/provider/financial writes.",
+    "No Readiness/full-rollup27, native /app rehearsal, production publish/verify or owner release acceptance."
+  ]
+}
