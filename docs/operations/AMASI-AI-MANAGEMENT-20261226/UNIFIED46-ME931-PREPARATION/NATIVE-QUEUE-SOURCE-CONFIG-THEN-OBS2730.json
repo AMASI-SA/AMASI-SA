@@ -1,0 +1,17 @@
+{
+  "at": "2027-01-02 15:48:58 UTC",
+  "assignment_comment": 8310526185,
+  "current_assigned_native_publisher": "01a2d152-df79-7a32-8314-9a0fe0128b2d",
+  "scope": "source-read configuration only and new publication of same M; publisher validates original owner approval and fresh gates",
+  "base_M": "e9316b0aee1935f91fd6f404b24fdfd23a373450",
+  "current_financial_B": "6f0989031988c614bc9e7a498f25febd3ef25f8a",
+  "financial_native_window_or_lease": false,
+  "followup_recipient_after_explicit_return": "observatory2730",
+  "same_M_dependency_reason": "Observatory merge would advance Main and change the baseline for the separately authorized same-M configuration publication.",
+  "inventory2721_previous_release_closed_primary_comment": 8310165898,
+  "Root_ERP_relay_sent": true,
+  "financial_original_terminal_unattached": true,
+  "financial_merge_publish_or_owner_approval": false,
+  "OBS2730_current_head": "64afb64ff4f273ec1f0f503f6bf82c453da35b0c",
+  "OBS2730_current_base": "e9316b0aee1935f91fd6f404b24fdfd23a373450"
+}
