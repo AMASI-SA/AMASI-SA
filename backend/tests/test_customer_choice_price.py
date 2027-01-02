@@ -58,3 +58,36 @@ def test_reference_matches_customer_value_without_base():
         assert ref["reference_product_price_complete"]
         assert ref["reference_product_unit_price_halalas"] == row["direct_amount"] * 100
         assert [x["id"] for x in ref["product_choice_targets"]] == [row["id"]]
+
+
+def test_choice_invoice_keeps_base_and_requires_permission():
+    choice = dict(id="girl", option_id="122452799", value_id="769376234",
+                  amount=150, halalas=15000, currency="SAR", quantity="1")
+    scan = dict(product_id="165436168", piece_id="one", product_choice_targets=[choice],
+                reference_product_price_complete=True, reference_product_price_source="mezan_v2_base",
+                reference_product_unit_price_halalas=16800, reference_product_option_cost_halalas=15800)
+    line = receiving.SupplierReceivingInvoiceLineRequest(piece_ids=["one"], services=[],
+                                                           product_unit_price_halalas=15300)
+    def build(permissions):
+        return receiving.build_supplier_receiving_invoice(session={}, scans=[scan],
+            requested_lines=[line], saved_at=None, permissions=permissions)
+
+    try:
+        build(set())
+    except receiving.HTTPException as exc:
+        assert exc.status_code == 403
+    else:
+        raise AssertionError("missing edit permission")
+    allowed = {receiving.EDIT_PRODUCT_PRICE_PERMISSION}
+    invoice = build(allowed)
+    assert invoice["total_halalas"] == 15300 and not invoice["liability_created"]
+    change, = invoice["price_changes"]
+    assert change["after_base_halalas"] == change["before_base_halalas"] == 1000
+    assert change["after_choice_halalas"] == 13500
+    scan["product_choice_targets"].append(dict(choice, id="other"))
+    try:
+        build(allowed)
+    except receiving.HTTPException as exc:
+        assert exc.status_code == 409
+    else:
+        raise AssertionError("ambiguous price must not change a product")
