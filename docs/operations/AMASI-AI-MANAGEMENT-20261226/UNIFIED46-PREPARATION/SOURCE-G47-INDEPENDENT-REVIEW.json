@@ -1,0 +1,143 @@
+{
+  "verdict": "PASS_BOUNDED_ORIGINAL_UNIFIED_SOURCE_G47_RAW_OPTION_EXECUTION_REVIEW_NOT_RELEASE_ACCEPTANCE",
+  "Source_A": "64f6fb2d5497dc67c2256563dca6d1cabff2aa2d",
+  "base_J": "891e2c579bbd1742b97c791d422524b0824c9ffa",
+  "source_tree": "3df945454fddd81da7d33132c712ea888a453cb2",
+  "run": 53222325106,
+  "attempt": 1,
+  "job": 164815693657,
+  "artifact": 18434233350,
+  "checks": {
+    "Source_A_and_parent_J_exact_cached_Git": true,
+    "exact_current_run_head_attempt1_pull_request_success": true,
+    "exact_current_job_head_attempt1_all_steps_success": true,
+    "actual_job_checkout_log_exact_A": true,
+    "artifact_head_and_run_exact": true,
+    "ZIP_API_digest_size_CRC_and_XML_body_exact": true,
+    "projection316_unique_full_identities_failure_error_skip0": true,
+    "current_workflow_literal_modules_and_source_bytes_match": true,
+    "raw_option44_each_once_exact_full_identity_counter_matches_current_Source_safe_AST": true,
+    "option_identity48_unique_actual_full_identities_current_declared_bases_match": true,
+    "log316pass_zero_fail_skip_postcheck_and98subtests_kept_separate": true,
+    "G47_workflow_unchanged_from_J_and_tests_literal_lines96_97": true
+  },
+  "created_utc": "2027-01-02T00:45:47.708817+00:00",
+  "workflow": ".github/workflows/g47-focused-integration.yml",
+  "event": "pull_request",
+  "API_status": "completed",
+  "API_conclusion": "success",
+  "API_job_steps_count": 25,
+  "artifact_name": "salla-products-projection-64f6fb2d5497dc67c2256563dca6d1cabff2aa2d",
+  "artifact_ZIP_sha256": "d3a6cedca7c6930ecef252b02adb9c6256083c9e323e1cfe7a4291b71470c733",
+  "artifact_ZIP_bytes": 6926,
+  "archive_members": [
+    "salla-products-projection.xml"
+  ],
+  "XML": {
+    "testcases": 316,
+    "distinct_full_class_and_name": 316,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "module_counts": {
+      "tests.test_salla_products_projection": 13,
+      "tests.test_salla_products_projection_integration.SallaProductsProjectionIntegrationTests": 4,
+      "tests.test_salla_products_projection_repair": 38,
+      "tests.test_salla_order_items_snapshot.CompleteOrderItemsTests": 9,
+      "tests.test_salla_order_items_snapshot.CompleteOrderItemsFetchTests": 12,
+      "tests.test_shipping_pending_snapshot_recovery.PendingPrintTests": 3,
+      "tests.test_salla_raw_snapshot_preservation": 5,
+      "tests.test_salla_order_creation_preservation": 28,
+      "tests.test_salla_single_order_status_resync": 3,
+      "tests.test_order_engine_salla_refresh": 8,
+      "tests.test_salla_scheduled_reconciliation": 52,
+      "tests.test_salla_sync_component_snapshot.SyncComponentSnapshotTests": 28,
+      "tests.test_salla_sync_component_snapshot.StaleCreationOptionsMongoTests": 7,
+      "tests.test_sold_product_cost_details": 14,
+      "tests.test_report_raw_option_recovery": 44,
+      "tests.test_report_option_identity": 48
+    }
+  },
+  "raw_option44": {
+    "classname": "tests.test_report_raw_option_recovery",
+    "testcases": 44,
+    "declared_test_functions": 15,
+    "source_sha256": "12c49a9e67471ce8bee0b626a95d7391aad4007c6058c6d264b24b08ffc3698b",
+    "safe_AST_literal_cartesian_parametrization_full_identity_counter": "EXACT",
+    "new_upstream_embroidery_test_once": "test_embroidery_total_across_products_keeps_paid_names_and_packaging"
+  },
+  "option_identity48": {
+    "classname": "tests.test_report_option_identity",
+    "testcases": 48,
+    "identity_file": "RAW-OPTION44-IDENTITY-PROOF.json",
+    "source_sha256": "a7de2587f0cd1b349903d57ab05daeb8e8485ab9dc23682a46a74b382724b9d0",
+    "verification": "actual full identities unique and current Source function bases exact; no project code imported or test collected"
+  },
+  "log": {
+    "sha256": "91534895d002b5f3609bbe674a5e66e31cf46434b0a748aa7843412806bd505e",
+    "bytes": 97035,
+    "projection_summary": "316 passed, 2 warnings, 98 subtests passed in 42.31s",
+    "subtests_not_added_as_XML_cases": true,
+    "no_GitHub_error_markers": true,
+    "checkout_line_1_based": 126,
+    "checkout_full_sha_lines_1_based": [
+      129,
+      140
+    ],
+    "actual_postcheck_line_1_based": 478
+  },
+  "originals": [
+    {
+      "name": "run-api.json",
+      "size": 12373,
+      "sha256": "ab91969a67f8d2426a0805ac5a2b1809045a4542c09125aea01826ac389f68cd"
+    },
+    {
+      "name": "jobs-api.json",
+      "size": 9036,
+      "sha256": "5964e474fc312335903e14235d0bb1caa39abdebd65c334303c23a3336ff3c31"
+    },
+    {
+      "name": "artifacts-api.json",
+      "size": 4565,
+      "sha256": "131f651c6f55b3beefd722e66f4818c4816a5c6e8f997d1d7ce81eb77095d971"
+    },
+    {
+      "name": "artifact-api.json",
+      "size": 764,
+      "sha256": "cb08389c5e8064ededf6b1e6b2d56de741cefb719ed1291aaaeb2a5db06529aa"
+    },
+    {
+      "name": "artifact-18434233350.zip",
+      "size": 6926,
+      "sha256": "d3a6cedca7c6930ecef252b02adb9c6256083c9e323e1cfe7a4291b71470c733"
+    },
+    {
+      "name": "g47-backend-job-original.log",
+      "size": 97035,
+      "sha256": "91534895d002b5f3609bbe674a5e66e31cf46434b0a748aa7843412806bd505e"
+    },
+    {
+      "name": "ARTIFACT-MANIFEST.json",
+      "size": 350,
+      "sha256": "87abcea4d4a17bb8edcbe6506d6241556d488d8e38128ee4c15389cf7d6c085a"
+    },
+    {
+      "name": "SOURCE-BODY-MANIFEST.json",
+      "size": 641,
+      "sha256": "b8ce4dc291fc3e80d1ea87c792daeaa412e516c43af2f611dc7d332ce1a63ca1"
+    },
+    {
+      "name": "RAW-OPTION44-IDENTITY-PROOF.json",
+      "size": 25522,
+      "sha256": "a95497fb30626b5f5eaac3bb3ad7b0a78ef97e7f663a41608242401bcea86e2a"
+    }
+  ],
+  "scope_boundaries": [
+    "This report reviews only the current Source G47 Salla-projection original artifact and linked backend job log; API reports the two G47 jobs successful, but frontend/build and other G47 artifact bodies were not independently reviewed here.",
+    "raw-option44 and option-identity48 are subsets of projection316, not extra cases. The 98 subtests are not added to the XML testcase total.",
+    "AMASI current Source report remains separately sealed. raw-option44 was absent from its XML and is established here by a distinct current-source G47 invocation; no global cross-workflow unique total is asserted.",
+    "No transfer of local484 or previous Source/B test results. No test execution, collection, rerun, Source/ref/index mutation, live request, App/guard or provider/financial write occurred.",
+    "No Source-wide26 workflow acceptance, B qualification, native /app rehearsal, Emergent/CloudBuild/deployment proof, live CPU resolution, owner release approval, or runtime/provider acceptance is conferred."
+  ]
+}
