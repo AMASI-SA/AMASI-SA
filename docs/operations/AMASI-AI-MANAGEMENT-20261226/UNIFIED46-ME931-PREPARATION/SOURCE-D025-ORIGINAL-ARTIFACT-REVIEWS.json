@@ -1,0 +1,2246 @@
+{
+  "state": "CURRENT_SOURCE_ORIGINAL_ARTIFACTS_AND_GIT_CANDIDATE_ACCEPTED_NO_NATIVE_CREDIT",
+  "files": [
+    {
+      "path": "root/ROOT-SOURCE-ORIGINALS-AND-CANDIDATE-READBACK.json",
+      "sha256": "82ecf373abe2dad89eb1f6cd462a03b78df7c12fb1cf860f63bbb0983f09954f",
+      "data": {
+        "at": "2027-01-02T15:08:11.335382+00:00",
+        "verdict": "ROOT_CURRENT_SOURCE_ORIGINAL_ARTIFACTS_AND_GIT_CANDIDATE_READBACK_PASSED",
+        "Source_A": "d025a9defcbfe572720f31d015ee928fa25113b0",
+        "base_M": "e9316b0aee1935f91fd6f404b24fdfd23a373450",
+        "archives": [
+          {
+            "id": 18470881581,
+            "run_id": 53309743932,
+            "bytes": 63700,
+            "sha256": "a93bb9c5c84850fde85eb007636e3cb20d34e294f7b9e3071c3c0c868949a88b",
+            "CRC_OK": true,
+            "members": [
+              {
+                "name": "AMASI-SA/AMASI-SA/amasi-ai-contracts.xml",
+                "bytes": 302242,
+                "sha256": "d0930ac18a7f4f65b68ece5d8468e7e8aaf39ad534a25095a188a05e3d1a8580",
+                "CRC": 2200225132
+              },
+              {
+                "name": "AMASI-SA/AMASI-SA/amasi-fee-contracts.xml",
+                "bytes": 6439,
+                "sha256": "d7ed9717d3be589ace1e9a672003aa65be8abe79a1b882750c8a4f65a468762a",
+                "CRC": 2867924150
+              },
+              {
+                "name": "AMASI-SA/AMASI-SA/amasi-owner-navigation.xml",
+                "bytes": 3290,
+                "sha256": "465aaf09b8000f27f979f3c7b40c1ad5105636406915e03f80492058656359a9",
+                "CRC": 1052561304
+              },
+              {
+                "name": "AMASI-SA/AMASI-SA/amasi-native-inventory.xml",
+                "bytes": 16648,
+                "sha256": "fcc6b17b10c94d32475dc6c26ffe7db0fc571682838a1b3a215ee313c492f3a3",
+                "CRC": 3040977501
+              },
+              {
+                "name": "AMASI-SA/AMASI-SA/amasi-ai-contracts.log",
+                "bytes": 4888,
+                "sha256": "5dbcf08d5da4ca2ff83b6f77423a0090e8f1445852055b1e184ba0c841cdd4c1",
+                "CRC": 707184570
+              },
+              {
+                "name": "AMASI-SA/AMASI-SA/amasi-issue-index-fees.xml",
+                "bytes": 26208,
+                "sha256": "dfcab4f2a288bb749efd9df39f7be6ec709d8e91fff5622cc485bf0a84745ed5",
+                "CRC": 3566078247
+              },
+              {
+                "name": "AMASI-SA/AMASI-SA/amasi-issue-index-fees.log",
+                "bytes": 1746,
+                "sha256": "633a99c42a4382e9fdd7d432de0886ef96b1a04d9f3d8a47d51c5e39edc8147b",
+                "CRC": 4198796147
+              },
+              {
+                "name": "AMASI-SA/AMASI-SA/amasi-r6-products.xml",
+                "bytes": 8942,
+                "sha256": "5a40bc8e6aac5fa43a7ad1c5d10a8c979b36e35c745517dacf63f6635970f391",
+                "CRC": 474554736
+              },
+              {
+                "name": "AMASI-SA/AMASI-SA/amasi-r6-price-matrix.xml",
+                "bytes": 3513,
+                "sha256": "2259385fd5f198661e80e4c0f9c1af88b3c6f48925c0824b1fda81e541abdce4",
+                "CRC": 2281890059
+              },
+              {
+                "name": "AMASI-SA/AMASI-SA/amasi-meta-hourly.xml",
+                "bytes": 8008,
+                "sha256": "b2b6dbf47a9deb7e496aa7ac7146860d1c1fb1088520b3eea2233f2e7ea65bdc",
+                "CRC": 2335853151
+              },
+              {
+                "name": "AMASI-SA/AMASI-SA/amasi-r246-meta-identity-proof.json",
+                "bytes": 735,
+                "sha256": "9b18510b919920073dc1f8444dc8e56a0cf7b93220f0760e3b677fa958511257",
+                "CRC": 2327742621
+              },
+              {
+                "name": "_temp/amasi-r6-products.log",
+                "bytes": 99,
+                "sha256": "4b609b6d1a9e0949505728a2e9af20229be4715ed677210787deeb461af7661d",
+                "CRC": 31671314
+              },
+              {
+                "name": "_temp/amasi-r6-price-matrix.log",
+                "bytes": 99,
+                "sha256": "304728422255963bb71e8667ad5f7810e8affd44077ba5fbc4cfa7bbe0158313",
+                "CRC": 807067901
+              },
+              {
+                "name": "_temp/amasi-meta-hourly.log",
+                "bytes": 99,
+                "sha256": "86939f8cd36baf03b1a0bdae2e0dbe87916f3651dfd052cd521b8c6a57578914",
+                "CRC": 2809088917
+              },
+              {
+                "name": "_temp/amasi-r6-matrix/test_private_preview_boundary_0/price-observation.json",
+                "bytes": 306,
+                "sha256": "63e8671db485fe6bc0b2f130995c093d06a9292068b92ba603c92ab78edac74c",
+                "CRC": 2796165337
+              },
+              {
+                "name": "_temp/amasi-r6-matrix/test_private_preview_boundary_1/price-observation.json",
+                "bytes": 303,
+                "sha256": "4bee985f2da24df92c2751f4ea687c86858f5d0a57ac25def89c5f02ea0b577c",
+                "CRC": 3498337297
+              },
+              {
+                "name": "_temp/amasi-r6-matrix/test_private_preview_boundary_10/price-observation.json",
+                "bytes": 365,
+                "sha256": "1aec35b1ec89f37053902e9a0df077bc9f9ece7a81776db21a8350a0c549ba66",
+                "CRC": 1150858119
+              },
+              {
+                "name": "_temp/amasi-r6-matrix/test_private_preview_boundary_11/price-observation.json",
+                "bytes": 370,
+                "sha256": "814f7861633647d43cee0ed75c5fe7dc729135074fa8ea9ded1b7d2121f2e707",
+                "CRC": 3244261967
+              },
+              {
+                "name": "_temp/amasi-r6-matrix/test_private_preview_boundary_12/price-observation.json",
+                "bytes": 349,
+                "sha256": "ecaafb0147063232ede5d721a26d8773aa152c1ac5735e24b2a19538c605fd62",
+                "CRC": 2515802991
+              },
+              {
+                "name": "_temp/amasi-r6-matrix/test_private_preview_boundary_13/price-observation.json",
+                "bytes": 312,
+                "sha256": "1a732b4cf5a6bf2c284e38d49bceabc1af96a822087909e730c925aed594421c",
+                "CRC": 1758846918
+              },
+              {
+                "name": "_temp/amasi-r6-matrix/test_private_preview_boundary_14/price-observation.json",
+                "bytes": 348,
+                "sha256": "499116466c6906ae14932644d9327489012af9246b2499e4bf3c36a0cdf6780c",
+                "CRC": 3936364705
+              },
+              {
+                "name": "_temp/amasi-r6-matrix/test_private_preview_boundary_15/price-observation.json",
+                "bytes": 350,
+                "sha256": "857381b078051f9e388b462cd8b00596fd422c8a44c654bac68d8ed1873ebff4",
+                "CRC": 1485461391
+              },
+              {
+                "name": "_temp/amasi-r6-matrix/test_private_preview_boundary_16/price-observation.json",
+                "bytes": 312,
+                "sha256": "7aef63fab1d8beee778927c6aeac3b5715baa420513f5a44885c67485611d7e0",
+                "CRC": 1692178149
+              },
+              {
+                "name": "_temp/amasi-r6-matrix/test_private_preview_boundary_2/price-observation.json",
+                "bytes": 304,
+                "sha256": "40c0dd2a06ac92cb4927a1a52323ccfdfd432a2f1e918504edb88a389fe74b5e",
+                "CRC": 2380687784
+              },
+              {
+                "name": "_temp/amasi-r6-matrix/test_private_preview_boundary_3/price-observation.json",
+                "bytes": 306,
+                "sha256": "210ed6445d87ca13c51e89f4a60485a1c2f910dcee45706f694abf0da88ad061",
+                "CRC": 3086860565
+              },
+              {
+                "name": "_temp/amasi-r6-matrix/test_private_preview_boundary_4/price-observation.json",
+                "bytes": 314,
+                "sha256": "9d33ecf4c8f06f714910cae3a12cef36c0cd4fc5b35f51f6900f671a6b98090b",
+                "CRC": 525649768
+              },
+              {
+                "name": "_temp/amasi-r6-matrix/test_private_preview_boundary_5/price-observation.json",
+                "bytes": 359,
+                "sha256": "71063d536bc1937323a96c361a957f6cc3c22b6867c6fc37b2efac8c4accfe63",
+                "CRC": 3893948369
+              },
+              {
+                "name": "_temp/amasi-r6-matrix/test_private_preview_boundary_6/price-observation.json",
+                "bytes": 288,
+                "sha256": "526af23fb1ca2b64dfcea1d0b4888fc03bb7f8d6f524c0bb42a5c27e6745977d",
+                "CRC": 1376498780
+              },
+              {
+                "name": "_temp/amasi-r6-matrix/test_private_preview_boundary_7/price-observation.json",
+                "bytes": 293,
+                "sha256": "e30daeca0873d7c4ba7d52260b40c5d54e6a0c25edee718cd23736b7bd45fa12",
+                "CRC": 3479212857
+              },
+              {
+                "name": "_temp/amasi-r6-matrix/test_private_preview_boundary_8/price-observation.json",
+                "bytes": 364,
+                "sha256": "93aea55e3a0b9535f5ea9786a18150765682667cea2792670997c085bc605524",
+                "CRC": 1129037889
+              },
+              {
+                "name": "_temp/amasi-r6-matrix/test_private_preview_boundary_9/price-observation.json",
+                "bytes": 365,
+                "sha256": "13e79d273fb4c3193571e69d68c4cb3111d346bb067f07721fbb9bca7680b127",
+                "CRC": 4186555312
+              },
+              {
+                "name": "_temp/amasi-r6-matrix/test_private_preview_boundary_current/price-observation.json",
+                "bytes": 312,
+                "sha256": "7aef63fab1d8beee778927c6aeac3b5715baa420513f5a44885c67485611d7e0",
+                "CRC": 1692178149
+              },
+              {
+                "name": "AMASI-SA/AMASI-SA/amasi-native20001-identity-proof.json",
+                "bytes": 469,
+                "sha256": "34188c1158682fed3edc5836b2f1b586ec89e88af452ccecf3218917c59e184e",
+                "CRC": 3061613567
+              },
+              {
+                "name": "AMASI-SA/AMASI-SA/amasi-profit-campaign.xml",
+                "bytes": 50066,
+                "sha256": "7c2e60972c8c479aba0a354f478e52563e2615c3fe21fea9a67faadafd2d4209",
+                "CRC": 336164124
+              },
+              {
+                "name": "AMASI-SA/AMASI-SA/amasi-profit-campaign.log",
+                "bytes": 1512,
+                "sha256": "779b529e1cc5f395fcb71a15a200d5610ab6a2bdd464bcfe9b09858554ec3aa2",
+                "CRC": 219553501
+              },
+              {
+                "name": "AMASI-SA/AMASI-SA/amasi-profit-campaign-identity-proof.json",
+                "bytes": 53305,
+                "sha256": "229370cb8e82656fcad09a06e5aa0ae9d27cc48937416b7488107cf001ce6f06",
+                "CRC": 1396165204
+              }
+            ]
+          },
+          {
+            "id": 18469489521,
+            "run_id": 53309743583,
+            "bytes": 11167,
+            "sha256": "9ca498285e44dd1878a071d96d00d7025ddfff6ae71b9c5f79d13f54d78a3328",
+            "CRC_OK": true,
+            "members": [
+              {
+                "name": "g47-backend.xml",
+                "bytes": 74700,
+                "sha256": "3f593d878330cd03b58c41c4e1c6c1d1be8433f6d6513bee8978f2c0d067375d",
+                "CRC": 4218362501
+              }
+            ]
+          },
+          {
+            "id": 18470053047,
+            "run_id": 53309743583,
+            "bytes": 9894,
+            "sha256": "d6da458c7af3b741226be5a1aac285695a5e29a5c0c06b2256b0412c0cdd6d05",
+            "CRC_OK": true,
+            "members": [
+              {
+                "name": "g47-order-cost.xml",
+                "bytes": 68363,
+                "sha256": "553199d96a5ea7302d7168cb70e486db3935a832403708a1c0f026bf7fba4be0",
+                "CRC": 3098303301
+              }
+            ]
+          },
+          {
+            "id": 18470322287,
+            "run_id": 53309743583,
+            "bytes": 2175,
+            "sha256": "51a9a46b1c656d4f1a50837678f04b63b5f87b9800ae7389202823e80724be36",
+            "CRC_OK": true,
+            "members": [
+              {
+                "name": "native-inventory.xml",
+                "bytes": 11469,
+                "sha256": "568df8b54322b142001c70cb0734c32041d7601e4e437e8cb7dbd436a8ec4cc7",
+                "CRC": 3734503446
+              }
+            ]
+          },
+          {
+            "id": 18470332279,
+            "run_id": 53309743583,
+            "bytes": 2388,
+            "sha256": "1460e130bb3789703106e184cbe10f895b91e42c4f71df3246168b9a1067764f",
+            "CRC_OK": true,
+            "members": [
+              {
+                "name": "supplier-bundle.xml",
+                "bytes": 18551,
+                "sha256": "1123feea93cb1c6bc2de86672698839b8d58236adce75f6ebf365f6668271043",
+                "CRC": 2600090336
+              }
+            ]
+          },
+          {
+            "id": 18470865510,
+            "run_id": 53309743583,
+            "bytes": 6932,
+            "sha256": "23b26b94aafdae2bb99d3e47cb523bb50e809b490c586588a00bed9f0ab3d7cb",
+            "CRC_OK": true,
+            "members": [
+              {
+                "name": "salla-products-projection.xml",
+                "bytes": 50832,
+                "sha256": "64d1007c04ea14fba9a5efa39277e0cba802b5edb2a651a153b2b6ff8cd87ee7",
+                "CRC": 668576587
+              }
+            ]
+          },
+          {
+            "id": 18470890747,
+            "run_id": 53309743819,
+            "bytes": 523243,
+            "sha256": "7c875fdcb8d14a18d91ddd122037c592e55d449248c1087ce34b085f72a3446e",
+            "CRC_OK": true,
+            "members": [
+              {
+                "name": "release-intent-v5.json",
+                "bytes": 1834721,
+                "sha256": "ad83153c87568d23b5df22499dfc2a39cc5562999dfac610df8bc857fc6d94f5",
+                "CRC": 3947427199
+              }
+            ]
+          },
+          {
+            "id": 18470856224,
+            "run_id": 53309812892,
+            "bytes": 19894,
+            "sha256": "b0672b1b41e6cc649c3dc07906216d061f065e9b6539e05614c69b46ef4d8443",
+            "CRC_OK": true,
+            "members": [
+              {
+                "name": "inventory-2703-tests.xml",
+                "bytes": 160687,
+                "sha256": "6f4e194086fc79f5601259e645fe61671588ec0c9462c58a9674cdeff722e24d",
+                "CRC": 2065067496
+              }
+            ]
+          },
+          {
+            "id": 18470368272,
+            "run_id": 53309812892,
+            "bytes": 2921,
+            "sha256": "06cc56670276569a57b2cca1359d3bf5229d6e1be01892cfa2a62590afebeeb2",
+            "CRC_OK": true,
+            "members": [
+              {
+                "name": "inventory-2703-ui.json",
+                "bytes": 17108,
+                "sha256": "cf83189f8f32bbec191595040dba21ac9d0cd9fa54f1eacc759ac34fcc6ec4bc",
+                "CRC": 1593722110
+              }
+            ]
+          }
+        ],
+        "XML_invocations": [
+          {
+            "artifact": 18470881581,
+            "member": "AMASI-SA/AMASI-SA/amasi-ai-contracts.xml",
+            "cases": 1723,
+            "unique_full_IDs": 1723,
+            "failures_errors_skips": 0,
+            "CPU8": 8,
+            "scope297": 297
+          },
+          {
+            "artifact": 18470881581,
+            "member": "AMASI-SA/AMASI-SA/amasi-fee-contracts.xml",
+            "cases": 33,
+            "unique_full_IDs": 33,
+            "failures_errors_skips": 0
+          },
+          {
+            "artifact": 18470881581,
+            "member": "AMASI-SA/AMASI-SA/amasi-owner-navigation.xml",
+            "cases": 20,
+            "unique_full_IDs": 20,
+            "failures_errors_skips": 0
+          },
+          {
+            "artifact": 18470881581,
+            "member": "AMASI-SA/AMASI-SA/amasi-native-inventory.xml",
+            "cases": 93,
+            "unique_full_IDs": 93,
+            "failures_errors_skips": 0
+          },
+          {
+            "artifact": 18470881581,
+            "member": "AMASI-SA/AMASI-SA/amasi-issue-index-fees.xml",
+            "cases": 139,
+            "unique_full_IDs": 139,
+            "failures_errors_skips": 0
+          },
+          {
+            "artifact": 18470881581,
+            "member": "AMASI-SA/AMASI-SA/amasi-r6-products.xml",
+            "cases": 55,
+            "unique_full_IDs": 55,
+            "failures_errors_skips": 0
+          },
+          {
+            "artifact": 18470881581,
+            "member": "AMASI-SA/AMASI-SA/amasi-r6-price-matrix.xml",
+            "cases": 17,
+            "unique_full_IDs": 17,
+            "failures_errors_skips": 0
+          },
+          {
+            "artifact": 18470881581,
+            "member": "AMASI-SA/AMASI-SA/amasi-meta-hourly.xml",
+            "cases": 42,
+            "unique_full_IDs": 42,
+            "failures_errors_skips": 0
+          },
+          {
+            "artifact": 18470881581,
+            "member": "AMASI-SA/AMASI-SA/amasi-profit-campaign.xml",
+            "cases": 284,
+            "unique_full_IDs": 284,
+            "failures_errors_skips": 0
+          },
+          {
+            "artifact": 18469489521,
+            "member": "g47-backend.xml",
+            "cases": 495,
+            "unique_full_IDs": 495,
+            "failures_errors_skips": 0
+          },
+          {
+            "artifact": 18470053047,
+            "member": "g47-order-cost.xml",
+            "cases": 436,
+            "unique_full_IDs": 436,
+            "failures_errors_skips": 0
+          },
+          {
+            "artifact": 18470322287,
+            "member": "native-inventory.xml",
+            "cases": 68,
+            "unique_full_IDs": 68,
+            "failures_errors_skips": 0
+          },
+          {
+            "artifact": 18470332279,
+            "member": "supplier-bundle.xml",
+            "cases": 120,
+            "unique_full_IDs": 120,
+            "failures_errors_skips": 0
+          },
+          {
+            "artifact": 18470865510,
+            "member": "salla-products-projection.xml",
+            "cases": 316,
+            "unique_full_IDs": 316,
+            "failures_errors_skips": 0
+          },
+          {
+            "artifact": 18470856224,
+            "member": "inventory-2703-tests.xml",
+            "cases": 892,
+            "unique_full_IDs": 892,
+            "failures_errors_skips": 0,
+            "native_XML_unique_cases": 892,
+            "native_suite_aggregate": 914,
+            "successful_subtests_separate_from_XML_identities": 22
+          }
+        ],
+        "UI": [
+          {
+            "artifact": 18470368272,
+            "files": 5,
+            "unique_passed_assertions": 63,
+            "pending_todo_failed": 0
+          }
+        ],
+        "native_declared37_modules_exact": true,
+        "candidate_sha256": "ad83153c87568d23b5df22499dfc2a39cc5562999dfac610df8bc857fc6d94f5",
+        "candidate_bytes": 1834721,
+        "candidate_path": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\qa_current_acceptance\\SOURCE-READINESS-53309743819\\release-intent-v5.json",
+        "candidate_release_id_as_data": "rg5-93f664d6c11f069c83f4c87f87e97dd78abc115c62c79b4d891b418c781efc0e",
+        "candidate_full_Git_manifests_and_critical_hashes_exact": true,
+        "manifests": {
+          "backend_runtime_source": {
+            "file_count": 1816,
+            "manifest_sha256": "59e3feb3b18d0dd282a3c9d01454b82c91f2771688fa80e574fcb06d6dd214ee"
+          },
+          "release_control_source": {
+            "file_count": 376,
+            "manifest_sha256": "94ddf8420a224925cd6111207bd74ac78164bedb1add101f8d4a9b55c98a9b84"
+          }
+        },
+        "frontend_source_records": 1523,
+        "peer_reports": [
+          {
+            "path": "cpu_source_contract/SOURCE-AMASI-53309743932/REVIEW.json",
+            "sha256": "4bf957ce5fab7c38e9b16e7c51afb621da8e71c87711d06731deee5d4b13dcb9"
+          },
+          {
+            "path": "cpu_source_contract/SOURCE-G47-53309743583/REVIEW.json",
+            "sha256": "f24a22c801a4f66f92f34ddc4d1e474260210863ba0c63024fd15515580e971a"
+          },
+          {
+            "path": "qa_current_acceptance/SOURCE-READINESS-53309743819/INDEPENDENT-READINESS-CANDIDATE-GIT-REVIEW.json",
+            "sha256": "b6fa7fe6161ec1cb76fcbb32241f76a8ed755368060ff014771700f91321886c"
+          },
+          {
+            "path": "qa_current_acceptance/SOURCE-INVENTORY-DISPATCH-53309812892/INDEPENDENT-INVENTORY-DISPATCH-REVIEW.json",
+            "sha256": "d2c8131109ea057f060cd3979a7944ee7c0779e91ce0cd770d53501474b8329e"
+          }
+        ],
+        "old_acceptance_transferred": false,
+        "candidate_adopted_into_B": false,
+        "new_B": null,
+        "native_App_or_guard_or_publish": false,
+        "limits": [
+          "XML counts are distinct invocations, not a global sum; CPU/scope/profit subsets remain subsets.",
+          "Native inventory suite header914 includes22 passed subtests beyond892 XML identities; UI63 is separate.",
+          "G47 frontend artifact was listed by API but is outside this Root backend/XML readback; original job status was checked separately.",
+          "Candidate embedded proof and Git bodies validated; Source ZIP does not supply all compiled frontend bytes. Source clean-clone/manual SKIP remains SKIP.",
+          "No rebuild, test execution, CI rerun, ignored output materialization, full filesystem loader or native App operation."
+        ]
+      }
+    },
+    {
+      "path": "cpu_source_contract/SOURCE-AMASI-53309743932/REVIEW.json",
+      "sha256": "4bf957ce5fab7c38e9b16e7c51afb621da8e71c87711d06731deee5d4b13dcb9",
+      "data": {
+        "verdict": "PASS_BOUNDED_ORIGINAL_ME931_SOURCE_AMASI_EXECUTION_DATA_REVIEW_NOT_RELEASE_ACCEPTANCE",
+        "Source_A": "d025a9defcbfe572720f31d015ee928fa25113b0",
+        "base_M": "e9316b0aee1935f91fd6f404b24fdfd23a373450",
+        "Source_tree": "bd6dacfeccdba7f892092e2f6fc7f56a48267394",
+        "run": 53309743932,
+        "attempt": 1,
+        "job": 165093975865,
+        "artifact": 18470881581,
+        "artifact_IDs": [
+          18470881581
+        ],
+        "checks": {
+          "exact_A_run_attempt1_pull_request_success": true,
+          "job_API_head_checkout_exact_A_all_listed_steps_success": true,
+          "Source_A_sole_parent_M_tree_actual46_exact": true,
+          "API_artifact_heads_digest_size_CRC_actual_bodies": true,
+          "artifact_upload_IDs_linked_to_original_reviewed_job_log": true,
+          "all_current_XML_groups_actual_unique_full_identities_failure_error_skip0": true,
+          "current_workflow_exact_module_selection_for_each_XML": true,
+          "no_prior_Source_or_B_CI_acceptance_transfer": true,
+          "CPU8_current_source_full_counter": true,
+          "current_scope_declared_bases_actual_count_recorded": true,
+          "literal_exact_reviewed_inputs_current_bodies_log": true,
+          "profit_identity_proof_current_XML_source_log": true,
+          "selected_reference_full_counter_exact": true,
+          "native20001_current_XML_log_once": true,
+          "matrix17_alias_and_recorded_invariants": true
+        },
+        "created_utc": "2027-01-02T14:33:07.410550+00:00",
+        "workflow_path": ".github/workflows/amasi-ai-management.yml",
+        "workflow_sha256": "dbca7952a592d1a12784b8e389d3b273d4075d14418132be233f5b0732e20a49",
+        "job_listed_steps": 23,
+        "retained_artifacts": [
+          {
+            "id": 18470881581,
+            "name": "amasi-ai-native-contracts",
+            "ZIP_bytes": 63700,
+            "ZIP_sha256": "a93bb9c5c84850fde85eb007636e3cb20d34e294f7b9e3071c3c0c868949a88b",
+            "CRC": "PASS",
+            "members": 36
+          }
+        ],
+        "named_XML_groups_separate_not_summed": {
+          "amasi-ai-contracts.xml": {
+            "actual_testcases": 1723,
+            "distinct_full_class_name": 1723,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "module_counts": {
+              "backend.tests.test_mezan_mcp_ads_decision": 46,
+              "backend.tests.test_mezan_mcp_ai_executive": 79,
+              "backend.tests.test_mezan_mcp_ads_order_cost_evidence": 94,
+              "backend.tests.test_mezan_mcp_order_cost_components": 37,
+              "backend.tests.test_mezan_ai_ads_budget_evidence": 21,
+              "backend.tests.test_mezan_ai_ads_exposure_evidence": 64,
+              "backend.tests.test_snapchat_native_budget_observations": 25,
+              "backend.tests.test_meta_management_readiness": 106,
+              "backend.tests.test_mezan_mcp_ads_decision_marketing": 69,
+              "backend.tests.test_native_ads_hourly_evidence": 82,
+              "backend.tests.test_mezan_product_profitability_catalogue_json": 21,
+              "backend.tests.test_mezan_budget_catalogue_capacity": 21,
+              "backend.tests.test_mezan_mcp_ads_inventory": 48,
+              "backend.tests.test_mezan_mcp_ads_platforms": 31,
+              "backend.tests.test_mezan_mcp_google_conversion_diagnostics": 14,
+              "backend.tests.test_mezan_mcp_finance_stream": 20,
+              "backend.tests.test_operational_preparation_cpu_budget": 5,
+              "backend.tests.test_operational_finance_native_export": 76,
+              "backend.tests.test_operational_order_charge_export": 78,
+              "backend.tests.test_operational_order_charge_payload_encoding": 8,
+              "backend.tests.test_operational_order_charge_supervision": 9,
+              "backend.tests.test_mezan_ai_team_runtime": 62,
+              "backend.tests.test_mezan_ai_team_worker_hook": 24,
+              "backend.tests.test_mezan_ai_team_plans": 17,
+              "backend.tests.test_mezan_mcp_ai_team": 80,
+              "backend.tests.test_mezan_mcp_ai_market": 38,
+              "backend.tests.test_mezan_mcp_ai_market_gateway": 10,
+              "backend.tests.test_verify_amasi_ai_mcp": 6,
+              "backend.tests.test_amasi_ai_scope_profile": 297,
+              "backend.tests.test_operational_monitor_worker_service": 32,
+              "backend.tests.test_ai_management_routes": 31,
+              "backend.tests.test_web_page_catalog_security": 45,
+              "backend.tests.test_review_acceptance_requirements": 2,
+              "backend.tests.test_mezan_mcp_ai_ads_authority": 107,
+              "backend.tests.test_mezan_ai_ads_native_hooks": 18
+            },
+            "XML_sha256": "d0930ac18a7f4f65b68ece5d8468e7e8aaf39ad534a25095a188a05e3d1a8580"
+          },
+          "amasi-fee-contracts.xml": {
+            "actual_testcases": 33,
+            "distinct_full_class_name": 33,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "module_counts": {
+              "backend.tests.test_dashboard_runtime_fee_contract": 33
+            },
+            "XML_sha256": "d7ed9717d3be589ace1e9a672003aa65be8abe79a1b882750c8a4f65a468762a"
+          },
+          "amasi-issue-index-fees.xml": {
+            "actual_testcases": 139,
+            "distinct_full_class_name": 139,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "module_counts": {
+              "backend.tests.test_dashboard_operational_statement_fees": 78,
+              "backend.tests.test_dashboard_statement_payment_fees": 52,
+              "backend.tests.test_provider_fee_statement_actual_sources": 9
+            },
+            "XML_sha256": "dfcab4f2a288bb749efd9df39f7be6ec709d8e91fff5622cc485bf0a84745ed5"
+          },
+          "amasi-meta-hourly.xml": {
+            "actual_testcases": 42,
+            "distinct_full_class_name": 42,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "module_counts": {
+              "backend.tests.test_meta_dashboard_hourly_canonical_sync": 42
+            },
+            "XML_sha256": "b2b6dbf47a9deb7e496aa7ac7146860d1c1fb1088520b3eea2233f2e7ea65bdc"
+          },
+          "amasi-native-inventory.xml": {
+            "actual_testcases": 93,
+            "distinct_full_class_name": 93,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "module_counts": {
+              "backend.tests.test_operational_balance_inventory_projection": 37,
+              "backend.tests.test_operational_salla_release": 56
+            },
+            "XML_sha256": "fcc6b17b10c94d32475dc6c26ffe7db0fc571682838a1b3a215ee313c492f3a3"
+          },
+          "amasi-owner-navigation.xml": {
+            "actual_testcases": 20,
+            "distinct_full_class_name": 20,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "module_counts": {
+              "backend.tests.test_web_legacy_page_policy": 12,
+              "backend.tests.test_web_page_access": 8
+            },
+            "XML_sha256": "465aaf09b8000f27f979f3c7b40c1ad5105636406915e03f80492058656359a9"
+          },
+          "amasi-profit-campaign.xml": {
+            "actual_testcases": 284,
+            "distinct_full_class_name": 284,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "module_counts": {
+              "backend.tests.test_mezan_mcp_profit_accuracy": 54,
+              "backend.tests.test_mezan_mcp_ads_identity_integrity": 35,
+              "backend.tests.test_mezan_mcp_ads_order_identity_batches": 7,
+              "backend.tests.test_mezan_mcp_ads_shared_precision": 14,
+              "backend.tests.test_mezan_mcp_snapchat_reporting_scope": 13,
+              "backend.tests.test_snapchat_decision_outcomes_v1": 59,
+              "backend.tests.test_mezan_mcp_legacy_cost_breakdown": 34,
+              "backend.tests.test_mezan_mcp_profit_guard_combination": 18,
+              "backend.tests.test_mezan_mcp_profit_status_conflicts": 43,
+              "backend.tests.test_mezan_mcp_refund_execution_counts": 7
+            },
+            "XML_sha256": "7c2e60972c8c479aba0a354f478e52563e2615c3fe21fea9a67faadafd2d4209"
+          },
+          "amasi-r6-price-matrix.xml": {
+            "actual_testcases": 17,
+            "distinct_full_class_name": 17,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "module_counts": {
+              "backend.tests.test_mezan_mcp_products_price_matrix": 17
+            },
+            "XML_sha256": "2259385fd5f198661e80e4c0f9c1af88b3c6f48925c0824b1fda81e541abdce4"
+          },
+          "amasi-r6-products.xml": {
+            "actual_testcases": 55,
+            "distinct_full_class_name": 55,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "module_counts": {
+              "backend.tests.test_mezan_mcp_products_write": 46,
+              "backend.tests.test_mezan_mcp_products_gateway_writes": 9
+            },
+            "XML_sha256": "5a40bc8e6aac5fa43a7ad1c5d10a8c979b36e35c745517dacf63f6635970f391"
+          }
+        },
+        "specific_evidence": {
+          "CPU8": {
+            "actual_cases": 8,
+            "safe_current_source_full_identity_counter_exact": true
+          },
+          "scope": {
+            "actual_cases": 297,
+            "distinct_full_class_name": 297,
+            "current_declared_function_bases": 45,
+            "current_bases_match": true,
+            "deployment47_cases_synthetic_not_actual_B": true
+          },
+          "exact_reviewed_inputs": {
+            "actual_count": 19,
+            "current_source_hashes_match_literal_workflow": true,
+            "actual_log_object": [
+              195,
+              {
+                "exact_reviewed_inputs": 19,
+                "legacy_overlay": false
+              }
+            ]
+          },
+          "profit": {
+            "actual_cases": 284,
+            "R3_subset_counts": {
+              "test_mezan_mcp_legacy_cost_breakdown": 34,
+              "test_mezan_mcp_profit_guard_combination": 18,
+              "test_mezan_mcp_profit_status_conflicts": 43,
+              "test_mezan_mcp_refund_execution_counts": 7
+            },
+            "original_proof_matches_XML_source_and_log": true
+          },
+          "selected_reference_subset": {
+            "actual_total": 325,
+            "counts": {
+              "amasi-ai-contracts.xml": {
+                "test_mezan_mcp_ads_decision_marketing": 69,
+                "test_mezan_ai_team_runtime": 62,
+                "test_mezan_mcp_ai_team": 80
+              },
+              "amasi-r6-products.xml": {
+                "test_mezan_mcp_products_gateway_writes": 9,
+                "test_mezan_mcp_products_write": 46
+              },
+              "amasi-r6-price-matrix.xml": {
+                "test_mezan_mcp_products_price_matrix": 17
+              },
+              "amasi-meta-hourly.xml": {
+                "test_meta_dashboard_hourly_canonical_sync": 42
+              }
+            },
+            "not_global_total": true
+          },
+          "native20001_once": [
+            "backend.tests.test_mezan_budget_catalogue_capacity",
+            "test_snapchat_20001_native_rows_refuse_shared_capacity_and_close_cursor"
+          ],
+          "matrix": {
+            "numbered_observations": 17,
+            "current_alias_equals16_not_case18": true,
+            "recorded_provider_mutations0_and_catalogue_unchanged": true
+          },
+          "rawoption44": "Absent from AMASI XML; current Source G47 reviewed separately"
+        },
+        "original_log_sha256": "8c9eeef327a91abcc58b3c8c68839484fbf524db4fe3583b5bce7ec963975a2c",
+        "checkout_full_A_lines": [
+          131
+        ],
+        "logged_pass_summaries_not_summed": [
+          {
+            "line": 548,
+            "text": "1723 passed, 5 warnings in 357.57s (0:05:57)"
+          },
+          {
+            "line": 567,
+            "text": "33 passed in 0.85s"
+          },
+          {
+            "line": 586,
+            "text": "20 passed in 6.54s"
+          },
+          {
+            "line": 606,
+            "text": "93 passed in 14.91s"
+          },
+          {
+            "line": 644,
+            "text": "139 passed, 3 warnings in 3.74s"
+          },
+          {
+            "line": 676,
+            "text": "284 passed, 2 warnings in 12.70s"
+          },
+          {
+            "line": 764,
+            "text": "55 passed in 8.99s"
+          },
+          {
+            "line": 787,
+            "text": "17 passed in 1.64s"
+          },
+          {
+            "line": 809,
+            "text": "42 passed in 1.95s"
+          }
+        ],
+        "originals": [
+          {
+            "name": "ACTUAL-XML-FULL-IDENTITIES.json",
+            "bytes": 449747,
+            "sha256": "32c122903fd0526c717a032688b30d8c574de4ed6f36b7a279e50887aeadc7c6"
+          },
+          {
+            "name": "artifact-18470881581.api.json",
+            "bytes": 724,
+            "sha256": "b9ea2b3c64f2dfb93168fa2c78c5409a0058088df9847a50252285adc7affbf4"
+          },
+          {
+            "name": "artifact-18470881581.zip",
+            "bytes": 63700,
+            "sha256": "a93bb9c5c84850fde85eb007636e3cb20d34e294f7b9e3071c3c0c868949a88b"
+          },
+          {
+            "name": "ARTIFACT-MANIFEST.json",
+            "bytes": 9692,
+            "sha256": "28f2106ee92f845feffe505942c0a045d13e0ad67ae8e2f96c5fec52bec0edb9"
+          },
+          {
+            "name": "artifacts-api.json",
+            "bytes": 756,
+            "sha256": "af71648e4c80507ee3921b84db1bdfaa16b884c28c6991d734ab7c0cd2c38c9b"
+          },
+          {
+            "name": "CURRENT-SOURCE-GIT-GRAPH.json",
+            "bytes": 3173,
+            "sha256": "c9146395e87d8883d4165404b42cb72b7ab96522612ee93622aa34f477018ee4"
+          },
+          {
+            "name": "job-original.log",
+            "bytes": 142265,
+            "sha256": "8c9eeef327a91abcc58b3c8c68839484fbf524db4fe3583b5bce7ec963975a2c"
+          },
+          {
+            "name": "jobs-api.json",
+            "bytes": 5327,
+            "sha256": "8a3b0886deedc4c688dc1901f4370313f55bc8833cd8adbaf10aa1985be6eaa9"
+          },
+          {
+            "name": "run-api.json",
+            "bytes": 12404,
+            "sha256": "c88658364425bc2ed23831625a746c4c030be5421910383a40fd3bdd665d078d"
+          },
+          {
+            "name": "SOURCE-BODY-MANIFEST.json",
+            "bytes": 12290,
+            "sha256": "157cd0ae952bdfd2f3e7da2db41943dd42a092078129a8ed764bfedf23079691"
+          }
+        ],
+        "private_reader_sha256": "7377f4bf8c51e2b3c85558432898ed00a83c19ba7742f936306d7f6215e3d8d3",
+        "limits": [
+          "Current d025/e931 original execution only; predecessor Source/B tests or Focused487 are not transferred.",
+          "Groups are separate invocations and selected cohorts/subtests are not added as global unique tests.",
+          "Source intent intentionally remains the base inventory intent; no new financial B/intent is created or qualified here.",
+          "Static AST source hashes/bases do not claim every historical parameter multiset, provider behavior or complete financial/inventory capacity.",
+          "No repository code/helper/test execution/collection, CI rerun, source/ref/remote/App/guard/provider/financial writes. Private originals/review data only.",
+          "No full-rollup, Readiness, native /app rehearsal, deployment or owner release approval is conferred."
+        ]
+      }
+    },
+    {
+      "path": "cpu_source_contract/SOURCE-G47-53309743583/REVIEW.json",
+      "sha256": "f24a22c801a4f66f92f34ddc4d1e474260210863ba0c63024fd15515580e971a",
+      "data": {
+        "verdict": "PASS_BOUNDED_ORIGINAL_ME931_SOURCE_G47_EXECUTION_DATA_REVIEW_NOT_RELEASE_ACCEPTANCE",
+        "Source_A": "d025a9defcbfe572720f31d015ee928fa25113b0",
+        "base_M": "e9316b0aee1935f91fd6f404b24fdfd23a373450",
+        "Source_tree": "bd6dacfeccdba7f892092e2f6fc7f56a48267394",
+        "run": 53309743583,
+        "attempt": 1,
+        "job": 165093975185,
+        "artifact": 18470865510,
+        "artifact_IDs": [
+          18469489521,
+          18470053047,
+          18470322287,
+          18470332279,
+          18470865510
+        ],
+        "checks": {
+          "exact_A_run_attempt1_pull_request_success": true,
+          "job_API_head_checkout_exact_A_all_listed_steps_success": true,
+          "Source_A_sole_parent_M_tree_actual46_exact": true,
+          "API_artifact_heads_digest_size_CRC_actual_bodies": true,
+          "artifact_upload_IDs_linked_to_original_reviewed_job_log": true,
+          "all_current_XML_groups_actual_unique_full_identities_failure_error_skip0": true,
+          "current_workflow_exact_module_selection_for_each_XML": true,
+          "no_prior_Source_or_B_CI_acceptance_transfer": true,
+          "raw44_current_source_safe_AST_full_counter": true,
+          "identity48_actual_ids_current_declared_bases": true,
+          "linked_backend_inventory_native_XML_zero_failure_error_skip": true
+        },
+        "created_utc": "2027-01-02T14:29:34.869062+00:00",
+        "workflow_path": ".github/workflows/g47-focused-integration.yml",
+        "workflow_sha256": "32b00910b3daabac428949482b70033fc03cfb950ca667b20f2b047433497345",
+        "job_listed_steps": 25,
+        "retained_artifacts": [
+          {
+            "id": 18469489521,
+            "name": "g47-backend-d025a9defcbfe572720f31d015ee928fa25113b0",
+            "ZIP_bytes": 11167,
+            "ZIP_sha256": "9ca498285e44dd1878a071d96d00d7025ddfff6ae71b9c5f79d13f54d78a3328",
+            "CRC": "PASS",
+            "members": 1
+          },
+          {
+            "id": 18470053047,
+            "name": "g47-order-cost-d025a9defcbfe572720f31d015ee928fa25113b0",
+            "ZIP_bytes": 9894,
+            "ZIP_sha256": "d6da458c7af3b741226be5a1aac285695a5e29a5c0c06b2256b0412c0cdd6d05",
+            "CRC": "PASS",
+            "members": 1
+          },
+          {
+            "id": 18470322287,
+            "name": "native-inventory-d025a9defcbfe572720f31d015ee928fa25113b0",
+            "ZIP_bytes": 2175,
+            "ZIP_sha256": "51a9a46b1c656d4f1a50837678f04b63b5f87b9800ae7389202823e80724be36",
+            "CRC": "PASS",
+            "members": 1
+          },
+          {
+            "id": 18470332279,
+            "name": "supplier-bundle-d025a9defcbfe572720f31d015ee928fa25113b0",
+            "ZIP_bytes": 2388,
+            "ZIP_sha256": "1460e130bb3789703106e184cbe10f895b91e42c4f71df3246168b9a1067764f",
+            "CRC": "PASS",
+            "members": 1
+          },
+          {
+            "id": 18470865510,
+            "name": "salla-products-projection-d025a9defcbfe572720f31d015ee928fa25113b0",
+            "ZIP_bytes": 6932,
+            "ZIP_sha256": "23b26b94aafdae2bb99d3e47cb523bb50e809b490c586588a00bed9f0ab3d7cb",
+            "CRC": "PASS",
+            "members": 1
+          }
+        ],
+        "named_XML_groups_separate_not_summed": {
+          "g47-backend.xml": {
+            "actual_testcases": 495,
+            "distinct_full_class_name": 495,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "module_counts": {
+              "tests.test_g47_component_lifecycle_integration.ComponentRouteTests": 37,
+              "tests.test_g47_current_shipping.CurrentShippingTransactionTests": 3,
+              "tests.test_g47_historical_execution_evidence.HistoricalEvidenceTests": 4,
+              "tests.test_g47_historical_execution_evidence": 1,
+              "tests.test_g47_native_identity_integration.G47NativeIdentityIntegration": 6,
+              "tests.test_g47_opening_inventory.OpeningInventoryIntegration": 15,
+              "tests.test_g47_operational_boundary.OperationalCommitRetryPolicyTests": 15,
+              "tests.test_g47_operational_boundary.AccountingCommitRetryPolicyTests": 14,
+              "tests.test_g47_operational_boundary.OperationalBoundaryTests": 22,
+              "tests.test_g47_purchase_approval_integration.PurchaseApprovalMongoIntegration": 21,
+              "tests.test_g47_purchase_receiving": 6,
+              "tests.test_g47_ready_canonical_status_race.CanonicalStatusRaceTests": 21,
+              "tests.test_g47_ready_shipping_safety.CounterexampleTests": 3,
+              "tests.test_g47_ready_shipping_safety.SafetyTests": 10,
+              "tests.test_g47_ready_shipping_safety.StatusPolicyTests": 1,
+              "tests.test_g47_ready_shipping_safety.ProviderReadbackTests": 1,
+              "tests.test_g47_supplier_payment_integration.SupplierPaymentMongoIntegration": 16,
+              "tests.test_stock_component_consumption.ComponentRulesTests": 6,
+              "tests.test_stock_component_consumption.ComponentMongoTests": 24,
+              "tests.test_mz2_atomic_recovery.AtomicRecoveryTests": 16,
+              "tests.test_bundle_catalog_v2": 61,
+              "tests.test_bundle_fulfillment_v2.AutomaticAllocationTests": 7,
+              "tests.test_bundle_fulfillment_v2.BundleMongoTests": 28,
+              "tests.test_sold_bundles_v2": 3,
+              "tests.test_sold_bundles_v2.SoldBundleMongoTests": 1,
+              "tests.test_bundle_slot_choices": 28,
+              "tests.test_paid_bundle_files.PaidBundle": 31,
+              "tests.test_bundle_estimate_choices.SaleChoice": 6,
+              "tests.test_stock_order_files": 32,
+              "tests.test_opening_stock_policy_compat": 1,
+              "tests.test_customer_return_restock": 9,
+              "tests.test_inventory_pilot_handoff": 7,
+              "tests.test_pilot13_restock_coverage": 3,
+              "tests.test_product_bundle_policy": 28,
+              "tests.test_bundle_composition_lifecycle.CompositionLifecycleTests": 3,
+              "tests.test_bundle_composition_acceptance.ExactCompositionAcceptance": 5
+            },
+            "XML_sha256": "3f593d878330cd03b58c41c4e1c6c1d1be8433f6d6513bee8978f2c0d067375d"
+          },
+          "g47-order-cost.xml": {
+            "actual_testcases": 436,
+            "distinct_full_class_name": 436,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "module_counts": {
+              "tests.test_order_cost_authority": 16,
+              "tests.test_bundle_reporting_financial": 85,
+              "tests.test_bundle_reporting_cost_policy": 32,
+              "tests.test_bundle_financial_lifecycle.BundleFinancialLifecycleTests": 12,
+              "tests.test_order_cost_identity_projection": 4,
+              "tests.test_authority_review_regressions": 32,
+              "tests.test_order_cost_final_review": 13,
+              "tests.test_order_cost_authority_mongo": 10,
+              "tests.test_order_option_cost_snapshots": 4,
+              "tests.test_dashboard_bundle_cost_authority": 29,
+              "tests.test_dashboard_v2_product_cost": 19,
+              "tests.test_sold_products_report_v2": 4,
+              "tests.test_order_currency_accounting": 17,
+              "tests.test_order_cost_reporting_repair": 34,
+              "tests.test_order_cost_financial_readers": 10,
+              "tests.test_customer_cohort_profit_report": 5,
+              "tests.test_mezan_attribution_profit_bridge": 6,
+              "tests.test_mezan_attribution_owner_routes": 8,
+              "tests.test_bundle_base_definition_repair": 23,
+              "tests.test_snapchat_bundle_cost_authority": 10,
+              "tests.test_snapchat_campaign_profitability_exact_reuse_v2": 4,
+              "tests.test_snapchat_campaign_created_order_semantics_v1": 4,
+              "tests.test_snapchat_campaign_current_catalog_cost_v1": 5,
+              "tests.test_snapchat_profitability_cache_scope_v1": 3,
+              "tests.test_marketing_bundle_cost_authority": 18,
+              "tests.test_marketing_report_orders": 11,
+              "tests.test_marketing_reports": 18
+            },
+            "XML_sha256": "553199d96a5ea7302d7168cb70e486db3935a832403708a1c0f026bf7fba4be0"
+          },
+          "native-inventory.xml": {
+            "actual_testcases": 68,
+            "distinct_full_class_name": 68,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "module_counts": {
+              "tests.test_inventory_stocktake": 14,
+              "tests.test_inventory_stocktake_permissions": 3,
+              "tests.test_inventory_stocktake_integration.StocktakeMongoIntegration": 28,
+              "tests.test_purchase_configuration_contract": 19,
+              "tests.test_native_purchase_configuration_mongo.NativePurchaseConfigurationMongo": 4
+            },
+            "XML_sha256": "568df8b54322b142001c70cb0734c32041d7601e4e437e8cb7dbd436a8ec4cc7"
+          },
+          "supplier-bundle.xml": {
+            "actual_testcases": 120,
+            "distinct_full_class_name": 120,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "module_counts": {
+              "tests.test_bundle_supplier_pieces": 69,
+              "tests.test_bundle_supplier_adoption": 51
+            },
+            "XML_sha256": "1123feea93cb1c6bc2de86672698839b8d58236adce75f6ebf365f6668271043"
+          },
+          "salla-products-projection.xml": {
+            "actual_testcases": 316,
+            "distinct_full_class_name": 316,
+            "failures": 0,
+            "errors": 0,
+            "skipped": 0,
+            "module_counts": {
+              "tests.test_salla_products_projection": 13,
+              "tests.test_salla_products_projection_integration.SallaProductsProjectionIntegrationTests": 4,
+              "tests.test_salla_products_projection_repair": 38,
+              "tests.test_salla_order_items_snapshot.CompleteOrderItemsTests": 9,
+              "tests.test_salla_order_items_snapshot.CompleteOrderItemsFetchTests": 12,
+              "tests.test_shipping_pending_snapshot_recovery.PendingPrintTests": 3,
+              "tests.test_salla_raw_snapshot_preservation": 5,
+              "tests.test_salla_order_creation_preservation": 28,
+              "tests.test_salla_single_order_status_resync": 3,
+              "tests.test_order_engine_salla_refresh": 8,
+              "tests.test_salla_scheduled_reconciliation": 52,
+              "tests.test_salla_sync_component_snapshot.SyncComponentSnapshotTests": 28,
+              "tests.test_salla_sync_component_snapshot.StaleCreationOptionsMongoTests": 7,
+              "tests.test_sold_product_cost_details": 14,
+              "tests.test_report_raw_option_recovery": 44,
+              "tests.test_report_option_identity": 48
+            },
+            "XML_sha256": "64d1007c04ea14fba9a5efa39277e0cba802b5edb2a651a153b2b6ff8cd87ee7"
+          }
+        },
+        "specific_evidence": {
+          "rawoption44": {
+            "actual": 44,
+            "full_counter_exact_current_source_safe_AST": true
+          },
+          "option_identity48": {
+            "actual": 48,
+            "full_actual_identities_unique_current_declared_bases_match": true
+          },
+          "projection_actual": 316,
+          "linked_backend_XML_groups": "Every retained linked backend artifact XML is counted separately and checked for unique full identity/no failure/error/skip; actual counts reported, not inferred from a prior run.",
+          "subtests": "Any subtests in log remain separate from JUnit testcase totals"
+        },
+        "original_log_sha256": "f52c8990943ea77e04a5b03e45cdb7dff154b6b3c3afc2b464dd73ed383433fc",
+        "checkout_full_A_lines": [
+          129,
+          140
+        ],
+        "logged_pass_summaries_not_summed": [
+          {
+            "line": 440,
+            "text": "316 passed, 2 warnings, 98 subtests passed in 37.00s"
+          },
+          {
+            "line": 568,
+            "text": "495 passed, 5 warnings, 127 subtests passed in 177.43s (0:02:57)"
+          },
+          {
+            "line": 586,
+            "text": "68 passed in 19.22s"
+          },
+          {
+            "line": 630,
+            "text": "120 passed, 74 warnings in 50.40s"
+          },
+          {
+            "line": 929,
+            "text": "436 passed, 7 warnings in 22.69s"
+          }
+        ],
+        "originals": [
+          {
+            "name": "ACTUAL-XML-FULL-IDENTITIES.json",
+            "bytes": 238601,
+            "sha256": "8e637dc4472106cedfbdf251a94a27489cbfd282f9d44de5aa613de16f15bf05"
+          },
+          {
+            "name": "artifact-18469489521.api.json",
+            "bytes": 751,
+            "sha256": "fa49ba21a27f4f092478153caf2ceda8563e56572e805b251a5a670e98ad4dcd"
+          },
+          {
+            "name": "artifact-18469489521.zip",
+            "bytes": 11167,
+            "sha256": "9ca498285e44dd1878a071d96d00d7025ddfff6ae71b9c5f79d13f54d78a3328"
+          },
+          {
+            "name": "artifact-18470053047.api.json",
+            "bytes": 753,
+            "sha256": "585f7332e7e6443e7668ae0eb819be31c1e2055e66d6c42d717cca20d09a71b1"
+          },
+          {
+            "name": "artifact-18470053047.zip",
+            "bytes": 9894,
+            "sha256": "d6da458c7af3b741226be5a1aac285695a5e29a5c0c06b2256b0412c0cdd6d05"
+          },
+          {
+            "name": "artifact-18470322287.api.json",
+            "bytes": 755,
+            "sha256": "7da0eedb111f6883b92d928130474046ea594a54109b9b4dce09a92671bae8d0"
+          },
+          {
+            "name": "artifact-18470322287.zip",
+            "bytes": 2175,
+            "sha256": "51a9a46b1c656d4f1a50837678f04b63b5f87b9800ae7389202823e80724be36"
+          },
+          {
+            "name": "artifact-18470332279.api.json",
+            "bytes": 754,
+            "sha256": "b7dda80b43e92d943e0a7e06c77d5347a7eba344a5e23444694696549797af83"
+          },
+          {
+            "name": "artifact-18470332279.zip",
+            "bytes": 2388,
+            "sha256": "1460e130bb3789703106e184cbe10f895b91e42c4f71df3246168b9a1067764f"
+          },
+          {
+            "name": "artifact-18470865510.api.json",
+            "bytes": 764,
+            "sha256": "12e63f0af965b15d8a0f5d584ed7e8d555bf5c82d08de612749d303855eee74a"
+          },
+          {
+            "name": "artifact-18470865510.zip",
+            "bytes": 6932,
+            "sha256": "23b26b94aafdae2bb99d3e47cb523bb50e809b490c586588a00bed9f0ab3d7cb"
+          },
+          {
+            "name": "ARTIFACT-MANIFEST.json",
+            "bytes": 2609,
+            "sha256": "6345f74eee830d6ba5fd000233ff52f6d693e34447fe895b67731bf6c62bb871"
+          },
+          {
+            "name": "artifacts-api.json",
+            "bytes": 4565,
+            "sha256": "ad52a93b971cf3e1a893ad77e1e3ef96fbdaec4c64f8e3792af1b30319d1d142"
+          },
+          {
+            "name": "CURRENT-SOURCE-GIT-GRAPH.json",
+            "bytes": 3173,
+            "sha256": "c9146395e87d8883d4165404b42cb72b7ab96522612ee93622aa34f477018ee4"
+          },
+          {
+            "name": "job-original.log",
+            "bytes": 96973,
+            "sha256": "f52c8990943ea77e04a5b03e45cdb7dff154b6b3c3afc2b464dd73ed383433fc"
+          },
+          {
+            "name": "jobs-api.json",
+            "bytes": 9036,
+            "sha256": "dd5bd12978c5331ed26b4b5d76b8ad70251161cdc3141f8d26c23d73578b2252"
+          },
+          {
+            "name": "run-api.json",
+            "bytes": 12403,
+            "sha256": "9344237502b5e4402b09db7bac4f5fa4fd0e4e8b32268c24dabe25e820049b7b"
+          },
+          {
+            "name": "SOURCE-BODY-MANIFEST.json",
+            "bytes": 14678,
+            "sha256": "db4ad9fe119926c8a09c7ea98e53e02f6c90827f921565326b71ffed8af9cf99"
+          }
+        ],
+        "private_reader_sha256": "7377f4bf8c51e2b3c85558432898ed00a83c19ba7742f936306d7f6215e3d8d3",
+        "limits": [
+          "Current d025/e931 original execution only; predecessor Source/B tests or Focused487 are not transferred.",
+          "Groups are separate invocations and selected cohorts/subtests are not added as global unique tests.",
+          "Source intent intentionally remains the base inventory intent; no new financial B/intent is created or qualified here.",
+          "Static AST source hashes/bases do not claim every historical parameter multiset, provider behavior or complete financial/inventory capacity.",
+          "No repository code/helper/test execution/collection, CI rerun, source/ref/remote/App/guard/provider/financial writes. Private originals/review data only.",
+          "No full-rollup, Readiness, native /app rehearsal, deployment or owner release approval is conferred."
+        ]
+      }
+    },
+    {
+      "path": "qa_current_acceptance/SOURCE-READINESS-53309743819/INDEPENDENT-READINESS-CANDIDATE-GIT-REVIEW.json",
+      "sha256": "b6fa7fe6161ec1cb76fcbb32241f76a8ed755368060ff014771700f91321886c",
+      "data": {
+        "at": "2027-01-02T14:28:33.605121+00:00",
+        "verdict": "ORIGINAL_SOURCE_READINESS_AND_NEW_CANDIDATE_DATA_GIT_REVIEW_PASSED_WITH_EXPLICIT_NATIVE_AND_B_LIMITS",
+        "Source_A": "d025a9defcbfe572720f31d015ee928fa25113b0",
+        "Source_tree": "bd6dacfeccdba7f892092e2f6fc7f56a48267394",
+        "base_M": "e9316b0aee1935f91fd6f404b24fdfd23a373450",
+        "run": 53309743819,
+        "attempt": 1,
+        "workflow_conclusion": "success",
+        "event": "pull_request",
+        "artifact": 18470890747,
+        "artifact_name": "release-v5-reviewed-intent-candidate",
+        "archive_path": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\qa_current_acceptance\\SOURCE-READINESS-53309743819\\candidate-18470890747.zip",
+        "archive_bytes": 523243,
+        "archive_sha256": "7c875fdcb8d14a18d91ddd122037c592e55d449248c1087ce34b085f72a3446e",
+        "CRC_OK": true,
+        "all_archive_members": [
+          {
+            "name": "release-intent-v5.json",
+            "bytes": 1834721,
+            "sha256": "ad83153c87568d23b5df22499dfc2a39cc5562999dfac610df8bc857fc6d94f5",
+            "CRC": 3947427199
+          }
+        ],
+        "candidate_path": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\qa_current_acceptance\\SOURCE-READINESS-53309743819\\release-intent-v5.json",
+        "candidate_bytes": 1834721,
+        "candidate_sha256": "ad83153c87568d23b5df22499dfc2a39cc5562999dfac610df8bc857fc6d94f5",
+        "candidate_release_id_as_data": "rg5-93f664d6c11f069c83f4c87f87e97dd78abc115c62c79b4d891b418c781efc0e",
+        "checks": {
+          "exact_canonical_intent_keys": true,
+          "typed_schema2_protocol5_kind_and_production_branch": true,
+          "new_Source_A_and_J_exact": true,
+          "no_source_intent_history": true,
+          "backend_runtime_source_all_Git_blobs_modes_bytes_hashes_delta_and_roots_exact": true,
+          "release_control_source_all_Git_blobs_modes_bytes_hashes_delta_and_roots_exact": true,
+          "frontend_all_Git_bodies_and_records_exact": true,
+          "frontend_tree_oid_and_canonical_digest_exact": true,
+          "critical_exact_set_and_Git_hashes": true,
+          "frontend_embedded_build_and_two_pass_proof_pure_data_validation": true,
+          "frontend_source_summary_bound_to_build": true,
+          "approved_public_client_environment_exact_and_hash_bound_no_values_reported": true,
+          "runtime_payload_canonical_typed_header": true,
+          "all_runtime_mirrors_type_exact": true,
+          "runtime_control_summary_exact": true,
+          "deterministic_release_id_exact": true
+        },
+        "manifests": {
+          "backend_runtime_source": {
+            "file_count": 1816,
+            "manifest_sha256": "59e3feb3b18d0dd282a3c9d01454b82c91f2771688fa80e574fcb06d6dd214ee",
+            "scope_tree_oid": "469710cde3b781e8fb739753d36e14413540ad7e",
+            "source_root_tree_oid": "bd6dacfeccdba7f892092e2f6fc7f56a48267394"
+          },
+          "release_control_source": {
+            "file_count": 376,
+            "manifest_sha256": "94ddf8420a224925cd6111207bd74ac78164bedb1add101f8d4a9b55c98a9b84",
+            "scope_tree_oid": "c0d758848f868f253cd88e014846e84152af4c2a",
+            "source_root_tree_oid": "bd6dacfeccdba7f892092e2f6fc7f56a48267394"
+          },
+          "frontend_source": {
+            "file_count": 1523,
+            "tree_sha256": "e68d40075c9564904b005c4a2303c5077bb6a6fe841d8ae2678b270380bdd651",
+            "git_tree_oid": "f902ccb9c792e8a9814479e226231e76062db889"
+          }
+        },
+        "critical_files_count": 6,
+        "frontend_proof_summary": {
+          "source": "d025a9defcbfe572720f31d015ee928fa25113b0",
+          "retained_pass": 2,
+          "passes": [
+            1,
+            2
+          ],
+          "artifact_tree_sha256": "04a0c419c6a5e69664cab8fecb1701c11e758827768310f9b6c0f7e79c7167c1",
+          "toolchain": {
+            "node": "22.23.2",
+            "yarn": "1.22.22",
+            "vite": "8.2.6"
+          },
+          "asset_records": 358,
+          "public_file_records": 397,
+          "proof_file": {
+            "path": "frontend/.release/reproducible-build.json",
+            "bytes": 1521,
+            "sha256": "f69929865ba8715de44ff2f77aa5ae6c0498cc7c7ed95f344407f6a7e00df306"
+          },
+          "build_meta_record": {
+            "path": "build-meta.json",
+            "bytes": 621028,
+            "sha256": "42765905e94e2e663d6823bb85d13e436120d71c2941447bdb61abad88ec577d"
+          }
+        },
+        "executed_original_jobs": [
+          {
+            "id": 165093975733,
+            "name": "Host Node 24.19.0 engine and dispatcher contract",
+            "bytes": 17984,
+            "sha256": "62a2f23fc331c86fe28ac77bc7f574e6d95e2ba2c38caa67ed8447aa7ed7dd8c",
+            "workflow_job_conclusion": "success",
+            "GitHub_error_annotations": 0,
+            "missing_release_identity_diagnostics": 0,
+            "negative_validation_diagnostic_lines": 0,
+            "explicit_unittest_summary": [],
+            "TAP_summary_lines": [],
+            "frontend_build_identity_lines": []
+          },
+          {
+            "id": 165093976036,
+            "name": "Backend preflight",
+            "bytes": 16828,
+            "sha256": "20f2822125c4e8da8422a2f73389e7ad9aa44f14ea73614987cf47c017319440",
+            "workflow_job_conclusion": "success",
+            "GitHub_error_annotations": 0,
+            "missing_release_identity_diagnostics": 1,
+            "negative_validation_diagnostic_lines": 10,
+            "explicit_unittest_summary": [
+              [
+                "163",
+                "4.402"
+              ]
+            ],
+            "TAP_summary_lines": [],
+            "frontend_build_identity_lines": []
+          },
+          {
+            "id": 165093976081,
+            "name": "Frontend build",
+            "bytes": 931298,
+            "sha256": "cc1f58bfef927fad5748daf8c3b82868425a428650844021d1a50ab8ee1ce540",
+            "workflow_job_conclusion": "success",
+            "GitHub_error_annotations": 0,
+            "missing_release_identity_diagnostics": 3,
+            "negative_validation_diagnostic_lines": 3,
+            "explicit_unittest_summary": [],
+            "TAP_summary_lines": [
+              "2027-01-02T14:24:23.3871174Z # tests 57",
+              "2027-01-02T14:24:23.3871691Z # pass 57",
+              "2027-01-02T14:24:23.3871935Z # fail 0",
+              "2027-01-02T14:24:23.3872207Z # cancelled 0",
+              "2027-01-02T14:24:23.3872455Z # skipped 0"
+            ],
+            "frontend_build_identity_lines": [
+              "04a0c419c6a5e69664cab8fecb1701c11e758827768310f9b6c0f7e79c7167c1",
+              "04a0c419c6a5e69664cab8fecb1701c11e758827768310f9b6c0f7e79c7167c1"
+            ],
+            "original_candidate_loader_command_logged": true,
+            "new_artifact_upload_ID_logged": true,
+            "both_printed_build_tree_digests_match_embedded_candidate": true
+          },
+          {
+            "id": 165093976244,
+            "name": "Host Node 20.20.2 engine and dispatcher contract",
+            "bytes": 20224,
+            "sha256": "b9af4062b5696695155b5f0ba28adbedce43dffb23b2ef16e2c330d682dd2d61",
+            "workflow_job_conclusion": "success",
+            "GitHub_error_annotations": 0,
+            "missing_release_identity_diagnostics": 0,
+            "negative_validation_diagnostic_lines": 0,
+            "explicit_unittest_summary": [],
+            "TAP_summary_lines": [
+              "2027-01-02T14:23:59.7326256Z # tests 10",
+              "2027-01-02T14:23:59.7330505Z # pass 10",
+              "2027-01-02T14:23:59.7331232Z # fail 0",
+              "2027-01-02T14:23:59.7331483Z # cancelled 0",
+              "2027-01-02T14:23:59.7331746Z # skipped 0"
+            ],
+            "frontend_build_identity_lines": []
+          }
+        ],
+        "conditional_skipped_jobs": [
+          {
+            "id": 165095439677,
+            "name": "Emergent Host Node ${{ matrix.host-node }} clean-clone adapter rehearsal"
+          },
+          {
+            "id": 165095440136,
+            "name": "Emergent manual redeploy required"
+          }
+        ],
+        "original_input_manifest_sha256": "024d2e5767032ad6d21738cf58a9c9dd13c25bad53bf2e68252b706f7b334b43",
+        "original_API_metadata_sha256": "43c3bf672a940435ad7ed3845acbd39b40e5e01dadfd28d4a83f57a8015f32c4",
+        "limits": [
+          "This is the new Source A Readiness result only. Four jobs succeeded; the clean-clone adapter rehearsal and manual redeploy jobs were conditionally skipped and receive no executed credit.",
+          "Candidate ZIP contains only the tracked-intent candidate JSON. Embedded build/proof records are structurally validated and bound to Git; this reader does not possess/re-hash all compiled frontend output bytes. The original Frontend job ran the builds and verification, with both printed tree digests matching the embedded candidate.",
+          "Source job logs retain missing ignored backend/release_identity.json diagnostics, and Backend unit logs retain validation-denial diagnostics. They are preserved with context and successful job conclusions; they are not original /app or live runtime identity evidence.",
+          "This bounded review deliberately calls Git/data and pure embedded-proof validators only. It does not call full local filesystem loaders, bypass Windows permission gates, materialize ignored output or change environment acceptance rules.",
+          "No old Source64f/B033 candidate, job, run, release identity or approval was reused. The complete fresh Source PR CI plus independent inventory workflow_dispatch, current-origin check, candidate adoption and new B/B47 remain Root decisions after their gates.",
+          "No /app rehearsal/guard/lease/deploy/publish/worker or financial/ad write occurred. Source/worktree and refs were unchanged; imported validators used bytecode disabled and read-only Git flags."
+        ],
+        "candidate_adopted": false,
+        "B_created": false,
+        "Source_wide_CI_accepted": false,
+        "native_App_rehearsal": false,
+        "Production_changed": false
+      }
+    },
+    {
+      "path": "qa_current_acceptance/SOURCE-INVENTORY-DISPATCH-53309812892/INDEPENDENT-INVENTORY-DISPATCH-REVIEW.json",
+      "sha256": "d2c8131109ea057f060cd3979a7944ee7c0779e91ce0cd770d53501474b8329e",
+      "data": {
+        "verdict": "PASS_ORIGINAL_GITHUB_CI_DISPATCH_EVIDENCE_ONLY",
+        "at": "2027-01-02T14:37:54.860518+00:00",
+        "source_A": "d025a9defcbfe572720f31d015ee928fa25113b0",
+        "source_tree": "bd6dacfeccdba7f892092e2f6fc7f56a48267394",
+        "base_M": "e9316b0aee1935f91fd6f404b24fdfd23a373450",
+        "source_branch": "codex/amasi-unified-finance-20270102-me931",
+        "run_id": 53309812892,
+        "run_attempt": 1,
+        "event": "workflow_dispatch",
+        "workflow_api_id": 476785789,
+        "workflow_path": ".github/workflows/inventory-integrity-2703.yml",
+        "workflow_sha256": "228df649bc1b4cd23bb5ecc7dd8449615706d5c1f0aa38ed4c36ef1ec79b4560",
+        "workflow_conclusion": "success",
+        "jobs": [
+          {
+            "id": 165094196690,
+            "name": "monitoring-ui",
+            "conclusion": "success",
+            "steps": [
+              {
+                "number": 1,
+                "name": "Set up job",
+                "conclusion": "success"
+              },
+              {
+                "number": 2,
+                "name": "Run actions/checkout@v4",
+                "conclusion": "success"
+              },
+              {
+                "number": 3,
+                "name": "Run actions/setup-node@v4",
+                "conclusion": "success"
+              },
+              {
+                "number": 4,
+                "name": "Run corepack enable && corepack prepare yarn@1.22.22 --activate",
+                "conclusion": "success"
+              },
+              {
+                "number": 5,
+                "name": "Run yarn --cwd frontend install --frozen-lockfile --non-interactive",
+                "conclusion": "success"
+              },
+              {
+                "number": 6,
+                "name": "Verify current-owner monitoring and no correction controls",
+                "conclusion": "success"
+              },
+              {
+                "number": 7,
+                "name": "Require executed UI tests",
+                "conclusion": "success"
+              },
+              {
+                "number": 8,
+                "name": "Run actions/upload-artifact@v4",
+                "conclusion": "success"
+              },
+              {
+                "number": 15,
+                "name": "Post Run actions/setup-node@v4",
+                "conclusion": "success"
+              },
+              {
+                "number": 16,
+                "name": "Post Run actions/checkout@v4",
+                "conclusion": "success"
+              },
+              {
+                "number": 17,
+                "name": "Complete job",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 165094196921,
+            "name": "native-lifecycle",
+            "conclusion": "success",
+            "steps": [
+              {
+                "number": 1,
+                "name": "Set up job",
+                "conclusion": "success"
+              },
+              {
+                "number": 2,
+                "name": "Run actions/checkout@v4",
+                "conclusion": "success"
+              },
+              {
+                "number": 3,
+                "name": "Run actions/setup-python@v5",
+                "conclusion": "success"
+              },
+              {
+                "number": 4,
+                "name": "Install production-constrained inventory test dependencies",
+                "conclusion": "success"
+              },
+              {
+                "number": 5,
+                "name": "Start this job's disposable replica set and standalone",
+                "conclusion": "success"
+              },
+              {
+                "number": 6,
+                "name": "Verify native intake, movement, source and shipping compatibility",
+                "conclusion": "success"
+              },
+              {
+                "number": 7,
+                "name": "Reject empty, skipped or failing acceptance",
+                "conclusion": "success"
+              },
+              {
+                "number": 8,
+                "name": "Run actions/upload-artifact@v4",
+                "conclusion": "success"
+              },
+              {
+                "number": 9,
+                "name": "Remove only this job's disposable containers",
+                "conclusion": "success"
+              },
+              {
+                "number": 17,
+                "name": "Post Run actions/setup-python@v5",
+                "conclusion": "success"
+              },
+              {
+                "number": 18,
+                "name": "Post Run actions/checkout@v4",
+                "conclusion": "success"
+              },
+              {
+                "number": 19,
+                "name": "Complete job",
+                "conclusion": "success"
+              }
+            ]
+          }
+        ],
+        "artifacts": [
+          {
+            "artifact": 18470856224,
+            "name": "inventory-2703-native-d025a9defcbfe572720f31d015ee928fa25113b0",
+            "archive": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\qa_current_acceptance\\SOURCE-INVENTORY-DISPATCH-53309812892\\original-artifacts\\18470856224\\18470856224.zip",
+            "bytes": 19894,
+            "sha256": "b0672b1b41e6cc649c3dc07906216d061f065e9b6539e05614c69b46ef4d8443",
+            "CRC_OK": true,
+            "members": [
+              {
+                "name": "inventory-2703-tests.xml",
+                "bytes": 160687,
+                "sha256": "6f4e194086fc79f5601259e645fe61671588ec0c9462c58a9674cdeff722e24d",
+                "CRC": 2065067496
+              }
+            ]
+          },
+          {
+            "artifact": 18470368272,
+            "name": "inventory-2703-ui-d025a9defcbfe572720f31d015ee928fa25113b0",
+            "archive": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\qa_current_acceptance\\SOURCE-INVENTORY-DISPATCH-53309812892\\original-artifacts\\18470368272\\18470368272.zip",
+            "bytes": 2921,
+            "sha256": "06cc56670276569a57b2cca1359d3bf5229d6e1be01892cfa2a62590afebeeb2",
+            "CRC_OK": true,
+            "members": [
+              {
+                "name": "inventory-2703-ui.json",
+                "bytes": 17108,
+                "sha256": "cf83189f8f32bbec191595040dba21ac9d0cd9fa54f1eacc759ac34fcc6ec4bc",
+                "CRC": 1593722110
+              }
+            ]
+          }
+        ],
+        "checks": [
+          {
+            "check": "planned contract pinned independently before execution",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "actual run identity and successful first dispatch attempt",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "actual run source tree matches committed source",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "two original jobs, exact IDs and successful executed steps",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "exact two current-run nonexpired artifacts",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "artifact 18470856224 API digest and archive size",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "artifact 18470856224 exact source-bound name",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "artifact 18470856224 CRC and complete safe single-member set",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "artifact 18470856224 all member bytes/hash/CRC and preserved extraction",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "artifact 18470368272 API digest and archive size",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "artifact 18470368272 exact source-bound name",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "artifact 18470368272 CRC and complete safe single-member set",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "artifact 18470368272 all member bytes/hash/CRC and preserved extraction",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "job 165094196690 original log preserved exactly",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "job 165094196921 original log preserved exactly",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "source sole parent and Git tree exact",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "37 native and five UI distinct planned targets",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "preserved base/source mode/blob/body: .github/workflows/inventory-integrity-2703.yml",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "preserved base/source mode/blob/body: backend/tests/requirements-inventory-integrity.txt",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "preserved base/source mode/blob/body: backend/tests/test_inventory_order_reconciliation.py",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "preserved base/source mode/blob/body: backend/tests/test_inventory_order_intake.py",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "preserved base/source mode/blob/body: backend/tests/test_inventory_component_intake.py",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "preserved base/source mode/blob/body: backend/tests/test_inventory_option_cost_bridge.py",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "preserved base/source mode/blob/body: backend/tests/test_report_option_identity.py",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "preserved base/source mode/blob/body: backend/tests/test_report_raw_option_recovery.py",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "preserved base/source mode/blob/body: backend/tests/test_inventory_reservation_lifecycle.py",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "preserved base/source mode/blob/body: backend/tests/test_inventory_intake_pipeline.py",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "preserved base/source mode/blob/body: backend/tests/test_inventory_pending_review_transition.py",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "preserved base/source mode/blob/body: backend/tests/test_inventory_status_source_shapes.py",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "preserved base/source mode/blob/body: backend/tests/test_inventory_pilot_lifecycle_compatibility.py",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "preserved base/source mode/blob/body: backend/tests/test_inventory_pilot_handoff.py",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "preserved base/source mode/blob/body: backend/tests/test_pilot13_restock_coverage.py",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "preserved base/source mode/blob/body: backend/tests/test_erp_inventory_source_wire.py",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "preserved base/source mode/blob/body: backend/tests/test_erp_inventory_source_service.py",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "preserved base/source mode/blob/body: backend/tests/test_inventory_integrity_read.py",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "preserved base/source mode/blob/body: backend/tests/test_inventory_integrity_mongo.py",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "preserved base/source mode/blob/body: backend/tests/test_inventory_salla_observer.py",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "preserved base/source mode/blob/body: backend/tests/test_inventory_worker_runtime.py",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "preserved base/source mode/blob/body: backend/tests/test_inventory_exchange_link.py",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "preserved base/source mode/blob/body: backend/tests/test_stock_component_consumption.py",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "preserved base/source mode/blob/body: backend/tests/test_supplier_component_consumption_deferral.py",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "preserved base/source mode/blob/body: backend/tests/test_bundle_fulfillment_v2.py",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "preserved base/source mode/blob/body: backend/tests/test_g47_component_lifecycle_integration.py",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "preserved base/source mode/blob/body: backend/tests/test_customer_return_restock.py",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "preserved base/source mode/blob/body: backend/tests/test_operational_salla_release.py",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "preserved base/source mode/blob/body: backend/tests/test_inventory_stocktake.py",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "preserved base/source mode/blob/body: backend/tests/test_inventory_stocktake_integration.py",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "preserved base/source mode/blob/body: backend/tests/test_product_inventory_rules.py",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "preserved base/source mode/blob/body: backend/tests/test_product_inventory_receipt_routes.py",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "preserved base/source mode/blob/body: backend/tests/test_product_fulfillment_rules.py",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "preserved base/source mode/blob/body: backend/tests/test_salla_inventory_sync_rules.py",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "preserved base/source mode/blob/body: backend/tests/test_fulfillment_v2_contract.py",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "preserved base/source mode/blob/body: backend/tests/test_salla_webhook_inbox.py",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "preserved base/source mode/blob/body: backend/tests/test_salla_webhook_inbox_mongo.py",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "preserved base/source mode/blob/body: backend/tests/test_salla_webhook_ingress_queue.py",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "preserved base/source mode/blob/body: backend/tests/test_order_engine_salla_refresh.py",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "preserved base/source mode/blob/body: frontend/src/pages/inventory/InventoryIntegrityView.test.jsx",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "preserved base/source mode/blob/body: frontend/src/pages/operational/InventoryWorkspace.test.jsx",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "preserved base/source mode/blob/body: frontend/src/pages/inventory/ExchangeInventoryBinding.test.jsx",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "preserved base/source mode/blob/body: frontend/src/pages/operational/CustomerExchanges.test.jsx",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "preserved base/source mode/blob/body: frontend/src/services/exchangeInventory.test.js",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "dispatch checkout uses requested SHA and unchanged workflow provides source/tree probes",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "all37 native command targets exact planned set and unique",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "inventory dependency lane preserves reviewed constraint and pytest-asyncio pin",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "native original checkout and explicit HEAD/tree outputs exact",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "UI actual checkout observed exact source SHA",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "native actual job commands and disposable dependency lane observed",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "UI actual frozen installation, Node/Yarn lane and five command paths observed",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "native 892 actual unique testcase identities, all37 complete, zero failure/error/skipped",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "native suite attributes zero failure/error/skip and aware timestamp",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "suite aggregate reconciles22 passed subtests separately without inflating unique IDs",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "native original result gate executed successfully",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "UI actual summary63 tests/5suites, no failure/pending/todo/interruption",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "UI file executed and passed: src/pages/inventory/ExchangeInventoryBinding.test.jsx",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "UI file executed and passed: src/pages/operational/InventoryWorkspace.test.jsx",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "UI file executed and passed: src/pages/operational/CustomerExchanges.test.jsx",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "UI file executed and passed: src/pages/inventory/InventoryIntegrityView.test.jsx",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "UI file executed and passed: src/services/exchangeInventory.test.js",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "UI five exact declared files and63 unique full identities",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "UI original result gate executed successfully",
+            "passed": true,
+            "details": null
+          }
+        ],
+        "check_count": 80,
+        "native": {
+          "actual_testcase_elements": 892,
+          "unique_testcase_identities": 892,
+          "modules": 37,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0,
+          "suite_aggregate_tests": 914,
+          "passed_subtests_separate": 22,
+          "subtest_reconciliation": "914 aggregate = 892 actual unique testcase elements + 22 passed subtests in original stdout; no separate XML identities claimed for subtests",
+          "module_counts": {
+            "test_bundle_fulfillment_v2": 35,
+            "test_customer_return_restock": 9,
+            "test_erp_inventory_source_service": 35,
+            "test_erp_inventory_source_wire": 82,
+            "test_fulfillment_v2_contract": 16,
+            "test_g47_component_lifecycle_integration": 37,
+            "test_inventory_component_intake": 20,
+            "test_inventory_exchange_link": 15,
+            "test_inventory_intake_pipeline": 15,
+            "test_inventory_integrity_mongo": 18,
+            "test_inventory_integrity_read": 27,
+            "test_inventory_option_cost_bridge": 12,
+            "test_inventory_order_intake": 23,
+            "test_inventory_order_reconciliation": 18,
+            "test_inventory_pending_review_transition": 10,
+            "test_inventory_pilot_handoff": 7,
+            "test_inventory_pilot_lifecycle_compatibility": 25,
+            "test_inventory_reservation_lifecycle": 35,
+            "test_inventory_salla_observer": 20,
+            "test_inventory_status_source_shapes": 7,
+            "test_inventory_stocktake": 14,
+            "test_inventory_stocktake_integration": 28,
+            "test_inventory_worker_runtime": 5,
+            "test_operational_salla_release": 56,
+            "test_order_engine_salla_refresh": 8,
+            "test_pilot13_restock_coverage": 3,
+            "test_product_fulfillment_rules": 25,
+            "test_product_inventory_receipt_routes": 10,
+            "test_product_inventory_rules": 10,
+            "test_report_option_identity": 48,
+            "test_report_raw_option_recovery": 44,
+            "test_salla_inventory_sync_rules": 27,
+            "test_salla_webhook_inbox": 27,
+            "test_salla_webhook_inbox_mongo": 11,
+            "test_salla_webhook_ingress_queue": 26,
+            "test_stock_component_consumption": 30,
+            "test_supplier_component_consumption_deferral": 54
+          },
+          "original_checkout_and_tree_output_lines": [
+            {
+              "line": 131,
+              "text": "d025a9defcbfe572720f31d015ee928fa25113b0"
+            },
+            {
+              "line": 503,
+              "text": "d025a9defcbfe572720f31d015ee928fa25113b0"
+            },
+            {
+              "line": 504,
+              "text": "bd6dacfeccdba7f892092e2f6fc7f56a48267394"
+            }
+          ],
+          "python": "3.12.16",
+          "mongo": "7.0.16 disposable loopback replica set27273 and standalone27274",
+          "warnings_summary_original": "warnings summary ===============================\n2027-01-02T14:28:38.5983349Z backend/tests/test_report_raw_option_recovery.py::test_dashboard_and_sold_http_read_provider_choices_without_writes\n2027-01-02T14:28:38.5985790Z   /home/runner/work/AMASI-SA/AMASI-SA/backend/recurring_obligations_routes.py:295: PydanticDeprecatedSince20: Pydantic V1 style `@root_validator` validators are deprecated. You should migrate to Pydantic V2 style `@model_validator` validators, see the migration guide for more details. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/\n2027-01-02T14:28:38.5988709Z     @root_validator(skip_on_failure=True)\n2027-01-02T14:28:38.5989017Z \n2027-01-02T14:28:38.5989553Z backend/tests/test_report_raw_option_recovery.py::test_dashboard_and_sold_http_read_provider_choices_without_writes\n2027-01-02T14:28:38.5991107Z   /home/runner/work/AMASI-SA/AMASI-SA/backend/recurring_obligations_routes.py:319: PydanticDeprecatedSince20: Pydantic V1 style `@root_validator` validators are deprecated. You should migrate to Pydantic V2 style `@model_validator` validators, see the migration guide for more details. Deprecated in Pydantic V2.0 to be removed in V3.0. See Pydantic V2 Migration Guide at https://errors.pydantic.dev/2.13/migration/\n2027-01-02T14:28:38.5992363Z     @root_validator(skip_on_failure=True)\n2027-01-02T14:28:38.5992521Z \n2027-01-02T14:28:38.5992697Z ",
+          "other_original_diagnostic_lines": [
+            "(node:2135) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.",
+            "(node:5484) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.",
+            "(node:5484) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.",
+            "(node:5608) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.",
+            "(node:5608) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.",
+            "##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-python@v5, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/"
+          ]
+        },
+        "UI": {
+          "actual_passed_assertions": 63,
+          "unique_identities": 63,
+          "files": [
+            {
+              "file": "src/pages/inventory/ExchangeInventoryBinding.test.jsx",
+              "passed_assertions": 18
+            },
+            {
+              "file": "src/pages/operational/InventoryWorkspace.test.jsx",
+              "passed_assertions": 24
+            },
+            {
+              "file": "src/pages/operational/CustomerExchanges.test.jsx",
+              "passed_assertions": 10
+            },
+            {
+              "file": "src/pages/inventory/InventoryIntegrityView.test.jsx",
+              "passed_assertions": 9
+            },
+            {
+              "file": "src/services/exchangeInventory.test.js",
+              "passed_assertions": 2
+            }
+          ],
+          "failed": 0,
+          "pending": 0,
+          "todo": 0,
+          "node": "24.19.0",
+          "yarn": "1.22.22",
+          "checkout_head_observed": "d025a9defcbfe572720f31d015ee928fa25113b0",
+          "explicit_tree_output_observed": false,
+          "tree_binding": "Original checkout and job API head A resolve to committed Git tree bd6d; UI log does not print an independent tree probe",
+          "original_diagnostic_lines": [
+            "hint: to use in all of your new repositories, which will suppress this warning,",
+            "(node:2359) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.",
+            "(Use `node --trace-deprecation ...` to show where the warning was created)",
+            "[command]/usr/bin/tar xz --strip 1 --warning=no-unknown-keyword --overwrite -C /home/runner/work/_temp/8c5878d5-722c-4694-aee8-dae7b8fec001 -f /home/runner/work/_temp/f12fe1c2-78a1-4bbd-bb98-ed71172fbefe",
+            "(node:2418) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.",
+            "(Use `node --trace-deprecation ...` to show where the warning was created)",
+            "warning Resolution field \"unzipper@0.12.5\" is incompatible with requested version \"unzipper@^0.10.11\"",
+            "warning Resolution field \"uuid@11.1.1\" is incompatible with requested version \"uuid@^8.3.0\"",
+            "warning Resolution field \"glob@15.0.5\" is incompatible with requested version \"glob@^7.1.4\"",
+            "warning Resolution field \"minimatch@11.0.25\" is incompatible with requested version \"minimatch@^5.1.0\"",
+            "warning Resolution field \"glob@15.0.5\" is incompatible with requested version \"glob@^7.2.3\"",
+            "warning Resolution field \"postcss-selector-parser@7.1.8\" is incompatible with requested version \"postcss-selector-parser@^6.1.2\"",
+            "warning Resolution field \"postcss-selector-parser@7.1.8\" is incompatible with requested version \"postcss-selector-parser@^6.1.1\"",
+            "warning Resolution field \"minimatch@11.0.25\" is incompatible with requested version \"minimatch@^3.1.2\"",
+            "warning Resolution field \"minimatch@11.0.25\" is incompatible with requested version \"minimatch@^3.1.2\"",
+            "warning Resolution field \"minimatch@11.0.25\" is incompatible with requested version \"minimatch@^3.1.5\"",
+            "warning Resolution field \"minimatch@11.0.25\" is incompatible with requested version \"minimatch@^3.1.2\"",
+            "warning Resolution field \"minimatch@11.0.25\" is incompatible with requested version \"minimatch@^3.1.2\"",
+            "warning Resolution field \"minimatch@11.0.25\" is incompatible with requested version \"minimatch@^3.1.2\"",
+            "warning Resolution field \"minimatch@11.0.25\" is incompatible with requested version \"minimatch@^3.1.2\"",
+            "warning Resolution field \"minimatch@11.0.25\" is incompatible with requested version \"minimatch@^3.1.2\"",
+            "warning Resolution field \"minimatch@11.0.25\" is incompatible with requested version \"minimatch@^3.0.5\"",
+            "warning Resolution field \"minimatch@11.0.25\" is incompatible with requested version \"minimatch@^3.1.2\"",
+            "warning Resolution field \"minimatch@11.0.25\" is incompatible with requested version \"minimatch@^3.1.2\"",
+            "warning Resolution field \"postcss-selector-parser@7.1.8\" is incompatible with requested version \"postcss-selector-parser@^6.0.10\"",
+            "warning Resolution field \"postcss-selector-parser@7.1.8\" is incompatible with requested version \"postcss-selector-parser@^6.0.10\"",
+            "warning Resolution field \"postcss-selector-parser@7.1.8\" is incompatible with requested version \"postcss-selector-parser@^6.0.9\"",
+            "warning Resolution field \"postcss-selector-parser@7.1.8\" is incompatible with requested version \"postcss-selector-parser@^6.0.9\"",
+            "warning Resolution field \"postcss-selector-parser@7.1.8\" is incompatible with requested version \"postcss-selector-parser@^6.0.10\"",
+            "warning Resolution field \"postcss-selector-parser@7.1.8\" is incompatible with requested version \"postcss-selector-parser@^6.0.4\"",
+            "warning Resolution field \"postcss-selector-parser@7.1.8\" is incompatible with requested version \"postcss-selector-parser@^6.0.10\"",
+            "warning Resolution field \"postcss-selector-parser@7.1.8\" is incompatible with requested version \"postcss-selector-parser@^6.0.9\"",
+            "warning Resolution field \"postcss-selector-parser@7.1.8\" is incompatible with requested version \"postcss-selector-parser@^6.0.9\"",
+            "warning Resolution field \"postcss-selector-parser@7.1.8\" is incompatible with requested version \"postcss-selector-parser@^6.0.10\"",
+            "warning Resolution field \"postcss-selector-parser@7.1.8\" is incompatible with requested version \"postcss-selector-parser@^6.0.10\"",
+            "warning Resolution field \"postcss-selector-parser@7.1.8\" is incompatible with requested version \"postcss-selector-parser@^6.0.10\"",
+            "warning Resolution field \"glob@15.0.5\" is incompatible with requested version \"glob@^7.1.6\"",
+            "warning Resolution field \"minimatch@11.0.25\" is incompatible with requested version \"minimatch@^3.0.4\"",
+            "warning Resolution field \"minimatch@11.0.25\" is incompatible with requested version \"minimatch@^3.0.5\"",
+            "warning Resolution field \"glob@15.0.5\" is incompatible with requested version \"glob@^7.1.3\"",
+            "warning Resolution field \"glob@15.0.5\" is incompatible with requested version \"glob@^7.1.6\"",
+            "warning Resolution field \"glob@15.0.5\" is incompatible with requested version \"glob@^7.1.4\"",
+            "warning Resolution field \"minimatch@11.0.25\" is incompatible with requested version \"minimatch@^3.0.4\"",
+            "warning Resolution field \"glob@15.0.5\" is incompatible with requested version \"glob@^7.1.2\"",
+            "warning Resolution field \"glob@15.0.5\" is incompatible with requested version \"glob@^7.1.1\"",
+            "warning Resolution field \"glob@15.0.5\" is incompatible with requested version \"glob@^7.1.3\"",
+            "warning Resolution field \"postcss-selector-parser@7.1.8\" is incompatible with requested version \"postcss-selector-parser@^6.0.9\"",
+            "warning Resolution field \"postcss-selector-parser@7.1.8\" is incompatible with requested version \"postcss-selector-parser@^6.0.5\"",
+            "warning Resolution field \"postcss-selector-parser@7.1.8\" is incompatible with requested version \"postcss-selector-parser@^6.0.5\"",
+            "warning Resolution field \"postcss-selector-parser@7.1.8\" is incompatible with requested version \"postcss-selector-parser@^6.0.5\"",
+            "warning Resolution field \"postcss-selector-parser@7.1.8\" is incompatible with requested version \"postcss-selector-parser@^6.0.4\"",
+            "warning Resolution field \"minimatch@11.0.25\" is incompatible with requested version \"minimatch@^5.0.1\"",
+            "warning \" > react-day-picker@8.10.1\" has incorrect peer dependency \"date-fns@^2.28.0 || ^3.0.0\".",
+            "warning \" > react-day-picker@8.10.1\" has incorrect peer dependency \"react@^16.8.0 || ^17.0.0 || ^18.0.0\".",
+            "warning \" > @babel/plugin-proposal-private-property-in-object@7.21.11\" has unmet peer dependency \"@babel/core@^7.0.0-0\".",
+            "warning \"@babel/plugin-proposal-private-property-in-object > @babel/helper-create-class-features-plugin@7.29.7\" has unmet peer dependency \"@babel/core@^7.0.0\".",
+            "warning \"@babel/plugin-proposal-private-property-in-object > @babel/plugin-syntax-private-property-in-object@7.14.5\" has unmet peer dependency \"@babel/core@^7.0.0-0\".",
+            "warning \"@babel/plugin-proposal-private-property-in-object > @babel/helper-create-class-features-plugin > @babel/helper-replace-supers@7.29.7\" has unmet peer dependency \"@babel/core@^7.0.0\".",
+            "warning \"react-scripts > eslint-config-react-app > eslint-plugin-flowtype@8.0.3\" has unmet peer dependency \"@babel/plugin-syntax-flow@^7.14.5\".",
+            "warning \"react-scripts > eslint-config-react-app > eslint-plugin-flowtype@8.0.3\" has unmet peer dependency \"@babel/plugin-transform-react-jsx@^7.14.9\".",
+            "warning \"react-scripts > react-dev-utils > fork-ts-checker-webpack-plugin@6.5.3\" has unmet peer dependency \"typescript@>= 2.7\".",
+            "warning \"react-scripts > eslint-config-react-app > @typescript-eslint/eslint-plugin > tsutils@3.21.0\" has unmet peer dependency \"typescript@>=2.8.0 || >= 3.2.0-dev || >= 3.3.0-dev || >= 3.4.0-dev || >= 3.5.0-dev || >= 3.6.0-dev || >= 3.6.0-beta || >= 3.7.0-dev || >= 3.7.0-beta\".",
+            "warning \"react-scripts > postcss-preset-env > @csstools/postcss-cascade-layers > @csstools/selector-specificity@2.2.0\" has incorrect peer dependency \"postcss-selector-parser@^6.0.10\".",
+            "warning Workspaces can only be enabled in private projects.",
+            "warning Workspaces can only be enabled in private projects.",
+            "(node:2503) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.",
+            "(Use `node --trace-deprecation ...` to show where the warning was created)",
+            "(node:2503) [DEP0169] DeprecationWarning: `url.parse()` behavior is not standardized and prone to errors that have security implications. Use the WHATWG URL API instead. CVEs are not issued for `url.parse()` vulnerabilities.",
+            "(node:2516) [DEP0040] DeprecationWarning: The `punycode` module is deprecated. Please use a userland alternative instead.",
+            "(Use `node --trace-deprecation ...` to show where the warning was created)",
+            "##[warning]Node.js 20 is deprecated. The following actions target Node.js 20 but are being forced to run on Node.js 24: actions/checkout@v4, actions/setup-node@v4, actions/upload-artifact@v4. For more information see: https://github.blog/changelog/2025-09-19-deprecation-of-node-20-on-github-actions-runners/"
+          ]
+        },
+        "identity_manifest": {
+          "file": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\qa_current_acceptance\\SOURCE-INVENTORY-DISPATCH-53309812892\\CASE-IDENTITY-AND-SUITE-MANIFEST.json",
+          "sha256": "5ce429f7780944f5e4591005173b7d440f02ab753663f4eceb3f451a278336b9"
+        },
+        "input_manifest": {
+          "file": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\qa_current_acceptance\\SOURCE-INVENTORY-DISPATCH-53309812892\\INDEPENDENT-REVIEW-INPUTS.json",
+          "sha256": "5dc877150de60c6d1dc602fe04e3e748543d3c546bd5b85f862af60768fa26f9"
+        },
+        "limits": [
+          "New independent workflow_dispatch result on exact Source A; separate from Source pull_request CI and any profile-qualified Source acceptance.",
+          "The workflow native built-in gate requires minimum500 and three named sentinels; this independent XML review establishes coverage for all37 declared modules.",
+          "The native job name describes GitHub CI with disposable databases; it is not Emergent /app Native execution or production evidence.",
+          "UI monitoring assertions do not activate or prove live controls, financial/ad writes, inventory correction flags, workers or synchronization.",
+          "No Source-wide CI qualification, candidate adoption, B creation, owner release approval, shared-window handoff, App/guard/lease or deployment acceptance.",
+          "No repository code/tests/helpers executed, no workflow launched/rerun and no source/ref/remote mutation by this reviewer.",
+          "Pydantic, action runtime, dependency resolution and peer warnings retained without suppression; successful assertions do not certify removal of those diagnostics."
+        ],
+        "CI_rerun_by_reviewer": false,
+        "tests_executed_by_reviewer": false,
+        "B_created_or_adopted": false,
+        "App_or_guard_action": false,
+        "Production_changed": false
+      }
+    }
+  ],
+  "reader_helper": {
+    "path": "root/read_current_source_originals_once.py.txt",
+    "content": "\"\"\"Read current GitHub originals and Git-bound candidate without rebuilding.\"\"\"\nimport datetime, hashlib, json, os, pathlib, re, subprocess, sys, zipfile\nimport xml.etree.ElementTree as ET\n\nroot = pathlib.Path(__file__).parent\nwt = pathlib.Path('D:/CodexWorktrees/amasi-unified-finance-me931-20270102')\nA = 'd025a9defcbfe572720f31d015ee928fa25113b0'\nM = 'e9316b0aee1935f91fd6f404b24fdfd23a373450'\nout = root / 'SOURCE-ORIGINALS-ROOT-READBACK-ATTEMPT01'\nif out.exists():\n    raise RuntimeError('Inspect existing readback instead of repeating.')\nout.mkdir()\nos.environ.update(GIT_OPTIONAL_LOCKS='0', GIT_NO_LAZY_FETCH='1', GIT_TERMINAL_PROMPT='0')\nsys.dont_write_bytecode = True\n\ndef sha(raw):\n    return hashlib.sha256(raw).hexdigest()\n\ndef unique_pairs(pairs):\n    result = {}\n    for key, value in pairs:\n        if key in result:\n            raise ValueError('Duplicate JSON key')\n        result[key] = value\n    return result\n\ndef git(*args):\n    return subprocess.run(['git', '-C', str(wt), *args], check=True, capture_output=True, timeout=90).stdout\n\ndef main():\n    if sys.flags.optimize:\n        raise RuntimeError('Optimized interpreter cannot validate originals.')\n    meta = json.loads((root / 'ROOT-SOURCE-ARTIFACT-API.json').read_bytes())\n    assert meta['Source_A'] == A\n    api = {a['id']: a for group in meta['lists'] for a in group['artifacts']}\n    reports = [\n        ('cpu_source_contract/SOURCE-AMASI-53309743932/REVIEW.json', '4bf957ce5fab7c38e9b16e7c51afb621da8e71c87711d06731deee5d4b13dcb9'),\n        ('cpu_source_contract/SOURCE-G47-53309743583/REVIEW.json', 'f24a22c801a4f66f92f34ddc4d1e474260210863ba0c63024fd15515580e971a'),\n        ('qa_current_acceptance/SOURCE-READINESS-53309743819/INDEPENDENT-READINESS-CANDIDATE-GIT-REVIEW.json', 'b6fa7fe6161ec1cb76fcbb32241f76a8ed755368060ff014771700f91321886c'),\n        ('qa_current_acceptance/SOURCE-INVENTORY-DISPATCH-53309812892/INDEPENDENT-INVENTORY-DISPATCH-REVIEW.json', 'd2c8131109ea057f060cd3979a7944ee7c0779e91ce0cd770d53501474b8329e')]\n    peer = []\n    archives = []\n    for name, expected in reports:\n        path = root.parent / name\n        raw = path.read_bytes()\n        assert sha(raw) == expected\n        d = json.loads(raw)\n        assert (d.get('Source_A') or d.get('source_A')) == A and d['base_M'] == M\n        peer.append({'path': name, 'sha256': expected})\n        if 'retained_artifacts' in d:\n            archives += [(r['id'], path.parent / ('artifact-' + str(r['id']) + '.zip'), d['run']) for r in d['retained_artifacts']]\n        elif 'archive_path' in d:\n            archives.append((d['artifact'], pathlib.Path(d['archive_path']), d['run']))\n            readiness = d\n        else:\n            archives += [(r['artifact'], pathlib.Path(r['archive']), d['run_id']) for r in d['artifacts']]\n    assert len(archives) == len({x[0] for x in archives}) == 9\n    archive_rows, xml_rows, ui_rows, candidate_raw = [], [], [], None\n    native_modules = set()\n    for artifact_id, path, run_id in archives:\n        raw = path.read_bytes()\n        a = api[artifact_id]\n        assert a['workflow_run']['id'] == run_id and a['workflow_run']['head_sha'] == A and not a['expired']\n        assert len(raw) == a['size_in_bytes'] and a['digest'] == 'sha256:' + sha(raw)\n        members = []\n        with zipfile.ZipFile(path) as z:\n            assert z.testzip() is None\n            assert len(z.namelist()) == len(set(z.namelist()))\n            for info in z.infolist():\n                p = pathlib.PurePosixPath(info.filename)\n                assert not p.is_absolute() and '..' not in p.parts and '\\\\' not in info.filename\n                assert info.file_size < 64 * 1024 * 1024\n                body = z.read(info)\n                members.append({'name': info.filename, 'bytes': len(body), 'sha256': sha(body), 'CRC': info.CRC})\n                if info.filename.endswith('.xml'):\n                    doc = ET.fromstring(body)\n                    cases = list(doc.iter('testcase'))\n                    ids = [(c.get('classname'), c.get('name')) for c in cases]\n                    assert cases and len(set(ids)) == len(cases)\n                    assert all(c.get('classname') and c.get('name') for c in cases)\n                    assert not any(c.find(k) is not None for c in cases for k in ('failure', 'error', 'skipped'))\n                    row = {'artifact': artifact_id, 'member': info.filename, 'cases': len(cases), 'unique_full_IDs': len(set(ids)), 'failures_errors_skips': 0}\n                    if info.filename.endswith('amasi-ai-contracts.xml'):\n                        row['CPU8'] = sum('test_operational_order_charge_payload_encoding' in c.get('classname').split('.') for c in cases)\n                        row['scope297'] = sum('test_amasi_ai_scope_profile' in c.get('classname').split('.') for c in cases)\n                        assert row['cases'] == 1723 and row['CPU8'] == 8 and row['scope297'] == 297\n                    if artifact_id == 18470856224:\n                        native_modules = {part for c in cases for part in c.get('classname').split('.') if part.startswith('test_')}\n                        row['native_XML_unique_cases'] = len(cases)\n                        row['native_suite_aggregate'] = sum(int(s.get('tests', '0')) for s in doc.iter('testsuite'))\n                        assert len(cases) == 892 and row['native_suite_aggregate'] == 914\n                        row['successful_subtests_separate_from_XML_identities'] = 22\n                    xml_rows.append(row)\n                if artifact_id == 18470368272 and info.filename.endswith('.json'):\n                    j = json.loads(body, object_pairs_hook=unique_pairs)\n                    assert j['success'] is True and j['numPassedTests'] == 63 and j['numTotalTestSuites'] == 5\n                    assert j['numFailedTests'] == j['numPendingTests'] == j['numTodoTests'] == 0\n                    assert not j['wasInterrupted']\n                    ids = [(r['name'], a['fullName']) for r in j['testResults'] for a in r['assertionResults']]\n                    assert len(ids) == len(set(ids)) == 63 and len(j['testResults']) == 5\n                    assert all(a['status'] == 'passed' for r in j['testResults'] for a in r['assertionResults'])\n                    ui_rows.append({'artifact': artifact_id, 'files': 5, 'unique_passed_assertions': 63, 'pending_todo_failed': 0})\n                if artifact_id == 18470890747:\n                    assert z.namelist() == ['release-intent-v5.json']\n                    candidate_raw = body\n        archive_rows.append({'id': artifact_id, 'run_id': run_id, 'bytes': len(raw), 'sha256': sha(raw), 'CRC_OK': True, 'members': members})\n    assert len(xml_rows) == 15 and len(ui_rows) == 1\n    expected_modules = set(re.findall(r'backend/tests/(test_[A-Za-z0-9_]+)\\.py', (wt / '.github/workflows/inventory-integrity-2703.yml').read_text()))\n    assert len(expected_modules) == 37 and native_modules == expected_modules\n    assert candidate_raw == pathlib.Path(readiness['candidate_path']).read_bytes()\n    assert sha(candidate_raw) == 'ad83153c87568d23b5df22499dfc2a39cc5562999dfac610df8bc857fc6d94f5'\n    intent = json.loads(candidate_raw, object_pairs_hook=unique_pairs)\n    sys.path[:0] = [str(wt), str(wt / 'backend')]\n    from scripts import emergent_deployment_adapter as adapter\n    import release_protocol_v5 as protocol\n    assert set(intent) == adapter.INTENT_KEYS\n    assert type(intent['schema_version']) is int and intent['schema_version'] == 2\n    assert type(intent['protocol_version']) is int and intent['protocol_version'] == 5\n    assert intent['kind'] == adapter.INTENT_KIND and intent['branch'] == 'hotfix/prod-snap-meta-final'\n    assert intent['source_git_sha'] == A and intent['source_base_git_sha'] == M\n    manifests = {}\n    for name, scope in [('backend_runtime_source', adapter.BACKEND_RUNTIME_SOURCE_SCOPE), ('release_control_source', adapter.RELEASE_CONTROL_SOURCE_SCOPE)]:\n        current = adapter._git_source_manifest(scope=scope, source_git_sha=A, source_base_git_sha=M)\n        assert protocol.exact_json_equal(intent[name], current)\n        manifests[name] = {'file_count': current['file_count'], 'manifest_sha256': current['manifest_sha256']}\n    entries = []\n    for row in git('ls-tree', '-r', '-z', A, '--', 'frontend').split(b'\\0'):\n        if row:\n            header, path = row.split(b'\\t', 1)\n            mode, kind, oid = header.decode().split()\n            assert kind == 'blob' and mode in {'100644', '100755'}\n            entries.append((path.decode().removeprefix('frontend/'), mode, oid))\n    blobs = adapter._git_blob_contents([oid for path, mode, oid in entries])\n    source_records = sorted([{'path': path, 'mode': mode, 'git_blob': oid, 'bytes': len(blobs[oid]), 'sha256': sha(blobs[oid])} for path, mode, oid in entries], key=lambda r: r['path'])\n    front = intent['frontend_source']\n    assert protocol.exact_json_equal(front['files'], source_records)\n    assert type(front['file_count']) is int and front['file_count'] == len(source_records)\n    assert front['git_tree_oid'] == git('rev-parse', A + ':frontend').decode().strip()\n    assert front['tree_sha256'] == adapter._canonical_source_tree_sha256(source_records)\n    assert set(intent['critical_file_hashes']) == set(protocol.CRITICAL_FILES)\n    assert all(sha(git('show', A + ':backend/' + p)) == h for p, h in intent['critical_file_hashes'].items())\n    build, proof = protocol._validate_frontend_evidence(source_git_sha=A, frontend_build=intent['frontend_build'], frontend_reproducibility=intent['frontend_reproducibility'])\n    assert protocol.exact_json_equal(build, intent['frontend_build']) and protocol.exact_json_equal(proof, intent['frontend_reproducibility'])\n    assert protocol.exact_json_equal(build['source'], {k: front[k] for k in ('scope', 'git_tree_oid', 'file_count', 'tree_sha256')})\n    env = adapter._reviewed_client_environment(intent['client_environment'])\n    adapter._assert_client_environment_binding(reviewed=env, frontend_build=build)\n    identity = intent['runtime_identity']\n    assert set(identity) == protocol._PAYLOAD_KEYS and identity['kind'] == protocol.RELEASE_IDENTITY_KIND\n    assert type(identity['schema_version']) is int and identity['schema_version'] == protocol.RELEASE_IDENTITY_SCHEMA_VERSION\n    assert type(identity['protocol_version']) is int and identity['protocol_version'] == 5\n    assert all(protocol.exact_json_equal(intent[k], identity[k]) for k in ('branch', 'source_git_sha', 'source_base_git_sha', 'frontend_build', 'frontend_reproducibility', 'critical_file_hashes', 'backend_runtime_source'))\n    assert protocol.exact_json_equal(identity['release_control_source'], protocol.source_manifest_summary(intent['release_control_source'], expected_scope=adapter.RELEASE_CONTROL_SOURCE_SCOPE, label='Root current candidate'))\n    assert identity['release_id'] == protocol.deterministic_release_id(protocol.canonical_identity_core(identity))\n    assert identity['release_id'] == 'rg5-93f664d6c11f069c83f4c87f87e97dd78abc115c62c79b4d891b418c781efc0e'\n    assert git('rev-list', '--parents', '-n', '1', A).decode().split() == [A, M]\n    assert not git('status', '--porcelain')\n    report = {'at': datetime.datetime.now(datetime.timezone.utc).isoformat(), 'verdict': 'ROOT_CURRENT_SOURCE_ORIGINAL_ARTIFACTS_AND_GIT_CANDIDATE_READBACK_PASSED', 'Source_A': A, 'base_M': M, 'archives': archive_rows, 'XML_invocations': xml_rows, 'UI': ui_rows, 'native_declared37_modules_exact': True, 'candidate_sha256': sha(candidate_raw), 'candidate_bytes': len(candidate_raw), 'candidate_path': readiness['candidate_path'], 'candidate_release_id_as_data': identity['release_id'], 'candidate_full_Git_manifests_and_critical_hashes_exact': True, 'manifests': manifests, 'frontend_source_records': len(source_records), 'peer_reports': peer, 'old_acceptance_transferred': False, 'candidate_adopted_into_B': False, 'new_B': None, 'native_App_or_guard_or_publish': False, 'limits': ['XML counts are distinct invocations, not a global sum; CPU/scope/profit subsets remain subsets.', 'Native inventory suite header914 includes22 passed subtests beyond892 XML identities; UI63 is separate.', 'G47 frontend artifact was listed by API but is outside this Root backend/XML readback; original job status was checked separately.', 'Candidate embedded proof and Git bodies validated; Source ZIP does not supply all compiled frontend bytes. Source clean-clone/manual SKIP remains SKIP.', 'No rebuild, test execution, CI rerun, ignored output materialization, full filesystem loader or native App operation.']}\n    target = root / 'ROOT-SOURCE-ORIGINALS-AND-CANDIDATE-READBACK.json'\n    target.write_text(json.dumps(report, indent=2) + '\\n', encoding='utf-8')\n    print(json.dumps({'report_sha256': sha(target.read_bytes()), 'ZIPs': len(archive_rows), 'XML_invocations': len(xml_rows), 'candidate_sha256': report['candidate_sha256'], 'RG': identity['release_id'], 'manifests': manifests, 'frontend_source_records': len(source_records)}))\n\ntry:\n    main()\nexcept BaseException as exc:\n    (out / 'FAILURE.json').write_text(json.dumps({'type': type(exc).__name__, 'detail': str(exc)[:500], 'state': 'PRESERVE_FAILURE_NO_AUTOMATIC_REPEAT'}, indent=2) + '\\n', encoding='utf-8')\n    raise\n"
+  }
+}
