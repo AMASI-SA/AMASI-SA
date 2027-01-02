@@ -5,7 +5,7 @@
   "base": "6c357499c0e99d16861597bceba9cadc4fc84f08",
   "previous_draft_pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2706",
   "review_reference": "https://github.com/AMASI-SA/AMASI-SA/pull/2721",
-  "phase": "Explicit window received/ACKed; native clean-clone B adapter build started13:45Z; PR2721 ready; no source Main/app/lease/merge/publish or correction/activation",
+  "phase": "Window received; native clean-clone B adapter/frontend/package PASS with original logs saved locally; PR2721 ready with automatic checks green; current app/Main not mutated, no lease/merge/publish or balances/activation",
   "production_changed": false,
   "deployment": "Owner approval unchanged; coordinated handoff8307880965 accepted8308006144; fresh release gates and prior2714 closeout reference still required; no production source or balance change",
   "correction": "preview only; no production backfill or provider stock push",
@@ -1599,13 +1599,24 @@
   },
   "native_adapter_2721_in_progress": {
     "started_at": "2027-01-02T13:45:01.082513+00:00",
-    "stage": "native clean clone adapter build in progress",
+    "stage": "native B clean-clone adapter and explicit frontend/package verification PASS",
     "HEAD": "b6f5f03d291e5945dddb14af48368bc269448a41",
     "tree": "04bf9325e5c17bb4d7dbc5233b3c09e9d19dc650",
     "current_app_source_changed": false,
     "lease_created": false,
-    "result_accepted": false,
+    "result_accepted": true,
     "separate_stdout_stderr_exit": true,
-    "report": "WINDOW-HANDOFF-20270102.md"
+    "report": "WINDOW-HANDOFF-20270102.md",
+    "finished_at": "2027-01-02T13:46:26.562382+00:00",
+    "adapter_exit": 0,
+    "frontend_verifier_exit": 0,
+    "package_verifier_exit": 0,
+    "acceptance_scope": "native clean clone B only; no app prepare or production publication",
+    "archive_bytes": 1068674,
+    "archive_sha256": "93d7626453d963a49bba5ae4e633c9867a4fa533a9371de9b3caf8488866a7e0",
+    "manifest_sha256": "9b3f8313d9e02f70b018c04966163e599b9c8c91bd53ccfbc209a34c100df6ee",
+    "original_files_verified": 23,
+    "root_review_sha256": "61ca19f8aa1ca7bb30403846f86a48448685f4919662e7f27363ee3f02135cb6",
+    "downloaded_to_local_private_storage": true
   }
 }
