@@ -68,7 +68,7 @@ jobs:
           # The original profile remains the default for every other PR.
           # Selection uses event metadata, never labels or changed-file discovery.
           scope_profile="$(python scripts/amasi_ai_scope_profile.py select-profile)"
-          if [[ "${scope_profile}" != "legacy" && "${scope_profile}" != "amasi-ai-management-20261226" && "${scope_profile}" != "alibaba-purchases-salla-stock-20261228" ]]; then
+          if [[ "${scope_profile}" != "legacy" && "${scope_profile}" != "amasi-ai-management-20261226" && "${scope_profile}" != "alibaba-purchases-salla-stock-20261228" && "${scope_profile}" != "amasi-ads-intelligence-20261230" && "${scope_profile}" != "amasi-profit-campaign-integration-20261231" ]]; then
             echo "::error::Unknown fail-closed scope profile."
             exit 1
           fi
@@ -77,6 +77,27 @@ jobs:
           # Legacy ownership is not an additional grant to this task branch.
           if [[ "${scope_profile}" == "alibaba-purchases-salla-stock-20261228" ]]; then
             python scripts/amasi_ai_scope_profile.py check-purchase-paths --paths-nul "${changed_paths_nul}"
+          fi
+
+          # The advertising task has fifteen literal paths and no inherited
+          # legacy grants. Validate its entire PR before applicability or union.
+          if [[ "${scope_profile}" == "amasi-ads-intelligence-20261230" ]]; then
+            python scripts/amasi_ai_scope_profile.py check-ads-intelligence-paths --paths-nul "${changed_paths_nul}"
+          fi
+
+          # The integration profile has its own exact complete scope; no grant union.
+          if [[ "${scope_profile}" == "amasi-profit-campaign-integration-20261231" ]]; then
+            integration_intent_changed=false
+            for integration_path in "${changed_paths[@]}"; do
+              if [[ "${integration_path}" == "release/release-intent-v5.json" ]]; then
+                integration_intent_changed=true
+              fi
+            done
+            if [[ "${integration_intent_changed}" == "true" ]]; then
+              python scripts/amasi_ai_scope_profile.py check-profit-campaign-deployment-paths --paths-nul "${changed_paths_nul}"
+            else
+              python scripts/amasi_ai_scope_profile.py check-profit-campaign-paths --paths-nul "${changed_paths_nul}"
+            fi
           fi
 
           owned_changed=false
@@ -165,7 +186,7 @@ jobs:
 
           # Apply the exact task scope to its entire PR even for a finance-only
           # change. It also keeps the complete Snapchat suites mandatory.
-          if [[ "${scope_profile}" == "amasi-ai-management-20261226" || "${scope_profile}" == "alibaba-purchases-salla-stock-20261228" ]]; then
+          if [[ "${scope_profile}" == "amasi-ai-management-20261226" || "${scope_profile}" == "alibaba-purchases-salla-stock-20261228" || "${scope_profile}" == "amasi-ads-intelligence-20261230" || "${scope_profile}" == "amasi-profit-campaign-integration-20261231" ]]; then
             owned_changed=true
           fi
 
@@ -332,6 +353,12 @@ jobs:
                   printf '%s\0' "${changed_path}" >> "${extra_paths_nul}"
                 elif [[ "${scope_profile}" == "alibaba-purchases-salla-stock-20261228" ]]; then
                   # Every path already passed the independent complete scope check.
+                  :
+                elif [[ "${scope_profile}" == "amasi-ads-intelligence-20261230" ]]; then
+                  # The complete fifteen-path scope passed before applicability.
+                  :
+                elif [[ "${scope_profile}" == "amasi-profit-campaign-integration-20261231" ]]; then
+                  # Every changed path passed the independent exact integration check.
                   :
                 else
                   echo "::error file=${changed_path}::Path is outside the approved Snapchat settings and multi-account allowlist."
