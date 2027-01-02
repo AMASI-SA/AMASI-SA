@@ -18,6 +18,7 @@ from pymongo.errors import DuplicateKeyError
 
 from .archive import fingerprint, preview_compatibility, snapshot_fingerprint
 from .comparison import FILTERS, compare_products, filter_products, parse_time, validate_products
+from .http_contract import MAX_PAGES
 from .schedule import due_slot, next_slot, previous_day_slot, schedule_settings
 
 PREFIX = "competitor_observatory_"
@@ -97,6 +98,10 @@ class ObservatoryService:
             return
         await self.db[SOURCES].create_index([("user_id", 1), ("url", 1), ("sort", 1)], unique=True)
         await self.db[SOURCES].create_index([("user_id", 1), ("id", 1)], unique=True)
+        # Legacy rows need no backfill. Every new destination write participates
+        # in this atomic constraint, including edits whose IDs stay fixed.
+        await self.db[SOURCES].create_index([("user_id", 1), ("destination_key", 1)], unique=True,
+            partialFilterExpression={"destination_key": {"$type": "string"}})
         await self.db[RUNS].create_index([("status", 1), ("lease_until", 1), ("created_at", 1)])
         await self.db[RUNS].create_index([("user_id", 1), ("source_id", 1), ("definition_key", 1), ("status", 1)])
         await self.db[SNAPSHOTS].create_index([("user_id", 1), ("source_id", 1), ("captured_at", 1)])
@@ -212,10 +217,9 @@ class ObservatoryService:
             raise ObservatoryError("unsupported_source", 422)
         if preview.get("sort_verified") is not True or preview.get("sort") != "best_selling":
             raise ObservatoryError("best_selling_sort_not_verified", 422)
-        from .safety import canonicalize_url
+        from .safety import canonicalize_url, list_destination_variants
         url = canonicalize_url(preview.get("url") or requested_url)
         definition = {field: preview.get(field) for field in ("profile_id", "scope", "sort")}
-        definition["url"] = url
         if "scope_kind" in preview or "source_values" in preview:
             scope_kind, source_values = preview.get("scope_kind"), preview.get("source_values")
             if (scope_kind not in {"global", "category"} or not isinstance(source_values, list)
@@ -223,20 +227,33 @@ class ObservatoryService:
                     or any(not isinstance(value, str) or not value or len(value) > 250 for value in source_values)):
                 raise ObservatoryError("source_scope_unverified", 422)
             definition.update({"scope_kind": scope_kind, "source_values": source_values})
-        definition_signature = fingerprint(definition)
-        definition_changed = old is None or old.get("definition_signature", old.get("definition_key")) != definition_signature
-        definition_key = (old["definition_key"] if old and not definition_changed else
-                          _identity(definition_signature, uuid4().hex) if old else definition_signature)
-        duplicate = await self.db[SOURCES].find_one({"user_id": user_id, "url": url, "sort": "best_selling"})
+        variants = list_destination_variants(url, self.config)
+        duplicates = await self.db[SOURCES].find({"user_id": user_id, "url": {"$in": variants},
+                                                "sort": "best_selling"}).to_list(3)
+        if len(duplicates) > 1:
+            raise ObservatoryError("duplicate_source", 409)
+        duplicate = duplicates[0] if duplicates else None
+        if duplicate and duplicate["url"] != url:
+            if any(duplicate.get(field) != value for field, value in definition.items()):
+                raise ObservatoryError("source_scope_changed", 409)
+            url = duplicate["url"]
         if duplicate and (old is None or duplicate["id"] != old["id"]):
             if old:
                 raise ObservatoryError("duplicate_source", 409)
             return _clean(duplicate)
+        definition["url"] = url
+        definition_signature = fingerprint(definition)
+        definition_changed = old is None or old.get("definition_signature", old.get("definition_key")) != definition_signature
+        definition_key = (old["definition_key"] if old and not definition_changed else
+                          _identity(definition_signature, uuid4().hex) if old else definition_signature)
         if old is None and await self.db[SOURCES].count_documents({"user_id": user_id}) >= MAX_SOURCES:
             raise ObservatoryError("source_limit_reached", 422)
+        # A record keeps its identity when its URL changes. Destination uniqueness
+        # is a separate write-time constraint, so an old URL can be added anew.
         source_id = old["id"] if old else uuid4().hex
         stamp = _stamp()
         fields = {"id": source_id, "user_id": user_id, "url": url,
+                  "destination_key": _identity("source-destination", min(variants), "best_selling"),
                   "store_name": str(preview.get("store_name") or "")[:200],
                   "scope": str(preview.get("scope") or "")[:200],
                   "sort": "best_selling", "profile_id": preview.get("profile_id"),
@@ -257,15 +274,20 @@ class ObservatoryService:
                     "last_success_at", "last_success_count", "last_success_snapshot_id", "last_success_definition_key",
                     "last_run_at", "last_run_status", "last_error")}
         else:
+            query.update({"url": url, "revision": {"$exists": False}})
             mutation["$setOnInsert"] = {"_id": source_id, "created_at": stamp}
         try:
             updated = await self._write_source(user_id, query, mutation, upsert=old is None)
             if old and not updated.matched_count:
                 raise ObservatoryError("source_changed_refresh_required", 409)
         except DuplicateKeyError:
-            duplicate = await self.db[SOURCES].find_one({"user_id": user_id, "url": url, "sort": "best_selling"})
+            duplicate = await self.db[SOURCES].find_one({"user_id": user_id, "url": {"$in": variants}, "sort": "best_selling"})
             if duplicate is None:
                 raise
+            if old and duplicate["id"] != old["id"]:
+                raise ObservatoryError("duplicate_source", 409)
+            if duplicate["url"] != url and any(duplicate.get(field) != value for field, value in definition.items() if field != "url"):
+                raise ObservatoryError("source_scope_changed", 409)
             return _clean(duplicate)
         return _clean(await self._source(user_id, source_id))
 
@@ -316,6 +338,44 @@ class ObservatoryService:
             await self._source(user_id, source_id)
             query["source_id"] = source_id
         rows = await self.db[RUNS].find(query).sort("created_at", -1).limit(min(max(int(limit), 1), 500)).to_list(500)
+        for row in rows:
+            if isinstance(row.get("remote_receipt"), dict):
+                row.pop("evidence", None)
+        eligible = {row["id"]: row for row in rows if row.get("status") == "succeeded"
+                    and row.get("complete") is True and row.get("sort_verified") is True
+                    and row.get("sort") == "best_selling" and isinstance(row.get("remote_receipt"), dict)
+                    and row["remote_receipt"].get("status") == "accepted"}
+        if eligible:
+            # Read only a bounded summary of THIS run's observation. A duplicate
+            # run can point to older accepted content, whose proof is not its own.
+            projection = {key: 1 for key in ("id", "run_id", "source_id", "definition_key",
+                "evidence.exhausted", "evidence.terminal_confirmed", "evidence.api_order_matches",
+                "evidence.observation_facts.budgets.batch_count")}
+            proofs = await self.db[SNAPSHOTS].find({"user_id": user_id, "run_id": {"$in": list(eligible)},
+                "qualified": True, "complete": True, "sort_verified": True, "sort": "best_selling"}, projection).to_list(2 * len(eligible) + 1)
+            by_run = {}
+            if len(proofs) <= 2 * len(eligible):
+                for proof in proofs:
+                    row = eligible[proof["run_id"]]
+                    if (proof.get("source_id") == row.get("source_id")
+                            and proof.get("definition_key") == row.get("definition_key")
+                            and (row.get("duplicate_observation") is True or proof.get("id") == row.get("snapshot_id"))):
+                        by_run.setdefault(proof["run_id"], []).append(proof)
+                for run_id, matches in by_run.items():
+                    if len(matches) != 1:
+                        continue
+                    evidence = matches[0].get("evidence")
+                    if not isinstance(evidence, dict) or any(evidence.get(key) is not True for key in (
+                            "exhausted", "terminal_confirmed", "api_order_matches")):
+                        continue
+                    summary = {key: evidence[key] for key in ("exhausted", "terminal_confirmed", "api_order_matches")
+                               if type(evidence.get(key)) is bool}
+                    facts = evidence.get("observation_facts")
+                    budgets = facts.get("budgets") if isinstance(facts, dict) else None
+                    batches = budgets.get("batch_count") if isinstance(budgets, dict) else None
+                    if type(batches) is int and 1 <= batches <= MAX_PAGES:
+                        summary["batches"] = batches
+                    eligible[run_id]["evidence"] = summary
         return {"runs": [_clean(row) for row in rows]}
 
     async def run_pending(self, user_id=None, limit=1, now=None):

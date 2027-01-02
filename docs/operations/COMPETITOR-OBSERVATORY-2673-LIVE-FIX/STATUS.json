@@ -1,0 +1,44 @@
+{
+  "task_id": "2673",
+  "branch": "codex/competitor-observatory-2673-destination-j6c357-clean",
+  "base_sha": "6c357499c0e99d16861597bceba9cadc4fc84f08",
+  "reviewed_predecessor_PR": 2702,
+  "reviewed_predecessor_source": "ea3ab03d78db3de101f03bee7bec928263678a1e",
+  "review_instruction": "https://github.com/AMASI-SA/AMASI-SA/pull/2702#issuecomment-8260484782",
+  "state": "PENDING_FRESH_SOURCE_QUALIFICATION",
+  "source_shape": "One new source commit directly above latest production J; no old branch ancestry or merge.",
+  "reviewed_transfer": {
+    "runtime_files": 3,
+    "test_files": 6,
+    "runtime_and_tests_9_Git_blobs_identical_to_reviewed_source": true,
+    "old_and_new_base_equal_in_these_9_paths": true,
+    "transfer_receipt_SHA256": "30c02222505b24adff9f3c7e9385b9b384f7453714774feef116a5d5570d1707",
+    "total_changed_paths_including_this_document": 10,
+    "other_followups_2705_2707_SSR_included": false
+  },
+  "behavior": [
+    "Only explicit same-profile slash aliases qualify; registered source identity is retained separately from observed URL.",
+    "Independent source UUIDs and atomic owner/destination uniqueness retain old history and reject conflicting writes without returning another source's success.",
+    "Run proof belongs to the qualified owner/source/run/definition; missing proof does not borrow another observation."
+  ],
+  "verification": {
+    "reviewed_code_transfer": "PASS: exact indexed Git bytes and original-base comparison",
+    "fresh_local_actual_Mongo": "PENDING; record full command, result and original evidence in canonical Ops",
+    "first_original_CI_for_this_source": "PENDING",
+    "fresh_candidate_and_source_manifest_review": "PENDING",
+    "previous_source_successes_transferred": false,
+    "inherited_new_J_financial_files_and_intent_preserved": true
+  },
+  "release_state": {
+    "actual_new_role_received": false,
+    "candidate_adopted": false,
+    "intent_B_created": false,
+    "shared_App_or_lease_changed": false,
+    "merged_or_published": false
+  },
+  "canonical_followup": "docs/operations/COMPETITOR-OBSERVATORY-2673/STATUS.json on codex/competitor-observatory-2673-ops",
+  "private_live_acceptance_separate": true,
+  "schedule_worker_policy_or_history_changed": false,
+  "production_changed_by_this_source": false,
+  "next_safe_action": "Open a new Draft PR, run fresh original CI and isolated local Mongo checks, review only its own candidate and preserve all results. Freeze the source. Actual role allocation/ACK and current native gates remain required before any A/B, /app, lease or release action."
+}
