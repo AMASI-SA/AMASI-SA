@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-02 13:27:23 UTC",
+  "at": "2027-01-02 13:55:16 UTC",
   "state": "B033_REPOSITORY_QUALIFIED_NATIVE_ROLE_ACCESS_AND_OWNER_GATES_PENDING",
   "base_J": "891e2c579bbd1742b97c791d422524b0824c9ffa",
   "branch": "codex/amasi-unified-finance-20270102-m891e",
@@ -22,7 +22,7 @@
   "old_qualified_versions_preserved": true,
   "native_App_or_lease_or_publish": false,
   "financial_ad_or_worker_write": false,
-  "next": "Inventory2721 was assigned the returned role at coordinator comment 8307880965. Financial B033 remains repository-qualified, without a window or owner publication approval. Monitor receiver ACK/gates/completion and origin. Any Main advance requires fresh financial requalification preserving upstream changes. Never replay completed helpers/CI or take foreign lease.",
+  "next": "Inventory2721 acknowledged assignment at8308006144 and proceeds with its own current original gates. Root has no verified2714 closure/publisher identity; bounded lookup referral recorded at8308431460. Do not invent closure, replay verification or take inventory role. Monitor exact completion/handoff and origin; preserve financialB033 pending its separate gates and owner approval.",
   "actual_source46_exit": 0,
   "expected_baseline_refusal_exit": 1,
   "Full41_and_CPU2_exact": true,
@@ -298,14 +298,24 @@
       "task": 2721,
       "thread": "01a2d152-df79-7a32-8314-9a0fe0128b2d",
       "candidate_B": "b6f5f03d291e5945dddb14af48368bc269448a41",
-      "state": "ASSIGNED_RECEIVER_ACK_AND_CURRENT_NATIVE_GATES_PENDING"
+      "state": "ACKNOWLEDGED_ORIGINAL_NATIVE_GATES_IN_PROGRESS"
     },
     "record": "COORDINATION-2721-HANDOFF-20270102.json",
     "current_native_guard_or_global_publish_state_claimed": false,
     "previous_2714_closure_reference_request": 8295362321,
     "no_automatic_priority_for_Observatory_or_Marketplace": true,
     "next": "Read receiver ACK and original gate/completion/handoff evidence; no financial role takeover or native action during inventory role.",
-    "existing_flags_services_and_workers_unchanged_by_assignment": true
+    "existing_flags_services_and_workers_unchanged_by_assignment": true,
+    "receiver_ACK_comment": 8308006144,
+    "publisher2714_evidence_lookup": {
+      "reply_comment": 8308431460,
+      "verified_closure_or_publisher_identity_found": false,
+      "verified_Git_branch": "codex/optional-embroidery-name-20270101",
+      "B": "39c82244caab68a6f6f01d533064bb49735c78ab",
+      "A": "9d524ab36b4c11252746196b811f0fe5e5f05714",
+      "account_names_not_Emergent_publisher_identity": true,
+      "no_App_guard_UI_or_verify_rerun": true
+    }
   },
   "final_origin_connected_read": {
     "at": "2027-01-02 01:35:05 UTC",
