@@ -753,7 +753,9 @@
     "sourceA": "9d524ab36b4c11252746196b811f0fe5e5f05714",
     "RG": "rg5-713304af8604796e7aede208b3547b26b02592cf9c372693ae1f9b89766fd7c1",
     "official_M_delivered_to_this_task": null,
-    "basis": "Mezan inventory read release field; not original publisher verify3/M attestation and not source371f publication"
+    "basis": "Mezan inventory read release field; not original publisher verify3/M attestation and not source371f publication",
+    "historical_only": true,
+    "superseded_for_release_identity_by": "native_release_2721_completion; old connector observation is not current2721 runtime proof or fresh Source13"
   },
   "requalified_source": {
     "branch": "codex/inventory-2703-on-891e-20270101",
@@ -1727,7 +1729,7 @@
   },
   "production_change_scope": "Reviewed Git/app and deployed runtime changed with native original identity proof; no stock or financial business writes, movement flags or engine activation",
   "publication_2721": {
-    "stage": "original verify3 PASS and post-status inactive; UI completion wording acceptance pending",
+    "stage": "deployment accepted: native verify3/inactive plus specific owner UI meaning approval",
     "clicks": 1,
     "UI_started_label": "Deployment Started Jan 2, 05:30 PM Asia/Riyadh",
     "observed_at_utc": "2027-01-02T14:31:21.879Z",
@@ -1737,7 +1739,7 @@
     "prepare_exit": 0,
     "prepublish_before_dialog_exit": 0,
     "prepublish_immediately_before_final_click_exit": 0,
-    "newer_success_proven": false,
+    "newer_success_proven": true,
     "original_verify_started": true,
     "original_verify_completed": true,
     "lease_inactive_proven": true,
@@ -1753,13 +1755,14 @@
     "original_verify_pid": 42921,
     "original_verify_started_at": "2027-01-02T14:51:58.404554+00:00",
     "original_verify_invocations": 1,
-    "runtime_acceptance_pending": true,
-    "UI_completion_wording_acceptance": "pending specific2721 acceptance via ERP Root; no Deployment Succeeded literal observed",
+    "runtime_acceptance_pending": false,
+    "UI_completion_wording_acceptance": "owner explicitly accepted green Deployment finished record337ba14 for2721 only; no literal Succeeded claim",
     "M_deployed": "e9316b0aee1935f91fd6f404b24fdfd23a373450",
     "original_verify_exit": 0,
     "original_verify_checks": 3,
     "originals_report": "COMPLETION-2721-20270102.md",
-    "window_return_coordination_comment": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8309877419"
+    "window_return_coordination_comment": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8309877419",
+    "literal_Deployment_Succeeded_observed": false
   },
   "native_release_2721_completion": {
     "report": "COMPLETION-2721-20270102.md",
@@ -1785,8 +1788,9 @@
     "original_files_verified": 73,
     "root_review_sha256": "00d20399c1593138e265fba1c522a4c5ef4a1b522e3a9601492d1886922c2fdc",
     "raw_Settings_or_environment_dump_included": false,
-    "UI_completion_label_acceptance": "pending specific2721 owner acceptance via ERP Root",
-    "coordination_comment": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8309877419"
+    "UI_completion_label_acceptance": "owner accepted exact green337ba14 meaning for2721 only; private original archive retained unchanged",
+    "coordination_comment": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8309877419",
+    "UI_acceptance_sidecar_sha256": "cf9d9e2d093de0ff7c16de7ab8b1b97ccaac998f87954bb3eb7b7d50c769e433"
   },
   "fixed13_read_preparation_20270102": {
     "manifest_sha256": "11043d64f160ee2f3577b85b9f51a2281bccb2df8a75946c642c687bc1c580ed",
@@ -1796,5 +1800,54 @@
     "approved_delta": null,
     "scope_extended": false,
     "note": "Prepared exact Owner/Salla selectors and unit/variant/base/branch evidence limits; no new connector or permission"
+  },
+  "UI_completion_owner_acceptance_2721": {
+    "answer": "أعتمد دلالتها لهذا الإصدار فقط",
+    "source_thread_id": "01a2b2cc-95e5-7fd0-98bf-fadff72c64fa",
+    "source_turn_id": "01a2d6f5-9f0b-7250-a5f2-dd0d1aa6e804",
+    "source_user_message_id": "01a2d6fa-6021-7773-8412-d92ed171a2c8",
+    "private_sidecar_sha256": "cf9d9e2d093de0ff7c16de7ab8b1b97ccaac998f87954bb3eb7b7d50c769e433",
+    "scope": "UI completion meaning for2721 only; not balances/T/engine/ERP posting",
+    "original_archive_unchanged": true,
+    "ERP_Root_independent_review_sha256": "78f37b0844800d46726cb65597276af5d9734c80a2d87956bc0b4616dfc6ff86",
+    "no_new_verify_or_publication_for_acceptance": true
+  },
+  "salla_fixed13_read_20270102": {
+    "report": "SALLA-FIXED13-20270102.md",
+    "observed_from": "2027-01-02T15:21:48Z",
+    "observed_to": "2027-01-02T15:22:28Z",
+    "product_GET_success": 13,
+    "exact_product_id_and_sku_matches": 13,
+    "numeric_catalogue_quantities": 13,
+    "variant_GET_count": 1,
+    "variant_probe_ref": "FIXED13-05",
+    "variant_probe_total": 0,
+    "actual_manifest_sha256": "f83fb319aa3c56288a757032f723236d78cd50df6f12cb3d93e22f44ca2da1e2",
+    "earlier_LF_serialization_sha256": "44a34417ee00c3b4affeaa2517967349f6cc2de6a26f24aa1cb76d5f1e025eb9",
+    "hash_correction_reason": "Earlier transfer hashed pre-write LF string; actual Windows file has24CRLF. All3filepins match; manifest and original data unchanged. Use actual read_bytes hash.",
+    "files_verified": 3,
+    "source13_fresh_read_repeated": false,
+    "atomic_with_Source13": false,
+    "unit_or_base_pool_proven": false,
+    "quantity_difference": null,
+    "approved_delta": null,
+    "execution_authorized": false,
+    "inventory_write": false
+  },
+  "historical_fixed13_receipt_locator_review_20270102": {
+    "basis": "Historical original932393d63fa76006c1c3e926c2d611931e4ff781dec647a2d951c38a6f25a316 andmanifestb8ead44a796ef95efb81b959a4d63fce618bbb6ff13808abe218863196433b68 only; not current state",
+    "rows": 13,
+    "standalone_inventory_entry": 13,
+    "distinct_standalone_source_batches": 13,
+    "operational_inventory_purchase_receipt": 0,
+    "purchase_invoice_G47": 0,
+    "invoice_id_absent": 13,
+    "receipt_locator_index_bytes": 24638,
+    "receipt_locator_index_sha256": "746e94b75cd0243bb33d9c46577b4ad2b382fb81a8c304373f9d1eb0a4f52063",
+    "manifest_bytes": 2635,
+    "manifest_sha256": "d2284435e7782751349c50c75482b92d532f708042cf5ab3282aef6d164c9903",
+    "IDs_synthesized": false,
+    "supplier_GET_executed": false,
+    "interpretation": "No original invoice_id in this snapshot can populate operational receiving-context or G47 GET. Source_lines remain projected, not fullBATCH. No supplier gap is applied as a general13 blocker without positive dependency."
   }
 }
