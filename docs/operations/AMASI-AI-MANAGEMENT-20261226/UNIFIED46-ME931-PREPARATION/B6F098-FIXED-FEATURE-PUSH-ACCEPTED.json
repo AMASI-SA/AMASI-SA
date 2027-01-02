@@ -1,0 +1,846 @@
+{
+  "state": "ROOT_ACCEPTED_EXACT_B6F098_FEATURE_PUSH_RUNTIME_GATES_REQUIRED",
+  "B": "6f0989031988c614bc9e7a498f25febd3ef25f8a",
+  "helper": {
+    "path": "push_fixed_B6f098_once.py",
+    "sha256": "64fcf1e4ea918ddeef66d57ba49a8657578bca87449b0e598b7da3f67ee2d7ac",
+    "raw_base64": "IiIiT25lIGZpeGVkIGZlYXR1cmUtcmVmIHVwZGF0ZSwgYWZ0ZXIgbG9jYWwgZ3JhcGggcmV2aWV3OyBuZXZlciBQcm9kdWN0aW9uLiIiIgppbXBvcnQgZGF0ZXRpbWUsIGhhc2hsaWIsIGpzb24sIG9zLCBwYXRobGliLCBzdWJwcm9jZXNzLCBzeXMKClJPT1QgPSBwYXRobGliLlBhdGgoX19maWxlX18pLnBhcmVudApXVCA9IHBhdGhsaWIuUGF0aCgnRDovQ29kZXhXb3JrdHJlZXMvYW1hc2ktdW5pZmllZC1maW5hbmNlLW1lOTMxLTIwMjcwMTAyJykKQSA9ICdkMDI1YTlkZWZjYmZlNTcyNzIwZjMxZDAxNWVlOTI4ZmEyNTExM2IwJwpNID0gJ2U5MzE2YjBhZWUxOTM1ZjkxZmQ2ZjQwNGIyNGZkZmQyM2EzNzM0NTAnCkIgPSAnNmYwOTg5MDMxOTg4YzYxNGJjOWU3YTQ5OGYyNWZlYmQzZWYyNWY4YScKVFJFRSA9ICdhMWYwNTI5NDA1OGE3NTM1ODg4M2FjNDU5YjAzZmQ3NjY5ZjUzYWEzJwpCUkFOQ0ggPSAnY29kZXgvYW1hc2ktdW5pZmllZC1maW5hbmNlLTIwMjcwMTAyLW1lOTMxJwpSRUYgPSAncmVmcy9oZWFkcy8nICsgQlJBTkNICk9VVCA9IFJPT1QgLyAnQjZGMDk4LVBVU0gtQVRURU1QVDAxJwpSRUNFSVBUID0gUk9PVCAvICdCNkYwOTgtUFVTSC1SRUNFSVBULmpzb24nCmlmIE9VVC5leGlzdHMoKSBvciBSRUNFSVBULmV4aXN0cygpOgogICAgcmFpc2UgUnVudGltZUVycm9yKCdJbnNwZWN0IHByaW9yIHB1c2ggYXR0ZW1wdDsgbmV2ZXIgcmVwZWF0IG9yIG92ZXJ3cml0ZSBpdC4nKQpPVVQubWtkaXIoKQpzdGF0ZSA9IHsnYXQnOiBkYXRldGltZS5kYXRldGltZS5ub3coZGF0ZXRpbWUudGltZXpvbmUudXRjKS5pc29mb3JtYXQoKSwgJ3N0YXRlJzogJ0ZJUlNUX0ZFQVRVUkVfUFVTSF9BVFRFTVBUX05PVF9DT05GSVJNRUQnLCAnU291cmNlX0EnOiBBLCAnYmFzZV9NJzogTSwgJ0InOiBCLCAndHJlZSc6IFRSRUUsICdicmFuY2gnOiBCUkFOQ0gsICdwdXNoX3NlbnQnOiBGYWxzZSwgJ3B1c2hlZF9jb25maXJtZWQnOiBGYWxzZSwgJ25hdGl2ZV9BcHBfZ3VhcmRfbGVhc2VfcHVibGlzaF9vcl9wcm9kdWN0aW9uX2JyYW5jaF93cml0ZSc6IEZhbHNlfQplbnYgPSBkaWN0KG9zLmVudmlyb24sIEdJVF9URVJNSU5BTF9QUk9NUFQ9JzAnLCBHSVRfTk9fTEFaWV9GRVRDSD0nMScpCmZvciBrZXkgaW4gKCdHSVRfRElSJywgJ0dJVF9XT1JLX1RSRUUnLCAnR0lUX0lOREVYX0ZJTEUnLCAnR0lUX0NPTU1PTl9ESVInLCAnR0lUX09CSkVDVF9ESVJFQ1RPUlknLCAnR0lUX0FMVEVSTkFURV9PQkpFQ1RfRElSRUNUT1JJRVMnKToKICAgIGVudi5wb3Aoa2V5LCBOb25lKQoKZGVmIHNhdmUoKToKICAgIHN0YXRlWydhdCddID0gZGF0ZXRpbWUuZGF0ZXRpbWUubm93KGRhdGV0aW1lLnRpbWV6b25lLnV0YykuaXNvZm9ybWF0KCkKICAgIFJFQ0VJUFQud3JpdGVfdGV4dChqc29uLmR1bXBzKHN0YXRlLCBpbmRlbnQ9MikgKyAnXG4nLCBlbmNvZGluZz0ndXRmLTgnKQoKc2F2ZSgpCgpkZWYgZ2l0KGxhYmVsLCAqYXJncyk6CiAgICBzdGF0ZVsnbGFzdF9zdGVwJ10gPSBsYWJlbAogICAgc2F2ZSgpCiAgICB0cnk6CiAgICAgICAgcCA9IHN1YnByb2Nlc3MucnVuKFsnZ2l0JywgJy1DJywgc3RyKFdUKSwgJy1jJywgJ2NvcmUuYXV0b2NybGY9ZmFsc2UnLCAnLWMnLCAnY3JlZGVudGlhbC5pbnRlcmFjdGl2ZT1mYWxzZScsICphcmdzXSwgZW52PWVudiwgY2FwdHVyZV9vdXRwdXQ9VHJ1ZSwgdGltZW91dD05MCkKICAgIGV4Y2VwdCBzdWJwcm9jZXNzLlRpbWVvdXRFeHBpcmVkIGFzIGV4YzoKICAgICAgICAoT1VUIC8gKGxhYmVsICsgJy50aW1lb3V0LnN0ZG91dCcpKS53cml0ZV9ieXRlcyhleGMuc3Rkb3V0IG9yIGInJykKICAgICAgICAoT1VUIC8gKGxhYmVsICsgJy50aW1lb3V0LnN0ZGVycicpKS53cml0ZV9ieXRlcyhleGMuc3RkZXJyIG9yIGInJykKICAgICAgICByYWlzZQogICAgKE9VVCAvIChsYWJlbCArICcuc3Rkb3V0JykpLndyaXRlX2J5dGVzKHAuc3Rkb3V0KQogICAgKE9VVCAvIChsYWJlbCArICcuc3RkZXJyJykpLndyaXRlX2J5dGVzKHAuc3RkZXJyKQogICAgc3RhdGVbJ2xhc3RfcmV0dXJuY29kZSddID0gcC5yZXR1cm5jb2RlCiAgICBzYXZlKCkKICAgIGlmIHAucmV0dXJuY29kZToKICAgICAgICByYWlzZSBSdW50aW1lRXJyb3IoKGxhYmVsLCBwLnJldHVybmNvZGUpKQogICAgcmV0dXJuIHAuc3Rkb3V0CgpkZWYgbWFpbigpOgogICAgaWYgc3lzLmZsYWdzLm9wdGltaXplOgogICAgICAgIHJhaXNlIFJ1bnRpbWVFcnJvcignT3B0aW1pemVkIFB5dGhvbiBjYW5ub3QgZW5mb3JjZSBmaXhlZC1CIHB1c2ggZ2F0ZXMuJykKICAgIHBpbnMgPSBbCiAgICAgICAgKFJPT1QgLyAnU09VUkNFLVFVQUxJRklDQVRJT04tQUNDRVBURUQtSU5QVVRTLmpzb24nLCAnODcyZjNiMzkzZWZjZjZiN2QwZDg1Y2ViZGViNDRlMDk1ZDZmMWViNTUyNTBjNmVmMDY4OWYwNmY2ODY0ZDFlNicpLAogICAgICAgIChST09UIC8gJ0I2RjA5OC1ST09ULUdSQVBILVJFQURCQUNLLmpzb24nLCAnNmIzNWYwMDhlYWQwN2RjMzU3OGUxODE4OGM5ZjcwZWM4OGRiM2EwM2QzZTNmMWY1MGFkYmYyZjdmNDVmNGUzMycpLAogICAgICAgIChST09ULnBhcmVudCAvICdxYV9jdXJyZW50X2FjY2VwdGFuY2UvQjZGMDk4LUlOREVQRU5ERU5ULUdSQVBILVJFVklFVy5qc29uJywgJ2RjZmNlOWVjM2Q5NTFmNzhjZWI5OWM0YjVmZDY0NTI1NmM2NDQ5ZWE4ZGU2ZGFiZGU2NTY1NTA0NDk5OTI4ZDEnKV0KICAgIGZvciBwYXRoLCBkaWdlc3QgaW4gcGluczoKICAgICAgICBpZiBoYXNobGliLnNoYTI1NihwYXRoLnJlYWRfYnl0ZXMoKSkuaGV4ZGlnZXN0KCkgIT0gZGlnZXN0OgogICAgICAgICAgICByYWlzZSBSdW50aW1lRXJyb3IoJ1Jldmlld2VkIHByb29mIGJ5dGVzIGNoYW5nZWQ6ICcgKyBwYXRoLm5hbWUpCiAgICBxYSA9IGpzb24ubG9hZHMocGluc1syXVswXS5yZWFkX2J5dGVzKCkpCiAgICBhc3NlcnQgKHFhWydTb3VyY2VfQSddLCBxYVsnYmFzZV9NJ10sIHFhWydCJ10sIHFhWydCX3RyZWUnXSkgPT0gKEEsIE0sIEIsIFRSRUUpCiAgICBhc3NlcnQgbGVuKHFhWydjaGVja3MnXSkgPT0gMjkgYW5kIGFsbChjWydwYXNzZWQnXSBpcyBUcnVlIGZvciBjIGluIHFhWydjaGVja3MnXSkKICAgIGZyb3plbiA9IGpzb24ubG9hZHMoKFJPT1QgLyAnU09VUkNFLUItTE9DQUwtUkVDRUlQVC5qc29uJykucmVhZF9ieXRlcygpKQogICAgYXNzZXJ0IGZyb3plblsnQiddID09IEIgYW5kIGZyb3plblsncHJvc3BlY3RpdmVfQl90cmVlJ10gPT0gVFJFRSBhbmQgZnJvemVuWydjb21wbGV0ZWQnXSBpcyBUcnVlIGFuZCBmcm96ZW5bJ3Njb3BlNDdfcGFzc2VkJ10gaXMgVHJ1ZSBhbmQgZnJvemVuWydwdXNoZWQnXSBpcyBGYWxzZQogICAgYXNzZXJ0IGdpdCgnSEVBRC1iZWZvcmUnLCAncmV2LXBhcnNlJywgJ0hFQUQnKS5kZWNvZGUoKS5zdHJpcCgpID09IEIKICAgIGFzc2VydCBnaXQoJ2JyYW5jaCcsICdicmFuY2gnLCAnLS1zaG93LWN1cnJlbnQnKS5kZWNvZGUoKS5zdHJpcCgpID09IEJSQU5DSAogICAgYXNzZXJ0IG5vdCBnaXQoJ2NsZWFuLWJlZm9yZScsICdzdGF0dXMnLCAnLS1wb3JjZWxhaW4nKQogICAgYXNzZXJ0IGdpdCgnQi1wYXJlbnQnLCAncmV2LWxpc3QnLCAnLS1wYXJlbnRzJywgJy1uJywgJzEnLCBCKS5kZWNvZGUoKS5zcGxpdCgpID09IFtCLCBBXQogICAgYXNzZXJ0IGdpdCgnQS1wYXJlbnQnLCAncmV2LWxpc3QnLCAnLS1wYXJlbnRzJywgJy1uJywgJzEnLCBBKS5kZWNvZGUoKS5zcGxpdCgpID09IFtBLCBNXQogICAgYXNzZXJ0IGdpdCgnQi10cmVlJywgJ3Jldi1wYXJzZScsIEIgKyAnXnt0cmVlfScpLmRlY29kZSgpLnN0cmlwKCkgPT0gVFJFRQogICAgYXNzZXJ0IGdpdCgnb25seS1pbnRlbnQnLCAnZGlmZicsICctLW5hbWUtb25seScsICcteicsIEEsIEIpLnNwbGl0KGInXDAnKVs6LTFdID09IFtiJ3JlbGVhc2UvcmVsZWFzZS1pbnRlbnQtdjUuanNvbiddCiAgICBhc3NlcnQgaGFzaGxpYi5zaGEyNTYoZ2l0KCdpbnRlbnQtYnl0ZXMnLCAnc2hvdycsIEIgKyAnOnJlbGVhc2UvcmVsZWFzZS1pbnRlbnQtdjUuanNvbicpKS5oZXhkaWdlc3QoKSA9PSAnYWQ4MzE1M2M4NzU2OGQyM2I1ZGYyMjQ5OWRmYzJhMzljYzU1NjI5OTlkZmFjNjEwZGY4YmM4NTdmYzZkOTRmNScKICAgIGdpdCgnZnJlc2gtZmV0Y2gtTScsICdmZXRjaCcsICctLW5vLXRhZ3MnLCAnb3JpZ2luJywgJ3JlZnMvaGVhZHMvaG90Zml4L3Byb2Qtc25hcC1tZXRhLWZpbmFsOnJlZnMvcmVtb3Rlcy9vcmlnaW4vaG90Zml4L3Byb2Qtc25hcC1tZXRhLWZpbmFsJykKICAgIGFzc2VydCBnaXQoJ2ZyZXNoLW9yaWdpbi1NJywgJ3Jldi1wYXJzZScsICdvcmlnaW4vaG90Zml4L3Byb2Qtc25hcC1tZXRhLWZpbmFsJykuZGVjb2RlKCkuc3RyaXAoKSA9PSBNCiAgICBhc3NlcnQgZ2l0KCdyZW1vdGUtQScsICdscy1yZW1vdGUnLCAnb3JpZ2luJywgUkVGKS5kZWNvZGUoKS5zcGxpdCgpID09IFtBLCBSRUZdCiAgICBhc3NlcnQgZ2l0KCdmaXhlZC1sb2NhbC1CLWJlZm9yZS1wdXNoJywgJ3Jldi1wYXJzZScsICdIRUFEJykuZGVjb2RlKCkuc3RyaXAoKSA9PSBCCiAgICBhc3NlcnQgbm90IGdpdCgnY2xlYW4taW1tZWRpYXRlbHktYmVmb3JlLXB1c2gnLCAnc3RhdHVzJywgJy0tcG9yY2VsYWluJykKICAgIHN0YXRlLnVwZGF0ZShwdXNoX3NlbnQ9VHJ1ZSwgc3RhdGU9J1BVU0hfU0VOVF9VTkNPTkZJUk1FRF9ET19OT1RfUkVUUlknKQogICAgc2F2ZSgpCiAgICBnaXQoJ3B1c2gtZml4ZWQtQi1leHBlY3RlZC1BJywgJ3B1c2gnLCAnLS1uby1mb2xsb3ctdGFncycsICctLXBvcmNlbGFpbicsICctLWZvcmNlLXdpdGgtbGVhc2U9JyArIFJFRiArICc6JyArIEEsICdvcmlnaW4nLCBCICsgJzonICsgUkVGKQogICAgYXNzZXJ0IGdpdCgncmVtb3RlLUItcmVhZGJhY2snLCAnbHMtcmVtb3RlJywgJ29yaWdpbicsIFJFRikuZGVjb2RlKCkuc3BsaXQoKSA9PSBbQiwgUkVGXQogICAgYXNzZXJ0IGdpdCgnbG9jYWwtQi1yZWFkYmFjaycsICdyZXYtcGFyc2UnLCAnSEVBRCcpLmRlY29kZSgpLnN0cmlwKCkgPT0gQiBhbmQgbm90IGdpdCgnbG9jYWwtY2xlYW4tcmVhZGJhY2snLCAnc3RhdHVzJywgJy0tcG9yY2VsYWluJykKICAgIHN0YXRlLnVwZGF0ZShzdGF0ZT0nRklYRURfQl9GRUFUVVJFX1BVU0hfQ09ORklSTUVEX09SSUdJTkFMX0JfQ0lfUEVORElORycsIHB1c2hlZF9jb25maXJtZWQ9VHJ1ZSwgZXhwZWN0ZWRfcmVtb3RlX2JlZm9yZT1BLCBleGFjdF9yZW1vdGVfYWZ0ZXI9QiwgQ0lfcmVydW49RmFsc2UsIG93bmVyX3B1Ymxpc2hfYXBwcm92YWw9RmFsc2UpCiAgICBzYXZlKCkKICAgIHByaW50KGpzb24uZHVtcHMoc3RhdGUpKQoKdHJ5OgogICAgbWFpbigpCmV4Y2VwdCBCYXNlRXhjZXB0aW9uIGFzIGV4YzoKICAgIHN0YXRlLnVwZGF0ZShzdGF0ZT0nU1RPUF9VTkNFUlRBSU5fT1JfRkFJTEVEX1BVU0hfTk9fQVVUT01BVElDX1JFUEVBVCcsIGV4Y2VwdGlvbl90eXBlPXR5cGUoZXhjKS5fX25hbWVfXywgZGV0YWlsPXN0cihleGMpWzo1MDBdKQogICAgc2F2ZSgpCiAgICByYWlzZQo="
+  },
+  "files": [
+    {
+      "path": "qa_current_acceptance/B6F098-INDEPENDENT-GRAPH-REVIEW.json",
+      "sha256": "dcfce9ec3d951f78ceb99c4b5fd645256c6449ea8de6dabde6565504499928d1",
+      "data": {
+        "verdict": "PASS_INDEPENDENT_LOCAL_B_GRAPH_AND_RETAINED_SCOPE_EVIDENCE_ONLY",
+        "at": "2027-01-02T15:31:08.591738+00:00",
+        "Source_A": "d025a9defcbfe572720f31d015ee928fa25113b0",
+        "base_M": "e9316b0aee1935f91fd6f404b24fdfd23a373450",
+        "B": "6f0989031988c614bc9e7a498f25febd3ef25f8a",
+        "source_tree": "bd6dacfeccdba7f892092e2f6fc7f56a48267394",
+        "B_tree": "a1f05294058a75358883ac459b03fd7669f53aa3",
+        "branch": "codex/amasi-unified-finance-20270102-me931",
+        "parent_vectors": {
+          "A": [
+            "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "e9316b0aee1935f91fd6f404b24fdfd23a373450"
+          ],
+          "B": [
+            "6f0989031988c614bc9e7a498f25febd3ef25f8a",
+            "d025a9defcbfe572720f31d015ee928fa25113b0"
+          ]
+        },
+        "source_paths46": [
+          ".github/workflows/ads-auto-sync-5min-v2.yml",
+          ".github/workflows/amasi-ai-management.yml",
+          ".github/workflows/google-ads-full-management.yml",
+          ".github/workflows/snapchat-settings-management-v2.yml",
+          "backend/integrations_control_center/ads_auto_sync_scheduler.py",
+          "backend/integrations_control_center/google_ads_ai.py",
+          "backend/integrations_control_center/google_ads_campaign_builder.py",
+          "backend/integrations_control_center/google_ads_management.py",
+          "backend/integrations_control_center/google_ads_routes.py",
+          "backend/integrations_control_center/google_ads_workspace.py",
+          "backend/integrations_control_center/snapchat_decision_outcomes.py",
+          "backend/mezan_ai_team_runtime.py",
+          "backend/mezan_mcp/ads_decision_marketing.py",
+          "backend/mezan_mcp/ads_decision_profit.py",
+          "backend/mezan_mcp/ads_decision_sources.py",
+          "backend/mezan_mcp/products_write.py",
+          "backend/mezan_mcp/snapchat_reporting.py",
+          "backend/operational_order_charge_export.py",
+          "backend/tests/r246_meta_expected_identities.json",
+          "backend/tests/test_amasi_ai_scope_profile.py",
+          "backend/tests/test_google_ads_ai.py",
+          "backend/tests/test_google_ads_campaign_builder.py",
+          "backend/tests/test_google_ads_management.py",
+          "backend/tests/test_google_ads_workspace.py",
+          "backend/tests/test_meta_dashboard_hourly_canonical_sync.py",
+          "backend/tests/test_mezan_budget_catalogue_capacity.py",
+          "backend/tests/test_mezan_mcp_ads_decision_marketing.py",
+          "backend/tests/test_mezan_mcp_ads_identity_integrity.py",
+          "backend/tests/test_mezan_mcp_ads_order_identity_batches.py",
+          "backend/tests/test_mezan_mcp_ads_shared_precision.py",
+          "backend/tests/test_mezan_mcp_ai_team.py",
+          "backend/tests/test_mezan_mcp_legacy_cost_breakdown.py",
+          "backend/tests/test_mezan_mcp_products_price_matrix.py",
+          "backend/tests/test_mezan_mcp_products_write.py",
+          "backend/tests/test_mezan_mcp_profit_accuracy.py",
+          "backend/tests/test_mezan_mcp_profit_guard_combination.py",
+          "backend/tests/test_mezan_mcp_profit_status_conflicts.py",
+          "backend/tests/test_mezan_mcp_refund_execution_counts.py",
+          "backend/tests/test_mezan_mcp_snapchat_reporting_scope.py",
+          "backend/tests/test_operational_order_charge_payload_encoding.py",
+          "backend/tests/test_snapchat_decision_outcomes_v1.py",
+          "frontend/src/components/marketing/GoogleAdsWorkspace.jsx",
+          "frontend/src/components/marketing/GoogleAdsWorkspace.test.jsx",
+          "frontend/src/components/marketing/GoogleCampaignComposer.jsx",
+          "frontend/src/components/marketing/GoogleCampaignComposer.test.jsx",
+          "scripts/amasi_ai_scope_profile.py"
+        ],
+        "envelope_paths47": [
+          ".github/workflows/ads-auto-sync-5min-v2.yml",
+          ".github/workflows/amasi-ai-management.yml",
+          ".github/workflows/google-ads-full-management.yml",
+          ".github/workflows/snapchat-settings-management-v2.yml",
+          "backend/integrations_control_center/ads_auto_sync_scheduler.py",
+          "backend/integrations_control_center/google_ads_ai.py",
+          "backend/integrations_control_center/google_ads_campaign_builder.py",
+          "backend/integrations_control_center/google_ads_management.py",
+          "backend/integrations_control_center/google_ads_routes.py",
+          "backend/integrations_control_center/google_ads_workspace.py",
+          "backend/integrations_control_center/snapchat_decision_outcomes.py",
+          "backend/mezan_ai_team_runtime.py",
+          "backend/mezan_mcp/ads_decision_marketing.py",
+          "backend/mezan_mcp/ads_decision_profit.py",
+          "backend/mezan_mcp/ads_decision_sources.py",
+          "backend/mezan_mcp/products_write.py",
+          "backend/mezan_mcp/snapchat_reporting.py",
+          "backend/operational_order_charge_export.py",
+          "backend/tests/r246_meta_expected_identities.json",
+          "backend/tests/test_amasi_ai_scope_profile.py",
+          "backend/tests/test_google_ads_ai.py",
+          "backend/tests/test_google_ads_campaign_builder.py",
+          "backend/tests/test_google_ads_management.py",
+          "backend/tests/test_google_ads_workspace.py",
+          "backend/tests/test_meta_dashboard_hourly_canonical_sync.py",
+          "backend/tests/test_mezan_budget_catalogue_capacity.py",
+          "backend/tests/test_mezan_mcp_ads_decision_marketing.py",
+          "backend/tests/test_mezan_mcp_ads_identity_integrity.py",
+          "backend/tests/test_mezan_mcp_ads_order_identity_batches.py",
+          "backend/tests/test_mezan_mcp_ads_shared_precision.py",
+          "backend/tests/test_mezan_mcp_ai_team.py",
+          "backend/tests/test_mezan_mcp_legacy_cost_breakdown.py",
+          "backend/tests/test_mezan_mcp_products_price_matrix.py",
+          "backend/tests/test_mezan_mcp_products_write.py",
+          "backend/tests/test_mezan_mcp_profit_accuracy.py",
+          "backend/tests/test_mezan_mcp_profit_guard_combination.py",
+          "backend/tests/test_mezan_mcp_profit_status_conflicts.py",
+          "backend/tests/test_mezan_mcp_refund_execution_counts.py",
+          "backend/tests/test_mezan_mcp_snapchat_reporting_scope.py",
+          "backend/tests/test_operational_order_charge_payload_encoding.py",
+          "backend/tests/test_snapchat_decision_outcomes_v1.py",
+          "frontend/src/components/marketing/GoogleAdsWorkspace.jsx",
+          "frontend/src/components/marketing/GoogleAdsWorkspace.test.jsx",
+          "frontend/src/components/marketing/GoogleCampaignComposer.jsx",
+          "frontend/src/components/marketing/GoogleCampaignComposer.test.jsx",
+          "release/release-intent-v5.json",
+          "scripts/amasi_ai_scope_profile.py"
+        ],
+        "all_records_A_and_B": 7879,
+        "base_M_records": 7867,
+        "nonintent_records_exact_A": 7878,
+        "outside47_records_exact_M": 7832,
+        "intent": {
+          "path": "release/release-intent-v5.json",
+          "bytes": 1834721,
+          "sha256": "ad83153c87568d23b5df22499dfc2a39cc5562999dfac610df8bc857fc6d94f5",
+          "release_id": "rg5-93f664d6c11f069c83f4c87f87e97dd78abc115c62c79b4d891b418c781efc0e",
+          "git_mode_type": [
+            "100644",
+            "blob"
+          ],
+          "full_history_M_to_A": [],
+          "full_history_M_to_B": [
+            "6f0989031988c614bc9e7a498f25febd3ef25f8a"
+          ]
+        },
+        "local_state": {
+          "HEAD": "6f0989031988c614bc9e7a498f25febd3ef25f8a",
+          "branch": "codex/amasi-unified-finance-20270102-me931",
+          "tracked_and_untracked_status_empty": true,
+          "cached_refs": {
+            "refs/remotes/origin/hotfix/prod-snap-meta-final": "e9316b0aee1935f91fd6f404b24fdfd23a373450"
+          },
+          "fresh_network_read_by_reviewer": false,
+          "server_remote_unchanged_not_claimed": true
+        },
+        "original_scope47": {
+          "command": {
+            "argv": [
+              "C:\\Users\\amasi\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+              "-B",
+              "scripts/amasi_ai_scope_profile.py",
+              "check-profit-campaign-deployment-paths",
+              "--paths-nul",
+              "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\root\\LOCAL-B-INTENT-FREEZE-ATTEMPT01\\actual-M-to-B-paths.nul"
+            ],
+            "cwd": "D:\\CodexWorktrees\\amasi-unified-finance-me931-20270102",
+            "timeout": 180
+          },
+          "metadata": {
+            "GITHUB_REPOSITORY": "AMASI-SA/AMASI-SA",
+            "PULL_REQUEST_HEAD_REPOSITORY": "AMASI-SA/AMASI-SA",
+            "PULL_REQUEST_BASE_REPOSITORY": "AMASI-SA/AMASI-SA",
+            "PULL_REQUEST_HEAD_REF": "codex/amasi-unified-finance-20270102-me931",
+            "PULL_REQUEST_BASE_REF": "hotfix/prod-snap-meta-final",
+            "GITHUB_EVENT_NAME": "pull_request",
+            "PULL_REQUEST_BASE_SHA": "e9316b0aee1935f91fd6f404b24fdfd23a373450",
+            "PULL_REQUEST_HEAD_SHA": "6f0989031988c614bc9e7a498f25febd3ef25f8a"
+          },
+          "returncode": 0,
+          "stdout": {
+            "ok": true,
+            "profile": "amasi-profit-campaign-integration-20261231",
+            "validated_paths": 47
+          },
+          "stdout_sha256": "31aea69f514484d231fafa73578d55a2523954b59a43f8e2d1accb28ea60f16d",
+          "stderr_bytes": 0,
+          "executed_again_by_reviewer": false
+        },
+        "helper_sha256": "fc336b3d7620e49d528ffac5313ed489b33e26769fb7126d21e1237a17d643ef",
+        "qualification_sha256": "872f3b393efcf6b7d0d85cebdeb44e095d6f1eb55250c6ef0689f06f6864d1e6",
+        "accepted_proof_pins_current": [
+          {
+            "role": "root_ci",
+            "sha256": "b4f9dc98316e5a7e84cd8eb6804ea84f57279eec262b346e37ff576171974b08"
+          },
+          {
+            "role": "peer_ci",
+            "sha256": "578730ec2cc8a3702311d466b184f8a7807ad3a4d13abe7c44c4c789d2439a60"
+          },
+          {
+            "role": "root_originals",
+            "sha256": "82ecf373abe2dad89eb1f6cd462a03b78df7c12fb1cf860f63bbb0983f09954f"
+          },
+          {
+            "role": "readiness",
+            "sha256": "b6fa7fe6161ec1cb76fcbb32241f76a8ed755368060ff014771700f91321886c"
+          },
+          {
+            "role": "amasi",
+            "sha256": "4bf957ce5fab7c38e9b16e7c51afb621da8e71c87711d06731deee5d4b13dcb9"
+          },
+          {
+            "role": "g47",
+            "sha256": "f24a22c801a4f66f92f34ddc4d1e474260210863ba0c63024fd15515580e971a"
+          },
+          {
+            "role": "inventory_dispatch",
+            "sha256": "d2c8131109ea057f060cd3979a7944ee7c0779e91ce0cd770d53501474b8329e"
+          }
+        ],
+        "reviewer_readback_correction_record": {
+          "path": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\qa_current_acceptance\\B6F098-REVIEWER-READBACK-CORRECTION.json",
+          "sha256": "d4fc7a0cbd3612de640e228fb412bafcfff7431ec484cb00761f52afe3031839",
+          "Source_or_helper_failure": false
+        },
+        "retained_original_command_records": 38,
+        "checks": [
+          {
+            "check": "exact approved helper copied unchanged and qualification872f preserved",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "accepted proof unchanged: root_ci",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "accepted proof unchanged: peer_ci",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "accepted proof unchanged: root_originals",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "accepted proof unchanged: readiness",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "accepted proof unchanged: amasi",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "accepted proof unchanged: g47",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "accepted proof unchanged: inventory_dispatch",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "exact seven distinct accepted roles unchanged",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "completed local-only receipt and preserved STATE exact",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "attempt no failure/timeout and one recorded commit transition",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "one commit-before and one commit-after transition with exact B",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "all retained original command records succeeded with output files",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "full parent vectors A<-M and B<-A exact",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "Git Source/B tree objects exact",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "original saved parent outputs match fresh read-only Git",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "7879 records in A/B and all7878 nonintent blobs/modes/types exactA",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "original saved A/B/all prospective record bytes exact",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "actual A-to-B only intent and complete source46/envelope47 union",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "all7832 records outside envelope47 preserved from inventory baseM",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "saved actual source/envelope/intention path data exact fresh Git",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "full-history source has no intent touch and new intent commit is exactly B",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "B Git intent exact adopted candidate bytes1834721/hashad831",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "intent typed header/runtime bind exact A/M/RG93f and protocol5",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "actual branch/HEAD/index/WT remain clean exact B",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "available cached production/source refs do not contradict M/A without fetch",
+            "passed": true,
+            "details": {
+              "cached_refs": {
+                "refs/remotes/origin/hotfix/prod-snap-meta-final": "e9316b0aee1935f91fd6f404b24fdfd23a373450"
+              },
+              "missing_source_tracking_ref_allowed_not_a_server_guarantee": true
+            }
+          },
+          {
+            "check": "saved scope47 exact local metadata and argv/cwd/no proof flags",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "saved original actual scope47 return0/stdout exactJSON/stderr empty",
+            "passed": true,
+            "details": null
+          },
+          {
+            "check": "retained original remote source observation A (historical, no new network assertion)",
+            "passed": true,
+            "details": null
+          }
+        ],
+        "check_count": 29,
+        "read_only_Git_observations": [
+          {
+            "args": [
+              "rev-list",
+              "--parents",
+              "-n",
+              "1",
+              "d025a9defcbfe572720f31d015ee928fa25113b0"
+            ],
+            "returncode": 0,
+            "stdout_bytes": 82,
+            "stdout_sha256": "7e005dc57c48d1c0d26142f2e1cc218fc24e9ae156996d04870eb263d4d4a564",
+            "stderr_bytes": 0,
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "args": [
+              "rev-list",
+              "--parents",
+              "-n",
+              "1",
+              "6f0989031988c614bc9e7a498f25febd3ef25f8a"
+            ],
+            "returncode": 0,
+            "stdout_bytes": 82,
+            "stdout_sha256": "4ed2a82d8ed0636ebbd164fe9f9778b3d8e0674837d577e82e97ccb694a85992",
+            "stderr_bytes": 0,
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "args": [
+              "rev-parse",
+              "d025a9defcbfe572720f31d015ee928fa25113b0^{tree}"
+            ],
+            "returncode": 0,
+            "stdout_bytes": 41,
+            "stdout_sha256": "fac57eecdd00274676c65e871eb8543feab153269112c447594cf87413d9e8bd",
+            "stderr_bytes": 0,
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "args": [
+              "rev-parse",
+              "6f0989031988c614bc9e7a498f25febd3ef25f8a^{tree}"
+            ],
+            "returncode": 0,
+            "stdout_bytes": 41,
+            "stdout_sha256": "12c36a0b4679a65fc213cfa442cc887770599e913116b0659573e26eb9190f0e",
+            "stderr_bytes": 0,
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "args": [
+              "ls-tree",
+              "-r",
+              "-z",
+              "--full-tree",
+              "d025a9defcbfe572720f31d015ee928fa25113b0"
+            ],
+            "returncode": 0,
+            "stdout_bytes": 847695,
+            "stdout_sha256": "edf47423b2cc96af9529a0676a1d7de8446128eac914d1cff93387b4ad0fcfbc",
+            "stderr_bytes": 0,
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "args": [
+              "ls-tree",
+              "-r",
+              "-z",
+              "--full-tree",
+              "6f0989031988c614bc9e7a498f25febd3ef25f8a"
+            ],
+            "returncode": 0,
+            "stdout_bytes": 847695,
+            "stdout_sha256": "771e7f046369d99a284f5e7fd5dab3c7f9e6204b154c278147a9992baa59b9bd",
+            "stderr_bytes": 0,
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "args": [
+              "ls-tree",
+              "-r",
+              "-z",
+              "--full-tree",
+              "e9316b0aee1935f91fd6f404b24fdfd23a373450"
+            ],
+            "returncode": 0,
+            "stdout_bytes": 846397,
+            "stdout_sha256": "af36b0ff1a0bfb4960d08c59e21223ab2922d6066705891184e78d6d1c3aca06",
+            "stderr_bytes": 0,
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "args": [
+              "diff",
+              "--name-only",
+              "-z",
+              "--no-renames",
+              "d025a9defcbfe572720f31d015ee928fa25113b0",
+              "6f0989031988c614bc9e7a498f25febd3ef25f8a"
+            ],
+            "returncode": 0,
+            "stdout_bytes": 31,
+            "stdout_sha256": "518661fbe915b4df1a1176ef72aae176db26717d120e10ad709f7dc695804777",
+            "stderr_bytes": 0,
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "args": [
+              "diff",
+              "--name-only",
+              "-z",
+              "--no-renames",
+              "--diff-filter=ACDMRT",
+              "e9316b0aee1935f91fd6f404b24fdfd23a373450...d025a9defcbfe572720f31d015ee928fa25113b0"
+            ],
+            "returncode": 0,
+            "stdout_bytes": 2362,
+            "stdout_sha256": "d47b360599920bd662b19e6c1d12be1a120b1c675184eae2ec945beaafc13584",
+            "stderr_bytes": 0,
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "args": [
+              "diff",
+              "--name-only",
+              "-z",
+              "--no-renames",
+              "--diff-filter=ACDMRT",
+              "e9316b0aee1935f91fd6f404b24fdfd23a373450...6f0989031988c614bc9e7a498f25febd3ef25f8a"
+            ],
+            "returncode": 0,
+            "stdout_bytes": 2393,
+            "stdout_sha256": "baec4ff1e764c045e0a7c1dfee5d94caa569017e1a5e88554951ed02a4945a4b",
+            "stderr_bytes": 0,
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "args": [
+              "rev-list",
+              "--full-history",
+              "e9316b0aee1935f91fd6f404b24fdfd23a373450..d025a9defcbfe572720f31d015ee928fa25113b0",
+              "--",
+              "release/release-intent-v5.json"
+            ],
+            "returncode": 0,
+            "stdout_bytes": 0,
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0,
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "args": [
+              "rev-list",
+              "--full-history",
+              "e9316b0aee1935f91fd6f404b24fdfd23a373450..6f0989031988c614bc9e7a498f25febd3ef25f8a",
+              "--",
+              "release/release-intent-v5.json"
+            ],
+            "returncode": 0,
+            "stdout_bytes": 41,
+            "stdout_sha256": "9d21db60798723c63c578cea8852a779de66a0d3e7416b785430f7d29dacd3ad",
+            "stderr_bytes": 0,
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "args": [
+              "rev-list",
+              "--full-history",
+              "d025a9defcbfe572720f31d015ee928fa25113b0..6f0989031988c614bc9e7a498f25febd3ef25f8a",
+              "--",
+              "release/release-intent-v5.json"
+            ],
+            "returncode": 0,
+            "stdout_bytes": 41,
+            "stdout_sha256": "9d21db60798723c63c578cea8852a779de66a0d3e7416b785430f7d29dacd3ad",
+            "stderr_bytes": 0,
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "args": [
+              "cat-file",
+              "blob",
+              "6f0989031988c614bc9e7a498f25febd3ef25f8a:release/release-intent-v5.json"
+            ],
+            "returncode": 0,
+            "stdout_bytes": 1834721,
+            "stdout_sha256": "ad83153c87568d23b5df22499dfc2a39cc5562999dfac610df8bc857fc6d94f5",
+            "stderr_bytes": 0,
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "args": [
+              "rev-parse",
+              "HEAD"
+            ],
+            "returncode": 0,
+            "stdout_bytes": 41,
+            "stdout_sha256": "9d21db60798723c63c578cea8852a779de66a0d3e7416b785430f7d29dacd3ad",
+            "stderr_bytes": 0,
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "args": [
+              "branch",
+              "--show-current"
+            ],
+            "returncode": 0,
+            "stdout_bytes": 43,
+            "stdout_sha256": "56bf62307b38b827f8e6fd1f12ce3505f40c16962a9f3bcdaf579f9e25c56ce1",
+            "stderr_bytes": 0,
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "args": [
+              "status",
+              "--porcelain=v1",
+              "-z"
+            ],
+            "returncode": 0,
+            "stdout_bytes": 0,
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0,
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "args": [
+              "diff",
+              "--cached",
+              "--name-only",
+              "-z"
+            ],
+            "returncode": 0,
+            "stdout_bytes": 0,
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0,
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "args": [
+              "diff",
+              "--name-only",
+              "-z"
+            ],
+            "returncode": 0,
+            "stdout_bytes": 0,
+            "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "stderr_bytes": 0,
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "args": [
+              "for-each-ref",
+              "--format=%(refname)%00%(objectname)",
+              "refs/remotes/origin/hotfix/prod-snap-meta-final",
+              "refs/remotes/origin/codex/amasi-unified-finance-20270102-me931"
+            ],
+            "returncode": 0,
+            "stdout_bytes": 89,
+            "stdout_sha256": "9d93a78975f292e2a0ea99b6b84938b9739a8e6d2d06d4b03c969ec27f578ec7",
+            "stderr_bytes": 0,
+            "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          }
+        ],
+        "evidence_inputs": [
+          {
+            "path": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\root\\freeze_local_B_intent_once.py",
+            "bytes": 27241,
+            "sha256": "fc336b3d7620e49d528ffac5313ed489b33e26769fb7126d21e1237a17d643ef"
+          },
+          {
+            "path": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\full40_current_delta\\LOCAL-B-FREEZE-PROPOSAL\\freeze_local_B_intent_once.py.txt",
+            "bytes": 27241,
+            "sha256": "fc336b3d7620e49d528ffac5313ed489b33e26769fb7126d21e1237a17d643ef"
+          },
+          {
+            "path": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\root\\SOURCE-QUALIFICATION-ACCEPTED-INPUTS.json",
+            "bytes": 6384,
+            "sha256": "872f3b393efcf6b7d0d85cebdeb44e095d6f1eb55250c6ef0689f06f6864d1e6"
+          },
+          {
+            "path": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\root\\LOCAL-B-INTENT-FREEZE-ATTEMPT01\\ROOT-QUALIFICATION-INPUTS.json",
+            "bytes": 6384,
+            "sha256": "872f3b393efcf6b7d0d85cebdeb44e095d6f1eb55250c6ef0689f06f6864d1e6"
+          },
+          {
+            "path": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\root\\SOURCE-B-LOCAL-RECEIPT.json",
+            "bytes": 1246,
+            "sha256": "4eb11d994ad34bd59a448bf9fc6205c63483e6dc2af16d33f040f75e10d1b1f1"
+          },
+          {
+            "path": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\root\\LOCAL-B-INTENT-FREEZE-ATTEMPT01\\STATE.json",
+            "bytes": 1246,
+            "sha256": "4eb11d994ad34bd59a448bf9fc6205c63483e6dc2af16d33f040f75e10d1b1f1"
+          },
+          {
+            "path": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\root\\LOCAL-B-INTENT-FREEZE-ATTEMPT01\\STARTED.json",
+            "bytes": 773,
+            "sha256": "cabbdef55a1f11b81f99dcfa1b56a78e5e9a55cf1a79a37a78731ad05928003a"
+          },
+          {
+            "path": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\root\\LOCAL-B-INTENT-FREEZE-ATTEMPT01\\TRANSITIONS.jsonl",
+            "bytes": 11113,
+            "sha256": "03597e0bac56568f805bdff9a6d98352b5b9584f7f20c83f36d1c5e6061667de"
+          },
+          {
+            "path": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\root\\LOCAL-B-INTENT-FREEZE-ATTEMPT01\\local-scope-metadata.json",
+            "bytes": 479,
+            "sha256": "473b7db92f0c064f8e51c3f419ece18c9c733444da77f7977b6c1f36889127e6"
+          },
+          {
+            "path": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\root\\LOCAL-B-INTENT-FREEZE-ATTEMPT01\\actual-scope47-Git-only.command.json",
+            "bytes": 447,
+            "sha256": "47ce44c1035e0f605615c2ac48499f61b87a137d14efcfcfcb755743f05707c4"
+          },
+          {
+            "path": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\root\\LOCAL-B-INTENT-FREEZE-ATTEMPT01\\actual-scope47-Git-only.stdout",
+            "bytes": 94,
+            "sha256": "31aea69f514484d231fafa73578d55a2523954b59a43f8e2d1accb28ea60f16d"
+          },
+          {
+            "path": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\root\\LOCAL-B-INTENT-FREEZE-ATTEMPT01\\actual-scope47-Git-only.stderr",
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+          },
+          {
+            "path": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\root\\LOCAL-B-INTENT-FREEZE-ATTEMPT01\\actual-scope47-Git-only.returncode.json",
+            "bytes": 19,
+            "sha256": "067fd603355b38e4ba4a5c3014b04994865fcee137b41a3e06a841b40fe1f084"
+          },
+          {
+            "path": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\root\\LOCAL-B-INTENT-FREEZE-ATTEMPT01\\actual-M-to-B-paths.nul",
+            "bytes": 2393,
+            "sha256": "baec4ff1e764c045e0a7c1dfee5d94caa569017e1a5e88554951ed02a4945a4b"
+          },
+          {
+            "path": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\root\\LOCAL-B-INTENT-FREEZE-ATTEMPT01\\remote-A-after-local-B.stdout",
+            "bytes": 95,
+            "sha256": "c2256fe9b8dda6ca7b2a383ffc3e7bf35ae0b802d7effea8ccee64d04d703b1c"
+          },
+          {
+            "path": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\qa_current_acceptance\\SOURCE-READINESS-53309743819\\release-intent-v5.json",
+            "bytes": 1834721,
+            "sha256": "ad83153c87568d23b5df22499dfc2a39cc5562999dfac610df8bc857fc6d94f5"
+          }
+        ],
+        "limits": [
+          "This accepts only the observed local graph/body preservation and retained original scope47 evidence. It does not execute the CLI again or accept fixed-B CI/native/release readiness.",
+          "Cached origin refs are local observations; historical saved ls-remote A is not a current server-side guarantee. Root must freshly qualify origin=M and remote source=A before any separate exact-B expected-A push.",
+          "Proof/candidate byte pins were checked without repeating accepted Source CI originals/manifests/XML qualification.",
+          "No push, fetch, remote/API operation, ref/WT mutation, helper/test/validator run, B CI, App/guard/lease/native/financial/ad write or production deployment was performed by this reviewer.",
+          "A passed local-B graph review is not owner publishing authorization or a production handoff/lease."
+        ],
+        "B_pushed_or_push_authorized_by_this_review": false,
+        "B_CI_accepted": false,
+        "helper_or_validator_executed": false,
+        "App_or_guard_action": false,
+        "Production_changed": false
+      }
+    },
+    {
+      "path": "cpu_source_contract/B6F098-PUSH-HELPER-STATIC-REVIEW.json",
+      "sha256": "a83405ab1c9668ea2936c02ff0600c92e874800d74ff120518ded254a2c21ea3",
+      "data": {
+        "verdict": "PASS_STATIC_FIXED_B_FEATURE_PUSH_HELPER_V2_ONLY",
+        "helper_path": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\root\\push_fixed_B6f098_once.py",
+        "helper_sha256": "64fcf1e4ea918ddeef66d57ba49a8657578bca87449b0e598b7da3f67ee2d7ac",
+        "helper_bytes": 5510,
+        "at": "2027-01-02T15:37:22.682469+00:00",
+        "Source_A": "d025a9defcbfe572720f31d015ee928fa25113b0",
+        "base_M": "e9316b0aee1935f91fd6f404b24fdfd23a373450",
+        "B": "6f0989031988c614bc9e7a498f25febd3ef25f8a",
+        "B_tree": "a1f05294058a75358883ac459b03fd7669f53aa3",
+        "branch": "codex/amasi-unified-finance-20270102-me931",
+        "checks": {
+          "exact_V1_snapshot5490_SHA34d715_and_V2_5510_SHA64fcf1": true,
+          "V2_exactly_one_argument20byte_change_no_other_byte_delta": true,
+          "sys_flags_optimize_guard_before_all_asserts_and_git_calls": true,
+          "3_current_proof_pins_actual_bytes_match_872f_6b35_dcf": true,
+          "fixed_A_M_B_tree_branch_and_feature_REF_literals": true,
+          "current_HEADB_branch_clean_parentB_A_parentA_M_tree_intent_only_hash_gates": true,
+          "fresh_origin_M_expected_remote_A_and_final_HEADB_clean_checks": true,
+          "single_fixed_B_feature_refspec_and_expected_A_CAS": true,
+          "explicit_no_follow_tags_blocks_configuration_added_tag_refs": true,
+          "atomic_attempt_directory_creation_and_receipt_prevent_automatic_repeat": true,
+          "push_sent_unconfirmed_saved_before_push_call": true,
+          "timeout_stdout_stderr_preserved_and_any_exception_marks_unknown_no_retry": true,
+          "post_push_exact_remoteB_localB_clean_readback_before_confirmation": true,
+          "no_Main_ref_App_merge_lease_guard_publish_or_CI_rerun_command": true,
+          "no_Source_B_proof_or_scope_CI_change_for_V2_remediation": true
+        },
+        "existing_proof_pins": [
+          {
+            "path": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\root\\SOURCE-QUALIFICATION-ACCEPTED-INPUTS.json",
+            "sha256": "872f3b393efcf6b7d0d85cebdeb44e095d6f1eb55250c6ef0689f06f6864d1e6",
+            "bytes": 6384,
+            "scope": "Existing fixed proof pin only; graph and scope CLI not repeated"
+          },
+          {
+            "path": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\root\\B6F098-ROOT-GRAPH-READBACK.json",
+            "sha256": "6b35f008ead07dc3578e18188c9f70ec88db3a03d3e3f1f50adbf2f7f45f4e33",
+            "bytes": 1143,
+            "scope": "Existing fixed proof pin only; graph and scope CLI not repeated"
+          },
+          {
+            "path": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\qa_current_acceptance\\B6F098-INDEPENDENT-GRAPH-REVIEW.json",
+            "sha256": "dcfce9ec3d951f78ceb99c4b5fd645256c6449ea8de6dabde6565504499928d1",
+            "bytes": 27589,
+            "scope": "Existing fixed proof pin only; graph and scope CLI not repeated"
+          }
+        ],
+        "V1_finding_and_resolution": {
+          "id": "PUSH-REF-BOUNDARY-01",
+          "severity": "medium",
+          "line": 75,
+          "finding": "V1 omitted --no-follow-tags. An explicit feature refspec and feature expected-A CAS do not themselves suppress annotated tags enabled through push.followTags, so V1 did not enforce the promised single-ref boundary independently of configuration.",
+          "runtime_state": "No Git configuration or tags were inspected; no unintended push is claimed.",
+          "primary_basis": "Installed git-push and git-config documentation describe automatic reachable missing annotated-tag pushes and the explicit --no-follow-tags override.",
+          "remediation": "One literal --no-follow-tags option added to the sole git push argv; no other file byte changed.",
+          "resolution": "Resolved in exact V2 SHA64fcf1e4ea918ddeef66d57ba49a8657578bca87449b0e598b7da3f67ee2d7ac"
+        },
+        "V1_review": {
+          "path": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\cpu_source_contract\\B6F098-PUSH-HELPER-V1-STATIC-REVIEW.json",
+          "sha256": "5ee9f6e555e803de491efe60ad80444397bb10f2ca61f988aef85c4ffe166264"
+        },
+        "V1_to_V2_exact_diff": "--- V1\n+++ V2\n@@ -73,5 +73,5 @@\n     state.update(push_sent=True, state='PUSH_SENT_UNCONFIRMED_DO_NOT_RETRY')\n     save()\n-    git('push-fixed-B-expected-A', 'push', '--porcelain', '--force-with-lease=' + REF + ':' + A, 'origin', B + ':' + REF)\n+    git('push-fixed-B-expected-A', 'push', '--no-follow-tags', '--porcelain', '--force-with-lease=' + REF + ':' + A, 'origin', B + ':' + REF)\n     assert git('remote-B-readback', 'ls-remote', 'origin', REF).decode().split() == [B, REF]\n     assert git('local-B-readback', 'rev-parse', 'HEAD').decode().strip() == B and not git('local-clean-readback', 'status', '--porcelain')\n",
+        "primary_documentation": [
+          {
+            "path": "C:\\Program Files\\Git\\mingw64\\share\\doc\\git-doc\\git-push.html",
+            "sha256": "6bd3e68dd7af3ed7abdd1ca93e2f7715b6e9956db27b10de6b6d2bc644d596ca",
+            "primary_document": "Git documentation installed with the local distribution",
+            "configuration": "push.followTags",
+            "command_override": "--no-follow-tags"
+          },
+          {
+            "path": "C:\\Program Files\\Git\\mingw64\\share\\doc\\git-doc\\git-config.html",
+            "sha256": "724e1ba1735a831eacb6ce0b5ff4df601b2546f74c4f9957cca4cb3900aa6139",
+            "primary_document": "Git documentation installed with the local distribution",
+            "configuration": "push.followTags",
+            "command_override": "--no-follow-tags"
+          }
+        ],
+        "allow_exact_feature_push_after_this_helper_runtime_gates": true,
+        "helper_executed_by_reviewer": false,
+        "push_confirmed_by_this_review": false,
+        "production_publish_authorized_by_this_review": false,
+        "native_window_handoff_established": false,
+        "attempt_marker_readonly_observation": {
+          "OUT_exists": false,
+          "RECEIPT_exists": false,
+          "scope": "Read-only path existence at review time, not creation or runtime execution"
+        },
+        "limits": [
+          "Static code and existing pin review only. Runtime guards have not been executed by this reviewer, and no push outcome is asserted.",
+          "The feature ref expected-A comparison is the Git remote CAS. The production-origin M read is a pre-push snapshot, not a cross-ref production transaction or a deployment lease.",
+          "Uncertain or timed-out push attempts require separate inspection/readback; never rerun this helper to resolve uncertainty. Marker refusal remains intact.",
+          "No Source/B rebuild, graph/scope47/CI/test rerun, Git command/config/ref/source/worktree edit, helper import/execution, App/guard/merge/lease/publish or network operation was performed. Only private reviews were written.",
+          "Production publication and native shared-window handoff remain unapproved by this helper review."
+        ]
+      }
+    }
+  ],
+  "production_publish_authorized": false,
+  "native_App_or_guard_or_lease": false
+}
