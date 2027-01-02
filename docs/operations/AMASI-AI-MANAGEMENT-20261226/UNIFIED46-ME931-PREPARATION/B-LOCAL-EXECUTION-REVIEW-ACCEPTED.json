@@ -1,0 +1,658 @@
+{
+  "at": "2027-01-02T15:26:34.056975+00:00",
+  "decision": "ACCEPT_EXACT_REVIEWED_LOCAL_B_HELPER_FIRST_EXECUTION_ONLY",
+  "helper_sha256": "fc336b3d7620e49d528ffac5313ed489b33e26769fb7126d21e1237a17d643ef",
+  "QA_review_sha256": "b0727b64f86cf2b07507f19fdc19025c4a0f5843ae232d566876ffd5cd1bb89e",
+  "Root_review_sha256": "83c925584ad03a497ae6fa5b6120b83d81e131f6782c1388589f7033b9b02b32",
+  "CPU_inputs_review_sha256": "a19db93e71f9db708d568dd1255900d2923081d3e94e6af3857c65d300bcb8bd",
+  "qualification_sha256": "872f3b393efcf6b7d0d85cebdeb44e095d6f1eb55250c6ef0689f06f6864d1e6",
+  "caller_preflight_destination_OUT_receipt_all_absent": true,
+  "B_not_created_yet": true,
+  "push_or_publish_authorized_by_this_record": false,
+  "native_App_or_guard_or_lease": false,
+  "QA_report": {
+    "verdict": "NO_STATIC_FUNCTIONAL_BLOCKER_IDENTIFIED_FOR_ONE_SHOT_LOCAL_B_ONLY_WITH_ROOT_PREFLIGHT",
+    "created_utc": "2027-01-02T15:25:16.606651+00:00",
+    "review_method": "Full helper text and AST review plus data-only comparison of exact proposal/qualification/proof pins and report schemas. No helper function imported/evaluated/executed; no Source CLI/validator/test/Git/network/WT operation performed in this task.",
+    "helper": {
+      "path": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\full40_current_delta\\LOCAL-B-FREEZE-PROPOSAL\\freeze_local_B_intent_once.py.txt",
+      "bytes": 27241,
+      "sha256": "fc336b3d7620e49d528ffac5313ed489b33e26769fb7126d21e1237a17d643ef"
+    },
+    "proposal_manifest": {
+      "path": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\full40_current_delta\\LOCAL-B-FREEZE-PROPOSAL\\MANIFEST.json",
+      "sha256": "554bb83874388581d726867090a634c37d624775ff8bf3cde027265ec8c6f2e6"
+    },
+    "qualification": {
+      "path": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\root\\SOURCE-QUALIFICATION-ACCEPTED-INPUTS.json",
+      "sha256": "872f3b393efcf6b7d0d85cebdeb44e095d6f1eb55250c6ef0689f06f6864d1e6",
+      "decision": "ACCEPT_SOURCE_AND_NEW_CANDIDATE_FOR_LOCAL_B_ONLY"
+    },
+    "source_A": "d025a9defcbfe572720f31d015ee928fa25113b0",
+    "base_M": "e9316b0aee1935f91fd6f404b24fdfd23a373450",
+    "source_tree": "bd6dacfeccdba7f892092e2f6fc7f56a48267394",
+    "branch": "codex/amasi-unified-finance-20270102-me931",
+    "family": "amasi-profit-campaign-integration-20261231",
+    "candidate_sha256": "ad83153c87568d23b5df22499dfc2a39cc5562999dfac610df8bc857fc6d94f5",
+    "candidate_bytes": 1834721,
+    "release_id": "rg5-93f664d6c11f069c83f4c87f87e97dd78abc115c62c79b4d891b418c781efc0e",
+    "reviewed_seven_proof_pins": [
+      {
+        "role": "root_ci",
+        "path": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\root\\ROOT-SOURCE-ORIGINAL-CI-ROLLUP.json",
+        "sha256": "b4f9dc98316e5a7e84cd8eb6804ea84f57279eec262b346e37ff576171974b08",
+        "actual_report_keys_fit_static_accessor": true,
+        "checks_shape": "list"
+      },
+      {
+        "role": "peer_ci",
+        "path": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\full40_current_delta\\SOURCE-ORIGINAL-CI-ROLLUP\\SOURCE-ORIGINAL-CI-ROLLUP.sanitized.json",
+        "sha256": "578730ec2cc8a3702311d466b184f8a7807ad3a4d13abe7c44c4c789d2439a60",
+        "actual_report_keys_fit_static_accessor": true,
+        "checks_shape": "dict"
+      },
+      {
+        "role": "root_originals",
+        "path": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\root\\ROOT-SOURCE-ORIGINALS-AND-CANDIDATE-READBACK.json",
+        "sha256": "82ecf373abe2dad89eb1f6cd462a03b78df7c12fb1cf860f63bbb0983f09954f",
+        "actual_report_keys_fit_static_accessor": true,
+        "checks_shape": "NoneType"
+      },
+      {
+        "role": "readiness",
+        "path": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\qa_current_acceptance\\SOURCE-READINESS-53309743819\\INDEPENDENT-READINESS-CANDIDATE-GIT-REVIEW.json",
+        "sha256": "b6fa7fe6161ec1cb76fcbb32241f76a8ed755368060ff014771700f91321886c",
+        "actual_report_keys_fit_static_accessor": true,
+        "checks_shape": "dict"
+      },
+      {
+        "role": "amasi",
+        "path": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\cpu_source_contract\\SOURCE-AMASI-53309743932\\REVIEW.json",
+        "sha256": "4bf957ce5fab7c38e9b16e7c51afb621da8e71c87711d06731deee5d4b13dcb9",
+        "actual_report_keys_fit_static_accessor": true,
+        "checks_shape": "dict"
+      },
+      {
+        "role": "g47",
+        "path": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\cpu_source_contract\\SOURCE-G47-53309743583\\REVIEW.json",
+        "sha256": "f24a22c801a4f66f92f34ddc4d1e474260210863ba0c63024fd15515580e971a",
+        "actual_report_keys_fit_static_accessor": true,
+        "checks_shape": "dict"
+      },
+      {
+        "role": "inventory_dispatch",
+        "path": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\qa_current_acceptance\\SOURCE-INVENTORY-DISPATCH-53309812892\\INDEPENDENT-INVENTORY-DISPATCH-REVIEW.json",
+        "sha256": "d2c8131109ea057f060cd3979a7944ee7c0779e91ce0cd770d53501474b8329e",
+        "actual_report_keys_fit_static_accessor": true,
+        "checks_shape": "list"
+      }
+    ],
+    "expected_CI_counts_from_pinned_input": {
+      "PR_run_ids": 26,
+      "dispatch_run_id": 53309812892,
+      "all_run_ids": 27,
+      "all_check_ids": 58,
+      "skip_check_ids": 4,
+      "AdvancedSecurity_check_id": 165094776603,
+      "workflow_count": 27,
+      "PR_workflows": 26,
+      "dispatch_workflows": 1,
+      "Actions_jobs": 57,
+      "check_count": 58,
+      "check_success": 54,
+      "check_skip": 4
+    },
+    "CPU_input_review_hash_recorded_not_reaudited": "a19db93e71f9db708d568dd1255900d2923081d3e94e6af3857c65d300bcb8bd",
+    "AST": {
+      "parsed": true,
+      "nodes": 4738,
+      "imports": [
+        "datetime",
+        "hashlib",
+        "json",
+        "os",
+        "pathlib",
+        "subprocess",
+        "sys"
+      ],
+      "functions": {
+        "require": {
+          "start": 36,
+          "end": 38
+        },
+        "now": {
+          "start": 41,
+          "end": 42
+        },
+        "sha": {
+          "start": 45,
+          "end": 46
+        },
+        "pairs_unique": {
+          "start": 49,
+          "end": 54
+        },
+        "parse": {
+          "start": 57,
+          "end": 58
+        },
+        "same_path": {
+          "start": 61,
+          "end": 62
+        },
+        "unique_ids": {
+          "start": 65,
+          "end": 69
+        },
+        "checkpoint": {
+          "start": 88,
+          "end": 96
+        },
+        "command": {
+          "start": 106,
+          "end": 124
+        },
+        "git": {
+          "start": 127,
+          "end": 129
+        },
+        "tree_map": {
+          "start": 132,
+          "end": 144
+        },
+        "nonintent": {
+          "start": 147,
+          "end": 148
+        },
+        "paths": {
+          "start": 151,
+          "end": 155
+        },
+        "validate_ci": {
+          "start": 158,
+          "end": 230
+        },
+        "qualify": {
+          "start": 233,
+          "end": 325
+        },
+        "main": {
+          "start": 328,
+          "end": 446
+        }
+      },
+      "assert_nodes": 0,
+      "subprocess_run_call_sites": 1,
+      "explicit_git_calls": [
+        {
+          "line": 133,
+          "arguments": [
+            "label",
+            "ls-tree",
+            "-r",
+            "-z",
+            "--full-tree",
+            "ref"
+          ]
+        },
+        {
+          "line": 334,
+          "arguments": [
+            "HEAD-before",
+            "rev-parse",
+            "HEAD"
+          ]
+        },
+        {
+          "line": 335,
+          "arguments": [
+            "branch-before",
+            "branch",
+            "--show-current"
+          ]
+        },
+        {
+          "line": 337,
+          "arguments": [
+            "clean-before",
+            "status",
+            "--porcelain=v1",
+            "-z"
+          ]
+        },
+        {
+          "line": 338,
+          "arguments": [
+            "A-parents",
+            "rev-list",
+            "--parents",
+            "-n",
+            "1",
+            "A"
+          ]
+        },
+        {
+          "line": 340,
+          "arguments": [
+            "A-tree",
+            "rev-parse",
+            "A + '^{tree}'"
+          ]
+        },
+        {
+          "line": 342,
+          "arguments": [
+            "A-intent-history",
+            "rev-list",
+            "--full-history",
+            "M + '..' + A",
+            "--",
+            "INTENT"
+          ]
+        },
+        {
+          "line": 344,
+          "arguments": [
+            "source46-paths",
+            "diff",
+            "--name-only",
+            "-z",
+            "--no-renames",
+            "--diff-filter=ACDMRT",
+            "M + '...' + A"
+          ]
+        },
+        {
+          "line": 350,
+          "arguments": [
+            "fresh-fetch-M",
+            "fetch",
+            "--no-tags",
+            "origin",
+            "'refs/heads/' + PRODUCTION + ':refs/remotes/origin/' + PRODUCTION"
+          ]
+        },
+        {
+          "line": 352,
+          "arguments": [
+            "fresh-origin-M",
+            "rev-parse",
+            "'origin/' + PRODUCTION"
+          ]
+        },
+        {
+          "line": 354,
+          "arguments": [
+            "remote-A-before",
+            "ls-remote",
+            "origin",
+            "'refs/heads/' + BRANCH"
+          ]
+        },
+        {
+          "line": 356,
+          "arguments": [
+            "HEAD-before-write",
+            "rev-parse",
+            "HEAD"
+          ]
+        },
+        {
+          "line": 357,
+          "arguments": [
+            "clean-before-write",
+            "status",
+            "--porcelain=v1",
+            "-z"
+          ]
+        },
+        {
+          "line": 368,
+          "arguments": [
+            "working-delta-only-intent",
+            "diff",
+            "--name-only",
+            "-z",
+            "--no-renames",
+            "A"
+          ]
+        },
+        {
+          "line": 370,
+          "arguments": [
+            "untracked-after-write",
+            "ls-files",
+            "--others",
+            "--exclude-standard"
+          ]
+        },
+        {
+          "line": 372,
+          "arguments": [
+            "stage-only-intent",
+            "add",
+            "--",
+            "INTENT"
+          ]
+        },
+        {
+          "line": 373,
+          "arguments": [
+            "staged-delta-only-intent",
+            "diff",
+            "--cached",
+            "--name-only",
+            "-z",
+            "--no-renames",
+            "A"
+          ]
+        },
+        {
+          "line": 375,
+          "arguments": [
+            "prospective-B-tree",
+            "write-tree"
+          ]
+        },
+        {
+          "line": 381,
+          "arguments": [
+            "diff-check-before-B",
+            "diff",
+            "--cached",
+            "--check"
+          ]
+        },
+        {
+          "line": 382,
+          "arguments": [
+            "HEAD-before-B",
+            "rev-parse",
+            "HEAD"
+          ]
+        },
+        {
+          "line": 384,
+          "arguments": [
+            "branch-before-B",
+            "branch",
+            "--show-current"
+          ]
+        },
+        {
+          "line": 385,
+          "arguments": [
+            "unstaged-before-B",
+            "diff",
+            "--name-only"
+          ]
+        },
+        {
+          "line": 386,
+          "arguments": [
+            "index-tree-before-B",
+            "write-tree"
+          ]
+        },
+        {
+          "line": 389,
+          "arguments": [
+            "commit-B-intent-only",
+            "commit",
+            "-m",
+            "chore: bind qualified unified finance source to intent-only release B"
+          ]
+        },
+        {
+          "line": 391,
+          "arguments": [
+            "B-object",
+            "rev-parse",
+            "HEAD"
+          ]
+        },
+        {
+          "line": 393,
+          "arguments": [
+            "B-all-parents",
+            "rev-list",
+            "--parents",
+            "-n",
+            "1",
+            "B"
+          ]
+        },
+        {
+          "line": 395,
+          "arguments": [
+            "B-tree",
+            "rev-parse",
+            "B + '^{tree}'"
+          ]
+        },
+        {
+          "line": 397,
+          "arguments": [
+            "A-B-intent-only",
+            "diff",
+            "--name-only",
+            "-z",
+            "--no-renames",
+            "A",
+            "B"
+          ]
+        },
+        {
+          "line": 399,
+          "arguments": [
+            "B-intent-bytes",
+            "show",
+            "B + ':' + INTENT"
+          ]
+        },
+        {
+          "line": 406,
+          "arguments": [
+            "B-clean-before-scope",
+            "status",
+            "--porcelain=v1",
+            "-z"
+          ]
+        },
+        {
+          "line": 407,
+          "arguments": [
+            "M-to-B-all-paths",
+            "diff",
+            "--name-only",
+            "-z",
+            "--no-renames",
+            "--diff-filter=ACDMRT",
+            "M + '...' + B"
+          ]
+        },
+        {
+          "line": 438,
+          "arguments": [
+            "B-final-HEAD",
+            "rev-parse",
+            "HEAD"
+          ]
+        },
+        {
+          "line": 439,
+          "arguments": [
+            "B-final-branch",
+            "branch",
+            "--show-current"
+          ]
+        },
+        {
+          "line": 440,
+          "arguments": [
+            "B-final-clean",
+            "status",
+            "--porcelain=v1",
+            "-z"
+          ]
+        },
+        {
+          "line": 442,
+          "arguments": [
+            "remote-A-after-local-B",
+            "ls-remote",
+            "origin",
+            "'refs/heads/' + BRANCH"
+          ]
+        }
+      ]
+    },
+    "checks": [
+      {
+        "area": "exact review target/input pins",
+        "lines": [
+          13,
+          33,
+          233,
+          325
+        ],
+        "result": "STATIC_MATCH",
+        "evidence": "Proposal fc336, manifest554b and frozen qualification872f match their full SHA256; seven roles/path/hash bytes match current accepted reports. Only report schemas and pins were read; Source CI originals were not re-audited."
+      },
+      {
+        "area": "typed JSON and mandatory gates",
+        "lines": [
+          36,
+          69,
+          233,
+          325,
+          328,
+          332
+        ],
+        "result": "NO_BLOCKER_IDENTIFIED",
+        "evidence": "Duplicate JSON keys and duplicate ID lists are rejected; mandatory conditions use require rather than assert. main rejects Python optimization before qualification/WT/Git commands. Startup attempt marker is still written on an optimized invocation."
+      },
+      {
+        "area": "Source/candidate/local-only qualification",
+        "lines": [
+          233,
+          325
+        ],
+        "result": "NO_BLOCKER_IDENTIFIED",
+        "evidence": "Fixed schema1/local-B-only decision, A/M/tree/branch/resolved WT, exactly seven distinct required roles, role bytes/A/M and four review trees, selected candidate bytes/header/runtime RG and fixed fresh-Git record are bound. B must be None; push/publish/native/old-transfer flags remain false."
+      },
+      {
+        "area": "original CI event/ID partition",
+        "lines": [
+          158,
+          230
+        ],
+        "result": "NO_BLOCKER_IDENTIFIED",
+        "evidence": "Pinned accepted input supplies 26 PR runs plus separate inventory dispatch53309812892: 27 original attempt1 successful runs, 57 Actions jobs split55PR/2dispatch, 58 checks split54success/4fixed conditional skips. Root and peer run/job maps must match, skip IDs and independent AdvancedSecurity ID165094776603 are fixed. No skipped check is treated as executed success."
+      },
+      {
+        "area": "A graph and source envelope",
+        "lines": [
+          334,
+          348
+        ],
+        "result": "NO_BLOCKER_IDENTIFIED",
+        "evidence": "Before write: HEAD=A, exact branch/clean WT, sole-parent list[A,M], exact treebd6d, full-history intent path empty M..A, 46 actual source paths without intent. Pinned A/tree and reviewed qualification establish source identity; the path count alone is not represented as a completeness validator."
+      },
+      {
+        "area": "fresh prewrite Git gate",
+        "lines": [
+          350,
+          363
+        ],
+        "result": "NO_BLOCKER_IDENTIFIED",
+        "evidence": "Fresh nonforced fetch of the single production ref requires origin=M, ls-remote source ref=A, then clean exactA and unchanged qualification/candidate hash before intent write. This explicitly updates a local remote-tracking ref; it makes no remote write."
+      },
+      {
+        "area": "intent-only prospective tree",
+        "lines": [
+          360,
+          387
+        ],
+        "result": "NO_BLOCKER_IDENTIFIED",
+        "evidence": "Existing regular non-symlink intent target is required. One candidate byte write, one path-specific add, working/staged diff intent-only, no untracked source files, 7879-record maps and all7878 nonintent blob/mode/type records exactA before commit. Intent mode/type and index tree remain fixed."
+      },
+      {
+        "area": "one local commit and final graph",
+        "lines": [
+          388,
+          406
+        ],
+        "result": "NO_BLOCKER_IDENTIFIED",
+        "evidence": "A single explicit commit is bracketed by checkpoints. B is read from HEAD, sole-parent list[B,A], tree equality with staged tree, A..B exact intent-only bytes, all7878 nonintent records exactA and clean WT are checked after commit."
+      },
+      {
+        "area": "actual complete Git-only envelope47",
+        "lines": [
+          407,
+          436
+        ],
+        "result": "NO_BLOCKER_IDENTIFIED",
+        "evidence": "Fresh M...B NUL path list must be47 and equal source46 union intent. Existing exact Source CLI is invoked with -B and explicit pull_request repository/head/base metadata, unchanged family name, current me931 head, M/B SHAs. REVIEWED_B and MEZAN_RELEASE_USE_REVIEWED_INTENT are removed. Exact three-key JSON response ok/profile/validated_paths47 is required; this is a local Git-only proof, not a real PR run."
+      },
+      {
+        "area": "bounded explicit effects",
+        "lines": [
+          98,
+          129,
+          328,
+          446
+        ],
+        "result": "NO_BLOCKER_IDENTIFIED",
+        "evidence": "Standard-library imports and one shell-free subprocess wrapper. Explicit mutating actions are private attempt/receipt files, local fetch tracking-ref update, intent write, git add/write-tree and one local git commit. No push, checkout/reset/merge/ref-update, App/operational guard, lease, publish, financial/ad action or workflow dispatch is invoked. Subsequent push requires a separate Root decision and fresh checks."
+      },
+      {
+        "area": "failure/timeout evidence and one-shot behavior",
+        "lines": [
+          73,
+          96,
+          106,
+          124,
+          449,
+          461
+        ],
+        "result": "NO_BLOCKER_IDENTIFIED_WITH_RECORDED_LIMITS",
+        "evidence": "Attempt-directory existence is checked before input reads; a new marker prevents automatic reuse. Commands save argv/cwd/timeout, stdout/stderr/returncode and checkpoints; TimeoutExpired saves partial outputs, top-level failures save failure/receipt. If failure follows candidate write or commit, local state may remain and is intentionally not reset/retried."
+      },
+      {
+        "area": "historical coordination input",
+        "lines": [
+          244,
+          248
+        ],
+        "result": "CORRECT_LOCAL_ONLY_BOUNDARY",
+        "evidence": "The pinned financial_native_role_return_received=false is historical872f content and a local-only restriction. It neither reads the current production guard nor claims a Native handoff/lease. Parent later reported handoff8309877419/ACK8309926907 separately; no accepted input was changed for that update."
+      }
+    ],
+    "Root_required_preflight_not_self_enforced_by_this_helper": [
+      "Before copying or executing, Root checks the intended Root helper target, OUT=LOCAL-B-INTENT-FREEZE-ATTEMPT01 and SOURCE-B-LOCAL-RECEIPT.json do not already exist; do not overwrite a prior attempt/receipt/helper.",
+      "Root verifies copied helper bytes equal fc336b3d7620e49d528ffac5313ed489b33e26769fb7126d21e1237a17d643ef and accepts this bounded review before one invocation.",
+      "After any failure inspect retained local WT/commit/evidence; never rerun the same attempt or infer rollback. Root retains responsibility for later independent graph review and separate exact-B publication/push qualification."
+    ],
+    "remaining_limits_not_blockers_with_stated_preflight": [
+      "Helper checks OUT absence itself, but does not independently reject a preexisting receipt/helper target. Root explicitly committed to checking those paths before copy/execute; this review is conditional on that external preflight.",
+      "Receipt/STATE writes are direct, not atomic or fsync-durable. Abrupt termination can leave a partial snapshot; command files/transition log/attempt directory still require manual inspection, and existence prevents automatic retry.",
+      "OUT creation and STARTED write precede the top-level try. Early storage/permission failure may not produce FAILURE.json, but no input/WT/Git mutation has occurred at that stage and any created attempt directory must be preserved.",
+      "A B may already exist locally if postcommit graph/scope/final remote checks fail. STOPPED_FAILURE is intentional; this static review cannot establish an actual successful B or scope47.",
+      "Production is freshly checked before the intent write; local-B completion does not certify that origin remains M forever. Later independent graph review, fresh-origin and exact source-ref gate remain necessary before any separately authorized push/native/release action.",
+      "Ordinary Git execution uses its configured environment; this is a bounded explicit-command review, not a sandbox proof about external Git hooks/filters or concurrent processes.",
+      "The actual current Source CLI was not executed or revalidated in this review. Its call and metadata are checked statically; successful real scope47 and graph/B identity must be evidenced by Root execution and independently reviewed afterward."
+    ],
+    "blocking_findings": [],
+    "helper_executed": false,
+    "validator_executed": false,
+    "tests_executed": false,
+    "Source_CI_originals_repeated": false,
+    "Git_or_network_operation": false,
+    "WT_or_refs_changed": false,
+    "B_created_or_accepted": false,
+    "owner_publish_approval": false,
+    "App_or_guard_action": false,
+    "Production_changed": false
+  }
+}
