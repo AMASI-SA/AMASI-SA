@@ -1,6 +1,6 @@
 {
-  "at": "2027-01-02 00:32:06 UTC",
-  "state": "UNIFIED_SOURCE_A_PUSHED_DRAFT2725_FIRST_ORIGINAL_SOURCE_CI_PENDING",
+  "at": "2027-01-02 00:45:42 UTC",
+  "state": "UNIFIED_SOURCE_A_ORIGINAL_CI_25_SUCCESS_BALANCE_PENDING_NEW_CANDIDATE_REVIEWED_NOT_ADOPTED",
   "base_J": "891e2c579bbd1742b97c791d422524b0824c9ffa",
   "branch": "codex/amasi-unified-finance-20270102-m891e",
   "worktree": "D:/CodexWorktrees/amasi-unified-finance-m891e-20270102",
@@ -22,7 +22,7 @@
   "old_qualified_versions_preserved": true,
   "native_App_or_lease_or_publish": false,
   "financial_ad_or_worker_write": false,
-  "next": "Collect all new Source CI and original candidate/AMASI evidence, reconcile independent reviews, recheck fresh origin and clean source, then create intent-only B47 if all Source gates pass. No App/lease/publication or live writes.",
+  "next": "Wait for original Balance completion; independently reconcile final26run/56check APIs and separate original G47 XML, then Root rechecks exact candidate/CI/hash inputs, fresh origin and clean Source before the reviewed one-shot B freeze. No repeated successful helper or test; no App/lease/publish.",
   "actual_source46_exit": 0,
   "expected_baseline_refusal_exit": 1,
   "Full41_and_CPU2_exact": true,
@@ -64,28 +64,48 @@
     }
   },
   "Source_CI": {
-    "observed_at": "2027-01-02 00:32:06 UTC",
+    "observed_at": "2027-01-02 00:45:42 UTC",
     "head": "64f6fb2d5497dc67c2256563dca6d1cabff2aa2d",
     "total": 26,
-    "success": 23,
+    "success": 25,
     "pending": [
-      {
-        "id": 53222324932,
-        "name": "Operational Stock Eligibility"
-      },
       {
         "id": 53222324886,
         "name": "Operational Balance Web"
-      },
-      {
-        "id": 53222325106,
-        "name": "G47 Focused Integration"
       }
     ],
     "failed": [],
     "attempts": [
       1
     ],
+    "checks": {
+      "total": 56,
+      "success": 51,
+      "conditional_skipped": [
+        {
+          "id": 164816799101,
+          "name": "Emergent manual redeploy required"
+        },
+        {
+          "id": 164816798228,
+          "name": "Emergent Host Node ${{ matrix.host-node }} clean-clone adapter rehearsal"
+        },
+        {
+          "id": 164815814841,
+          "name": "Publication frontend and existing media flow"
+        },
+        {
+          "id": 164815814824,
+          "name": "Publication backend and existing write guards"
+        }
+      ],
+      "pending": [
+        {
+          "id": 164815693273,
+          "name": "Operational Balance Backend"
+        }
+      ]
+    },
     "all_success": false,
     "evidence_transfer_from_predecessors": false
   },
@@ -94,8 +114,26 @@
     "checks": 24,
     "scope": "actual tree and source-preservation static review"
   },
-  "readiness_candidate_review": "new Source Readiness 53222324860 succeeded; original candidate and host evidence under independent review, not adopted",
-  "original_AMASI_review": "new Source AMASI 53222325098 succeeded; original logs/XML under independent review",
+  "readiness_candidate_review": {
+    "run": 53222324860,
+    "artifact": 18435106503,
+    "review_sha256": "d2bc983b92defb1c28e158c4614bfe4afea7b54ee8d822c69a402fe57d86be27",
+    "candidate_sha256": "3f5b1d79cabe801c75d7d23e1a9a330da745c09bd524e0e11d263b215a05b68d",
+    "release_id_as_reviewed_data": "rg5-e42afa7b3adecb5a2a456041b292ab42a7ec154ffea4abb50a686b38a7578cf6",
+    "adopted": false,
+    "source_clean_clone_rehearsal_skipped": true,
+    "reference": "SOURCE-READINESS-INDEPENDENT-REVIEW.json"
+  },
+  "original_AMASI_review": {
+    "run": 53222325098,
+    "artifact": 18433624008,
+    "review_sha256": "7e84e207710466b10d4fe9da6db17e7b0af48b2738a9ee42a91f9eee8c617624",
+    "reference": "SOURCE-AMASI-INDEPENDENT-REVIEW.json",
+    "main_invocation": 1720,
+    "CPU8_and_scope294_are_subsets": true,
+    "rawoption44_in_AMASI": false,
+    "separate_original_G47_review_pending": true
+  },
   "latest_origin_direct_read": {
     "observed_at": "2027-01-02 00:32:06 UTC",
     "sha": "891e2c579bbd1742b97c791d422524b0824c9ffa"
@@ -115,5 +153,15 @@
     "status": "ACTIVE",
     "prompt_has_A64f6_Draft2725": true,
     "reference": "AUTOMATION-SOURCE-A-CHECKPOINT.json"
+  },
+  "B_freeze_preparation": {
+    "helper": "freeze_unified_B_once.py.txt",
+    "helper_sha256": "444c661b0bcdb84a89f5f5763e8db58d47193ae78d6df637087508edb01f4f95",
+    "V1_findings_preserved": "FREEZE-HELPER-STATIC-REVIEW-V1.json",
+    "V2_review": "FREEZE-HELPER-STATIC-REVIEW-V2.json",
+    "V2_sha256": "0d0f2d52559b1b70f8437aea16b804bb1d561998163926aef4ccf90ab7bd3e74",
+    "executed": false,
+    "Root_accepted_inputs_created": false,
+    "one_shot_out_or_receipt_created": false
   }
 }
