@@ -1,6 +1,6 @@
 {
-  "at": "2027-01-02 00:17:00 UTC",
-  "state": "STAGED_SOURCE46_LOCAL_TESTS_AND_ACTUAL_TREE_REVIEW_RUNNING",
+  "at": "2027-01-02 00:19:25 UTC",
+  "state": "STAGED_SOURCE46_LOCAL484_PASS_ACTUAL_SOURCE_PEER_REVIEW_PENDING",
   "base_J": "891e2c579bbd1742b97c791d422524b0824c9ffa",
   "branch": "codex/amasi-unified-finance-20270102-m891e",
   "worktree": "D:/CodexWorktrees/amasi-unified-finance-m891e-20270102",
@@ -37,19 +37,21 @@
   },
   "new_A": null,
   "new_B": null,
-  "new_local_tests": null,
+  "new_local_tests": {
+    "passed": 484,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "local_only": true,
+    "receipt": "LOCAL-FOCUSED-RESULT.json"
+  },
   "new_original_CI": null,
   "old_CI_transferred": false,
   "old_qualified_versions_preserved": true,
   "native_App_or_lease_or_publish": false,
   "financial_ad_or_worker_write": false,
-  "next": "Collect the running focused check once; collect actual staged-source peer review; verify original snapshots and fresh origin before new Source A commit/push. No new B or old CI/candidate adoption.",
+  "next": "Collect independent actual staged-source review. Recheck source bytes, old worktrees, and fresh origin before new Source A commit/push. New original Source CI/candidate/B remain required.",
   "staged_tree": "3df945454fddd81da7d33132c712ea888a453cb2",
-  "local_process": {
-    "session_id": 77546,
-    "state": "running",
-    "receipt": "D:/CodexTaskEvidence/AMASI/UNIFIED_FINANCE_20270102/root/LOCAL-FOCUSED"
-  },
   "actual_source46_exit": 0,
   "expected_baseline_refusal_exit": 1,
   "Full41_and_CPU2_exact": true,
