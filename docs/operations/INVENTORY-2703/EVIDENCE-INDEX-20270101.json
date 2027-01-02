@@ -1727,7 +1727,7 @@
   },
   "production_change_scope": "Reviewed Git production source/app checkout updated; publication submitted; runtime acceptance pending; no business stock or financial writes",
   "publication_2721": {
-    "stage": "Deployment Started / Packaging",
+    "stage": "new green Deployment finished UI entry + new published record; original verify in progress",
     "clicks": 1,
     "UI_started_label": "Deployment Started Jan 2, 05:30 PM Asia/Riyadh",
     "observed_at_utc": "2027-01-02T14:31:21.879Z",
@@ -1738,11 +1738,21 @@
     "prepublish_before_dialog_exit": 0,
     "prepublish_immediately_before_final_click_exit": 0,
     "newer_success_proven": false,
-    "original_verify_started": false,
+    "original_verify_started": true,
     "original_verify_completed": false,
     "lease_inactive_proven": false,
     "fixed13_read_after_publish_done": false,
     "balances_changed": false,
-    "engine_or_ERP_activated": false
+    "engine_or_ERP_activated": false,
+    "UI_finished_label": "Deployment finished Jan 2, 05:46 PM Asia/Riyadh",
+    "new_published_record": "337ba14",
+    "previous_published_record": "1ed574b",
+    "new_published_record_observed_after_page_refresh": true,
+    "UI_displayed_publish_ordinal": 100,
+    "ordinal_is_not_used_as_identity": true,
+    "original_verify_pid": 42921,
+    "original_verify_started_at": "2027-01-02T14:51:58.404554+00:00",
+    "original_verify_invocations": 1,
+    "runtime_acceptance_pending": true
   }
 }
