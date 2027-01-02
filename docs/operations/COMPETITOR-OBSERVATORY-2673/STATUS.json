@@ -7,7 +7,7 @@
   "source_base_sha": "e9316b0aee1935f91fd6f404b24fdfd23a373450",
   "status_branch": "codex/competitor-observatory-2673-ops",
   "status_branch_base_sha": "6b69ea5eaf2af9edce30b305a2a18424ebdaf1c7",
-  "observed_at_utc": "2027-01-02 15:17:30 UTC",
+  "observed_at_utc": "2027-01-02 15:24:42 UTC",
   "activation_checkpoint_update": {
     "configuration_epoch": 2,
     "equivalent_native_binding_active": true,
@@ -207,8 +207,8 @@
   },
   "production_changed": true,
   "continuity_ledger": "Issue1006 is at platform comment limit; current task issue2673, Draft2683 and this separate unmerged Ops status branch hold continuation. Ops commits must not be merged into source A2 or after B.",
-  "next_safe_action": "Complete source2730 qualification and current candidate review without reservation/lease, then coordinate actual next release window under owner instruction.",
-  "previous_status_checkpoint_sha": "81e0547433f683a83296063f442d23b3a9a31bd6",
+  "next_safe_action": "Wait current original general workflows; acquire/compare all logs and artifacts, seal current source qualification, then coordinator current window and intent-only B. No source tests or successful CI reruns.",
+  "previous_status_checkpoint_sha": "67c910a25d7bd02c7688bc52cfd64bdb53cb0353",
   "historical_frozen_B_sha": "0954a2e528eeb1d8e8fb09436219162bbad9ca7e",
   "intent_commit_B": "094d15a5acd10cc5f7c46eba69de98cec9ac1f2b",
   "frozen_B_final_checks": {
@@ -3429,10 +3429,25 @@
     "source_transfer_receipt_SHA256": "a683f0bc903c77d7730e9cf2c4adb1ae30777b88b46323de9e3a930f7e0dbdcc",
     "preparation_helper_validation_errors_retained": "Initial tracked-only diff omitted new untracked paths; resume also checked unstaged new files against Git index. Replaced validation with exact tracked/untracked union and raw Git byte comparison before first staging/commit. One exec namespace __file__ omission retained; no runtime/guard edits.",
     "current_secondary_local_Mongo": {
-      "status": "RUNNING",
-      "owned_loopback_port": 27431,
-      "owned_PID": 48984,
-      "no_prior_results_transferred": true
+      "source": "262d592c74bd4a2429bfa6a80e631a795b2b104c",
+      "started_at_utc": "2027-01-02T15:14:19.886580+00:00",
+      "environment": "Secondary local Windows Python3.13, actual isolated loopback Mongo replica set",
+      "Mongo_version": "8.0.12",
+      "exit": 0,
+      "cases": 641,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "XML_SHA256": "0f4343f0d2e00774c2f5f2d4ec0c37e9f16d3d708e9dee1755c27042dbba024a",
+      "summary": [
+        "........................................................................ [ 89%]",
+        ".................................................................        [100%]",
+        "641 passed in 216.09s (0:03:36)"
+      ],
+      "owned_Mongo_stopped": true,
+      "finished_at_utc": "2027-01-02T15:18:00.407614+00:00",
+      "actual_owned_loopback_port": 27431,
+      "not_governed_CI": true
     },
     "original_CI": {
       "head": "262d592c74bd4a2429bfa6a80e631a795b2b104c",
@@ -3441,64 +3456,74 @@
       "workflow_count": 10,
       "runs": [
         {
-          "id": 53315932545,
-          "name": "Security Gate",
-          "status": "in_progress",
-          "conclusion": null
-        },
-        {
-          "id": 53315932618,
-          "name": "Mezan Release Readiness",
-          "status": "in_progress",
-          "conclusion": null
-        },
-        {
           "id": 53315932762,
           "name": "G47 Focused Integration",
           "status": "in_progress",
-          "conclusion": null
-        },
-        {
-          "id": 53315932569,
-          "name": "Snapchat Settings Management V2",
-          "status": "in_progress",
-          "conclusion": null
-        },
-        {
-          "id": 53315932559,
-          "name": "Competitor observatory phases 1 and 2",
-          "status": "in_progress",
-          "conclusion": null
-        },
-        {
-          "id": 53315932533,
-          "name": "CodeQL",
-          "status": "in_progress",
-          "conclusion": null
-        },
-        {
-          "id": 53315932510,
-          "name": "Snapchat Direct Active Publication",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "id": 53315932622,
-          "name": "Operational Balance Web",
-          "status": "in_progress",
-          "conclusion": null
+          "conclusion": null,
+          "run_attempt": 1
         },
         {
           "id": 53315933124,
           "name": "Operational Stock Eligibility",
           "status": "in_progress",
-          "conclusion": null
+          "conclusion": null,
+          "run_attempt": 1
+        },
+        {
+          "id": 53315932533,
+          "name": "CodeQL",
+          "status": "in_progress",
+          "conclusion": null,
+          "run_attempt": 1
+        },
+        {
+          "id": 53315932510,
+          "name": "Snapchat Direct Active Publication",
+          "status": "completed",
+          "conclusion": "success",
+          "run_attempt": 1
         },
         {
           "id": 53315932599,
           "name": "Qoyod Payment Freshness",
           "status": "completed",
-          "conclusion": "success"
+          "conclusion": "success",
+          "run_attempt": 1
+        },
+        {
+          "id": 53315932622,
+          "name": "Operational Balance Web",
+          "status": "in_progress",
+          "conclusion": null,
+          "run_attempt": 1
+        },
+        {
+          "id": 53315932569,
+          "name": "Snapchat Settings Management V2",
+          "status": "completed",
+          "conclusion": "success",
+          "run_attempt": 1
+        },
+        {
+          "id": 53315932618,
+          "name": "Mezan Release Readiness",
+          "status": "completed",
+          "conclusion": "success",
+          "run_attempt": 1
+        },
+        {
+          "id": 53315932545,
+          "name": "Security Gate",
+          "status": "completed",
+          "conclusion": "success",
+          "run_attempt": 1
+        },
+        {
+          "id": 53315932559,
+          "name": "Competitor observatory phases 1 and 2",
+          "status": "completed",
+          "conclusion": "success",
+          "run_attempt": 1
         }
       ],
       "complete_acceptance": false
@@ -3511,7 +3536,8 @@
       "active": false,
       "exit": 0,
       "own_independent_Code_terminal": true,
-      "App_source_intent_rehearsal_lease_change": false
+      "App_source_intent_rehearsal_lease_change": false,
+      "AX_original_SHA256": "51acf765b777923f494f4855f870841a33be24e22e47c92b55ec0a61a91a38c6"
     },
     "source_scope_only_no_silent_union_with": [
       2715,
@@ -3526,6 +3552,71 @@
       "Fresh origin/role/status/quiet gates and original clean clone rehearsal before guarded publication",
       "If origin advances, repeat fresh-base qualification without moving old intent/results",
       "Later followups remain independent until reviewed; actual activation and original scheduled capture required"
-    ]
+    ],
+    "current_Linux_core": {
+      "source": "262d592c74bd4a2429bfa6a80e631a795b2b104c",
+      "run": 53315932559,
+      "backend_job": 165113408380,
+      "backend_cases": 641,
+      "backend_failure_error_skip": 0,
+      "actual_Mongo_and_HTTPS": true,
+      "frontend_job": 165113408716,
+      "frontend_cases": 127,
+      "frontend_suites": 10,
+      "build_success": true,
+      "ZIP": 18471824843,
+      "ZIP_SHA256": "6d4956c15b7e3496e05fa10bec44e9cf82de4294729317340473f1cf5e2bbdb6",
+      "digest_size_CRC_match": true
+    },
+    "candidate_review": {
+      "reviewed_at_utc": "2027-01-02T15:18:24.678001+00:00",
+      "source": "262d592c74bd4a2429bfa6a80e631a795b2b104c",
+      "base": "e9316b0aee1935f91fd6f404b24fdfd23a373450",
+      "artifact": 18472749121,
+      "expires_at": "2027-01-04T15:15:34Z",
+      "ZIP_bytes": 523113,
+      "ZIP_SHA256": "ed31163768b11f139b1d324d84c5f94ca9953d2c82c509c84834cc48585e5b17",
+      "payload_bytes": 1834718,
+      "payload_SHA256": "7a629a64e3adc698796414a0560de1a6aac999f1baa292a5e5a741661240fc60",
+      "manifest_record_counts": {
+        "frontend_source": 1523,
+        "backend_runtime_source": 1816,
+        "release_control_source": 376
+      },
+      "independently_compared_unique_Git_blobs": 3704,
+      "modes_oids_sizes_hashes_match": true,
+      "critical_hash_count": 6,
+      "critical_hashes_match": true,
+      "source_intent_unchanged": true,
+      "worktree_clean_before_after": true,
+      "runtime_release_id": "rg5-c50452e244e505d5cda04747b669aac16a7af1e2fc101e5f09a940698c0b30bd",
+      "scope": "Source data/Git review only; no native loader, adoption, B or shared action.",
+      "adopted": false
+    },
+    "separate_Linux_original_loader": {
+      "at_utc": "2027-01-02T15:20:46.823957+00:00",
+      "source": "262d592c74bd4a2429bfa6a80e631a795b2b104c",
+      "base": "e9316b0aee1935f91fd6f404b24fdfd23a373450",
+      "runtime_release_id": "rg5-c50452e244e505d5cda04747b669aac16a7af1e2fc101e5f09a940698c0b30bd",
+      "original_loader_success": true,
+      "adopted": false,
+      "external_candidate_SHA256": "7a629a64e3adc698796414a0560de1a6aac999f1baa292a5e5a741661240fc60",
+      "separate_public_source_clone": true,
+      "no_private_config_or_credentials_or_application_database": true,
+      "no_App_rehearsal_lease_B_or_publication": true,
+      "worker_and_monitors_unchanged": true,
+      "receipt_SHA256": "b02ddd61d248cc1ef5841bac2c5771af4b9fbdcac1654b2a03158bfc53c2ee1e",
+      "not_native_App_rehearsal": true
+    },
+    "partial_evidence": {
+      "complete_API_CLI_logs_independently_compared": 16,
+      "normalization": "UTF8 BOM removed, CRLF to LF only",
+      "SHA256_proof": "1394043a093a280ee7611542130a47e61a728ef1a138fbeea9959de7448bf8fb",
+      "original_CLI_logs_and_ZIPs_retained": true,
+      "original_CI_not_rerun_or_cancelled": true,
+      "complete_acceptance": false,
+      "reference": "https://github.com/AMASI-SA/AMASI-SA/pull/2730#issuecomment-8310093790"
+    },
+    "latest_core_checkpoint": "https://github.com/AMASI-SA/AMASI-SA/pull/2730#issuecomment-8310093790"
   }
 }
