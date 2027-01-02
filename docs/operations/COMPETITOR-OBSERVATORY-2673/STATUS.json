@@ -7,7 +7,7 @@
   "source_base_sha": "e9316b0aee1935f91fd6f404b24fdfd23a373450",
   "status_branch": "codex/competitor-observatory-2673-ops",
   "status_branch_base_sha": "6b69ea5eaf2af9edce30b305a2a18424ebdaf1c7",
-  "observed_at_utc": "2027-01-02 15:24:42 UTC",
+  "observed_at_utc": "2027-01-02 15:30:42 UTC",
   "activation_checkpoint_update": {
     "configuration_epoch": 2,
     "equivalent_native_binding_active": true,
@@ -207,8 +207,8 @@
   },
   "production_changed": true,
   "continuity_ledger": "Issue1006 is at platform comment limit; current task issue2673, Draft2683 and this separate unmerged Ops status branch hold continuation. Ops commits must not be merged into source A2 or after B.",
-  "next_safe_action": "Wait current original general workflows; acquire/compare all logs and artifacts, seal current source qualification, then coordinator current window and intent-only B. No source tests or successful CI reruns.",
-  "previous_status_checkpoint_sha": "67c910a25d7bd02c7688bc52cfd64bdb53cb0353",
+  "next_safe_action": "Complete remaining source2730 Stock/Balance workflows without reservation; acquire/compare final logs/archives, seal A, then current coordinator/native gates and exact intent-only B under owner publish-after-inventory instruction.",
+  "previous_status_checkpoint_sha": "87c89b0d2ee7c1d29d25dbeaf82da524bc91c950",
   "historical_frozen_B_sha": "0954a2e528eeb1d8e8fb09436219162bbad9ca7e",
   "intent_commit_B": "094d15a5acd10cc5f7c46eba69de98cec9ac1f2b",
   "frozen_B_final_checks": {
@@ -3350,7 +3350,29 @@
     "supervisor_review_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2724#issuecomment-8294969472",
     "coordination_request": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8294983353",
     "release_window_reserved": false,
-    "no_automatic_window_reacquisition": true
+    "no_automatic_window_reacquisition": true,
+    "latest_after_wait_preview": {
+      "at_utc": "2027-01-02T15:25:52.884521+00:00",
+      "supported": true,
+      "sort_verified": true,
+      "samples": 6,
+      "end_reason": "preview_only",
+      "pending_requests": 0,
+      "malformed_cards": 0,
+      "provider_limited": false,
+      "remaining_seconds": 0,
+      "exit": 0,
+      "OOM": false,
+      "SHA256": "2f3af0d4f1d6e8837c0f812d4c4ecf514d9c6715c1ae61fd257f3ef6f97c32b4",
+      "genuine_wait_checked_before_request": true,
+      "same_approved_network_browser_configuration": true,
+      "exactly_one_approved_public_preview": true,
+      "no_native_request_or_result_submission": true,
+      "no_catalog_import_or_finished_run_replay": true,
+      "scope": "One sample source on known diagnostic imagecdad; not all-store access, full collection, original scheduled acceptance, or source2730 deployment proof",
+      "reference": "https://github.com/AMASI-SA/AMASI-SA/issues/2673#issuecomment-8310154413"
+    },
+    "current_provider_access": "ONE_APPROVED_PREVIEW_RECOVERED_AFTER_REAL_WAIT; full original scheduled capture unverified"
   },
   "continuation_ledger_1006": {
     "latest_comment_attempt": "403 Commenting disabled on issues with more than2500comments",
@@ -3609,14 +3631,37 @@
       "not_native_App_rehearsal": true
     },
     "partial_evidence": {
-      "complete_API_CLI_logs_independently_compared": 16,
+      "complete_API_CLI_logs_independently_compared": 18,
       "normalization": "UTF8 BOM removed, CRLF to LF only",
-      "SHA256_proof": "1394043a093a280ee7611542130a47e61a728ef1a138fbeea9959de7448bf8fb",
+      "SHA256_proof": "9d01b5b21a9f18686e9d9d4ba5c2ee05de31c369b26499038fc03adf5b36a4b6",
       "original_CLI_logs_and_ZIPs_retained": true,
       "original_CI_not_rerun_or_cancelled": true,
       "complete_acceptance": false,
-      "reference": "https://github.com/AMASI-SA/AMASI-SA/pull/2730#issuecomment-8310093790"
+      "reference": "https://github.com/AMASI-SA/AMASI-SA/pull/2730#issuecomment-8310093790",
+      "verified_original_ZIPs": 14,
+      "CI_index_SHA256": "f6242dbe07934c2470d29ca5fe184fdd2e992d8c9094da86c392fce352e9a0dd"
     },
-    "latest_core_checkpoint": "https://github.com/AMASI-SA/AMASI-SA/pull/2730#issuecomment-8310093790"
+    "latest_core_checkpoint": "https://github.com/AMASI-SA/AMASI-SA/pull/2730#issuecomment-8310093790",
+    "pending_general_workflows": [
+      "Operational Stock Eligibility53315933124",
+      "Operational Balance Web53315932622"
+    ],
+    "proposed_intent_only_packet": {
+      "classification": "PROPOSED_PRIVATE_REVIEW_ONLY_NOT_ADOPTED_NOT_B",
+      "source": "262d592c74bd4a2429bfa6a80e631a795b2b104c",
+      "base": "e9316b0aee1935f91fd6f404b24fdfd23a373450",
+      "only_path": "release/release-intent-v5.json",
+      "proposed_tree": "332e9bd8a98592cfbda7ae66140ccdb4161e209f",
+      "intent_blob": "818e9b6e22229735cdb299c5237001dd6d2cd398",
+      "intent_bytes": 1834718,
+      "intent_SHA256": "7a629a64e3adc698796414a0560de1a6aac999f1baa292a5e5a741661240fc60",
+      "patch_bytes": 18819,
+      "patch_SHA256": "fb92167927355086128a35f322eb520e27dfffe55af7dd34b8d3cbf6e9a5b5ca",
+      "all_other_source_Git_records_preserved": true,
+      "real_index_worktree_HEAD_unchanged": true,
+      "private_index_removed": true,
+      "local_objects_only": true,
+      "requires_all_source_checks_and_receiving_gates_before_B": true
+    }
   }
 }
