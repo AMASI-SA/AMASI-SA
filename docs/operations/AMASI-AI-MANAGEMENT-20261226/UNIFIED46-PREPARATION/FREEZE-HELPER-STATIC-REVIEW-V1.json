@@ -1,0 +1,115 @@
+{
+  "reviewed_helper": "D:/CodexTaskEvidence/AMASI/UNIFIED_FINANCE_20270102/root/freeze_unified_B_once.py",
+  "reviewed_helper_sha256": "3caaa03868894be8bdaffe87cb3cdf2bcdd89bd0015be961e535b6dc2e415a51",
+  "at": "2027-01-02 00:39:35 UTC",
+  "verdict": "CHANGES_REQUIRED_BEFORE_ANY_HELPER_EXECUTION",
+  "evidence_level": "Bounded static source/AST/receipt-identity review only. Helper not imported, executed or tested.",
+  "Source_A": "64f6fb2d5497dc67c2256563dca6d1cabff2aa2d",
+  "base_J": "891e2c579bbd1742b97c791d422524b0824c9ffa",
+  "expected_source_tree": "3df945454fddd81da7d33132c712ea888a453cb2",
+  "confirmed_static_gates": [
+    "The26 hardcoded unique run IDs match INITIAL-ORIGINAL-SOURCE-CI.json exactly. The code requires every run headA/attempt1/pull_request/completed/success before creating the attempt directory.",
+    "Root acceptance inputs must identify A/J and explicitly say production_publish_authorized=false. These inputs do not yet exist; this review did not create them.",
+    "Readiness review SHA d2bc983b... is fixed, with current A/J/run53222324860/artifact18435106503/attempt1/success/all16true and candidate3f5b... checks. The candidate bytes and RG are pinned.",
+    "After an exclusive attempt-directory creation, the code checks exact A, branch, fully clean worktree, a fresh production fetch/refJ, remote sourceA, parentJ, fixed source tree, no intent history and source46 without intent.",
+    "The only worktree write is the pinned intent, followed by staged-intent-only, commit parentA, A-to-B intent-only, exact intent bytes, clean state and complete47 checks.",
+    "The actual deployment-scope CLI runs with exact new metadata and must return exit0 and the exact existing family/validated_paths47 JSON before the final passed state.",
+    "No push, App, guard/lease or deployment command is present. A nonzero scope return is retained in an initial receipt and stops final acceptance."
+  ],
+  "findings": [
+    {
+      "id": "F1",
+      "severity": "medium",
+      "confidence": "high",
+      "lines": [
+        43,
+        44,
+        45,
+        46
+      ],
+      "issue": "The56-check gate verifies row count/head/status and the set of skipped IDs, but not unique check IDs, the52 successful IDs or an exact four skipped-row count.",
+      "consequence": "An accidentally duplicated or wrong successful check row can satisfy the nominal56 count. Duplicate skipped rows are also not distinguished by the skipped-ID set. The26-run gate remains a separate strong requirement; no actual malformed receipt was supplied or executed here.",
+      "correction": "Before mutation, require56 unique check IDs and the exact56 IDs from the reviewed original Source snapshot, exactly52 success rows and4 skipped rows with the fixed four IDs. If the receipt retains check-suite/run linkage, validate that linkage to the fixed26 runs as well. Root alone should produce the accepted receipt after pending runs finish."
+    },
+    {
+      "id": "F2",
+      "severity": "medium",
+      "confidence": "high",
+      "lines": [
+        54
+      ],
+      "issue": "The AMASI review is byte-checked using its Root-input SHA, then discarded without checking its current Source/provenance/verdict fields.",
+      "consequence": "A Root-input path/SHA typo can select a genuine review file for an older Source while the helper still records that review SHA as accepted. This is an accidental provenance gap, not a claim that the private Root writer is untrusted.",
+      "correction": "Capture the returned review and validate the current A/J, exact original AMASI run/artifact and the reviewed success/identity conditions used by its actual schema; pin the independently reviewed SHA once fixed. Reject old Source reviews even when their own hashes are correct."
+    },
+    {
+      "id": "F3",
+      "severity": "low",
+      "confidence": "high",
+      "lines": [
+        125,
+        126
+      ],
+      "issue": "B-RECEIPT.json absence is checked only after intent write, commit and scope execution.",
+      "consequence": "A pre-existing receipt collision is detected after local mutation, leaving an avoidable unrecorded candidate operation.",
+      "correction": "Check the final receipt path before creating the attempt or writing intent, and reserve/create it exclusively when recording the operation. Preserve an existing receipt; never truncate it to continue."
+    },
+    {
+      "id": "F4",
+      "severity": "medium",
+      "confidence": "high",
+      "lines": [
+        71,
+        74,
+        97,
+        113,
+        114,
+        115,
+        116,
+        127
+      ],
+      "issue": "Git/scope TimeoutExpired exceptions are not recorded, and no durable B identity receipt is written immediately after the commit.",
+      "consequence": "A timeout or exception after B is committed, especially the120-second scope call, exits before stdout/stderr and B-RECEIPT are saved. The one-shot directory blocks a rerun, but the new B must then be recovered from refs/logs without the intended receipt.",
+      "correction": "Persist a B_COMMITTED_SCOPE_NOT_YET_RUN receipt as soon as B/parent/tree/intent identities are known, before the long scope command. Catch timeout/failure paths to save exception stdout/stderr, phase and known A/B/tree and then re-raise. Retain distinct result files or append state history. Require manual read-only reconciliation after failure; do not add rollback/reset or automatic rerun."
+    },
+    {
+      "id": "A1",
+      "severity": "low",
+      "confidence": "high",
+      "lines": [
+        30,
+        35,
+        39,
+        43,
+        48,
+        57,
+        65,
+        75,
+        79,
+        126,
+        128,
+        129
+      ],
+      "issue": "Critical gates and no-clobber checks rely on assert statements; their enforcement assumes a non-optimized interpreter.",
+      "consequence": "This is an invocation precondition not explicitly guarded by the helper. No optimized invocation was performed.",
+      "correction": "Add an ordinary startup condition that raises when optimization is enabled, or replace safety-critical asserts with explicit raises. Record the actual interpreter mode for the approved future invocation."
+    }
+  ],
+  "current_preconditions_observed": {
+    "SOURCE-ROOT-ACCEPTED-INPUTS.json": false,
+    "SOURCE-ORIGINAL-CI-QUALIFIED.json": false,
+    "B-RECEIPT.json": false,
+    "B-FREEZE-ATTEMPT01": false,
+    "Source_progress_from_Root": "24/26 success with Stock/Balance pending; not independently re-queried in this static task",
+    "helper_execution": false
+  },
+  "no_owner_or_release_approval_given": true,
+  "not_created": [
+    "SOURCE-ROOT-ACCEPTED-INPUTS.json",
+    "qualified CI receipt",
+    "B",
+    "Source/worktree/ref modification"
+  ],
+  "Production_changed": false,
+  "next": "Root may correct the private helper, obtain the remaining original Source CI and acceptance evidence, then request static readback of the changed helper. This report itself does not qualify CI, adopt a candidate or authorize execution/publish."
+}
