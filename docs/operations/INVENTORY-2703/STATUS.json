@@ -5,7 +5,7 @@
   "base": "6c357499c0e99d16861597bceba9cadc4fc84f08",
   "previous_draft_pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2706",
   "review_reference": "https://github.com/AMASI-SA/AMASI-SA/pull/2721",
-  "phase": "2721 merged/appM clean; original app adapter and frontend/package verifiers PASS0/0/0; 53-file original evidence saved locally; prepare/prepublish/publication still pending; no balances/engine/ERP/T",
+  "phase": "Own protocol5 lease prepared A/e2f M/e931 RG/e2d8 at14:27:19Z; prepublish and authorized publication next; no business balance/engine/ERP/T changes",
   "production_changed": false,
   "deployment": "Git source and app checkout updated to approved tree-equivalent M; runtime deployment not attempted; original app adapter then prepare/prepublish/newer success/verify3/inactive pending",
   "correction": "preview only; no production backfill or provider stock push",
@@ -1735,5 +1735,19 @@
     "values_or_raw_Settings_saved": false,
     "interpretation": "Configuration key-name observation only; default-OFF source policy unchanged; not live worker runtime attestation",
     "config_changed": false
+  },
+  "current_owned_release_lease": {
+    "active": true,
+    "actor": "codex-inventory-2703-2721-01a2d152",
+    "protocol_version": 5,
+    "source_git_sha": "e2f3a4327c7e1b946d2ba62e860f427bb6fd03b0",
+    "deployment_git_sha": "e9316b0aee1935f91fd6f404b24fdfd23a373450",
+    "release_id": "rg5-e2d8a9cf866b05ec4bee54b1edffdc102eaf7a66b660c5a94e6f5913e5a4c16b",
+    "prepared_at": "2027-01-02T14:27:19.250385+00:00",
+    "prepare_exit": 0,
+    "original_stdout_stderr_exit_saved": true,
+    "prepublish_or_publish_done": false,
+    "coordination_comment": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8309056540",
+    "next_action": "Run original prepublish immediately before authorized publish; only this owner may close this exact lease"
   }
 }
