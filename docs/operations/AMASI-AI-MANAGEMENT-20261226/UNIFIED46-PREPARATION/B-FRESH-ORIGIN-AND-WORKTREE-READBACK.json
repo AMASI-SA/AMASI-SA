@@ -1,0 +1,72 @@
+{
+  "at": "2027-01-02T01:22:09.462989+00:00",
+  "Source_A": "64f6fb2d5497dc67c2256563dca6d1cabff2aa2d",
+  "base_J": "891e2c579bbd1742b97c791d422524b0824c9ffa",
+  "B": "033a544381ef77eabd5723483b5ca86a8b4089a9",
+  "B_tree": "6f85c0d2e1cf3ff5845fe3921ae675ebf93cfa34",
+  "branch": "codex/amasi-unified-finance-20270102-m891e",
+  "fresh_fetch_exit0_origin_exact_J": true,
+  "remote_task_exact_B": true,
+  "worktree_clean": true,
+  "old_2719_2720_heads_and_clean_preserved": true,
+  "command_results": [
+    {
+      "label": "fresh-fetch",
+      "exit_code": 0
+    },
+    {
+      "label": "origin",
+      "exit_code": 0
+    },
+    {
+      "label": "HEAD",
+      "exit_code": 0
+    },
+    {
+      "label": "branch",
+      "exit_code": 0
+    },
+    {
+      "label": "tree",
+      "exit_code": 0
+    },
+    {
+      "label": "B-parent",
+      "exit_code": 0
+    },
+    {
+      "label": "A-parent",
+      "exit_code": 0
+    },
+    {
+      "label": "clean",
+      "exit_code": 0
+    },
+    {
+      "label": "intent-only",
+      "exit_code": 0
+    },
+    {
+      "label": "remote-task",
+      "exit_code": 0
+    },
+    {
+      "label": "oldCPU-head",
+      "exit_code": 0
+    },
+    {
+      "label": "oldCPU-clean",
+      "exit_code": 0
+    },
+    {
+      "label": "oldFull-head",
+      "exit_code": 0
+    },
+    {
+      "label": "oldFull-clean",
+      "exit_code": 0
+    }
+  ],
+  "native_App_guard_observed": false,
+  "Production_changed": false
+}
