@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-02 01:31:03 UTC",
+  "at": "2027-01-02 01:35:05 UTC",
   "state": "B033_REPOSITORY_QUALIFIED_NATIVE_ROLE_ACCESS_AND_OWNER_GATES_PENDING",
   "base_J": "891e2c579bbd1742b97c791d422524b0824c9ffa",
   "branch": "codex/amasi-unified-finance-20270102-m891e",
@@ -124,10 +124,12 @@
   "automation": {
     "id": "dac0e57b-3722-42c2-b62d-99a511baa6ed",
     "status": "ACTIVE",
-    "prompt_has_A64f6_Draft2725": true,
-    "reference": "AUTOMATION-B033-PUSHED-CHECKPOINT.json",
-    "prompt_has_B033_and_new_B_CI": true,
-    "prompt_latest_config_sha256": "7f517b83abf868d13f53d27f3d0b46bbfdd084e6b33beade8831c1f49a893263"
+    "reference": "AUTOMATION-B033-QUALIFIED-CHECKPOINT.json",
+    "config_sha256": "cb722442c2a922b434705c7e42bdefbfdc3bf0047769f10e82b4531e0140e431",
+    "prompt_sha256": "5e6947ba5869ba8fd3626026c749fcf01d8b6f5be347c6269a730635aab02248",
+    "repository_qualified_B033_and_native_pending_pinned": true,
+    "canonical_checkpoint": 8295818157,
+    "device_and_Codex_awake_required": true
   },
   "B_freeze_preparation": {
     "helper": "freeze_unified_B_once.py.txt",
@@ -290,5 +292,11 @@
     "last_request_for_existing_2714_closure_and_role_reference": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8295362321",
     "handoff_received": false,
     "existing_order_preserved": true
-  }
+  },
+  "final_origin_connected_read": {
+    "at": "2027-01-02 01:35:05 UTC",
+    "sha": "891e2c579bbd1742b97c791d422524b0824c9ffa",
+    "unchanged_from_qualified_J": true
+  },
+  "final_handoff_canonical_comment": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8295818157"
 }
