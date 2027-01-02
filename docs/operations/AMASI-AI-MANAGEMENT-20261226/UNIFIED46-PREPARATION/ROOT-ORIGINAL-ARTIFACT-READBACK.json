@@ -1,0 +1,29 @@
+{
+  "at": "2027-01-02T00:47:03.747584+00:00",
+  "Source_A": "64f6fb2d5497dc67c2256563dca6d1cabff2aa2d",
+  "base_J": "891e2c579bbd1742b97c791d422524b0824c9ffa",
+  "original_executed_evidence": [
+    {
+      "run": 53222325098,
+      "artifact": 18433624008,
+      "Source_A": "64f6fb2d5497dc67c2256563dca6d1cabff2aa2d",
+      "review_sha256": "7e84e207710466b10d4fe9da6db17e7b0af48b2738a9ee42a91f9eee8c617624",
+      "ZIP_sha256": "fa62839042f0112c202a4b7736b608b5cc7c2f2aafa91ba1f16447db9a8d8e61",
+      "ZIP_members": 36,
+      "API_head_size_digest_and_CRC_rechecked_by_Root": true
+    },
+    {
+      "run": 53222325106,
+      "artifact": 18434233350,
+      "Source_A": "64f6fb2d5497dc67c2256563dca6d1cabff2aa2d",
+      "review_sha256": "4f62ba7fdb1ce5946119779a4e8d3c1166f66a270033ba2391914286486ec28d",
+      "ZIP_sha256": "d3a6cedca7c6930ecef252b02adb9c6256083c9e323e1cfe7a4291b71470c733",
+      "ZIP_members": 1,
+      "API_head_size_digest_and_CRC_rechecked_by_Root": true
+    }
+  ],
+  "new_Readiness_ZIP_CRC_JSON_exact_rechecked_by_Root": true,
+  "candidate_adopted": false,
+  "B_created": false,
+  "native_App_or_publish": false
+}
