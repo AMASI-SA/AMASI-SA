@@ -1,0 +1,39 @@
+{
+  "at": "2027-01-02 15:15:55 UTC",
+  "state": "INVENTORY2721_OPERATIONAL_COORDINATION_RETURN_ACKNOWLEDGED_NATIVE_FINANCIAL_ACCESS_STILL_UNATTACHED",
+  "primary_inventory_report": 8309877419,
+  "Root_ACK": 8309926907,
+  "publisher_source_A": "e2f3a4327c7e1b946d2ba62e860f427bb6fd03b0",
+  "deployment_M": "e9316b0aee1935f91fd6f404b24fdfd23a373450",
+  "published_runtime_RG": "rg5-e2d8a9cf866b05ec4bee54b1edffdc102eaf7a66b660c5a94e6f5913e5a4c16b",
+  "publisher_original_verify": {
+    "exit": 0,
+    "verified": true,
+    "checks": 3,
+    "at": "2027-01-02T15:07:59.003003Z",
+    "requests_each_round": 802
+  },
+  "publisher_original_status": {
+    "exit": 0,
+    "active": false,
+    "at": "2027-01-02T15:11:34.823521Z"
+  },
+  "platform_observed_label": "Deployment finished",
+  "platform_new_record": "337ba14",
+  "platform_literal_acceptance_for_2721": "PENDING_OWNER_ROOT_ERP_DECISION_PER_PUBLISHER",
+  "financial_coordinator_operational_return_received": true,
+  "financial_native_window_or_lease_assigned": false,
+  "no_automatic_Marketplace_Observatory_priority": true,
+  "Root_original_guard_or_UI_or_verify_repeated": false,
+  "Root_current_original_guard_state": "NOT_OBSERVED",
+  "Root_direct_terminal_attempt_after_return": {
+    "at": "2027-01-02 15:15:55 UTC",
+    "unattached": true,
+    "result": "No app terminal session is attached to this thread yet."
+  },
+  "existing_pending_SSH_CLI_question_not_repeated": true,
+  "native_Chrome_or_secret_search": false,
+  "Source_D025_repo_preparation_continues": true,
+  "financial_B_or_publish_approval": false,
+  "next": "Continue isolated financial B preparation and original repository qualification. Coordinate the next actual native slot explicitly when a current eligible candidate and original access exist; require fresh original gates, never inherit global inactive."
+}
