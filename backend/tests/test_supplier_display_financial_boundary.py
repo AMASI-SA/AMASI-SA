@@ -5,7 +5,8 @@ excludes those transport fields from the historic native financial payload hash.
 Close now checks earlier invoices for the same piece and charge component
 before posting. The transactional duplicate tests cover this pinned change.
 The remaining posting/integrity/display functions stay pinned independently.
-accounting_atomic is pinned to current Production 8c9ef8cd, unchanged here.
+Base e9316b0 extracted the prior 8c9ef8cd transaction retry loop.
+Pin both files including the shared admission and unknown-commit checks.
 """
 import ast, hashlib
 from pathlib import Path
@@ -19,7 +20,7 @@ FUNCTION_HASHES.update({
     "_choice_price_change": "5da4823cca1208c365fea5588e35663e2fc401e8f97fab5abd1e94014d7178ab",
     "apply_supplier_invoice_price_changes": "c16171bdb2e295ea5b0c0e9f89a35a764af96cd3c05327bf46f2628befc5e3ca",
 })
-FILE_HASHES = {'backend/supplier_native_invoice_v2.py': '7e1bb858ff05204343b73eea742097233006a80d43acc26976a507c51e37aff5', 'backend/supplier_invoice_integrity.py': 'b260f64f2d498c90f0f054303032aef931e9b70a49b22fb8b2f27b5fd306e91e', 'backend/supplier_receiving_read_scope.py': 'e9480d68245aea3fb5a5dff5d053e4c16771968a0a8ad8d6d5c412a2b4ace8a4', 'backend/accounting_atomic.py': '3bac96bdf253fc4a58f43bfa05a9343c0f1351be4563e047736af1bb458e189d'}
+FILE_HASHES = {'backend/supplier_native_invoice_v2.py': '7e1bb858ff05204343b73eea742097233006a80d43acc26976a507c51e37aff5', 'backend/supplier_invoice_integrity.py': 'b260f64f2d498c90f0f054303032aef931e9b70a49b22fb8b2f27b5fd306e91e', 'backend/supplier_receiving_read_scope.py': 'e9480d68245aea3fb5a5dff5d053e4c16771968a0a8ad8d6d5c412a2b4ace8a4', 'backend/accounting_atomic.py': '899459a6553e2bc26547b8de8c1009197f37f8bb50f15714b03f7c47d741c389', 'backend/mongo_transaction_retry.py': '9b43ffb300a72094a351e3ca8fca8b81243efce3a2a4586672d17bd72ba3a50a'}
 
 def test_approved_close_posting_and_service_linkage_are_unchanged():
     source=(ROOT/"backend/supplier_receiving_routes.py").read_text(encoding="utf-8")
