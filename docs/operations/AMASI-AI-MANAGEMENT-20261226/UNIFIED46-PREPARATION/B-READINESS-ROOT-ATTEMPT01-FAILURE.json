@@ -1,0 +1,14 @@
+{
+  "state": "ROOT_STATIC_VERIFIER_SCHEMA_ASSUMPTION_ERROR_IDENTIFIED",
+  "B": "033a544381ef77eabd5723483b5ca86a8b4089a9",
+  "check": "Canonical raw proof equality with the entire intent proof summary",
+  "observed_output": "AssertionError at stdin line 16; no Root acceptance receipt was written",
+  "diagnosis": "The raw proof has eight fields. The intent summary adds proof_file metadata, as backend/frontend_build_identity.py read_frontend_reproducibility_proof explicitly defines. Identity equality and the expected metadata hash passed diagnostic inspection.",
+  "contract_location": "backend/frontend_build_identity.py:603",
+  "raw_proof_sha256": "f78eb29ecd1aa66cbdc6fff9f4855ab81fcbedb178370d912fd59428b8ea93df",
+  "corrected_check": "Compare the raw typed proof to the eight content fields, and independently verify the exact proof_file path, length and SHA256 metadata.",
+  "CI_or_build_rerun": false,
+  "product_source_changed": false,
+  "artifact_corruption_or_product_failure_established": false,
+  "native_App_or_publish": false
+}
