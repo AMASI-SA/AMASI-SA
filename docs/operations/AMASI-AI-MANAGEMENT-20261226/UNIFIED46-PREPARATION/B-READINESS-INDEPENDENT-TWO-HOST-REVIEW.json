@@ -1,0 +1,175 @@
+{
+  "at": "2027-01-02T01:11:12.568406+00:00",
+  "verdict": "PASS_BOUNDED_ORIGINAL_B_READINESS_TWO_HOST_GENERATED_OUTPUT_AND_CI_REHEARSAL_REVIEW_NOT_NATIVE_RELEASE_ACCEPTANCE",
+  "run": 53226096023,
+  "head_B": "033a544381ef77eabd5723483b5ca86a8b4089a9",
+  "attempt": 1,
+  "workflow_conclusion": "success",
+  "runtime_Source_A": "64f6fb2d5497dc67c2256563dca6d1cabff2aa2d",
+  "runtime_base_J": "891e2c579bbd1742b97c791d422524b0824c9ffa",
+  "runtime_release_id": "rg5-e42afa7b3adecb5a2a456041b292ab42a7ec154ffea4abb50a686b38a7578cf6",
+  "tracked_intent_JSON_sha256": "3f5b1d79cabe801c75d7d23e1a9a330da745c09bd524e0e11d263b215a05b68d",
+  "source_manifests_against_actual_Git_A": {
+    "backend_runtime_source": {
+      "file_count": 1803,
+      "manifest_sha256": "6e41a5a92d997821d8408c9e9facbf83c08784b34b90c71c51c47647db076df2"
+    },
+    "release_control_source": {
+      "file_count": 375,
+      "manifest_sha256": "6046542f33291f366e5c24d771d3c7b95a4eb614b365ba9f91755a34c0beb092"
+    }
+  },
+  "frontend_Source_records_against_Git_A": 1516,
+  "original_artifacts_count": 4,
+  "all4_API_digest_and_ZIP_CRC_verified": true,
+  "hosts": [
+    {
+      "host_Node": "20.20.2",
+      "original_job": 164828697847,
+      "job_success": true,
+      "required_successful_steps": 11,
+      "generated_artifact": 18435847767,
+      "generated_ZIP_sha256": "4c5208a124638a688c0de1a783efe7aef4cb48c9a13a40098575590dd95ba826",
+      "evidence_artifact": 18435663004,
+      "evidence_ZIP_sha256": "404bbb8be41a53465cee3768a1fffdef01b5da0dea00f06dc13d03d1cf67d7e5",
+      "tar_bytes": 4156936,
+      "tar_sha256": "c2dbf0b1af3d7359ba49f64f81b17199f1f3e3e1bbdce1c6d79973664c6e25a9",
+      "tar_sha_sidecar_exact": true,
+      "tar_members": 406,
+      "regular_files": 400,
+      "compiled_frontend_files_with_meta": 397,
+      "all396_nonmeta_frontend_bytes_exact": true,
+      "build_meta_record_exact": true,
+      "public_files": 394,
+      "assets": 355,
+      "intent_raw_sha256": "3f5b1d79cabe801c75d7d23e1a9a330da745c09bd524e0e11d263b215a05b68d",
+      "identity_raw_sha256": "801ae06e8dc3d3ff92a04ce40c7a44bf700fe37c8bc3abc3a5bc22aafe92f035",
+      "proof_raw_sha256": "f78eb29ecd1aa66cbdc6fff9f4855ab81fcbedb178370d912fd59428b8ea93df",
+      "runtime_identity_exact": true,
+      "governed_toolchain": {
+        "node": "22.23.2",
+        "vite": "8.2.6",
+        "yarn": "1.22.22"
+      },
+      "before_move_Git_present": true,
+      "build_adapter_NoGit": true,
+      "backend_package_count": 1804,
+      "backend_package_tree_recomputed": "53f2f3c94390c84b761776207e7beb311142b94ea06aa2abe13284bce754e004",
+      "frontend_package_count": 1913,
+      "frontend_package_tree_recomputed": "1e6cbd9797e6ddc8c92abe469fbc0a326efef470b3f8af1ee177a2ffc2c94642",
+      "backend_isolated_NoGit_NoFrontend_health_verified_in_CI": true,
+      "frontend_isolated_runtime_artifact_verified_in_CI": true,
+      "package_boundary_sha256": "c237c1ff6cb9ec4fa2530356d10033a2f676c00f532b7edbef6a0415816bd98d",
+      "original_job_log_bytes": 1192115,
+      "original_job_log_sha256": "04acecd2b584f4b4c12290493847a4525ff4c8ff977bde254d2126b70aca76e7",
+      "adapter_build_log_sha256": "89d3ab512b8db4d3ccf847746460d9c4a15d04d86deb5ddc78a423a954bdf855",
+      "runtime_log_sha256": "f5e45e8fbe267ed3467cf533563692f2d37c0b22b7754538f5153e1aa80a8318",
+      "runtime_future_native_config_warning_preserved": true,
+      "release_identity_validation_diagnostic_lines": 3,
+      "frontend_build_identity_prints": [
+        "b9575091d1e8a12ead8af3d43872d131c4b0cb2c49433db7cd03ea6b8dda648a",
+        "b9575091d1e8a12ead8af3d43872d131c4b0cb2c49433db7cd03ea6b8dda648a"
+      ],
+      "member_manifest_sha256": "0527445cb90f1e1b5aaab30e023b61674cb19257543d9e9a088b88c691e83a7b",
+      "original_HTTP_step_success": true,
+      "logical_success_assertions_from_original_step": {
+        "build_meta_exact_JSON_MIME": 6,
+        "one_asset_immutable_cache": 1,
+        "one_deep_SPA_exact_index_HTML_no_store": 1
+      },
+      "HTTP_count_note": "Six logical metadata checks are canonical/cache-busted for two Accept headers plus production and preview Host. Retry attempts are not enumerated; no separate per-request response transcript was emitted.",
+      "HTTP_limits": "Literal response HTTP200 and JavaScript MIME are not asserted/logged. The asset request reads bytes but asserts cache headers only; tar byte verification is separate."
+    },
+    {
+      "host_Node": "24.19.0",
+      "original_job": 164828697895,
+      "job_success": true,
+      "required_successful_steps": 11,
+      "generated_artifact": 18436996263,
+      "generated_ZIP_sha256": "f036d5f8ebf258673c230b4bd59fbad1fd880ffb212d24afcbb48de0dd2431ec",
+      "evidence_artifact": 18436064784,
+      "evidence_ZIP_sha256": "c7bb7869140b31440102b701ef6ff7ea58f2a34d8c5185c1b1026f44436f1cda",
+      "tar_bytes": 4156907,
+      "tar_sha256": "b156b073ba7a549a931c436890adf2cd8b1ea7f1afafc1c46d922215389d3409",
+      "tar_sha_sidecar_exact": true,
+      "tar_members": 406,
+      "regular_files": 400,
+      "compiled_frontend_files_with_meta": 397,
+      "all396_nonmeta_frontend_bytes_exact": true,
+      "build_meta_record_exact": true,
+      "public_files": 394,
+      "assets": 355,
+      "intent_raw_sha256": "3f5b1d79cabe801c75d7d23e1a9a330da745c09bd524e0e11d263b215a05b68d",
+      "identity_raw_sha256": "801ae06e8dc3d3ff92a04ce40c7a44bf700fe37c8bc3abc3a5bc22aafe92f035",
+      "proof_raw_sha256": "f78eb29ecd1aa66cbdc6fff9f4855ab81fcbedb178370d912fd59428b8ea93df",
+      "runtime_identity_exact": true,
+      "governed_toolchain": {
+        "node": "22.23.2",
+        "vite": "8.2.6",
+        "yarn": "1.22.22"
+      },
+      "before_move_Git_present": true,
+      "build_adapter_NoGit": true,
+      "backend_package_count": 1804,
+      "backend_package_tree_recomputed": "53f2f3c94390c84b761776207e7beb311142b94ea06aa2abe13284bce754e004",
+      "frontend_package_count": 1913,
+      "frontend_package_tree_recomputed": "1e6cbd9797e6ddc8c92abe469fbc0a326efef470b3f8af1ee177a2ffc2c94642",
+      "backend_isolated_NoGit_NoFrontend_health_verified_in_CI": true,
+      "frontend_isolated_runtime_artifact_verified_in_CI": true,
+      "package_boundary_sha256": "c237c1ff6cb9ec4fa2530356d10033a2f676c00f532b7edbef6a0415816bd98d",
+      "original_job_log_bytes": 1192475,
+      "original_job_log_sha256": "77b0d3c5a756be1bceae3415f06dab0189e436bf81d4a1d8df3f2fa147485cd0",
+      "adapter_build_log_sha256": "44bf25120d88e7ef2918082b07113d020da66ec194d4acc5b6ab360d4fcaea61",
+      "runtime_log_sha256": "495b12acb19fdc6a797b14b7a7db861e14b52d12e3ea22c9002f1077e5703118",
+      "runtime_future_native_config_warning_preserved": true,
+      "release_identity_validation_diagnostic_lines": 3,
+      "frontend_build_identity_prints": [
+        "b9575091d1e8a12ead8af3d43872d131c4b0cb2c49433db7cd03ea6b8dda648a",
+        "b9575091d1e8a12ead8af3d43872d131c4b0cb2c49433db7cd03ea6b8dda648a"
+      ],
+      "member_manifest_sha256": "66df96b8ed0131351f28916650a41613f66a411a9f746d6f0ae4148ddf390180",
+      "original_HTTP_step_success": true,
+      "logical_success_assertions_from_original_step": {
+        "build_meta_exact_JSON_MIME": 6,
+        "one_asset_immutable_cache": 1,
+        "one_deep_SPA_exact_index_HTML_no_store": 1
+      },
+      "HTTP_count_note": "Six logical metadata checks are canonical/cache-busted for two Accept headers plus production and preview Host. Retry attempts are not enumerated; no separate per-request response transcript was emitted.",
+      "HTTP_limits": "Literal response HTTP200 and JavaScript MIME are not asserted/logged. The asset request reads bytes but asserts cache headers only; tar byte verification is separate."
+    }
+  ],
+  "cross_host_all400_regular_file_paths_and_hashes_identical": true,
+  "compressed_archive_identity_not_assumed": true,
+  "member_manifests": [
+    {
+      "file": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_20270102\\qa_current_acceptance\\B-READINESS-53226096023\\HOST-20.20.2-TAR-MEMBERS-AND-FRONTEND-RECORDS.json",
+      "sha256": "0527445cb90f1e1b5aaab30e023b61674cb19257543d9e9a088b88c691e83a7b"
+    },
+    {
+      "file": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_20270102\\qa_current_acceptance\\B-READINESS-53226096023\\HOST-24.19.0-TAR-MEMBERS-AND-FRONTEND-RECORDS.json",
+      "sha256": "66df96b8ed0131351f28916650a41613f66a411a9f746d6f0ae4148ddf390180"
+    }
+  ],
+  "conditional_skipped_jobs": [
+    {
+      "id": 164830440009,
+      "name": "Emergent manual redeploy required"
+    }
+  ],
+  "original_API_metadata_sha256": "a85a1581c2d309ed9ad2ae0c8106c0b865b30568c808afd0def006f34515e4cf",
+  "original_inputs_manifest_sha256": "96d6c3374d0bb3f194447db59cdbe2c4c9b69b6550cf264d0ddc9102ba219457",
+  "limits": [
+    "This is new original B033 Readiness execution on GitHub CI, not a transfer of Source Readiness where clean-clone jobs were skipped.",
+    "Both host clean-clone jobs executed the current tracked v5 contract and original loopback runtime assertions. No test, build, serving process or HTTP probe was rerun locally by this reader.",
+    "All397 actual compiled Frontend files (396 content records plus build-meta) were byte-hashed; all400 generated tar regular files and their directory safety/uniqueness were checked. Full Backend/Frontend isolated package digests were reconstructed from Git-bound source records plus generated bytes and matched CI package-boundary evidence.",
+    "These declared isolated CI package roots and successful assertions do not prove Emergent Cloud snapshot timing, actual production package handoff, native/App rehearsal, deployment UI success or original live verify3.",
+    "The original metadata HTTP step checks JSON MIME/exact bytes for six logical requests per host, then one cached asset and one SPA route. No literal HTTP200 or JS MIME value was emitted; asset response body equality was not asserted. Retry counts are not treated as verification rounds.",
+    "Runtime logs retain the Vite future native-config-loader/CommonJS warning; original logs retain all install/build/identity diagnostics. No warning was suppressed and no guard/dependency or Source permission was changed.",
+    "No CI rerun, source/ref/remote/App/guard/lease/publish or financial/ad/worker action was performed. Root retains B-wide CI/origin/role and owner release decisions."
+  ],
+  "Source_Readiness_cloneskip_credit_transferred": false,
+  "native_App_or_production_verified": false,
+  "CI_rerun": false,
+  "guard_or_helper_executed": false,
+  "Production_changed": false
+}
