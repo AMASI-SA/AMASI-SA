@@ -1,6 +1,6 @@
 {
-  "at": "2027-01-02 00:45:42 UTC",
-  "state": "UNIFIED_SOURCE_A_ORIGINAL_CI_25_SUCCESS_BALANCE_PENDING_NEW_CANDIDATE_REVIEWED_NOT_ADOPTED",
+  "at": "2027-01-02 00:54:06 UTC",
+  "state": "B033_LOCAL_FROZEN_ACTUAL_SCOPE47_PASSED_GRAPH_REVIEW_PENDING_NOT_PUSHED",
   "base_J": "891e2c579bbd1742b97c791d422524b0824c9ffa",
   "branch": "codex/amasi-unified-finance-20270102-m891e",
   "worktree": "D:/CodexWorktrees/amasi-unified-finance-m891e-20270102",
@@ -22,7 +22,7 @@
   "old_qualified_versions_preserved": true,
   "native_App_or_lease_or_publish": false,
   "financial_ad_or_worker_write": false,
-  "next": "Wait for original Balance completion; independently reconcile final26run/56check APIs and separate original G47 XML, then Root rechecks exact candidate/CI/hash inputs, fresh origin and clean Source before the reviewed one-shot B freeze. No repeated successful helper or test; no App/lease/publish.",
+  "next": "Read independent actual B033 graph/source/intent review; if passed recheck fresh origin=J, clean exact B and remote branch still A, then push B033 to the same Draft2725 and collect its NEW original CI. Do not rerun freeze_unified_B_once.py. No App/lease/publish or live writes.",
   "actual_source46_exit": 0,
   "expected_baseline_refusal_exit": 1,
   "Full41_and_CPU2_exact": true,
@@ -35,7 +35,7 @@
   "worktree_clean": true,
   "pushed": true,
   "staged_peer_sha256": "5ae8dec9d806e1228edca5001403706c3295be268b1e76646947b778441acae0",
-  "B": null,
+  "B": "033a544381ef77eabd5723483b5ca86a8b4089a9",
   "historical_WIP": {
     "baseline": {
       "at": "2027-01-02T00:06:49.166299+00:00",
@@ -64,50 +64,23 @@
     }
   },
   "Source_CI": {
-    "observed_at": "2027-01-02 00:45:42 UTC",
     "head": "64f6fb2d5497dc67c2256563dca6d1cabff2aa2d",
+    "all_success": true,
     "total": 26,
-    "success": 25,
-    "pending": [
-      {
-        "id": 53222324886,
-        "name": "Operational Balance Web"
-      }
-    ],
-    "failed": [],
+    "success": 26,
     "attempts": [
       1
     ],
     "checks": {
       "total": 56,
-      "success": 51,
-      "conditional_skipped": [
-        {
-          "id": 164816799101,
-          "name": "Emergent manual redeploy required"
-        },
-        {
-          "id": 164816798228,
-          "name": "Emergent Host Node ${{ matrix.host-node }} clean-clone adapter rehearsal"
-        },
-        {
-          "id": 164815814841,
-          "name": "Publication frontend and existing media flow"
-        },
-        {
-          "id": 164815814824,
-          "name": "Publication backend and existing write guards"
-        }
-      ],
-      "pending": [
-        {
-          "id": 164815693273,
-          "name": "Operational Balance Backend"
-        }
-      ]
+      "success": 52,
+      "conditional_skipped": 4
     },
-    "all_success": false,
-    "evidence_transfer_from_predecessors": false
+    "rollup_sha256": "70072e1957c787ed37a9576b8bebb1069a4fde87e32ed6a2a731f2c9b6b4b1f4",
+    "independent_API_review_sha256": "6b6e2a370e16232caa6a0ce26ee4e7b848ab16695dd95a36fa85c46ff2b7dfa0",
+    "Root_and_peer_ID_status_sets_exact": true,
+    "skip_execution_credit": false,
+    "old_CI_transferred": false
   },
   "source_independent_review": {
     "sha256": "5ae8dec9d806e1228edca5001403706c3295be268b1e76646947b778441acae0",
@@ -132,7 +105,7 @@
     "main_invocation": 1720,
     "CPU8_and_scope294_are_subsets": true,
     "rawoption44_in_AMASI": false,
-    "separate_original_G47_review_pending": true
+    "separate_original_G47_review_pending": false
   },
   "latest_origin_direct_read": {
     "observed_at": "2027-01-02 00:32:06 UTC",
@@ -160,8 +133,45 @@
     "V1_findings_preserved": "FREEZE-HELPER-STATIC-REVIEW-V1.json",
     "V2_review": "FREEZE-HELPER-STATIC-REVIEW-V2.json",
     "V2_sha256": "0d0f2d52559b1b70f8437aea16b804bb1d561998163926aef4ccf90ab7bd3e74",
-    "executed": false,
-    "Root_accepted_inputs_created": false,
-    "one_shot_out_or_receipt_created": false
+    "executed": true,
+    "Root_accepted_inputs_created": true,
+    "one_shot_out_or_receipt_created": true,
+    "actual_B47_exit": 0,
+    "receipt": "B-RECEIPT-LOCAL-FROZEN.json",
+    "never_rerun_completed_helper": true
+  },
+  "B_tree": "6f85c0d2e1cf3ff5845fe3921ae675ebf93cfa34",
+  "B_parent": "64f6fb2d5497dc67c2256563dca6d1cabff2aa2d",
+  "B_pushed": false,
+  "B_CI": null,
+  "candidate_adopted_as_tracked_B": true,
+  "runtime_release_id": "rg5-e42afa7b3adecb5a2a456041b292ab42a7ec154ffea4abb50a686b38a7578cf6",
+  "original_G47_review": {
+    "run": 53222325106,
+    "artifact": 18434233350,
+    "review_sha256": "4f62ba7fdb1ce5946119779a4e8d3c1166f66a270033ba2391914286486ec28d",
+    "projection_invocation": 316,
+    "raw_option_44_and_option_identity48_are_subsets": true,
+    "failures_errors_skips": 0
+  },
+  "Root_original_artifact_API_digest_CRC_readback_sha256": "93fbb028bc5d9c875c690465b11e3f324c63b5980a79dbb25fb426cd697039e1",
+  "other_stream_boundaries": {
+    "report": "CURRENT-OTHER-STREAM-BOUNDARIES/REPORT.ar.md",
+    "report_sha256": "e6f5f617aa25899d20a4e176644804cf7b8e497a4d8adb328e5e390bfe6f0f6c",
+    "observed_at": "2027-01-02 00:41:41 UTC",
+    "inventory_2721": {
+      "A": "e2f3a4327c7e1b946d2ba62e860f427bb6fd03b0",
+      "B": "b6f5f03d291e5945dddb14af48368bc269448a41",
+      "source_paths": 64
+    },
+    "hover_2723": {
+      "A": "169a1ad24c903ddd7d74f7fa8de3339b83127b1c",
+      "B": "e768a242eef5f37da224ebbec694794b964736c2",
+      "source_paths": 11
+    },
+    "pairwise_Source_path_intersections": [],
+    "all_Bs_overlap_intent": true,
+    "no_runtime_semantic_compatibility_claim": true,
+    "merged_into_unified": false
   }
 }
