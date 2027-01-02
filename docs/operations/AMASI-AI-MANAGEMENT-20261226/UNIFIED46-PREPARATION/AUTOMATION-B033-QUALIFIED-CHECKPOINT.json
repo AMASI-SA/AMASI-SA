@@ -1,0 +1,13 @@
+{
+  "at": "2027-01-02T01:33:59.200960+00:00",
+  "id": "dac0e57b-3722-42c2-b62d-99a511baa6ed",
+  "status": "ACTIVE",
+  "kind": "heartbeat",
+  "target_thread_id": "01a2b2b2-703e-7933-827d-627d614c18df",
+  "config_sha256": "cb722442c2a922b434705c7e42bdefbfdc3bf0047769f10e82b4531e0140e431",
+  "prompt_sha256": "5e6947ba5869ba8fd3626026c749fcf01d8b6f5be347c6269a730635aab02248",
+  "repository_qualified_B033_and_native_pending_pinned": true,
+  "completed_helpers_and_completed_agent_reviews_pinned": true,
+  "canonical_checkpoint": 8295818157,
+  "device_and_Codex_awake_required": true
+}
