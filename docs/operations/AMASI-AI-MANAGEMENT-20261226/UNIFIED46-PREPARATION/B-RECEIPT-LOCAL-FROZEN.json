@@ -1,0 +1,31 @@
+{
+  "at": "2027-01-02T00:51:06.939885+00:00",
+  "state": "B_FROZEN_ACTUAL_SCOPE47_PASSED_INDEPENDENT_GRAPH_REVIEW_PENDING",
+  "Source_A": "64f6fb2d5497dc67c2256563dca6d1cabff2aa2d",
+  "base_J": "891e2c579bbd1742b97c791d422524b0824c9ffa",
+  "B": "033a544381ef77eabd5723483b5ca86a8b4089a9",
+  "branch": "codex/amasi-unified-finance-20270102-m891e",
+  "pushed": false,
+  "native_App_or_lease_or_publish": false,
+  "production_changed": false,
+  "last_step": "actual-B47",
+  "last_return_code": 0,
+  "scope_command": [
+    "C:\\Users\\amasi\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "-B",
+    "scripts/amasi_ai_scope_profile.py",
+    "check-profit-campaign-deployment-paths",
+    "--paths-nul",
+    "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_20270102\\root\\B-FREEZE-ATTEMPT01\\complete47.nul"
+  ],
+  "tree": "6f85c0d2e1cf3ff5845fe3921ae675ebf93cfa34",
+  "candidate_sha256": "3f5b1d79cabe801c75d7d23e1a9a330da745c09bd524e0e11d263b215a05b68d",
+  "release_id": "rg5-e42afa7b3adecb5a2a456041b292ab42a7ec154ffea4abb50a686b38a7578cf6",
+  "Source_CI_sha256": "70072e1957c787ed37a9576b8bebb1069a4fde87e32ed6a2a731f2c9b6b4b1f4",
+  "Readiness_review_sha256": "d2bc983b92defb1c28e158c4614bfe4afea7b54ee8d822c69a402fe57d86be27",
+  "AMASI_review_sha256": "7e84e207710466b10d4fe9da6db17e7b0af48b2738a9ee42a91f9eee8c617624",
+  "only_intent_changed_after_A": true,
+  "source_paths": 46,
+  "B_paths": 47,
+  "scope_exit": 0
+}
