@@ -1,0 +1,221 @@
+{
+  "verdict": "PASS_BOUNDED_ORIGINAL_UNIFIED_B_G47_EXECUTION_DATA_REVIEW_NOT_RELEASE_ACCEPTANCE",
+  "CI_head_B": "033a544381ef77eabd5723483b5ca86a8b4089a9",
+  "Source_A": "64f6fb2d5497dc67c2256563dca6d1cabff2aa2d",
+  "base_J": "891e2c579bbd1742b97c791d422524b0824c9ffa",
+  "B_tree": "6f85c0d2e1cf3ff5845fe3921ae675ebf93cfa34",
+  "run": 53226096061,
+  "attempt": 1,
+  "job": 164827960624,
+  "artifact": 18436074287,
+  "checks": {
+    "exact_B_run_head_attempt1_pull_request_success": true,
+    "exact_B_job_head_checkout_all_listed_steps_success": true,
+    "API_artifact_exact_B_head_and_run": true,
+    "ZIP_API_digest_size_CRC_and_actual_bodies": true,
+    "Git_B_intent_only_sourceA_preserved_actual47_paths": true,
+    "all_reviewed_XML_unique_full_identities_zero_failure_error_skip": true,
+    "projection316_XML_and_current_literal_module_selection": true,
+    "raw44_exact_current_B_source_safe_AST_full_counter": true,
+    "identity48_full_actual_identities_current_declared_bases": true
+  },
+  "created_utc": "2027-01-02T01:08:26.066972+00:00",
+  "workflow_path": ".github/workflows/g47-focused-integration.yml",
+  "workflow_sha256": "32b00910b3daabac428949482b70033fc03cfb950ca667b20f2b047433497345",
+  "artifact_ZIP_sha256": "4f196027ee0e447da7d46b2d6ad6bcac7347d452495917709fa61803c6e99e29",
+  "artifact_members": 1,
+  "job_listed_steps": 25,
+  "named_XML_groups_separate_not_summed": {
+    "salla-products-projection.xml": {
+      "cases": 316,
+      "unique_full_class_name": 316,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "module_counts": {
+        "tests.test_salla_products_projection": 13,
+        "tests.test_salla_products_projection_integration.SallaProductsProjectionIntegrationTests": 4,
+        "tests.test_salla_products_projection_repair": 38,
+        "tests.test_salla_order_items_snapshot.CompleteOrderItemsTests": 9,
+        "tests.test_salla_order_items_snapshot.CompleteOrderItemsFetchTests": 12,
+        "tests.test_shipping_pending_snapshot_recovery.PendingPrintTests": 3,
+        "tests.test_salla_raw_snapshot_preservation": 5,
+        "tests.test_salla_order_creation_preservation": 28,
+        "tests.test_salla_single_order_status_resync": 3,
+        "tests.test_order_engine_salla_refresh": 8,
+        "tests.test_salla_scheduled_reconciliation": 52,
+        "tests.test_salla_sync_component_snapshot.SyncComponentSnapshotTests": 28,
+        "tests.test_salla_sync_component_snapshot.StaleCreationOptionsMongoTests": 7,
+        "tests.test_sold_product_cost_details": 14,
+        "tests.test_report_raw_option_recovery": 44,
+        "tests.test_report_option_identity": 48
+      }
+    }
+  },
+  "specific_evidence": {
+    "projection316": 316,
+    "rawoption44": {
+      "full_counter_matches_safe_current_source_AST": true,
+      "each_once": true
+    },
+    "option_identity48": {
+      "actual_full_identities_unique": true,
+      "declared_bases_current_source": true
+    },
+    "subtests98": "Not added to XML cases; both44 and48 are subsets of316"
+  },
+  "separate_actual47_consumer_scope_review": {
+    "report": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_20270102\\cpu_source_contract\\B-SNAP-SCOPE-53226096147\\REVIEW.json",
+    "sha256": "3badf80773b2fdf69eca41d8c456840588a189a2c65aec18a76018a12a145b86",
+    "run": 53226096147,
+    "attempt": 1,
+    "job": 164827960754,
+    "scope": "Distinct original consumer CI, not evidence of a command executed by this AMASI/G47 invocation",
+    "checkout": {
+      "kind": "GitHub PR synthetic merge",
+      "sha": "47514bb86f0ed56b86d1b3888fc48998a14b17dd",
+      "parents": [
+        "891e2c579bbd1742b97c791d422524b0824c9ffa",
+        "033a544381ef77eabd5723483b5ca86a8b4089a9"
+      ],
+      "tree": "6f85c0d2e1cf3ff5845fe3921ae675ebf93cfa34",
+      "tree_equals_B": "API tree equal cached B tree; literal checkout is C, not B"
+    },
+    "actual_scope_output": {
+      "ok": true,
+      "profile": "amasi-profit-campaign-integration-20261231",
+      "validated_paths": 47
+    }
+  },
+  "Git_graph": {
+    "CI_head_B": "033a544381ef77eabd5723483b5ca86a8b4089a9",
+    "Source_A": "64f6fb2d5497dc67c2256563dca6d1cabff2aa2d",
+    "base_J": "891e2c579bbd1742b97c791d422524b0824c9ffa",
+    "B_tree": "6f85c0d2e1cf3ff5845fe3921ae675ebf93cfa34",
+    "B_sole_parent": "64f6fb2d5497dc67c2256563dca6d1cabff2aa2d",
+    "A_sole_parent": "891e2c579bbd1742b97c791d422524b0824c9ffa",
+    "B_vs_A_changed_paths": [
+      "release/release-intent-v5.json"
+    ],
+    "B_source_preserved_records_excluding_intent": 7832,
+    "J_to_B_actual47_paths": [
+      ".github/workflows/ads-auto-sync-5min-v2.yml",
+      ".github/workflows/amasi-ai-management.yml",
+      ".github/workflows/google-ads-full-management.yml",
+      ".github/workflows/snapchat-settings-management-v2.yml",
+      "backend/integrations_control_center/ads_auto_sync_scheduler.py",
+      "backend/integrations_control_center/google_ads_ai.py",
+      "backend/integrations_control_center/google_ads_campaign_builder.py",
+      "backend/integrations_control_center/google_ads_management.py",
+      "backend/integrations_control_center/google_ads_routes.py",
+      "backend/integrations_control_center/google_ads_workspace.py",
+      "backend/integrations_control_center/snapchat_decision_outcomes.py",
+      "backend/mezan_ai_team_runtime.py",
+      "backend/mezan_mcp/ads_decision_marketing.py",
+      "backend/mezan_mcp/ads_decision_profit.py",
+      "backend/mezan_mcp/ads_decision_sources.py",
+      "backend/mezan_mcp/products_write.py",
+      "backend/mezan_mcp/snapchat_reporting.py",
+      "backend/operational_order_charge_export.py",
+      "backend/tests/r246_meta_expected_identities.json",
+      "backend/tests/test_amasi_ai_scope_profile.py",
+      "backend/tests/test_google_ads_ai.py",
+      "backend/tests/test_google_ads_campaign_builder.py",
+      "backend/tests/test_google_ads_management.py",
+      "backend/tests/test_google_ads_workspace.py",
+      "backend/tests/test_meta_dashboard_hourly_canonical_sync.py",
+      "backend/tests/test_mezan_budget_catalogue_capacity.py",
+      "backend/tests/test_mezan_mcp_ads_decision_marketing.py",
+      "backend/tests/test_mezan_mcp_ads_identity_integrity.py",
+      "backend/tests/test_mezan_mcp_ads_order_identity_batches.py",
+      "backend/tests/test_mezan_mcp_ads_shared_precision.py",
+      "backend/tests/test_mezan_mcp_ai_team.py",
+      "backend/tests/test_mezan_mcp_legacy_cost_breakdown.py",
+      "backend/tests/test_mezan_mcp_products_price_matrix.py",
+      "backend/tests/test_mezan_mcp_products_write.py",
+      "backend/tests/test_mezan_mcp_profit_accuracy.py",
+      "backend/tests/test_mezan_mcp_profit_guard_combination.py",
+      "backend/tests/test_mezan_mcp_profit_status_conflicts.py",
+      "backend/tests/test_mezan_mcp_refund_execution_counts.py",
+      "backend/tests/test_mezan_mcp_snapchat_reporting_scope.py",
+      "backend/tests/test_operational_order_charge_payload_encoding.py",
+      "backend/tests/test_snapchat_decision_outcomes_v1.py",
+      "frontend/src/components/marketing/GoogleAdsWorkspace.jsx",
+      "frontend/src/components/marketing/GoogleAdsWorkspace.test.jsx",
+      "frontend/src/components/marketing/GoogleCampaignComposer.jsx",
+      "frontend/src/components/marketing/GoogleCampaignComposer.test.jsx",
+      "release/release-intent-v5.json",
+      "scripts/amasi_ai_scope_profile.py"
+    ],
+    "J_to_A_source46_matches_current_literal_approved_set": true,
+    "intent_sha256": "3f5b1d79cabe801c75d7d23e1a9a330da745c09bd524e0e11d263b215a05b68d",
+    "runtime_source_A_is_intended": true,
+    "runtime_release_id": "rg5-e42afa7b3adecb5a2a456041b292ab42a7ec154ffea4abb50a686b38a7578cf6",
+    "scope": "Git byte/mode graph readback only; not a scope CLI execution"
+  },
+  "log_sha256": "414a9faec5ba08bf0b30e1e09ab342f6efa6ce021826ec2df32890f0e63a66b7",
+  "log_checkout_full_B_lines": [
+    129,
+    140
+  ],
+  "originals": [
+    {
+      "name": "run-api.json",
+      "bytes": 12365,
+      "sha256": "47039f4c4f7612b571bd16af8dfd61a61384c21fdec0eca16a7ec25e054625f2"
+    },
+    {
+      "name": "jobs-api.json",
+      "bytes": 9036,
+      "sha256": "9809e2bea4639a399588bab26d506cadeb7ee8aca3c2f5536fe3f3d8187023db"
+    },
+    {
+      "name": "artifacts-api.json",
+      "bytes": 4565,
+      "sha256": "eab236ae6b2334138ee9f8659f100522873435ff1e24b550a4627eabe704caf1"
+    },
+    {
+      "name": "artifact-api.json",
+      "bytes": 764,
+      "sha256": "af3897dc80e406587704faa16f02685c53dd31ca8ef64aca1dbf8fae28519c8b"
+    },
+    {
+      "name": "artifact-18436074287.zip",
+      "bytes": 6910,
+      "sha256": "4f196027ee0e447da7d46b2d6ad6bcac7347d452495917709fa61803c6e99e29"
+    },
+    {
+      "name": "job-original.log",
+      "bytes": 96941,
+      "sha256": "414a9faec5ba08bf0b30e1e09ab342f6efa6ce021826ec2df32890f0e63a66b7"
+    },
+    {
+      "name": "ARTIFACT-MANIFEST.json",
+      "bytes": 350,
+      "sha256": "60cb598ef0f53321657046299988945272c35c331ec54fa9cb10f019576f8249"
+    },
+    {
+      "name": "SOURCE-BODY-MANIFEST.json",
+      "bytes": 3941,
+      "sha256": "fad9f1672be30ebd973dc73d45a82e29d0be1f6c5929c8d46fff34cb7e92f58c"
+    },
+    {
+      "name": "CURRENT-B-GIT-GRAPH.json",
+      "bytes": 3666,
+      "sha256": "8c6bc228525fcbc6ac79497a9c17a8c43fc4536304978d4181bdf0a7dc14e4fe"
+    },
+    {
+      "name": "ACTUAL-XML-FULL-IDENTITIES.json",
+      "bytes": 54102,
+      "sha256": "68462ebdb5279020cdc23ec51326be15fcd15657f1a900e3aba15d1e455fda98"
+    }
+  ],
+  "limits": [
+    "Review of current B original execution data only; no acceptance is transferred from Source or older2719/2720.",
+    "XML groups are separate invocations and are not summed as global unique cases; selected cohorts and subtests are not added again.",
+    "Git B head and intended runtime SourceA are distinct; all non-intent B tree entries preserve SourceA bytes/modes.",
+    "Actual scope CLI evidence is a separately authorized consumer log review, not synthetic Scope294 or raw Git path counting.",
+    "No code/tests/helpers were executed or collected; no CI rerun, network/provider/financial live request, source/index/ref/remote/App/guard write occurred.",
+    "No full-rollup27, Readiness acceptance, native /app rehearsal, production publish/verification, live CPU resolution or owner release approval is conferred."
+  ]
+}
