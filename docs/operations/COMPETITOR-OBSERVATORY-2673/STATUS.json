@@ -7,7 +7,7 @@
   "source_base_sha": "e9316b0aee1935f91fd6f404b24fdfd23a373450",
   "status_branch": "codex/competitor-observatory-2673-ops",
   "status_branch_base_sha": "6b69ea5eaf2af9edce30b305a2a18424ebdaf1c7",
-  "observed_at_utc": "2027-01-02 15:30:42 UTC",
+  "observed_at_utc": "2027-01-02T15:36:58.899514+00:00",
   "activation_checkpoint_update": {
     "configuration_epoch": 2,
     "equivalent_native_binding_active": true,
@@ -49,7 +49,7 @@
   },
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2730",
   "draft": true,
-  "state": "POST_INVENTORY_SOURCE2730_ORIGINAL_QUALIFICATION_RUNNING_NO_SHARED_WINDOW_RESERVED",
+  "state": "SOURCE2730_QUALIFIED_ORIGINAL_CI_READY_FOR_CURRENT_RECEIVING_GATES",
   "development_acceptance": {
     "reviewed_source_sha": "42cfebf7b83fbd47bb13cdd8ba64b9ebc3c72fc2",
     "original_delivery_sha": "bc299d8440cfa8abf76c985117eae89cd262942d",
@@ -207,8 +207,8 @@
   },
   "production_changed": true,
   "continuity_ledger": "Issue1006 is at platform comment limit; current task issue2673, Draft2683 and this separate unmerged Ops status branch hold continuation. Ops commits must not be merged into source A2 or after B.",
-  "next_safe_action": "Complete remaining source2730 Stock/Balance workflows without reservation; acquire/compare final logs/archives, seal A, then current coordinator/native gates and exact intent-only B under owner publish-after-inventory instruction.",
-  "previous_status_checkpoint_sha": "87c89b0d2ee7c1d29d25dbeaf82da524bc91c950",
+  "next_safe_action": "Obtain current coordinator receiving handoff for2730 under owner direction and original native guard/Git/jobs/scheduler gates; then exact intent-only B, independent original-reader validation, B CI and native rehearsal before guarded release.",
+  "previous_status_checkpoint_sha": "3357725eeb5f33f7e2b4ceef729c52adc7bc65d8",
   "historical_frozen_B_sha": "0954a2e528eeb1d8e8fb09436219162bbad9ca7e",
   "intent_commit_B": "094d15a5acd10cc5f7c46eba69de98cec9ac1f2b",
   "frozen_B_final_checks": {
@@ -1212,9 +1212,11 @@
   "current_source_A_qualification": {
     "source": "262d592c74bd4a2429bfa6a80e631a795b2b104c",
     "base": "e9316b0aee1935f91fd6f404b24fdfd23a373450",
-    "state": "PENDING_CURRENT_ORIGINAL_CI",
+    "state": "QUALIFIED_SOURCE_ONLY",
     "PR": "https://github.com/AMASI-SA/AMASI-SA/pull/2730",
-    "no_prior_qualification_transferred": true
+    "first_original_workflows_success": 10,
+    "source_seal_SHA256": "49c68dce4ba46d74a21da5047d05ca19bc2a6eb62227a7b373c5aaf77e2fc104",
+    "full_origin_match_at_seal": true
   },
   "current_frozen_B": {
     "sha": "094d15a5acd10cc5f7c46eba69de98cec9ac1f2b",
@@ -3437,7 +3439,7 @@
     "snapshots_atomic": false
   },
   "current_post_inventory_requalification": {
-    "status": "SOURCE_A_PUSHED_ORIGINAL_CI_PENDING",
+    "status": "SOURCE_A_QUALIFIED_CURRENT_WINDOW_REQUESTED_B_NOT_CREATED",
     "source": "262d592c74bd4a2429bfa6a80e631a795b2b104c",
     "sole_parent_J": "e9316b0aee1935f91fd6f404b24fdfd23a373450",
     "branch": "codex/competitor-observatory-2673-destination-je931-clean",
@@ -3548,7 +3550,30 @@
           "run_attempt": 1
         }
       ],
-      "complete_acceptance": false
+      "complete_acceptance": true,
+      "scope": "SOURCE_A_ONLY",
+      "first_original_success": 10,
+      "check_success": 21,
+      "conditional_check_skip": 6,
+      "job_success": 20,
+      "conditional_job_skip": 6,
+      "final_index_SHA256": "49c68dce4ba46d74a21da5047d05ca19bc2a6eb62227a7b373c5aaf77e2fc104",
+      "complete_independent_logs": 20,
+      "full_log_comparison_SHA256": "a0bfad566f4018b76bab3b8e026c6ff5894f308aef8719776c92bef577035b8c",
+      "verified_ZIPs": 16,
+      "XML_records": 19928,
+      "XML_not_unique_across_groups": true,
+      "XML_failure_error_skip": 0,
+      "security_other_skips": 104,
+      "security_other_deselected": 1,
+      "production_audit": {
+        "info": 0,
+        "low": 2,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0
+      },
+      "no_rerun_cancel_or_old_results_transfer": true
     },
     "inventory_close_reference": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8309877419",
     "coordinator_return_ACK": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8309926907",
@@ -3642,10 +3667,7 @@
       "CI_index_SHA256": "f6242dbe07934c2470d29ca5fe184fdd2e992d8c9094da86c392fce352e9a0dd"
     },
     "latest_core_checkpoint": "https://github.com/AMASI-SA/AMASI-SA/pull/2730#issuecomment-8310093790",
-    "pending_general_workflows": [
-      "Operational Stock Eligibility53315933124",
-      "Operational Balance Web53315932622"
-    ],
+    "pending_general_workflows": [],
     "proposed_intent_only_packet": {
       "classification": "PROPOSED_PRIVATE_REVIEW_ONLY_NOT_ADOPTED_NOT_B",
       "source": "262d592c74bd4a2429bfa6a80e631a795b2b104c",
@@ -3662,6 +3684,146 @@
       "private_index_removed": true,
       "local_objects_only": true,
       "requires_all_source_checks_and_receiving_gates_before_B": true
+    },
+    "source_qualification_seal": {
+      "sealed_at_utc": "2027-01-02T15:36:58.899514+00:00",
+      "source": "262d592c74bd4a2429bfa6a80e631a795b2b104c",
+      "source_base_J": "e9316b0aee1935f91fd6f404b24fdfd23a373450",
+      "current_origin_observed": "e9316b0aee1935f91fd6f404b24fdfd23a373450",
+      "current_base_matches": true,
+      "first_original_workflows_success": 10,
+      "jobs_success": 20,
+      "jobs_conditional_skipped": 6,
+      "checks_success": 21,
+      "checks_conditional_skipped": 6,
+      "complete_independent_logs": 20,
+      "independent_log_proof_SHA256": "a0bfad566f4018b76bab3b8e026c6ff5894f308aef8719776c92bef577035b8c",
+      "verified_original_ZIPs": 16,
+      "XML_cases": 19928,
+      "XML_counts_not_unique_across_groups": true,
+      "XML_failure_error_skipped": 0,
+      "XML_groups": [
+        {
+          "name": "observatory-backend.xml",
+          "cases": 641,
+          "failure": 0,
+          "error": 0,
+          "skipped": 0
+        },
+        {
+          "name": "supplier-bundle.xml",
+          "cases": 120,
+          "failure": 0,
+          "error": 0,
+          "skipped": 0
+        },
+        {
+          "name": "native-inventory.xml",
+          "cases": 68,
+          "failure": 0,
+          "error": 0,
+          "skipped": 0
+        },
+        {
+          "name": "g47-order-cost.xml",
+          "cases": 436,
+          "failure": 0,
+          "error": 0,
+          "skipped": 0
+        },
+        {
+          "name": "salla-products-projection.xml",
+          "cases": 316,
+          "failure": 0,
+          "error": 0,
+          "skipped": 0
+        },
+        {
+          "name": "g47-backend.xml",
+          "cases": 495,
+          "failure": 0,
+          "error": 0,
+          "skipped": 0
+        },
+        {
+          "name": "eligibility-backend.xml",
+          "cases": 7893,
+          "failure": 0,
+          "error": 0,
+          "skipped": 0
+        },
+        {
+          "name": "operational-worker.xml",
+          "cases": 4,
+          "failure": 0,
+          "error": 0,
+          "skipped": 0
+        },
+        {
+          "name": "operational-backend.xml",
+          "cases": 9840,
+          "failure": 0,
+          "error": 0,
+          "skipped": 0
+        },
+        {
+          "name": "operational-demand-read.xml",
+          "cases": 115,
+          "failure": 0,
+          "error": 0,
+          "skipped": 0
+        }
+      ],
+      "observatory_backend_cases": 641,
+      "observatory_frontend_cases": 127,
+      "observatory_frontend_suites": 10,
+      "build_success": true,
+      "original_Linux_loader_step11_success": true,
+      "candidate_source_only_review": {
+        "reviewed_at_utc": "2027-01-02T15:18:24.678001+00:00",
+        "source": "262d592c74bd4a2429bfa6a80e631a795b2b104c",
+        "base": "e9316b0aee1935f91fd6f404b24fdfd23a373450",
+        "artifact": 18472749121,
+        "expires_at": "2027-01-04T15:15:34Z",
+        "ZIP_bytes": 523113,
+        "ZIP_SHA256": "ed31163768b11f139b1d324d84c5f94ca9953d2c82c509c84834cc48585e5b17",
+        "payload_bytes": 1834718,
+        "payload_SHA256": "7a629a64e3adc698796414a0560de1a6aac999f1baa292a5e5a741661240fc60",
+        "manifest_record_counts": {
+          "frontend_source": 1523,
+          "backend_runtime_source": 1816,
+          "release_control_source": 376
+        },
+        "independently_compared_unique_Git_blobs": 3704,
+        "modes_oids_sizes_hashes_match": true,
+        "critical_hash_count": 6,
+        "critical_hashes_match": true,
+        "source_intent_unchanged": true,
+        "worktree_clean_before_after": true,
+        "runtime_release_id": "rg5-c50452e244e505d5cda04747b669aac16a7af1e2fc101e5f09a940698c0b30bd",
+        "scope": "Source data/Git review only; no native loader, adoption, B or shared action."
+      },
+      "production_dependency_audit": {
+        "info": 0,
+        "low": 2,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0
+      },
+      "security_other_stdout": "Separate groups retain104skips/1deselected and original warnings; no global zero-skip claim",
+      "no_rerun_cancel_or_old_result_transfer": true,
+      "no_B_adoption_App_or_lease_or_deployment": true,
+      "acceptance": "QUALIFIED_SOURCE_ONLY; current coordinator/native gates remain"
+    },
+    "source_qualification_seal_SHA256": "49c68dce4ba46d74a21da5047d05ca19bc2a6eb62227a7b373c5aaf77e2fc104",
+    "current_window_request": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8310359877",
+    "prepared_local_B_helpers": {
+      "freeze": "freeze_B_after_source_acceptance.py",
+      "original_Linux_review": "review_local_B_linux.py",
+      "syntax_checked_only": true,
+      "executed": false,
+      "require_current_receiving_gates_and_complete_source_CI": true,
+      "no_App_or_lease_actions": true
     }
   }
 }
