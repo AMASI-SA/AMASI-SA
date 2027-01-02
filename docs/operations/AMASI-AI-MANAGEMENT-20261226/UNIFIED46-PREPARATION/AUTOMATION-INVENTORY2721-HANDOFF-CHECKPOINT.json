@@ -1,0 +1,10 @@
+{
+  "at": "2027-01-02T13:28:17.484653+00:00",
+  "id": "dac0e57b-3722-42c2-b62d-99a511baa6ed",
+  "status": "ACTIVE",
+  "config_sha256": "af243b72bac96ed16a844789a193421d13c2cfb2b8beba6eaf2b256160d7c460",
+  "prompt_sha256": "1e9fc4ceade4928ef4fcb014738ccbb18ce8d143ab8b029b1b2da0575abf8cd9",
+  "inventory2721_role_assignment_pinned": 8307880965,
+  "receiver_ACK_unobserved_at_save": true,
+  "financial_window_reserved": false
+}
