@@ -1,0 +1,12 @@
+{
+  "observed_at": "2027-01-02T00:30:46.783253+00:00",
+  "id": "dac0e57b-3722-42c2-b62d-99a511baa6ed",
+  "status": "ACTIVE",
+  "kind": "heartbeat",
+  "target_thread_id": "01a2b2b2-703e-7933-827d-627d614c18df",
+  "config_sha256": "98e5a7009a5da3a63ae7a4bed0d6467ec9737f23512b3b5241ff16d6e76f7917",
+  "prompt_sha256": "809607c287f7bb000705b40dd99ae2a7d6b20dd78a6c2f220952049aaafb66d9",
+  "has_current_source": true,
+  "has_current_pr": true,
+  "has_checkpoint": true
+}
