@@ -5,9 +5,9 @@
   "base": "6c357499c0e99d16861597bceba9cadc4fc84f08",
   "previous_draft_pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2706",
   "review_reference": "https://github.com/AMASI-SA/AMASI-SA/pull/2721",
-  "phase": "Window received; native clean-clone B adapter/frontend/package PASS with original logs saved locally; PR2721 ready with automatic checks green; current app/Main not mutated, no lease/merge/publish or balances/activation",
+  "phase": "2721 merged M_git e931/treeB; app protected FF PASS and generated outputs preserved; original app adapter running before lease; no publication or flags/balances/ERP/T",
   "production_changed": false,
-  "deployment": "Owner approval unchanged; coordinated handoff8307880965 accepted8308006144; fresh release gates and prior2714 closeout reference still required; no production source or balance change",
+  "deployment": "Git source and app checkout updated to approved tree-equivalent M; runtime deployment not attempted; original app adapter then prepare/prepublish/newer success/verify3/inactive pending",
   "correction": "preview only; no production backfill or provider stock push",
   "new_flags_default": "OFF",
   "verification": {
@@ -172,7 +172,7 @@
   "continuity_1006": "comment refused HTTP403: issue exceeds2500comments; existing history preserved",
   "live_audit": "159 bounded-window order identities compared by GET;2532 legacy-open candidates from8 owner exports,union2539;21 Salla products/24 native rows with9 quantity observation differences. Full historical movement proof remains unavailable.",
   "remaining_gates": [
-    "Window received; recover existing2714 closeout reference and perform fresh original platform/work/scheduler/origin/HEAD/clean/inactive release gates before mutation/rehearsal",
+    "After completed explicit window and fresh native inactive/fetch/clean gates: finish original app adapter, preserve evidence and run prepare/prepublish before publication",
     "Reconfirm exact reviewed A/J; review or requalify necessary upstream delta before using owner approval; validate B/package and original Linux adapter/release gates",
     "After authorized publish: newer success evidence, original verify3 with independent official M and A/RG, original inactive status; only then separately authorized fixed13 read",
     "Fresh historical original hold/issue/custody identities and population closure; independent approval and tested exact correction rows before any balance change",
@@ -1456,7 +1456,7 @@
       "fresh_before_release_required": true
     },
     "Code_taken_or_changed": false,
-    "merge_or_publish_attempted": false,
+    "merge_or_publish_attempted": true,
     "M": null,
     "correction_or_activation_or_T_approved": false,
     "latest_release_coordination_checked_at": "2027-01-02T13:33:23Z",
@@ -1470,7 +1470,8 @@
     },
     "latest_Code_status_report": "WINDOW-HANDOFF-20270102.md",
     "foreign_Code_tab_taken": false,
-    "private_Code_read_only_view_available": true
+    "private_Code_read_only_view_available": true,
+    "M_git": "e9316b0aee1935f91fd6f404b24fdfd23a373450"
   },
   "current_official_UI_movement_projection": {
     "report": "OFFICIAL-UI-READ-20270101.md",
@@ -1618,5 +1619,36 @@
     "original_files_verified": 23,
     "root_review_sha256": "61ca19f8aa1ca7bb30403846f86a48448685f4919662e7f27363ee3f02135cb6",
     "downloaded_to_local_private_storage": true
-  }
+  },
+  "source_merge_2721": {
+    "M_git": "e9316b0aee1935f91fd6f404b24fdfd23a373450",
+    "parents": [
+      "891e2c579bbd1742b97c791d422524b0824c9ffa",
+      "b6f5f03d291e5945dddb14af48368bc269448a41"
+    ],
+    "tree": "04bf9325e5c17bb4d7dbc5233b3c09e9d19dc650",
+    "tree_matches_B": true,
+    "merge_method": "merge",
+    "expected_head_guarded": true,
+    "premerge_native_gate_at": "2027-01-02T13:55:21Z",
+    "preupdate_guard_active": false,
+    "preupdate_fetch_exit": 0,
+    "app_fast_forward_exit": 0,
+    "app_HEAD_matches_M": true,
+    "app_tracked_clean": true,
+    "app_adapter": "running; no lease",
+    "old_generated_paths_preserved": 4,
+    "old_generated_preservation_root": "/app/.release-preserved/INVENTORY2721-PREBUILD-o0wqzqc9",
+    "publish_attempted": false,
+    "deployment_success_proven": false,
+    "runtime_M_proven": false,
+    "engine_flags_changed": false,
+    "balances_changed": false,
+    "ERP_posting": false,
+    "cutoff_T": null,
+    "coordination_comment": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8308458118"
+  },
+  "production_git_changed": true,
+  "production_runtime_changed_by_task": false,
+  "production_business_balances_changed": false
 }

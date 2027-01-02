@@ -1608,5 +1608,36 @@
     "original_files_verified": 23,
     "root_review_sha256": "61ca19f8aa1ca7bb30403846f86a48448685f4919662e7f27363ee3f02135cb6",
     "downloaded_to_local_private_storage": true
-  }
+  },
+  "source_merge_2721": {
+    "M_git": "e9316b0aee1935f91fd6f404b24fdfd23a373450",
+    "parents": [
+      "891e2c579bbd1742b97c791d422524b0824c9ffa",
+      "b6f5f03d291e5945dddb14af48368bc269448a41"
+    ],
+    "tree": "04bf9325e5c17bb4d7dbc5233b3c09e9d19dc650",
+    "tree_matches_B": true,
+    "merge_method": "merge",
+    "expected_head_guarded": true,
+    "premerge_native_gate_at": "2027-01-02T13:55:21Z",
+    "preupdate_guard_active": false,
+    "preupdate_fetch_exit": 0,
+    "app_fast_forward_exit": 0,
+    "app_HEAD_matches_M": true,
+    "app_tracked_clean": true,
+    "app_adapter": "running; no lease",
+    "old_generated_paths_preserved": 4,
+    "old_generated_preservation_root": "/app/.release-preserved/INVENTORY2721-PREBUILD-o0wqzqc9",
+    "publish_attempted": false,
+    "deployment_success_proven": false,
+    "runtime_M_proven": false,
+    "engine_flags_changed": false,
+    "balances_changed": false,
+    "ERP_posting": false,
+    "cutoff_T": null,
+    "coordination_comment": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8308458118"
+  },
+  "production_git_changed": true,
+  "production_runtime_changed_by_task": false,
+  "production_business_balances_changed": false
 }

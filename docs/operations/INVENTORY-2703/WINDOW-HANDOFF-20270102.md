@@ -104,6 +104,32 @@ Frontendشقيق، وFrontend1923ملفًا مع isolated runtime artifact verif
 الآلية الإضافية5SUCCESS/4conditionalSKIP؛ تبقى فحوصB الأصلية73/6
 مستقلة ولا تجمع نتائج الاختبارات أو تعاد تسميتها.
 
+### الدمج وتحديث مساحة النشر
+
+اجتازت البوابات الأصلية من/app عند13:55:21Z: inactive/exit0 وfreshfetch0
+وHEAD=origin891e وفرع الإنتاج والمتتبع نظيف. دُمج2721 عبر GitHub merge
+مع expected_head=B؛ نتج M_git=e9316b0aee1935f91fd6f404b24fdfd23a373450،
+والأبوان891e وB، والشجرة04bf9325 مطابقة B حرفيًا. لاsquash أوrebase.
+وُثق التقدم في
+[8308458118](https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8308458118).
+
+قبل تغيير/app حُفظ status الأصلي وfetch وexit منفصلة؛ inactive وHEAD891e
+وorigin=M وفرع صحيح ومتتبع نظيف. حُفظت قائمتا untracked وignored
+خصوصيًا، ثم نجح `git merge --ff-only --no-overwrite-ignore` بخروج0،
+وHEAD=M والشجرة مطابقةB والمتتبع نظيف. لاreset أوclean أوإخلاء حارس.
+
+أُعيد status قبل build وأظهر inactive. حُفظت المسارات المولدة الأربعة
+التي يزيلها adapter عادة بنقلها داخل/app/.release-preserved إلى مجلد
+فريد خاص، دون حذف؛ بقيت الملفات الأخرى. بدأت التجربة الأصلية من
+/app/frontend علىM، مع stdout/stderr/launch/result/exit منفصلة. لم
+يُنشأ lease أو يُضغط Republish حتى هذا checkpoint.
+
+تغيّر أصل Git وcheckout مساحة النشر؛ لم يُنشر runtime جديد بعد، ولا
+تُسمى M_git هوية runtime مؤكدة. لم تتغير أعلام أو أرصدة أوERP أوT.
+نجاح clone السابق لا يحل محل بوابات/app وprepare/prepublish والقبول
+بعد النشر. مرجع إغلاق2714 التاريخي غير المسترجع لا يُدعى مكتملاً أو
+يعاد verify نيابة عن مالكه؛ يجري التحقق من إصدار2721 ببواباته الجديدة.
+
 ## المرشح والقراءة التالية
 
 مرشح2721 المأذون ثابت: A=e2f3a4327c7e1b946d2ba62e860f427bb6fd03b0،
