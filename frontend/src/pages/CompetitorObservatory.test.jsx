@@ -130,6 +130,83 @@ test("history requests the product within its list and exposes chart plus a read
     expect(container.querySelector(".co-history-panel tbody").textContent).toContain("٨٦٣");
 });
 
+test("scheduled polling keeps cards and an in-flight history request mounted", async () => {
+    jest.useFakeTimers();
+    try {
+        const normal = api.get.getMockImplementation();
+        let resolveHistory, historySignal, resolveReport;
+        api.get.mockImplementation((url, options) => {
+            if (url.endsWith("/runs")) return Promise.resolve({ data: { runs: [{ id: "run-a", status: "running" }] } });
+            if (url.endsWith("/history")) {
+                historySignal = options.signal;
+                return new Promise((resolve) => { resolveHistory = resolve; });
+            }
+            return normal(url, options);
+        });
+        await render(); await click("السجل التاريخي");
+        const image = container.querySelector(".co-product-grid img");
+        const panel = container.querySelector(".co-history-panel");
+        expect(image).not.toBeNull(); expect(panel).not.toBeNull();
+        const initial = api.get.getMockImplementation();
+        api.get.mockImplementation((url, options) => url.endsWith("/report")
+            ? new Promise((resolve) => { resolveReport = resolve; }) : initial(url, options));
+        await act(async () => jest.advanceTimersByTime(6000));
+        expect(container.querySelector(".co-product-grid img")).toBe(image);
+        expect(container.querySelector(".co-history-panel")).toBe(panel);
+        expect(historySignal.aborted).toBe(false);
+        expect(container.textContent).not.toContain("جارٍ تجهيز صورة السوق");
+        await act(async () => resolveHistory({ data: { points: [
+            { captured_at: "2026-12-29T20:00:00Z", rank: 863 },
+            { captured_at: "2026-12-30T12:00:00Z", rank: 64 },
+        ] } }));
+        expect(container.querySelector(".co-history-panel tbody").textContent).toContain("٨٦٣");
+        await act(async () => resolveReport({ data: { ...report, products: [{ ...product, rank: 63, delta_rank: 800 }] } }));
+        expect(container.querySelector(".co-product-grid img")).toBe(image);
+        expect(container.querySelector(".co-product-grid").textContent).toContain("+800");
+        expect(container.querySelector(".co-history-panel")).toBe(panel);
+    } finally { jest.useRealTimers(); }
+});
+
+test("a failed background poll retains the dated report and history with a sanitized alert", async () => {
+    jest.useFakeTimers();
+    try {
+        const normal = api.get.getMockImplementation();
+        api.get.mockImplementation((url, options) => url.endsWith("/runs")
+            ? Promise.resolve({ data: { runs: [{ id: "run-a", status: "queued" }] } }) : normal(url, options));
+        await render(); await click("السجل التاريخي");
+        const image = container.querySelector(".co-product-grid img");
+        const panel = container.querySelector(".co-history-panel");
+        const initial = api.get.getMockImplementation();
+        api.get.mockImplementation((url, options) => url.endsWith("/report")
+            ? Promise.reject(new Error("private upstream detail")) : initial(url, options));
+        await act(async () => jest.advanceTimersByTime(6000));
+        expect(container.querySelector(".co-product-grid img")).toBe(image);
+        expect(container.querySelector(".co-history-panel")).toBe(panel);
+        expect(container.querySelector('[role="alert"]')).not.toBeNull();
+        expect(container.textContent).not.toContain("private upstream detail");
+    } finally { jest.useRealTimers(); }
+});
+
+test("a changed list query clears the prior cards and aborts its history request", async () => {
+    const normal = api.get.getMockImplementation();
+    let historySignal;
+    api.get.mockImplementation((url, options) => {
+        if (url.endsWith("/history")) {
+            historySignal = options.signal;
+            return new Promise(() => {});
+        }
+        return normal(url, options);
+    });
+    await render(); await click("السجل التاريخي");
+    expect(container.querySelector(".co-history-panel")).not.toBeNull();
+    api.get.mockImplementation((url, options) => url.endsWith("/report") ? new Promise(() => {}) : normal(url, options));
+    await click("المتراجعة");
+    expect(historySignal.aborted).toBe(true);
+    expect(container.querySelector(".co-history-panel")).toBeNull();
+    expect(container.querySelector(".co-product-grid")).toBeNull();
+    expect(container.textContent).toContain("جارٍ تجهيز صورة السوق");
+});
+
 test("source pause and manual observation are distinct actions with idempotency key", async () => {
     await render(); await click("المتاجر والقوائم"); await click("رصد الآن");
     expect(api.post).toHaveBeenCalledWith("/competitor-observatory/sources/list-a/runs", {}, { headers: { "Idempotency-Key": expect.any(String) } });

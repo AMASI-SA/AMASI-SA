@@ -1,0 +1,38 @@
+{
+  "task": 2673,
+  "branch": "codex/competitor-observatory-2673-refresh-j6c357-clean",
+  "base_sha": "6c357499c0e99d16861597bceba9cadc4fc84f08",
+  "reviewed_predecessor_PR": 2705,
+  "reviewed_predecessor_source": "5647b50a865caf137ee9313e9dfacc9964fe10a4",
+  "state": "FRESH_SOURCE_PREPARED_VERIFICATION_PENDING",
+  "problem": "Same-query six-second polling clears cards and history, restarts lazy images, and aborts independent history requests.",
+  "change": "Keep the displayed dated report/history during same-query refresh; replace report on success and show sanitized errors on failure. Changed queries still clear prior cards/history and abort stale requests.",
+  "runtime_files": [
+    "frontend/src/pages/CompetitorObservatory.jsx"
+  ],
+  "tests": [
+    "frontend/src/pages/CompetitorObservatory.test.jsx"
+  ],
+  "reviewed_transfer": {
+    "runtime_and_test_Git_blobs_identical_to_predecessor": true,
+    "old_and_new_bases_equal_in_both_paths": true,
+    "total_paths_including_this_document": 3
+  },
+  "verification": {
+    "fresh_secondary_page_suite": "PENDING",
+    "first_original_CI_for_this_source": "PENDING",
+    "prior_success_or_failure_not_transferred": true,
+    "inherited_J_financial_files_dependencies_workflows_and_intent_preserved": true
+  },
+  "release_boundary": {
+    "separate_from_frozen_PR2708_source": "db118490d0382b81b72df69482009405dec9f1bb",
+    "no_change_to_2708_source": true,
+    "not_a_request_for_shared_role": true,
+    "candidate_adopted": false,
+    "B_created": false,
+    "App_or_lease_or_production_changed": false
+  },
+  "private_source_configuration_schedule_worker_identity_unchanged": true,
+  "canonical_followup": "docs/operations/COMPETITOR-OBSERVATORY-2673/STATUS.json on codex/competitor-observatory-2673-ops",
+  "next_safe_action": "Push isolated source and linked Draft PR; collect its first original CI and fresh focused local results without rerunning unchanged historical heads. Keep2708 release priority. After2708 production settles, requalify this follow-up against that exact origin before any release action."
+}
