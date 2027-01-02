@@ -1,0 +1,29 @@
+{
+  "at": "2027-01-02T00:12:46.468424+00:00",
+  "state": "PACKET_APPLIED_FOCUSED_TESTS_PENDING",
+  "files": [
+    {
+      "path": "scripts/amasi_ai_scope_profile.py",
+      "before_sha256": "9e423ca4df2673eaffe00b3ef9f7d1b6dc717e4559b7fea7ca8651a02fbd8e46",
+      "after_sha256": "c184c60ca36f0c3e10e6cadfc9ab0aed9099d461ce82647271005ec3d928109b"
+    },
+    {
+      "path": "backend/tests/test_amasi_ai_scope_profile.py",
+      "before_sha256": "696ab51d3e49b33388b08e6c4ef6b3c397b76bb38fc8db36db5a9c4e9e5069e4",
+      "after_sha256": "e4ba3bb2869e4456823eb538860d7b2cffd3fbcd411c1b0424a93defde9620a3"
+    }
+  ],
+  "actual_source46_command": [
+    "python",
+    "-B",
+    "scripts/amasi_ai_scope_profile.py",
+    "check-profit-campaign-paths",
+    "--paths-nul",
+    "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_20270102\\root\\APPLIED-SCOPE-PACKET\\complete46.nul"
+  ],
+  "actual_source46_exit": 0,
+  "Source_A": null,
+  "B": null,
+  "original_CI": null,
+  "native_App_or_publish": false
+}
