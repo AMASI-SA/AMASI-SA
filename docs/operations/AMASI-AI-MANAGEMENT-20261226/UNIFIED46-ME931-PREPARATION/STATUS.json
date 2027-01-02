@@ -1,6 +1,6 @@
 {
-  "at": "2027-01-02 15:29:49 UTC",
-  "state": "B6F098_LOCAL_FROZEN_ACTUAL_SCOPE47_PASSED_NOT_PUSHED_QA_GRAPH_PENDING",
+  "at": "2027-01-02 15:41:43 UTC",
+  "state": "B6F098_PUSHED_DRAFT2727_ORIGINAL_B_CI_AND_INVENTORY_DISPATCH_PENDING",
   "repo": "AMASI-SA/AMASI-SA",
   "base_M": "e9316b0aee1935f91fd6f404b24fdfd23a373450",
   "Source_A": "d025a9defcbfe572720f31d015ee928fa25113b0",
@@ -86,9 +86,11 @@
     "helper_V1_findings_preserved": true,
     "helper_V2": "e5ee1a540a5176125513c32f9c3ed1f623bf893c63ad74f8e15f5880a33ec931"
   },
-  "active_agents": 1,
+  "active_agents": 3,
   "agent_work": [
-    "independent actual B graph and original saved scope47 review"
+    "B original AMASI/G47 and actual scope47 consumer artifacts",
+    "B original Readiness Host clean-clone and B inventory dispatch artifacts",
+    "B original global event/run/job/check rollup"
   ],
   "coordination": {
     "current_native_receiver": null,
@@ -113,7 +115,7 @@
   "owner_publish_approval_for_this_version": false,
   "financial_ad_worker_write": false,
   "source_checkpoint_commit": "0142a18568c160693b1de1905c8984e77fa175a3",
-  "next": "Read independent actual B6f098 graph review, then prepare/review fixed-B push with expected remote A and fresh origin M. Do not repeat completed freeze/helper/scope. No merge, App, lease or publish.",
+  "next": "Review new original B runs and artifacts only, deriving actual check/job counts and conditional skips. Root must independently accept exact current B Readiness and runtime SourceA/M/JSON/RG evidence; no Source acceptance transfer. Await original direct App access and explicit native slot assignment before native gates; no version-specific publish approval yet.",
   "automation": {
     "at": "2027-01-02T14:27:50.939684+00:00",
     "automation_id": "dac0e57b-3722-42c2-b62d-99a511baa6ed",
@@ -177,8 +179,56 @@
     "Chrome_used": false
   },
   "B_tree": "a1f05294058a75358883ac459b03fd7669f53aa3",
-  "B_pushed": false,
-  "B_original_CI": null,
+  "B_pushed": true,
+  "B_original_CI": {
+    "accepted": false,
+    "event_groups": {
+      "pull_request": 27,
+      "workflow_dispatch": 1
+    },
+    "initial_total_runs": 28,
+    "regular_PR_workflows_required": 26,
+    "Creator_run": 53318759004,
+    "Creator_initial_conclusion": "skipped",
+    "Readiness_run": 53318758987,
+    "AMASI_run": 53318759011,
+    "G47_run": 53318758966,
+    "actual_scope47_consumer_run": 53318759133,
+    "inventory_dispatch_run": 53318884096,
+    "run_ids": [
+      53318884096,
+      53318759117,
+      53318759028,
+      53318759102,
+      53318758987,
+      53318759006,
+      53318759162,
+      53318758992,
+      53318758928,
+      53318759133,
+      53318759100,
+      53318758966,
+      53318759215,
+      53318758943,
+      53318759206,
+      53318759147,
+      53318758918,
+      53318759011,
+      53318759039,
+      53318758950,
+      53318759473,
+      53318759004,
+      53318758916,
+      53318759038,
+      53318758963,
+      53318758986,
+      53318759194,
+      53318758951
+    ],
+    "checks_or_job_totals_not_assumed": true,
+    "Source_results_transferred": false,
+    "all_initial_attempts1": true
+  },
   "actual_local_B47_exit": 0,
   "B_nonintent_exact_A": 7878,
   "local_B": {
@@ -186,7 +236,19 @@
     "completed_at": "2027-01-02T15:26:59.572414+00:00",
     "helper_sha256": "fc336b3d7620e49d528ffac5313ed489b33e26769fb7126d21e1237a17d643ef",
     "Root_graph_sha256": "6b35f008ead07dc3578e18188c9f70ec88db3a03d3e3f1f50adbf2f7f45f4e33",
-    "independent_QA_graph_pending": true,
-    "checkpoint": "3d858615513fca775c5b171a8fe72acf03b2a181"
+    "independent_QA_graph_pending": false,
+    "checkpoint": "3d858615513fca775c5b171a8fe72acf03b2a181",
+    "QA_graph_sha256": "dcfce9ec3d951f78ceb99c4b5fd645256c6449ea8de6dabde6565504499928d1"
+  },
+  "B_push": {
+    "confirmed_at": "2027-01-02T15:38:12.917712+00:00",
+    "helper_sha256": "64fcf1e4ea918ddeef66d57ba49a8657578bca87449b0e598b7da3f67ee2d7ac",
+    "review_sha256": "a83405ab1c9668ea2936c02ff0600c92e874800d74ff120518ded254a2c21ea3",
+    "V1_followTags_finding_preserved": true,
+    "V2_no_follow_tags": true,
+    "fixed_B_expected_remote_A_CAS": true,
+    "observed_one_feature_ref_update": true,
+    "Git_and_GitHub_head_exact": true,
+    "checkpoint_commit": "6575f420a64073db6fc2c5ced1521f87ad322bfe"
   }
 }
