@@ -300,7 +300,16 @@ async def load_facts(db, owner, period, arguments=None, products=None):
     projection = {**ORDER_PROJECTION, **dict.fromkeys(IMPORT_ORDER_FIELDS, 1)}
     cursor = db["unified_orders"].find(query, projection).sort("order_number", 1)
     facts, batch, issues, seen, created_instants = [], [], set(), set(), {}
+    seen_order_keys = set()
     async def prepare(rows):
+        # The native cost reader checks each bounded batch independently.
+        # Retain canonical identities for the whole request so another source
+        # number cannot count the same order again in a later batch.
+        for row in rows:
+            key = _order_key(row)
+            if not key or key in seen_order_keys:
+                fail("duplicate_order_identity", 409)
+            seen_order_keys.add(key)
         # The currency hydrator intentionally discards raw input. Keep the
         # narrow original projection for VAT/shipping and payment eligibility.
         originals = {str(row.get("order_number") or ""): row for row in rows}
