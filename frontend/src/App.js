@@ -56,6 +56,7 @@ const OrderDetailsV2 = lazy(() => import("./pages/OrderDetailsV2"));
 const MezanProducts = lazy(() => import("./pages/MezanProducts"));
 const MezanComponents = lazy(() => import("./pages/MezanComponents"));
 const AppsIntegrationsControlCenter = lazy(() => import("./pages/AppsIntegrationsControlCenter"));
+const MarketplaceHub = lazy(() => import("./pages/MarketplaceHub"));
 const SnapchatV2Page = lazy(() => import("./pages/SnapchatV2Page"));
 const InstagramCustomerIntelligenceIntegration = lazy(() => import("./pages/InstagramCustomerIntelligenceIntegration"));
 const WhatsAppAutomationSettings = lazy(() => import("./pages/WhatsAppAutomationSettings"));
@@ -158,6 +159,7 @@ function PublicOnly({ children }) {
 export function AppRoutes() {
     return (
         <Routes>
+            <Route path="/marketplace-hub" element={<ProtectedRoute><OwnerOnlyRoute employeePages={["marketplace.hub"]}><Layout><MarketplaceHub /></Layout></OwnerOnlyRoute></ProtectedRoute>} />
             <Route path="/operational-balances" element={<ProtectedRoute><ApprovedFinanceRoute /></ProtectedRoute>} />
             <Route path="/inventory-v2" element={<ProtectedRoute><OperationalContextRoute><InventoryWorkspace /></OperationalContextRoute></ProtectedRoute>} />
             <Route path="/operational-balances/provider-fees" element={<ProtectedRoute><ApprovedSpecializedPage><ProviderFeeSetup /></ApprovedSpecializedPage></ProtectedRoute>} />

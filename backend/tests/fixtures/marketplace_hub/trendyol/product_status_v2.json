@@ -1,0 +1,18 @@
+{
+  "provenance": {
+    "source_url": "https://developers.trendyol.com/v3.0/docs/product-filter-base-information-v2",
+    "reviewed_on": "2026-12-30",
+    "api_version": "International Product V2",
+    "fixture_kind": "published-response-shape-sanitized",
+    "sanitization": "Published field layout retained; barcode/listing/content identifiers replaced by synthetic values.",
+    "country_evidence": "SA is set in the fake request header; published response has no country or currency field."
+  },
+  "response": {
+    "barcode": "SYN-BARCODE-BLUE",
+    "approved": true,
+    "approvedDate": 1763622556000,
+    "archived": false,
+    "listingId": "synthetic-listing-blue",
+    "contentId": 9510001
+  }
+}

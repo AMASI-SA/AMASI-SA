@@ -103,6 +103,12 @@ export const MEZAN_V2_NAV_SECTIONS = [
         ],
     },
     {
+        id: "marketplace",
+        label: "قنوات البيع",
+        Icon: Storefront,
+        items: [{ to: "/marketplace-hub", label: "قنوات البيع التجريبية", exactSearch: true }],
+    },
+    {
         id: "apps",
         label: "التطبيقات",
         Icon: Plug,
@@ -149,6 +155,7 @@ const META_REVIEWER_NAV_SECTIONS = [
 ];
 
 const MEZAN_V2_PATHS = [
+    "/marketplace-hub",
     "/inventory-v2",
     "/shipping-settings-v2",
     "/operational-balances",
