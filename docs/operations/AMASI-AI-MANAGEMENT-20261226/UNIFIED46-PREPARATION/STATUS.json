@@ -1,6 +1,6 @@
 {
-  "at": "2027-01-02 00:54:06 UTC",
-  "state": "B033_LOCAL_FROZEN_ACTUAL_SCOPE47_PASSED_GRAPH_REVIEW_PENDING_NOT_PUSHED",
+  "at": "2027-01-02 01:03:05 UTC",
+  "state": "B033_PUSHED_FIRST_ORIGINAL_B_CI_RUNNING",
   "base_J": "891e2c579bbd1742b97c791d422524b0824c9ffa",
   "branch": "codex/amasi-unified-finance-20270102-m891e",
   "worktree": "D:/CodexWorktrees/amasi-unified-finance-m891e-20270102",
@@ -22,7 +22,7 @@
   "old_qualified_versions_preserved": true,
   "native_App_or_lease_or_publish": false,
   "financial_ad_or_worker_write": false,
-  "next": "Read independent actual B033 graph/source/intent review; if passed recheck fresh origin=J, clean exact B and remote branch still A, then push B033 to the same Draft2725 and collect its NEW original CI. Do not rerun freeze_unified_B_once.py. No App/lease/publish or live writes.",
+  "next": "Collect and independently review original B033 CI, AMASI/G47 XML, real consumer scope gate and Readiness Host20/24 compiled output bytes. No result transfer or rerun to green. Recheck origin/clean exact B before qualification. Native App rehearsal, explicit role handoff and version-specific owner publication approval remain separate gates. Never rerun completed freeze/push helpers.",
   "actual_source46_exit": 0,
   "expected_baseline_refusal_exit": 1,
   "Full41_and_CPU2_exact": true,
@@ -108,24 +108,27 @@
     "separate_original_G47_review_pending": false
   },
   "latest_origin_direct_read": {
-    "observed_at": "2027-01-02 00:32:06 UTC",
-    "sha": "891e2c579bbd1742b97c791d422524b0824c9ffa"
+    "sha": "891e2c579bbd1742b97c791d422524b0824c9ffa",
+    "observed_at": "2027-01-02 01:03:05 UTC",
+    "source": "connected GitHub ref; native original App not observed"
   },
   "parallel_agents": {
     "active": 3,
     "tasks": [
-      "original Source Readiness and candidate",
-      "original Source AMASI logs and XML",
-      "current other-stream compatibility"
+      "B original Readiness Host20/24 generated outputs and logs",
+      "B original AMASI/G47 XML and consumer scope proof",
+      "B original 27-workflow/check rollup"
     ]
   },
   "owner_publish_approval_for_this_version": false,
-  "native_App_direct_access": "not attached; other streams report Chrome access at 00:00/00:03 UTC, not a current Root native guard observation",
+  "native_App_direct_access": "Direct app terminal retry at 00:54 UTC returned: No app terminal session is attached to this thread yet. Other reported Chrome observations remain historical, not a Root current guard check.",
   "automation": {
     "id": "dac0e57b-3722-42c2-b62d-99a511baa6ed",
     "status": "ACTIVE",
     "prompt_has_A64f6_Draft2725": true,
-    "reference": "AUTOMATION-SOURCE-A-CHECKPOINT.json"
+    "reference": "AUTOMATION-B033-PUSHED-CHECKPOINT.json",
+    "prompt_has_B033_and_new_B_CI": true,
+    "prompt_latest_config_sha256": "7f517b83abf868d13f53d27f3d0b46bbfdd084e6b33beade8831c1f49a893263"
   },
   "B_freeze_preparation": {
     "helper": "freeze_unified_B_once.py.txt",
@@ -142,8 +145,30 @@
   },
   "B_tree": "6f85c0d2e1cf3ff5845fe3921ae675ebf93cfa34",
   "B_parent": "64f6fb2d5497dc67c2256563dca6d1cabff2aa2d",
-  "B_pushed": false,
-  "B_CI": null,
+  "B_pushed": true,
+  "B_CI": {
+    "observed_snapshot": "first follow-up after push; not final",
+    "head": "033a544381ef77eabd5723483b5ca86a8b4089a9",
+    "total": 27,
+    "regular_workflows": 26,
+    "states": {
+      "in_progress": 8,
+      "success": 18,
+      "skipped": 1
+    },
+    "conditional_creator": {
+      "id": 53226096073,
+      "conclusion": "skipped"
+    },
+    "all_accepted": false,
+    "Source_CI_transferred": false,
+    "initial_snapshot": "INITIAL-B-ORIGINAL-CI.json",
+    "new_original_AMASI_run": 53226095923,
+    "new_original_G47_run": 53226096061,
+    "new_original_Readiness_run": 53226096023,
+    "new_original_Stock_run": 53226096020,
+    "new_original_Balance_run": 53226096081
+  },
   "candidate_adopted_as_tracked_B": true,
   "runtime_release_id": "rg5-e42afa7b3adecb5a2a456041b292ab42a7ec154ffea4abb50a686b38a7578cf6",
   "original_G47_review": {
@@ -173,5 +198,20 @@
     "all_Bs_overlap_intent": true,
     "no_runtime_semantic_compatibility_claim": true,
     "merged_into_unified": false
+  },
+  "B_push_finished_at": "2027-01-02T00:56:18.680133+00:00",
+  "remote_B_confirmed_by_Git_and_GitHub": true,
+  "graph_review": {
+    "reference": "B033-INDEPENDENT-GRAPH-REVIEW.json",
+    "sha256": "feaad2cec0235544881a8ccb211b1a8bc1a3ca52a1e82965e0736f9756d6970b",
+    "checks": 29,
+    "nonintent_records_exact": 7832
+  },
+  "B_push_receipt": {
+    "reference": "B-RECEIPT-PUSHED.json",
+    "sha256": "2b11670270d39942e95f66c22a1a7ac9f2070a0d83813e1645579aa5c6b1f3e2",
+    "helper_completed": true,
+    "helper": "push_reviewed_B_once.py.txt",
+    "do_not_repeat": true
   }
 }
