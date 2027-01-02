@@ -5,7 +5,7 @@
   "base": "6c357499c0e99d16861597bceba9cadc4fc84f08",
   "previous_draft_pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2706",
   "review_reference": "https://github.com/AMASI-SA/AMASI-SA/pull/2721",
-  "phase": "Merged/appM clean; bytecode and capacity causes corrected reversibly; original app adapter attempt3 running; no lease/publish/flags/balances/ERP/T",
+  "phase": "2721 merged/appM clean; original app adapter and frontend/package verifiers PASS0/0/0; 53-file original evidence saved locally; prepare/prepublish/publication still pending; no balances/engine/ERP/T",
   "production_changed": false,
   "deployment": "Git source and app checkout updated to approved tree-equivalent M; runtime deployment not attempted; original app adapter then prepare/prepublish/newer success/verify3/inactive pending",
   "correction": "preview only; no production backfill or provider stock push",
@@ -172,7 +172,7 @@
   "continuity_1006": "comment refused HTTP403: issue exceeds2500comments; existing history preserved",
   "live_audit": "159 bounded-window order identities compared by GET;2532 legacy-open candidates from8 owner exports,union2539;21 Salla products/24 native rows with9 quantity observation differences. Full historical movement proof remains unavailable.",
   "remaining_gates": [
-    "After completed explicit window and fresh native inactive/fetch/clean gates: finish original app adapter, preserve evidence and run prepare/prepublish before publication",
+    "Original app adapter PASS; run original prepare under own actor, then immediate prepublish and authorized publication; preserve originals and exact A/M/RG",
     "Reconfirm exact reviewed A/J; review or requalify necessary upstream delta before using owner approval; validate B/package and original Linux adapter/release gates",
     "After authorized publish: newer success evidence, original verify3 with independent official M and A/RG, original inactive status; only then separately authorized fixed13 read",
     "Fresh historical original hold/issue/custody identities and population closure; independent approval and tested exact correction rows before any balance change",
@@ -1636,7 +1636,7 @@
     "app_fast_forward_exit": 0,
     "app_HEAD_matches_M": true,
     "app_tracked_clean": true,
-    "app_adapter": "attempt3 running after bytecode preservation and verified backup relocation; no lease",
+    "app_adapter": "PASS attempt3 + explicit frontend/package verifiers; original53-file packet saved locally; no lease/publication yet",
     "old_generated_paths_preserved": 4,
     "old_generated_preservation_root": "/app/.release-preserved/INVENTORY2721-PREBUILD-o0wqzqc9",
     "publish_attempted": false,
@@ -1702,7 +1702,8 @@
     "reversible": true,
     "source_removal_after_match": true,
     "current_app_available_bytes": 652451840,
-    "current_app_free_inodes": 240090
+    "current_app_free_inodes": 240090,
+    "manifest_sha256": "bc54f1c7080362f0549658b5573b31d5527783e19b0c3d465af4ce8b6dfcff78"
   },
   "app_adapter_attempt3": {
     "source_and_intent_changed": false,
@@ -1710,9 +1711,29 @@
     "tree": "04bf9325e5c17bb4d7dbc5233b3c09e9d19dc650",
     "pre_status_active": false,
     "pre_tracked_clean": true,
-    "stage": "running",
+    "stage": "PASS",
     "lease_created": false,
     "publish_attempted": false,
-    "original_failures_retained": 2
+    "original_failures_retained": 2,
+    "started_at": "2027-01-02T14:15:57.324492+00:00",
+    "finished_at": "2027-01-02T14:17:08.839082+00:00",
+    "adapter_exit": 0,
+    "frontend_verifier_exit": 0,
+    "package_verifier_exit": 0,
+    "archive_bytes": 5616848,
+    "archive_sha256": "b486a3412259f1a47d819c3ee31dc6a35b670946b00ca19aca817401ac0ef6a5",
+    "manifest_sha256": "29d8943a7fcaeac10b81d0910ff3ecbe64f65fab014191c4696da1ebf8bb76da",
+    "original_files_verified": 53,
+    "root_review_sha256": "4880866588942996c798423f6a2639cbd1fe267aeb995942f7da509ad9e45386",
+    "raw_Settings_page_included": false
+  },
+  "publisher_flag_key_presence_audit": {
+    "scope": "displayed custom keys plus expanded system keys in existing original UI",
+    "custom_key_rows": 88,
+    "four_new_inventory_key_names_present": false,
+    "base_ERP_source_key_name_present": true,
+    "values_or_raw_Settings_saved": false,
+    "interpretation": "Configuration key-name observation only; default-OFF source policy unchanged; not live worker runtime attestation",
+    "config_changed": false
   }
 }
