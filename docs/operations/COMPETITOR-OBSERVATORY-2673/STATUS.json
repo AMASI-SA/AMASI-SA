@@ -2,12 +2,12 @@
   "task_id": "2673",
   "scope": "Competitor observatory phases 1 and 2: separately authorized v5 release and eight-source activation",
   "repository": "AMASI-SA/AMASI-SA",
-  "branch": "codex/competitor-observatory-2673-https-service",
-  "source_sha": "66a1f7993e9bfa8f98018420977fb2879ad24f3d",
-  "source_base_sha": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
+  "branch": "codex/competitor-observatory-2673-destination-je931-clean",
+  "source_sha": "262d592c74bd4a2429bfa6a80e631a795b2b104c",
+  "source_base_sha": "e9316b0aee1935f91fd6f404b24fdfd23a373450",
   "status_branch": "codex/competitor-observatory-2673-ops",
   "status_branch_base_sha": "6b69ea5eaf2af9edce30b305a2a18424ebdaf1c7",
-  "observed_at_utc": "2027-01-02 13:14:48 UTC",
+  "observed_at_utc": "2027-01-02 15:17:30 UTC",
   "activation_checkpoint_update": {
     "configuration_epoch": 2,
     "equivalent_native_binding_active": true,
@@ -47,9 +47,9 @@
     "later_native_read_at_utc": "2026-12-31T16:17:01.399Z",
     "same_raw_native_runs_and_one_attempt_per_source_slot": true
   },
-  "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2694",
-  "draft": false,
-  "state": "INDEPENDENT_WORK_CONTINUES_RELEASE_WINDOW_RETURNED_TO_COORDINATOR",
+  "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2730",
+  "draft": true,
+  "state": "POST_INVENTORY_SOURCE2730_ORIGINAL_QUALIFICATION_RUNNING_NO_SHARED_WINDOW_RESERVED",
   "development_acceptance": {
     "reviewed_source_sha": "42cfebf7b83fbd47bb13cdd8ba64b9ebc3c72fc2",
     "original_delivery_sha": "bc299d8440cfa8abf76c985117eae89cd262942d",
@@ -207,8 +207,8 @@
   },
   "production_changed": true,
   "continuity_ledger": "Issue1006 is at platform comment limit; current task issue2673, Draft2683 and this separate unmerged Ops status branch hold continuation. Ops commits must not be merged into source A2 or after B.",
-  "next_safe_action": "Coordinator may pass released window to next project immediately; observatory works independently and requests a new window only after current-base readiness.",
-  "previous_status_checkpoint_sha": "18eb7c25085a1de7c56b00b90a58262b4096c17a",
+  "next_safe_action": "Complete source2730 qualification and current candidate review without reservation/lease, then coordinate actual next release window under owner instruction.",
+  "previous_status_checkpoint_sha": "81e0547433f683a83296063f442d23b3a9a31bd6",
   "historical_frozen_B_sha": "0954a2e528eeb1d8e8fb09436219162bbad9ca7e",
   "intent_commit_B": "094d15a5acd10cc5f7c46eba69de98cec9ac1f2b",
   "frozen_B_final_checks": {
@@ -347,7 +347,8 @@
   "release_coordination": {
     "window_reserved_by_observatory": false,
     "current_window_handoff": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8307656456",
-    "current_disposition": "OWNED_WINDOW_RETURNED_TO_COORDINATOR_NOT_RESERVED"
+    "current_disposition": "OWNED_WINDOW_RETURNED_TO_COORDINATOR_NOT_RESERVED",
+    "owner_followup_requested_publish_after_inventory": true
   },
   "production_writes_or_activation_by_this_chat": false,
   "runtime_worker_image": {
@@ -1207,26 +1208,13 @@
     "A_adopted": true,
     "B_created": true
   },
-  "branch_head_sha": "094d15a5acd10cc5f7c46eba69de98cec9ac1f2b",
+  "branch_head_sha": "262d592c74bd4a2429bfa6a80e631a795b2b104c",
   "current_source_A_qualification": {
-    "A": "66a1f7993e9bfa8f98018420977fb2879ad24f3d",
-    "base": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
-    "qualified_at_utc": "2026-12-31T11:16:23.557169+00:00",
-    "authorization": 8245062881,
-    "handoff": 8251764797,
-    "ack": 8251861883,
-    "all39_source_workflows_passed": true,
-    "original_native_guard_returncode": 0,
-    "original_native_guard_active": false,
-    "native_App_HEAD": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
-    "native_App_branch": "hotfix/prod-snap-meta-final",
-    "tracked_files_clean": true,
-    "native_guard_observed_at": "2026-12-31T11:10:16.346082+00:00",
-    "reader": "Authorized native operator at receiver request; original stdout/returncode independently reviewed by Root",
-    "native_cycle_status": "idle/complete",
-    "review_reference_jobs_active": 0,
-    "global_job_or_future_quiescence_claim": false,
-    "snapshots_atomic": false
+    "source": "262d592c74bd4a2429bfa6a80e631a795b2b104c",
+    "base": "e9316b0aee1935f91fd6f404b24fdfd23a373450",
+    "state": "PENDING_CURRENT_ORIGINAL_CI",
+    "PR": "https://github.com/AMASI-SA/AMASI-SA/pull/2730",
+    "no_prior_qualification_transferred": true
   },
   "current_frozen_B": {
     "sha": "094d15a5acd10cc5f7c46eba69de98cec9ac1f2b",
@@ -2639,7 +2627,7 @@
     "latest_reader_support": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8291025411",
     "own_text_capture_after_reader_recovery": "Failed after kernel initialization and one window-reselection recovery; no input/native command",
     "read_only_support_followup": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8291128820",
-    "status": "RECURRED_PREVIEW_WORKSPACE_ASLEEP_PORTAL_SIGN_IN; current guard command not executed",
+    "status": "RESOLVED_OWN_CODE_CONNECTION_AND_STATUS_AFTER_INVENTORY",
     "recovery": {
       "official_client": "Bundled chrome browser-client setupBrowserRuntime via Node REPL",
       "direct_Chrome_connection_confirmed": true,
@@ -3405,5 +3393,139 @@
     "technical_gates_not_waived": true,
     "future_release": "After actual readiness, fresh latest-base source/CI/candidate/intent qualification, new window request, supervisor review, native gates/rehearsal, guarded publish/verify3, activation and actual original capture acceptance"
   },
-  "historical_release_coordination_before_window_return": "ObservatoryRoot holds sole current publication role per8251764797 and8251861883. A66a and intent-onlyB094 qualified under8245062881; current nativegates refreshed. Financial2695/2696 remain separate/unmerged; return role explicitly after verified deployment, closed matching guard and sharedworkend."
+  "historical_release_coordination_before_window_return": "ObservatoryRoot holds sole current publication role per8251764797 and8251861883. A66a and intent-onlyB094 qualified under8245062881; current nativegates refreshed. Financial2695/2696 remain separate/unmerged; return role explicitly after verified deployment, closed matching guard and sharedworkend.",
+  "historical_destination_source_2718": {
+    "A": "66a1f7993e9bfa8f98018420977fb2879ad24f3d",
+    "base": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
+    "qualified_at_utc": "2026-12-31T11:16:23.557169+00:00",
+    "authorization": 8245062881,
+    "handoff": 8251764797,
+    "ack": 8251861883,
+    "all39_source_workflows_passed": true,
+    "original_native_guard_returncode": 0,
+    "original_native_guard_active": false,
+    "native_App_HEAD": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
+    "native_App_branch": "hotfix/prod-snap-meta-final",
+    "tracked_files_clean": true,
+    "native_guard_observed_at": "2026-12-31T11:10:16.346082+00:00",
+    "reader": "Authorized native operator at receiver request; original stdout/returncode independently reviewed by Root",
+    "native_cycle_status": "idle/complete",
+    "review_reference_jobs_active": 0,
+    "global_job_or_future_quiescence_claim": false,
+    "snapshots_atomic": false
+  },
+  "current_post_inventory_requalification": {
+    "status": "SOURCE_A_PUSHED_ORIGINAL_CI_PENDING",
+    "source": "262d592c74bd4a2429bfa6a80e631a795b2b104c",
+    "sole_parent_J": "e9316b0aee1935f91fd6f404b24fdfd23a373450",
+    "branch": "codex/competitor-observatory-2673-destination-je931-clean",
+    "PR": "https://github.com/AMASI-SA/AMASI-SA/pull/2730",
+    "files": 10,
+    "nine_reviewed_runtime_test_paths_identical_to2718": true,
+    "incoming_inventory65_Git_objects_and_modes_preserved": true,
+    "all_Git_records_outside10_identical": true,
+    "intent_content_and_history_unchanged": true,
+    "worktree_clean": true,
+    "source_transfer_receipt_SHA256": "a683f0bc903c77d7730e9cf2c4adb1ae30777b88b46323de9e3a930f7e0dbdcc",
+    "preparation_helper_validation_errors_retained": "Initial tracked-only diff omitted new untracked paths; resume also checked unstaged new files against Git index. Replaced validation with exact tracked/untracked union and raw Git byte comparison before first staging/commit. One exec namespace __file__ omission retained; no runtime/guard edits.",
+    "current_secondary_local_Mongo": {
+      "status": "RUNNING",
+      "owned_loopback_port": 27431,
+      "owned_PID": 48984,
+      "no_prior_results_transferred": true
+    },
+    "original_CI": {
+      "head": "262d592c74bd4a2429bfa6a80e631a795b2b104c",
+      "event": "pull_request",
+      "attempt": 1,
+      "workflow_count": 10,
+      "runs": [
+        {
+          "id": 53315932545,
+          "name": "Security Gate",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 53315932618,
+          "name": "Mezan Release Readiness",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 53315932762,
+          "name": "G47 Focused Integration",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 53315932569,
+          "name": "Snapchat Settings Management V2",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 53315932559,
+          "name": "Competitor observatory phases 1 and 2",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 53315932533,
+          "name": "CodeQL",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 53315932510,
+          "name": "Snapchat Direct Active Publication",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 53315932622,
+          "name": "Operational Balance Web",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 53315933124,
+          "name": "Operational Stock Eligibility",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 53315932599,
+          "name": "Qoyod Payment Freshness",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "complete_acceptance": false
+    },
+    "inventory_close_reference": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8309877419",
+    "coordinator_return_ACK": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8309926907",
+    "owner_requested_publish_after_inventory": true,
+    "current_original_native_status": {
+      "at_utc": "2027-01-02T15:12:15.484953+00:00",
+      "active": false,
+      "exit": 0,
+      "own_independent_Code_terminal": true,
+      "App_source_intent_rehearsal_lease_change": false
+    },
+    "source_scope_only_no_silent_union_with": [
+      2715,
+      2724
+    ],
+    "candidate_B_or_adoption": false,
+    "App_lease_merge_publish": false,
+    "worker_identity_policy_schedule_monitor_mutations": false,
+    "next": [
+      "Collect current original CI/logs/ZIP/candidate and independently review exact Git manifests",
+      "Wait actual readiness before coordinator window request; owner authorization after inventory retained",
+      "Fresh origin/role/status/quiet gates and original clean clone rehearsal before guarded publication",
+      "If origin advances, repeat fresh-base qualification without moving old intent/results",
+      "Later followups remain independent until reviewed; actual activation and original scheduled capture required"
+    ]
+  }
 }
