@@ -7,7 +7,7 @@
   "source_base_sha": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
   "status_branch": "codex/competitor-observatory-2673-ops",
   "status_branch_base_sha": "6b69ea5eaf2af9edce30b305a2a18424ebdaf1c7",
-  "observed_at_utc": "2027-01-02 00:21:13 UTC",
+  "observed_at_utc": "2027-01-02T00:40:48.635995+00:00",
   "activation_checkpoint_update": {
     "configuration_epoch": 2,
     "equivalent_native_binding_active": true,
@@ -49,7 +49,7 @@
   },
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2694",
   "draft": false,
-  "state": "epoch4_active_source2718_firstCI_pass_directChrome_recovered_native_gates_read_role_pending_night21quarantined_429_diagnostic",
+  "state": "SOURCE2724_QUALIFIED_CANDIDATE_IMAGE_VERIFIED_PROVIDER429_LONG_WAIT_NOT_ACTIVATED",
   "development_acceptance": {
     "reviewed_source_sha": "42cfebf7b83fbd47bb13cdd8ba64b9ebc3c72fc2",
     "original_delivery_sha": "bc299d8440cfa8abf76c985117eae89cd262942d",
@@ -207,8 +207,8 @@
   },
   "production_changed": true,
   "continuity_ledger": "Issue1006 is at platform comment limit; current task issue2673, Draft2683 and this separate unmerged Ops status branch hold continuation. Ops commits must not be merged into source A2 or after B.",
-  "next_safe_action": "Coordinate current qualified2718/bfaf onJ891e with exact2714 owner closure and explicit role confirmation/ACK. Inspect original native work/scheduler quiet-window gate, preserve sanitized read-only evidence, then recheck guard/origin immediately before allowed A/B steps. Do not infer handoff from inactive guard or createB/rehearse/prepare/merge/publish before current conditions pass. Requalify2715 UI patch after main release settles; private90-day/config cutover still needs actual due_slot=None and all prior work complete.",
-  "previous_status_checkpoint_sha": "8af21b08391593b8af6c095dbb4b39151ca44acc",
+  "next_safe_action": "Supervisor review of qualified2724 and exact worker image/state activation plan",
+  "previous_status_checkpoint_sha": "c38209caca95d02447bde88694e3278c936fe576",
   "historical_frozen_B_sha": "0954a2e528eeb1d8e8fb09436219162bbad9ca7e",
   "intent_commit_B": "094d15a5acd10cc5f7c46eba69de98cec9ac1f2b",
   "frozen_B_final_checks": {
@@ -2918,7 +2918,7 @@
     "source2718_scope_unchanged": true
   },
   "current_rate_limit_followup": {
-    "status": "DRAFT2724_LINUX_CORE_PASS_9_WORKFLOWS_SUCCESS_1_RUNNING",
+    "status": "QUALIFIED_SOURCE_ONLY_IMAGE_VERIFIED_LIVE_PROVIDER429_REVIEW_PENDING",
     "branch": "codex/competitor-observatory-2673-rate-limit-j891e",
     "checkpoint": "1453039d010c4b9246e1eb83e19f36002f93bcbe",
     "base": "891e2c579bbd1742b97c791d422524b0824c9ffa",
@@ -2957,12 +2957,14 @@
     "old_image_redaction_does_not_preserve_past429_status": true,
     "no_retroactive_inference_all21_causes": true,
     "next": [
-      "Collect and independently verify current original Linux CI/logs/artifacts",
-      "Review source and bounded candidate image/state offline",
-      "Supervisor review and actual current-source role/handoff before release",
-      "Fresh qualification after any origin advance",
-      "Private approved cutover only when old/new due_slot=None and all old jobs finished",
-      "Next original scheduled capture; do not import diagnostic results"
+      "Supervisor review of qualified2724 and exact worker image/state activation plan",
+      "Respect observed provider not-before2027-01-02T14:07:01Z; no additional store probes or retry/identity/network changes",
+      "Coordinate old-worker future claims before next original12:00Z slot because old image lacks durable wait; schedule remains unchanged",
+      "Resolve actual2714 close/current source role reference; frozen2718 unchanged and no repeated old verify",
+      "If origin advances, fresh qualification and candidate/image review",
+      "Apply approved identity/retention cutover only at due_slot=None with all old jobs finished; preserve source IDs/history",
+      "Native gates and one guarded deployment after review; verify3/inactive/handoff",
+      "Accept only the next eligible original scheduled capture; no diagnostic catalog import"
     ],
     "native_changes": false,
     "identity_policy_schedule_or_worker_process_changes": false,
@@ -2972,7 +2974,7 @@
     "implemented": [
       "Typed list and document429 refusal without arbitrary provider data or invented DOM proof",
       "Durable private shared SQLite deadline before future worker claims; longest wait not shortened",
-      "Missing directive1hour; minimum60seconds; corrupt or missing serving state fails closed",
+      "Missing directive1hour; minimum60seconds; corrupt state file or missing serving state-path configuration fails closed",
       "SIGTERM interrupts wait; one-shot check reports waiting immediately without claim",
       "No429navigation retry; unsupported long5xx waits not clipped",
       "Sanitized Arabic native run reason with truthful prior-success context"
@@ -3003,8 +3005,9 @@
         "Werror": true,
         "seconds": 3.82
       },
-      "new_actual_HTTPS_Mongo_cases_pending_governed_job": 2,
-      "fake_browser_harness_DNS_set_to_list_correction_retained": true
+      "new_actual_HTTPS_Mongo_cases_pending_governed_job": 0,
+      "fake_browser_harness_DNS_set_to_list_correction_retained": true,
+      "new_actual_HTTPS_Mongo_cases_passed_governed_Linux": 2
     },
     "original_CI": {
       "head": "1453039d010c4b9246e1eb83e19f36002f93bcbe",
@@ -3027,10 +3030,16 @@
           "conclusion": "success"
         },
         {
-          "id": 53220472222,
-          "name": "Operational Balance Web",
-          "status": "in_progress",
-          "conclusion": null
+          "id": 53220472200,
+          "name": "G47 Focused Integration",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 53220472153,
+          "name": "CodeQL",
+          "status": "completed",
+          "conclusion": "success"
         },
         {
           "id": 53220472161,
@@ -3063,25 +3072,20 @@
           "conclusion": "success"
         },
         {
-          "id": 53220472200,
-          "name": "G47 Focused Integration",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
-          "id": 53220472153,
-          "name": "CodeQL",
-          "status": "completed",
-          "conclusion": "success"
-        },
-        {
           "id": 53220472203,
           "name": "Operational Stock Eligibility",
           "status": "completed",
           "conclusion": "success"
+        },
+        {
+          "id": 53220472222,
+          "name": "Operational Balance Web",
+          "status": "completed",
+          "conclusion": "success"
         }
       ],
-      "complete_source_acceptance_claim": false
+      "complete_source_acceptance_claim": true,
+      "source_only": true
     },
     "current_Linux_core": {
       "head": "1453039d010c4b9246e1eb83e19f36002f93bcbe",
@@ -3101,15 +3105,33 @@
       "artifact_digest_size_CRC_verified": true
     },
     "current_original_evidence": {
-      "partial_index_SHA256": "acb0ccafb72618acf01351d687a2a8981f2bff15cf3a33aa23f93228d47efda8",
-      "original_CLI_logs": 16,
-      "original_ZIPs_verified": 11,
-      "full_independent_API_CLI_normalized_SHA256_matches": 16,
-      "comparison_proof_SHA256": "013cdf394fd821198a431a4cba476f36479dada6498c017c6af261b7e0bd7cf2",
-      "independent_JS_and_Python_SHA256_verified_known_and_Unicode_vectors": true,
-      "normalization": "UTF8 decoded, single leading BOM removed and CRLF to LF only",
-      "complete_CLI_originals_retained": true,
-      "no_workflow_rerun_or_manual_cancellation": true
+      "final_index_SHA256": "3f9626a2970e26f32425bc0cb1374e393902a92d83fa28a44c4ce5b2a82de00d",
+      "original_CLI_logs": 20,
+      "original_ZIPs_verified": 16,
+      "full_independent_API_CLI_normalized_SHA256_matches": 20,
+      "comparison_proof_SHA256": "f71cc89895c4adc5c440d0c4e2ebc7e4373b73bde0a1061d8c7bf8b908170137",
+      "normalization": "UTF8, single leading BOM removed, CRLF to LF only",
+      "workflow_success": 10,
+      "job_success": 20,
+      "job_conditional_skip": 6,
+      "check_success": 21,
+      "check_conditional_skip": 6,
+      "XML_records": 19966,
+      "XML_failure_error_skip": 0,
+      "XML_records_not_unique_across_groups": true,
+      "security_other_stdout": {
+        "skipped": 104,
+        "deselected": 1
+      },
+      "production_audit": {
+        "info": 0,
+        "low": 2,
+        "moderate": 0,
+        "high": 0,
+        "critical": 0
+      },
+      "no_rerun_cancel_or_old_result_transfer": true,
+      "base_matches_fresh_origin_at_seal": true
     },
     "candidate": {
       "artifact": 18433168708,
@@ -3138,7 +3160,7 @@
       "local_review_harness_failure_retained": "First helper wrongly equated artifact source_base with immediate A parent; preserved then corrected against original payload/Git graph. No artifact/source change or CI rerun."
     },
     "worker_candidate": {
-      "phase": "PUBLIC_GIT_CONTEXT_STAGED_AND_VERIFIED_NOT_BUILT",
+      "phase": "BUILT_OFFLINE_VERIFIED_NOT_ACTIVATED",
       "source": "1453039d010c4b9246e1eb83e19f36002f93bcbe",
       "Git_source_files": 30,
       "archive_bytes": 89224,
@@ -3152,7 +3174,71 @@
       "COPY_only_no_RUN_install_or_download": true,
       "no_private_configuration_or_credentials_in_context": true,
       "worker_activated": false,
-      "permanent_workers_monitors_config_policy_unchanged": true
+      "permanent_workers_monitors_config_policy_unchanged": true,
+      "worker_activation": false,
+      "real_config_credentials_or_native_requests": false,
+      "permanent_workers_or_monitors_changed": false,
+      "updated_at": "2027-01-02T00:23:50.861334+00:00",
+      "image_id": "sha256:cdade776e379f74c10365032bb56e2b1d1b7512ebe4e7e505fe1696edcb29aad",
+      "base_dependency_browser_layers_preserved": true,
+      "exit": 0,
+      "validation": {
+        "source": "1453039d010c4b9246e1eb83e19f36002f93bcbe",
+        "verified_Git_files": 30,
+        "exact_path_set_bytes_OIDs_execution_modes": true,
+        "user": 10001,
+        "sqlite_version": "3.40.1",
+        "long_wait_shared_and_not_shortened": true,
+        "POSIX_mode_refusal_passed": true,
+        "single_shot_returned_without_native_claim": true,
+        "network": "none",
+        "real_credentials_config_or_native_API": false,
+        "activation": false
+      },
+      "validation_stdout_SHA256": "a6a5fa769a8e21c246547374bacc75af04ae7116f86f44d0abaab4b847a519e8",
+      "validation_stderr_SHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "four_monitors_active_same_PID": true,
+      "monitors": {
+        "amasi-accounting-monitor": "MainPID=3467654\nActiveState=active\n",
+        "amasi-accounting-monitor-reader": "MainPID=3467535\nActiveState=active\n",
+        "amasi-accounting-monitor-native-reader": "MainPID=3800014\nActiveState=active\n",
+        "mezan-csa-agentbot": "MainPID=3483841\nActiveState=active\n"
+      },
+      "image": "sha256:cdade776e379f74c10365032bb56e2b1d1b7512ebe4e7e505fe1696edcb29aad",
+      "two_fresh_container_shared_deadline_verified": true,
+      "two_container_receipt_SHA256": "812d8965829facc1455af2baadc7893d9c05a48f555633085d17184cf346bc12",
+      "synthetic_state_never_used_for_Production": true
+    },
+    "latest_bounded_provider_diagnostic": {
+      "result_ready": true,
+      "running": false,
+      "exit": 0,
+      "OOM": false,
+      "supported": false,
+      "sort_verified": false,
+      "sample_count": 0,
+      "error_code": null,
+      "typed_errors": [
+        {
+          "kind": "list_http_error",
+          "status": 429,
+          "retry_after_seconds": 48372
+        }
+      ],
+      "end_reason": "batch_failed",
+      "malformed_cards": 0,
+      "pending_requests": 0,
+      "provider_limited": true,
+      "announced_wait_seconds": 48372,
+      "local_remaining_seconds_at_capture": 48373,
+      "completed_at": "2027-01-02T00:40:48.635995+00:00",
+      "receipt_SHA256": "0c063d4e1d18010beddcb905eed0320df48f22273830fb5687dcb8e52e66322b",
+      "native_requests": false,
+      "result_submitted": false,
+      "only_one_preview_source": true,
+      "worker_activated": false,
+      "provider_not_before_utc": "2027-01-02T14:07:00.635995+00:00",
+      "provider_not_before_Riyadh": "2027-01-02T17:07:00.635995+03:00"
     }
   },
   "continuation_ledger_1006": {
