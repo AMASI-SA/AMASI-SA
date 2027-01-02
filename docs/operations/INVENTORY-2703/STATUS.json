@@ -5,7 +5,7 @@
   "base": "6c357499c0e99d16861597bceba9cadc4fc84f08",
   "previous_draft_pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2706",
   "review_reference": "https://github.com/AMASI-SA/AMASI-SA/pull/2721",
-  "phase": "Window2721 explicitly received and ACKed; A/e2f B/b6f unchanged; live native Code status inactive/exit0 and clean891e at13:31; fresh platform/work/origin/v5 gates in progress; no merge/publish/corrections/activation",
+  "phase": "Explicit window received/ACKed; native clean-clone B adapter build started13:45Z; PR2721 ready; no source Main/app/lease/merge/publish or correction/activation",
   "production_changed": false,
   "deployment": "Owner approval unchanged; coordinated handoff8307880965 accepted8308006144; fresh release gates and prior2714 closeout reference still required; no production source or balance change",
   "correction": "preview only; no production backfill or provider stock push",
@@ -1445,7 +1445,7 @@
     "report": "DEPLOYMENT-APPROVAL-2721-20270101.md",
     "approval_file_sha256": "cb93e653642926b0406f860fb40ea42f89510367c7f61826402b3558d4eabdad",
     "release_handoff_requested": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8293669781",
-    "release_handoff_accepted": false,
+    "release_handoff_accepted": true,
     "publisher_previous_closeout_proven": false,
     "current_live_app_guard_status": {
       "active": false,
@@ -1459,16 +1459,16 @@
     "merge_or_publish_attempted": false,
     "M": null,
     "correction_or_activation_or_T_approved": false,
-    "latest_release_coordination_checked_at": "2027-01-01T23:41:00Z",
-    "last_coordination_comment": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8293737079",
-    "explicit_handoff_still_absent": true,
+    "latest_release_coordination_checked_at": "2027-01-02T13:33:23Z",
+    "last_coordination_comment": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8308006144",
+    "explicit_handoff_still_absent": false,
     "later_private_Code_access_recovered": true,
     "later_live_app_guard_status_observed": {
       "active": false,
       "exit": 0,
       "representation": "native terminal AX; saved2027-01-02T00:03:15.264Z; not byte-exact stdout/stderr"
     },
-    "latest_Code_status_report": "CHROME-ACCESS-20270102.md",
+    "latest_Code_status_report": "WINDOW-HANDOFF-20270102.md",
     "foreign_Code_tab_taken": false,
     "private_Code_read_only_view_available": true
   },
@@ -1576,6 +1576,36 @@
     "approved_delta": null,
     "execution_authorized": false,
     "report": "WINDOW-HANDOFF-20270102.md",
-    "private_manifest_sha256": "10864c82732c92734ccbace33c6d9f51b025171052fc0c48af6c3f48879777b4"
+    "private_manifest_sha256": "10864c82732c92734ccbace33c6d9f51b025171052fc0c48af6c3f48879777b4",
+    "fresh_origin_observed_at": "2027-01-02T13:41:25Z",
+    "fresh_fetch_exit": 0,
+    "workspace_HEAD_matches_fresh_origin": true,
+    "reference_jobs": {
+      "count": 318,
+      "truncated": false,
+      "statuses": {
+        "succeeded": 283,
+        "needs_review": 35
+      },
+      "running_queued_reference_queued": 0,
+      "scope": "review_reference only"
+    },
+    "scheduler": {
+      "status": "idle",
+      "phase": "complete",
+      "finished_at": "2027-01-02T12:41:35.353000+00:00",
+      "next_due_at": "2027-01-02T14:41:35.353000+00:00"
+    }
+  },
+  "native_adapter_2721_in_progress": {
+    "started_at": "2027-01-02T13:45:01.082513+00:00",
+    "stage": "native clean clone adapter build in progress",
+    "HEAD": "b6f5f03d291e5945dddb14af48368bc269448a41",
+    "tree": "04bf9325e5c17bb4d7dbc5233b3c09e9d19dc650",
+    "current_app_source_changed": false,
+    "lease_created": false,
+    "result_accepted": false,
+    "separate_stdout_stderr_exit": true,
+    "report": "WINDOW-HANDOFF-20270102.md"
   }
 }
