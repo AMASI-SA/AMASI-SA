@@ -1625,7 +1625,7 @@
     "app_fast_forward_exit": 0,
     "app_HEAD_matches_M": true,
     "app_tracked_clean": true,
-    "app_adapter": "attempt1 exit1: prepackaged backend/__pycache__ refused; original logs retained; no lease",
+    "app_adapter": "attempt3 running after bytecode preservation and verified backup relocation; no lease",
     "old_generated_paths_preserved": 4,
     "old_generated_preservation_root": "/app/.release-preserved/INVENTORY2721-PREBUILD-o0wqzqc9",
     "publish_attempted": false,
@@ -1678,12 +1678,30 @@
     "publish_attempted": false
   },
   "preserved_generated_relocation": {
-    "stage": "copy and complete content/mode/link comparison in progress before source removal",
+    "stage": "COMPLETE: full file/link/mode/hash match before removing source copy",
     "source": "/app/.release-preserved/INVENTORY2721-PREBUILD-o0wqzqc9",
     "destination_parent": "/tmp/inventory2721-preserved-generated-*",
     "scope": "only our previously preserved generated paths; no foreign release directories",
     "source_removal_requires_complete_match": true,
     "guard_checked_inactive": true,
-    "next_safe_action": "Read current Terminal3 completion and resulting manifest; do not rerun relocation blindly"
+    "next_safe_action": "Read current app adapter attempt3 result; do not repeat successful relocation",
+    "destination": "/tmp/inventory2721-preserved-generated-wnn24bx1/originals",
+    "verified_records": 76796,
+    "verified_raw_bytes": 417256262,
+    "reversible": true,
+    "source_removal_after_match": true,
+    "current_app_available_bytes": 652451840,
+    "current_app_free_inodes": 240090
+  },
+  "app_adapter_attempt3": {
+    "source_and_intent_changed": false,
+    "HEAD": "e9316b0aee1935f91fd6f404b24fdfd23a373450",
+    "tree": "04bf9325e5c17bb4d7dbc5233b3c09e9d19dc650",
+    "pre_status_active": false,
+    "pre_tracked_clean": true,
+    "stage": "running",
+    "lease_created": false,
+    "publish_attempted": false,
+    "original_failures_retained": 2
   }
 }
