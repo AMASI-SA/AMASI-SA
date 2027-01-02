@@ -136,7 +136,7 @@ function SourceBadge({ order, report }) {
     else if (source.includes("meta") || source.includes("facebook") || source.includes("instagram") || source === "fb" || source === "ig") badge = { label: "ميتا", mark: "∞", className: "border-blue-500 bg-blue-500 text-white" };
     else if (source.includes("google") || source.includes("adwords") || source.includes("gads")) badge = { label: "جوجل", mark: "G", className: "border-blue-200 bg-white text-blue-600" };
     if (!badge) return null;
-    return <CampaignHoverBadge badge={badge} campaign={resolveOrderCampaign(order)} report={report} />;
+    return <CampaignHoverBadge order={order} badge={badge} campaign={resolveOrderCampaign(order)} report={report} />;
 }
 
 function cityName(order) {
