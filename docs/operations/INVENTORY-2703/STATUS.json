@@ -7,7 +7,7 @@
   "review_reference": "https://github.com/AMASI-SA/AMASI-SA/pull/2721",
   "phase": "New published record337ba14 and green UI completion17:46Riyadh observed; original verify one process42921 running since14:51:58Z; do not repeat; lease not yet proven closed, no13 read/activation/balances",
   "production_changed": true,
-  "deployment": "Git source and app checkout updated to approved tree-equivalent M; runtime deployment not attempted; original app adapter then prepare/prepublish/newer success/verify3/inactive pending",
+  "deployment": "One authorized publication submitted after native gates; new green Deployment finished337ba14 observed; original verify PID42921 pending; UI wording acceptance pending; no second publication",
   "correction": "preview only; no production backfill or provider stock push",
   "new_flags_default": "OFF",
   "verification": {
@@ -71,7 +71,7 @@
       },
       "classification": "Historical0e42/455f/924db failure: December2026 fixture assumptions on January2027. Upstream#2704 fixes the fixture clock and was integrated from6c357499; the latest merged-source gate is checked separately. No local financial-policy change."
     },
-    "exact_latest_head": "SourceA=e2f3a4327c7e1b946d2ba62e860f427bb6fd03b0/treecd4143025337f2d030f87d893b5062aedb9a9070 full71+6; B=b6f5f03d291e5945dddb14af48368bc269448a41/tree04bf9325e5c17bb4d7dbc5233b3c09e9d19dc650 full73+6;0fail/0pending; M unknown",
+    "exact_latest_head": "A=e2f3a4327c7e1b946d2ba62e860f427bb6fd03b0 full71+6; B=b6f5f03d291e5945dddb14af48368bc269448a41 full73+6; M_git=e9316b0aee1935f91fd6f404b24fdfd23a373450 treeB; deployed runtime identity awaits original verify",
     "active_commitment_followup": {
       "source": "371f294b68dbf63eff07c932a72982c94a41eb34",
       "tree": "a714eda609071e67a2e5058185cb1d1dee494c19",
@@ -1636,10 +1636,10 @@
     "app_fast_forward_exit": 0,
     "app_HEAD_matches_M": true,
     "app_tracked_clean": true,
-    "app_adapter": "PASS attempt3 + explicit frontend/package verifiers; original53-file packet saved locally; no lease/publication yet",
+    "app_adapter": "PASS attempt3 + explicit frontend/package verifiers;53-file originals packet verified; own prepare/prepublish0 then one publication; verify pending",
     "old_generated_paths_preserved": 4,
     "old_generated_preservation_root": "/app/.release-preserved/INVENTORY2721-PREBUILD-o0wqzqc9",
-    "publish_attempted": false,
+    "publish_attempted": true,
     "deployment_success_proven": false,
     "runtime_M_proven": false,
     "engine_flags_changed": false,
@@ -1649,7 +1649,7 @@
     "coordination_comment": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8308458118"
   },
   "production_git_changed": true,
-  "production_runtime_changed_by_task": false,
+  "production_runtime_changed_by_task": null,
   "production_business_balances_changed": false,
   "app_adapter_failure_20270102": {
     "started_at": "2027-01-02T14:00:10.963848+00:00",
@@ -1748,7 +1748,7 @@
     "original_stdout_stderr_exit_saved": true,
     "prepublish_or_publish_done": true,
     "coordination_comment": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8309056540",
-    "next_action": "Run original prepublish immediately before authorized publish; only this owner may close this exact lease",
+    "next_action": "Wait for sole original verify PID42921; then original post-status and final evidence; do not repeat verify or publication",
     "prepublish_final_exit": 0,
     "verify_process_pid": 42921,
     "verify_started_at": "2027-01-02T14:51:58.404554+00:00"
@@ -1781,6 +1781,8 @@
     "original_verify_pid": 42921,
     "original_verify_started_at": "2027-01-02T14:51:58.404554+00:00",
     "original_verify_invocations": 1,
-    "runtime_acceptance_pending": true
-  }
+    "runtime_acceptance_pending": true,
+    "UI_completion_wording_acceptance": "pending specific2721 acceptance via ERP Root; no Deployment Succeeded literal observed"
+  },
+  "production_runtime_change_status": "Publication submitted and new UI completion observed; exact runtime identity not yet proven by original verifier"
 }
