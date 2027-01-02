@@ -1,0 +1,145 @@
+{
+  "schema": 1,
+  "review": "CURRENT-OTHER-STREAM-BOUNDARIES",
+  "evidence_time_UTC": {
+    "current_time": "2027-01-02 00:41:41 UTC"
+  },
+  "scope": "Private read-only Git/GitHub data and static source-body compatibility review; no integration or release acceptance",
+  "files": [
+    {
+      "path": "CACHED-SOURCE-READBACKS.json",
+      "bytes": 9365,
+      "sha256": "8dd9b9e9414bec3c83757a69e58823ea5f7a226ef6cc62178ee917e603e338ce"
+    },
+    {
+      "path": "CURRENT-OTHER-STREAM-BOUNDARIES.sanitized.json",
+      "bytes": 26260,
+      "sha256": "718b00defef7a52cece47e0bc8bf9bc3adcda2f3e5a668c838656b0ac8c348b9"
+    },
+    {
+      "path": "CampaignHoverBadge.jsx.txt",
+      "bytes": 16028,
+      "sha256": "0f01c12602e01790d1b79f3aaeeaa4bae757b8663c1c764ce33423069aeaca72"
+    },
+    {
+      "path": "FINAL-REMOTE-HEADS.sanitized.json",
+      "bytes": 2432,
+      "sha256": "17a1aee41491251ef896cdb860bb5d4ced9bb2e1ffa79b8a8ad24c60411549c5"
+    },
+    {
+      "path": "REMOTE-READ-SNAPSHOT.sanitized.json",
+      "bytes": 39260,
+      "sha256": "0bd7bccb91fbb73b8a6166dd852aa383473e3d86d2f407e748fe61f5c377d5a1"
+    },
+    {
+      "path": "REPORT.ar.md",
+      "bytes": 7878,
+      "sha256": "e6f5f617aa25899d20a4e176644804cf7b8e497a4d8adb328e5e390bfe6f0f6c"
+    },
+    {
+      "path": "UI-SHARED-READBACK.sanitized.json",
+      "bytes": 1425,
+      "sha256": "4d5c54d74f144eeebed045dd608735cc66906ee5175d324f20255ee51ba01f53"
+    },
+    {
+      "path": "base_hover.py.txt",
+      "bytes": 27057,
+      "sha256": "65a4fefe59fb54324155d21d5bccb28151ca796d0a9cf4dd9b3735eca0025623"
+    },
+    {
+      "path": "base_hover_profit.py.txt",
+      "bytes": 18810,
+      "sha256": "fa72613ba6a4934750cf3f27aad6a31c9082e0f9f68d0a021efbb8d85d2afcb9"
+    },
+    {
+      "path": "base_hover_scope.py.txt",
+      "bytes": 2864,
+      "sha256": "62c4dedb54607ee3b00032eba166f2a5be00f269e32f7bd111feb46e66e4b22d"
+    },
+    {
+      "path": "campaign_hover.py.txt",
+      "bytes": 28229,
+      "sha256": "969c43e1a70cda311e5310b39cba452da939c5bd26aa1c77cdb70c4a8e8c21e8"
+    },
+    {
+      "path": "campaign_hover_ads.py.txt",
+      "bytes": 7165,
+      "sha256": "6b299a152bfefb30da7f26a45afb9b98195ab69790cda503ae2db9b748aa62f8"
+    },
+    {
+      "path": "campaign_hover_native_sources.py.txt",
+      "bytes": 9683,
+      "sha256": "24fa4035c434c8e28d376e6e05d4a5d194f7e80277f83b533a7864212bbd3be8"
+    },
+    {
+      "path": "inventory_atomic.py.txt",
+      "bytes": 66220,
+      "sha256": "f9df14e5980132758e827c850c75caa95cf67fc398b0f424d935d85643fff52d"
+    },
+    {
+      "path": "inventory_bundle_cost.py.txt",
+      "bytes": 19563,
+      "sha256": "2c896aba6f0400851e48a6ad522d2aeb6b5fcb01df533c0b5e1716363d1f378f"
+    },
+    {
+      "path": "inventory_components.py.txt",
+      "bytes": 16243,
+      "sha256": "d0ccfd4fd0b04ad90f80406b8738c5e0c4d5732324f5f8d3480865de2a74aee7"
+    },
+    {
+      "path": "inventory_consumption.py.txt",
+      "bytes": 58205,
+      "sha256": "e1674a739b1d530d249779a052ca5d4f38e8ccbe94608a98c04f2ca194a185c5"
+    },
+    {
+      "path": "inventory_cost_authority.py.txt",
+      "bytes": 67057,
+      "sha256": "03ba56baa5d8712f57fe8eed4be09eaaee184b1281e55a691cf3583841a3cf37"
+    },
+    {
+      "path": "inventory_fulfillment.py.txt",
+      "bytes": 179044,
+      "sha256": "97ab21c9bb267f810382c6faaa1182275096ab2beb10f32ecade3401577cf4ae"
+    },
+    {
+      "path": "inventory_intake.py.txt",
+      "bytes": 17121,
+      "sha256": "26a7a5b1efa066388a053353a6ba94ff14a85c235876140a56e6da43d3398701"
+    },
+    {
+      "path": "inventory_option_tests.py.txt",
+      "bytes": 13235,
+      "sha256": "0b33d57d75f9533a4c03678e3ab74c75aa85e7ca674b38f147897a00c83f637c"
+    },
+    {
+      "path": "inventory_reconcile.py.txt",
+      "bytes": 24134,
+      "sha256": "ec60b259166c284e403208602053802b24ea140670cc87ffa281ddde5c1c3a8b"
+    },
+    {
+      "path": "inventory_reservations.py.txt",
+      "bytes": 36020,
+      "sha256": "fd0ea068fdcd8dde58d25885b755edec8d4d727d440d9794539c1a1752c12128"
+    },
+    {
+      "path": "unified_bundle_cost.py.txt",
+      "bytes": 19563,
+      "sha256": "2c896aba6f0400851e48a6ad522d2aeb6b5fcb01df533c0b5e1716363d1f378f"
+    },
+    {
+      "path": "unified_cost_authority.py.txt",
+      "bytes": 67057,
+      "sha256": "03ba56baa5d8712f57fe8eed4be09eaaee184b1281e55a691cf3583841a3cf37"
+    },
+    {
+      "path": "unified_profit.py.txt",
+      "bytes": 39280,
+      "sha256": "6f90aac47104d83001c268a4e7d5f1338471ba876a1a0088db9e47beab7910ef"
+    },
+    {
+      "path": "unified_sources.py.txt",
+      "bytes": 26390,
+      "sha256": "ca77a5ef6328e1c648094294acd682edca6e7b603986227ae02e8757c2736cb6"
+    }
+  ]
+}
