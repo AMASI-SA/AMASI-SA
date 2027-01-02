@@ -542,6 +542,7 @@ def _invoice_group_key(scan: dict[str, Any]) -> tuple[Any, ...]:
         bool(scan.get("product_charge_eligible", True)),
         int(scan.get("reference_product_unit_price_halalas") or 0),
         int(scan.get("reference_product_option_cost_halalas") or 0),
+        tuple(_text(c.get("id")) for c in scan.get("product_choice_targets") or []),
         services,
     )
 
@@ -712,7 +713,7 @@ def build_supplier_receiving_invoice(
         )
         reference_product_is_mezan = bool(
             reference_product_price_complete
-            and reference_product_price_source in MEZAN_V2_COST_SOURCES
+            and (reference_product_price_source in MEZAN_V2_COST_SOURCES or (reference_product_price_source == "mezan_v2_choice" and first.get("product_choice_targets")))
         )
         # Supplier invoices are a Mezan cost-authority boundary. Historical
         # scans that still carry a Salla fallback are treated as missing, not
@@ -751,7 +752,10 @@ def build_supplier_receiving_invoice(
                     "line_number": line_number,
                 },
             )
-        if requested_product_halalas < reference_option_halalas:
+        choice_change = {}
+        if product_charge_eligible and requested_product_halalas != reference_product_halalas:
+            choice_change = _choice_price_change(first, requested_product_halalas, reference_product_halalas)
+        if not choice_change and requested_product_halalas < reference_option_halalas:
             raise HTTPException(
                 status_code=422,
                 detail={
@@ -775,6 +779,7 @@ def build_supplier_receiving_invoice(
         if requested_product_halalas != reference_product_halalas:
             price_changes.append({
                 "change_type": "product_price",
+                **choice_change,
                 "line_number": line_number,
                 "product_id": _text(first.get("product_id")) or None,
                 "product_name": _text(first.get("product_name")) or "منتج",
@@ -787,7 +792,7 @@ def build_supplier_receiving_invoice(
                     0, reference_product_halalas - reference_option_halalas
                 ),
                 "after_base_halalas": max(
-                    0, requested_product_halalas - reference_option_halalas
+                    0, (reference_product_halalas if choice_change else requested_product_halalas) - reference_option_halalas
                 ),
             })
 
@@ -1696,7 +1701,9 @@ async def _supplier_product_reference_price(
     base_halalas = int(result.get("reference_product_unit_price_halalas") or 0)
     option_halalas = 0
     tokens = _supplier_piece_option_tokens(piece)
-    if result.get("reference_product_price_complete") and tokens:
+    from customer_choice_price import is_product_choice
+    choices = []
+    if tokens:
         bindings = await db[BINDINGS].find(
             {
                 "user_id": user_id,
@@ -1713,12 +1720,23 @@ async def _supplier_product_reference_price(
             if direct_halalas is None:
                 raise HTTPException(409, detail={"code": "supplier_receiving_option_cost_missing"})
             quantity = _positive_quantity(binding.get("quantity"))
+            if is_product_choice(binding):
+                choices.append({"id": binding.get("id"), "option_id": binding.get("option_id"),
+                                "value_id": binding.get("value_id"), "quantity": str(quantity),
+                                "currency": binding.get("cost_currency") or "SAR",
+                                "amount": binding.get("direct_amount"), "halalas": direct_halalas})
             option_halalas += int(
                 (Decimal(direct_halalas) * quantity).quantize(
                     Decimal("1"),
                     rounding=ROUND_HALF_UP,
                 )
             )
+    result["product_choice_targets"] = sorted(choices, key=lambda c: str(c["id"]))
+    if not result.get("reference_product_price_complete"):
+        if any(c["halalas"] > 0 for c in choices):
+            result.update(reference_product_price_complete=True, reference_product_price_source="mezan_v2_choice")
+        else:
+            option_halalas = 0
     result.update({
         "reference_product_base_unit_price_halalas": base_halalas,
         "reference_product_option_cost_halalas": option_halalas,
@@ -2103,6 +2121,20 @@ async def _post_supplier_invoice_ledger(
     }
 
 
+def _choice_price_change(scan, requested, reference):
+    choices = scan.get("product_choice_targets") or []
+    if not choices:
+        return {}
+    choice = choices[0]
+    if (len(choices) != 1 or not choice.get("id") or choice["currency"] != "SAR"
+            or Decimal(choice["quantity"]) != 1):
+        raise HTTPException(409, detail={"code": "supplier_receiving_ambiguous_choice_cost"})
+    updated = choice["halalas"] + requested - reference
+    if updated < 0:
+        raise HTTPException(422, detail={"code": "supplier_receiving_negative_choice_cost"})
+    return {"choice_target": choice, "after_choice_halalas": updated}
+
+
 async def apply_supplier_invoice_price_changes(
     db: Any,
     *,
@@ -2138,6 +2170,9 @@ async def apply_supplier_invoice_price_changes(
                 _text(change.get("product_id")),
                 _text(change.get("variant_id")),
             )
+            if change.get("choice_target"):
+                product_key = (product_key[0], "choice:" + str(change["choice_target"]["id"]))
+                target = int(change["after_choice_halalas"])
             previous = product_targets.get(product_key)
             if previous is not None and previous != target:
                 raise HTTPException(
@@ -2160,7 +2195,8 @@ async def apply_supplier_invoice_price_changes(
         if change_type == "product_price":
             product_id = _text(change.get("product_id"))
             variant_id = _text(change.get("variant_id"))
-            cache_key = (product_id, variant_id)
+            choice = change.get("choice_target")
+            cache_key = (product_id, "choice:" + str(choice["id"]) if choice else variant_id)
             applied = product_cache.get(cache_key)
             if applied is None:
                 product = await db[PRODUCTS].find_one(
@@ -2186,41 +2222,52 @@ async def apply_supplier_invoice_price_changes(
                 salla_product_id = _text(product.get("salla_product_id")) or _text(
                     product.get("mezan_product_id") or product.get("id")
                 )
-                profile = await db[COST_PROFILES].find_one(
-                    {"user_id": user_id, "salla_product_id": salla_product_id},
-                    {"_id": 0},
-                    session=mongo_session,
-                ) or {}
-                target_amount = int(
-                    change.get("after_base_halalas")
-                    if change.get("after_base_halalas") is not None
-                    else change.get("after_halalas") or 0
-                ) / 100
-                patch: dict[str, Any] = {
-                    "user_id": user_id,
-                    "salla_product_id": salla_product_id,
-                    "updated_at": changed_at,
-                    "updated_by": _text(actor.get("id")),
-                    "last_supplier_invoice_id": invoice_id,
-                }
-                if variant_id:
-                    variant_costs = dict(profile.get("variant_costs") or {})
-                    variant_costs[variant_id] = target_amount
-                    patch["variant_costs"] = variant_costs
+                if choice:
+                    selector = {"user_id": user_id, "salla_product_id": salla_product_id,
+                                "id": choice["id"], "mode": "direct", "option_id": choice["option_id"],
+                                "value_id": choice["value_id"], "direct_amount": choice["amount"]}
+                    updated = await db[BINDINGS].update_one(
+                        selector, {"$set": {"direct_amount": change["after_choice_halalas"] / 100,
+                                             "updated_at": changed_at, "updated_by": _text(actor.get("id")),
+                                             "last_supplier_invoice_id": invoice_id}}, session=mongo_session)
+                    if updated.matched_count != 1:
+                        raise HTTPException(409, detail={"code": "supplier_receiving_choice_changed"})
                 else:
-                    patch["base_cost"] = target_amount
-                await db[COST_PROFILES].update_one(
-                    {"user_id": user_id, "salla_product_id": salla_product_id},
-                    {
-                        "$set": patch,
-                        "$setOnInsert": {
-                            "id": uuid.uuid4().hex,
-                            "created_at": changed_at,
+                    profile = await db[COST_PROFILES].find_one(
+                        {"user_id": user_id, "salla_product_id": salla_product_id},
+                        {"_id": 0},
+                        session=mongo_session,
+                    ) or {}
+                    target_amount = int(
+                        change.get("after_base_halalas")
+                        if change.get("after_base_halalas") is not None
+                        else change.get("after_halalas") or 0
+                    ) / 100
+                    patch: dict[str, Any] = {
+                        "user_id": user_id,
+                        "salla_product_id": salla_product_id,
+                        "updated_at": changed_at,
+                        "updated_by": _text(actor.get("id")),
+                        "last_supplier_invoice_id": invoice_id,
+                    }
+                    if variant_id:
+                        variant_costs = dict(profile.get("variant_costs") or {})
+                        variant_costs[variant_id] = target_amount
+                        patch["variant_costs"] = variant_costs
+                    else:
+                        patch["base_cost"] = target_amount
+                    await db[COST_PROFILES].update_one(
+                        {"user_id": user_id, "salla_product_id": salla_product_id},
+                        {
+                            "$set": patch,
+                            "$setOnInsert": {
+                                "id": uuid.uuid4().hex,
+                                "created_at": changed_at,
+                            },
                         },
-                    },
-                    upsert=True,
-                    session=mongo_session,
-                )
+                        upsert=True,
+                        session=mongo_session,
+                    )
                 impacted_piece_count = await db[PIECES].count_documents(
                     {
                         "user_id": user_id,
@@ -2233,7 +2280,7 @@ async def apply_supplier_invoice_price_changes(
                     "salla_product_id": salla_product_id,
                     "impacted_product_count": 1,
                     "impacted_piece_count": int(impacted_piece_count or 0),
-                    "applied_to": "variant_cost" if variant_id else "base_cost",
+                    "applied_to": "choice_cost" if choice else "variant_cost" if variant_id else "base_cost",
                 }
                 product_cache[cache_key] = applied
             change.update(applied)

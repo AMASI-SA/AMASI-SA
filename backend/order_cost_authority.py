@@ -337,6 +337,8 @@ def calculate_catalog_line_cost(
     quantity = decimal(row.get("quantity", 1))
     valid_quantity = quantity is not None and quantity > 0
     quantity = quantity if valid_quantity else Decimal(0)
+    from customer_choice_price import is_product_choice
+    priced_choice = False
     status = classify_base_unit_cost(row, profile, product)
     evidence = profile if status["source"].startswith("mezan_") else product
     base = _sar(status["unit_cost"], evidence)
@@ -413,9 +415,18 @@ def calculate_catalog_line_cost(
                 continue
             amount = unit * multiplier
             cell["unit_cost"] = _amount(amount)
+            if kind == "option" and amount > 0 and is_product_choice(binding):
+                priced_choice = True
             totals[kind] += amount
             applied[kind].append({"binding_id": binding_id, "resource_id": binding.get("resource_id"),
                 "quantity": str(multiplier), "unit_cost_sar": str(unit), "resolved_amount": str(amount)})
+    if priced_choice and (status["source"] == "missing" or status["uses_salla_fallback"]):
+        # The selected garment is already in option_total. Keep all unrelated gaps.
+        base = Decimal(0)
+        status.update(source="mezan_v2_choice", mezan_cost_complete=True, uses_salla_fallback=False)
+        details[0].update(status="costed", unit_cost=0.0)
+        missing = [reason for reason in missing if reason != "base_cost_or_fx_missing"]
+        complete = valid_quantity and not missing
     base_total = (base or Decimal(0)) * quantity
     product_total, option_total = totals["product"] * quantity, totals["option"] * quantity
     result = {
