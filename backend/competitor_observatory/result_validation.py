@@ -13,6 +13,7 @@ import re
 from urllib.parse import parse_qsl, urlsplit
 
 from .comparison import validate_products
+from .provider_limits import navigation_refusal
 from .http_contract import (COLLECTION_MAX_BYTES as MAX_RESPONSE_BYTES, MAX_PAGES, MAX_PRODUCTS,
                             PREVIEW_MAX_BYTES as PREVIEW_RESPONSE_BYTES)
 from .safety import canonicalize_url, permitted_resource, profile_for_url
@@ -297,6 +298,10 @@ def _validate(kind, result, source, config):
     if len(encoded) > (PREVIEW_RESPONSE_BYTES if preview else MAX_RESPONSE_BYTES):
         _fail("remote_result_too_large")
     evidence = result.get("evidence")
+    refusal = navigation_refusal(evidence.get("provider_refusal")) if isinstance(evidence, dict) else None
+    if kind == "collection" and refusal is not None:
+        _destination(source, result, config, kind)
+        _fail("remote_provider_rate_limited")
     facts = evidence.get("observation_facts") if isinstance(evidence, dict) else None
     if not isinstance(facts, dict) or type(facts.get("version")) is not int or facts["version"] != 1:
         _fail("remote_evidence_missing")

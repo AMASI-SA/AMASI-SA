@@ -22,3 +22,32 @@ def retry_after_seconds(value, *, now=None):
         return max(0, math.ceil((deadline - current).total_seconds()))
     except (ValueError, TypeError, OverflowError):
         return None
+
+
+def navigation_refusal(value):
+    if (not isinstance(value, dict) or value.get("kind") != "navigation_http_error"
+            or type(value.get("status")) is not int or value["status"] != 429):
+        return None
+    clean = {"kind": "navigation_http_error", "status": 429}
+    delay = value.get("retry_after_seconds")
+    if type(delay) is int and 0 <= delay < 10 ** 128:
+        clean["retry_after_seconds"] = delay
+    return clean
+
+
+def observed_rate_limit(result):
+    """Return only a refusal flag and the longest typed wait from this capture."""
+    evidence = result.get("evidence") if isinstance(result, dict) else None
+    facts = evidence.get("observation_facts") if isinstance(evidence, dict) else None
+    errors = facts.get("errors") if isinstance(facts, dict) else None
+    refusal = navigation_refusal(evidence.get("provider_refusal")) if isinstance(evidence, dict) else None
+    limited = refusal is not None
+    waits = [refusal["retry_after_seconds"]] if refusal and "retry_after_seconds" in refusal else []
+    for error in errors[:20] if isinstance(errors, list) else []:
+        if (isinstance(error, dict) and error.get("kind") == "list_http_error"
+                and type(error.get("status")) is int and error["status"] == 429):
+            limited = True
+            delay = error.get("retry_after_seconds")
+            if type(delay) is int and 0 <= delay < 10 ** 128:
+                waits.append(delay)
+    return limited, max(waits) if waits else None

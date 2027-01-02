@@ -4,12 +4,14 @@ from copy import deepcopy
 from datetime import datetime, timezone
 import hashlib
 import json
+import sys
+from types import ModuleType, SimpleNamespace
 
 import pytest
 
 from competitor_observatory.collector import NetworkEvidence
 from competitor_observatory.https_worker import _transport_result
-from competitor_observatory.provider_limits import retry_after_seconds
+from competitor_observatory.provider_limits import observed_rate_limit, retry_after_seconds
 from competitor_observatory.result_validation import RemoteEvidenceError, validate_remote_result
 
 
@@ -51,6 +53,20 @@ def test_429_survives_transport_redaction_without_headers_or_arbitrary_text():
     assert rejection(transferred) == "remote_provider_rate_limited"
     assert transferred["evidence"]["observation_facts"]["errors"][0]["retry_after_seconds"] == 9999
     assert "private-marker" not in json.dumps(transferred)
+
+
+def test_navigation_refusal_is_rejected_as_rate_limited_without_inventing_dom_facts():
+    result = {"url": SOURCE["url"], "products": [], "evidence": {"provider_refusal": {
+        "kind": "navigation_http_error", "status": 429, "retry_after_seconds": 3600,
+        "headers": {"authorization": "private-marker"}}}}
+    transferred = _transport_result(result)
+    assert "observation_facts" not in transferred["evidence"]
+    assert rejection(transferred) == "remote_provider_rate_limited"
+    assert "private-marker" not in json.dumps(transferred)
+    limited, delay = observed_rate_limit(transferred)
+    assert limited and delay == 3600
+    transferred["url"] = "https://shop.example/category/other"
+    assert rejection(transferred) != "remote_provider_rate_limited"
 
 
 @pytest.mark.parametrize("change", ["other_scope", "other_source", "wrong_destination", "bool_status", "pending"])
@@ -112,3 +128,49 @@ def test_transport_keeps_unknown_error_payloads_private(error):
     result = limited_capture()
     result["evidence"]["observation_facts"]["errors"] = [error]
     assert _transport_result(result)["evidence"]["observation_facts"]["errors"] == [{"kind": "list_failure"}]
+
+
+@pytest.mark.asyncio
+async def test_document_429_stops_browser_without_loading_or_inventing_product_proof(monkeypatch):
+    from competitor_observatory import collector
+    calls = []
+    class Page:
+        url = SOURCE["url"]
+        def on(self, *args):
+            pass
+        async def goto(self, *args, **kwargs):
+            calls.append("navigate")
+            return LimitedResponse()
+        def locator(self, *args):
+            raise AssertionError("429 must not start DOM collection")
+    class Context:
+        async def route_web_socket(self, *args):
+            pass
+        async def route(self, *args):
+            pass
+        async def new_page(self):
+            return Page()
+    class Browser:
+        async def new_context(self, **kwargs):
+            return Context()
+        async def close(self):
+            calls.append("close")
+    async def launch(**kwargs):
+        return Browser()
+    class Runtime:
+        async def __aenter__(self):
+            return SimpleNamespace(chromium=SimpleNamespace(launch=launch))
+        async def __aexit__(self, *args):
+            pass
+    module = ModuleType("playwright.async_api")
+    module.async_playwright = Runtime
+    monkeypatch.setitem(sys.modules, "playwright.async_api", module)
+    async def resolve(hosts):
+        return {host: ["93.184.216.34"] for host in hosts}
+    monkeypatch.setattr(collector, "resolve_public_hosts", resolve)
+    result = await collector.preview_source(SOURCE["url"], CONFIG)
+    assert calls == ["navigate", "close"]
+    assert not result["supported"] and not result["sort_verified"] and result["sample"] == []
+    assert "observation_facts" not in result["evidence"]
+    assert result["evidence"]["provider_refusal"] == {
+        "kind": "navigation_http_error", "status": 429, "retry_after_seconds": 3600}

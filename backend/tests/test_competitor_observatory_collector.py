@@ -639,7 +639,7 @@ def test_merchant_root_resolves_only_operator_configured_public_default(monkeypa
     assert result["supported"] and called == ["https://shop.example/all"]
 
 
-def test_navigation_retries_are_bounded_and_respect_capped_retry_after():
+def test_navigation_declines_retry_instead_of_shortening_long_retry_after():
     class Response:
         status = 503
         async def all_headers(self):
@@ -654,7 +654,7 @@ def test_navigation_retries_are_bounded_and_respect_capped_retry_after():
             self.delays.append(ms)
     page = Page()
     response, attempts = asyncio.run(navigate_public_page(page, "https://shop.example/all"))
-    assert response.status == 503 and attempts == page.calls == 2 and page.delays == [10000]
+    assert response.status == 503 and attempts == page.calls == 1 and page.delays == []
 
 
 def test_unrelated_product_carousel_cannot_supply_list_terminal_evidence():

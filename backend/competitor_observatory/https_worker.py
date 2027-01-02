@@ -1,4 +1,4 @@
-"""Typed HTTPS transport for the explicitly launched, database-free worker.
+"""Typed HTTPS transport for the explicitly launched, application-database-free worker.
 
 Only an enrolled observatory credential is used. It is never passed to a browser
 child, put in a URL, or included in error text. No work starts on import.
@@ -23,6 +23,7 @@ from .config_store import _canonical_configuration, _runtime_configuration, _web
 from .http_contract import (API_PREFIX as _API, CLAIM_FIELDS, COLLECTION_ERRORS as _COLLECTION_ERRORS,
                             PREVIEW_ERRORS as _PREVIEW_ERRORS)
 from .safety import canonicalize_url, profile_for_url
+from .provider_limits import navigation_refusal, observed_rate_limit
 from .worker_identity import WorkerCredential
 
 _DIGEST = re.compile(r"[a-f0-9]{64}")
@@ -223,11 +224,14 @@ def _transport_result(result):
         clean["evidence"] = {"observation_facts": facts}
     else:
         clean["evidence"] = {}
+    refusal = navigation_refusal(evidence.get("provider_refusal")) if isinstance(evidence, dict) else None
+    if refusal is not None:
+        clean["evidence"]["provider_refusal"] = refusal
     return clean
 
 
 class HTTPSWorkerClient:
-    def __init__(self, api_origin, credential, approval, config, *, transport=None, tls_context=None, clock=None):
+    def __init__(self, api_origin, credential, approval, config, *, transport=None, tls_context=None, clock=None, cooldown=None):
         origin = _origin(api_origin)
         if not isinstance(approval, WorkerApproval) or approval.api_origin != origin:
             raise WorkerTransportError("worker_approval_origin_mismatch")
@@ -238,6 +242,7 @@ class HTTPSWorkerClient:
                 or not tls_context.check_hostname or tls_context.verify_mode != ssl.CERT_REQUIRED):
             raise WorkerTransportError("worker_tls_verification_required")
         self.approval, self.config, self.origin = approval, canonical, origin
+        self.cooldown = cooldown
         self.clock = clock or (lambda: datetime.now(timezone.utc))
         async def dedicated_authority_only(request):
             # HTTPX otherwise retains Set-Cookie from an edge/app response.
@@ -466,6 +471,8 @@ class HTTPSWorkerClient:
             return await self.submit(task, result=result, error_code=error_code)
 
     async def run_once(self, kind, request_key=None):
+        if self.cooldown is not None and self.cooldown.remaining():
+            return None
         await self.capabilities()
         task = await self.claim(kind, request_key or uuid4().hex)
         if task is None:
@@ -490,6 +497,10 @@ class HTTPSWorkerClient:
                     code = "preview_worker_unavailable" if kind == "preview" else (
                         "collection_timeout" if isinstance(exc, TimeoutError) else "collection_failed")
                 return await self._submit_with_reconciliation(task, heartbeat, error_code=code)
+            if self.cooldown is not None:
+                limited, delay = observed_rate_limit(result)
+                if limited:
+                    self.cooldown.defer(delay)
             try:
                 return await self._submit_with_reconciliation(task, heartbeat, result=result)
             except WorkerTransportError as exc:
