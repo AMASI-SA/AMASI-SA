@@ -92,17 +92,23 @@
     "independent review of actual accepted new Source qualification inputs"
   ],
   "coordination": {
-    "current_native_receiver": "inventory2721",
+    "current_native_receiver": null,
     "assignment": 8307880965,
     "receiver_ACK": 8308006144,
     "latest_inventory_report": 8309516476,
-    "Root_role_return_received": false,
+    "Root_role_return_received": true,
     "financial_window_or_lease_reserved": false,
     "Root_original_App_guard_state": "NOT_OBSERVED",
     "historical_2714_closure_lookup": 8308431460,
     "no_new_verified_historical_closure_found": true,
     "no_repeated_old_verify": true,
-    "current_native_state_from_peer": "inventory original verify running; no handoff"
+    "current_native_state_from_peer": "inventory original verify running; no handoff",
+    "Root_ACK": 8309926907,
+    "inventory_return_report": 8309877419,
+    "original_publisher_verify3_and_inactive_reported": true,
+    "inventory_platform_word_acceptance": "PENDING_OWNER_ROOT_ERP",
+    "financial_release_role_assigned": false,
+    "record": "COORDINATOR-RETURN-AFTER-2721.json"
   },
   "native_App_or_guard_or_prepare_or_publish": false,
   "owner_publish_approval_for_this_version": false,
@@ -164,5 +170,11 @@
   "Source_qualification_archives": {
     "CI_commit": "07b428069e5c03f6604f7b7a3be940a299a23b93",
     "artifact_commit": "c74b49bda0e7e529a643d363523f522c4b489ac3"
+  },
+  "native_direct_access": {
+    "at": "2027-01-02 15:15:55 UTC",
+    "terminal_unattached": true,
+    "pending_connection_question_repeated": false,
+    "Chrome_used": false
   }
 }
