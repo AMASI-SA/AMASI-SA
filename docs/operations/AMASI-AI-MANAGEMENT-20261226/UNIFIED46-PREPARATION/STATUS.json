@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-02 00:23:43 UTC",
+  "at": "2027-01-02 00:32:06 UTC",
   "state": "UNIFIED_SOURCE_A_PUSHED_DRAFT2725_FIRST_ORIGINAL_SOURCE_CI_PENDING",
   "base_J": "891e2c579bbd1742b97c791d422524b0824c9ffa",
   "branch": "codex/amasi-unified-finance-20270102-m891e",
@@ -10,33 +10,6 @@
   "reviewed_Full_source": "40667e2800c52d010418e4563a325a6384de312c",
   "reviewed_CPU_source": "ac8e336641e598210a5960b531d923c3940bb276",
   "shared_files_owner": "Root",
-  "baseline": {
-    "at": "2027-01-02T00:06:49.166299+00:00",
-    "command": [
-      "python",
-      "-B",
-      "scripts/amasi_ai_scope_profile.py",
-      "check-profit-campaign-paths",
-      "--paths-nul",
-      "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_20270102\\root\\BASELINE-SOURCE46\\complete46.nul"
-    ],
-    "exit_code": 1,
-    "expected_rejection": true,
-    "metadata_head": "codex/amasi-unified-finance-20270102-m891e",
-    "paths": 46,
-    "Source_profile_body": "Unmodified reviewed Full44 source body before unified metadata proposal",
-    "production_changed": false
-  },
-  "AMI_merge": {
-    "at": "2027-01-02T00:07:47.685718+00:00",
-    "changed_lines_added": 2,
-    "removed": 0,
-    "push_triggers_and_rest_exact_Full_A": true,
-    "workflow_sha256": "dbca7952a592d1a12784b8e389d3b273d4075d14418132be233f5b0732e20a49",
-    "source_scope_and_tests_pending": true
-  },
-  "new_A": null,
-  "new_B": null,
   "new_local_tests": {
     "passed": 484,
     "failures": 0,
@@ -45,13 +18,11 @@
     "local_only": true,
     "receipt": "LOCAL-FOCUSED-RESULT.json"
   },
-  "new_original_CI": null,
   "old_CI_transferred": false,
   "old_qualified_versions_preserved": true,
   "native_App_or_lease_or_publish": false,
   "financial_ad_or_worker_write": false,
-  "next": "Collect first original Source64f6 CI and exact artifacts. No old XML/candidate/result transfer, no new B until fresh Source qualification/Readiness/candidate readback and origin recheck.",
-  "staged_tree": "3df945454fddd81da7d33132c712ea888a453cb2",
+  "next": "Collect all new Source CI and original candidate/AMASI evidence, reconcile independent reviews, recheck fresh origin and clean source, then create intent-only B47 if all Source gates pass. No App/lease/publication or live writes.",
   "actual_source46_exit": 0,
   "expected_baseline_refusal_exit": 1,
   "Full41_and_CPU2_exact": true,
@@ -63,5 +34,86 @@
   "PR_url": "https://github.com/AMASI-SA/AMASI-SA/pull/2725",
   "worktree_clean": true,
   "pushed": true,
-  "staged_peer_sha256": "5ae8dec9d806e1228edca5001403706c3295be268b1e76646947b778441acae0"
+  "staged_peer_sha256": "5ae8dec9d806e1228edca5001403706c3295be268b1e76646947b778441acae0",
+  "B": null,
+  "historical_WIP": {
+    "baseline": {
+      "at": "2027-01-02T00:06:49.166299+00:00",
+      "command": [
+        "python",
+        "-B",
+        "scripts/amasi_ai_scope_profile.py",
+        "check-profit-campaign-paths",
+        "--paths-nul",
+        "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_20270102\\root\\BASELINE-SOURCE46\\complete46.nul"
+      ],
+      "exit_code": 1,
+      "expected_rejection": true,
+      "metadata_head": "codex/amasi-unified-finance-20270102-m891e",
+      "paths": 46,
+      "Source_profile_body": "Unmodified reviewed Full44 source body before unified metadata proposal",
+      "production_changed": false
+    },
+    "AMI_merge": {
+      "at": "2027-01-02T00:07:47.685718+00:00",
+      "changed_lines_added": 2,
+      "removed": 0,
+      "push_triggers_and_rest_exact_Full_A": true,
+      "workflow_sha256": "dbca7952a592d1a12784b8e389d3b273d4075d14418132be233f5b0732e20a49",
+      "source_scope_and_tests_pending": true
+    }
+  },
+  "Source_CI": {
+    "observed_at": "2027-01-02 00:32:06 UTC",
+    "head": "64f6fb2d5497dc67c2256563dca6d1cabff2aa2d",
+    "total": 26,
+    "success": 23,
+    "pending": [
+      {
+        "id": 53222324932,
+        "name": "Operational Stock Eligibility"
+      },
+      {
+        "id": 53222324886,
+        "name": "Operational Balance Web"
+      },
+      {
+        "id": 53222325106,
+        "name": "G47 Focused Integration"
+      }
+    ],
+    "failed": [],
+    "attempts": [
+      1
+    ],
+    "all_success": false,
+    "evidence_transfer_from_predecessors": false
+  },
+  "source_independent_review": {
+    "sha256": "5ae8dec9d806e1228edca5001403706c3295be268b1e76646947b778441acae0",
+    "checks": 24,
+    "scope": "actual tree and source-preservation static review"
+  },
+  "readiness_candidate_review": "new Source Readiness 53222324860 succeeded; original candidate and host evidence under independent review, not adopted",
+  "original_AMASI_review": "new Source AMASI 53222325098 succeeded; original logs/XML under independent review",
+  "latest_origin_direct_read": {
+    "observed_at": "2027-01-02 00:32:06 UTC",
+    "sha": "891e2c579bbd1742b97c791d422524b0824c9ffa"
+  },
+  "parallel_agents": {
+    "active": 3,
+    "tasks": [
+      "original Source Readiness and candidate",
+      "original Source AMASI logs and XML",
+      "current other-stream compatibility"
+    ]
+  },
+  "owner_publish_approval_for_this_version": false,
+  "native_App_direct_access": "not attached; other streams report Chrome access at 00:00/00:03 UTC, not a current Root native guard observation",
+  "automation": {
+    "id": "dac0e57b-3722-42c2-b62d-99a511baa6ed",
+    "status": "ACTIVE",
+    "prompt_has_A64f6_Draft2725": true,
+    "reference": "AUTOMATION-SOURCE-A-CHECKPOINT.json"
+  }
 }
