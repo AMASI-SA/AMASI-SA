@@ -1,0 +1,2898 @@
+{
+  "state": "SOURCE_D025_ORIGINAL_STATUS_AND_INVENTORY_DISPATCH_ACCEPTED_LOCAL_B_ONLY",
+  "Source_A": "d025a9defcbfe572720f31d015ee928fa25113b0",
+  "base_M": "e9316b0aee1935f91fd6f404b24fdfd23a373450",
+  "B": null,
+  "financial_native_role_return": false,
+  "files": [
+    {
+      "path": "root/ROOT-SOURCE-ORIGINAL-CI-ROLLUP.json",
+      "sha256": "b4f9dc98316e5a7e84cd8eb6804ea84f57279eec262b346e37ff576171974b08",
+      "data": {
+        "at": "2027-01-02 15:05:58 UTC",
+        "Source_A": "d025a9defcbfe572720f31d015ee928fa25113b0",
+        "base_M": "e9316b0aee1935f91fd6f404b24fdfd23a373450",
+        "state": "ROOT_CURRENT_ORIGINAL_SOURCE_CI_STATUS_ACCEPTED_NOT_B_OR_NATIVE",
+        "Root_peer_all27_run57_job_ID_status_sets_exact": true,
+        "source_PR26": {
+          "event": "pull_request",
+          "success": 26,
+          "Actions_jobs": 55,
+          "job_success": 51,
+          "conditional_skip": 4
+        },
+        "inventory_dispatch": {
+          "run": 53309812892,
+          "event": "workflow_dispatch",
+          "success": 1,
+          "Actions_jobs": 2,
+          "job_success": 2
+        },
+        "checks_total": 58,
+        "check_success": 54,
+        "check_skips": 4,
+        "skipIDs": [
+          165094837201,
+          165094837234,
+          165095439677,
+          165095440136
+        ],
+        "extra_AdvancedSecurity_check": {
+          "id": 165094776603,
+          "status": "completed",
+          "conclusion": "success",
+          "not_an_Actions_job": true
+        },
+        "runs": [
+          {
+            "id": 53309812892,
+            "name": "Inventory integrity 2703",
+            "path": ".github/workflows/inventory-integrity-2703.yml",
+            "event": "workflow_dispatch",
+            "run_attempt": 1,
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success",
+            "jobs": [
+              {
+                "id": 165094196690,
+                "run_id": 53309812892,
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "name": "monitoring-ui",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "id": 165094196921,
+                "run_id": 53309812892,
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "name": "native-lifecycle",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 53309743819,
+            "name": "Mezan Release Readiness",
+            "path": ".github/workflows/mezan-production-release.yml",
+            "event": "pull_request",
+            "run_attempt": 1,
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success",
+            "jobs": [
+              {
+                "id": 165093975733,
+                "run_id": 53309743819,
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "name": "Host Node 24.19.0 engine and dispatcher contract",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "id": 165093976036,
+                "run_id": 53309743819,
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "name": "Backend preflight",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "id": 165093976081,
+                "run_id": 53309743819,
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "name": "Frontend build",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "id": 165093976244,
+                "run_id": 53309743819,
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "name": "Host Node 20.20.2 engine and dispatcher contract",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "id": 165095439677,
+                "run_id": 53309743819,
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "name": "Emergent Host Node ${{ matrix.host-node }} clean-clone adapter rehearsal",
+                "status": "completed",
+                "conclusion": "skipped"
+              },
+              {
+                "id": 165095440136,
+                "run_id": 53309743819,
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "name": "Emergent manual redeploy required",
+                "status": "completed",
+                "conclusion": "skipped"
+              }
+            ]
+          },
+          {
+            "id": 53309743977,
+            "name": "Snapchat Settings Management V2",
+            "path": ".github/workflows/snapchat-settings-management-v2.yml",
+            "event": "pull_request",
+            "run_attempt": 1,
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success",
+            "jobs": [
+              {
+                "id": 165093976088,
+                "run_id": 53309743977,
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "name": "Fail-closed settings and multi-account scope guard",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "id": 165094637259,
+                "run_id": 53309743977,
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "name": "Backend settings and zero-write regressions",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "id": 165094637310,
+                "run_id": 53309743977,
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "name": "Frontend Snapchat settings tests and build",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 53309743843,
+            "name": "Snapchat Integrations V2",
+            "path": ".github/workflows/snapchat-integrations-v2.yml",
+            "event": "pull_request",
+            "run_attempt": 1,
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success",
+            "jobs": [
+              {
+                "id": 165093975135,
+                "run_id": 53309743843,
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "name": "Snapchat native backend tests",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "id": 165094261715,
+                "run_id": 53309743843,
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "name": "Snapchat frontend test and build",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 53309743755,
+            "name": "Google category membership",
+            "path": ".github/workflows/google-category-membership.yml",
+            "event": "pull_request",
+            "run_attempt": 1,
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success",
+            "jobs": [
+              {
+                "id": 165093974924,
+                "run_id": 53309743755,
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "name": "replica",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "id": 165093975360,
+                "run_id": 53309743755,
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "name": "frontend",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 53309743800,
+            "name": "Background workers and two-hour Qoyod cycles",
+            "path": ".github/workflows/background-workers-qoyod-two-hour.yml",
+            "event": "pull_request",
+            "run_attempt": 1,
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success",
+            "jobs": [
+              {
+                "id": 165093975611,
+                "run_id": 53309743800,
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "name": "manual-job-ui",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "id": 165093976000,
+                "run_id": 53309743800,
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "name": "isolated-real-mongo",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 53309743583,
+            "name": "G47 Focused Integration",
+            "path": ".github/workflows/g47-focused-integration.yml",
+            "event": "pull_request",
+            "run_attempt": 1,
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success",
+            "jobs": [
+              {
+                "id": 165093975185,
+                "run_id": 53309743583,
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "name": "G47 real Mongo purchase, payment, opening and component lifecycle",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "id": 165093975540,
+                "run_id": 53309743583,
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "name": "G47 purchase and receiving UI tests and build",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 53309743932,
+            "name": "AMASI AI management contracts",
+            "path": ".github/workflows/amasi-ai-management.yml",
+            "event": "pull_request",
+            "run_attempt": 1,
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success",
+            "jobs": [
+              {
+                "id": 165093975865,
+                "run_id": 53309743932,
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "name": "native-contracts",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 53309743660,
+            "name": "CodeQL",
+            "path": ".github/workflows/codeql.yml",
+            "event": "pull_request",
+            "run_attempt": 1,
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success",
+            "jobs": [
+              {
+                "id": 165093974887,
+                "run_id": 53309743660,
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "name": "CodeQL (python)",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "id": 165093975293,
+                "run_id": 53309743660,
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "name": "CodeQL (javascript-typescript)",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 53309743930,
+            "name": "Operational Stock Eligibility",
+            "path": ".github/workflows/operational-stock-eligibility.yml",
+            "event": "pull_request",
+            "run_attempt": 1,
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success",
+            "jobs": [
+              {
+                "id": 165093975267,
+                "run_id": 53309743930,
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "name": "Stock eligibility, reservation and consumption on isolated Mongo",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 53309743589,
+            "name": "Qoyod Payment Freshness",
+            "path": ".github/workflows/qoyod-payment-freshness.yml",
+            "event": "pull_request",
+            "run_attempt": 1,
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success",
+            "jobs": [
+              {
+                "id": 165093974663,
+                "run_id": 53309743589,
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "name": "backend-unit",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 53309743624,
+            "name": "Google credential refresh CAS",
+            "path": ".github/workflows/google-credential-refresh-cas.yml",
+            "event": "pull_request",
+            "run_attempt": 1,
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success",
+            "jobs": [
+              {
+                "id": 165093975086,
+                "run_id": 53309743624,
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "name": "credential-cas",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 53309743693,
+            "name": "Google native inventory preview",
+            "path": ".github/workflows/google-native-inventory-preview.yml",
+            "event": "pull_request",
+            "run_attempt": 1,
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success",
+            "jobs": [
+              {
+                "id": 165093975114,
+                "run_id": 53309743693,
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "name": "frontend",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "id": 165093975407,
+                "run_id": 53309743693,
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "name": "replica",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 53309743571,
+            "name": "Mobile Order Tracking",
+            "path": ".github/workflows/mobile-order-tracking.yml",
+            "event": "pull_request",
+            "run_attempt": 1,
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success",
+            "jobs": [
+              {
+                "id": 165093974901,
+                "run_id": 53309743571,
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "name": "real-mongo-tracking",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 53309743777,
+            "name": "Google live category preview",
+            "path": ".github/workflows/google-live-category-preview.yml",
+            "event": "pull_request",
+            "run_attempt": 1,
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success",
+            "jobs": [
+              {
+                "id": 165093974976,
+                "run_id": 53309743777,
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "name": "replica",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "id": 165093975351,
+                "run_id": 53309743777,
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "name": "frontend",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 53309743641,
+            "name": "Google store product observations",
+            "path": ".github/workflows/google-store-product-observations.yml",
+            "event": "pull_request",
+            "run_attempt": 1,
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success",
+            "jobs": [
+              {
+                "id": 165093975065,
+                "run_id": 53309743641,
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "name": "replica",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "id": 165093975383,
+                "run_id": 53309743641,
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "name": "frontend",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 53309743886,
+            "name": "Production TikTok Native Hierarchy",
+            "path": ".github/workflows/prod-tiktok-native-hierarchy.yml",
+            "event": "pull_request",
+            "run_attempt": 1,
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success",
+            "jobs": [
+              {
+                "id": 165093975286,
+                "run_id": 53309743886,
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "name": "native-workspace-contract",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "id": 165093975963,
+                "run_id": 53309743886,
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "name": "native-reporting-contract",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 53309743879,
+            "name": "Ads Auto Sync 5 Minutes V2",
+            "path": ".github/workflows/ads-auto-sync-5min-v2.yml",
+            "event": "pull_request",
+            "run_attempt": 1,
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success",
+            "jobs": [
+              {
+                "id": 165093975276,
+                "run_id": 53309743879,
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "name": "frontend-manual-spend",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "id": 165093975530,
+                "run_id": 53309743879,
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "name": "backend-contract",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 53309743727,
+            "name": "Google linked campaign evidence",
+            "path": ".github/workflows/google-linked-campaign-evidence.yml",
+            "event": "pull_request",
+            "run_attempt": 1,
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success",
+            "jobs": [
+              {
+                "id": 165093974867,
+                "run_id": 53309743727,
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "name": "replica",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "id": 165093975353,
+                "run_id": 53309743727,
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "name": "frontend",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 53309743731,
+            "name": "Google Ads full management",
+            "path": ".github/workflows/google-ads-full-management.yml",
+            "event": "pull_request",
+            "run_attempt": 1,
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success",
+            "jobs": [
+              {
+                "id": 165093974484,
+                "run_id": 53309743731,
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "name": "backend",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "id": 165093974845,
+                "run_id": 53309743731,
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "name": "frontend",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 53309743762,
+            "name": "Snapchat Direct Active Publication",
+            "path": ".github/workflows/snapchat-campaign-publication.yml",
+            "event": "pull_request",
+            "run_attempt": 1,
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success",
+            "jobs": [
+              {
+                "id": 165093975618,
+                "run_id": 53309743762,
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "name": "scope",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "id": 165094837201,
+                "run_id": 53309743762,
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "name": "Publication backend and existing write guards",
+                "status": "completed",
+                "conclusion": "skipped"
+              },
+              {
+                "id": 165094837234,
+                "run_id": 53309743762,
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "name": "Publication frontend and existing media flow",
+                "status": "completed",
+                "conclusion": "skipped"
+              }
+            ]
+          },
+          {
+            "id": 53309743775,
+            "name": "Snapchat MCP native management",
+            "path": ".github/workflows/snapchat-mcp-management.yml",
+            "event": "pull_request",
+            "run_attempt": 1,
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success",
+            "jobs": [
+              {
+                "id": 165093975406,
+                "run_id": 53309743775,
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "name": "frontend",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "id": 165093975755,
+                "run_id": 53309743775,
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "name": "backend",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 53309743658,
+            "name": "Mezan MCP Gateway security tests",
+            "path": ".github/workflows/mezan-mcp-gateway-tests.yml",
+            "event": "pull_request",
+            "run_attempt": 1,
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success",
+            "jobs": [
+              {
+                "id": 165093975034,
+                "run_id": 53309743658,
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "name": "read-only-boundary",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "id": 165093975269,
+                "run_id": 53309743658,
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "name": "google-read-write-boundary",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "id": 165093975280,
+                "run_id": 53309743658,
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "name": "products-boundary",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 53309743580,
+            "name": "Security Gate",
+            "path": ".github/workflows/security-gate.yml",
+            "event": "pull_request",
+            "run_attempt": 1,
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success",
+            "jobs": [
+              {
+                "id": 165093975012,
+                "run_id": 53309743580,
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "name": "Frontend dependency and CSP checks",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "id": 165093975282,
+                "run_id": 53309743580,
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "name": "Backend security contracts",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 53309743786,
+            "name": "Google catalog review replica",
+            "path": ".github/workflows/google-catalog-review-replica.yml",
+            "event": "pull_request",
+            "run_attempt": 1,
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success",
+            "jobs": [
+              {
+                "id": 165093975001,
+                "run_id": 53309743786,
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "name": "replica",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 53309743745,
+            "name": "Production Dashboard Four Platform Spend V1",
+            "path": ".github/workflows/prod-dashboard-four-platform-spend-v1.yml",
+            "event": "pull_request",
+            "run_attempt": 1,
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success",
+            "jobs": [
+              {
+                "id": 165093975183,
+                "run_id": 53309743745,
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "name": "backend-contract",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "id": 165093975620,
+                "run_id": 53309743745,
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "name": "frontend-test-and-build",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          },
+          {
+            "id": 53309743644,
+            "name": "Operational Balance Web",
+            "path": ".github/workflows/operational-balance-web.yml",
+            "event": "pull_request",
+            "run_attempt": 1,
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success",
+            "jobs": [
+              {
+                "id": 165093975102,
+                "run_id": 53309743644,
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "name": "Canonical worker excludes operational balance jobs",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "id": 165093975379,
+                "run_id": 53309743644,
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "name": "Operational Balance Backend",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "id": 165093975602,
+                "run_id": 53309743644,
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "name": "Operational Balance Frontend",
+                "status": "completed",
+                "conclusion": "success"
+              },
+              {
+                "id": 165093975660,
+                "run_id": 53309743644,
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "name": "Operational balances browser, mobile and visibility acceptance",
+                "status": "completed",
+                "conclusion": "success"
+              }
+            ]
+          }
+        ],
+        "checks": [
+          {
+            "id": 165095440136,
+            "name": "Emergent manual redeploy required",
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "skipped"
+          },
+          {
+            "id": 165095439677,
+            "name": "Emergent Host Node ${{ matrix.host-node }} clean-clone adapter rehearsal",
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "skipped"
+          },
+          {
+            "id": 165094837234,
+            "name": "Publication frontend and existing media flow",
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "skipped"
+          },
+          {
+            "id": 165094837201,
+            "name": "Publication backend and existing write guards",
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "skipped"
+          },
+          {
+            "id": 165094776603,
+            "name": "CodeQL",
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 165094637310,
+            "name": "Frontend Snapchat settings tests and build",
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 165094637259,
+            "name": "Backend settings and zero-write regressions",
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 165094261715,
+            "name": "Snapchat frontend test and build",
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 165094196921,
+            "name": "native-lifecycle",
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 165094196690,
+            "name": "monitoring-ui",
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 165093976244,
+            "name": "Host Node 20.20.2 engine and dispatcher contract",
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 165093976088,
+            "name": "Fail-closed settings and multi-account scope guard",
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 165093976081,
+            "name": "Frontend build",
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 165093976036,
+            "name": "Backend preflight",
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 165093976000,
+            "name": "isolated-real-mongo",
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 165093975963,
+            "name": "native-reporting-contract",
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 165093975865,
+            "name": "native-contracts",
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 165093975755,
+            "name": "backend",
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 165093975733,
+            "name": "Host Node 24.19.0 engine and dispatcher contract",
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 165093975660,
+            "name": "Operational balances browser, mobile and visibility acceptance",
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 165093975620,
+            "name": "frontend-test-and-build",
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 165093975618,
+            "name": "scope",
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 165093975611,
+            "name": "manual-job-ui",
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 165093975602,
+            "name": "Operational Balance Frontend",
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 165093975540,
+            "name": "G47 purchase and receiving UI tests and build",
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 165093975530,
+            "name": "backend-contract",
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 165093975407,
+            "name": "replica",
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 165093975406,
+            "name": "frontend",
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 165093975383,
+            "name": "frontend",
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 165093975379,
+            "name": "Operational Balance Backend",
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 165093975360,
+            "name": "frontend",
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 165093975353,
+            "name": "frontend",
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 165093975351,
+            "name": "frontend",
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 165093975293,
+            "name": "CodeQL (javascript-typescript)",
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 165093975286,
+            "name": "native-workspace-contract",
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 165093975282,
+            "name": "Backend security contracts",
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 165093975280,
+            "name": "products-boundary",
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 165093975276,
+            "name": "frontend-manual-spend",
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 165093975269,
+            "name": "google-read-write-boundary",
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 165093975267,
+            "name": "Stock eligibility, reservation and consumption on isolated Mongo",
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 165093975185,
+            "name": "G47 real Mongo purchase, payment, opening and component lifecycle",
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 165093975183,
+            "name": "backend-contract",
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 165093975135,
+            "name": "Snapchat native backend tests",
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 165093975114,
+            "name": "frontend",
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 165093975102,
+            "name": "Canonical worker excludes operational balance jobs",
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 165093975086,
+            "name": "credential-cas",
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 165093975065,
+            "name": "replica",
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 165093975034,
+            "name": "read-only-boundary",
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 165093975012,
+            "name": "Frontend dependency and CSP checks",
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 165093975001,
+            "name": "replica",
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 165093974976,
+            "name": "replica",
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 165093974924,
+            "name": "replica",
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 165093974901,
+            "name": "real-mongo-tracking",
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 165093974887,
+            "name": "CodeQL (python)",
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 165093974867,
+            "name": "replica",
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 165093974845,
+            "name": "frontend",
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 165093974663,
+            "name": "backend-unit",
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success"
+          },
+          {
+            "id": 165093974484,
+            "name": "backend",
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "status": "completed",
+            "conclusion": "success"
+          }
+        ],
+        "artifact_or_native_acceptance_inferred": false,
+        "old_CI_transferred": false
+      }
+    },
+    {
+      "path": "root/SOURCE-TO-B-FRESH-GIT.json",
+      "sha256": "82e9ee29d72ee051db811d80d1c65445882b3e06d60dec33a6df3b75fe10f350",
+      "data": {
+        "at": "2027-01-02T15:09:13.689958+00:00",
+        "state": "SOURCE_D025_FRESH_ORIGIN_AND_REMOTE_A_EXACT_BEFORE_B_ADOPTION",
+        "Source_A": "d025a9defcbfe572720f31d015ee928fa25113b0",
+        "base_M": "e9316b0aee1935f91fd6f404b24fdfd23a373450",
+        "tree": "bd6dacfeccdba7f892092e2f6fc7f56a48267394",
+        "branch": "codex/amasi-unified-finance-20270102-me931",
+        "fresh_fetch_exit": 0,
+        "origin_exact_M": true,
+        "remote_exact_A": true,
+        "worktree_clean": true,
+        "source_paths46": true,
+        "sole_parent_M": true,
+        "full_history_intent_unchanged": true,
+        "native_App_or_guard_or_publish": false
+      }
+    },
+    {
+      "path": "root/SOURCE-QUALIFICATION-ACCEPTED-INPUTS.json",
+      "sha256": "872f3b393efcf6b7d0d85cebdeb44e095d6f1eb55250c6ef0689f06f6864d1e6",
+      "data": {
+        "schema_version": 1,
+        "at": "2027-01-02T15:10:04.245508+00:00",
+        "decision": "ACCEPT_SOURCE_AND_NEW_CANDIDATE_FOR_LOCAL_B_ONLY",
+        "Source_A": "d025a9defcbfe572720f31d015ee928fa25113b0",
+        "base_M": "e9316b0aee1935f91fd6f404b24fdfd23a373450",
+        "source_tree": "bd6dacfeccdba7f892092e2f6fc7f56a48267394",
+        "branch": "codex/amasi-unified-finance-20270102-me931",
+        "worktree": "D:/CodexWorktrees/amasi-unified-finance-me931-20270102",
+        "proofs": [
+          {
+            "role": "root_ci",
+            "path": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\root\\ROOT-SOURCE-ORIGINAL-CI-ROLLUP.json",
+            "sha256": "b4f9dc98316e5a7e84cd8eb6804ea84f57279eec262b346e37ff576171974b08"
+          },
+          {
+            "role": "peer_ci",
+            "path": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\full40_current_delta\\SOURCE-ORIGINAL-CI-ROLLUP\\SOURCE-ORIGINAL-CI-ROLLUP.sanitized.json",
+            "sha256": "578730ec2cc8a3702311d466b184f8a7807ad3a4d13abe7c44c4c789d2439a60"
+          },
+          {
+            "role": "root_originals",
+            "path": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\root\\ROOT-SOURCE-ORIGINALS-AND-CANDIDATE-READBACK.json",
+            "sha256": "82ecf373abe2dad89eb1f6cd462a03b78df7c12fb1cf860f63bbb0983f09954f"
+          },
+          {
+            "role": "readiness",
+            "path": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\qa_current_acceptance\\SOURCE-READINESS-53309743819\\INDEPENDENT-READINESS-CANDIDATE-GIT-REVIEW.json",
+            "sha256": "b6fa7fe6161ec1cb76fcbb32241f76a8ed755368060ff014771700f91321886c"
+          },
+          {
+            "role": "amasi",
+            "path": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\cpu_source_contract\\SOURCE-AMASI-53309743932\\REVIEW.json",
+            "sha256": "4bf957ce5fab7c38e9b16e7c51afb621da8e71c87711d06731deee5d4b13dcb9"
+          },
+          {
+            "role": "g47",
+            "path": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\cpu_source_contract\\SOURCE-G47-53309743583\\REVIEW.json",
+            "sha256": "f24a22c801a4f66f92f34ddc4d1e474260210863ba0c63024fd15515580e971a"
+          },
+          {
+            "role": "inventory_dispatch",
+            "path": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\qa_current_acceptance\\SOURCE-INVENTORY-DISPATCH-53309812892\\INDEPENDENT-INVENTORY-DISPATCH-REVIEW.json",
+            "sha256": "d2c8131109ea057f060cd3979a7944ee7c0779e91ce0cd770d53501474b8329e"
+          }
+        ],
+        "candidate": {
+          "path": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\qa_current_acceptance\\SOURCE-READINESS-53309743819\\release-intent-v5.json",
+          "sha256": "ad83153c87568d23b5df22499dfc2a39cc5562999dfac610df8bc857fc6d94f5",
+          "bytes": 1834721,
+          "release_id": "rg5-93f664d6c11f069c83f4c87f87e97dd78abc115c62c79b4d891b418c781efc0e",
+          "run": 53309743819,
+          "artifact": 18470890747,
+          "Source_A": "d025a9defcbfe572720f31d015ee928fa25113b0",
+          "base_M": "e9316b0aee1935f91fd6f404b24fdfd23a373450"
+        },
+        "expected_CI": {
+          "PR_run_ids": [
+            53309743571,
+            53309743580,
+            53309743583,
+            53309743589,
+            53309743624,
+            53309743641,
+            53309743644,
+            53309743658,
+            53309743660,
+            53309743693,
+            53309743727,
+            53309743731,
+            53309743745,
+            53309743755,
+            53309743762,
+            53309743775,
+            53309743777,
+            53309743786,
+            53309743800,
+            53309743819,
+            53309743843,
+            53309743879,
+            53309743886,
+            53309743930,
+            53309743932,
+            53309743977
+          ],
+          "dispatch_run_id": 53309812892,
+          "all_run_ids": [
+            53309743571,
+            53309743580,
+            53309743583,
+            53309743589,
+            53309743624,
+            53309743641,
+            53309743644,
+            53309743658,
+            53309743660,
+            53309743693,
+            53309743727,
+            53309743731,
+            53309743745,
+            53309743755,
+            53309743762,
+            53309743775,
+            53309743777,
+            53309743786,
+            53309743800,
+            53309743819,
+            53309743843,
+            53309743879,
+            53309743886,
+            53309743930,
+            53309743932,
+            53309743977,
+            53309812892
+          ],
+          "all_check_ids": [
+            165093974484,
+            165093974663,
+            165093974845,
+            165093974867,
+            165093974887,
+            165093974901,
+            165093974924,
+            165093974976,
+            165093975001,
+            165093975012,
+            165093975034,
+            165093975065,
+            165093975086,
+            165093975102,
+            165093975114,
+            165093975135,
+            165093975183,
+            165093975185,
+            165093975267,
+            165093975269,
+            165093975276,
+            165093975280,
+            165093975282,
+            165093975286,
+            165093975293,
+            165093975351,
+            165093975353,
+            165093975360,
+            165093975379,
+            165093975383,
+            165093975406,
+            165093975407,
+            165093975530,
+            165093975540,
+            165093975602,
+            165093975611,
+            165093975618,
+            165093975620,
+            165093975660,
+            165093975733,
+            165093975755,
+            165093975865,
+            165093975963,
+            165093976000,
+            165093976036,
+            165093976081,
+            165093976088,
+            165093976244,
+            165094196690,
+            165094196921,
+            165094261715,
+            165094637259,
+            165094637310,
+            165094776603,
+            165094837201,
+            165094837234,
+            165095439677,
+            165095440136
+          ],
+          "skip_check_ids": [
+            165094837201,
+            165094837234,
+            165095439677,
+            165095440136
+          ],
+          "AdvancedSecurity_check_id": 165094776603,
+          "workflow_count": 27,
+          "PR_workflows": 26,
+          "dispatch_workflows": 1,
+          "Actions_jobs": 57,
+          "check_count": 58,
+          "check_success": 54,
+          "check_skip": 4
+        },
+        "fresh_git": {
+          "path": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\root\\SOURCE-TO-B-FRESH-GIT.json",
+          "sha256": "82e9ee29d72ee051db811d80d1c65445882b3e06d60dec33a6df3b75fe10f350"
+        },
+        "candidate_adopted": true,
+        "B": null,
+        "B_pushed": false,
+        "production_publish_authorized": false,
+        "financial_native_role_return_received": false,
+        "native_App_or_guard_or_publish": false,
+        "old_acceptance_transferred": false,
+        "next": "Review the new local-B helper independently, freeze one intent-only B without pushing, then independent graph/B47 review and separate fixed-B expected-A push."
+      }
+    },
+    {
+      "path": "full40_current_delta/SOURCE-ORIGINAL-CI-ROLLUP/SOURCE-ORIGINAL-CI-ROLLUP.sanitized.json",
+      "sha256": "578730ec2cc8a3702311d466b184f8a7807ad3a4d13abe7c44c4c789d2439a60",
+      "data": {
+        "schema": 1,
+        "review": "SOURCE-ORIGINAL-CI-ROLLUP",
+        "verdict": "ORIGINAL_SOURCE_A_WORKFLOW_STATUS_REVIEW_COMPLETE_GROUPS_SEPARATE_NOT_B_OR_NATIVE_ACCEPTANCE",
+        "A": "d025a9defcbfe572720f31d015ee928fa25113b0",
+        "M": "e9316b0aee1935f91fd6f404b24fdfd23a373450",
+        "branch": "codex/amasi-unified-finance-20270102-me931",
+        "PR": 2727,
+        "PR_url": "https://github.com/AMASI-SA/AMASI-SA/pull/2727",
+        "final_API_time_UTC": "2027-01-02 14:47:55 UTC",
+        "identity_refresh_UTC": "2027-01-02 14:48:22 UTC",
+        "checks": {
+          "run_API_complete27_unique": true,
+          "original_run_ID_set_unchanged": true,
+          "exact_A_branch_attempt1_every_run": true,
+          "all27_completed_success_without_uniform_event_assumption": true,
+          "PR_group26_exact_event_and_unique": true,
+          "dispatch_group_one_pinned_original": true,
+          "dispatch_original_metadata_exact_A_attempt1_success": true,
+          "PR_and_dispatch_run_sets_disjoint": true,
+          "receipts_cover_exact_all27_runs": true,
+          "job_API_each_complete_not_paginated": true,
+          "all_jobs_exact_A_attempt1_final": true,
+          "every_job_receipt_run_ID_matches": true,
+          "every_job_maps_same_ID_state_to_check": true,
+          "jobs_unique57_derived": true,
+          "PR_jobs55_derived_51success4skip": true,
+          "dispatch_jobs2_derived_both_success": true,
+          "PR_dispatch_check_ID_sets_disjoint": true,
+          "checks_API58_unique_complete_derived": true,
+          "all_checks_exact_A_final_54success4skip": true,
+          "only_extra_non_job_check_CodeQL_AdvancedSecurity": true,
+          "transient_neutral_same_ID_preserved": true,
+          "exact4_skips_identified_only_PR_jobs": true,
+          "Source_cleanclone_single_unexpanded_placeholder_not_Host20_24_pass": true,
+          "manual_redeploy_push_condition_false_on_Source_PR": true,
+          "Snap_watch13_no_Source46_match": true,
+          "inventory_additional_dispatch_defined_and_exact_checkout_expression": true,
+          "inventory_PR_watch_has_no_Source46_matches": true,
+          "Source46_no_intent_change_same_pinned_M": true,
+          "actual_PR2727_head_base_branch_current": true,
+          "legacy_statuses_none": true,
+          "no_observed_failures_or_attempt_drift_in_new_journal": true
+        },
+        "counts": {
+          "pull_request": {
+            "workflows": 26,
+            "workflow_success": 26,
+            "workflow_skip": 0,
+            "Actions_jobs": 55,
+            "job_success": 51,
+            "conditional_job_skip": 4,
+            "pending": 0,
+            "failure": 0
+          },
+          "additional_workflow_dispatch": {
+            "workflows": 1,
+            "workflow_success": 1,
+            "Actions_jobs": 2,
+            "job_success": 2,
+            "conditional_job_skip": 0,
+            "run_id": 53309812892,
+            "path": ".github/workflows/inventory-integrity-2703.yml",
+            "API_created_at": "2027-01-02T14:21:22Z",
+            "root_request_time_from_task_context": "2027-01-02T14:21:20Z",
+            "not_counted_as_PR_run": true
+          },
+          "external_same_head_only": {
+            "checks": 1,
+            "app": "github-advanced-security",
+            "success": 1,
+            "assigned_to_PR_or_dispatch_by_guess": false
+          },
+          "unique_head_A_crosscheck": {
+            "workflow_ids": 27,
+            "Actions_job_ids": 57,
+            "all_check_ids": 58,
+            "check_success": 54,
+            "conditional_check_skip": 4,
+            "pending": 0,
+            "failure": 0,
+            "cancelled": 0,
+            "neutral": 0,
+            "legacy_statuses": 0
+          }
+        },
+        "event_group_boundary": {
+          "PR_run_IDs": [
+            53309743571,
+            53309743580,
+            53309743583,
+            53309743589,
+            53309743624,
+            53309743641,
+            53309743644,
+            53309743658,
+            53309743660,
+            53309743693,
+            53309743727,
+            53309743731,
+            53309743745,
+            53309743755,
+            53309743762,
+            53309743775,
+            53309743777,
+            53309743786,
+            53309743800,
+            53309743819,
+            53309743843,
+            53309743879,
+            53309743886,
+            53309743930,
+            53309743932,
+            53309743977
+          ],
+          "dispatch_run_IDs": [
+            53309812892
+          ],
+          "PR_Actions_check_IDs": [
+            165093974484,
+            165093974663,
+            165093974845,
+            165093974867,
+            165093974887,
+            165093974901,
+            165093974924,
+            165093974976,
+            165093975001,
+            165093975012,
+            165093975034,
+            165093975065,
+            165093975086,
+            165093975102,
+            165093975114,
+            165093975135,
+            165093975183,
+            165093975185,
+            165093975267,
+            165093975269,
+            165093975276,
+            165093975280,
+            165093975282,
+            165093975286,
+            165093975293,
+            165093975351,
+            165093975353,
+            165093975360,
+            165093975379,
+            165093975383,
+            165093975406,
+            165093975407,
+            165093975530,
+            165093975540,
+            165093975602,
+            165093975611,
+            165093975618,
+            165093975620,
+            165093975660,
+            165093975733,
+            165093975755,
+            165093975865,
+            165093975963,
+            165093976000,
+            165093976036,
+            165093976081,
+            165093976088,
+            165093976244,
+            165094261715,
+            165094637259,
+            165094637310,
+            165094837201,
+            165094837234,
+            165095439677,
+            165095440136
+          ],
+          "dispatch_Actions_check_IDs": [
+            165094196690,
+            165094196921
+          ],
+          "run_ID_intersection": [],
+          "Actions_check_ID_intersection": [],
+          "common_Git_head": "d025a9defcbfe572720f31d015ee928fa25113b0",
+          "do_not_merge_event_meanings": "Manual inventory-integrity dispatch is additional original evidence on A, separate from the26 PR workflows and distinct from the PR Stock Eligibility run."
+        },
+        "workflow_runs": [
+          {
+            "id": 53309743879,
+            "path": ".github/workflows/ads-auto-sync-5min-v2.yml",
+            "name": "Ads Auto Sync 5 Minutes V2",
+            "event": "pull_request",
+            "run_attempt": 1,
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "head_branch": "codex/amasi-unified-finance-20270102-me931",
+            "status": "completed",
+            "conclusion": "success",
+            "created_at": "2027-01-02T14:20:47Z",
+            "updated_at": "2027-01-02T14:24:17Z",
+            "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743879",
+            "jobs": [
+              {
+                "id": 165093975276,
+                "run_id": 53309743879,
+                "name": "frontend-manual-spend",
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "status": "completed",
+                "conclusion": "success",
+                "check_run_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/check-runs/165093975276",
+                "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743879/job/165093975276"
+              },
+              {
+                "id": 165093975530,
+                "run_id": 53309743879,
+                "name": "backend-contract",
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "status": "completed",
+                "conclusion": "success",
+                "check_run_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/check-runs/165093975530",
+                "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743879/job/165093975530"
+              }
+            ]
+          },
+          {
+            "id": 53309743932,
+            "path": ".github/workflows/amasi-ai-management.yml",
+            "name": "AMASI AI management contracts",
+            "event": "pull_request",
+            "run_attempt": 1,
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "head_branch": "codex/amasi-unified-finance-20270102-me931",
+            "status": "completed",
+            "conclusion": "success",
+            "created_at": "2027-01-02T14:20:47Z",
+            "updated_at": "2027-01-02T14:31:06Z",
+            "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743932",
+            "jobs": [
+              {
+                "id": 165093975865,
+                "run_id": 53309743932,
+                "name": "native-contracts",
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "status": "completed",
+                "conclusion": "success",
+                "check_run_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/check-runs/165093975865",
+                "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743932/job/165093975865"
+              }
+            ]
+          },
+          {
+            "id": 53309743800,
+            "path": ".github/workflows/background-workers-qoyod-two-hour.yml",
+            "name": "Background workers and two-hour Qoyod cycles",
+            "event": "pull_request",
+            "run_attempt": 1,
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "head_branch": "codex/amasi-unified-finance-20270102-me931",
+            "status": "completed",
+            "conclusion": "success",
+            "created_at": "2027-01-02T14:20:47Z",
+            "updated_at": "2027-01-02T14:26:47Z",
+            "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743800",
+            "jobs": [
+              {
+                "id": 165093975611,
+                "run_id": 53309743800,
+                "name": "manual-job-ui",
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "status": "completed",
+                "conclusion": "success",
+                "check_run_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/check-runs/165093975611",
+                "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743800/job/165093975611"
+              },
+              {
+                "id": 165093976000,
+                "run_id": 53309743800,
+                "name": "isolated-real-mongo",
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "status": "completed",
+                "conclusion": "success",
+                "check_run_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/check-runs/165093976000",
+                "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743800/job/165093976000"
+              }
+            ]
+          },
+          {
+            "id": 53309743660,
+            "path": ".github/workflows/codeql.yml",
+            "name": "CodeQL",
+            "event": "pull_request",
+            "run_attempt": 1,
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "head_branch": "codex/amasi-unified-finance-20270102-me931",
+            "status": "completed",
+            "conclusion": "success",
+            "created_at": "2027-01-02T14:20:47Z",
+            "updated_at": "2027-01-02T14:32:37Z",
+            "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743660",
+            "jobs": [
+              {
+                "id": 165093974887,
+                "run_id": 53309743660,
+                "name": "CodeQL (python)",
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "status": "completed",
+                "conclusion": "success",
+                "check_run_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/check-runs/165093974887",
+                "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743660/job/165093974887"
+              },
+              {
+                "id": 165093975293,
+                "run_id": 53309743660,
+                "name": "CodeQL (javascript-typescript)",
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "status": "completed",
+                "conclusion": "success",
+                "check_run_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/check-runs/165093975293",
+                "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743660/job/165093975293"
+              }
+            ]
+          },
+          {
+            "id": 53309743583,
+            "path": ".github/workflows/g47-focused-integration.yml",
+            "name": "G47 Focused Integration",
+            "event": "pull_request",
+            "run_attempt": 1,
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "head_branch": "codex/amasi-unified-finance-20270102-me931",
+            "status": "completed",
+            "conclusion": "success",
+            "created_at": "2027-01-02T14:20:47Z",
+            "updated_at": "2027-01-02T14:26:48Z",
+            "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743583",
+            "jobs": [
+              {
+                "id": 165093975185,
+                "run_id": 53309743583,
+                "name": "G47 real Mongo purchase, payment, opening and component lifecycle",
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "status": "completed",
+                "conclusion": "success",
+                "check_run_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/check-runs/165093975185",
+                "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743583/job/165093975185"
+              },
+              {
+                "id": 165093975540,
+                "run_id": 53309743583,
+                "name": "G47 purchase and receiving UI tests and build",
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "status": "completed",
+                "conclusion": "success",
+                "check_run_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/check-runs/165093975540",
+                "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743583/job/165093975540"
+              }
+            ]
+          },
+          {
+            "id": 53309743731,
+            "path": ".github/workflows/google-ads-full-management.yml",
+            "name": "Google Ads full management",
+            "event": "pull_request",
+            "run_attempt": 1,
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "head_branch": "codex/amasi-unified-finance-20270102-me931",
+            "status": "completed",
+            "conclusion": "success",
+            "created_at": "2027-01-02T14:20:47Z",
+            "updated_at": "2027-01-02T14:23:27Z",
+            "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743731",
+            "jobs": [
+              {
+                "id": 165093974484,
+                "run_id": 53309743731,
+                "name": "backend",
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "status": "completed",
+                "conclusion": "success",
+                "check_run_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/check-runs/165093974484",
+                "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743731/job/165093974484"
+              },
+              {
+                "id": 165093974845,
+                "run_id": 53309743731,
+                "name": "frontend",
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "status": "completed",
+                "conclusion": "success",
+                "check_run_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/check-runs/165093974845",
+                "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743731/job/165093974845"
+              }
+            ]
+          },
+          {
+            "id": 53309743786,
+            "path": ".github/workflows/google-catalog-review-replica.yml",
+            "name": "Google catalog review replica",
+            "event": "pull_request",
+            "run_attempt": 1,
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "head_branch": "codex/amasi-unified-finance-20270102-me931",
+            "status": "completed",
+            "conclusion": "success",
+            "created_at": "2027-01-02T14:20:47Z",
+            "updated_at": "2027-01-02T14:24:09Z",
+            "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743786",
+            "jobs": [
+              {
+                "id": 165093975001,
+                "run_id": 53309743786,
+                "name": "replica",
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "status": "completed",
+                "conclusion": "success",
+                "check_run_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/check-runs/165093975001",
+                "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743786/job/165093975001"
+              }
+            ]
+          },
+          {
+            "id": 53309743755,
+            "path": ".github/workflows/google-category-membership.yml",
+            "name": "Google category membership",
+            "event": "pull_request",
+            "run_attempt": 1,
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "head_branch": "codex/amasi-unified-finance-20270102-me931",
+            "status": "completed",
+            "conclusion": "success",
+            "created_at": "2027-01-02T14:20:47Z",
+            "updated_at": "2027-01-02T14:24:39Z",
+            "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743755",
+            "jobs": [
+              {
+                "id": 165093974924,
+                "run_id": 53309743755,
+                "name": "replica",
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "status": "completed",
+                "conclusion": "success",
+                "check_run_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/check-runs/165093974924",
+                "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743755/job/165093974924"
+              },
+              {
+                "id": 165093975360,
+                "run_id": 53309743755,
+                "name": "frontend",
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "status": "completed",
+                "conclusion": "success",
+                "check_run_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/check-runs/165093975360",
+                "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743755/job/165093975360"
+              }
+            ]
+          },
+          {
+            "id": 53309743624,
+            "path": ".github/workflows/google-credential-refresh-cas.yml",
+            "name": "Google credential refresh CAS",
+            "event": "pull_request",
+            "run_attempt": 1,
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "head_branch": "codex/amasi-unified-finance-20270102-me931",
+            "status": "completed",
+            "conclusion": "success",
+            "created_at": "2027-01-02T14:20:47Z",
+            "updated_at": "2027-01-02T14:22:16Z",
+            "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743624",
+            "jobs": [
+              {
+                "id": 165093975086,
+                "run_id": 53309743624,
+                "name": "credential-cas",
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "status": "completed",
+                "conclusion": "success",
+                "check_run_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/check-runs/165093975086",
+                "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743624/job/165093975086"
+              }
+            ]
+          },
+          {
+            "id": 53309743727,
+            "path": ".github/workflows/google-linked-campaign-evidence.yml",
+            "name": "Google linked campaign evidence",
+            "event": "pull_request",
+            "run_attempt": 1,
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "head_branch": "codex/amasi-unified-finance-20270102-me931",
+            "status": "completed",
+            "conclusion": "success",
+            "created_at": "2027-01-02T14:20:47Z",
+            "updated_at": "2027-01-02T14:24:02Z",
+            "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743727",
+            "jobs": [
+              {
+                "id": 165093974867,
+                "run_id": 53309743727,
+                "name": "replica",
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "status": "completed",
+                "conclusion": "success",
+                "check_run_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/check-runs/165093974867",
+                "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743727/job/165093974867"
+              },
+              {
+                "id": 165093975353,
+                "run_id": 53309743727,
+                "name": "frontend",
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "status": "completed",
+                "conclusion": "success",
+                "check_run_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/check-runs/165093975353",
+                "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743727/job/165093975353"
+              }
+            ]
+          },
+          {
+            "id": 53309743777,
+            "path": ".github/workflows/google-live-category-preview.yml",
+            "name": "Google live category preview",
+            "event": "pull_request",
+            "run_attempt": 1,
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "head_branch": "codex/amasi-unified-finance-20270102-me931",
+            "status": "completed",
+            "conclusion": "success",
+            "created_at": "2027-01-02T14:20:47Z",
+            "updated_at": "2027-01-02T14:22:39Z",
+            "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743777",
+            "jobs": [
+              {
+                "id": 165093974976,
+                "run_id": 53309743777,
+                "name": "replica",
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "status": "completed",
+                "conclusion": "success",
+                "check_run_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/check-runs/165093974976",
+                "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743777/job/165093974976"
+              },
+              {
+                "id": 165093975351,
+                "run_id": 53309743777,
+                "name": "frontend",
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "status": "completed",
+                "conclusion": "success",
+                "check_run_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/check-runs/165093975351",
+                "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743777/job/165093975351"
+              }
+            ]
+          },
+          {
+            "id": 53309743693,
+            "path": ".github/workflows/google-native-inventory-preview.yml",
+            "name": "Google native inventory preview",
+            "event": "pull_request",
+            "run_attempt": 1,
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "head_branch": "codex/amasi-unified-finance-20270102-me931",
+            "status": "completed",
+            "conclusion": "success",
+            "created_at": "2027-01-02T14:20:47Z",
+            "updated_at": "2027-01-02T14:22:45Z",
+            "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743693",
+            "jobs": [
+              {
+                "id": 165093975114,
+                "run_id": 53309743693,
+                "name": "frontend",
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "status": "completed",
+                "conclusion": "success",
+                "check_run_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/check-runs/165093975114",
+                "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743693/job/165093975114"
+              },
+              {
+                "id": 165093975407,
+                "run_id": 53309743693,
+                "name": "replica",
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "status": "completed",
+                "conclusion": "success",
+                "check_run_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/check-runs/165093975407",
+                "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743693/job/165093975407"
+              }
+            ]
+          },
+          {
+            "id": 53309743641,
+            "path": ".github/workflows/google-store-product-observations.yml",
+            "name": "Google store product observations",
+            "event": "pull_request",
+            "run_attempt": 1,
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "head_branch": "codex/amasi-unified-finance-20270102-me931",
+            "status": "completed",
+            "conclusion": "success",
+            "created_at": "2027-01-02T14:20:47Z",
+            "updated_at": "2027-01-02T14:22:27Z",
+            "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743641",
+            "jobs": [
+              {
+                "id": 165093975065,
+                "run_id": 53309743641,
+                "name": "replica",
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "status": "completed",
+                "conclusion": "success",
+                "check_run_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/check-runs/165093975065",
+                "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743641/job/165093975065"
+              },
+              {
+                "id": 165093975383,
+                "run_id": 53309743641,
+                "name": "frontend",
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "status": "completed",
+                "conclusion": "success",
+                "check_run_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/check-runs/165093975383",
+                "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743641/job/165093975383"
+              }
+            ]
+          },
+          {
+            "id": 53309743658,
+            "path": ".github/workflows/mezan-mcp-gateway-tests.yml",
+            "name": "Mezan MCP Gateway security tests",
+            "event": "pull_request",
+            "run_attempt": 1,
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "head_branch": "codex/amasi-unified-finance-20270102-me931",
+            "status": "completed",
+            "conclusion": "success",
+            "created_at": "2027-01-02T14:20:47Z",
+            "updated_at": "2027-01-02T14:23:39Z",
+            "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743658",
+            "jobs": [
+              {
+                "id": 165093975034,
+                "run_id": 53309743658,
+                "name": "read-only-boundary",
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "status": "completed",
+                "conclusion": "success",
+                "check_run_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/check-runs/165093975034",
+                "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743658/job/165093975034"
+              },
+              {
+                "id": 165093975269,
+                "run_id": 53309743658,
+                "name": "google-read-write-boundary",
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "status": "completed",
+                "conclusion": "success",
+                "check_run_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/check-runs/165093975269",
+                "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743658/job/165093975269"
+              },
+              {
+                "id": 165093975280,
+                "run_id": 53309743658,
+                "name": "products-boundary",
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "status": "completed",
+                "conclusion": "success",
+                "check_run_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/check-runs/165093975280",
+                "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743658/job/165093975280"
+              }
+            ]
+          },
+          {
+            "id": 53309743819,
+            "path": ".github/workflows/mezan-production-release.yml",
+            "name": "Mezan Release Readiness",
+            "event": "pull_request",
+            "run_attempt": 1,
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "head_branch": "codex/amasi-unified-finance-20270102-me931",
+            "status": "completed",
+            "conclusion": "success",
+            "created_at": "2027-01-02T14:20:47Z",
+            "updated_at": "2027-01-02T14:24:51Z",
+            "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743819",
+            "jobs": [
+              {
+                "id": 165093975733,
+                "run_id": 53309743819,
+                "name": "Host Node 24.19.0 engine and dispatcher contract",
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "status": "completed",
+                "conclusion": "success",
+                "check_run_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/check-runs/165093975733",
+                "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743819/job/165093975733"
+              },
+              {
+                "id": 165093976036,
+                "run_id": 53309743819,
+                "name": "Backend preflight",
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "status": "completed",
+                "conclusion": "success",
+                "check_run_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/check-runs/165093976036",
+                "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743819/job/165093976036"
+              },
+              {
+                "id": 165093976081,
+                "run_id": 53309743819,
+                "name": "Frontend build",
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "status": "completed",
+                "conclusion": "success",
+                "check_run_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/check-runs/165093976081",
+                "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743819/job/165093976081"
+              },
+              {
+                "id": 165093976244,
+                "run_id": 53309743819,
+                "name": "Host Node 20.20.2 engine and dispatcher contract",
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "status": "completed",
+                "conclusion": "success",
+                "check_run_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/check-runs/165093976244",
+                "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743819/job/165093976244"
+              },
+              {
+                "id": 165095439677,
+                "run_id": 53309743819,
+                "name": "Emergent Host Node ${{ matrix.host-node }} clean-clone adapter rehearsal",
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "status": "completed",
+                "conclusion": "skipped",
+                "check_run_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/check-runs/165095439677",
+                "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743819/job/165095439677"
+              },
+              {
+                "id": 165095440136,
+                "run_id": 53309743819,
+                "name": "Emergent manual redeploy required",
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "status": "completed",
+                "conclusion": "skipped",
+                "check_run_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/check-runs/165095440136",
+                "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743819/job/165095440136"
+              }
+            ]
+          },
+          {
+            "id": 53309743571,
+            "path": ".github/workflows/mobile-order-tracking.yml",
+            "name": "Mobile Order Tracking",
+            "event": "pull_request",
+            "run_attempt": 1,
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "head_branch": "codex/amasi-unified-finance-20270102-me931",
+            "status": "completed",
+            "conclusion": "success",
+            "created_at": "2027-01-02T14:20:47Z",
+            "updated_at": "2027-01-02T14:22:43Z",
+            "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743571",
+            "jobs": [
+              {
+                "id": 165093974901,
+                "run_id": 53309743571,
+                "name": "real-mongo-tracking",
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "status": "completed",
+                "conclusion": "success",
+                "check_run_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/check-runs/165093974901",
+                "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743571/job/165093974901"
+              }
+            ]
+          },
+          {
+            "id": 53309743644,
+            "path": ".github/workflows/operational-balance-web.yml",
+            "name": "Operational Balance Web",
+            "event": "pull_request",
+            "run_attempt": 1,
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "head_branch": "codex/amasi-unified-finance-20270102-me931",
+            "status": "completed",
+            "conclusion": "success",
+            "created_at": "2027-01-02T14:20:47Z",
+            "updated_at": "2027-01-02T14:47:39Z",
+            "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743644",
+            "jobs": [
+              {
+                "id": 165093975102,
+                "run_id": 53309743644,
+                "name": "Canonical worker excludes operational balance jobs",
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "status": "completed",
+                "conclusion": "success",
+                "check_run_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/check-runs/165093975102",
+                "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743644/job/165093975102"
+              },
+              {
+                "id": 165093975379,
+                "run_id": 53309743644,
+                "name": "Operational Balance Backend",
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "status": "completed",
+                "conclusion": "success",
+                "check_run_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/check-runs/165093975379",
+                "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743644/job/165093975379"
+              },
+              {
+                "id": 165093975602,
+                "run_id": 53309743644,
+                "name": "Operational Balance Frontend",
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "status": "completed",
+                "conclusion": "success",
+                "check_run_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/check-runs/165093975602",
+                "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743644/job/165093975602"
+              },
+              {
+                "id": 165093975660,
+                "run_id": 53309743644,
+                "name": "Operational balances browser, mobile and visibility acceptance",
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "status": "completed",
+                "conclusion": "success",
+                "check_run_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/check-runs/165093975660",
+                "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743644/job/165093975660"
+              }
+            ]
+          },
+          {
+            "id": 53309743930,
+            "path": ".github/workflows/operational-stock-eligibility.yml",
+            "name": "Operational Stock Eligibility",
+            "event": "pull_request",
+            "run_attempt": 1,
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "head_branch": "codex/amasi-unified-finance-20270102-me931",
+            "status": "completed",
+            "conclusion": "success",
+            "created_at": "2027-01-02T14:20:47Z",
+            "updated_at": "2027-01-02T14:37:13Z",
+            "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743930",
+            "jobs": [
+              {
+                "id": 165093975267,
+                "run_id": 53309743930,
+                "name": "Stock eligibility, reservation and consumption on isolated Mongo",
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "status": "completed",
+                "conclusion": "success",
+                "check_run_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/check-runs/165093975267",
+                "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743930/job/165093975267"
+              }
+            ]
+          },
+          {
+            "id": 53309743745,
+            "path": ".github/workflows/prod-dashboard-four-platform-spend-v1.yml",
+            "name": "Production Dashboard Four Platform Spend V1",
+            "event": "pull_request",
+            "run_attempt": 1,
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "head_branch": "codex/amasi-unified-finance-20270102-me931",
+            "status": "completed",
+            "conclusion": "success",
+            "created_at": "2027-01-02T14:20:47Z",
+            "updated_at": "2027-01-02T14:24:12Z",
+            "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743745",
+            "jobs": [
+              {
+                "id": 165093975183,
+                "run_id": 53309743745,
+                "name": "backend-contract",
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "status": "completed",
+                "conclusion": "success",
+                "check_run_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/check-runs/165093975183",
+                "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743745/job/165093975183"
+              },
+              {
+                "id": 165093975620,
+                "run_id": 53309743745,
+                "name": "frontend-test-and-build",
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "status": "completed",
+                "conclusion": "success",
+                "check_run_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/check-runs/165093975620",
+                "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743745/job/165093975620"
+              }
+            ]
+          },
+          {
+            "id": 53309743886,
+            "path": ".github/workflows/prod-tiktok-native-hierarchy.yml",
+            "name": "Production TikTok Native Hierarchy",
+            "event": "pull_request",
+            "run_attempt": 1,
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "head_branch": "codex/amasi-unified-finance-20270102-me931",
+            "status": "completed",
+            "conclusion": "success",
+            "created_at": "2027-01-02T14:20:47Z",
+            "updated_at": "2027-01-02T14:23:49Z",
+            "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743886",
+            "jobs": [
+              {
+                "id": 165093975286,
+                "run_id": 53309743886,
+                "name": "native-workspace-contract",
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "status": "completed",
+                "conclusion": "success",
+                "check_run_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/check-runs/165093975286",
+                "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743886/job/165093975286"
+              },
+              {
+                "id": 165093975963,
+                "run_id": 53309743886,
+                "name": "native-reporting-contract",
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "status": "completed",
+                "conclusion": "success",
+                "check_run_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/check-runs/165093975963",
+                "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743886/job/165093975963"
+              }
+            ]
+          },
+          {
+            "id": 53309743589,
+            "path": ".github/workflows/qoyod-payment-freshness.yml",
+            "name": "Qoyod Payment Freshness",
+            "event": "pull_request",
+            "run_attempt": 1,
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "head_branch": "codex/amasi-unified-finance-20270102-me931",
+            "status": "completed",
+            "conclusion": "success",
+            "created_at": "2027-01-02T14:20:47Z",
+            "updated_at": "2027-01-02T14:21:15Z",
+            "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743589",
+            "jobs": [
+              {
+                "id": 165093974663,
+                "run_id": 53309743589,
+                "name": "backend-unit",
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "status": "completed",
+                "conclusion": "success",
+                "check_run_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/check-runs/165093974663",
+                "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743589/job/165093974663"
+              }
+            ]
+          },
+          {
+            "id": 53309743580,
+            "path": ".github/workflows/security-gate.yml",
+            "name": "Security Gate",
+            "event": "pull_request",
+            "run_attempt": 1,
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "head_branch": "codex/amasi-unified-finance-20270102-me931",
+            "status": "completed",
+            "conclusion": "success",
+            "created_at": "2027-01-02T14:20:47Z",
+            "updated_at": "2027-01-02T14:24:08Z",
+            "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743580",
+            "jobs": [
+              {
+                "id": 165093975012,
+                "run_id": 53309743580,
+                "name": "Frontend dependency and CSP checks",
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "status": "completed",
+                "conclusion": "success",
+                "check_run_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/check-runs/165093975012",
+                "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743580/job/165093975012"
+              },
+              {
+                "id": 165093975282,
+                "run_id": 53309743580,
+                "name": "Backend security contracts",
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "status": "completed",
+                "conclusion": "success",
+                "check_run_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/check-runs/165093975282",
+                "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743580/job/165093975282"
+              }
+            ]
+          },
+          {
+            "id": 53309743762,
+            "path": ".github/workflows/snapchat-campaign-publication.yml",
+            "name": "Snapchat Direct Active Publication",
+            "event": "pull_request",
+            "run_attempt": 1,
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "head_branch": "codex/amasi-unified-finance-20270102-me931",
+            "status": "completed",
+            "conclusion": "success",
+            "created_at": "2027-01-02T14:20:47Z",
+            "updated_at": "2027-01-02T14:23:09Z",
+            "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743762",
+            "jobs": [
+              {
+                "id": 165093975618,
+                "run_id": 53309743762,
+                "name": "scope",
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "status": "completed",
+                "conclusion": "success",
+                "check_run_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/check-runs/165093975618",
+                "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743762/job/165093975618"
+              },
+              {
+                "id": 165094837201,
+                "run_id": 53309743762,
+                "name": "Publication backend and existing write guards",
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "status": "completed",
+                "conclusion": "skipped",
+                "check_run_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/check-runs/165094837201",
+                "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743762/job/165094837201"
+              },
+              {
+                "id": 165094837234,
+                "run_id": 53309743762,
+                "name": "Publication frontend and existing media flow",
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "status": "completed",
+                "conclusion": "skipped",
+                "check_run_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/check-runs/165094837234",
+                "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743762/job/165094837234"
+              }
+            ]
+          },
+          {
+            "id": 53309743843,
+            "path": ".github/workflows/snapchat-integrations-v2.yml",
+            "name": "Snapchat Integrations V2",
+            "event": "pull_request",
+            "run_attempt": 1,
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "head_branch": "codex/amasi-unified-finance-20270102-me931",
+            "status": "completed",
+            "conclusion": "success",
+            "created_at": "2027-01-02T14:20:47Z",
+            "updated_at": "2027-01-02T14:24:45Z",
+            "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743843",
+            "jobs": [
+              {
+                "id": 165093975135,
+                "run_id": 53309743843,
+                "name": "Snapchat native backend tests",
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "status": "completed",
+                "conclusion": "success",
+                "check_run_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/check-runs/165093975135",
+                "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743843/job/165093975135"
+              },
+              {
+                "id": 165094261715,
+                "run_id": 53309743843,
+                "name": "Snapchat frontend test and build",
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "status": "completed",
+                "conclusion": "success",
+                "check_run_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/check-runs/165094261715",
+                "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743843/job/165094261715"
+              }
+            ]
+          },
+          {
+            "id": 53309743775,
+            "path": ".github/workflows/snapchat-mcp-management.yml",
+            "name": "Snapchat MCP native management",
+            "event": "pull_request",
+            "run_attempt": 1,
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "head_branch": "codex/amasi-unified-finance-20270102-me931",
+            "status": "completed",
+            "conclusion": "success",
+            "created_at": "2027-01-02T14:20:47Z",
+            "updated_at": "2027-01-02T14:23:17Z",
+            "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743775",
+            "jobs": [
+              {
+                "id": 165093975406,
+                "run_id": 53309743775,
+                "name": "frontend",
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "status": "completed",
+                "conclusion": "success",
+                "check_run_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/check-runs/165093975406",
+                "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743775/job/165093975406"
+              },
+              {
+                "id": 165093975755,
+                "run_id": 53309743775,
+                "name": "backend",
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "status": "completed",
+                "conclusion": "success",
+                "check_run_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/check-runs/165093975755",
+                "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743775/job/165093975755"
+              }
+            ]
+          },
+          {
+            "id": 53309743977,
+            "path": ".github/workflows/snapchat-settings-management-v2.yml",
+            "name": "Snapchat Settings Management V2",
+            "event": "pull_request",
+            "run_attempt": 1,
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "head_branch": "codex/amasi-unified-finance-20270102-me931",
+            "status": "completed",
+            "conclusion": "success",
+            "created_at": "2027-01-02T14:20:47Z",
+            "updated_at": "2027-01-02T14:24:58Z",
+            "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743977",
+            "jobs": [
+              {
+                "id": 165093976088,
+                "run_id": 53309743977,
+                "name": "Fail-closed settings and multi-account scope guard",
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "status": "completed",
+                "conclusion": "success",
+                "check_run_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/check-runs/165093976088",
+                "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743977/job/165093976088"
+              },
+              {
+                "id": 165094637259,
+                "run_id": 53309743977,
+                "name": "Backend settings and zero-write regressions",
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "status": "completed",
+                "conclusion": "success",
+                "check_run_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/check-runs/165094637259",
+                "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743977/job/165094637259"
+              },
+              {
+                "id": 165094637310,
+                "run_id": 53309743977,
+                "name": "Frontend Snapchat settings tests and build",
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "status": "completed",
+                "conclusion": "success",
+                "check_run_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/check-runs/165094637310",
+                "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309743977/job/165094637310"
+              }
+            ]
+          },
+          {
+            "id": 53309812892,
+            "path": ".github/workflows/inventory-integrity-2703.yml",
+            "name": "Inventory integrity 2703",
+            "event": "workflow_dispatch",
+            "run_attempt": 1,
+            "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+            "head_branch": "codex/amasi-unified-finance-20270102-me931",
+            "status": "completed",
+            "conclusion": "success",
+            "created_at": "2027-01-02T14:21:22Z",
+            "updated_at": "2027-01-02T14:28:46Z",
+            "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309812892",
+            "jobs": [
+              {
+                "id": 165094196690,
+                "run_id": 53309812892,
+                "name": "monitoring-ui",
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "status": "completed",
+                "conclusion": "success",
+                "check_run_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/check-runs/165094196690",
+                "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309812892/job/165094196690"
+              },
+              {
+                "id": 165094196921,
+                "run_id": 53309812892,
+                "name": "native-lifecycle",
+                "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+                "run_attempt": 1,
+                "status": "completed",
+                "conclusion": "success",
+                "check_run_url": "https://api.github.com/repos/AMASI-SA/AMASI-SA/check-runs/165094196921",
+                "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53309812892/job/165094196921"
+              }
+            ]
+          }
+        ],
+        "conditional_skips": [
+          {
+            "id": 165094837201,
+            "event": "pull_request",
+            "job": "Publication backend and existing write guards",
+            "run_id": 53309743762,
+            "reason": "Snap publication scope succeeds; none of the actual46 paths is in watched13. Backend requires applicable=true.",
+            "counts_as_pass": false
+          },
+          {
+            "id": 165094837234,
+            "event": "pull_request",
+            "job": "Publication frontend and existing media flow",
+            "run_id": 53309743762,
+            "reason": "Same literal scope gate false; frontend requires applicable=true.",
+            "counts_as_pass": false
+          },
+          {
+            "id": 165095439677,
+            "event": "pull_request",
+            "job": "Emergent Host Node ${{ matrix.host-node }} clean-clone adapter rehearsal",
+            "run_id": 53309743819,
+            "reason": "Clean-clone rehearsal requires reviewed_intent=true; Source-candidate branch did not run it. API retains one unexpanded matrix-placeholder job. This is not two executed Host20/24 clean-clone successes.",
+            "matrix_expanded": false,
+            "counts_as_pass": false
+          },
+          {
+            "id": 165095440136,
+            "event": "pull_request",
+            "job": "Emergent manual redeploy required",
+            "run_id": 53309743819,
+            "reason": "Manual redeploy handoff is push-only; actual event is pull_request. No production deployment is inferred.",
+            "counts_as_pass": false
+          }
+        ],
+        "AdvancedSecurity": {
+          "id": 165094776603,
+          "name": "CodeQL",
+          "app": "github-advanced-security",
+          "head_sha": "d025a9defcbfe572720f31d015ee928fa25113b0",
+          "status": "completed",
+          "conclusion": "success",
+          "title": "No new alerts in code changed by this pull request",
+          "url": "https://github.com/AMASI-SA/AMASI-SA/runs/165094776603",
+          "event": null,
+          "run_attempt": null,
+          "event_or_attempt_not_inferred": true,
+          "history": "Same original ID was NEUTRAL at14:23:55 due to reported missing Python configuration while CodeQL was running. Raw snapshot is preserved. Final same ID is SUCCESS; it is counted once as an extra check, not as an Actions job or another workflow."
+        },
+        "dispatch_scope_note": {
+          "workflow_blob": "0d128d8c2cc51c54d4118d8001899ef7aeca81a7",
+          "workflow_url": "https://github.com/AMASI-SA/AMASI-SA/blob/d025a9defcbfe572720f31d015ee928fa25113b0/.github/workflows/inventory-integrity-2703.yml",
+          "PR_watch_patterns": [
+            "backend/inventory_*",
+            "backend/erp_order_source/inventory_*.py",
+            "backend/fulfillment_v2_routes.py",
+            "backend/stock_component_consumption_service.py",
+            "backend/customer_return_restock.py",
+            "backend/order_cost_authority.py",
+            "backend/report_option_identity.py",
+            "backend/report_option_recovery.py",
+            "backend/operational_salla_release.py",
+            "backend/salla_integration/webhook_*.py",
+            "backend/background_worker_runtime.py",
+            "backend/background_worker_runner.py",
+            "backend/server.py",
+            "backend/operational_atomic.py",
+            "backend/tests/test_inventory_*",
+            "backend/tests/test_report_option_identity.py",
+            "backend/tests/test_report_raw_option_recovery.py",
+            "backend/tests/test_supplier_component_consumption_deferral.py",
+            "backend/tests/test_pilot13_restock_coverage.py",
+            "backend/tests/test_erp_inventory_source*.py",
+            "backend/tests/requirements-inventory-integrity.txt",
+            "frontend/src/pages/inventory/InventoryIntegrityView*",
+            "frontend/src/pages/InventoryWorkspace.jsx",
+            "frontend/src/pages/operational/InventoryWorkspace.test.jsx",
+            "frontend/src/services/inventoryIntegrity.js",
+            "frontend/src/pages/inventory/ExchangeInventoryBinding*",
+            "frontend/src/pages/operational/CustomerExchanges*",
+            "frontend/src/services/exchangeInventory.js",
+            ".github/workflows/inventory-integrity-2703.yml"
+          ],
+          "Source46_matches": [],
+          "checkout_expression": "github.event.pull_request.head.sha || github.sha",
+          "child_dispatched_or_changed_scope": false,
+          "meaning": "Root separately requested the single workflow_dispatch because current46 paths do not trigger this workflow. Its two complete jobs bind A. This does not replace or weaken the Source46 scope contract."
+        },
+        "raw_proofs": [
+          {
+            "path": "FINAL-RAW-API.json",
+            "bytes": 876212,
+            "sha256": "6c2e8815cc7b32e4d82856dff3a1ee3e4a8d60df39f6db33c7af0d984c813000"
+          },
+          {
+            "path": "SNAPSHOT-01-RAW-API.json",
+            "bytes": 589876,
+            "sha256": "bbd30d6e60ab83c01c343616cb6d608f82164f8c96766dca730795c4dfbf0717"
+          },
+          {
+            "path": "SNAPSHOT-02-NEUTRAL-RAW-API.json",
+            "bytes": 639860,
+            "sha256": "c135561c052f17ec5d0cf30d56c7311752cfa3b2fa5a1294688b38ad15086c9a"
+          },
+          {
+            "path": "INTERIM-ORIGINAL-JOBS-22-RAW-API.json",
+            "bytes": 141573,
+            "sha256": "211a1e95c1cb69b3488e2a1877585733672f21e4162865eac299f6fdc05103ae"
+          },
+          {
+            "path": "POLL-JOURNAL.sanitized.json",
+            "bytes": 16504,
+            "sha256": "8a916396949c9760b0cc961fb9586abe96c19081d80e98cd198e6ddac9a36f1e"
+          }
+        ],
+        "limits": [
+          "Fresh original API records for d025 only; report structure may resemble an earlier review but no old CI results/IDs/approval are transferred.",
+          "API/run/job/check status and identity review only. No XML case totals, source-loader execution, candidate artifact adoption or original Native/App acceptance is inferred from green workflows.",
+          "Readiness Host engine/dispatcher jobs and source-candidate build must be distinguished from the skipped clean-clone matrix; later B requires its own applicable original verification.",
+          "Only GitHub GET/plugin and private stdlib data/AST/hash comparisons. No rerun/dispatch, code/ref/index/source/branch mutation, remote writes, Native/App/guard, financial/advertising action or other conversation contact.",
+          "Root must reconcile the independent artifact/body reviews and fresh origin before B/any next acceptance. No B, merge, deployment or owner publish approval is granted.",
+          "Raw API remains private and may contain ordinary repository author metadata. Sanitized report omits authors/emails/avatars and PR bodies."
+        ]
+      }
+    }
+  ]
+}
