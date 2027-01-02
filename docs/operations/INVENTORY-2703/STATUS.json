@@ -5,8 +5,8 @@
   "base": "6c357499c0e99d16861597bceba9cadc4fc84f08",
   "previous_draft_pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2706",
   "review_reference": "https://github.com/AMASI-SA/AMASI-SA/pull/2721",
-  "phase": "Own protocol5 lease prepared A/e2f M/e931 RG/e2d8 at14:27:19Z; prepublish and authorized publication next; no business balance/engine/ERP/T changes",
-  "production_changed": false,
+  "phase": "2721 publication submitted once after original prepare/prepublish; own lease active; wait newer completion then original verify3/inactive; no balances/engine/correction/ERP/T",
+  "production_changed": true,
   "deployment": "Git source and app checkout updated to approved tree-equivalent M; runtime deployment not attempted; original app adapter then prepare/prepublish/newer success/verify3/inactive pending",
   "correction": "preview only; no production backfill or provider stock push",
   "new_flags_default": "OFF",
@@ -1746,8 +1746,29 @@
     "prepared_at": "2027-01-02T14:27:19.250385+00:00",
     "prepare_exit": 0,
     "original_stdout_stderr_exit_saved": true,
-    "prepublish_or_publish_done": false,
+    "prepublish_or_publish_done": true,
     "coordination_comment": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8309056540",
-    "next_action": "Run original prepublish immediately before authorized publish; only this owner may close this exact lease"
+    "next_action": "Run original prepublish immediately before authorized publish; only this owner may close this exact lease",
+    "prepublish_final_exit": 0
+  },
+  "production_change_scope": "Reviewed Git production source/app checkout updated; publication submitted; runtime acceptance pending; no business stock or financial writes",
+  "publication_2721": {
+    "stage": "Deployment Started / Packaging",
+    "clicks": 1,
+    "UI_started_label": "Deployment Started Jan 2, 05:30 PM Asia/Riyadh",
+    "observed_at_utc": "2027-01-02T14:31:21.879Z",
+    "A": "e2f3a4327c7e1b946d2ba62e860f427bb6fd03b0",
+    "M_git": "e9316b0aee1935f91fd6f404b24fdfd23a373450",
+    "RG": "rg5-e2d8a9cf866b05ec4bee54b1edffdc102eaf7a66b660c5a94e6f5913e5a4c16b",
+    "prepare_exit": 0,
+    "prepublish_before_dialog_exit": 0,
+    "prepublish_immediately_before_final_click_exit": 0,
+    "newer_success_proven": false,
+    "original_verify_started": false,
+    "original_verify_completed": false,
+    "lease_inactive_proven": false,
+    "fixed13_read_after_publish_done": false,
+    "balances_changed": false,
+    "engine_or_ERP_activated": false
   }
 }
