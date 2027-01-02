@@ -1,0 +1,96 @@
+"""Push the exact reviewed intent commit to its task branch only."""
+import datetime
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+if sys.flags.optimize:
+    raise RuntimeError('Optimized Python is not allowed for this helper.')
+
+ROOT = Path(__file__).parent
+WT = Path('D:/CodexWorktrees/amasi-unified-finance-m891e-20270102')
+A = '64f6fb2d5497dc67c2256563dca6d1cabff2aa2d'
+J = '891e2c579bbd1742b97c791d422524b0824c9ffa'
+B = '033a544381ef77eabd5723483b5ca86a8b4089a9'
+TREE = '6f85c0d2e1cf3ff5845fe3921ae675ebf93cfa34'
+BRANCH = 'codex/amasi-unified-finance-20270102-m891e'
+PEER_SHA = 'feaad2cec0235544881a8ccb211b1a8bc1a3ca52a1e82965e0736f9756d6970b'
+peer_path = ROOT.parent / 'qa_current_acceptance/SOURCE-TO-B033-INDEPENDENT-GRAPH-REVIEW/INDEPENDENT-B033-GRAPH-AND-BODIES-REVIEW.json'
+peer_raw = peer_path.read_bytes()
+assert hashlib.sha256(peer_raw).hexdigest() == PEER_SHA
+peer = json.loads(peer_raw)
+assert peer['local_B'] == B and peer['Source_A'] == A and peer['base_J'] == J and peer['B_tree'] == TREE
+assert len(peer['checks']) == 29 and all(v is True for v in peer['checks'].values())
+assert peer['verdict'] == 'PASS_BOUNDED_LOCAL_SOURCE_TO_INTENT_B_GRAPH_AND_BODY_REVIEW_NOT_PUSH_OR_RELEASE_APPROVAL'
+target = ROOT / 'B-RECEIPT.json'
+old_raw = target.read_bytes()
+assert hashlib.sha256(old_raw).hexdigest() == 'd53e072f4642933d143f655c5a4ba49001ea26d8b83c1c1f76c7cb9b08ef244e'
+receipt = json.loads(old_raw)
+assert receipt['B'] == B and receipt['tree'] == TREE and receipt['scope_exit'] == 0 and receipt['pushed'] is False
+out = ROOT / 'B-PUSH-ATTEMPT01'
+assert not out.exists(), 'Read the existing attempt and remote before any further action.'
+out.mkdir()
+env = dict(os.environ, GIT_TERMINAL_PROMPT='0', GIT_NO_LAZY_FETCH='1')
+receipt.update(state='B_REVIEWED_FRESH_REMOTE_GATE_PENDING', graph_peer_sha256=PEER_SHA,
+    push_attempted=False, push_finished=False)
+
+
+def save():
+    pending = ROOT / 'B-RECEIPT.next.json'
+    pending.write_text(json.dumps(receipt, indent=2) + '\n', encoding='utf-8')
+    os.replace(pending, target)
+
+
+def fail(exc_type, exc, traceback):
+    receipt.update(state='B_PUSH_ATTEMPT_FAILED_INSPECT_LOCAL_AND_REMOTE_NO_AUTOMATIC_RETRY',
+        exception_type=exc_type.__name__, exception_message=str(exc))
+    save()
+    sys.__excepthook__(exc_type, exc, traceback)
+
+
+sys.excepthook = fail
+save()
+
+
+def git(label, args):
+    receipt['last_push_step'] = label
+    save()
+    try:
+        p = subprocess.run(['git', '-C', str(WT), '-c', 'core.autocrlf=false',
+            '-c', 'credential.interactive=false', *args], env=env, capture_output=True, timeout=90)
+    except subprocess.TimeoutExpired as exc:
+        (out / (label + '.stdout')).write_bytes(exc.stdout or b'')
+        (out / (label + '.stderr')).write_bytes(exc.stderr or b'')
+        raise
+    (out / (label + '.stdout')).write_bytes(p.stdout)
+    (out / (label + '.stderr')).write_bytes(p.stderr)
+    receipt['last_push_return_code'] = p.returncode
+    save()
+    assert p.returncode == 0, (label, p.returncode)
+    return p.stdout
+
+
+assert git('HEAD-before', ['rev-parse', 'HEAD']).decode().strip() == B
+assert git('branch', ['branch', '--show-current']).decode().strip() == BRANCH
+assert git('tree', ['rev-parse', 'HEAD^{tree}']).decode().strip() == TREE
+assert not git('clean-before', ['status', '--porcelain'])
+git('fresh-fetch', ['fetch', '--no-tags', 'origin',
+    'refs/heads/hotfix/prod-snap-meta-final:refs/remotes/origin/hotfix/prod-snap-meta-final'])
+assert git('fresh-origin', ['rev-parse', 'origin/hotfix/prod-snap-meta-final']).decode().strip() == J
+assert git('remote-head-before', ['ls-remote', 'origin', 'refs/heads/' + BRANCH]).decode().split()[0] == A
+assert git('B-parent', ['rev-parse', 'HEAD^']).decode().strip() == A
+assert git('Source-parent', ['rev-parse', A + '^']).decode().strip() == J
+assert git('only-intent', ['diff', '--name-only', '-z', A, B]) == b'release/release-intent-v5.json\0'
+receipt.update(state='B_REVIEWED_EXACT_TASK_BRANCH_PUSH_STARTED', push_attempted=True)
+save()
+git('push-B', ['push', '--porcelain', 'origin', B + ':refs/heads/' + BRANCH])
+assert git('remote-head-after', ['ls-remote', 'origin', 'refs/heads/' + BRANCH]).decode().split()[0] == B
+assert not git('clean-after', ['status', '--porcelain'])
+receipt.update(state='B_PUSHED_FIRST_ORIGINAL_B_CI_PENDING', pushed=True, push_finished=True,
+    remote_head=B, push_finished_at=datetime.datetime.now(datetime.timezone.utc).isoformat(),
+    Source_CI_results_transferred_to_B=False, B_original_CI_accepted=False)
+save()
+print(json.dumps(receipt))
