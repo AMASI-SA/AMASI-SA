@@ -1,6 +1,6 @@
 {
-  "at": "2027-01-02 13:55:16 UTC",
-  "state": "B033_REPOSITORY_QUALIFIED_NATIVE_ROLE_ACCESS_AND_OWNER_GATES_PENDING",
+  "at": "2027-01-02 14:06:41 UTC",
+  "state": "B033_HISTORICAL_NEW_BASE_ME931_REQUALIFICATION_IN_PROGRESS",
   "base_J": "891e2c579bbd1742b97c791d422524b0824c9ffa",
   "branch": "codex/amasi-unified-finance-20270102-m891e",
   "worktree": "D:/CodexWorktrees/amasi-unified-finance-m891e-20270102",
@@ -22,7 +22,7 @@
   "old_qualified_versions_preserved": true,
   "native_App_or_lease_or_publish": false,
   "financial_ad_or_worker_write": false,
-  "next": "Inventory2721 acknowledged assignment at8308006144 and proceeds with its own current original gates. Root has no verified2714 closure/publisher identity; bounded lookup referral recorded at8308431460. Do not invent closure, replay verification or take inventory role. Monitor exact completion/handoff and origin; preserve financialB033 pending its separate gates and owner approval.",
+  "next": "Prepare isolated source on M and new original qualification without taking inventory native role. Await explicit role return for original App gates.",
   "actual_source46_exit": 0,
   "expected_baseline_refusal_exit": 1,
   "Full41_and_CPU2_exact": true,
@@ -115,9 +115,9 @@
     "source": "connected GitHub ref; native original App not observed"
   },
   "parallel_agents": {
-    "active": 0,
-    "completed": 3,
-    "work": "independent B original execution, Readiness and global CI reviews completed; no unattended agents claimed"
+    "active": 3,
+    "completed_previous": 3,
+    "work": "new-base compatibility, exact-head packet, independent pre-freeze review"
   },
   "owner_publish_approval_for_this_version": false,
   "native_App_direct_access": "Direct app terminal retry at 00:54 UTC returned: No app terminal session is attached to this thread yet. Other reported Chrome observations remain historical, not a Root current guard check.",
@@ -300,7 +300,7 @@
       "task": 2721,
       "thread": "01a2d152-df79-7a32-8314-9a0fe0128b2d",
       "candidate_B": "b6f5f03d291e5945dddb14af48368bc269448a41",
-      "state": "ACKNOWLEDGED_ORIGINAL_NATIVE_GATES_IN_PROGRESS"
+      "state": "INVENTORY2721_MERGED_ORIGINAL_APP_ADAPTER_IN_PROGRESS_PEER_REPORTED"
     },
     "record": "COORDINATION-2721-HANDOFF-20270102.json",
     "current_native_guard_or_global_publish_state_claimed": false,
@@ -318,12 +318,27 @@
       "account_names_not_Emergent_publisher_identity": true,
       "no_App_guard_UI_or_verify_rerun": true,
       "relayed_to_authorized_ERP_thread": true
-    }
+    },
+    "receiver_latest_report": 8308458118,
+    "inventory_role_return_received": false
   },
   "final_origin_connected_read": {
     "at": "2027-01-02 01:35:05 UTC",
     "sha": "891e2c579bbd1742b97c791d422524b0824c9ffa",
     "unchanged_from_qualified_J": true
   },
-  "final_handoff_canonical_comment": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8295818157"
+  "final_handoff_canonical_comment": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8295818157",
+  "previous_repository_qualification_is_historical_on_891e": true,
+  "new_base_requalification": {
+    "branch": "codex/amasi-unified-finance-20270102-me931",
+    "worktree": "D:/CodexWorktrees/amasi-unified-finance-me931-20270102",
+    "evidence_root": "D:/CodexTaskEvidence/AMASI/UNIFIED_FINANCE_ME931_20270102",
+    "Source_A": null,
+    "B": null,
+    "owner_approval": false,
+    "active_agents": 3,
+    "scope": "Preserve every upstream inventory blob/mode and the new baseline intent; overlay prior 46 source bodies, update only exact head metadata and rejection tests, independently review and test before a new source commit. No old CI or intent acceptance transfer.",
+    "base_M": "e9316b0aee1935f91fd6f404b24fdfd23a373450",
+    "primary_checkpoint": "BASE-ADVANCE-ME931-20270102.json"
+  }
 }
