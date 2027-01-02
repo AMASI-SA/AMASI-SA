@@ -24,8 +24,9 @@ def arguments(command, **kwargs):
 
 
 @pytest.fixture
-def runtime(monkeypatch):
+def runtime(monkeypatch, tmp_path):
     events, handlers = [], {}
+    monkeypatch.setenv("COMPETITOR_OBSERVATORY_COOLDOWN_FILE", str(tmp_path / "provider-cooldown.sqlite3"))
     monkeypatch.setattr(worker, "load_private_config", lambda: CONFIG)
     monkeypatch.setattr(https_worker, "load_worker_files", lambda: (SimpleNamespace(api_origin="https://application.example"), object()))
     class Client:
@@ -52,6 +53,36 @@ def intercept_signals(monkeypatch, runtime):
     loop = asyncio.get_running_loop()
     monkeypatch.setattr(loop, "add_signal_handler", lambda sig, callback: runtime.handlers.update({sig: callback}))
     monkeypatch.setattr(loop, "remove_signal_handler", lambda sig: runtime.handlers.pop(sig, None))
+
+
+@pytest.mark.asyncio
+async def test_persistent_roles_require_explicit_private_cooldown_state_before_http(runtime, monkeypatch):
+    monkeypatch.delenv("COMPETITOR_OBSERVATORY_COOLDOWN_FILE")
+    with pytest.raises(ValueError, match="worker_provider_cooldown_invalid"):
+        await worker.run(arguments("serve"))
+    assert runtime.events == []
+
+
+@pytest.mark.asyncio
+async def test_signal_during_provider_wait_stops_without_claim_or_browser(runtime, monkeypatch):
+    from competitor_observatory.provider_cooldown import ProviderCooldown
+    ProviderCooldown(os.environ["COMPETITOR_OBSERVATORY_COOLDOWN_FILE"]).defer(9999)
+    intercept_signals(monkeypatch, runtime)
+    active = asyncio.create_task(worker.run(arguments("serve")))
+    await asyncio.sleep(.02)
+    runtime.handlers[signal.SIGTERM]()
+    assert await asyncio.wait_for(active, timeout=1) == 0
+    assert runtime.events == ["client", "close"]
+
+
+@pytest.mark.asyncio
+async def test_once_reports_existing_provider_wait_without_waiting_or_claiming(runtime, capsys):
+    from competitor_observatory.provider_cooldown import ProviderCooldown
+    ProviderCooldown(os.environ["COMPETITOR_OBSERVATORY_COOLDOWN_FILE"]).defer(9999)
+    assert await asyncio.wait_for(worker.run(arguments("once")), timeout=1) == 0
+    result = json.loads(capsys.readouterr().out)
+    assert result["results"] == 0 and result["provider_waiting"] is True
+    assert runtime.events == ["client", "close"]
 
 
 @pytest.mark.parametrize("command", ["check-config", "configure", "seed", "once", "serve", "preview-serve"])

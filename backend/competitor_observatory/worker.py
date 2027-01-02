@@ -28,8 +28,14 @@ def _arguments():
 
 async def _serve_https(kind, config, *, once=False, interval=30):
     from .https_worker import HTTPSWorkerClient, load_worker_files
+    from .provider_cooldown import ProviderCooldown, ProviderCooldownError
 
     approval, credential = load_worker_files()
+    state_path = os.environ.get("COMPETITOR_OBSERVATORY_COOLDOWN_FILE")
+    if not once and not state_path:
+        raise ProviderCooldownError()
+    cooldown = ProviderCooldown(state_path)
+    cooldown.remaining()
     stop = asyncio.Event()
     loop = asyncio.get_running_loop()
     installed = []
@@ -45,8 +51,18 @@ async def _serve_https(kind, config, *, once=False, interval=30):
         if interpreter_key not in os.environ:
             os.environ[interpreter_key] = sys.executable
             added_interpreter = True
-        async with HTTPSWorkerClient(approval.api_origin, credential, approval, config) as client:
+        async with HTTPSWorkerClient(approval.api_origin, credential, approval, config, cooldown=cooldown) as client:
             while not stop.is_set():
+                remaining = cooldown.remaining()
+                if remaining:
+                    if once:
+                        print(json.dumps({"results": 0, "worker_started": True, "provider_waiting": True}))
+                        return 0
+                    try:
+                        await asyncio.wait_for(stop.wait(), timeout=min(60, remaining))
+                    except asyncio.TimeoutError:
+                        continue
+                    break
                 # Each task owns and awaits its browser cleanup, including on
                 # cancellation or lease loss. SIGTERM drains the current task.
                 receipt = await client.run_once(kind)

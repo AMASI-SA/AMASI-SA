@@ -300,6 +300,47 @@ async def test_error_submission_has_fixed_codes_and_no_arbitrary_exception_text(
                 await connection.submit(task("collection"), **kwargs)
 
 
+@pytest.mark.asyncio
+async def test_provider_cooldown_prevents_even_a_new_native_claim():
+    from types import SimpleNamespace
+    requests = []
+    def handle(request):
+        requests.append(request)
+        if request.url.path.endswith("/capabilities"):
+            return httpx.Response(200, json=capabilities())
+        return httpx.Response(204)
+    async with client(handle) as connection:
+        connection.cooldown = SimpleNamespace(remaining=lambda: 3600)
+        assert await connection.run_once("collection") is None
+    assert requests == []
+
+
+@pytest.mark.asyncio
+async def test_worker_records_full_provider_wait_before_submitting_its_one_observation(monkeypatch):
+    from types import SimpleNamespace
+    from competitor_observatory import preview
+    from backend.tests.test_competitor_observatory_rate_limit import limited_capture
+    deferred, child_calls, submissions = [], [], []
+    observed = limited_capture()
+    observed["evidence"]["observation_facts"]["errors"][0]["retry_after_seconds"] = 9999
+    async def child(*args):
+        child_calls.append(True)
+        return observed
+    def handle(request):
+        if request.url.path.endswith("/capabilities"):
+            return httpx.Response(200, json=capabilities())
+        if request.url.path.endswith("/claims"):
+            return httpx.Response(200, json={"task": task("collection")})
+        submissions.append(request)
+        assert deferred == [9999]
+        return httpx.Response(200, json={**receipt(), "status": "rejected", "reason_code": "remote_provider_rate_limited"})
+    monkeypatch.setattr(preview, "collection_in_worker", child)
+    async with client(handle) as connection:
+        connection.cooldown = SimpleNamespace(remaining=lambda: 0, defer=deferred.append)
+        assert (await connection.run_once("collection"))["status"] == "rejected"
+    assert deferred == [9999] and child_calls == [True] and len(submissions) == 1
+
+
 class Chunks(httpx.AsyncByteStream):
     async def __aiter__(self):
         yield b"{" + b" " * 40000

@@ -550,6 +550,44 @@ async def test_actual_https_preview_collection_first_baseline_and_lost_persisted
         assert all(name.startswith("competitor_observatory_") or name in {"users", "order_review_auth_sessions_v2"} for name in names)
 
 
+@pytest.mark.asyncio
+@pytest.mark.parametrize("failure_boundary", ["list", "document"])
+async def test_actual_https_rate_limit_rejects_only_current_run_and_retains_last_accepted_report(https_cluster, failure_boundary):
+    h = https_cluster
+    async with h.browser() as browser:
+        await h.approve(browser)
+        worker, _ = await h.worker(browser)
+        source = await h.source(browser, worker)
+        await h.queue(browser, source)
+        first_task = await h.claim(worker, "collection")
+        assert (await worker.submit(first_task, result=observation()))["status"] == "accepted"
+        before = (await browser.get(BASE + "/report", headers=h.native(), params={"source_id": source["id"]})).json()
+        saved = await h.db[SOURCES].find_one({"_id": source["id"]})
+        rejected_run = await h.queue(browser, source)
+        limited_task = await h.claim(worker, "collection")
+        if failure_boundary == "document":
+            result = {"url": URL, "products": [], "evidence": {"provider_refusal": {
+                "kind": "navigation_http_error", "status": 429, "retry_after_seconds": 9999}}}
+        else:
+            result = observation()
+            facts = result["evidence"]["observation_facts"]
+            facts.update(end_reason="batch_failed", errors=[{"kind": "list_http_error", "source": "sales",
+                "sort": None, "scope_key": facts["pages"][0]["scope_key"], "status": 429,
+                "retry_after_seconds": 9999}])
+        refused = await worker.submit(limited_task, result=result)
+        assert refused["status"] == "rejected" and refused["reason_code"] == "remote_provider_rate_limited"
+        after = (await browser.get(BASE + "/report", headers=h.native(), params={"source_id": source["id"]})).json()
+        current = await h.db[SOURCES].find_one({"_id": source["id"]})
+        for field in ("last_success_at", "last_success_count", "last_success_definition_key", "accepted_snapshots"):
+            assert current.get(field) == saved.get(field)
+        assert after["products"] == before["products"] and len(after["products"]) == 35
+        assert await h.db[SNAPSHOTS].count_documents({"user_id": "owner-a", "qualified": True}) == 1
+        runs = (await browser.get(BASE + "/runs", headers=h.native())).json()["runs"]
+        run = next(row for row in runs if row["id"] == rejected_run["id"])
+        assert run["status"] == "quarantined" and run["error_code"] == "remote_provider_rate_limited"
+        assert run["product_count"] == 0 and not run["complete"] and not run["sort_verified"]
+
+
 async def reject_result(worker, task, result=None, *, allow_invalid_evidence=False):
     try:
         receipt = await worker.submit(task, result=observation() if result is None else result)

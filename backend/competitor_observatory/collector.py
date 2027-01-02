@@ -17,6 +17,7 @@ from pathlib import Path
 from urllib.parse import parse_qsl, urljoin, urlsplit
 
 from .private_config import load_private_config
+from .provider_limits import retry_after_seconds
 from .safety import (canonicalize_url, chromium_host_rules, permitted_resource,
                      profile_for_url, resolve_public_hosts)
 
@@ -196,7 +197,17 @@ class NetworkEvidence:
         if not self.matches_current(source, sort, scope_key):
             return
         if response.status != 200:
-            self.record_failure("list_http_error", source, sort, scope_key, status=response.status)
+            fields = {"status": response.status}
+            if response.status == 429:
+                try:
+                    headers = await response.all_headers()
+                    delay = retry_after_seconds(headers.get("retry-after"))
+                    if delay is not None:
+                        fields["retry_after_seconds"] = delay
+                except Exception:
+                    # Header retrieval must not discard the original refusal.
+                    pass
+            self.record_failure("list_http_error", source, sort, scope_key, **fields)
             return
         try:
             headers = await response.all_headers()
@@ -664,7 +675,7 @@ async def collect_loaded_page(page, profile: dict, network: NetworkEvidence, *, 
 
 
 async def navigate_public_page(page, url: str):
-    """At most two idempotent navigation attempts, within the outer worker deadline."""
+    """At most two attempts; never retry 429 or shorten a merchant retry directive."""
     for attempt in range(2):
         try:
             response = await page.goto(url, wait_until="domcontentloaded", timeout=45000)
@@ -675,12 +686,12 @@ async def navigate_public_page(page, url: str):
                 raise
             await page.wait_for_timeout(1000)
             continue
-        if response and response.status in {429, 500, 502, 503, 504} and attempt == 0:
+        if response and response.status in {500, 502, 503, 504} and attempt == 0:
             headers = await response.all_headers()
-            try:
-                delay = min(max(float(headers.get("retry-after", "2")), 1), 10)
-            except ValueError:
-                delay = 2
+            directive = headers.get("retry-after", "2").strip(" \t")
+            if not re.fullmatch(r"[0-9]{1,10}", directive) or int(directive) > 10:
+                return response, attempt + 1
+            delay = max(int(directive), 1)
             await page.wait_for_timeout(delay * 1000)
             continue
         return response, attempt + 1
@@ -740,6 +751,18 @@ async def _browser_collect(url: str, profile: dict, *, preview=False) -> dict:
                                            code=failure if re.fullmatch(r"[A-Za-z0-9_: -]{1,80}", failure) else "network_error")
             page.on("requestfailed", request_failed)
             response, navigation_attempts = await navigate_public_page(page, url)
+            if response and response.status == 429 and urlsplit(page.url).hostname == profile["host"]:
+                refusal = {"kind": "navigation_http_error", "status": 429}
+                try:
+                    headers = await response.all_headers()
+                    delay = retry_after_seconds(headers.get("retry-after"))
+                    if delay is not None:
+                        refusal["retry_after_seconds"] = delay
+                except Exception:
+                    pass
+                return {"url": canonicalize_url(page.url), "products": [], "complete": False,
+                        "sort_verified": False, "error_code": "provider_rate_limited",
+                        "evidence": {"reason": "provider_rate_limited", "provider_refusal": refusal}}
             if not response or response.status != 200 or urlsplit(page.url).hostname != profile["host"]:
                 return {"products": [], "complete": False, "sort_verified": False,
                         "evidence": {"reason": "public_page_unavailable"}, "error_code": "public_page_unavailable"}
