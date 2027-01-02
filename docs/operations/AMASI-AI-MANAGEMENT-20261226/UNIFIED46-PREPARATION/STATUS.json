@@ -1,5 +1,5 @@
 {
-  "at": "2027-01-02 01:35:05 UTC",
+  "at": "2027-01-02 13:27:23 UTC",
   "state": "B033_REPOSITORY_QUALIFIED_NATIVE_ROLE_ACCESS_AND_OWNER_GATES_PENDING",
   "base_J": "891e2c579bbd1742b97c791d422524b0824c9ffa",
   "branch": "codex/amasi-unified-finance-20270102-m891e",
@@ -22,7 +22,7 @@
   "old_qualified_versions_preserved": true,
   "native_App_or_lease_or_publish": false,
   "financial_ad_or_worker_write": false,
-  "next": "Read original prior-publisher closure/role handoff and original App connection reference when available. The direct terminal remains unattached. Before native work recheck current guard/jobs/scheduler/HEAD/origin and require inactive plus explicit role; rehearse v5 on exact intent. Obtain version-specific owner publication approval before merge/publish. If J advances requalify; never replay completed helpers/CI, old deploy verification or financial/ad/worker writes.",
+  "next": "Inventory2721 was assigned the returned role at coordinator comment 8307880965. Financial B033 remains repository-qualified, without a window or owner publication approval. Monitor receiver ACK/gates/completion and origin. Any Main advance requires fresh financial requalification preserving upstream changes. Never replay completed helpers/CI or take foreign lease.",
   "actual_source46_exit": 0,
   "expected_baseline_refusal_exit": 1,
   "Full41_and_CPU2_exact": true,
@@ -289,9 +289,22 @@
   },
   "coordination": {
     "financial_lease_or_window_reserved": false,
-    "last_request_for_existing_2714_closure_and_role_reference": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8295362321",
-    "handoff_received": false,
-    "existing_order_preserved": true
+    "coordination_return_received": true,
+    "financial_release_role_received": false,
+    "observatory_return_comment": 8307656456,
+    "Marketplace_current_holder_relinquishment_comment": 8307822092,
+    "coordinator_assignment_comment": 8307880965,
+    "current_receiver": {
+      "task": 2721,
+      "thread": "01a2d152-df79-7a32-8314-9a0fe0128b2d",
+      "candidate_B": "b6f5f03d291e5945dddb14af48368bc269448a41",
+      "state": "ASSIGNED_RECEIVER_ACK_AND_CURRENT_NATIVE_GATES_PENDING"
+    },
+    "record": "COORDINATION-2721-HANDOFF-20270102.json",
+    "current_native_guard_or_global_publish_state_claimed": false,
+    "previous_2714_closure_reference_request": 8295362321,
+    "no_automatic_priority_for_Observatory_or_Marketplace": true,
+    "next": "Read receiver ACK and original gate/completion/handoff evidence; no financial role takeover or native action during inventory role."
   },
   "final_origin_connected_read": {
     "at": "2027-01-02 01:35:05 UTC",
