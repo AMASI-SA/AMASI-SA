@@ -1,0 +1,195 @@
+{
+  "at": "2027-01-02T00:34:33.294558+00:00",
+  "verdict": "ORIGINAL_SOURCE_READINESS_AND_NEW_CANDIDATE_DATA_GIT_REVIEW_PASSED_WITH_EXPLICIT_NATIVE_AND_B_LIMITS",
+  "Source_A": "64f6fb2d5497dc67c2256563dca6d1cabff2aa2d",
+  "Source_tree": "3df945454fddd81da7d33132c712ea888a453cb2",
+  "base_J": "891e2c579bbd1742b97c791d422524b0824c9ffa",
+  "run": 53222324860,
+  "attempt": 1,
+  "workflow_conclusion": "success",
+  "event": "pull_request",
+  "artifact": 18435106503,
+  "artifact_name": "release-v5-reviewed-intent-candidate",
+  "archive_path": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_20270102\\qa_current_acceptance\\SOURCE-READINESS-53222324860\\candidate-18435106503.zip",
+  "archive_bytes": 519945,
+  "archive_sha256": "0602848bc8cd6678af8426725a9c3fd8e554aa4a7679275ed9655305e0536d06",
+  "CRC_OK": true,
+  "all_archive_members": [
+    {
+      "name": "release-intent-v5.json",
+      "bytes": 1823080,
+      "sha256": "3f5b1d79cabe801c75d7d23e1a9a330da745c09bd524e0e11d263b215a05b68d",
+      "CRC": 2235182775
+    }
+  ],
+  "candidate_path": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_20270102\\qa_current_acceptance\\SOURCE-READINESS-53222324860\\release-intent-v5.json",
+  "candidate_bytes": 1823080,
+  "candidate_sha256": "3f5b1d79cabe801c75d7d23e1a9a330da745c09bd524e0e11d263b215a05b68d",
+  "candidate_release_id_as_data": "rg5-e42afa7b3adecb5a2a456041b292ab42a7ec154ffea4abb50a686b38a7578cf6",
+  "checks": {
+    "exact_canonical_intent_keys": true,
+    "typed_schema2_protocol5_kind_and_production_branch": true,
+    "new_Source_A_and_J_exact": true,
+    "no_source_intent_history": true,
+    "backend_runtime_source_all_Git_blobs_modes_bytes_hashes_delta_and_roots_exact": true,
+    "release_control_source_all_Git_blobs_modes_bytes_hashes_delta_and_roots_exact": true,
+    "frontend_all_Git_bodies_and_records_exact": true,
+    "frontend_tree_oid_and_canonical_digest_exact": true,
+    "critical_exact_set_and_Git_hashes": true,
+    "frontend_embedded_build_and_two_pass_proof_pure_data_validation": true,
+    "frontend_source_summary_bound_to_build": true,
+    "approved_public_client_environment_exact_and_hash_bound_no_values_reported": true,
+    "runtime_payload_canonical_typed_header": true,
+    "all_runtime_mirrors_type_exact": true,
+    "runtime_control_summary_exact": true,
+    "deterministic_release_id_exact": true
+  },
+  "manifests": {
+    "backend_runtime_source": {
+      "file_count": 1803,
+      "manifest_sha256": "6e41a5a92d997821d8408c9e9facbf83c08784b34b90c71c51c47647db076df2",
+      "scope_tree_oid": "304594c758604e8b1d03b27cff166c2c3cb2e2db",
+      "source_root_tree_oid": "3df945454fddd81da7d33132c712ea888a453cb2"
+    },
+    "release_control_source": {
+      "file_count": 375,
+      "manifest_sha256": "6046542f33291f366e5c24d771d3c7b95a4eb614b365ba9f91755a34c0beb092",
+      "scope_tree_oid": "f81a2175e6fa08ca4e30ed98778f35e27b1e2e00",
+      "source_root_tree_oid": "3df945454fddd81da7d33132c712ea888a453cb2"
+    },
+    "frontend_source": {
+      "file_count": 1516,
+      "tree_sha256": "e563aa3f7ac7dab8c6ec16b442ce8c69652b4e49be420f4c5535ace2641fb707",
+      "git_tree_oid": "6d6142c1d3aac8499b1822cc12c765ce28060081"
+    }
+  },
+  "critical_files_count": 6,
+  "frontend_proof_summary": {
+    "source": "64f6fb2d5497dc67c2256563dca6d1cabff2aa2d",
+    "retained_pass": 2,
+    "passes": [
+      1,
+      2
+    ],
+    "artifact_tree_sha256": "b9575091d1e8a12ead8af3d43872d131c4b0cb2c49433db7cd03ea6b8dda648a",
+    "toolchain": {
+      "node": "22.23.2",
+      "yarn": "1.22.22",
+      "vite": "8.2.6"
+    },
+    "asset_records": 355,
+    "public_file_records": 394,
+    "proof_file": {
+      "path": "frontend/.release/reproducible-build.json",
+      "bytes": 1521,
+      "sha256": "f78eb29ecd1aa66cbdc6fff9f4855ab81fcbedb178370d912fd59428b8ea93df"
+    },
+    "build_meta_record": {
+      "path": "build-meta.json",
+      "bytes": 617482,
+      "sha256": "20e1be4c83955b3159a5da027a86e3525cbc55ce933f85081356f28eebb97855"
+    }
+  },
+  "executed_original_jobs": [
+    {
+      "id": 164815693225,
+      "name": "Backend preflight",
+      "bytes": 16800,
+      "sha256": "b1cdc2e84b7577de1293680e3ba39055c05afca2e84b7ce96eb6264a62fb4f34",
+      "workflow_job_conclusion": "success",
+      "GitHub_error_annotations": 0,
+      "missing_release_identity_diagnostics": 1,
+      "negative_validation_diagnostic_lines": 10,
+      "explicit_unittest_summary": [
+        [
+          "163",
+          "4.022"
+        ]
+      ],
+      "TAP_summary_lines": [],
+      "frontend_build_identity_lines": []
+    },
+    {
+      "id": 164815693496,
+      "name": "Host Node 20.20.2 engine and dispatcher contract",
+      "bytes": 20202,
+      "sha256": "0d170129cdcf6f2d90aea079ea1f4fdeafb8e63b0551e229c8d85b81ccaa1fd0",
+      "workflow_job_conclusion": "success",
+      "GitHub_error_annotations": 0,
+      "missing_release_identity_diagnostics": 0,
+      "negative_validation_diagnostic_lines": 0,
+      "explicit_unittest_summary": [],
+      "TAP_summary_lines": [
+        "2027-01-02T00:24:10.3009701Z # tests 10",
+        "2027-01-02T00:24:10.3018684Z # pass 10",
+        "2027-01-02T00:24:10.3019086Z # fail 0",
+        "2027-01-02T00:24:10.3019405Z # cancelled 0",
+        "2027-01-02T00:24:10.3019730Z # skipped 0"
+      ],
+      "frontend_build_identity_lines": []
+    },
+    {
+      "id": 164815693518,
+      "name": "Host Node 24.19.0 engine and dispatcher contract",
+      "bytes": 17962,
+      "sha256": "2303740ffc2fa1699b0e1a0b1110adca5a102ba648a9297a25334aa71e956303",
+      "workflow_job_conclusion": "success",
+      "GitHub_error_annotations": 0,
+      "missing_release_identity_diagnostics": 0,
+      "negative_validation_diagnostic_lines": 0,
+      "explicit_unittest_summary": [],
+      "TAP_summary_lines": [],
+      "frontend_build_identity_lines": []
+    },
+    {
+      "id": 164815693604,
+      "name": "Frontend build",
+      "bytes": 928142,
+      "sha256": "04464f21eae4ffcbfbe17095bb8269bea8528bf03dfecc4bae2c6738840293c6",
+      "workflow_job_conclusion": "success",
+      "GitHub_error_annotations": 0,
+      "missing_release_identity_diagnostics": 3,
+      "negative_validation_diagnostic_lines": 3,
+      "explicit_unittest_summary": [],
+      "TAP_summary_lines": [
+        "2027-01-02T00:24:59.8123425Z # tests 57",
+        "2027-01-02T00:24:59.8123777Z # pass 57",
+        "2027-01-02T00:24:59.8123943Z # fail 0",
+        "2027-01-02T00:24:59.8124113Z # cancelled 0",
+        "2027-01-02T00:24:59.8124295Z # skipped 0"
+      ],
+      "frontend_build_identity_lines": [
+        "b9575091d1e8a12ead8af3d43872d131c4b0cb2c49433db7cd03ea6b8dda648a",
+        "b9575091d1e8a12ead8af3d43872d131c4b0cb2c49433db7cd03ea6b8dda648a"
+      ],
+      "original_candidate_loader_command_logged": true,
+      "new_artifact_upload_ID_logged": true,
+      "both_printed_build_tree_digests_match_embedded_candidate": true
+    }
+  ],
+  "conditional_skipped_jobs": [
+    {
+      "id": 164816798228,
+      "name": "Emergent Host Node ${{ matrix.host-node }} clean-clone adapter rehearsal"
+    },
+    {
+      "id": 164816799101,
+      "name": "Emergent manual redeploy required"
+    }
+  ],
+  "original_input_manifest_sha256": "00959f73af85acdb6b7d8e0fbb6bbe2c0cc0db0a7c93e221f7a086d57abb9379",
+  "original_API_metadata_sha256": "1ef991219f4bf42feabb0699e98b26a2231f59c65f69c996d23258d0adc820c6",
+  "limits": [
+    "This is the new Source A Readiness result only. Four jobs succeeded; the clean-clone adapter rehearsal and manual redeploy jobs were conditionally skipped and receive no executed credit.",
+    "Candidate ZIP contains only the tracked-intent candidate JSON. Embedded build/proof records are structurally validated and bound to Git; this reader does not possess/re-hash all compiled frontend output bytes. The original Frontend job ran the builds and verification, with both printed tree digests matching the embedded candidate.",
+    "Source job logs retain missing ignored backend/release_identity.json diagnostics, and Backend unit logs retain validation-denial diagnostics. They are preserved with context and successful job conclusions; they are not original /app or live runtime identity evidence.",
+    "This bounded review deliberately calls Git/data and pure embedded-proof validators only. It does not call full local filesystem loaders, bypass Windows permission gates, materialize ignored output or change environment acceptance rules.",
+    "No old2719/2720 candidate, job, run, release identity or approval was reused. All26 Source CI, current-origin check, candidate adoption, real intent-only B/B47 and its original CI remain Root decisions after their gates.",
+    "No /app rehearsal/guard/lease/deploy/publish/worker or financial/ad write occurred. Source/worktree and refs were unchanged; imported validators used bytecode disabled and read-only Git flags."
+  ],
+  "candidate_adopted": false,
+  "B_created": false,
+  "Source_wide_CI_accepted": false,
+  "native_App_rehearsal": false,
+  "Production_changed": false
+}
