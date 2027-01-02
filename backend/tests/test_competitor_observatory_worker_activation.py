@@ -75,6 +75,16 @@ async def test_signal_during_provider_wait_stops_without_claim_or_browser(runtim
     assert runtime.events == ["client", "close"]
 
 
+@pytest.mark.asyncio
+async def test_once_reports_existing_provider_wait_without_waiting_or_claiming(runtime, capsys):
+    from competitor_observatory.provider_cooldown import ProviderCooldown
+    ProviderCooldown(os.environ["COMPETITOR_OBSERVATORY_COOLDOWN_FILE"]).defer(9999)
+    assert await asyncio.wait_for(worker.run(arguments("once")), timeout=1) == 0
+    result = json.loads(capsys.readouterr().out)
+    assert result["results"] == 0 and result["provider_waiting"] is True
+    assert runtime.events == ["client", "close"]
+
+
 @pytest.mark.parametrize("command", ["check-config", "configure", "seed", "once", "serve", "preview-serve"])
 def test_original_cli_commands_remain_explicit_choices(command, monkeypatch):
     monkeypatch.setattr(sys, "argv", ["worker", command])

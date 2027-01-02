@@ -55,6 +55,9 @@ async def _serve_https(kind, config, *, once=False, interval=30):
             while not stop.is_set():
                 remaining = cooldown.remaining()
                 if remaining:
+                    if once:
+                        print(json.dumps({"results": 0, "worker_started": True, "provider_waiting": True}))
+                        return 0
                     try:
                         await asyncio.wait_for(stop.wait(), timeout=min(60, remaining))
                     except asyncio.TimeoutError:
