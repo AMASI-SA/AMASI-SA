@@ -1,0 +1,345 @@
+{
+  "state": "NEW_SOURCE_PUSHED_DRAFT2727_ORIGINAL_CI_AND_SEPARATE_INVENTORY_DISPATCH_IN_PROGRESS",
+  "files": [
+    {
+      "path": "SOURCE-A-RECEIPT.json",
+      "sha256": "9fab56538cb14d64cb2d1dcacbbc499b568245a2b9452524ff0c8a48041b5099",
+      "data": {
+        "at": "2027-01-02T14:20:02.828163+00:00",
+        "state": "NEW_BASE_SOURCE_A_COMMITTED_FIRST_ORIGINAL_CI_PENDING",
+        "Source_A": "d025a9defcbfe572720f31d015ee928fa25113b0",
+        "parent_M": "e9316b0aee1935f91fd6f404b24fdfd23a373450",
+        "tree": "bd6dacfeccdba7f892092e2f6fc7f56a48267394",
+        "branch": "codex/amasi-unified-finance-20270102-me931",
+        "source_paths": 46,
+        "future_B_paths": 47,
+        "local_passed": 487,
+        "local_failures_errors_skipped": 0,
+        "actual_source46_exit": 0,
+        "inventory_records_and_modes_preserved": true,
+        "baseline_intent_and_full_history_preserved": true,
+        "new_B": null,
+        "old_CI_transferred": false,
+        "original_CI": null,
+        "candidate": null,
+        "owner_publish_approval": false,
+        "native_App_or_lease_or_publish": false,
+        "pushed": true,
+        "push_finished_at": "2027-01-02T14:20:10.459278+00:00",
+        "push_fixed_A_new_ref_only_CAS": true
+      }
+    },
+    {
+      "path": "SOURCE-ROOT-ACCEPTED-INPUTS.json",
+      "sha256": "69d7265f766e011af4fb401b5e316ba311551f14fa8b67136d07c5c074f4fb52",
+      "data": {
+        "at": "2027-01-02T14:19:55.275648+00:00",
+        "decision": "ACCEPT_SOURCE_FREEZE_ONLY_NEW_CI_AND_B_PENDING",
+        "new_base_M": "e9316b0aee1935f91fd6f404b24fdfd23a373450",
+        "staged_tree": "bd6dacfeccdba7f892092e2f6fc7f56a48267394",
+        "branch": "codex/amasi-unified-finance-20270102-me931",
+        "independent_reviews": [
+          {
+            "role": "qa_staged_source",
+            "path": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\qa_current_acceptance\\ACTUAL-STAGED-BD6D-INDEPENDENT-REVIEW.json",
+            "sha256": "35597f6943db35b56a0f3f1190f866bac5ca231accd86b18e1f3f80b99289037",
+            "new_base_M": "e9316b0aee1935f91fd6f404b24fdfd23a373450",
+            "staged_tree": "bd6dacfeccdba7f892092e2f6fc7f56a48267394"
+          },
+          {
+            "role": "cpu_upstream_compatibility",
+            "path": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\cpu_source_contract\\REVIEW.json",
+            "sha256": "ba75496b95245b975985eece5cc00abdd522af50d2117b146b1088f542cc2362",
+            "new_base_M": "e9316b0aee1935f91fd6f404b24fdfd23a373450",
+            "stage_acceptance_scope": "upstream compatibility and disjoint preimages only; actual staged tree reviewed by QA and Root"
+          }
+        ],
+        "focus_result_sha256": "81f039b3dd71b802175a5b276173fa8926c3d70a540630e8b0b3269e86a5c3f3",
+        "focus_xml_sha256": "8d6864a49bd216f96dd86e580174d207f0ccfa52625db0dd7810ff0f1ebbdd4e",
+        "focus_Root_readback_sha256": "50e9409e9fe3e3d750bcabe3450520f61f520bb25b565da22b1aea63e57b2015",
+        "new_original_CI": null,
+        "new_inventory_dispatch": null,
+        "new_B": null,
+        "old_qualification_transferred": false,
+        "owner_publish_approval": false,
+        "Native_App_or_guard_or_publish": false,
+        "helper_V1_findings_preserved": true,
+        "helper_V2_review_pending": false,
+        "next": "Review corrected helper V2, then freeze and push one new source on exact M; open Draft and run original new PR CI plus separate existing inventory workflow dispatch.",
+        "helper_static_review": {
+          "path": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\full40_current_delta\\FREEZE-SOURCE-HELPER-REVIEW-V2.json",
+          "sha256": "e5ee1a540a5176125513c32f9c3ed1f623bf893c63ad74f8e15f5880a33ec931",
+          "helper_sha256": "dcacab8d4c5560b34fa1a724886217da4ccc05ac21a0bca51e0d7d8386869f98",
+          "Root_read_and_accepted_freeze_only": true
+        }
+      }
+    },
+    {
+      "path": "LOCAL-FOCUSED-ROOT-READBACK.json",
+      "sha256": "50e9409e9fe3e3d750bcabe3450520f61f520bb25b565da22b1aea63e57b2015",
+      "data": {
+        "result": {
+          "started": "2027-01-02T14:11:11.532689+00:00",
+          "completed": "2027-01-02T14:14:54.243780+00:00",
+          "exit_code": 0,
+          "command": [
+            "C:\\Users\\amasi\\.codex\\worktrees\\amasi-profit-accuracy-20261230\\venv\\Scripts\\python.exe",
+            "-B",
+            "-m",
+            "pytest",
+            "-q",
+            "-o",
+            "cache_dir=D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\root\\LOCAL-FOCUSED\\.pytest_cache",
+            "backend/tests/test_amasi_ai_scope_profile.py",
+            "backend/tests/test_operational_order_charge_payload_encoding.py",
+            "backend/tests/test_mezan_mcp_profit_accuracy.py",
+            "backend/tests/test_mezan_mcp_legacy_cost_breakdown.py",
+            "backend/tests/test_mezan_mcp_profit_status_conflicts.py",
+            "backend/tests/test_mezan_mcp_refund_execution_counts.py",
+            "backend/tests/test_report_raw_option_recovery.py",
+            "--junitxml=D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\root\\LOCAL-FOCUSED\\original-local.xml"
+          ],
+          "staged_tree": "bd6dacfeccdba7f892092e2f6fc7f56a48267394",
+          "Source_A": null,
+          "B": null,
+          "old_results_transferred": false,
+          "native_App_or_publish": false,
+          "cases": 487,
+          "failures": 0,
+          "errors": 0,
+          "skipped": 0
+        },
+        "original_XML_sha256": "8d6864a49bd216f96dd86e580174d207f0ccfa52625db0dd7810ff0f1ebbdd4e",
+        "unique_full_testcase_ids": 487,
+        "counts_by_classname": {
+          "backend.tests.test_amasi_ai_scope_profile": 297,
+          "backend.tests.test_operational_order_charge_payload_encoding": 8,
+          "backend.tests.test_mezan_mcp_profit_accuracy": 54,
+          "backend.tests.test_mezan_mcp_legacy_cost_breakdown": 34,
+          "backend.tests.test_mezan_mcp_profit_status_conflicts": 43,
+          "backend.tests.test_mezan_mcp_refund_execution_counts": 7,
+          "backend.tests.test_report_raw_option_recovery": 44
+        },
+        "old_case_results_reused": false,
+        "new_base_M": "e9316b0aee1935f91fd6f404b24fdfd23a373450",
+        "native_App_or_original_CI_acceptance": false
+      }
+    },
+    {
+      "path": "INVENTORY-DISPATCH-ATTEMPT01/RECEIPT.json",
+      "sha256": "96e73a4b501e011e62febe0028173a13713ddede028d5512e83881903fbed0db",
+      "data": {
+        "started": "2027-01-02T14:21:19.303253+00:00",
+        "state": "DISPATCH_ACKNOWLEDGED_RUN_AND_RESULTS_PENDING",
+        "Source_A": "d025a9defcbfe572720f31d015ee928fa25113b0",
+        "tree": "bd6dacfeccdba7f892092e2f6fc7f56a48267394",
+        "branch": "codex/amasi-unified-finance-20270102-me931",
+        "PR": 2727,
+        "workflow": ".github/workflows/inventory-integrity-2703.yml",
+        "event": "workflow_dispatch",
+        "run_id": null,
+        "new_source_qualification_only": true,
+        "rerun": false,
+        "native_App_or_guard_or_publish": false,
+        "workflow_sha256": "228df649bc1b4cd23bb5ecc7dd8449615706d5c1f0aa38ed4c36ef1ec79b4560",
+        "sent_at": "2027-01-02T14:21:20.615283+00:00",
+        "dispatch_exit": 0,
+        "acknowledged_at": "2027-01-02T14:21:22.239649+00:00",
+        "provider_note": "Connected GitHub tool catalog exposes reads and reruns but no dispatch; existing authenticated gh API used for this one requested new-head test run."
+      }
+    }
+  ],
+  "inventory_dispatch_run": 53309812892,
+  "Source_PR_original_runs": [
+    {
+      "id": 53309743589,
+      "name": "Qoyod Payment Freshness",
+      "head": "d025a9defcbfe572720f31d015ee928fa25113b0",
+      "event": "pull_request",
+      "attempt": 1
+    },
+    {
+      "id": 53309743624,
+      "name": "Google credential refresh CAS",
+      "head": "d025a9defcbfe572720f31d015ee928fa25113b0",
+      "event": "pull_request",
+      "attempt": 1
+    },
+    {
+      "id": 53309743762,
+      "name": "Snapchat Direct Active Publication",
+      "head": "d025a9defcbfe572720f31d015ee928fa25113b0",
+      "event": "pull_request",
+      "attempt": 1
+    },
+    {
+      "id": 53309743731,
+      "name": "Google Ads full management",
+      "head": "d025a9defcbfe572720f31d015ee928fa25113b0",
+      "event": "pull_request",
+      "attempt": 1
+    },
+    {
+      "id": 53309743977,
+      "name": "Snapchat Settings Management V2",
+      "head": "d025a9defcbfe572720f31d015ee928fa25113b0",
+      "event": "pull_request",
+      "attempt": 1
+    },
+    {
+      "id": 53309743879,
+      "name": "Ads Auto Sync 5 Minutes V2",
+      "head": "d025a9defcbfe572720f31d015ee928fa25113b0",
+      "event": "pull_request",
+      "attempt": 1
+    },
+    {
+      "id": 53309743886,
+      "name": "Production TikTok Native Hierarchy",
+      "head": "d025a9defcbfe572720f31d015ee928fa25113b0",
+      "event": "pull_request",
+      "attempt": 1
+    },
+    {
+      "id": 53309743775,
+      "name": "Snapchat MCP native management",
+      "head": "d025a9defcbfe572720f31d015ee928fa25113b0",
+      "event": "pull_request",
+      "attempt": 1
+    },
+    {
+      "id": 53309743930,
+      "name": "Operational Stock Eligibility",
+      "head": "d025a9defcbfe572720f31d015ee928fa25113b0",
+      "event": "pull_request",
+      "attempt": 1
+    },
+    {
+      "id": 53309743580,
+      "name": "Security Gate",
+      "head": "d025a9defcbfe572720f31d015ee928fa25113b0",
+      "event": "pull_request",
+      "attempt": 1
+    },
+    {
+      "id": 53309743658,
+      "name": "Mezan MCP Gateway security tests",
+      "head": "d025a9defcbfe572720f31d015ee928fa25113b0",
+      "event": "pull_request",
+      "attempt": 1
+    },
+    {
+      "id": 53309743644,
+      "name": "Operational Balance Web",
+      "head": "d025a9defcbfe572720f31d015ee928fa25113b0",
+      "event": "pull_request",
+      "attempt": 1
+    },
+    {
+      "id": 53309743786,
+      "name": "Google catalog review replica",
+      "head": "d025a9defcbfe572720f31d015ee928fa25113b0",
+      "event": "pull_request",
+      "attempt": 1
+    },
+    {
+      "id": 53309743819,
+      "name": "Mezan Release Readiness",
+      "head": "d025a9defcbfe572720f31d015ee928fa25113b0",
+      "event": "pull_request",
+      "attempt": 1
+    },
+    {
+      "id": 53309743755,
+      "name": "Google category membership",
+      "head": "d025a9defcbfe572720f31d015ee928fa25113b0",
+      "event": "pull_request",
+      "attempt": 1
+    },
+    {
+      "id": 53309743727,
+      "name": "Google linked campaign evidence",
+      "head": "d025a9defcbfe572720f31d015ee928fa25113b0",
+      "event": "pull_request",
+      "attempt": 1
+    },
+    {
+      "id": 53309743745,
+      "name": "Production Dashboard Four Platform Spend V1",
+      "head": "d025a9defcbfe572720f31d015ee928fa25113b0",
+      "event": "pull_request",
+      "attempt": 1
+    },
+    {
+      "id": 53309743932,
+      "name": "AMASI AI management contracts",
+      "head": "d025a9defcbfe572720f31d015ee928fa25113b0",
+      "event": "pull_request",
+      "attempt": 1
+    },
+    {
+      "id": 53309743800,
+      "name": "Background workers and two-hour Qoyod cycles",
+      "head": "d025a9defcbfe572720f31d015ee928fa25113b0",
+      "event": "pull_request",
+      "attempt": 1
+    },
+    {
+      "id": 53309743843,
+      "name": "Snapchat Integrations V2",
+      "head": "d025a9defcbfe572720f31d015ee928fa25113b0",
+      "event": "pull_request",
+      "attempt": 1
+    },
+    {
+      "id": 53309743571,
+      "name": "Mobile Order Tracking",
+      "head": "d025a9defcbfe572720f31d015ee928fa25113b0",
+      "event": "pull_request",
+      "attempt": 1
+    },
+    {
+      "id": 53309743660,
+      "name": "CodeQL",
+      "head": "d025a9defcbfe572720f31d015ee928fa25113b0",
+      "event": "pull_request",
+      "attempt": 1
+    },
+    {
+      "id": 53309743583,
+      "name": "G47 Focused Integration",
+      "head": "d025a9defcbfe572720f31d015ee928fa25113b0",
+      "event": "pull_request",
+      "attempt": 1
+    },
+    {
+      "id": 53309743777,
+      "name": "Google live category preview",
+      "head": "d025a9defcbfe572720f31d015ee928fa25113b0",
+      "event": "pull_request",
+      "attempt": 1
+    },
+    {
+      "id": 53309743641,
+      "name": "Google store product observations",
+      "head": "d025a9defcbfe572720f31d015ee928fa25113b0",
+      "event": "pull_request",
+      "attempt": 1
+    },
+    {
+      "id": 53309743693,
+      "name": "Google native inventory preview",
+      "head": "d025a9defcbfe572720f31d015ee928fa25113b0",
+      "event": "pull_request",
+      "attempt": 1
+    }
+  ],
+  "API_graph_readback": {
+    "Source_A": "d025a9defcbfe572720f31d015ee928fa25113b0",
+    "parents": [
+      "e9316b0aee1935f91fd6f404b24fdfd23a373450"
+    ],
+    "tree": "bd6dacfeccdba7f892092e2f6fc7f56a48267394",
+    "origin": "e9316b0aee1935f91fd6f404b24fdfd23a373450"
+  }
+}
