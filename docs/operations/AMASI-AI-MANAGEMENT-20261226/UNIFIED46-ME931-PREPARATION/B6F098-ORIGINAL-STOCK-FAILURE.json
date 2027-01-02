@@ -1,0 +1,33 @@
+{
+  "at": "2027-01-02 16:00:59 UTC",
+  "state": "B6F098_ORIGINAL_CI_BLOCKED_STOCK_ELIGIBILITY_FIRST_ATTEMPT_FAILURE",
+  "B": "6f0989031988c614bc9e7a498f25febd3ef25f8a",
+  "Source_A": "d025a9defcbfe572720f31d015ee928fa25113b0",
+  "base_M": "e9316b0aee1935f91fd6f404b24fdfd23a373450",
+  "run": 53318758992,
+  "job": 165122345637,
+  "attempt": 1,
+  "conclusion": "failure",
+  "url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53318758992",
+  "failed_steps": [
+    {
+      "number": 7,
+      "name": "Run all Eligibility acceptance suites with real transactions"
+    },
+    {
+      "number": 8,
+      "name": "Require executed passing tests with no skips"
+    }
+  ],
+  "Root_primary_run_and_job_list_verified": true,
+  "original_failure_preserved": true,
+  "root_cause": "PENDING_ORIGINAL_LOG_DIAGNOSIS_NO_RACE_OR_BASELINE_INFERENCE",
+  "B_repository_qualified": false,
+  "manual_rerun_or_exception": false,
+  "merge_App_or_lease_or_publish": false,
+  "Source_success_transferred": false,
+  "other_original_artifact_reviews_complete_but_not_full_B_acceptance": true,
+  "active_diagnosis_agent": "full40_current_delta",
+  "native_queue_unchanged": "source-read config same M -> bounded ERP read5min -> explicit Observatory2730 handoff",
+  "next": "Read exact original failing test/assertion and preserved artifacts; classify cause using evidence and bounded Git body comparison, then plan an appropriate fix on a new reviewed source. Never turn an unexpected failure into a pass or repeat CI to change its color."
+}
