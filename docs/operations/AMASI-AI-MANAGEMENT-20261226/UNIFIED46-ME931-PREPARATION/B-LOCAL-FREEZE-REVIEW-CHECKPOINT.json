@@ -1,0 +1,303 @@
+{
+  "state": "REVIEWED_LOCAL_B_HELPER_PROPOSAL_INDEPENDENT_QA_PENDING_NOT_EXECUTED",
+  "files": [
+    {
+      "path": "root/B-FREEZE-HELPER-ROOT-STATIC-REVIEW.json",
+      "sha256": "83c925584ad03a497ae6fa5b6120b83d81e131f6782c1388589f7033b9b02b32",
+      "data": {
+        "at": "2027-01-02T15:22:23.267697+00:00",
+        "decision": "ROOT_BOUNDED_LOCAL_B_HELPER_STATIC_REVIEW_ACCEPTED_INDEPENDENT_QA_PENDING",
+        "helper_path": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\full40_current_delta\\LOCAL-B-FREEZE-PROPOSAL\\freeze_local_B_intent_once.py.txt",
+        "helper_sha256": "fc336b3d7620e49d528ffac5313ed489b33e26769fb7126d21e1237a17d643ef",
+        "manifest_sha256": "554bb83874388581d726867090a634c37d624775ff8bf3cde027265ec8c6f2e6",
+        "accepted_input_sha256": "872f3b393efcf6b7d0d85cebdeb44e095d6f1eb55250c6ef0689f06f6864d1e6",
+        "checks": {
+          "AST_parses_no_execution": true,
+          "fixed_A_M_source_tree_branch_worktree_and_candidate_pins": true,
+          "mandatory7_roles_and_current_Root_peer_CI_event_ID_reconciliation": true,
+          "strict_new_candidate_and_current_source_proofs_no_old_acceptance": true,
+          "explicit_optimized_interpreter_rejection": true,
+          "marker_before_input_reads_and_failure_partial_command_logs": true,
+          "fresh_origin_M_remote_A_and_source_clean_before_candidate_write": true,
+          "all_source_history_intent_changes_rejected": true,
+          "only_existing_tracked_intent_target_written_or_added": true,
+          "single_B_commit_with_full_parent_vector_B_A": true,
+          "A_to_B_intent_only_and7878_nonintent_modes_blobs_types_exact": true,
+          "actual_Git_only_scope47_CLI_required_after_B": true,
+          "failure_keeps_local_state_with_no_retry_reset_or_push": true,
+          "no_App_guard_lease_merge_publish_or_financial_command": true
+        },
+        "blocking_findings": [],
+        "caller_preconditions_before_copy_and_execution": [
+          "Independent QA must approve these exact helper bytes.",
+          "Root must verify destination helper, OUT LOCAL-B-INTENT-FREEZE-ATTEMPT01 and SOURCE-B-LOCAL-RECEIPT.json are absent; preserve any unexpected existing file instead of overwriting.",
+          "Root archives reviewed helper/input/reviews before first execution."
+        ],
+        "chronology_note": "Input872f handoff=false is its immutable Source qualification state at15:10, not a current native-window gate. Later operational return8309877419/ACK8309926907 gives no local helper extra native authority.",
+        "B_created_or_pushed": false,
+        "helper_executed_by_Root": false,
+        "independent_QA_pending": true,
+        "production_or_owner_approval": false
+      }
+    },
+    {
+      "path": "cpu_source_contract/SOURCE-ACCEPTED-INPUTS-REVIEW.json",
+      "sha256": "a19db93e71f9db708d568dd1255900d2923081d3e94e6af3857c65d300bcb8bd",
+      "data": {
+        "verdict": "PASS_LOCAL_B_PLANNING_ACCEPTED_INPUT_LINKAGE_ONLY",
+        "accepted_inputs": {
+          "path": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\root\\SOURCE-QUALIFICATION-ACCEPTED-INPUTS.json",
+          "sha256": "872f3b393efcf6b7d0d85cebdeb44e095d6f1eb55250c6ef0689f06f6864d1e6",
+          "bytes": 6384,
+          "decision": "ACCEPT_SOURCE_AND_NEW_CANDIDATE_FOR_LOCAL_B_ONLY"
+        },
+        "Source_A": "d025a9defcbfe572720f31d015ee928fa25113b0",
+        "base_M": "e9316b0aee1935f91fd6f404b24fdfd23a373450",
+        "source_tree": "bd6dacfeccdba7f892092e2f6fc7f56a48267394",
+        "created_utc": "2027-01-02T15:13:52.081341+00:00",
+        "checks": {
+          "accepted_input_exact_SHA_and_local_B_only_decision": true,
+          "exact7_unique_nonempty_roles_paths_and_actual_current_proof_hashes": true,
+          "all7_proof_source_A_base_M_identities_current": true,
+          "root_CI_pin_is_current_b4f9_not_previous_snapshot": true,
+          "Root_peer_exact27_run57_job58_check_ID_sets_and_states": true,
+          "PR26_and_additional_dispatch1_events_and_IDs_remain_separate": true,
+          "conditional4skip_not_passed_and_AdvancedSecurity_not_Actions_job": true,
+          "candidate_current_ad831_bytes_RG93f_run_artifact_link_exact": true,
+          "candidate_critical_server_matches_M_and_A_Git_blob_mode_bytes_and_runtime_mirror": true,
+          "root_originals_peer_report_pins_match_accepted_current_proofs": true,
+          "inventory892_unique_XML_plus22_subtests_aggregate914_not914_identities": true,
+          "freshGit_receipt_exact_pinned_A_M_tree_branch_prior_local_acceptance": true,
+          "no_B_push_Native_handoff_or_publish_authority_inherited": true,
+          "no_helper_implementation_or_execution_review_claimed": true,
+          "no_duplicate_archive_XML_full_manifest_revalidation_or_tests": true
+        },
+        "proof_roles_and_actual_pins": [
+          {
+            "role": "root_ci",
+            "path": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\root\\ROOT-SOURCE-ORIGINAL-CI-ROLLUP.json",
+            "sha256": "b4f9dc98316e5a7e84cd8eb6804ea84f57279eec262b346e37ff576171974b08",
+            "bytes": 38764,
+            "identity_A_M_exact": true
+          },
+          {
+            "role": "peer_ci",
+            "path": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\full40_current_delta\\SOURCE-ORIGINAL-CI-ROLLUP\\SOURCE-ORIGINAL-CI-ROLLUP.sanitized.json",
+            "sha256": "578730ec2cc8a3702311d466b184f8a7807ad3a4d13abe7c44c4c789d2439a60",
+            "bytes": 55639,
+            "identity_A_M_exact": true
+          },
+          {
+            "role": "root_originals",
+            "path": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\root\\ROOT-SOURCE-ORIGINALS-AND-CANDIDATE-READBACK.json",
+            "sha256": "82ecf373abe2dad89eb1f6cd462a03b78df7c12fb1cf860f63bbb0983f09954f",
+            "bytes": 18647,
+            "identity_A_M_exact": true
+          },
+          {
+            "role": "readiness",
+            "path": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\qa_current_acceptance\\SOURCE-READINESS-53309743819\\INDEPENDENT-READINESS-CANDIDATE-GIT-REVIEW.json",
+            "sha256": "b6fa7fe6161ec1cb76fcbb32241f76a8ed755368060ff014771700f91321886c",
+            "bytes": 9233,
+            "identity_A_M_exact": true
+          },
+          {
+            "role": "amasi",
+            "path": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\cpu_source_contract\\SOURCE-AMASI-53309743932\\REVIEW.json",
+            "sha256": "4bf957ce5fab7c38e9b16e7c51afb621da8e71c87711d06731deee5d4b13dcb9",
+            "bytes": 13862,
+            "identity_A_M_exact": true
+          },
+          {
+            "role": "g47",
+            "path": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\cpu_source_contract\\SOURCE-G47-53309743583\\REVIEW.json",
+            "sha256": "f24a22c801a4f66f92f34ddc4d1e474260210863ba0c63024fd15515580e971a",
+            "bytes": 15054,
+            "identity_A_M_exact": true
+          },
+          {
+            "role": "inventory_dispatch",
+            "path": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\qa_current_acceptance\\SOURCE-INVENTORY-DISPATCH-53309812892\\INDEPENDENT-INVENTORY-DISPATCH-REVIEW.json",
+            "sha256": "d2c8131109ea057f060cd3979a7944ee7c0779e91ce0cd770d53501474b8329e",
+            "bytes": 35312,
+            "identity_A_M_exact": true
+          }
+        ],
+        "candidate_binding": {
+          "path": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\qa_current_acceptance\\SOURCE-READINESS-53309743819\\release-intent-v5.json",
+          "sha256": "ad83153c87568d23b5df22499dfc2a39cc5562999dfac610df8bc857fc6d94f5",
+          "bytes": 1834721,
+          "release_id_as_data": "rg5-93f664d6c11f069c83f4c87f87e97dd78abc115c62c79b4d891b418c781efc0e",
+          "run": 53309743819,
+          "artifact": 18470890747,
+          "source_A": "d025a9defcbfe572720f31d015ee928fa25113b0",
+          "base_M": "e9316b0aee1935f91fd6f404b24fdfd23a373450",
+          "critical_server_M": {
+            "git_record": "100644 blob e3225da070f9635fb6b1c7e687f0f19e8c185fbf\tbackend/server.py",
+            "sha256": "769e084e4c02fe9b1352f91df6a52ae16c1efd39262e7535d4c7949c5f46049b",
+            "candidate_backend_record": {
+              "bytes": 215657,
+              "git_blob": "e3225da070f9635fb6b1c7e687f0f19e8c185fbf",
+              "mode": "100644",
+              "path": "server.py",
+              "sha256": "769e084e4c02fe9b1352f91df6a52ae16c1efd39262e7535d4c7949c5f46049b"
+            },
+            "critical_top_and_runtime_exact": true
+          },
+          "scope": "Candidate and one current critical binding read as data; QA/Root full manifest/Frontend checks retained by their fixed reports, not repeated here."
+        },
+        "CI_event_groups": {
+          "PR_workflows": 26,
+          "PR_Actions_jobs": 55,
+          "PR_success_jobs": 51,
+          "PR_conditional_skip_jobs": 4,
+          "additional_dispatch": {
+            "run": 53309812892,
+            "event": "workflow_dispatch",
+            "Actions_jobs": 2,
+            "success_jobs": 2
+          },
+          "crosscheck_ID_counts": {
+            "runs": 27,
+            "Actions_jobs": 57,
+            "checks": 58,
+            "success_checks": 54,
+            "conditional_skips": 4,
+            "AdvancedSecurity_non_Actions_check": 165094776603
+          },
+          "skip_IDs": [
+            165094837201,
+            165094837234,
+            165095439677,
+            165095440136
+          ],
+          "scope": "Pinned report ID/state consistency; no API queries or new CI execution."
+        },
+        "inventory_count_boundary": {
+          "actual_unique_XML_testcases": 892,
+          "passed_subtests_separate": 22,
+          "suite_aggregate": 914,
+          "UI63_separate": true,
+          "no_global_sum_or_914_XML_identity_claim": true
+        },
+        "fresh_git_pinned_receipt": {
+          "path": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\root\\SOURCE-TO-B-FRESH-GIT.json",
+          "sha256": "82e9ee29d72ee051db811d80d1c65445882b3e06d60dec33a6df3b75fe10f350",
+          "at": "2027-01-02T15:09:13.689958+00:00",
+          "accepted_at": "2027-01-02T15:10:04.245508+00:00",
+          "age_at_acceptance_seconds": 50.55555,
+          "scope": "Receipt linkage only, no fresh fetch/worktree/ref checks by this reviewer"
+        },
+        "decision_boundaries": {
+          "may_use_accepted_inputs_for_local_B_planning": true,
+          "helper_review_complete": false,
+          "B_created_by_reviewer": false,
+          "B_pushed_authorized_by_this_review": false,
+          "native_window_return_or_handoff_established": false,
+          "production_publish_authorized": false,
+          "old_publish_approval_transferred": false,
+          "candidate_adopted_as_selected_data_only": true
+        },
+        "notes": [
+          "Earlier QA candidate_adopted=false/Source_wide_CI_accepted=false and Root originals candidate_adopted_into_B=false remain their bounded chronological facts. The later Root candidate_adopted=true selects this exact payload for local B planning while B remains null; it does not rewrite peer scope or create B.",
+          "Readiness clean-clone placeholder and manual redeploy remain conditional SKIP; no Host20/24 clean-clone or native /app pass is inferred.",
+          "The root_originals proof pins four peer reports but does not embed an obsolete root_ci hash; accepted root_ci pin is exactly current b4f9.",
+          "All reviewed evidence binds A=d025/M=e931. Negative fixture/history strings elsewhere in source are not confused with current identity pins."
+        ],
+        "limits": [
+          "This approval attaches only to SHA872f3b… accepted-input linkage for local B planning. It is not a review of the proposed helper, command execution, a created B graph/B47 or push action.",
+          "No archive/XML reparse or duplicate proof reconstruction, builds/tests/CI, repository helper execution, input/worktree/ref mutation, network, App/guard, financial/provider write or publication occurred. Only this private report was written.",
+          "Future helper/graph/B/push/CI/native/deployment gates and exact-version approval remain separate. The inventory shared window is not returned by this report."
+        ]
+      }
+    },
+    {
+      "path": "full40_current_delta/LOCAL-B-FREEZE-PROPOSAL/MANIFEST.json",
+      "sha256": "554bb83874388581d726867090a634c37d624775ff8bf3cde027265ec8c6f2e6",
+      "data": {
+        "schema_version": 1,
+        "status": "PRIVATE_PROPOSAL_NOT_APPLIED_NOT_EXECUTED",
+        "helper_sha256": "fc336b3d7620e49d528ffac5313ed489b33e26769fb7126d21e1237a17d643ef",
+        "accepted_root_input_sha256": "872f3b393efcf6b7d0d85cebdeb44e095d6f1eb55250c6ef0689f06f6864d1e6",
+        "files": [
+          {
+            "path": "QUALIFICATION-SCHEMA-REFERENCE.sanitized.json",
+            "bytes": 5968,
+            "sha256": "9f70569f9662dba596c9429c4d178fa4185265a91f2ae2c84d0d3f4a76c78fd9"
+          },
+          {
+            "path": "README.ar.md",
+            "bytes": 1963,
+            "sha256": "e07ac209c1ccc7cdc7bec8d0404bd5bdc70584cbbdf2252848fa90eb9b762d95"
+          },
+          {
+            "path": "STATIC-NOTE.json",
+            "bytes": 2368,
+            "sha256": "a6d1d83eafdbc7f591a86bab58daa8ca4aa3a185534e81bdc7c1387fcf9eba49"
+          },
+          {
+            "path": "freeze_local_B_intent_once.py.txt",
+            "bytes": 27241,
+            "sha256": "fc336b3d7620e49d528ffac5313ed489b33e26769fb7126d21e1237a17d643ef"
+          }
+        ]
+      }
+    },
+    {
+      "path": "full40_current_delta/LOCAL-B-FREEZE-PROPOSAL/STATIC-NOTE.json",
+      "sha256": "a6d1d83eafdbc7f591a86bab58daa8ca4aa3a185534e81bdc7c1387fcf9eba49",
+      "data": {
+        "schema_version": 1,
+        "status": "PROPOSAL_DATA_ONLY_NOT_APPLIED_NOT_EXECUTED",
+        "helper_file": "freeze_local_B_intent_once.py.txt",
+        "helper_bytes": 27241,
+        "helper_sha256": "fc336b3d7620e49d528ffac5313ed489b33e26769fb7126d21e1237a17d643ef",
+        "Root_schema": {
+          "path": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\root\\SOURCE-QUALIFICATION-ACCEPTED-INPUTS.json",
+          "sha256": "872f3b393efcf6b7d0d85cebdeb44e095d6f1eb55250c6ef0689f06f6864d1e6",
+          "schema_version": 1,
+          "decision": "ACCEPT_SOURCE_AND_NEW_CANDIDATE_FOR_LOCAL_B_ONLY",
+          "unchanged": true
+        },
+        "static_checks": {
+          "AST_parse_only": true,
+          "fixed_qualification872f": true,
+          "seven_mandatory_roles_literal": true,
+          "explicit_O_rejection_first_in_main": true,
+          "no_assert_mandatory_gates": true,
+          "one_commit_one_intent_add": true,
+          "no_push_checkout_reset_ref_update_merge": true,
+          "branch_commands_read_only": true,
+          "A_M_and_B_A_sole_parent_checks": true,
+          "7878_nonintent_exact_both_sides": true,
+          "actual_scope47_current_CLI": true,
+          "no_operational_guard_import_or_command": true,
+          "no_shell_subprocess": true,
+          "one_shot_and_failure_partial_logs": true,
+          "candidate_exact_pins": true
+        },
+        "line_guide": {
+          "seven_role_qualification": 233,
+          "CI_event_ID_reconciliation": 158,
+          "only_intent_write": 365,
+          "single_B_commit": 389,
+          "scope47_actual_CLI": 427,
+          "failure": 455
+        },
+        "limits": [
+          "Root must accept exact helper/hash, then independent QA review before Root copies or executes it. Existing872f Source qualification is not acceptance of this helper.",
+          "Only AST/text/hash checks were performed here; no CI original/artifact audit repeated, no helper/test/validator/scope CLI executed.",
+          "Scope47 runs after local B commit. If it fails, local B may exist; one-shot directory and receipts preserve it, with no reset/rollback/retry or push.",
+          "Strict872f and7 proof/candidate pins stop if any accepted bytes change. A new qualification needs explicit review, not bypassing the pins.",
+          "The historical handofffalse in872f is immutable input content, not a current Native/lease gate. No App/guard/lease/window or publishing work is added.",
+          "Root/WT/source/refs/network were not written or operated by this author; only private proposal data files were created."
+        ]
+      }
+    }
+  ],
+  "helper": {
+    "path": "freeze_local_B_intent_once.py.txt",
+    "sha256": "fc336b3d7620e49d528ffac5313ed489b33e26769fb7126d21e1237a17d643ef",
+    "content": "\"\"\"PROPOSAL DATA ONLY. Root and independent QA must review before copying/running.\n\nFreeze one LOCAL intent-only B. Never push, publish, or operate an App/guard.\n\"\"\"\nimport datetime\nimport hashlib\nimport json\nimport os\nimport pathlib\nimport subprocess\nimport sys\n\nROOT = pathlib.Path('D:/CodexTaskEvidence/AMASI/UNIFIED_FINANCE_ME931_20270102/root')\nWT = pathlib.Path('D:/CodexWorktrees/amasi-unified-finance-me931-20270102')\nA = 'd025a9defcbfe572720f31d015ee928fa25113b0'\nM = 'e9316b0aee1935f91fd6f404b24fdfd23a373450'\nTREE_A = 'bd6dacfeccdba7f892092e2f6fc7f56a48267394'\nBRANCH = 'codex/amasi-unified-finance-20270102-me931'\nPRODUCTION = 'hotfix/prod-snap-meta-final'\nFAMILY = 'amasi-profit-campaign-integration-20261231'\nINTENT = 'release/release-intent-v5.json'\nQUAL_PATH = ROOT / 'SOURCE-QUALIFICATION-ACCEPTED-INPUTS.json'\nQUAL_SHA = '872f3b393efcf6b7d0d85cebdeb44e095d6f1eb55250c6ef0689f06f6864d1e6'\nCANDIDATE = pathlib.Path('D:/CodexTaskEvidence/AMASI/UNIFIED_FINANCE_ME931_20270102/qa_current_acceptance/SOURCE-READINESS-53309743819/release-intent-v5.json')\nCANDIDATE_SHA = 'ad83153c87568d23b5df22499dfc2a39cc5562999dfac610df8bc857fc6d94f5'\nCANDIDATE_BYTES = 1834721\nRG = 'rg5-93f664d6c11f069c83f4c87f87e97dd78abc115c62c79b4d891b418c781efc0e'\nPROOF_PINS = {'root_ci': {'path': 'D:/CodexTaskEvidence/AMASI/UNIFIED_FINANCE_ME931_20270102/root/ROOT-SOURCE-ORIGINAL-CI-ROLLUP.json', 'sha256': 'b4f9dc98316e5a7e84cd8eb6804ea84f57279eec262b346e37ff576171974b08'}, 'peer_ci': {'path': 'D:/CodexTaskEvidence/AMASI/UNIFIED_FINANCE_ME931_20270102/full40_current_delta/SOURCE-ORIGINAL-CI-ROLLUP/SOURCE-ORIGINAL-CI-ROLLUP.sanitized.json', 'sha256': '578730ec2cc8a3702311d466b184f8a7807ad3a4d13abe7c44c4c789d2439a60'}, 'root_originals': {'path': 'D:/CodexTaskEvidence/AMASI/UNIFIED_FINANCE_ME931_20270102/root/ROOT-SOURCE-ORIGINALS-AND-CANDIDATE-READBACK.json', 'sha256': '82ecf373abe2dad89eb1f6cd462a03b78df7c12fb1cf860f63bbb0983f09954f'}, 'readiness': {'path': 'D:/CodexTaskEvidence/AMASI/UNIFIED_FINANCE_ME931_20270102/qa_current_acceptance/SOURCE-READINESS-53309743819/INDEPENDENT-READINESS-CANDIDATE-GIT-REVIEW.json', 'sha256': 'b6fa7fe6161ec1cb76fcbb32241f76a8ed755368060ff014771700f91321886c'}, 'amasi': {'path': 'D:/CodexTaskEvidence/AMASI/UNIFIED_FINANCE_ME931_20270102/cpu_source_contract/SOURCE-AMASI-53309743932/REVIEW.json', 'sha256': '4bf957ce5fab7c38e9b16e7c51afb621da8e71c87711d06731deee5d4b13dcb9'}, 'g47': {'path': 'D:/CodexTaskEvidence/AMASI/UNIFIED_FINANCE_ME931_20270102/cpu_source_contract/SOURCE-G47-53309743583/REVIEW.json', 'sha256': 'f24a22c801a4f66f92f34ddc4d1e474260210863ba0c63024fd15515580e971a'}, 'inventory_dispatch': {'path': 'D:/CodexTaskEvidence/AMASI/UNIFIED_FINANCE_ME931_20270102/qa_current_acceptance/SOURCE-INVENTORY-DISPATCH-53309812892/INDEPENDENT-INVENTORY-DISPATCH-REVIEW.json', 'sha256': 'd2c8131109ea057f060cd3979a7944ee7c0779e91ce0cd770d53501474b8329e'}}\nFRESH_SHA = '82e9ee29d72ee051db811d80d1c65445882b3e06d60dec33a6df3b75fe10f350'\nSKIP_IDS = {165094837201, 165094837234, 165095439677, 165095440136}\nADVANCED_SECURITY_ID = 165094776603\nOUT = ROOT / 'LOCAL-B-INTENT-FREEZE-ATTEMPT01'\nRECEIPT = ROOT / 'SOURCE-B-LOCAL-RECEIPT.json'\n\n\ndef require(condition, detail):\n    if not condition:\n        raise RuntimeError(detail)\n\n\ndef now():\n    return datetime.datetime.now(datetime.timezone.utc).isoformat()\n\n\ndef sha(data):\n    return hashlib.sha256(data).hexdigest()\n\n\ndef pairs_unique(pairs):\n    result = {}\n    for key, value in pairs:\n        require(key not in result, 'Duplicate JSON key: ' + key)\n        result[key] = value\n    return result\n\n\ndef parse(data):\n    return json.loads(data, object_pairs_hook=pairs_unique)\n\n\ndef same_path(left, right):\n    return pathlib.Path(left).resolve(strict=True) == pathlib.Path(right).resolve(strict=True)\n\n\ndef unique_ids(values, count, label):\n    require(isinstance(values, list), label + ' must be a list')\n    require(len(values) == count and all(type(x) is int for x in values), label + ' count/type mismatch')\n    require(len(set(values)) == count, label + ' duplicate IDs')\n    return set(values)\n\n\n# One-shot marker precedes every input read. Never remove or reuse an attempt.\nrequire(not OUT.exists(), 'An attempt already exists: inspect it; do not repeat.')\nOUT.mkdir()\nSTATE = {\n    'at': now(), 'state': 'STARTED_LOCAL_B_NOT_ACCEPTED', 'Source_A': A,\n    'base_M': M, 'source_tree': TREE_A, 'branch': BRANCH,\n    'candidate_sha256': CANDIDATE_SHA, 'release_id': RG,\n    'helper_sha256': None,\n    'optimized': bool(sys.flags.optimize), 'candidate_written': False,\n    'B': None, 'scope47_passed': False, 'completed': False,\n    'pushed': False, 'B_CI': None, 'owner_publish_approval': False,\n    'native_App_or_guard_or_publish': False,\n}\n(OUT / 'STARTED.json').write_text(json.dumps(STATE, indent=2) + '\\n', encoding='utf-8')\n\n\ndef checkpoint(step, edge, **updates):\n    STATE.update(updates)\n    STATE.update(at=now(), step=step, edge=edge)\n    encoded = json.dumps(STATE, indent=2) + '\\n'\n    (OUT / 'STATE.json').write_text(encoded, encoding='utf-8')\n    RECEIPT.write_text(encoded, encoding='utf-8')\n    with (OUT / 'TRANSITIONS.jsonl').open('a', encoding='utf-8') as handle:\n        handle.write(json.dumps({'at': STATE['at'], 'step': step, 'edge': edge,\n                                 'B': STATE['B'], 'pushed': False}) + '\\n')\n\n\nENV = dict(os.environ)\nfor name in ('GIT_DIR', 'GIT_WORK_TREE', 'GIT_INDEX_FILE', 'GIT_COMMON_DIR',\n             'GIT_OBJECT_DIRECTORY', 'GIT_ALTERNATE_OBJECT_DIRECTORIES'):\n    ENV.pop(name, None)\nENV.update(GIT_TERMINAL_PROMPT='0', GIT_NO_LAZY_FETCH='1', PYTHONDONTWRITEBYTECODE='1')\n\n\ndef command(label, argv, *, env=None, timeout=180):\n    checkpoint(label, 'before')\n    (OUT / (label + '.command.json')).write_text(\n        json.dumps({'argv': argv, 'cwd': str(WT), 'timeout': timeout}, indent=2) + '\\n',\n        encoding='utf-8')\n    try:\n        result = subprocess.run(argv, cwd=WT, env=ENV if env is None else env,\n                                capture_output=True, timeout=timeout)\n    except subprocess.TimeoutExpired as exc:\n        (OUT / (label + '.timeout.stdout')).write_bytes(exc.stdout or b'')\n        (OUT / (label + '.timeout.stderr')).write_bytes(exc.stderr or b'')\n        checkpoint(label, 'timeout', last_exception='TimeoutExpired')\n        raise\n    (OUT / (label + '.stdout')).write_bytes(result.stdout)\n    (OUT / (label + '.stderr')).write_bytes(result.stderr)\n    (OUT / (label + '.returncode.json')).write_text(json.dumps({'returncode': result.returncode}) + '\\n')\n    checkpoint(label, 'after', last_returncode=result.returncode)\n    require(result.returncode == 0, label + ': nonzero exit ' + str(result.returncode))\n    return result.stdout\n\n\ndef git(label, *args):\n    return command(label, ['git', '-c', 'core.autocrlf=false', '-c',\n                           'credential.interactive=false', *args])\n\n\ndef tree_map(label, ref):\n    raw = git(label, 'ls-tree', '-r', '-z', '--full-tree', ref)\n    result = {}\n    for record in raw.split(b'\\0'):\n        if not record:\n            continue\n        header, path = record.split(b'\\t', 1)\n        mode, kind, oid = header.split(b' ')\n        require(path not in result, label + ': duplicate tree path')\n        result[path] = (mode, kind, oid)\n    require(len(result) == 7879 and INTENT.encode() in result,\n            label + ': expected7879 tree records including one intent')\n    return result\n\n\ndef nonintent(records):\n    return {key: value for key, value in records.items() if key != INTENT.encode()}\n\n\ndef paths(raw):\n    require(raw.endswith(b'\\0'), 'Expected nonempty NUL-terminated Git path list')\n    values = raw[:-1].split(b'\\0')\n    require(all(values) and len(set(values)) == len(values), 'Malformed/duplicate Git paths')\n    return values\n\n\ndef validate_ci(root_ci, peer, expected):\n    all_runs = unique_ids(expected['all_run_ids'], 27, 'expected all runs')\n    prs = unique_ids(expected['PR_run_ids'], 26, 'expected PR runs')\n    require(expected['dispatch_run_id'] == 53309812892, 'Wrong inventory dispatch')\n    require(not prs & {53309812892} and all_runs == prs | {53309812892}, 'Events overlap')\n    all_checks = unique_ids(expected['all_check_ids'], 58, 'expected check IDs')\n    require(unique_ids(expected['skip_check_ids'], 4, 'expected skipped checks') == SKIP_IDS,\n            'Wrong skip set')\n    require(expected['AdvancedSecurity_check_id'] == ADVANCED_SECURITY_ID,\n            'Wrong AdvancedSecurity ID')\n    for key, value in {'workflow_count': 27, 'PR_workflows': 26, 'dispatch_workflows': 1,\n                       'Actions_jobs': 57, 'check_count': 58, 'check_success': 54,\n                       'check_skip': 4}.items():\n        require(type(expected[key]) is int and expected[key] == value, 'Wrong expected CI ' + key)\n\n    def normalize(entries):\n        require(isinstance(entries, list) and len(entries) == 27, 'Missing original runs')\n        runs, jobs, pr_jobs, dispatch_jobs = {}, {}, set(), set()\n        for row in entries:\n            rid = row['id']\n            require(type(rid) is int and rid in all_runs and rid not in runs, 'Unknown/duplicate run')\n            event = 'pull_request' if rid in prs else 'workflow_dispatch'\n            require(row['event'] == event and row['head_sha'] == A and\n                    type(row['run_attempt']) is int and row['run_attempt'] == 1 and\n                    row['status'] == 'completed' and row['conclusion'] == 'success',\n                    'Original run identity/event/attempt/state mismatch')\n            local = {}\n            for job in row['jobs']:\n                jid = job['id']\n                require(type(jid) is int and jid not in jobs and job['run_id'] == rid,\n                        'Duplicate/wrong job run identity')\n                require(job['head_sha'] == A and type(job['run_attempt']) is int and\n                        job['run_attempt'] == 1 and job['status'] == 'completed' and\n                        job['conclusion'] == ('skipped' if jid in SKIP_IDS else 'success'),\n                        'Original job identity/attempt/state mismatch')\n                value = (job['run_id'], job['head_sha'], job['run_attempt'], job['name'],\n                         job['status'], job['conclusion'])\n                jobs[jid] = value\n                local[jid] = value\n                (pr_jobs if event == 'pull_request' else dispatch_jobs).add(jid)\n            runs[rid] = (row['path'], row['name'], event, row['head_sha'],\n                         row['run_attempt'], row['status'], row['conclusion'], local)\n        require(set(runs) == all_runs and len(jobs) == 57 and\n                len(pr_jobs) == 55 and len(dispatch_jobs) == 2 and not pr_jobs & dispatch_jobs,\n                'Original run/job groups incomplete or mixed')\n        require(SKIP_IDS <= pr_jobs and set(jobs) | {ADVANCED_SECURITY_ID} == all_checks and\n                ADVANCED_SECURITY_ID not in jobs, 'Wrong job/extra check reconciliation')\n        require(runs[53309812892][0] == '.github/workflows/inventory-integrity-2703.yml',\n                'Wrong dispatch workflow')\n        return runs, jobs\n\n    root_runs, jobs = normalize(root_ci['runs'])\n    peer_runs, peer_jobs = normalize(peer['workflow_runs'])\n    require(root_runs == peer_runs and jobs == peer_jobs, 'Root/peer original run/job sets differ')\n    require(len(root_ci['checks']) == 58 and len({x['id'] for x in root_ci['checks']}) == 58,\n            'Duplicate/missing checks')\n    require({x['id'] for x in root_ci['checks']} == all_checks, 'Check ID set differs')\n    for row in root_ci['checks']:\n        require(row['head_sha'] == A and row['status'] == 'completed' and\n                row['conclusion'] == ('skipped' if row['id'] in SKIP_IDS else 'success'),\n                'Check state/source mismatch')\n    require(root_ci['skipIDs'] == sorted(SKIP_IDS) or set(root_ci['skipIDs']) == SKIP_IDS,\n            'Root skipped check set differs')\n    extra = peer['AdvancedSecurity']\n    require(extra['id'] == ADVANCED_SECURITY_ID and extra['head_sha'] == A and\n            extra['app'] == 'github-advanced-security' and extra['status'] == 'completed' and\n            extra['conclusion'] == 'success', 'Extra AdvancedSecurity check is not successful on A')\n    require(all(type(value) is bool and value for value in peer['checks'].values()),\n            'Peer data review has an unpassed check')\n    require(root_ci['Root_peer_all27_run57_job_ID_status_sets_exact'] is True and\n            root_ci['old_CI_transferred'] is False and\n            root_ci['artifact_or_native_acceptance_inferred'] is False,\n            'Root CI acceptance limits differ')\n\n\ndef qualify():\n    checkpoint('qualify-inputs', 'before')\n    raw = QUAL_PATH.read_bytes()\n    require(sha(raw) == QUAL_SHA, 'Root qualification bytes changed; requalify, do not bypass')\n    accepted = parse(raw)\n    require(type(accepted['schema_version']) is int and accepted['schema_version'] == 1 and\n            accepted['decision'] == 'ACCEPT_SOURCE_AND_NEW_CANDIDATE_FOR_LOCAL_B_ONLY',\n            'Wrong Root decision/schema')\n    require((accepted['Source_A'], accepted['base_M'], accepted['source_tree'], accepted['branch'])\n            == (A, M, TREE_A, BRANCH) and same_path(accepted['worktree'], WT),\n            'Root source/base/tree/branch/worktree pins differ')\n    for key in ('B_pushed', 'production_publish_authorized', 'financial_native_role_return_received',\n                'native_App_or_guard_or_publish', 'old_acceptance_transferred'):\n        require(accepted[key] is False, 'Qualification is not limited local-B-only: ' + key)\n    require(accepted['B'] is None and accepted['candidate_adopted'] is True,\n            'Existing B or candidate not selected by Root')\n    rows = accepted['proofs']\n    require(isinstance(rows, list) and len(rows) == 7 and\n            len({x['role'] for x in rows}) == 7 and\n            {x['role'] for x in rows} == set(PROOF_PINS), 'Exactly seven distinct review roles required')\n    proofs = {}\n    for row in rows:\n        role = row['role']\n        pin = PROOF_PINS[role]\n        require(same_path(row['path'], pin['path']) and row['sha256'] == pin['sha256'],\n                'Wrong review path/hash for ' + role)\n        data = pathlib.Path(row['path']).read_bytes()\n        require(sha(data) == pin['sha256'], 'Review bytes changed: ' + role)\n        body = parse(data)\n        require(body.get('Source_A', body.get('source_A', body.get('A'))) == A and\n                body.get('base_M', body.get('M')) == M, 'Review A/M differ: ' + role)\n        if role in ('readiness', 'amasi', 'g47', 'inventory_dispatch'):\n            require(body.get('Source_tree', body.get('source_tree')) == TREE_A,\n                    'Review tree differs: ' + role)\n        if role in ('readiness', 'amasi', 'g47'):\n            require(body['attempt'] == 1 and all(type(v) is bool and v for v in body['checks'].values()),\n                    'Review is not a passed original: ' + role)\n        proofs[role] = body\n    validate_ci(proofs['root_ci'], proofs['peer_ci'], accepted['expected_CI'])\n    originals = proofs['root_originals']\n    require(originals['candidate_full_Git_manifests_and_critical_hashes_exact'] is True and\n            originals['candidate_sha256'] == CANDIDATE_SHA and\n            originals['candidate_release_id_as_data'] == RG and\n            originals['old_acceptance_transferred'] is False, 'Root candidate/originals differ')\n    readiness = proofs['readiness']\n    require(readiness['run'] == 53309743819 and readiness['artifact'] == 18470890747 and\n            readiness['event'] == 'pull_request' and readiness['workflow_conclusion'] == 'success' and\n            readiness['candidate_sha256'] == CANDIDATE_SHA and\n            readiness['candidate_release_id_as_data'] == RG, 'Readiness candidate binding differs')\n    require(proofs['amasi']['run'] == 53309743932 and proofs['g47']['run'] == 53309743583,\n            'Wrong original AMASI/G47 runs')\n    inv = proofs['inventory_dispatch']\n    require(inv['run_id'] == 53309812892 and inv['run_attempt'] == 1 and\n            inv['event'] == 'workflow_dispatch' and inv['workflow_conclusion'] == 'success' and\n            inv['B_created_or_adopted'] is False and inv['Production_changed'] is False,\n            'Inventory dispatch review differs')\n    pin = accepted['candidate']\n    require(same_path(pin['path'], CANDIDATE) and pin['sha256'] == CANDIDATE_SHA and\n            pin['bytes'] == CANDIDATE_BYTES and pin['release_id'] == RG and\n            pin['run'] == 53309743819 and pin['artifact'] == 18470890747 and\n            pin['Source_A'] == A and pin['base_M'] == M, 'Wrong candidate pins')\n    fresh = accepted['fresh_git']\n    require(same_path(fresh['path'], ROOT / 'SOURCE-TO-B-FRESH-GIT.json') and\n            fresh['sha256'] == FRESH_SHA, 'Wrong accepted fresh-Git record')\n    fresh_bytes = pathlib.Path(fresh['path']).read_bytes()\n    require(sha(fresh_bytes) == FRESH_SHA, 'Accepted fresh-Git bytes changed')\n    fg = parse(fresh_bytes)\n    require((fg['Source_A'], fg['base_M'], fg['tree'], fg['branch']) == (A, M, TREE_A, BRANCH),\n            'Fresh-Git record identity differs')\n    for key in ('origin_exact_M', 'remote_exact_A', 'worktree_clean', 'source_paths46',\n                'sole_parent_M', 'full_history_intent_unchanged'):\n        require(fg[key] is True, 'Unpassed accepted fresh-Git predicate: ' + key)\n    require(fg['fresh_fetch_exit'] == 0, 'Accepted fresh fetch failed')\n    candidate = CANDIDATE.read_bytes()\n    require(len(candidate) == CANDIDATE_BYTES and sha(candidate) == CANDIDATE_SHA,\n            'Candidate bytes differ')\n    payload = parse(candidate)\n    require(payload['kind'] == 'mezan_emergent_release_intent_v1' and\n            type(payload['schema_version']) is int and payload['schema_version'] == 2 and\n            type(payload['protocol_version']) is int and payload['protocol_version'] == 5 and\n            payload['branch'] == PRODUCTION and payload['source_git_sha'] == A and\n            payload['source_base_git_sha'] == M, 'Candidate typed header differs')\n    identity = payload['runtime_identity']\n    require(identity['kind'] == 'mezan_runtime_release_identity_v5' and\n            type(identity['schema_version']) is int and identity['schema_version'] == 2 and\n            type(identity['protocol_version']) is int and identity['protocol_version'] == 5 and\n            identity['branch'] == PRODUCTION and identity['source_git_sha'] == A and\n            identity['source_base_git_sha'] == M and identity['release_id'] == RG,\n            'Candidate runtime identity differs')\n    (OUT / 'ROOT-QUALIFICATION-INPUTS.json').write_bytes(raw)\n    checkpoint('qualify-inputs', 'after', seven_current_roles_accepted=True,\n               qualification_sha256=QUAL_SHA)\n    return candidate\n\n\ndef main():\n    if sys.flags.optimize:\n        raise RuntimeError('Optimized Python is prohibited for this one-shot freeze')\n    checkpoint('self-identity', 'before')\n    checkpoint('self-identity', 'after', helper_sha256=sha(pathlib.Path(__file__).read_bytes()))\n    candidate = qualify()\n    require(git('HEAD-before', 'rev-parse', 'HEAD').decode().strip() == A, 'HEAD is not A')\n    require(git('branch-before', 'branch', '--show-current').decode().strip() == BRANCH,\n            'Wrong source branch')\n    require(not git('clean-before', 'status', '--porcelain=v1', '-z'), 'Worktree not clean')\n    require(git('A-parents', 'rev-list', '--parents', '-n', '1', A).decode().split() == [A, M],\n            'A does not have sole parent M')\n    require(git('A-tree', 'rev-parse', A + '^{tree}').decode().strip() == TREE_A,\n            'A tree differs')\n    require(not git('A-intent-history', 'rev-list', '--full-history', M + '..' + A,\n                    '--', INTENT), 'Source history touched intent')\n    source_paths = paths(git('source46-paths', 'diff', '--name-only', '-z', '--no-renames',\n                            '--diff-filter=ACDMRT', M + '...' + A))\n    require(len(source_paths) == 46 and INTENT.encode() not in source_paths,\n            'A is not the46-source-path delta')\n    amap = tree_map('A-all-records', A)\n    require(len(nonintent(amap)) == 7878, 'A nonintent count differs')\n    git('fresh-fetch-M', 'fetch', '--no-tags', 'origin',\n        'refs/heads/' + PRODUCTION + ':refs/remotes/origin/' + PRODUCTION)\n    require(git('fresh-origin-M', 'rev-parse', 'origin/' + PRODUCTION).decode().strip() == M,\n            'Production advanced; stop without candidate write')\n    require(git('remote-A-before', 'ls-remote', 'origin', 'refs/heads/' + BRANCH).decode().split()\n            == [A, 'refs/heads/' + BRANCH], 'Remote source branch is not exactly A')\n    require(git('HEAD-before-write', 'rev-parse', 'HEAD').decode().strip() == A and\n            not git('clean-before-write', 'status', '--porcelain=v1', '-z'), 'Source changed')\n    require(sha(QUAL_PATH.read_bytes()) == QUAL_SHA and sha(CANDIDATE.read_bytes()) == CANDIDATE_SHA,\n            'Accepted inputs changed before write')\n    target = WT / INTENT\n    require(target.is_file() and not target.is_symlink() and\n            target.resolve(strict=True).parent == (WT / 'release').resolve(strict=True),\n            'Intent target is not the existing tracked regular file')\n    checkpoint('write-candidate-intent-only', 'before')\n    target.write_bytes(candidate)\n    require(target.read_bytes() == candidate, 'Written intent is not exact candidate bytes')\n    checkpoint('write-candidate-intent-only', 'after', candidate_written=True)\n    require(paths(git('working-delta-only-intent', 'diff', '--name-only', '-z', '--no-renames', A))\n            == [INTENT.encode()], 'Working delta is not intent-only')\n    require(not git('untracked-after-write', 'ls-files', '--others', '--exclude-standard'),\n            'Untracked worktree files appeared')\n    git('stage-only-intent', 'add', '--', INTENT)\n    require(paths(git('staged-delta-only-intent', 'diff', '--cached', '--name-only', '-z',\n                      '--no-renames', A)) == [INTENT.encode()], 'Staged delta is not intent-only')\n    staged_tree = git('prospective-B-tree', 'write-tree').decode().strip()\n    staged = tree_map('prospective-B-records', staged_tree)\n    require(nonintent(staged) == nonintent(amap) and len(nonintent(staged)) == 7878,\n            'Some nonintent blob/mode/type changed before commit')\n    require(staged[INTENT.encode()][:2] == amap[INTENT.encode()][:2],\n            'Intent mode/type changed')\n    git('diff-check-before-B', 'diff', '--cached', '--check')\n    require(git('HEAD-before-B', 'rev-parse', 'HEAD').decode().strip() == A and\n            sha(QUAL_PATH.read_bytes()) == QUAL_SHA, 'Input/HEAD changed before commit')\n    require(git('branch-before-B', 'branch', '--show-current').decode().strip() == BRANCH and\n            not git('unstaged-before-B', 'diff', '--name-only'), 'Branch/unstaged source changed')\n    require(git('index-tree-before-B', 'write-tree').decode().strip() == staged_tree,\n            'Index tree changed before commit')\n    checkpoint('commit-B-once', 'before', prospective_B_tree=staged_tree)\n    git('commit-B-intent-only', 'commit', '-m',\n        'chore: bind qualified unified finance source to intent-only release B')\n    B = git('B-object', 'rev-parse', 'HEAD').decode().strip()\n    checkpoint('commit-B-once', 'after', B=B)\n    require(git('B-all-parents', 'rev-list', '--parents', '-n', '1', B).decode().split() == [B, A],\n            'B does not have sole parent A')\n    require(git('B-tree', 'rev-parse', B + '^{tree}').decode().strip() == staged_tree,\n            'Committed tree differs from verified prospective B')\n    require(paths(git('A-B-intent-only', 'diff', '--name-only', '-z', '--no-renames', A, B))\n            == [INTENT.encode()], 'A-to-B delta is not intent-only')\n    require(git('B-intent-bytes', 'show', B + ':' + INTENT) == candidate,\n            'Committed intent differs from candidate')\n    bmap = tree_map('B-all-records', B)\n    require(nonintent(bmap) == nonintent(amap) and len(nonintent(bmap)) == 7878,\n            'B changed a nonintent blob/mode/type')\n    require(bmap[INTENT.encode()][:2] == amap[INTENT.encode()][:2],\n            'Committed intent mode/type differs')\n    require(not git('B-clean-before-scope', 'status', '--porcelain=v1', '-z'), 'B is not clean')\n    all_paths_raw = git('M-to-B-all-paths', 'diff', '--name-only', '-z', '--no-renames',\n                        '--diff-filter=ACDMRT', M + '...' + B)\n    all_paths = paths(all_paths_raw)\n    require(len(all_paths) == 47 and set(all_paths) == set(source_paths) | {INTENT.encode()},\n            'M-to-B envelope is not complete47')\n    path_file = OUT / 'actual-M-to-B-paths.nul'\n    path_file.write_bytes(all_paths_raw)\n    metadata = {\n        'GITHUB_REPOSITORY': 'AMASI-SA/AMASI-SA',\n        'PULL_REQUEST_HEAD_REPOSITORY': 'AMASI-SA/AMASI-SA',\n        'PULL_REQUEST_BASE_REPOSITORY': 'AMASI-SA/AMASI-SA',\n        'PULL_REQUEST_HEAD_REF': BRANCH, 'PULL_REQUEST_BASE_REF': PRODUCTION,\n        'GITHUB_EVENT_NAME': 'pull_request', 'PULL_REQUEST_BASE_SHA': M,\n        'PULL_REQUEST_HEAD_SHA': B,\n    }\n    scope_env = dict(ENV)\n    scope_env.pop('REVIEWED_B', None)\n    scope_env.pop('MEZAN_RELEASE_USE_REVIEWED_INTENT', None)\n    scope_env.update(metadata)\n    (OUT / 'local-scope-metadata.json').write_text(json.dumps(metadata, indent=2) + '\\n')\n    result = command('actual-scope47-Git-only',\n                     [sys.executable, '-B', 'scripts/amasi_ai_scope_profile.py',\n                      'check-profit-campaign-deployment-paths', '--paths-nul', str(path_file)],\n                     env=scope_env)\n    verdict = parse(result)\n    require(isinstance(verdict, dict) and set(verdict) == {'ok', 'profile', 'validated_paths'} and\n            verdict['ok'] is True and type(verdict['validated_paths']) is int and\n            verdict == {'ok': True, 'profile': FAMILY, 'validated_paths': 47},\n            'Actual Git-only scope47 did not produce the exact bounded acceptance')\n    checkpoint('actual-scope47-Git-only', 'accepted', scope47_passed=True,\n               source_paths=46, envelope_paths=47, nonintent_exact_A=7878)\n    require(git('B-final-HEAD', 'rev-parse', 'HEAD').decode().strip() == B and\n            git('B-final-branch', 'branch', '--show-current').decode().strip() == BRANCH and\n            not git('B-final-clean', 'status', '--porcelain=v1', '-z'),\n            'Final local B/branch/clean state differs')\n    require(git('remote-A-after-local-B', 'ls-remote', 'origin', 'refs/heads/' + BRANCH)\n            .decode().split() == [A, 'refs/heads/' + BRANCH], 'Remote no longer A; no push inferred')\n    checkpoint('complete-local-B-only', 'after', state='LOCAL_B_FROZEN_SCOPE47_PASSED_NOT_PUSHED',\n               completed=True, pushed=False)\n    print(json.dumps(STATE))\n\n\ntry:\n    main()\nexcept BaseException as exc:\n    STATE.update(at=now(), state='STOPPED_FAILURE_LOCAL_STATE_MAY_EXIST_DO_NOT_REPEAT',\n                 exception_type=type(exc).__name__, detail=str(exc)[:1000],\n                 completed=False, pushed=False)\n    (OUT / 'FAILURE.json').write_text(json.dumps(STATE, indent=2) + '\\n', encoding='utf-8')\n    RECEIPT.write_text(json.dumps(STATE, indent=2) + '\\n', encoding='utf-8')\n    raise\n"
+  }
+}
