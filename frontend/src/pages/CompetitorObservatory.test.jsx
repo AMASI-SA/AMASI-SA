@@ -177,6 +177,26 @@ test("round success status and exhaustion evidence match the worker response", a
     await render(); await click("سجل الرصد"); expect(container.textContent).toContain("مكتملة"); expect(container.textContent).toContain("ثبت الوصول إلى نهاية القائمة");
 });
 
+test("historical round proof is shown only when its bounded summary exists, including duplicate and quarantine rows", async () => {
+    const normalGet = api.get.getMockImplementation();
+    const rounds = [
+        { id: "verified", status: "succeeded", product_count: 35, evidence: { exhausted: true, terminal_confirmed: true, api_order_matches: true, batches: 2 } },
+        { id: "missing", status: "succeeded", product_count: 35 },
+        { id: "duplicate-missing", status: "succeeded", duplicate_observation: true, product_count: 35 },
+        { id: "isolated", status: "quarantined", product_count: 35 },
+    ].map((row) => ({ ...row, source_id: "list-a" }));
+    api.get.mockImplementation((url, options) => url.endsWith("/runs")
+        ? Promise.resolve({ data: { runs: rounds } }) : normalGet(url, options));
+    await render(); await click("سجل الرصد");
+    const rows = [...container.querySelectorAll("tbody tr")];
+    expect(rows).toHaveLength(4);
+    expect(rows[0].textContent).toContain("ثبت الوصول إلى نهاية القائمة");
+    for (const row of rows.slice(1)) {
+        expect(row.textContent).toContain("اكتمال التحميل غير مثبت");
+        expect(row.textContent).not.toContain("ثبت الوصول إلى نهاية القائمة");
+    }
+});
+
 test("known availability aliases and source image context are preserved", async () => {
     report.products = [{ ...product, availability: "available" }, { ...product, product_id: "p-2", title: "قطعة أخرى", availability: "unavailable" }];
     await render();

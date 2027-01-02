@@ -1,0 +1,71 @@
+{
+  "task_id": "2673",
+  "branch": "codex/competitor-observatory-2673-destination-je931-clean",
+  "base_sha": "891e2c579bbd1742b97c791d422524b0824c9ffa",
+  "reviewed_predecessor_PR": 2708,
+  "reviewed_predecessor_source": "db118490d0382b81b72df69482009405dec9f1bb",
+  "review_instruction": "https://github.com/AMASI-SA/AMASI-SA/pull/2702#issuecomment-8260484782",
+  "state": "FRESH_SOURCE_AFTER_INVENTORY_E931_ORIGINAL_CI_PENDING",
+  "source_shape": "One new source commit directly above latest production J; no old branch ancestry or merge.",
+  "reviewed_transfer": {
+    "runtime_files": 3,
+    "test_files": 6,
+    "runtime_and_tests_9_Git_blobs_identical_to_reviewed_source": true,
+    "old_and_new_base_equal_in_9_paths_before_transfer": true,
+    "total_changed_paths_including_this_document": 10,
+    "other_followups_2705_2707_2715_SSR_included": false
+  },
+  "behavior": [
+    "Only explicit same-profile slash aliases qualify; registered source identity is retained separately from observed URL.",
+    "Independent source UUIDs and atomic owner/destination uniqueness retain old history and reject conflicting writes without returning another source's success.",
+    "Run proof belongs to the qualified owner/source/run/definition; missing proof does not borrow another observation."
+  ],
+  "verification": {
+    "reviewed_code_transfer": "PASS: exact indexed Git bytes and before-transfer base comparison",
+    "first_original_CI_for_this_source": "PENDING",
+    "fresh_candidate_and_source_manifest_review": "PENDING",
+    "previous_source_successes_transferred": false,
+    "inherited_new_J_source_tests_and_intent_preserved": true
+  },
+  "release_state": {
+    "current_origin_advanced_by_PR": 2714,
+    "different_active_lease_reported_by_coordinator": true,
+    "actual_current_source_role_or_ACK": "PENDING owner closure and explicit coordination",
+    "candidate_adopted": false,
+    "intent_B_created": false,
+    "shared_App_or_lease_changed": false,
+    "merged_or_published": false
+  },
+  "canonical_followup": "docs/operations/COMPETITOR-OBSERVATORY-2673/STATUS.json on codex/competitor-observatory-2673-ops",
+  "private_live_acceptance_separate": true,
+  "schedule_worker_policy_or_history_changed": false,
+  "production_changed_by_this_source": false,
+  "next_safe_action": "Fresh current-source tests, push Draft and complete original CI/candidate review; exact inventory verify completion/inactive plus current role/native gates before any shared release action.",
+  "original_reviewed_PR": 2702,
+  "historical_qualified_source_2718": {
+    "source": "bfafef07bf53de0007b280ed2386c8428e9114fc",
+    "base": "891e2c579bbd1742b97c791d422524b0824c9ffa",
+    "PR": 2718,
+    "results_not_transferred": true
+  },
+  "source_base_sha": "e9316b0aee1935f91fd6f404b24fdfd23a373450",
+  "pull_request": null,
+  "observed_at_utc": "2027-01-02T15:09:54.370377+00:00",
+  "source_base_transition": {
+    "source_method": "One new commit directly above latest production J; copy reviewed nine runtime/test files byte-for-byte from2718 and update only this document",
+    "base": "e9316b0aee1935f91fd6f404b24fdfd23a373450",
+    "previous_base": "891e2c579bbd1742b97c791d422524b0824c9ffa",
+    "incoming_inventory_paths_preserved": 65,
+    "incoming_intent_content_and_history_unchanged": true,
+    "other_followups_not_combined": [
+      2715,
+      2724
+    ]
+  },
+  "release_coordination": {
+    "owner_requested_release_after_inventory": true,
+    "current_inventory_lease_not_touched": true,
+    "last_seen_inventory_verify_pending": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8309516476",
+    "qualification_without_App_or_lease_or_window_reservation": true
+  }
+}

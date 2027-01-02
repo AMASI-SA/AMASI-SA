@@ -52,6 +52,21 @@ def profile_for_url(url: str, config: dict) -> dict | None:
     return None
 
 
+def list_destination_variants(url: str, config: dict) -> list[str]:
+    """One category slash alias only when the same profile permits both forms.
+
+    This does not alter general URL normalization or the approved path policy.
+    Hosts, category identifiers and the complete query remain byte-identical.
+    """
+    canonical = canonicalize_url(url)
+    parts = urlsplit(canonical)
+    profile = profile_for_url(canonical, config)
+    if profile is None or not re.fullmatch(r"/category/[A-Za-z0-9]+/?", parts.path):
+        return [canonical]
+    alternate = parts._replace(path=parts.path[:-1] if parts.path.endswith("/") else parts.path + "/").geturl()
+    return [canonical, alternate] if profile_for_url(alternate, config) is profile else [canonical]
+
+
 def permitted_resource(url: str, hosts: set[str]) -> bool:
     try:
         parts = urlsplit(url)
