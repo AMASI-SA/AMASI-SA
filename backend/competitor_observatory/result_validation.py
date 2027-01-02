@@ -15,7 +15,7 @@ from urllib.parse import parse_qsl, urlsplit
 from .comparison import validate_products
 from .http_contract import (COLLECTION_MAX_BYTES as MAX_RESPONSE_BYTES, MAX_PAGES, MAX_PRODUCTS,
                             PREVIEW_MAX_BYTES as PREVIEW_RESPONSE_BYTES)
-from .safety import canonicalize_url, permitted_resource, profile_for_url
+from .safety import canonicalize_url, list_destination_variants, permitted_resource, profile_for_url
 
 _IDENTITY = re.compile(r"[A-Za-z0-9_-]{1,150}")
 _DIGEST = re.compile(r"[a-f0-9]{64}")
@@ -91,7 +91,7 @@ def _destination(source, result, config, kind):
     if not isinstance(result.get("url"), str):
         _fail("remote_source_invalid")
     actual = canonicalize_url(result["url"])
-    if actual != expected:
+    if actual not in list_destination_variants(expected, config):
         _fail("remote_source_changed")
     supplied = [v for k, v in parse_qsl(urlsplit(actual).query, keep_blank_values=True)
                 if k in {"sort", "sort_by", "sortBy"}]
@@ -101,7 +101,9 @@ def _destination(source, result, config, kind):
             or result.get("profile_id", profile["id"]) != profile["id"]
             or source.get("sort", "best_selling") != "best_selling"):
         _fail("remote_source_changed")
-    return actual, profile
+    # Keep the approved source identity, including its registered slash form.
+    # The observed document URL is retained separately after all facts pass.
+    return expected, profile
 
 
 def _products(value, profile, *, preview):
@@ -320,7 +322,8 @@ def _validate(kind, result, source, config):
         "pending_requests": 0, "budgets": {"duration_seconds": duration,
             "batch_count": budgets["batch_count"], "request_count": budgets["request_count"]},
         "end_reason": "preview_only" if preview else "terminal_confirmed"}
-    normalized_evidence = {"observation_facts": normalized_facts, "exhausted": not preview,
+    normalized_evidence = {"observation_facts": normalized_facts, "document_url": canonicalize_url(result["url"]),
+        "exhausted": not preview,
         "terminal_confirmed": not preview, "api_order_matches": True, "unique_count": len(dom_ids),
         "api_raw_card_count": api_raw_count, "api_duplicate_count": api_raw_count - len(api_ids),
         "reason": "preview_only" if preview else "terminal_confirmed"}
