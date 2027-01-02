@@ -1,0 +1,167 @@
+{
+  "state": "CURRENT_SOURCE_FREEZE_INPUTS_ACCEPTED_NATIVE_NOT_AUTHORIZED",
+  "accepted_inputs": {
+    "at": "2027-01-02T14:19:55.275648+00:00",
+    "decision": "ACCEPT_SOURCE_FREEZE_ONLY_NEW_CI_AND_B_PENDING",
+    "new_base_M": "e9316b0aee1935f91fd6f404b24fdfd23a373450",
+    "staged_tree": "bd6dacfeccdba7f892092e2f6fc7f56a48267394",
+    "branch": "codex/amasi-unified-finance-20270102-me931",
+    "independent_reviews": [
+      {
+        "role": "qa_staged_source",
+        "path": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\qa_current_acceptance\\ACTUAL-STAGED-BD6D-INDEPENDENT-REVIEW.json",
+        "sha256": "35597f6943db35b56a0f3f1190f866bac5ca231accd86b18e1f3f80b99289037",
+        "new_base_M": "e9316b0aee1935f91fd6f404b24fdfd23a373450",
+        "staged_tree": "bd6dacfeccdba7f892092e2f6fc7f56a48267394"
+      },
+      {
+        "role": "cpu_upstream_compatibility",
+        "path": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\cpu_source_contract\\REVIEW.json",
+        "sha256": "ba75496b95245b975985eece5cc00abdd522af50d2117b146b1088f542cc2362",
+        "new_base_M": "e9316b0aee1935f91fd6f404b24fdfd23a373450",
+        "stage_acceptance_scope": "upstream compatibility and disjoint preimages only; actual staged tree reviewed by QA and Root"
+      }
+    ],
+    "focus_result_sha256": "81f039b3dd71b802175a5b276173fa8926c3d70a540630e8b0b3269e86a5c3f3",
+    "focus_xml_sha256": "8d6864a49bd216f96dd86e580174d207f0ccfa52625db0dd7810ff0f1ebbdd4e",
+    "focus_Root_readback_sha256": "50e9409e9fe3e3d750bcabe3450520f61f520bb25b565da22b1aea63e57b2015",
+    "new_original_CI": null,
+    "new_inventory_dispatch": null,
+    "new_B": null,
+    "old_qualification_transferred": false,
+    "owner_publish_approval": false,
+    "Native_App_or_guard_or_publish": false,
+    "helper_V1_findings_preserved": true,
+    "helper_V2_review_pending": false,
+    "next": "Review corrected helper V2, then freeze and push one new source on exact M; open Draft and run original new PR CI plus separate existing inventory workflow dispatch.",
+    "helper_static_review": {
+      "path": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\full40_current_delta\\FREEZE-SOURCE-HELPER-REVIEW-V2.json",
+      "sha256": "e5ee1a540a5176125513c32f9c3ed1f623bf893c63ad74f8e15f5880a33ec931",
+      "helper_sha256": "dcacab8d4c5560b34fa1a724886217da4ccc05ac21a0bca51e0d7d8386869f98",
+      "Root_read_and_accepted_freeze_only": true
+    }
+  },
+  "accepted_inputs_sha256": "69d7265f766e011af4fb401b5e316ba311551f14fa8b67136d07c5c074f4fb52",
+  "helper_V2_review": {
+    "schema": 2,
+    "review": "FREEZE-SOURCE-HELPER-REVIEW-V2",
+    "reviewed_at_UTC": "2027-01-02T14:19:23.695976+00:00",
+    "verdict": "STATIC_HELPER_V2_CONTRACT_ACCEPTABLE_FOR_ROOT_SOURCE_FREEZE_ONLY_AFTER_ACTUAL_INPUT_ACCEPTANCE",
+    "helper": {
+      "path": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_ME931_20270102\\root\\freeze_new_source_A_once.py",
+      "bytes": 6129,
+      "sha256": "dcacab8d4c5560b34fa1a724886217da4ccc05ac21a0bca51e0d7d8386869f98",
+      "private_readback": "FREEZE-SOURCE-HELPER-INPUT-V2.py.txt"
+    },
+    "target": {
+      "M": "e9316b0aee1935f91fd6f404b24fdfd23a373450",
+      "staged_tree": "bd6dacfeccdba7f892092e2f6fc7f56a48267394",
+      "branch": "codex/amasi-unified-finance-20270102-me931",
+      "source_paths": 46,
+      "future_B_paths": 47,
+      "outside_exact_M_records": 7833,
+      "prior_A_exact_bodies": 44,
+      "focused_cases": 487
+    },
+    "V1_evidence_unchanged": true,
+    "new_static_closure_review": [
+      {
+        "prior_id": "F01",
+        "status": "CLOSED_STATIC",
+        "proof_lines": [
+          64,
+          65
+        ],
+        "assessment": "Complete rev-list parent vector must equal [A,M], enforcing sole parent M; exact tree is read from fixed A."
+      },
+      {
+        "prior_id": "F02",
+        "status": "CLOSED_STATIC",
+        "proof_lines": [
+          71,
+          73,
+          74
+        ],
+        "assessment": "Push uses fixed A and one literal destination ref. Exact expected-empty lease requires remote ref absence atomically and prevents overwriting an existing branch. Readback must equal A; no repeat path is added."
+      },
+      {
+        "prior_id": "F03",
+        "status": "CLOSED_STATIC",
+        "proof_lines": [
+          28
+        ],
+        "assessment": "Non-assert sys.flags.optimize rejection is the first operation in main; mandatory assert-based gates cannot be reached under optimized execution. STARTED is preserved before rejection."
+      },
+      {
+        "prior_id": "F04",
+        "status": "CLOSED_STRUCTURALLY_ACTUAL_ROOT_INPUTS_STILL_SEPARATE",
+        "proof_lines": [
+          31,
+          34,
+          40,
+          42,
+          44,
+          45
+        ],
+        "assessment": "Empty/duplicate-role/old-base sets cannot pass. Exactly two QA/CPU roles and byte hashes are checked, both bodies bind M, QA binds staged tree. Focus RESULT and XML hashes bind Root accepted inputs. Actual Root record selection/acceptance remains external to this helper-only review and is not approved here; the record exists at the final presence read."
+      },
+      {
+        "prior_id": "F05",
+        "status": "CLOSED_WITHIN_REQUESTED_AUDIT_SCOPE",
+        "proof_lines": [
+          12,
+          19,
+          82,
+          68,
+          75
+        ],
+        "assessment": "Single-attempt STARTED precedes input parsing. Main is wrapped by BaseException failure recording; timeout partial output is preserved. Completed Git output is retained and a known A is retained in command output/receipt when reached. Uncertain/failed push is not marked confirmed. Existing attempt is never reused."
+      }
+    ],
+    "proof_lines": {
+      "sole_parent_A_M": 64,
+      "frozen_A_tree": 65,
+      "fixed_A_new_ref_only_CAS_push": 73,
+      "HEAD_equals_A_before_push": 71,
+      "explicit_nonassert_optimization_rejection": 28,
+      "exact_two_QA_CPU_roles": 34,
+      "each_review_M": 40,
+      "QA_exact_tree": 42,
+      "focus_result_hash": 44,
+      "focus_XML_hash": 45,
+      "started_artifact_before_inputs": 12,
+      "partial_timeout_stdout": 19,
+      "failure_receipt": 82,
+      "Root_explicit_freeze_only_decision": 31,
+      "fresh_origin_M_before_commit": 59,
+      "full_history_intent_gate": 66,
+      "source_clean_gate": 67,
+      "prepush_receipt_pushed_false": 68,
+      "remote_readback_frozen_A": 74,
+      "pushed_true_only_after_readback": 75
+    },
+    "new_blocking_helper_findings": [],
+    "actual_input_presence_at_read": {
+      "accepted_inputs": true,
+      "focus_result": true,
+      "attempt_dir": false
+    },
+    "not_accepted_here": [
+      "Actual Root accepted-input manifest and independent QA/CPU review content/hashes; Root reviews and selects these separately.",
+      "Execution result, actual Git HEAD/index/tree/origin/remote branch state, commit A, push receipt or new Source CI.",
+      "Any B, candidate artifact, owner publish approval, Native/App/rehearsal/lease/guard/deployment/live finance or advertising action."
+    ],
+    "unchanged_positive_constraints": [
+      "Exact WT/M/tree/branch and Source46 staging claims; focused487 zero failures/errors/skips.",
+      "Fresh observed production origin must equal M before commit; remote branch absence preflight and exact CAS push.",
+      "No unstaged/untracked files; exact fixed-A sole parent/tree/full-history intent exclusion; clean tracked source.",
+      "Receipt starts pushed=false; only remote equality updates pushed=true; original CI/candidate/B/owner/Native fields remain explicitly unaccepted."
+    ],
+    "limits": [
+      "Independent fresh AST/text/hash read of exact V2 bytes; no helper/source/test execution, CI query, network/Git/ref/index/branch operations or Native/App/guard.",
+      "Writes only the new V2 private readback/report/manifest. V1 evidence and source/worktree remain untouched by this review.",
+      "This is bounded static helper acceptance, conditional on Root actually accepting current QA/CPU and focus inputs. It is not acceptance of the future commit, CI, B or deployment."
+    ]
+  },
+  "helper_V2_review_sha256": "e5ee1a540a5176125513c32f9c3ed1f623bf893c63ad74f8e15f5880a33ec931"
+}
