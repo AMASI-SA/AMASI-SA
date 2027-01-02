@@ -1,6 +1,6 @@
 {
-  "at": "2027-01-02 01:03:05 UTC",
-  "state": "B033_PUSHED_FIRST_ORIGINAL_B_CI_RUNNING",
+  "at": "2027-01-02 01:31:03 UTC",
+  "state": "B033_REPOSITORY_QUALIFIED_NATIVE_ROLE_ACCESS_AND_OWNER_GATES_PENDING",
   "base_J": "891e2c579bbd1742b97c791d422524b0824c9ffa",
   "branch": "codex/amasi-unified-finance-20270102-m891e",
   "worktree": "D:/CodexWorktrees/amasi-unified-finance-m891e-20270102",
@@ -22,7 +22,7 @@
   "old_qualified_versions_preserved": true,
   "native_App_or_lease_or_publish": false,
   "financial_ad_or_worker_write": false,
-  "next": "Collect and independently review original B033 CI, AMASI/G47 XML, real consumer scope gate and Readiness Host20/24 compiled output bytes. No result transfer or rerun to green. Recheck origin/clean exact B before qualification. Native App rehearsal, explicit role handoff and version-specific owner publication approval remain separate gates. Never rerun completed freeze/push helpers.",
+  "next": "Read original prior-publisher closure/role handoff and original App connection reference when available. The direct terminal remains unattached. Before native work recheck current guard/jobs/scheduler/HEAD/origin and require inactive plus explicit role; rehearse v5 on exact intent. Obtain version-specific owner publication approval before merge/publish. If J advances requalify; never replay completed helpers/CI, old deploy verification or financial/ad/worker writes.",
   "actual_source46_exit": 0,
   "expected_baseline_refusal_exit": 1,
   "Full41_and_CPU2_exact": true,
@@ -93,9 +93,11 @@
     "review_sha256": "d2bc983b92defb1c28e158c4614bfe4afea7b54ee8d822c69a402fe57d86be27",
     "candidate_sha256": "3f5b1d79cabe801c75d7d23e1a9a330da745c09bd524e0e11d263b215a05b68d",
     "release_id_as_reviewed_data": "rg5-e42afa7b3adecb5a2a456041b292ab42a7ec154ffea4abb50a686b38a7578cf6",
-    "adopted": false,
+    "adopted": true,
     "source_clean_clone_rehearsal_skipped": true,
-    "reference": "SOURCE-READINESS-INDEPENDENT-REVIEW.json"
+    "reference": "SOURCE-READINESS-INDEPENDENT-REVIEW.json",
+    "adopted_into_B": "033a544381ef77eabd5723483b5ca86a8b4089a9",
+    "review_record_was_pre_adoption": true
   },
   "original_AMASI_review": {
     "run": 53222325098,
@@ -113,12 +115,9 @@
     "source": "connected GitHub ref; native original App not observed"
   },
   "parallel_agents": {
-    "active": 3,
-    "tasks": [
-      "B original Readiness Host20/24 generated outputs and logs",
-      "B original AMASI/G47 XML and consumer scope proof",
-      "B original 27-workflow/check rollup"
-    ]
+    "active": 0,
+    "completed": 3,
+    "work": "independent B original execution, Readiness and global CI reviews completed; no unattended agents claimed"
   },
   "owner_publish_approval_for_this_version": false,
   "native_App_direct_access": "Direct app terminal retry at 00:54 UTC returned: No app terminal session is attached to this thread yet. Other reported Chrome observations remain historical, not a Root current guard check.",
@@ -147,30 +146,40 @@
   "B_parent": "64f6fb2d5497dc67c2256563dca6d1cabff2aa2d",
   "B_pushed": true,
   "B_CI": {
-    "observed_snapshot": "first follow-up after push; not final",
     "head": "033a544381ef77eabd5723483b5ca86a8b4089a9",
-    "total": 27,
-    "regular_workflows": 26,
-    "states": {
-      "in_progress": 8,
-      "success": 18,
-      "skipped": 1
+    "all_repository_CI_accepted": true,
+    "total_workflows": 27,
+    "regular_workflow_success": 26,
+    "conditional_Creator_workflow_skip": 1,
+    "all_attempts1": true,
+    "pending": 0,
+    "failure": 0,
+    "neutral": 0,
+    "checks": {
+      "total": 58,
+      "success": 54,
+      "conditional_skipped": 4
     },
-    "conditional_creator": {
-      "id": 53226096073,
-      "conclusion": "skipped"
+    "Actions_jobs": {
+      "total": 57,
+      "success": 53,
+      "conditional_skipped": 4
     },
-    "all_accepted": false,
-    "Source_CI_transferred": false,
-    "initial_snapshot": "INITIAL-B-ORIGINAL-CI.json",
-    "new_original_AMASI_run": 53226095923,
-    "new_original_G47_run": 53226096061,
-    "new_original_Readiness_run": 53226096023,
-    "new_original_Stock_run": 53226096020,
-    "new_original_Balance_run": 53226096081
+    "extra_AdvancedSecurity_check": {
+      "id": 164828892162,
+      "conclusion": "success",
+      "counted_once": true
+    },
+    "Root_rollup": "B-ORIGINAL-CI-ROLLUP-ROOT-QUALIFIED.json",
+    "Root_rollup_sha256": "8b4285330da7e148c62eabd7eccd649215d9b73e65812d97b5bbdccda4f3e352",
+    "independent_rollup": "B-ORIGINAL-CI-INDEPENDENT-ROLLUP.json",
+    "independent_rollup_sha256": "92d7779486e953beb065b2df070cfd84a790b795b01ac65feb725f6ee146f881",
+    "Root_peer_all27_run_and58_check_sets_exact": true,
+    "skip_execution_credit": false,
+    "Source_results_transferred": false,
+    "CI_rerun": false
   },
   "candidate_adopted_as_tracked_B": true,
-  "runtime_release_id": "rg5-e42afa7b3adecb5a2a456041b292ab42a7ec154ffea4abb50a686b38a7578cf6",
   "original_G47_review": {
     "run": 53222325106,
     "artifact": 18434233350,
@@ -213,5 +222,73 @@
     "helper_completed": true,
     "helper": "push_reviewed_B_once.py.txt",
     "do_not_repeat": true
+  },
+  "repository_qualification": {
+    "reference": "B-ROOT-REPOSITORY-QUALIFICATION.json",
+    "sha256": "7bc5ee59ef03a78001484b1ef7e97d6beae605ca2571718bc022c0aca77b63aa",
+    "scope": "current GitHub original CI, artifacts and Git graph only",
+    "native_App_or_publication_ready": false
+  },
+  "B_original_evidence": {
+    "AMASI": {
+      "reference": "B-AMASI-INDEPENDENT-REVIEW.json",
+      "sha256": "55be185316070b53cdc3405bd7b356ac72f632a8985d27e1f7d965942230b5f2"
+    },
+    "G47": {
+      "reference": "B-G47-INDEPENDENT-REVIEW.json",
+      "sha256": "c06f88b2bf543c64678bb618a8b599ed1b351417dbc84a5a19129cb98b459cd1"
+    },
+    "actual47_consumer": {
+      "reference": "B-ACTUAL47-CONSUMER-REVIEW.json",
+      "sha256": "3badf80773b2fdf69eca41d8c456840588a189a2c65aec18a76018a12a145b86",
+      "checkout_PR_merge": "47514bb86f0ed56b86d1b3888fc48998a14b17dd",
+      "exact_B_tree": true
+    },
+    "Readiness": {
+      "reference": "B-READINESS-INDEPENDENT-TWO-HOST-REVIEW.json",
+      "sha256": "4a1416bda042f1790f67dc5ebf10011219d043329a114c75c78e46175f5358f1",
+      "Host20_and24_executed": true,
+      "generated_files_per_host": 400,
+      "compiled_frontend_files_per_host": 397,
+      "full_package_counts": {
+        "Frontend": 1913,
+        "Backend": 1804
+      }
+    },
+    "Root_XML_readback": {
+      "reference": "B-ORIGINAL-EXECUTED-ARTIFACT-ROOT-READBACK.json",
+      "sha256": "093a1d0aa64bdc6c934fab2acbbed7a901439a1ec8ce43c10b3656a19a93d3eb"
+    },
+    "Root_generated_readback": {
+      "reference": "B-READINESS-ROOT-READBACK.json",
+      "sha256": "9153d0644a12867046b66b6bc5a72672bcb1b2a7b0b9c0591aaa0339a354ee0b",
+      "first_static_verifier_schema_failure_preserved": "B-READINESS-ROOT-ATTEMPT01-FAILURE.json",
+      "corrected_against_existing_proof_file_contract": true,
+      "product_or_CI_failure": false
+    }
+  },
+  "candidate_runtime_release_id": "rg5-e42afa7b3adecb5a2a456041b292ab42a7ec154ffea4abb50a686b38a7578cf6",
+  "fresh_Git_gate": {
+    "reference": "B-FRESH-ORIGIN-AND-WORKTREE-READBACK.json",
+    "sha256": "bb9f1669c28ecd968741a12bf9f5a64beba2b3cf0cd86b078e76b35f8bb393aa",
+    "at": "2027-01-02T01:22:09.462989+00:00",
+    "fetch_exit": 0,
+    "origin_exact_J": true,
+    "remote_exact_B": true,
+    "worktree_and_old_2719_2720_clean": true
+  },
+  "owner_handoff": {
+    "reference": "OWNER-HANDOFF-PRE-NATIVE.ar.md",
+    "commit": "f062b7769d4751147f7b3a122bf3af847f2db2e9",
+    "sha256": "05aa2b9d2e22c2381dbb0994a43d6230f48586a30512b4a670f39f4132754465",
+    "publish_approval_requested_now": false,
+    "publish_approval_received": false,
+    "native_preconditions_outstanding": true
+  },
+  "coordination": {
+    "financial_lease_or_window_reserved": false,
+    "last_request_for_existing_2714_closure_and_role_reference": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8295362321",
+    "handoff_received": false,
+    "existing_order_preserved": true
   }
 }
