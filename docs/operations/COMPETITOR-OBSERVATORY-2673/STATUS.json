@@ -7,7 +7,7 @@
   "source_base_sha": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
   "status_branch": "codex/competitor-observatory-2673-ops",
   "status_branch_base_sha": "6b69ea5eaf2af9edce30b305a2a18424ebdaf1c7",
-  "observed_at_utc": "2027-01-02 00:07:32 UTC",
+  "observed_at_utc": "2027-01-02 00:21:13 UTC",
   "activation_checkpoint_update": {
     "configuration_epoch": 2,
     "equivalent_native_binding_active": true,
@@ -208,7 +208,7 @@
   "production_changed": true,
   "continuity_ledger": "Issue1006 is at platform comment limit; current task issue2673, Draft2683 and this separate unmerged Ops status branch hold continuation. Ops commits must not be merged into source A2 or after B.",
   "next_safe_action": "Coordinate current qualified2718/bfaf onJ891e with exact2714 owner closure and explicit role confirmation/ACK. Inspect original native work/scheduler quiet-window gate, preserve sanitized read-only evidence, then recheck guard/origin immediately before allowed A/B steps. Do not infer handoff from inactive guard or createB/rehearse/prepare/merge/publish before current conditions pass. Requalify2715 UI patch after main release settles; private90-day/config cutover still needs actual due_slot=None and all prior work complete.",
-  "previous_status_checkpoint_sha": "ebe2806de564379c108b7dd3f14f5e7ee33d8fb0",
+  "previous_status_checkpoint_sha": "8af21b08391593b8af6c095dbb4b39151ca44acc",
   "historical_frozen_B_sha": "0954a2e528eeb1d8e8fb09436219162bbad9ca7e",
   "intent_commit_B": "094d15a5acd10cc5f7c46eba69de98cec9ac1f2b",
   "frozen_B_final_checks": {
@@ -2918,7 +2918,7 @@
     "source2718_scope_unchanged": true
   },
   "current_rate_limit_followup": {
-    "status": "DRAFT2724_CURRENT_SOURCE_FIRST_CI_RUNNING",
+    "status": "DRAFT2724_LINUX_CORE_PASS_9_WORKFLOWS_SUCCESS_1_RUNNING",
     "branch": "codex/competitor-observatory-2673-rate-limit-j891e",
     "checkpoint": "1453039d010c4b9246e1eb83e19f36002f93bcbe",
     "base": "891e2c579bbd1742b97c791d422524b0824c9ffa",
@@ -3018,7 +3018,141 @@
       "balance_run": 53220472222,
       "old_a7c7_checkpoint_results_not_reused": true,
       "source_correction_may_trigger_configured_auto_cancellation_only": true,
-      "no_manual_rerun_or_cancel": true
+      "no_manual_rerun_or_cancel": true,
+      "latest_workflows": [
+        {
+          "id": 53220472146,
+          "name": "Snapchat Direct Active Publication",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 53220472222,
+          "name": "Operational Balance Web",
+          "status": "in_progress",
+          "conclusion": null
+        },
+        {
+          "id": 53220472161,
+          "name": "Qoyod Payment Freshness",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 53220472207,
+          "name": "Snapchat Settings Management V2",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 53220472169,
+          "name": "Mezan Release Readiness",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 53220472182,
+          "name": "Competitor observatory phases 1 and 2",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 53220472185,
+          "name": "Security Gate",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 53220472200,
+          "name": "G47 Focused Integration",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 53220472153,
+          "name": "CodeQL",
+          "status": "completed",
+          "conclusion": "success"
+        },
+        {
+          "id": 53220472203,
+          "name": "Operational Stock Eligibility",
+          "status": "completed",
+          "conclusion": "success"
+        }
+      ],
+      "complete_source_acceptance_claim": false
+    },
+    "current_Linux_core": {
+      "head": "1453039d010c4b9246e1eb83e19f36002f93bcbe",
+      "backend_run": 53220472182,
+      "backend_job": 164809618758,
+      "backend_pass": 683,
+      "backend_failure_error_skip": 0,
+      "backend_seconds": 80.93,
+      "actual_Mongo_HTTPS_retention_cases": 2,
+      "POSIX_mode_case_executed": true,
+      "frontend_job": 164809619130,
+      "frontend_pass": 127,
+      "frontend_suites": 10,
+      "build_success": true,
+      "artifact": 18433078092,
+      "artifact_bytes": 14363,
+      "artifact_digest_size_CRC_verified": true
+    },
+    "current_original_evidence": {
+      "partial_index_SHA256": "acb0ccafb72618acf01351d687a2a8981f2bff15cf3a33aa23f93228d47efda8",
+      "original_CLI_logs": 16,
+      "original_ZIPs_verified": 11,
+      "full_independent_API_CLI_normalized_SHA256_matches": 16,
+      "comparison_proof_SHA256": "013cdf394fd821198a431a4cba476f36479dada6498c017c6af261b7e0bd7cf2",
+      "independent_JS_and_Python_SHA256_verified_known_and_Unicode_vectors": true,
+      "normalization": "UTF8 decoded, single leading BOM removed and CRLF to LF only",
+      "complete_CLI_originals_retained": true,
+      "no_workflow_rerun_or_manual_cancellation": true
+    },
+    "candidate": {
+      "artifact": 18433168708,
+      "expires_at": "2027-01-04T00:06:43Z",
+      "ZIP_bytes": 520105,
+      "ZIP_SHA256": "2830e6db4daf24d529829261eca6b88959d0d60bcbd5af979fadc57b96d8a9d7",
+      "payload_bytes": 1824213,
+      "payload_SHA256": "4180f66a9ba838c9bb9825d08668cc0263fc03685b3001d5ebb390388e170b90",
+      "source": "1453039d010c4b9246e1eb83e19f36002f93bcbe",
+      "source_base": "891e2c579bbd1742b97c791d422524b0824c9ffa",
+      "source_immediate_parent": "a7c7f4f2518c4a8b83edf17964317dda00009cdd",
+      "manifests": {
+        "frontend": 1516,
+        "backend": 1805,
+        "control": 375
+      },
+      "unique_Git_blobs_compared": 3685,
+      "critical_hashes_compared": 6,
+      "modes_OIDs_sizes_hashes_match": true,
+      "source_intent_unchanged": true,
+      "worktree_clean_before_after": true,
+      "release_id": "rg5-16501f5dc7b71a04c041cd4f3f69c91ac1b6ab71d4df0533df1b4317d7d29d47",
+      "review_receipt_SHA256": "a48520a8bd08c48708e9fccab5a69c73ec541932d36c0a7e6caab5c46239907b",
+      "adopted": false,
+      "B": false,
+      "local_review_harness_failure_retained": "First helper wrongly equated artifact source_base with immediate A parent; preserved then corrected against original payload/Git graph. No artifact/source change or CI rerun."
+    },
+    "worker_candidate": {
+      "phase": "PUBLIC_GIT_CONTEXT_STAGED_AND_VERIFIED_NOT_BUILT",
+      "source": "1453039d010c4b9246e1eb83e19f36002f93bcbe",
+      "Git_source_files": 30,
+      "archive_bytes": 89224,
+      "archive_SHA256": "f6b19efdd787409d8c4f629dff5f4fcaffd619fe351a63a8b4900f37043bc8c9",
+      "manifest_SHA256": "512e15839c6d5911d30d9c0920b8a56c202caf4f11ef531150b8098a5d6875eb",
+      "Linux_stage_read_at": "2027-01-02T00:19:40.263026+00:00",
+      "Linux_stage_receipt_SHA256": "a1be4265d95ae3b2c95afe84b4bca7c2b801d898db45eb24185f8ff67c890a85",
+      "base_image": "sha256:d7bf469580e55fe026dc4029c0139bdf498270bd15db0b7142411df0d6e52a11",
+      "exact_base_verified": true,
+      "worker_dependencies_unchanged": true,
+      "COPY_only_no_RUN_install_or_download": true,
+      "no_private_configuration_or_credentials_in_context": true,
+      "worker_activated": false,
+      "permanent_workers_monitors_config_policy_unchanged": true
     }
   },
   "continuation_ledger_1006": {
