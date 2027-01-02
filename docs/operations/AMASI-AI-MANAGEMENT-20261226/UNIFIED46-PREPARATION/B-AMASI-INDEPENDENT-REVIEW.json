@@ -1,0 +1,376 @@
+{
+  "verdict": "PASS_BOUNDED_ORIGINAL_UNIFIED_B_AMASI_EXECUTION_DATA_REVIEW_NOT_RELEASE_ACCEPTANCE",
+  "CI_head_B": "033a544381ef77eabd5723483b5ca86a8b4089a9",
+  "Source_A": "64f6fb2d5497dc67c2256563dca6d1cabff2aa2d",
+  "base_J": "891e2c579bbd1742b97c791d422524b0824c9ffa",
+  "B_tree": "6f85c0d2e1cf3ff5845fe3921ae675ebf93cfa34",
+  "run": 53226095923,
+  "attempt": 1,
+  "job": 164827959922,
+  "artifact": 18436357524,
+  "checks": {
+    "exact_B_run_head_attempt1_pull_request_success": true,
+    "exact_B_job_head_checkout_all_listed_steps_success": true,
+    "API_artifact_exact_B_head_and_run": true,
+    "ZIP_API_digest_size_CRC_and_actual_bodies": true,
+    "Git_B_intent_only_sourceA_preserved_actual47_paths": true,
+    "all_reviewed_XML_unique_full_identities_zero_failure_error_skip": true,
+    "CPU8_exact_current_source": true,
+    "scope294_exact_bases": true,
+    "profit284_and_R3_102_current_XML_and_logged_proof": true,
+    "selected325_reference_exact": true,
+    "native20001_XML_and_logged_proof_once": true,
+    "matrix17_and_alias_invariants": true,
+    "all_named_workflow_XML_separate_counts_and_selected_modules": true
+  },
+  "created_utc": "2027-01-02T01:08:43.675414+00:00",
+  "workflow_path": ".github/workflows/amasi-ai-management.yml",
+  "workflow_sha256": "dbca7952a592d1a12784b8e389d3b273d4075d14418132be233f5b0732e20a49",
+  "artifact_ZIP_sha256": "9d6ae22456941d7116cbd69ddc57e8ca123378f958e54a226a9285aa97979a9c",
+  "artifact_members": 36,
+  "job_listed_steps": 23,
+  "named_XML_groups_separate_not_summed": {
+    "amasi-ai-contracts.xml": {
+      "cases": 1720,
+      "unique_full_class_name": 1720,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "module_counts": {
+        "backend.tests.test_mezan_mcp_ads_decision": 46,
+        "backend.tests.test_mezan_mcp_ai_executive": 79,
+        "backend.tests.test_mezan_mcp_ads_order_cost_evidence": 94,
+        "backend.tests.test_mezan_mcp_order_cost_components": 37,
+        "backend.tests.test_mezan_ai_ads_budget_evidence": 21,
+        "backend.tests.test_mezan_ai_ads_exposure_evidence": 64,
+        "backend.tests.test_snapchat_native_budget_observations": 25,
+        "backend.tests.test_meta_management_readiness": 106,
+        "backend.tests.test_mezan_mcp_ads_decision_marketing": 69,
+        "backend.tests.test_native_ads_hourly_evidence": 82,
+        "backend.tests.test_mezan_product_profitability_catalogue_json": 21,
+        "backend.tests.test_mezan_budget_catalogue_capacity": 21,
+        "backend.tests.test_mezan_mcp_ads_inventory": 48,
+        "backend.tests.test_mezan_mcp_ads_platforms": 31,
+        "backend.tests.test_mezan_mcp_google_conversion_diagnostics": 14,
+        "backend.tests.test_mezan_mcp_finance_stream": 20,
+        "backend.tests.test_operational_preparation_cpu_budget": 5,
+        "backend.tests.test_operational_finance_native_export": 76,
+        "backend.tests.test_operational_order_charge_export": 78,
+        "backend.tests.test_operational_order_charge_payload_encoding": 8,
+        "backend.tests.test_operational_order_charge_supervision": 9,
+        "backend.tests.test_mezan_ai_team_runtime": 62,
+        "backend.tests.test_mezan_ai_team_worker_hook": 24,
+        "backend.tests.test_mezan_ai_team_plans": 17,
+        "backend.tests.test_mezan_mcp_ai_team": 80,
+        "backend.tests.test_mezan_mcp_ai_market": 38,
+        "backend.tests.test_mezan_mcp_ai_market_gateway": 10,
+        "backend.tests.test_verify_amasi_ai_mcp": 6,
+        "backend.tests.test_amasi_ai_scope_profile": 294,
+        "backend.tests.test_operational_monitor_worker_service": 32,
+        "backend.tests.test_ai_management_routes": 31,
+        "backend.tests.test_web_page_catalog_security": 45,
+        "backend.tests.test_review_acceptance_requirements": 2,
+        "backend.tests.test_mezan_mcp_ai_ads_authority": 107,
+        "backend.tests.test_mezan_ai_ads_native_hooks": 18
+      }
+    },
+    "amasi-fee-contracts.xml": {
+      "cases": 33,
+      "unique_full_class_name": 33,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "module_counts": {
+        "backend.tests.test_dashboard_runtime_fee_contract": 33
+      }
+    },
+    "amasi-issue-index-fees.xml": {
+      "cases": 139,
+      "unique_full_class_name": 139,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "module_counts": {
+        "backend.tests.test_dashboard_operational_statement_fees": 78,
+        "backend.tests.test_dashboard_statement_payment_fees": 52,
+        "backend.tests.test_provider_fee_statement_actual_sources": 9
+      }
+    },
+    "amasi-meta-hourly.xml": {
+      "cases": 42,
+      "unique_full_class_name": 42,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "module_counts": {
+        "backend.tests.test_meta_dashboard_hourly_canonical_sync": 42
+      }
+    },
+    "amasi-native-inventory.xml": {
+      "cases": 93,
+      "unique_full_class_name": 93,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "module_counts": {
+        "backend.tests.test_operational_balance_inventory_projection": 37,
+        "backend.tests.test_operational_salla_release": 56
+      }
+    },
+    "amasi-owner-navigation.xml": {
+      "cases": 20,
+      "unique_full_class_name": 20,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "module_counts": {
+        "backend.tests.test_web_legacy_page_policy": 12,
+        "backend.tests.test_web_page_access": 8
+      }
+    },
+    "amasi-profit-campaign.xml": {
+      "cases": 284,
+      "unique_full_class_name": 284,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "module_counts": {
+        "backend.tests.test_mezan_mcp_profit_accuracy": 54,
+        "backend.tests.test_mezan_mcp_ads_identity_integrity": 35,
+        "backend.tests.test_mezan_mcp_ads_order_identity_batches": 7,
+        "backend.tests.test_mezan_mcp_ads_shared_precision": 14,
+        "backend.tests.test_mezan_mcp_snapchat_reporting_scope": 13,
+        "backend.tests.test_snapchat_decision_outcomes_v1": 59,
+        "backend.tests.test_mezan_mcp_legacy_cost_breakdown": 34,
+        "backend.tests.test_mezan_mcp_profit_guard_combination": 18,
+        "backend.tests.test_mezan_mcp_profit_status_conflicts": 43,
+        "backend.tests.test_mezan_mcp_refund_execution_counts": 7
+      }
+    },
+    "amasi-r6-price-matrix.xml": {
+      "cases": 17,
+      "unique_full_class_name": 17,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "module_counts": {
+        "backend.tests.test_mezan_mcp_products_price_matrix": 17
+      }
+    },
+    "amasi-r6-products.xml": {
+      "cases": 55,
+      "unique_full_class_name": 55,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 0,
+      "module_counts": {
+        "backend.tests.test_mezan_mcp_products_write": 46,
+        "backend.tests.test_mezan_mcp_products_gateway_writes": 9
+      }
+    }
+  },
+  "specific_evidence": {
+    "CPU8": {
+      "actual": 8,
+      "full_identity_counter_matches_current_B_source": true
+    },
+    "scope294": {
+      "actual": 294,
+      "declared_function_bases_match_current_B_source": true,
+      "synthetic47_cases_not_actual_CLI": true
+    },
+    "profit284": {
+      "actual": 284,
+      "R3_102_subset": {
+        "test_mezan_mcp_legacy_cost_breakdown": 34,
+        "test_mezan_mcp_profit_guard_combination": 18,
+        "test_mezan_mcp_profit_status_conflicts": 43,
+        "test_mezan_mcp_refund_execution_counts": 7
+      },
+      "original_proof_matches_XML_B_source_and_log": true
+    },
+    "selected325_subset": {
+      "amasi-ai-contracts.xml": {
+        "test_mezan_mcp_ads_decision_marketing": 69,
+        "test_mezan_ai_team_runtime": 62,
+        "test_mezan_mcp_ai_team": 80
+      },
+      "amasi-r6-products.xml": {
+        "test_mezan_mcp_products_gateway_writes": 9,
+        "test_mezan_mcp_products_write": 46
+      },
+      "amasi-r6-price-matrix.xml": {
+        "test_mezan_mcp_products_price_matrix": 17
+      },
+      "amasi-meta-hourly.xml": {
+        "test_meta_dashboard_hourly_canonical_sync": 42
+      }
+    },
+    "marketing_reference_original_hash": "668a91eb817093f18c0c019b58ad846f1a93459d4ee85b711e06b320ff49f437",
+    "marketing_explicit_reviewed_override_hash": "ee6f2501da3ca2346ed718431a0e341971de8cfc67083a3d82ab26651e26e7c9",
+    "native20001_once": [
+      "backend.tests.test_mezan_budget_catalogue_capacity",
+      "test_snapchat_20001_native_rows_refuse_shared_capacity_and_close_cursor"
+    ],
+    "matrix17": {
+      "numbered_observations": 17,
+      "current_alias_equals16_not18": true,
+      "recorded_provider_mutations0_catalogue_unchanged": true
+    },
+    "rawoption44": "Absent from all AMASI XML; review current B G47 separately",
+    "actual47_CLI_in_AMASI": "No step is defined in this workflow; no CLI execution is inferred from synthetic294 or Git path readback"
+  },
+  "separate_actual47_consumer_scope_review": {
+    "report": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_20270102\\cpu_source_contract\\B-SNAP-SCOPE-53226096147\\REVIEW.json",
+    "sha256": "3badf80773b2fdf69eca41d8c456840588a189a2c65aec18a76018a12a145b86",
+    "run": 53226096147,
+    "attempt": 1,
+    "job": 164827960754,
+    "scope": "Distinct original consumer CI, not evidence of a command executed by this AMASI/G47 invocation",
+    "checkout": {
+      "kind": "GitHub PR synthetic merge",
+      "sha": "47514bb86f0ed56b86d1b3888fc48998a14b17dd",
+      "parents": [
+        "891e2c579bbd1742b97c791d422524b0824c9ffa",
+        "033a544381ef77eabd5723483b5ca86a8b4089a9"
+      ],
+      "tree": "6f85c0d2e1cf3ff5845fe3921ae675ebf93cfa34",
+      "tree_equals_B": "API tree equal cached B tree; literal checkout is C, not B"
+    },
+    "actual_scope_output": {
+      "ok": true,
+      "profile": "amasi-profit-campaign-integration-20261231",
+      "validated_paths": 47
+    }
+  },
+  "Git_graph": {
+    "CI_head_B": "033a544381ef77eabd5723483b5ca86a8b4089a9",
+    "Source_A": "64f6fb2d5497dc67c2256563dca6d1cabff2aa2d",
+    "base_J": "891e2c579bbd1742b97c791d422524b0824c9ffa",
+    "B_tree": "6f85c0d2e1cf3ff5845fe3921ae675ebf93cfa34",
+    "B_sole_parent": "64f6fb2d5497dc67c2256563dca6d1cabff2aa2d",
+    "A_sole_parent": "891e2c579bbd1742b97c791d422524b0824c9ffa",
+    "B_vs_A_changed_paths": [
+      "release/release-intent-v5.json"
+    ],
+    "B_source_preserved_records_excluding_intent": 7832,
+    "J_to_B_actual47_paths": [
+      ".github/workflows/ads-auto-sync-5min-v2.yml",
+      ".github/workflows/amasi-ai-management.yml",
+      ".github/workflows/google-ads-full-management.yml",
+      ".github/workflows/snapchat-settings-management-v2.yml",
+      "backend/integrations_control_center/ads_auto_sync_scheduler.py",
+      "backend/integrations_control_center/google_ads_ai.py",
+      "backend/integrations_control_center/google_ads_campaign_builder.py",
+      "backend/integrations_control_center/google_ads_management.py",
+      "backend/integrations_control_center/google_ads_routes.py",
+      "backend/integrations_control_center/google_ads_workspace.py",
+      "backend/integrations_control_center/snapchat_decision_outcomes.py",
+      "backend/mezan_ai_team_runtime.py",
+      "backend/mezan_mcp/ads_decision_marketing.py",
+      "backend/mezan_mcp/ads_decision_profit.py",
+      "backend/mezan_mcp/ads_decision_sources.py",
+      "backend/mezan_mcp/products_write.py",
+      "backend/mezan_mcp/snapchat_reporting.py",
+      "backend/operational_order_charge_export.py",
+      "backend/tests/r246_meta_expected_identities.json",
+      "backend/tests/test_amasi_ai_scope_profile.py",
+      "backend/tests/test_google_ads_ai.py",
+      "backend/tests/test_google_ads_campaign_builder.py",
+      "backend/tests/test_google_ads_management.py",
+      "backend/tests/test_google_ads_workspace.py",
+      "backend/tests/test_meta_dashboard_hourly_canonical_sync.py",
+      "backend/tests/test_mezan_budget_catalogue_capacity.py",
+      "backend/tests/test_mezan_mcp_ads_decision_marketing.py",
+      "backend/tests/test_mezan_mcp_ads_identity_integrity.py",
+      "backend/tests/test_mezan_mcp_ads_order_identity_batches.py",
+      "backend/tests/test_mezan_mcp_ads_shared_precision.py",
+      "backend/tests/test_mezan_mcp_ai_team.py",
+      "backend/tests/test_mezan_mcp_legacy_cost_breakdown.py",
+      "backend/tests/test_mezan_mcp_products_price_matrix.py",
+      "backend/tests/test_mezan_mcp_products_write.py",
+      "backend/tests/test_mezan_mcp_profit_accuracy.py",
+      "backend/tests/test_mezan_mcp_profit_guard_combination.py",
+      "backend/tests/test_mezan_mcp_profit_status_conflicts.py",
+      "backend/tests/test_mezan_mcp_refund_execution_counts.py",
+      "backend/tests/test_mezan_mcp_snapchat_reporting_scope.py",
+      "backend/tests/test_operational_order_charge_payload_encoding.py",
+      "backend/tests/test_snapchat_decision_outcomes_v1.py",
+      "frontend/src/components/marketing/GoogleAdsWorkspace.jsx",
+      "frontend/src/components/marketing/GoogleAdsWorkspace.test.jsx",
+      "frontend/src/components/marketing/GoogleCampaignComposer.jsx",
+      "frontend/src/components/marketing/GoogleCampaignComposer.test.jsx",
+      "release/release-intent-v5.json",
+      "scripts/amasi_ai_scope_profile.py"
+    ],
+    "J_to_A_source46_matches_current_literal_approved_set": true,
+    "intent_sha256": "3f5b1d79cabe801c75d7d23e1a9a330da745c09bd524e0e11d263b215a05b68d",
+    "runtime_source_A_is_intended": true,
+    "runtime_release_id": "rg5-e42afa7b3adecb5a2a456041b292ab42a7ec154ffea4abb50a686b38a7578cf6",
+    "scope": "Git byte/mode graph readback only; not a scope CLI execution"
+  },
+  "log_sha256": "399fbab2894e0ff95a7ec2166353e2fd6aeacf0f3478ea56295a53a3886df5b0",
+  "log_checkout_full_B_lines": [
+    131
+  ],
+  "originals": [
+    {
+      "name": "run-api.json",
+      "bytes": 12366,
+      "sha256": "9d5e38d3c2fff5fe26b8b93927a5729a694683cf6a15bd001944e1b90f7b4a43"
+    },
+    {
+      "name": "jobs-api.json",
+      "bytes": 5327,
+      "sha256": "310ae84251a2e5dce7346626c579457f85126639a2c77ea0ba8ff9a3df78ab30"
+    },
+    {
+      "name": "artifacts-api.json",
+      "bytes": 756,
+      "sha256": "7ac8239896f7b6cb8e377dc69ee19a14301b52f9f8119dd8faf919fdaa9810ab"
+    },
+    {
+      "name": "artifact-api.json",
+      "bytes": 724,
+      "sha256": "ca7ccf04f1bd5e6043582a2584868216508a6dc3ae6938b47afaa00bd1977768"
+    },
+    {
+      "name": "artifact-18436357524.zip",
+      "bytes": 63773,
+      "sha256": "9d6ae22456941d7116cbd69ddc57e8ca123378f958e54a226a9285aa97979a9c"
+    },
+    {
+      "name": "job-original.log",
+      "bytes": 142239,
+      "sha256": "399fbab2894e0ff95a7ec2166353e2fd6aeacf0f3478ea56295a53a3886df5b0"
+    },
+    {
+      "name": "ARTIFACT-MANIFEST.json",
+      "bytes": 8282,
+      "sha256": "fbe83c04c5e469600316113ca2d299fb83bbbb17c7b3fdceb67e5327db32380e"
+    },
+    {
+      "name": "SOURCE-BODY-MANIFEST.json",
+      "bytes": 14034,
+      "sha256": "4203735fd92bdbed243eebaeb5b567b0349bc7099b32d73aa7a249aa82172aab"
+    },
+    {
+      "name": "CURRENT-B-GIT-GRAPH.json",
+      "bytes": 3666,
+      "sha256": "8c6bc228525fcbc6ac79497a9c17a8c43fc4536304978d4181bdf0a7dc14e4fe"
+    },
+    {
+      "name": "ACTUAL-XML-FULL-IDENTITIES.json",
+      "bytes": 449064,
+      "sha256": "2f99b2dd4fd273dfa3e482dd3f0b458944abf62deb312d2de865dd4f15d16adb"
+    }
+  ],
+  "limits": [
+    "Review of current B original execution data only; no acceptance is transferred from Source or older2719/2720.",
+    "XML groups are separate invocations and are not summed as global unique cases; selected cohorts and subtests are not added again.",
+    "Git B head and intended runtime SourceA are distinct; all non-intent B tree entries preserve SourceA bytes/modes.",
+    "Actual scope CLI evidence is a separately authorized consumer log review, not synthetic Scope294 or raw Git path counting.",
+    "No code/tests/helpers were executed or collected; no CI rerun, network/provider/financial live request, source/index/ref/remote/App/guard write occurred.",
+    "No full-rollup27, Readiness acceptance, native /app rehearsal, production publish/verification, live CPU resolution or owner release approval is conferred."
+  ]
+}
