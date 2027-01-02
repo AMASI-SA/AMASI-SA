@@ -7,7 +7,7 @@
   "source_base_sha": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
   "status_branch": "codex/competitor-observatory-2673-ops",
   "status_branch_base_sha": "6b69ea5eaf2af9edce30b305a2a18424ebdaf1c7",
-  "observed_at_utc": "2027-01-01 23:45:13 UTC",
+  "observed_at_utc": "2027-01-02 00:07:32 UTC",
   "activation_checkpoint_update": {
     "configuration_epoch": 2,
     "equivalent_native_binding_active": true,
@@ -208,7 +208,7 @@
   "production_changed": true,
   "continuity_ledger": "Issue1006 is at platform comment limit; current task issue2673, Draft2683 and this separate unmerged Ops status branch hold continuation. Ops commits must not be merged into source A2 or after B.",
   "next_safe_action": "Coordinate current qualified2718/bfaf onJ891e with exact2714 owner closure and explicit role confirmation/ACK. Inspect original native work/scheduler quiet-window gate, preserve sanitized read-only evidence, then recheck guard/origin immediately before allowed A/B steps. Do not infer handoff from inactive guard or createB/rehearse/prepare/merge/publish before current conditions pass. Requalify2715 UI patch after main release settles; private90-day/config cutover still needs actual due_slot=None and all prior work complete.",
-  "previous_status_checkpoint_sha": "0f82f9efedc86553ce5c2b40a1a5db6d2a66fe78",
+  "previous_status_checkpoint_sha": "ebe2806de564379c108b7dd3f14f5e7ee33d8fb0",
   "historical_frozen_B_sha": "0954a2e528eeb1d8e8fb09436219162bbad9ca7e",
   "intent_commit_B": "094d15a5acd10cc5f7c46eba69de98cec9ac1f2b",
   "frozen_B_final_checks": {
@@ -1749,7 +1749,7 @@
       "work_and_scheduler_state": "Native authenticated GET reads completed; bounded reference-review scope only; not all manual jobs/locks",
       "guard_inactive_not_treated_as_role_handoff": true,
       "latest_fresh_read": {
-        "at_utc": "2027-01-01T22:33:17.741826+00:00",
+        "at_utc": "2027-01-02T00:00:59.149698+00:00",
         "guard_exit": 0,
         "active": false,
         "fresh_fetch_exit": 0,
@@ -1758,7 +1758,8 @@
         "branch": "hotfix/prod-snap-meta-final",
         "tracked_changes": "",
         "all_command_exits": 0,
-        "AX_original_receipt_SHA256": "42c5e73726d7f762df67e91acf69fafbb7befb9de905299857b4f1c7c1aaf23a"
+        "AX_original_receipt_SHA256": "0f424ea7564799de86829e481cd27b433f4c60b2c6f699d856a54e8f79930bb5",
+        "not_handoff_or_prepare": true
       }
     },
     "native_receiver_quiet_reads": {
@@ -2645,7 +2646,10 @@
       "no_source_rehearsal_intent_lease_or_publication_change": true,
       "earlier_Windows_failures_retained_as_history": true,
       "current_native_guard_Git_and_bounded_quiet_reads_complete": true,
-      "original_evidence_record": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8292392400"
+      "original_evidence_record": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8292392400",
+      "latest_recovery": "Cannot reconnect resolved through one visible Reload Window, fresh AX indices and a new own Terminal2; stale input attempts sent no text",
+      "private_connection_reference_saved": true,
+      "latest_coordination": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8294266545"
     }
   },
   "historical_report_refresh_2705": {
@@ -2914,11 +2918,11 @@
     "source2718_scope_unchanged": true
   },
   "current_rate_limit_followup": {
-    "status": "WIP_VERIFIED_SLICE_NOT_RELEASE_READY",
+    "status": "DRAFT2724_CURRENT_SOURCE_FIRST_CI_RUNNING",
     "branch": "codex/competitor-observatory-2673-rate-limit-j891e",
-    "checkpoint": "cebfe426f231740eed8175e9747dcc81ea7c6e4f",
+    "checkpoint": "1453039d010c4b9246e1eb83e19f36002f93bcbe",
     "base": "891e2c579bbd1742b97c791d422524b0824c9ffa",
-    "files": 8,
+    "files": 16,
     "behavior": [
       "Normalize full public Retry-After without raw header transfer",
       "Keep only typed bounded429 facts through redaction",
@@ -2953,14 +2957,72 @@
     "old_image_redaction_does_not_preserve_past429_status": true,
     "no_retroactive_inference_all21_causes": true,
     "next": [
-      "Persistent worker cooldown before future claims",
-      "Safe navigation retry followup",
-      "Full affected and governed checks",
-      "Review/current-base qualification/native release gates",
-      "Provider acceptance and next original scheduled collection"
+      "Collect and independently verify current original Linux CI/logs/artifacts",
+      "Review source and bounded candidate image/state offline",
+      "Supervisor review and actual current-source role/handoff before release",
+      "Fresh qualification after any origin advance",
+      "Private approved cutover only when old/new due_slot=None and all old jobs finished",
+      "Next original scheduled capture; do not import diagnostic results"
     ],
     "native_changes": false,
     "identity_policy_schedule_or_worker_process_changes": false,
-    "GitHub_branch_pushed_and_readback_matches": true
+    "GitHub_branch_pushed_and_readback_matches": true,
+    "draft_PR": "https://github.com/AMASI-SA/AMASI-SA/pull/2724",
+    "previous_WIP_checkpoint": "cebfe426f231740eed8175e9747dcc81ea7c6e4f",
+    "implemented": [
+      "Typed list and document429 refusal without arbitrary provider data or invented DOM proof",
+      "Durable private shared SQLite deadline before future worker claims; longest wait not shortened",
+      "Missing directive1hour; minimum60seconds; corrupt or missing serving state fails closed",
+      "SIGTERM interrupts wait; one-shot check reports waiting immediately without claim",
+      "No429navigation retry; unsupported long5xx waits not clipped",
+      "Sanitized Arabic native run reason with truthful prior-success context"
+    ],
+    "operator_state_requirement": {
+      "env": "COMPETITOR_OBSERVATORY_COOLDOWN_FILE",
+      "file": "provider-cooldown.sqlite3",
+      "directory_mode": "0700",
+      "file_mode": "0600",
+      "same_private_writable_directory_mounted_in_both_roles": true,
+      "outside_checkout": true
+    },
+    "additional_current_checks": {
+      "affected_backend": {
+        "pass": 252,
+        "skip": 1,
+        "skip_scope": "POSIXmode on Windows; governed Linux must execute",
+        "exit": 0,
+        "Werror": true,
+        "seconds": 13.08,
+        "stdout_SHA256": "8f7fabe289ebc681813efc4ae7cf5b8eb3bfefb20ac58b831a84d1b715dc8228"
+      },
+      "one_shot_fix": {
+        "baseline_fail": 1,
+        "pass": 78,
+        "skip": 1,
+        "exit": 0,
+        "Werror": true,
+        "seconds": 3.82
+      },
+      "new_actual_HTTPS_Mongo_cases_pending_governed_job": 2,
+      "fake_browser_harness_DNS_set_to_list_correction_retained": true
+    },
+    "original_CI": {
+      "head": "1453039d010c4b9246e1eb83e19f36002f93bcbe",
+      "attempt": 1,
+      "workflow_count": 10,
+      "initial_success": 3,
+      "initial_running": 7,
+      "observatory_run": 53220472182,
+      "readiness_run": 53220472169,
+      "stock_run": 53220472203,
+      "balance_run": 53220472222,
+      "old_a7c7_checkpoint_results_not_reused": true,
+      "source_correction_may_trigger_configured_auto_cancellation_only": true,
+      "no_manual_rerun_or_cancel": true
+    }
+  },
+  "continuation_ledger_1006": {
+    "latest_comment_attempt": "403 Commenting disabled on issues with more than2500comments",
+    "fallback": "Task2673 and dedicated Ops branch preserve this checkpoint; no unrelated comment was overwritten"
   }
 }
