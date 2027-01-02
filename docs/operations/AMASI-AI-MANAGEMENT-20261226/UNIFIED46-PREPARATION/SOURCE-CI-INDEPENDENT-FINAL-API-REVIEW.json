@@ -1,0 +1,103 @@
+{
+  "at": "2027-01-02T00:48:35.845892+00:00",
+  "verdict": "PASS_BOUNDED_ORIGINAL_SOURCE_API_COMPLETION_AND_IDENTITY_REVIEW_NOT_ROOT_OR_RELEASE_ACCEPTANCE",
+  "Source_A": "64f6fb2d5497dc67c2256563dca6d1cabff2aa2d",
+  "base_J": "891e2c579bbd1742b97c791d422524b0824c9ffa",
+  "branch": "codex/amasi-unified-finance-20270102-m891e",
+  "PR": 2725,
+  "Balance_run": 53222324886,
+  "Balance_attempt": 1,
+  "Balance_conclusion": "success",
+  "Balance_API_updated_at": "2027-01-02T00:43:25Z",
+  "Balance_observed_at": "2027-01-02 00:45:18 UTC",
+  "runs": {
+    "total": 26,
+    "success": 26,
+    "attempt1": 26,
+    "exact_helper_ID_set": true
+  },
+  "checks": {
+    "total": 56,
+    "unique": 56,
+    "success": 52,
+    "conditional_skipped": 4,
+    "exact_helper_ID_set": true
+  },
+  "predicates": {
+    "runs_single_complete_page26": true,
+    "run_IDs_unique26": true,
+    "all26_run_IDs_exact_pinned_helper": true,
+    "all26_head_A": true,
+    "all26_attempt1": true,
+    "all26_event_pull_request": true,
+    "all26_exact_unified_head_branch": true,
+    "all26_completed_success": true,
+    "checks_single_complete_page56_filter_all": true,
+    "check_IDs_unique56": true,
+    "all56_check_IDs_exact_pinned_helper": true,
+    "all56_head_A": true,
+    "all56_completed_and_success_or_skipped": true,
+    "exact52_check_success": true,
+    "exact4_conditional_check_skips": true,
+    "all4_skip_IDs_exact_pinned_helper": true,
+    "all55_GitHub_Actions_checks_link_to26_run_suites": true,
+    "Balance_original_completed_success_attempt1": true,
+    "one_separate_expected_AdvancedSecurity_success_check": true
+  },
+  "skip_checks_not_counted_executed": [
+    {
+      "id": 164816799101,
+      "name": "Emergent manual redeploy required",
+      "original_actions_run_id": 53222324860
+    },
+    {
+      "id": 164816798228,
+      "name": "Emergent Host Node ${{ matrix.host-node }} clean-clone adapter rehearsal",
+      "original_actions_run_id": 53222324860
+    },
+    {
+      "id": 164815814841,
+      "name": "Publication frontend and existing media flow",
+      "original_actions_run_id": 53222324966
+    },
+    {
+      "id": 164815814824,
+      "name": "Publication backend and existing write guards",
+      "original_actions_run_id": 53222324966
+    }
+  ],
+  "suite_count_distinction": {
+    "GitHub_Actions_checks": 55,
+    "Actions_workflow_runs": 26,
+    "separate_AdvancedSecurity_check": {
+      "id": 164816999554,
+      "name": "CodeQL",
+      "app_slug": "github-advanced-security",
+      "check_suite_id": 143971482885,
+      "conclusion": "success"
+    },
+    "note": "The independent AdvancedSecurity check is part of the exact expected56 check set; it is not a27th workflow run."
+  },
+  "helper_reference": {
+    "path": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_20270102\\root\\freeze_unified_B_once.py",
+    "sha256": "444c661b0bcdb84a89f5f5763e8db58d47193ae78d6df637087508edb01f4f95",
+    "imported_or_executed": false
+  },
+  "normalized_rollup": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_20270102\\qa_current_acceptance\\SOURCE-CI-FINAL-API-REVIEW\\SOURCE-API-NORMALIZED-ROLLUP.json",
+  "normalized_rollup_sha256": "5bad85712e52d22ad08727d3efd0a2c9366e697a1a7db2df02831e800b41d784",
+  "inputs_manifest": "D:\\CodexTaskEvidence\\AMASI\\UNIFIED_FINANCE_20270102\\qa_current_acceptance\\SOURCE-CI-FINAL-API-REVIEW\\INPUTS-AND-ROLLUP-MANIFEST.json",
+  "inputs_manifest_sha256": "78a724ea865b5036243e0c779726e798c857ace8196a4334bb2f043d591015d7",
+  "limits": [
+    "This report establishes the original current Source API statuses/IDs at collection time. It does not re-run CI or inspect all test artifacts; those are separate original artifact reviews.",
+    "No local tests were repeated. Pending or failed states were not reclassified; the first Balance API read was already completed/success, so no repeated polling was needed.",
+    "No Source-ROOT-ACCEPTED-INPUTS or Root-qualified receipt, candidate adoption, intent-only B, source/ref/remote mutation, shared App/guard/lease or publish action was made.",
+    "Root must perform its own fresh-origin/current-source and acceptance review before any B operation. All B, native and owner publication gates remain separate."
+  ],
+  "Root_acceptance_inputs_created": false,
+  "CI_rerun": false,
+  "local_test_rerun": false,
+  "helper_executed": false,
+  "B_created": false,
+  "Production_changed": false,
+  "timestamp_precision": "Balance time is API updated_at, not an independently reported completed_at. The raw API files are unchanged; only the normalized timestamp field label was corrected before handoff."
+}
