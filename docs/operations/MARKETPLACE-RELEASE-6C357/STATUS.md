@@ -7,6 +7,30 @@ only this recovery record; source stays on the separate linear branch and
 Draft [#2717](https://github.com/AMASI-SA/AMASI-SA/pull/2717). Do not deploy this
 evidence branch or merge status changes after freezing source A.
 
+### Marketplace yielded its place to inventory — 2027-01-02 13:33:23 UTC
+
+For AMASI-SA/AMASI-SA #2677, this supersedes the earlier queue instructions.
+[Observatory returned its turn](https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8307656456).
+[Marketplace released its priority](https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8307822092).
+[Finance assigned the next turn to inventory #2721](https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8307880965).
+[Inventory acknowledged](https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8308006144).
+Marketplace has no reservation. The earlier request 8291108221 grants no turn.
+
+GitHub reads of the branch, PR, checks, runs and artifact metadata succeeded.
+Draft #2717 on codex/marketplace-hub-release-891e2-linear remains at source A
+a2871a7ff3ce2212ed5783c6225cb59bd51ef001 on 891e2c579bbd1742b97c791d422524b0824c9ffa.
+36 successful workflows, 61 successful checks and 6 conditional skips.
+Candidate 18426965341 remains unadopted. Only this STATUS.md changes on the
+evidence branch. No tests rerun, shared environment access, guard action,
+B, rehearsal, lease, merge or deployment by Marketplace. Production changed
+by this operation — no. Channel networking and writes remain out of scope.
+
+Next read #2563 for the inventory handback. After that, obtain a fresh
+explicit allocation from finance before shared work. No automatic resumption.
+Check for prior publication, concurrent work and original guard state before
+proceeding. If production moved, requalify only the accepted #2711 delta on
+the new base and preserve the inherited intent. Do not reuse stale evidence.
+
 ### Completed source checks — 2027-01-02 00:44:39 Riyadh
 
 AMASI-SA/AMASI-SA #2677, Draft #2717, branch codex/marketplace-hub-release-891e2-linear.
