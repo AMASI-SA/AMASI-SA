@@ -1,0 +1,272 @@
+{
+  "at": "2027-01-02 00:25:45 UTC",
+  "Source_A": "64f6fb2d5497dc67c2256563dca6d1cabff2aa2d",
+  "base_J": "891e2c579bbd1742b97c791d422524b0824c9ffa",
+  "PR": 2725,
+  "runs": [
+    {
+      "id": 53222324966,
+      "name": "Snapchat Direct Active Publication",
+      "event": "pull_request",
+      "head_sha": "64f6fb2d5497dc67c2256563dca6d1cabff2aa2d",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53222324966"
+    },
+    {
+      "id": 53222325104,
+      "name": "Google Ads full management",
+      "event": "pull_request",
+      "head_sha": "64f6fb2d5497dc67c2256563dca6d1cabff2aa2d",
+      "status": "in_progress",
+      "conclusion": null,
+      "run_attempt": 1,
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53222325104"
+    },
+    {
+      "id": 53222324932,
+      "name": "Operational Stock Eligibility",
+      "event": "pull_request",
+      "head_sha": "64f6fb2d5497dc67c2256563dca6d1cabff2aa2d",
+      "status": "in_progress",
+      "conclusion": null,
+      "run_attempt": 1,
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53222324932"
+    },
+    {
+      "id": 53222324886,
+      "name": "Operational Balance Web",
+      "event": "pull_request",
+      "head_sha": "64f6fb2d5497dc67c2256563dca6d1cabff2aa2d",
+      "status": "queued",
+      "conclusion": null,
+      "run_attempt": 1,
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53222324886"
+    },
+    {
+      "id": 53222324891,
+      "name": "Security Gate",
+      "event": "pull_request",
+      "head_sha": "64f6fb2d5497dc67c2256563dca6d1cabff2aa2d",
+      "status": "queued",
+      "conclusion": null,
+      "run_attempt": 1,
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53222324891"
+    },
+    {
+      "id": 53222325235,
+      "name": "Ads Auto Sync 5 Minutes V2",
+      "event": "pull_request",
+      "head_sha": "64f6fb2d5497dc67c2256563dca6d1cabff2aa2d",
+      "status": "queued",
+      "conclusion": null,
+      "run_attempt": 1,
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53222325235"
+    },
+    {
+      "id": 53222324900,
+      "name": "Production Dashboard Four Platform Spend V1",
+      "event": "pull_request",
+      "head_sha": "64f6fb2d5497dc67c2256563dca6d1cabff2aa2d",
+      "status": "in_progress",
+      "conclusion": null,
+      "run_attempt": 1,
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53222324900"
+    },
+    {
+      "id": 53222324905,
+      "name": "Snapchat Settings Management V2",
+      "event": "pull_request",
+      "head_sha": "64f6fb2d5497dc67c2256563dca6d1cabff2aa2d",
+      "status": "queued",
+      "conclusion": null,
+      "run_attempt": 1,
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53222324905"
+    },
+    {
+      "id": 53222325106,
+      "name": "G47 Focused Integration",
+      "event": "pull_request",
+      "head_sha": "64f6fb2d5497dc67c2256563dca6d1cabff2aa2d",
+      "status": "queued",
+      "conclusion": null,
+      "run_attempt": 1,
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53222325106"
+    },
+    {
+      "id": 53222325012,
+      "name": "Qoyod Payment Freshness",
+      "event": "pull_request",
+      "head_sha": "64f6fb2d5497dc67c2256563dca6d1cabff2aa2d",
+      "status": "queued",
+      "conclusion": null,
+      "run_attempt": 1,
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53222325012"
+    },
+    {
+      "id": 53222324942,
+      "name": "Background workers and two-hour Qoyod cycles",
+      "event": "pull_request",
+      "head_sha": "64f6fb2d5497dc67c2256563dca6d1cabff2aa2d",
+      "status": "queued",
+      "conclusion": null,
+      "run_attempt": 1,
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53222324942"
+    },
+    {
+      "id": 53222324860,
+      "name": "Mezan Release Readiness",
+      "event": "pull_request",
+      "head_sha": "64f6fb2d5497dc67c2256563dca6d1cabff2aa2d",
+      "status": "queued",
+      "conclusion": null,
+      "run_attempt": 1,
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53222324860"
+    },
+    {
+      "id": 53222325103,
+      "name": "Snapchat MCP native management",
+      "event": "pull_request",
+      "head_sha": "64f6fb2d5497dc67c2256563dca6d1cabff2aa2d",
+      "status": "queued",
+      "conclusion": null,
+      "run_attempt": 1,
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53222325103"
+    },
+    {
+      "id": 53222324885,
+      "name": "CodeQL",
+      "event": "pull_request",
+      "head_sha": "64f6fb2d5497dc67c2256563dca6d1cabff2aa2d",
+      "status": "queued",
+      "conclusion": null,
+      "run_attempt": 1,
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53222324885"
+    },
+    {
+      "id": 53222325126,
+      "name": "Production TikTok Native Hierarchy",
+      "event": "pull_request",
+      "head_sha": "64f6fb2d5497dc67c2256563dca6d1cabff2aa2d",
+      "status": "queued",
+      "conclusion": null,
+      "run_attempt": 1,
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53222325126"
+    },
+    {
+      "id": 53222325115,
+      "name": "Google category membership",
+      "event": "pull_request",
+      "head_sha": "64f6fb2d5497dc67c2256563dca6d1cabff2aa2d",
+      "status": "queued",
+      "conclusion": null,
+      "run_attempt": 1,
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53222325115"
+    },
+    {
+      "id": 53222324941,
+      "name": "Mobile Order Tracking",
+      "event": "pull_request",
+      "head_sha": "64f6fb2d5497dc67c2256563dca6d1cabff2aa2d",
+      "status": "in_progress",
+      "conclusion": null,
+      "run_attempt": 1,
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53222324941"
+    },
+    {
+      "id": 53222325076,
+      "name": "Google native inventory preview",
+      "event": "pull_request",
+      "head_sha": "64f6fb2d5497dc67c2256563dca6d1cabff2aa2d",
+      "status": "in_progress",
+      "conclusion": null,
+      "run_attempt": 1,
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53222325076"
+    },
+    {
+      "id": 53222325098,
+      "name": "AMASI AI management contracts",
+      "event": "pull_request",
+      "head_sha": "64f6fb2d5497dc67c2256563dca6d1cabff2aa2d",
+      "status": "in_progress",
+      "conclusion": null,
+      "run_attempt": 1,
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53222325098"
+    },
+    {
+      "id": 53222324919,
+      "name": "Google store product observations",
+      "event": "pull_request",
+      "head_sha": "64f6fb2d5497dc67c2256563dca6d1cabff2aa2d",
+      "status": "in_progress",
+      "conclusion": null,
+      "run_attempt": 1,
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53222324919"
+    },
+    {
+      "id": 53222324945,
+      "name": "Snapchat Integrations V2",
+      "event": "pull_request",
+      "head_sha": "64f6fb2d5497dc67c2256563dca6d1cabff2aa2d",
+      "status": "queued",
+      "conclusion": null,
+      "run_attempt": 1,
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53222324945"
+    },
+    {
+      "id": 53222325094,
+      "name": "Google catalog review replica",
+      "event": "pull_request",
+      "head_sha": "64f6fb2d5497dc67c2256563dca6d1cabff2aa2d",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53222325094"
+    },
+    {
+      "id": 53222325204,
+      "name": "Google live category preview",
+      "event": "pull_request",
+      "head_sha": "64f6fb2d5497dc67c2256563dca6d1cabff2aa2d",
+      "status": "in_progress",
+      "conclusion": null,
+      "run_attempt": 1,
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53222325204"
+    },
+    {
+      "id": 53222324922,
+      "name": "Mezan MCP Gateway security tests",
+      "event": "pull_request",
+      "head_sha": "64f6fb2d5497dc67c2256563dca6d1cabff2aa2d",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53222324922"
+    },
+    {
+      "id": 53222324861,
+      "name": "Google credential refresh CAS",
+      "event": "pull_request",
+      "head_sha": "64f6fb2d5497dc67c2256563dca6d1cabff2aa2d",
+      "status": "completed",
+      "conclusion": "success",
+      "run_attempt": 1,
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53222324861"
+    },
+    {
+      "id": 53222325100,
+      "name": "Google linked campaign evidence",
+      "event": "pull_request",
+      "head_sha": "64f6fb2d5497dc67c2256563dca6d1cabff2aa2d",
+      "status": "in_progress",
+      "conclusion": null,
+      "run_attempt": 1,
+      "html_url": "https://github.com/AMASI-SA/AMASI-SA/actions/runs/53222325100"
+    }
+  ],
+  "Source_CI_accepted": false,
+  "B": null,
+  "old_results_transferred": false,
+  "native_App_or_publish": false
+}
