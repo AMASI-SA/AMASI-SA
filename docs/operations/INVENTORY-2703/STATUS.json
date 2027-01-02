@@ -5,9 +5,9 @@
   "base": "6c357499c0e99d16861597bceba9cadc4fc84f08",
   "previous_draft_pr": "https://github.com/AMASI-SA/AMASI-SA/pull/2706",
   "review_reference": "https://github.com/AMASI-SA/AMASI-SA/pull/2721",
-  "phase": "Source2721/e2f/Bb6f accepted73+6 and publication approved; original ChromeCode access recovered with native inactive status/exit0 and clean891e; coordinated handoff pending; current raw inventory coverage incomplete; corrections null",
+  "phase": "Window2721 explicitly received and ACKed; A/e2f B/b6f unchanged; live native Code status inactive/exit0 and clean891e at13:31; fresh platform/work/origin/v5 gates in progress; no merge/publish/corrections/activation",
   "production_changed": false,
-  "deployment": "Specific owner publication approval2721 verified; native Chrome Code recovered, original status inactive/exit0 and clean891e observed; explicit coordinated handoff and release gates remain; no Main/app-source/lease/merge/publish/flags or balance changes",
+  "deployment": "Owner approval unchanged; coordinated handoff8307880965 accepted8308006144; fresh release gates and prior2714 closeout reference still required; no production source or balance change",
   "correction": "preview only; no production backfill or provider stock push",
   "new_flags_default": "OFF",
   "verification": {
@@ -172,7 +172,7 @@
   "continuity_1006": "comment refused HTTP403: issue exceeds2500comments; existing history preserved",
   "live_audit": "159 bounded-window order identities compared by GET;2532 legacy-open candidates from8 owner exports,union2539;21 Salla products/24 native rows with9 quantity observation differences. Full historical movement proof remains unavailable.",
   "remaining_gates": [
-    "Explicit coordinator handoff in2563 and restored official access, with fresh/app original status inactive, origin/HEAD/branch/clean and work/scheduler proof",
+    "Window received; recover existing2714 closeout reference and perform fresh original platform/work/scheduler/origin/HEAD/clean/inactive release gates before mutation/rehearsal",
     "Reconfirm exact reviewed A/J; review or requalify necessary upstream delta before using owner approval; validate B/package and original Linux adapter/release gates",
     "After authorized publish: newer success evidence, original verify3 with independent official M and A/RG, original inactive status; only then separately authorized fixed13 read",
     "Fresh historical original hold/issue/custody identities and population closure; independent approval and tested exact correction rows before any balance change",
@@ -1545,5 +1545,37 @@
     "root_manifest_files_verified": 4,
     "status_not_a_future_lease_guarantee": true,
     "checkout_HEAD_is_not_deployment_M": true
+  },
+  "native_window_handoff_20270102": {
+    "schema": "mezan2703-native-window-v1",
+    "saved_at_utc": "2027-01-02T13:34:48.432711+00:00",
+    "representation": "Observed native Chrome terminal AX and original GitHub comments; not separate raw stdout/stderr",
+    "workspace_identity_observed_at": "2027-01-02T13:31:43Z",
+    "workspace": "/app",
+    "branch": "hotfix/prod-snap-meta-final",
+    "workspace_HEAD": "891e2c579bbd1742b97c791d422524b0824c9ffa",
+    "tracked_clean": true,
+    "guard_sha256": "4e56f1f60f5f79931658b8f95a0aeb2269471025ca84f7e5b651cd284806349a",
+    "guard_status": {
+      "active": false,
+      "exit_marker": "MZ2703_20270102_STATUS_EXIT=0"
+    },
+    "identity_exit_marker": "MZ2703_20270102_IDENTITY_EXIT=0",
+    "observer_return": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8307656456",
+    "marketplace_release": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8307822092",
+    "coordinator_handoff": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8307880965",
+    "publisher_ACK": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8308006144",
+    "window_handoff_accepted": true,
+    "prior2714_closeout_proof_delivered": false,
+    "separate_stdout_stderr_captured": false,
+    "source_mutations": 0,
+    "lease_created": false,
+    "merge_publish_attempted": false,
+    "M": null,
+    "flags_changed": false,
+    "approved_delta": null,
+    "execution_authorized": false,
+    "report": "WINDOW-HANDOFF-20270102.md",
+    "private_manifest_sha256": "10864c82732c92734ccbace33c6d9f51b025171052fc0c48af6c3f48879777b4"
   }
 }
