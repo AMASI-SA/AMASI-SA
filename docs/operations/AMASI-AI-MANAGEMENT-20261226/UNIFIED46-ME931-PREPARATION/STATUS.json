@@ -113,5 +113,23 @@
   "owner_publish_approval_for_this_version": false,
   "financial_ad_worker_write": false,
   "source_checkpoint_commit": "0142a18568c160693b1de1905c8984e77fa175a3",
-  "next": "Review original new Source PR26 plus independent inventory dispatch, with current artifacts; do not freeze B until Root accepts actual results and matching new candidate. Preserve inventory native role; await its explicit return and original App access for financial gates. No request for approval until concrete qualified version."
+  "next": "Review original new Source PR26 plus independent inventory dispatch, with current artifacts; do not freeze B until Root accepts actual results and matching new candidate. Preserve inventory native role; await its explicit return and original App access for financial gates. No request for approval until concrete qualified version.",
+  "automation": {
+    "at": "2027-01-02T14:27:50.939684+00:00",
+    "automation_id": "dac0e57b-3722-42c2-b62d-99a511baa6ed",
+    "status": "ACTIVE",
+    "config_sha256": "f9913710e92f8d9ccc6617598ca796733226504a018a1fab07604496d6634dcd",
+    "prompt_sha256": "1dadc10e8c6eb46630aeda9e9acaaca14f9df63bd7efd61066ee3b1fed97ee8c",
+    "Source_A": "d025a9defcbfe572720f31d015ee928fa25113b0",
+    "PR": 2727,
+    "base_M": "e9316b0aee1935f91fd6f404b24fdfd23a373450",
+    "source_CI_and_inventory_dispatch_pending": true,
+    "financial_native_role_return_or_lease": false,
+    "device_and_Codex_awake_required": true,
+    "stop_conditions_preserved": true,
+    "old_source_B033_historical": true,
+    "no_automatic_Chrome_or_pending_question_repeat": true,
+    "reference": "AUTOMATION-D025-CHECKPOINT.json"
+  },
+  "latest_canonical_checkpoint": 8308978164
 }
