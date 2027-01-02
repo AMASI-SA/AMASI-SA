@@ -1,0 +1,64 @@
+{
+  "at": "2027-01-02T01:18:24.065383+00:00",
+  "B": "033a544381ef77eabd5723483b5ca86a8b4089a9",
+  "run": 53226096023,
+  "Source_A": "64f6fb2d5497dc67c2256563dca6d1cabff2aa2d",
+  "base_J": "891e2c579bbd1742b97c791d422524b0824c9ffa",
+  "Readiness_review_sha256": "4a1416bda042f1790f67dc5ebf10011219d043329a114c75c78e46175f5358f1",
+  "Root_connected_API_digest_size_CRC_rechecked_for_all4": true,
+  "artifacts": [
+    {
+      "artifact": 18436996263,
+      "name": "release-v5-generated-outputs-host-24.19.0",
+      "ZIP_sha256": "f036d5f8ebf258673c230b4bd59fbad1fd880ffb212d24afcbb48de0dd2431ec",
+      "ZIP_bytes": 4149451,
+      "CRC_OK": true,
+      "ZIP_members": 2,
+      "tar_members": 406,
+      "regular_files": 400,
+      "frontend_files": 397,
+      "typed_identity_exact_intent": true,
+      "typed_proof_content_and_file_metadata_exact_intent": true,
+      "intent_and_build_meta_hashes_exact": true,
+      "tar_sha256": "b156b073ba7a549a931c436890adf2cd8b1ea7f1afafc1c46d922215389d3409"
+    },
+    {
+      "artifact": 18436064784,
+      "name": "release-v5-clean-clone-evidence-host-24.19.0",
+      "ZIP_sha256": "c7bb7869140b31440102b701ef6ff7ea58f2a34d8c5185c1b1026f44436f1cda",
+      "ZIP_bytes": 66014,
+      "CRC_OK": true,
+      "ZIP_members": 4
+    },
+    {
+      "artifact": 18435847767,
+      "name": "release-v5-generated-outputs-host-20.20.2",
+      "ZIP_sha256": "4c5208a124638a688c0de1a783efe7aef4cb48c9a13a40098575590dd95ba826",
+      "ZIP_bytes": 4149234,
+      "CRC_OK": true,
+      "ZIP_members": 2,
+      "tar_members": 406,
+      "regular_files": 400,
+      "frontend_files": 397,
+      "typed_identity_exact_intent": true,
+      "typed_proof_content_and_file_metadata_exact_intent": true,
+      "intent_and_build_meta_hashes_exact": true,
+      "tar_sha256": "c2dbf0b1af3d7359ba49f64f81b17199f1f3e3e1bbdce1c6d79973664c6e25a9"
+    },
+    {
+      "artifact": 18435663004,
+      "name": "release-v5-clean-clone-evidence-host-20.20.2",
+      "ZIP_sha256": "404bbb8be41a53465cee3768a1fffdef01b5da0dea00f06dc13d03d1cf67d7e5",
+      "ZIP_bytes": 66010,
+      "CRC_OK": true,
+      "ZIP_members": 4
+    }
+  ],
+  "all400_regular_file_bytes_identical_between_hosts": true,
+  "all397_frontend_files_read_by_Root": true,
+  "full_isolated_package_digests_reconstructed_by_independent_QA": true,
+  "first_Root_static_verifier_failure_preserved": "B-READINESS-ROOT-ATTEMPT01-FAILURE.json",
+  "proof_summary_schema_resolved_against_existing_reader_without_product_change": true,
+  "no_local_build_test_HTTP_or_guard_rerun": true,
+  "native_App_or_production_verification": false
+}
