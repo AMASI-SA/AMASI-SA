@@ -7,7 +7,7 @@
   "source_base_sha": "6f37b4b3328ced92c1c1654beacb3f3694894d15",
   "status_branch": "codex/competitor-observatory-2673-ops",
   "status_branch_base_sha": "6b69ea5eaf2af9edce30b305a2a18424ebdaf1c7",
-  "observed_at_utc": "2027-01-02T00:40:48.635995+00:00",
+  "observed_at_utc": "2027-01-02T00:53:17.006Z",
   "activation_checkpoint_update": {
     "configuration_epoch": 2,
     "equivalent_native_binding_active": true,
@@ -49,7 +49,7 @@
   },
   "pull_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2694",
   "draft": false,
-  "state": "SOURCE2724_QUALIFIED_CANDIDATE_IMAGE_VERIFIED_PROVIDER429_LONG_WAIT_NOT_ACTIVATED",
+  "state": "SOURCE2724_QUALIFIED_REAL_WAIT_PREPARED_NO_ACTIVE_REGISTERED_RUNS_REVIEW_PENDING",
   "development_acceptance": {
     "reviewed_source_sha": "42cfebf7b83fbd47bb13cdd8ba64b9ebc3c72fc2",
     "original_delivery_sha": "bc299d8440cfa8abf76c985117eae89cd262942d",
@@ -207,8 +207,8 @@
   },
   "production_changed": true,
   "continuity_ledger": "Issue1006 is at platform comment limit; current task issue2673, Draft2683 and this separate unmerged Ops status branch hold continuation. Ops commits must not be merged into source A2 or after B.",
-  "next_safe_action": "Supervisor review of qualified2724 and exact worker image/state activation plan",
-  "previous_status_checkpoint_sha": "c38209caca95d02447bde88694e3278c936fe576",
+  "next_safe_action": "Supervisor review of exact2724 source/image/private wait plan and source release sequencing; no more public store requests before14:07:01Z, no publish before review/current native gates.",
+  "previous_status_checkpoint_sha": "cb8f845ca9fcabb405e46d8e3f46456c51234778",
   "historical_frozen_B_sha": "0954a2e528eeb1d8e8fb09436219162bbad9ca7e",
   "intent_commit_B": "094d15a5acd10cc5f7c46eba69de98cec9ac1f2b",
   "frozen_B_final_checks": {
@@ -2918,7 +2918,7 @@
     "source2718_scope_unchanged": true
   },
   "current_rate_limit_followup": {
-    "status": "QUALIFIED_SOURCE_ONLY_IMAGE_VERIFIED_LIVE_PROVIDER429_REVIEW_PENDING",
+    "status": "QUALIFIED_SOURCE_IMAGE_AND_REAL_WAIT_PREPARED_REVIEW_AND_PROVIDER_WINDOW_PENDING",
     "branch": "codex/competitor-observatory-2673-rate-limit-j891e",
     "checkpoint": "1453039d010c4b9246e1eb83e19f36002f93bcbe",
     "base": "891e2c579bbd1742b97c791d422524b0824c9ffa",
@@ -2959,7 +2959,7 @@
     "next": [
       "Supervisor review of qualified2724 and exact worker image/state activation plan",
       "Respect observed provider not-before2027-01-02T14:07:01Z; no additional store probes or retry/identity/network changes",
-      "Coordinate old-worker future claims before next original12:00Z slot because old image lacks durable wait; schedule remains unchanged",
+      "Coordinate approved image/shared real wait activation before original12:00Z claims; keep current identity/config/epoch4/schedule. due_slot supports same-day late restart; do not replay any already finished original run. Retention/90day renewal remains a separate pending authorized change.",
       "Resolve actual2714 close/current source role reference; frozen2718 unchanged and no repeated old verify",
       "If origin advances, fresh qualification and candidate/image review",
       "Apply approved identity/retention cutover only at due_slot=None with all old jobs finished; preserve source IDs/history",
@@ -3239,7 +3239,127 @@
       "worker_activated": false,
       "provider_not_before_utc": "2027-01-02T14:07:00.635995+00:00",
       "provider_not_before_Riyadh": "2027-01-02T17:07:00.635995+03:00"
-    }
+    },
+    "private_activation_preparation": {
+      "plan_SHA256": "6c0fd597e89f235f494b803cb1bbdf1d1e0247ddef9e46301a8010fd28e72073",
+      "prepared_at_utc": "2027-01-02T00:50:09.240644+00:00",
+      "phase": "FUTURE_SHARED_WAIT_PREPARED_NOT_MOUNTED",
+      "source": "1453039d010c4b9246e1eb83e19f36002f93bcbe",
+      "candidate_image": "sha256:cdade776e379f74c10365032bb56e2b1d1b7512ebe4e7e505fe1696edcb29aad",
+      "wait": {
+        "observed_remaining_seconds": 47812,
+        "future_remaining_seconds": 47813,
+        "genuine_observed_wait_only": true,
+        "catalog_import": false,
+        "synthetic_clock_or_fixture_state": false,
+        "state_file_mode": "0o600"
+      },
+      "roles_unchanged": true,
+      "config_epoch": 4,
+      "config_identity_policy_schedule_unchanged": true,
+      "monitor_changes": false,
+      "native_requests": false
+    },
+    "current_identity_read_only_health": {
+      "authenticated": true,
+      "config_epoch": 4,
+      "expires_at": "2027-03-31T18:59:23.029000+00:00",
+      "binding_verified": true,
+      "native_HTTP_status": 200,
+      "at_utc": "2027-01-02T00:51:31.981639+00:00",
+      "capabilities_GET_only": true,
+      "claim_collection_or_preview": false,
+      "store_requests": false,
+      "identity_or_configuration_mutation": false,
+      "original_stdout_SHA256": "08bb7b5cc39fa325ccf7c025143ca58bd45ed8f2afb1bdd7ff348d34d362020c",
+      "reviewed_current_D7_image_only": true,
+      "exactly_one_native_capabilities_GET": true,
+      "no_public_store_request_or_claim": true
+    },
+    "native_registered_source_ledger": {
+      "at_utc": "2027-01-02T00:53:17.006Z",
+      "scope": "all21current registered source IDs; each own response below100row cap",
+      "source_count": 21,
+      "total_rows": 100,
+      "all_below_cap": true,
+      "active": 0,
+      "source_last_success_count": 19,
+      "native_GET_only": true,
+      "store_requests_or_requeue": false,
+      "SHA256": "98feeff6d9038da58b7d53c2e3318be5a6cbbf94b1dfbb2187aeeed7d50a0a53"
+    },
+    "latest_worker_health": {
+      "observed_at_utc": "2027-01-02T00:45:48.793781+00:00",
+      "roles": [
+        {
+          "role": "obs2673-https-preview-approved-v4",
+          "running": true,
+          "restart_count": 24,
+          "OOM": false,
+          "image": "sha256:d7bf469580e55fe026dc4029c0139bdf498270bd15db0b7142411df0d6e52a11",
+          "exit": 0
+        },
+        {
+          "role": "obs2673-https-collection-approved-v4",
+          "running": true,
+          "restart_count": 8,
+          "OOM": false,
+          "image": "sha256:d7bf469580e55fe026dc4029c0139bdf498270bd15db0b7142411df0d6e52a11",
+          "exit": 0
+        }
+      ],
+      "monitors": [
+        {
+          "name": "amasi-accounting-monitor",
+          "status": [
+            "3467654",
+            "active"
+          ],
+          "exit": 0
+        },
+        {
+          "name": "amasi-accounting-monitor-reader",
+          "status": [
+            "3467535",
+            "active"
+          ],
+          "exit": 0
+        },
+        {
+          "name": "amasi-accounting-monitor-native-reader",
+          "status": [
+            "3800014",
+            "active"
+          ],
+          "exit": 0
+        },
+        {
+          "name": "mezan-csa-agentbot",
+          "status": [
+            "0",
+            "inactive"
+          ],
+          "exit": 0
+        }
+      ],
+      "original_SHA256": "a090777a9aff86ef2f62c99295e0d62c14b6dcaf4c87332d11d9e629e223326d",
+      "monitor_mutations_by_this_conversation": false,
+      "agentbot_success_exit_reported_to_owner": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8295022843"
+    },
+    "native_guard_receipt_discovery": {
+      "observed_at_utc": "2027-01-02T00:46:40.927537+00:00",
+      "guard_exit": 0,
+      "active": false,
+      "AX_original_SHA256": "8c0816cd33aaec2f9f766818e8b25ef1c9d44c9355bc35301692e73558d0efa6",
+      "matching2714_root_release_preserved_paths_found": false,
+      "older_close_file_SHA256": "9d6431cef9724b349bb305c95d3ad28f3afb6c57bfac58b5e4e0ea1a699611a4",
+      "older_close_file_matches_only_M": "6c357499c0e99d16861597bceba9cadc4fc84f08",
+      "older_close_not_reused_for891e": true,
+      "no_verify_prepare_prepublication_or_App_change": true
+    },
+    "no_public_store_probes_before_utc": "2027-01-02T14:07:01Z",
+    "supervisor_review_request": "https://github.com/AMASI-SA/AMASI-SA/pull/2724#issuecomment-8294969472",
+    "coordination_request": "https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8294983353"
   },
   "continuation_ledger_1006": {
     "latest_comment_attempt": "403 Commenting disabled on issues with more than2500comments",
