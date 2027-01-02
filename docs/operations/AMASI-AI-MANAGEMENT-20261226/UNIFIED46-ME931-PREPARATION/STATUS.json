@@ -1,12 +1,12 @@
 {
-  "at": "2027-01-02 15:12:32 UTC",
-  "state": "SOURCE_D025_ORIGINAL_REPOSITORY_QUALIFIED_NEW_CANDIDATE_LOCAL_B_PREPARATION",
+  "at": "2027-01-02 15:29:49 UTC",
+  "state": "B6F098_LOCAL_FROZEN_ACTUAL_SCOPE47_PASSED_NOT_PUSHED_QA_GRAPH_PENDING",
   "repo": "AMASI-SA/AMASI-SA",
   "base_M": "e9316b0aee1935f91fd6f404b24fdfd23a373450",
   "Source_A": "d025a9defcbfe572720f31d015ee928fa25113b0",
   "Source_tree": "bd6dacfeccdba7f892092e2f6fc7f56a48267394",
   "Source_sole_parent": "e9316b0aee1935f91fd6f404b24fdfd23a373450",
-  "B": null,
+  "B": "6f0989031988c614bc9e7a498f25febd3ef25f8a",
   "branch": "codex/amasi-unified-finance-20270102-me931",
   "worktree": "D:/CodexWorktrees/amasi-unified-finance-me931-20270102",
   "evidence_root": "D:/CodexTaskEvidence/AMASI/UNIFIED_FINANCE_ME931_20270102",
@@ -86,10 +86,9 @@
     "helper_V1_findings_preserved": true,
     "helper_V2": "e5ee1a540a5176125513c32f9c3ed1f623bf893c63ad74f8e15f5880a33ec931"
   },
-  "active_agents": 2,
+  "active_agents": 1,
   "agent_work": [
-    "propose new one-shot local intent-only B freeze helper",
-    "independent review of actual accepted new Source qualification inputs"
+    "independent actual B graph and original saved scope47 review"
   ],
   "coordination": {
     "current_native_receiver": null,
@@ -114,7 +113,7 @@
   "owner_publish_approval_for_this_version": false,
   "financial_ad_worker_write": false,
   "source_checkpoint_commit": "0142a18568c160693b1de1905c8984e77fa175a3",
-  "next": "Review current accepted inputs and new local-B helper; preserve full Source qualification and new candidate. Freeze one local intent-only B after review, then independent graph/B47 review before any push. Inventory native verify and slot remain with its publisher; financial native role and owner approval remain absent.",
+  "next": "Read independent actual B6f098 graph review, then prepare/review fixed-B push with expected remote A and fresh origin M. Do not repeat completed freeze/helper/scope. No merge, App, lease or publish.",
   "automation": {
     "at": "2027-01-02T14:27:50.939684+00:00",
     "automation_id": "dac0e57b-3722-42c2-b62d-99a511baa6ed",
@@ -176,5 +175,18 @@
     "terminal_unattached": true,
     "pending_connection_question_repeated": false,
     "Chrome_used": false
+  },
+  "B_tree": "a1f05294058a75358883ac459b03fd7669f53aa3",
+  "B_pushed": false,
+  "B_original_CI": null,
+  "actual_local_B47_exit": 0,
+  "B_nonintent_exact_A": 7878,
+  "local_B": {
+    "receipt": "SOURCE-B-LOCAL-RECEIPT.json",
+    "completed_at": "2027-01-02T15:26:59.572414+00:00",
+    "helper_sha256": "fc336b3d7620e49d528ffac5313ed489b33e26769fb7126d21e1237a17d643ef",
+    "Root_graph_sha256": "6b35f008ead07dc3578e18188c9f70ec88db3a03d3e3f1f50adbf2f7f45f4e33",
+    "independent_QA_graph_pending": true,
+    "checkpoint": "3d858615513fca775c5b171a8fe72acf03b2a181"
   }
 }
