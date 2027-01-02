@@ -7,6 +7,34 @@ only this recovery record; source stays on the separate linear branch and
 Draft [#2717](https://github.com/AMASI-SA/AMASI-SA/pull/2717). Do not deploy this
 evidence branch or merge status changes after freezing source A.
 
+### Base advanced after inventory — 2027-01-02 15:46 UTC
+
+AMASI-SA/AMASI-SA #2677. [Inventory closed its release](https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8310165898)
+and [finance acknowledged the return](https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8309926907).
+[The next allocation](https://github.com/AMASI-SA/AMASI-SA/issues/2563#issuecomment-8310526185)
+covers a separate inventory operation, then Observatory #2730. Marketplace has
+no turn. Wait for the subsequent return to finance and an explicit Marketplace
+allocation. Do not repeat request 8291108221 or infer ownership from inactivity.
+
+GitHub reads succeeded. Production Git advanced through #2721 to
+e9316b0aee1935f91fd6f404b24fdfd23a373450. Draft #2717 on
+codex/marketplace-hub-release-891e2-linear at a2871a7ff3ce2212ed5783c6225cb59bd51ef001
+is behind. Its 61 successes and six conditional skips apply only to that head.
+Candidate 18426965341 cannot qualify a replacement source. No B on this base.
+
+Rechecked the [compatibility review](https://github.com/AMASI-SA/AMASI-SA/pull/2717#issuecomment-8309428586)
+by comparing complete Git trees and backend/server.py contents. For e9316b0a
+only, GitHub preview tree cdbc71fada12f07df90b98134d8b3dd283832e43 has exactly
+the 131 accepted paths relative to that base. 130 match #2711 directly. Removing
+the two router lines restores the remaining file to the inventory version.
+The inherited intent is unchanged. This preview is not a qualified source A.
+
+After handoff check prior publication, other operators, live guard and workers
+before any shared action. Requalify only 6c357499..3e5528c9 on the then-current
+base, preserving all other changes and intent. Obtain fresh head checks and
+candidate. Only this evidence file changed. No environment access, B, lease,
+merge or deployment by Marketplace. Production changed by this task — no.
+
 ### Marketplace yielded its place to inventory — 2027-01-02 13:33:23 UTC
 
 For AMASI-SA/AMASI-SA #2677, this supersedes the earlier queue instructions.
