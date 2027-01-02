@@ -124,11 +124,11 @@
   "automation": {
     "id": "dac0e57b-3722-42c2-b62d-99a511baa6ed",
     "status": "ACTIVE",
-    "reference": "AUTOMATION-B033-QUALIFIED-CHECKPOINT.json",
-    "config_sha256": "cb722442c2a922b434705c7e42bdefbfdc3bf0047769f10e82b4531e0140e431",
-    "prompt_sha256": "5e6947ba5869ba8fd3626026c749fcf01d8b6f5be347c6269a730635aab02248",
+    "reference": "AUTOMATION-INVENTORY2721-HANDOFF-CHECKPOINT.json",
+    "config_sha256": "af243b72bac96ed16a844789a193421d13c2cfb2b8beba6eaf2b256160d7c460",
+    "prompt_sha256": "1e9fc4ceade4928ef4fcb014738ccbb18ce8d143ab8b029b1b2da0575abf8cd9",
     "repository_qualified_B033_and_native_pending_pinned": true,
-    "canonical_checkpoint": 8295818157,
+    "canonical_checkpoint": 8307880965,
     "device_and_Codex_awake_required": true
   },
   "B_freeze_preparation": {
@@ -304,7 +304,8 @@
     "current_native_guard_or_global_publish_state_claimed": false,
     "previous_2714_closure_reference_request": 8295362321,
     "no_automatic_priority_for_Observatory_or_Marketplace": true,
-    "next": "Read receiver ACK and original gate/completion/handoff evidence; no financial role takeover or native action during inventory role."
+    "next": "Read receiver ACK and original gate/completion/handoff evidence; no financial role takeover or native action during inventory role.",
+    "existing_flags_services_and_workers_unchanged_by_assignment": true
   },
   "final_origin_connected_read": {
     "at": "2027-01-02 01:35:05 UTC",
