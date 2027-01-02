@@ -1,0 +1,191 @@
+"""Freeze the reviewed new Source candidate; no push or production operation."""
+import datetime
+import hashlib
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+if sys.flags.optimize:
+    raise RuntimeError('Optimized Python cannot enforce this one-shot release helper.')
+
+ROOT = Path(__file__).parent
+WT = Path('D:/CodexWorktrees/amasi-unified-finance-m891e-20270102')
+A = '64f6fb2d5497dc67c2256563dca6d1cabff2aa2d'
+J = '891e2c579bbd1742b97c791d422524b0824c9ffa'
+BRANCH = 'codex/amasi-unified-finance-20270102-m891e'
+INTENT = 'release/release-intent-v5.json'
+CANDIDATE_SHA = '3f5b1d79cabe801c75d7d23e1a9a330da745c09bd524e0e11d263b215a05b68d'
+READINESS_REVIEW_SHA = 'd2bc983b92defb1c28e158c4614bfe4afea7b54ee8d822c69a402fe57d86be27'
+AMASI_REVIEW_SHA = '7e84e207710466b10d4fe9da6db17e7b0af48b2738a9ee42a91f9eee8c617624'
+RG = 'rg5-e42afa7b3adecb5a2a456041b292ab42a7ec154ffea4abb50a686b38a7578cf6'
+EXPECTED_RUNS = {53222324966, 53222325104, 53222324891, 53222325235,
+    53222324900, 53222324905, 53222325106, 53222325012, 53222324942,
+    53222325103, 53222324885, 53222325126, 53222325115, 53222325076,
+    53222324919, 53222324945, 53222325094, 53222325204, 53222324922,
+    53222324861, 53222325100, 53222325098, 53222324860, 53222324932,
+    53222324886, 53222324941}
+EXPECTED_SOURCE_SKIP_IDS = {164816799101, 164816798228, 164815814841, 164815814824}
+EXPECTED_CHECK_IDS = {164815692614, 164815692739, 164815692780, 164815692860, 164815692907, 164815692919, 164815692964, 164815692965, 164815692990, 164815693015, 164815693074, 164815693103, 164815693143, 164815693152, 164815693173, 164815693201, 164815693202, 164815693205, 164815693225, 164815693229, 164815693264, 164815693271, 164815693273, 164815693283, 164815693322, 164815693475, 164815693496, 164815693500, 164815693501, 164815693517, 164815693518, 164815693552, 164815693575, 164815693604, 164815693657, 164815693671, 164815693698, 164815693714, 164815693781, 164815693826, 164815693847, 164815693959, 164815693980, 164815694017, 164815694095, 164815694115, 164815694116, 164815694274, 164815814824, 164815814841, 164815988897, 164816798228, 164816799101, 164816841831, 164816841871, 164816999554}
+
+
+def read_checked(path, expected_sha):
+    raw = Path(path).read_bytes()
+    assert hashlib.sha256(raw).hexdigest() == expected_sha, str(path)
+    return json.loads(raw)
+
+
+inputs = json.loads((ROOT / 'SOURCE-ROOT-ACCEPTED-INPUTS.json').read_bytes())
+assert inputs['Source_A'] == A and inputs['base_J'] == J
+assert inputs['production_publish_authorized'] is False
+ci = read_checked(inputs['CI_file'], inputs['CI_sha256'])
+assert ci['Source_A'] == A and ci['base_J'] == J
+assert len(ci['runs']) == 26 and {r['id'] for r in ci['runs']} == EXPECTED_RUNS
+assert all(r['head_sha'] == A and r['run_attempt'] == 1
+           and r['event'] == 'pull_request' and r['status'] == 'completed'
+           and r['conclusion'] == 'success' for r in ci['runs'])
+assert len(ci['checks']) == ci['checks_total'] == 56
+assert len({c['id'] for c in ci['checks']}) == 56
+assert {c['id'] for c in ci['checks']} == EXPECTED_CHECK_IDS
+assert all(c['head_sha'] == A and c['status'] == 'completed'
+           and c['conclusion'] in {'success', 'skipped'} for c in ci['checks'])
+assert {c['id'] for c in ci['checks'] if c['conclusion'] == 'skipped'} == EXPECTED_SOURCE_SKIP_IDS
+assert sum(c['conclusion'] == 'skipped' for c in ci['checks']) == 4
+assert sum(c['conclusion'] == 'success' for c in ci['checks']) == 52
+readiness = read_checked(inputs['Readiness_review_file'], READINESS_REVIEW_SHA)
+assert readiness['Source_A'] == A and readiness['base_J'] == J
+assert readiness['run'] == 53222324860 and readiness['artifact'] == 18435106503
+assert readiness['attempt'] == 1 and readiness['workflow_conclusion'] == 'success'
+assert len(readiness['checks']) == 16 and all(v is True for v in readiness['checks'].values())
+assert readiness['candidate_sha256'] == CANDIDATE_SHA
+assert readiness['candidate_adopted'] is False and readiness['B_created'] is False
+assert inputs['AMASI_review_sha256'] == AMASI_REVIEW_SHA
+amasi = read_checked(inputs['AMASI_review_file'], AMASI_REVIEW_SHA)
+assert amasi['Source_A'] == A and amasi['base_J'] == J
+assert amasi['run'] == 53222325098 and amasi['artifact'] == 18433624008
+assert amasi['attempt'] == 1 and amasi['status'] == 'completed' and amasi['conclusion'] == 'success'
+assert amasi['job'] == 164815693517
+assert amasi['verdict'] == 'PASS_BOUNDED_ORIGINAL_UNIFIED_SOURCE_AMASI_EXECUTION_REVIEW_NOT_RELEASE_ACCEPTANCE'
+assert len(amasi['checks']) == 10 and all(v is True for v in amasi['checks'].values())
+candidate_path = Path(readiness['candidate_path'])
+candidate_raw = candidate_path.read_bytes()
+assert hashlib.sha256(candidate_raw).hexdigest() == CANDIDATE_SHA
+candidate = json.loads(candidate_raw)
+assert candidate['source_git_sha'] == A and candidate['source_base_git_sha'] == J
+assert candidate['schema_version'] == 2 and candidate['protocol_version'] == 5
+assert candidate['branch'] == 'hotfix/prod-snap-meta-final'
+assert candidate['runtime_identity']['release_id'] == RG
+
+out = ROOT / 'B-FREEZE-ATTEMPT01'
+target = ROOT / 'B-RECEIPT.json'
+assert not out.exists(), 'Inspect the prior attempt; never repeat a freeze.'
+assert not target.exists(), 'Inspect the existing receipt before any mutation.'
+out.mkdir()
+env = dict(os.environ, GIT_TERMINAL_PROMPT='0', GIT_NO_LAZY_FETCH='1', PYTHONDONTWRITEBYTECODE='1')
+receipt = {'at': datetime.datetime.now(datetime.timezone.utc).isoformat(),
+    'state': 'B_FREEZE_ATTEMPT_STARTED_NO_COMMIT', 'Source_A': A, 'base_J': J,
+    'B': None, 'branch': BRANCH, 'pushed': False,
+    'native_App_or_lease_or_publish': False, 'production_changed': False}
+
+
+def save_receipt():
+    pending = ROOT / 'B-RECEIPT.next.json'
+    pending.write_text(json.dumps(receipt, indent=2) + '\n', encoding='utf-8')
+    os.replace(pending, target)
+
+
+def preserve_exception(exc_type, exc, traceback):
+    receipt.update(state='FAILED_REQUIRES_INSPECTION_NO_ROLLBACK_OR_RERUN',
+        exception_type=exc_type.__name__, exception_message=str(exc))
+    save_receipt()
+    sys.__excepthook__(exc_type, exc, traceback)
+
+
+sys.excepthook = preserve_exception
+save_receipt()
+
+
+def run_saved(label, command, *, cwd=None, child_env=None, timeout=90, allow_failure=False):
+    receipt['last_step'] = label
+    save_receipt()
+    try:
+        result = subprocess.run(command, cwd=cwd, env=child_env or env,
+            capture_output=True, timeout=timeout)
+    except subprocess.TimeoutExpired as exc:
+        (out / (label + '.stdout')).write_bytes(exc.stdout or b'')
+        (out / (label + '.stderr')).write_bytes(exc.stderr or b'')
+        receipt['timeout_seconds'] = timeout
+        save_receipt()
+        raise
+    (out / (label + '.stdout')).write_bytes(result.stdout)
+    (out / (label + '.stderr')).write_bytes(result.stderr)
+    receipt['last_return_code'] = result.returncode
+    save_receipt()
+    if not allow_failure:
+        assert result.returncode == 0, (label, result.returncode)
+    return result
+
+
+def git(label, args):
+    result = run_saved(label, ['git', '-C', str(WT), '-c', 'core.autocrlf=false',
+        '-c', 'credential.interactive=false', *args])
+    return result.stdout
+
+
+assert git('source-head', ['rev-parse', 'HEAD']).decode().strip() == A
+assert git('branch', ['branch', '--show-current']).decode().strip() == BRANCH
+assert not git('source-status', ['status', '--porcelain'])
+git('fresh-fetch', ['fetch', '--no-tags', 'origin',
+    'refs/heads/hotfix/prod-snap-meta-final:refs/remotes/origin/hotfix/prod-snap-meta-final'])
+assert git('fresh-origin', ['rev-parse', 'origin/hotfix/prod-snap-meta-final']).decode().strip() == J
+assert git('remote-source', ['ls-remote', 'origin', 'refs/heads/' + BRANCH]).decode().split()[0] == A
+assert git('source-parent', ['rev-parse', 'HEAD^']).decode().strip() == J
+assert git('source-tree', ['rev-parse', 'HEAD^{tree}']).decode().strip() == '3df945454fddd81da7d33132c712ea888a453cb2'
+assert not git('source-intent-history', ['rev-list', '--full-history', J + '..' + A, '--', INTENT])
+source_paths = git('source-paths', ['diff', '--name-only', '-z', '--no-renames', J, A]).split(b'\0')[:-1]
+assert len(source_paths) == 46 and INTENT.encode() not in source_paths
+
+(WT / INTENT).write_bytes(candidate_raw)
+git('add-intent', ['add', '--', INTENT])
+assert git('staged-paths', ['diff', '--cached', '--name-only', '-z']).split(b'\0')[:-1] == [INTENT.encode()]
+git('staged-check', ['diff', '--cached', '--check'])
+git('commit-B', ['commit', '-m', 'build: freeze unified financial release intent'])
+receipt['state'] = 'INTENT_COMMIT_COMPLETED_B_SHA_READ_PENDING'
+save_receipt()
+B = git('B-head', ['rev-parse', 'HEAD']).decode().strip()
+receipt.update(B=B, state='B_COMMITTED_GRAPH_AND_SCOPE_PENDING')
+save_receipt()
+assert git('B-parent', ['rev-parse', 'HEAD^']).decode().strip() == A
+tree = git('B-tree', ['rev-parse', 'HEAD^{tree}']).decode().strip()
+assert git('A-B-paths', ['diff', '--name-only', '-z', A, B]).split(b'\0')[:-1] == [INTENT.encode()]
+assert git('B-intent', ['show', B + ':' + INTENT]) == candidate_raw
+assert not git('B-clean', ['status', '--porcelain'])
+complete = git('B-complete-paths', ['diff', '--name-only', '-z', '--no-renames', J + '...' + B])
+assert len(complete.split(b'\0')[:-1]) == 47
+paths_file = out / 'complete47.nul'
+paths_file.write_bytes(complete)
+metadata = dict(env, GITHUB_REPOSITORY='AMASI-SA/AMASI-SA',
+    PULL_REQUEST_HEAD_REPOSITORY='AMASI-SA/AMASI-SA', PULL_REQUEST_BASE_REPOSITORY='AMASI-SA/AMASI-SA',
+    PULL_REQUEST_HEAD_REF=BRANCH, PULL_REQUEST_BASE_REF='hotfix/prod-snap-meta-final',
+    PULL_REQUEST_BASE_SHA=J, PULL_REQUEST_HEAD_SHA=B, GITHUB_EVENT_NAME='pull_request')
+command = [sys.executable, '-B', 'scripts/amasi_ai_scope_profile.py',
+    'check-profit-campaign-deployment-paths', '--paths-nul', str(paths_file)]
+receipt.update(scope_command=command, tree=tree, state='B_COMMITTED_ACTUAL_SCOPE47_RUNNING')
+save_receipt()
+p = run_saved('actual-B47', command, cwd=WT, child_env=metadata, timeout=120, allow_failure=True)
+receipt.update({'at': datetime.datetime.now(datetime.timezone.utc).isoformat(),
+    'state': 'B_COMMITTED_NOT_PUSHED_SCOPE_RESULT_REQUIRES_REVIEW', 'Source_A': A, 'base_J': J,
+    'B': B, 'tree': tree, 'branch': BRANCH, 'candidate_sha256': CANDIDATE_SHA,
+    'release_id': RG, 'Source_CI_sha256': inputs['CI_sha256'],
+    'Readiness_review_sha256': READINESS_REVIEW_SHA,
+    'AMASI_review_sha256': inputs['AMASI_review_sha256'],
+    'only_intent_changed_after_A': True, 'source_paths': 46, 'B_paths': 47,
+    'scope_command': command, 'scope_exit': p.returncode, 'pushed': False,
+    'native_App_or_lease_or_publish': False, 'production_changed': False})
+save_receipt()
+assert p.returncode == 0, 'Preserve failure; do not retry or publish.'
+assert json.loads(p.stdout) == {'ok': True, 'profile': 'amasi-profit-campaign-integration-20261231', 'validated_paths': 47}
+receipt['state'] = 'B_FROZEN_ACTUAL_SCOPE47_PASSED_INDEPENDENT_GRAPH_REVIEW_PENDING'
+save_receipt()
+print(json.dumps(receipt))
