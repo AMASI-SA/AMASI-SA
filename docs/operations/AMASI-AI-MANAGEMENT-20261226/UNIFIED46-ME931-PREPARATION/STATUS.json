@@ -1,6 +1,6 @@
 {
-  "at": "2027-01-02 14:24:05 UTC",
-  "state": "SOURCE_D025_PUSHED_DRAFT2727_NEW_ORIGINAL_CI_PENDING",
+  "at": "2027-01-02 15:12:32 UTC",
+  "state": "SOURCE_D025_ORIGINAL_REPOSITORY_QUALIFIED_NEW_CANDIDATE_LOCAL_B_PREPARATION",
   "repo": "AMASI-SA/AMASI-SA",
   "base_M": "e9316b0aee1935f91fd6f404b24fdfd23a373450",
   "Source_A": "d025a9defcbfe572720f31d015ee928fa25113b0",
@@ -35,47 +35,42 @@
     "XML_sha256": "8d6864a49bd216f96dd86e580174d207f0ccfa52625db0dd7810ff0f1ebbdd4e"
   },
   "new_Source_CI": {
-    "state": "IN_PROGRESS_NOT_ACCEPTED",
-    "PR_original_run_ids": [
-      53309743589,
-      53309743624,
-      53309743762,
-      53309743731,
-      53309743977,
-      53309743879,
-      53309743886,
-      53309743775,
-      53309743930,
-      53309743580,
-      53309743658,
-      53309743644,
-      53309743786,
-      53309743819,
-      53309743755,
-      53309743727,
-      53309743745,
-      53309743932,
-      53309743800,
-      53309743843,
-      53309743571,
-      53309743660,
-      53309743583,
-      53309743777,
-      53309743641,
-      53309743693
-    ],
-    "PR_original_runs": 26,
-    "PR_event": "pull_request",
-    "inventory_supplemental": {
-      "run": 53309812892,
-      "event": "workflow_dispatch",
-      "attempt": 1,
-      "source": "d025a9defcbfe572720f31d015ee928fa25113b0",
-      "state": "QUEUED_ON_INITIAL_API_READ",
-      "distinct_from_PR_runs": true,
-      "reason": "Existing inventory PR path filters do not match Source46. One new-head dispatch of existing workflow; no workflow changes, rerun or old acceptance."
+    "state": "ROOT_AND_PEER_ACCEPTED_CURRENT_ORIGINAL_SOURCE_ONLY",
+    "pull_request": {
+      "workflows": 26,
+      "success": 26,
+      "Actions_jobs": 55,
+      "job_success": 51,
+      "conditional_job_skips": 4,
+      "attempt": 1
     },
-    "checks_or_artifacts_accepted": false
+    "additional_workflow_dispatch": {
+      "run": 53309812892,
+      "workflow": ".github/workflows/inventory-integrity-2703.yml",
+      "success": 1,
+      "Actions_jobs": 2,
+      "job_success": 2,
+      "attempt": 1,
+      "distinct_event_group": true
+    },
+    "unique_head_crosscheck": {
+      "workflow_ids": 27,
+      "Actions_job_ids": 57,
+      "all_check_ids": 58,
+      "success": 54,
+      "conditional_skips": 4,
+      "neutral": 0,
+      "failure": 0,
+      "pending": 0,
+      "extra_non_job_AdvancedSecurity_check": 165094776603
+    },
+    "Root_rollup_sha256": "b4f9dc98316e5a7e84cd8eb6804ea84f57279eec262b346e37ff576171974b08",
+    "peer_rollup_sha256": "578730ec2cc8a3702311d466b184f8a7807ad3a4d13abe7c44c4c789d2439a60",
+    "all_ID_and_status_sets_exact": true,
+    "CodeQL_temporary_NEUTRAL_preserved_same_ID_final_SUCCESS": true,
+    "source_clean_clone_placeholder_skipped": true,
+    "source_clean_clone_Host20_24_executed": false,
+    "old_CI_transferred": false
   },
   "old_CI_or_intent_approval_transferred": false,
   "previous_pair": {
@@ -91,29 +86,29 @@
     "helper_V1_findings_preserved": true,
     "helper_V2": "e5ee1a540a5176125513c32f9c3ed1f623bf893c63ad74f8e15f5880a33ec931"
   },
-  "active_agents": 3,
+  "active_agents": 2,
   "agent_work": [
-    "current Source original AMASI/G47 execution evidence",
-    "current Source Readiness candidate and independent inventory dispatch evidence",
-    "current Source original PR versus dispatch global run/job/check rollup"
+    "propose new one-shot local intent-only B freeze helper",
+    "independent review of actual accepted new Source qualification inputs"
   ],
   "coordination": {
     "current_native_receiver": "inventory2721",
     "assignment": 8307880965,
     "receiver_ACK": 8308006144,
-    "latest_inventory_report": 8308458118,
+    "latest_inventory_report": 8309516476,
     "Root_role_return_received": false,
     "financial_window_or_lease_reserved": false,
     "Root_original_App_guard_state": "NOT_OBSERVED",
     "historical_2714_closure_lookup": 8308431460,
     "no_new_verified_historical_closure_found": true,
-    "no_repeated_old_verify": true
+    "no_repeated_old_verify": true,
+    "current_native_state_from_peer": "inventory original verify running; no handoff"
   },
   "native_App_or_guard_or_prepare_or_publish": false,
   "owner_publish_approval_for_this_version": false,
   "financial_ad_worker_write": false,
   "source_checkpoint_commit": "0142a18568c160693b1de1905c8984e77fa175a3",
-  "next": "Review original new Source PR26 plus independent inventory dispatch, with current artifacts; do not freeze B until Root accepts actual results and matching new candidate. Preserve inventory native role; await its explicit return and original App access for financial gates. No request for approval until concrete qualified version.",
+  "next": "Review current accepted inputs and new local-B helper; preserve full Source qualification and new candidate. Freeze one local intent-only B after review, then independent graph/B47 review before any push. Inventory native verify and slot remain with its publisher; financial native role and owner approval remain absent.",
   "automation": {
     "at": "2027-01-02T14:27:50.939684+00:00",
     "automation_id": "dac0e57b-3722-42c2-b62d-99a511baa6ed",
@@ -131,5 +126,43 @@
     "no_automatic_Chrome_or_pending_question_repeat": true,
     "reference": "AUTOMATION-D025-CHECKPOINT.json"
   },
-  "latest_canonical_checkpoint": 8308978164
+  "latest_canonical_checkpoint": 8308978164,
+  "Source_original_artifact_reviews": {
+    "AMASI": "4bf957ce5fab7c38e9b16e7c51afb621da8e71c87711d06731deee5d4b13dcb9",
+    "G47": "f24a22c801a4f66f92f34ddc4d1e474260210863ba0c63024fd15515580e971a",
+    "Readiness": "b6fa7fe6161ec1cb76fcbb32241f76a8ed755368060ff014771700f91321886c",
+    "Inventory_dispatch": "d2c8131109ea057f060cd3979a7944ee7c0779e91ce0cd770d53501474b8329e",
+    "Root_originals_readback": "82ecf373abe2dad89eb1f6cd462a03b78df7c12fb1cf860f63bbb0983f09954f",
+    "Root_ZIPs": 9,
+    "Root_XML_invocations": 15,
+    "AMASI_main1723_CPU8_scope297_subsets": true,
+    "G47_projection316_raw44_identity48_subsets": true,
+    "inventory_native_XML_unique": 892,
+    "inventory_modules": 37,
+    "inventory_suite_header": 914,
+    "passed_subtests_separate": 22,
+    "inventory_UI63_files5": true,
+    "no_global_case_sum": true
+  },
+  "candidate": {
+    "path": "qa_current_acceptance/SOURCE-READINESS-53309743819/release-intent-v5.json",
+    "artifact": 18470890747,
+    "run": 53309743819,
+    "sha256": "ad83153c87568d23b5df22499dfc2a39cc5562999dfac610df8bc857fc6d94f5",
+    "release_id_as_data": "rg5-93f664d6c11f069c83f4c87f87e97dd78abc115c62c79b4d891b418c781efc0e",
+    "Root_adopted_for_local_B_only": true,
+    "not_published": true
+  },
+  "fresh_source_to_B_git": {
+    "at": "2027-01-02T15:09:13.689958+00:00",
+    "sha256": "82e9ee29d72ee051db811d80d1c65445882b3e06d60dec33a6df3b75fe10f350",
+    "fetch_exit0": true,
+    "origin_M": true,
+    "remote_A": true,
+    "worktree_clean": true
+  },
+  "Source_qualification_archives": {
+    "CI_commit": "07b428069e5c03f6604f7b7a3be940a299a23b93",
+    "artifact_commit": "c74b49bda0e7e529a643d363523f522c4b489ac3"
+  }
 }
