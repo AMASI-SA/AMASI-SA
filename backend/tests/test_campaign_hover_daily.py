@@ -343,6 +343,7 @@ async def test_batch_query_count_does_not_grow_per_campaign():
             row["raw_by_source"]["salla_direct"].update(reference_id=row["order_number"],
                 items=[{"id": f"line-{index}", "product_id": f"product-{index}",
                     "quantity": 1, "type": "product"}])
+            row["raw_by_source"]["salla_direct"]["ad_id"] = "ad-" + cid
             orders.append(row)
         sources = {name: collection.rows for name, collection in database(orders).collections.items()}
         sources.update({
@@ -364,6 +365,17 @@ async def test_batch_query_count_does_not_grow_per_campaign():
             "operating_recurring_invoices_v2": [{"user_id": "owner", "obligation_id": "water",
                 "amount": 600, "period_start": "2026-11-01", "period_end": "2026-11-30"}],
         })
+        sources["mezan_snapchat_entities_v2"].extend(
+            dict(user_id="owner", entity_type="ad", ad_account_id="snap-ny", external_id="ad-" + cid,
+                 campaign_id=cid) for cid in campaign_ids)
+        sources["mezan_snapchat_performance_account_day_v3"] = [
+            dict(user_id="owner", entity_type="ad", ad_account_id="snap-ny", external_id="ad-" + cid,
+                 campaign_id=cid, date="2026-11-13", currency="USD", spend_sar=10,
+                 source_mode="snapchat_ads_manager_account_timezone_conversion_v8:ad_active_campaign_account_day_total_v4",
+                 action_report_time="conversion", stored_granularity="ACCOUNT_LOCAL_TOTAL_DAY",
+                 date_timezone="America/New_York", account_timezone="America/New_York",
+                 provider_window_start="2026-11-13T05:00:00Z", provider_window_end="2026-11-13T12:00:00Z",
+                 updated_at="2026-11-13T12:10:00Z") for cid in campaign_ids]
         for name, rows in sources.items():
             if rows:
                 await db[name].insert_many(deepcopy(rows))
@@ -374,6 +386,9 @@ async def test_batch_query_count_does_not_grow_per_campaign():
             assert row["orders"] == 1 and row["net_profit_available"] is True
             assert row["product_cost_sar"] == 10 and row["total_cost_sar"] == 17.23
             assert row["operating_basis"]["expenses_sar"] == 120
+            child, = row["ads"]
+            assert child["product_cost_sar"] == 10 and child["spend_sar"] == 10
+            assert child["net_profit_sar"] == row["net_profit_sar"]
         return readonly.reads
 
     single = await measured_batch(1)
@@ -382,7 +397,7 @@ async def test_batch_query_count_does_not_grow_per_campaign():
     assert single == maximum
     # Exact successful-path budget for one authority chunk (1..20 orders):
     # 10 account/commerce/spend + 12 catalog/authority/merchant + 1 ad settings
-    # + 7 executive operating reads = 30. No new read may scale by campaign.
+    # + 7 executive operating reads + 3 ad reads = 33. No new read may scale by campaign.
     # Commerce and executive sales intentionally read unified_orders twice;
     # settings has one merchant find_one and one executive find projection.
     find_once = {
@@ -402,8 +417,10 @@ async def test_batch_query_count_does_not_grow_per_campaign():
     expected.update({("unified_orders", "find"): 2, ("settings", "find"): 1,
         ("settings", "find_one"): 1, ("mezan_component_order_lifecycle_v1", "aggregate"): 1,
         ("mezan_component_consumption_plans_v1", "aggregate"): 1})
+    expected.update({("mezan_snapchat_entities_v2", "find"): 2,
+                     ("mezan_snapchat_performance_account_day_v3", "find"): 1})
     assert maximum == expected
-    assert sum(maximum.values()) == sum(expected.values()) == 30
+    assert sum(maximum.values()) == sum(expected.values()) == 33
 
 
 def test_owner_only_and_daily_cache_invalidation():
