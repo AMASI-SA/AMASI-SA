@@ -124,12 +124,14 @@
   "automation": {
     "id": "dac0e57b-3722-42c2-b62d-99a511baa6ed",
     "status": "ACTIVE",
-    "reference": "AUTOMATION-INVENTORY2721-HANDOFF-CHECKPOINT.json",
-    "config_sha256": "af243b72bac96ed16a844789a193421d13c2cfb2b8beba6eaf2b256160d7c460",
-    "prompt_sha256": "1e9fc4ceade4928ef4fcb014738ccbb18ce8d143ab8b029b1b2da0575abf8cd9",
+    "reference": "AUTOMATION-INVENTORY2721-ACK-CHECKPOINT.json",
+    "config_sha256": "568bfb1421a83d6eb1e4956060b2e6cfc7f1f13ab19ab06223a74ceb9c8ef5ea",
+    "prompt_sha256": "328c03af179da1d1402dc9385b2222978ea73685faccd8d3a54d02b2b0258b1f",
     "repository_qualified_B033_and_native_pending_pinned": true,
     "canonical_checkpoint": 8307880965,
-    "device_and_Codex_awake_required": true
+    "device_and_Codex_awake_required": true,
+    "receiver_ACK": 8308006144,
+    "latest_lookup_referral": 8308431460
   },
   "B_freeze_preparation": {
     "helper": "freeze_unified_B_once.py.txt",
@@ -314,7 +316,8 @@
       "B": "39c82244caab68a6f6f01d533064bb49735c78ab",
       "A": "9d524ab36b4c11252746196b811f0fe5e5f05714",
       "account_names_not_Emergent_publisher_identity": true,
-      "no_App_guard_UI_or_verify_rerun": true
+      "no_App_guard_UI_or_verify_rerun": true,
+      "relayed_to_authorized_ERP_thread": true
     }
   },
   "final_origin_connected_read": {
