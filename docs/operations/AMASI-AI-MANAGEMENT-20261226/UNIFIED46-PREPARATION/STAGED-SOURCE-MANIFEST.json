@@ -1,0 +1,485 @@
+{
+  "at": "2027-01-02T00:15:42.814589+00:00",
+  "state": "STAGED_UNIFIED_SOURCE_FOCUSED_TESTS_AND_REVIEW_PENDING",
+  "base_J": "891e2c579bbd1742b97c791d422524b0824c9ffa",
+  "branch": "codex/amasi-unified-finance-20270102-m891e",
+  "staged_tree": "3df945454fddd81da7d33132c712ea888a453cb2",
+  "changed_paths": 46,
+  "tree_records": 7833,
+  "outside_exact_records": 7787,
+  "Full_nonshared_exact_bodies": 41,
+  "CPU_nonshared_exact_bodies": 2,
+  "protected_2714_and_J_intent_exact": true,
+  "shared_paths": [
+    ".github/workflows/amasi-ai-management.yml",
+    "backend/tests/test_amasi_ai_scope_profile.py",
+    "scripts/amasi_ai_scope_profile.py"
+  ],
+  "records": [
+    {
+      "path": ".github/workflows/ads-auto-sync-5min-v2.yml",
+      "record": [
+        "100644",
+        "blob",
+        "b22794f8b0419ac1d1c4dddf35032735b3cb31a6"
+      ],
+      "bytes": 5915,
+      "sha256": "5784b75dc1d7e1c327d9f448ddd0660d12af8f71d3ec44c50658403eeaaf42df"
+    },
+    {
+      "path": ".github/workflows/amasi-ai-management.yml",
+      "record": [
+        "100644",
+        "blob",
+        "fa28e119a46e1b5a2d8b6df27d4f62c7f477231f"
+      ],
+      "bytes": 24474,
+      "sha256": "dbca7952a592d1a12784b8e389d3b273d4075d14418132be233f5b0732e20a49"
+    },
+    {
+      "path": ".github/workflows/google-ads-full-management.yml",
+      "record": [
+        "100644",
+        "blob",
+        "7a5cc41ab115a23884b9ec414c626077d3f36f0a"
+      ],
+      "bytes": 13672,
+      "sha256": "ae4b9caa3adbbd71f07ef1d5ce8fd260a1053301c35f8be0a9bbe5584a28c82c"
+    },
+    {
+      "path": ".github/workflows/snapchat-settings-management-v2.yml",
+      "record": [
+        "100644",
+        "blob",
+        "bea7e017c9b1a97fe3ee571ddccd29bb9015ae93"
+      ],
+      "bytes": 26635,
+      "sha256": "d773116eae6a24fd20777d3c8c2ad694e5b1a7217c138dbc294f3c411fe434ac"
+    },
+    {
+      "path": "backend/integrations_control_center/ads_auto_sync_scheduler.py",
+      "record": [
+        "100644",
+        "blob",
+        "334bd7264c416b49c816c543a4ff5f4af96a1301"
+      ],
+      "bytes": 120958,
+      "sha256": "9056d948549f0e6317fe1f744291f3339fb66ba1c9d9ab3fd806d69e9a5a42f7"
+    },
+    {
+      "path": "backend/integrations_control_center/google_ads_ai.py",
+      "record": [
+        "100644",
+        "blob",
+        "e34140e56c2c97806d734e8cdb642eb8153f0b58"
+      ],
+      "bytes": 59607,
+      "sha256": "f83a6b514315220c072f637cda434b62c2194d0c1eb70a3d21c814b7a4526cb4"
+    },
+    {
+      "path": "backend/integrations_control_center/google_ads_campaign_builder.py",
+      "record": [
+        "100644",
+        "blob",
+        "994923cc293d89220803c7aeeae7232a4c0e8abd"
+      ],
+      "bytes": 93330,
+      "sha256": "0c45d27e22e56eb76a895f03560bf51ca8b167f4e45440d376fa2941df031bd2"
+    },
+    {
+      "path": "backend/integrations_control_center/google_ads_management.py",
+      "record": [
+        "100644",
+        "blob",
+        "0cf3557aad0612ba43024b773534cf7acc0bfc11"
+      ],
+      "bytes": 47884,
+      "sha256": "22e03e6e19278b044dbd335b657ca2a34d253d255e7a754068ba694c8bd72c18"
+    },
+    {
+      "path": "backend/integrations_control_center/google_ads_routes.py",
+      "record": [
+        "100644",
+        "blob",
+        "404d7f541d2a6d68669e3442a5a0e31e8eb765ef"
+      ],
+      "bytes": 31867,
+      "sha256": "0222e99e51bcf78157d5debf899627d6dc6158abe20ad542ca87ed6b18375a5f"
+    },
+    {
+      "path": "backend/integrations_control_center/google_ads_workspace.py",
+      "record": [
+        "100644",
+        "blob",
+        "4c2669431686d00e282a250c9eb78b44daf42f0f"
+      ],
+      "bytes": 22727,
+      "sha256": "a69640b9e43dc3a22731d713a5174557af8f592943521e320bc02fe82410e996"
+    },
+    {
+      "path": "backend/integrations_control_center/snapchat_decision_outcomes.py",
+      "record": [
+        "100644",
+        "blob",
+        "44640c926fc1f91ad48ff3ffe3b6f4db03f093c0"
+      ],
+      "bytes": 45130,
+      "sha256": "cccb02e5c67e9c5874a0b6e08a7992b3686c4ab63576ddd829fb16e7309fc5cb"
+    },
+    {
+      "path": "backend/mezan_ai_team_runtime.py",
+      "record": [
+        "100644",
+        "blob",
+        "7382143b90bbc0535fff0e0f29c0d1d58c1d23e4"
+      ],
+      "bytes": 32017,
+      "sha256": "cc4ab72fed2f666ca08de76f6eeaea157c52fa3bcbb995089260880ba5e5d515"
+    },
+    {
+      "path": "backend/mezan_mcp/ads_decision_marketing.py",
+      "record": [
+        "100644",
+        "blob",
+        "ba0beb3b50ff97bbacdda66fac75791a9e9d591d"
+      ],
+      "bytes": 50958,
+      "sha256": "ee6f2501da3ca2346ed718431a0e341971de8cfc67083a3d82ab26651e26e7c9"
+    },
+    {
+      "path": "backend/mezan_mcp/ads_decision_profit.py",
+      "record": [
+        "100644",
+        "blob",
+        "82d3db7b5ea6ce97ed2c3805d7360d030f959941"
+      ],
+      "bytes": 39280,
+      "sha256": "6f90aac47104d83001c268a4e7d5f1338471ba876a1a0088db9e47beab7910ef"
+    },
+    {
+      "path": "backend/mezan_mcp/ads_decision_sources.py",
+      "record": [
+        "100644",
+        "blob",
+        "cfc6f68a9a13ec998d0080b6fb66967b1fc3bd07"
+      ],
+      "bytes": 26390,
+      "sha256": "ca77a5ef6328e1c648094294acd682edca6e7b603986227ae02e8757c2736cb6"
+    },
+    {
+      "path": "backend/mezan_mcp/products_write.py",
+      "record": [
+        "100644",
+        "blob",
+        "62e0822994c3cf34f802379bd30fe7475002ca9c"
+      ],
+      "bytes": 41834,
+      "sha256": "6fc853dc167727a94d8ae0acf0a0dd32138ed362f29270424fbb4db3af39062f"
+    },
+    {
+      "path": "backend/mezan_mcp/snapchat_reporting.py",
+      "record": [
+        "100644",
+        "blob",
+        "56cff530bace97afa375d10a1dc72c6dba52000c"
+      ],
+      "bytes": 6312,
+      "sha256": "3a3d27bff107a0c1f3781b7118ea3a0d18024c086f9a04574360919fd010f829"
+    },
+    {
+      "path": "backend/operational_order_charge_export.py",
+      "record": [
+        "100644",
+        "blob",
+        "af9c0a0d63837768d468a9fbbdb29fb3ce4d3cd0"
+      ],
+      "bytes": 23926,
+      "sha256": "ee684a6a01a98cfd1873a35a46f119d548e12468cb103f3fd7d2fe4149ac8ac1"
+    },
+    {
+      "path": "backend/tests/r246_meta_expected_identities.json",
+      "record": [
+        "100644",
+        "blob",
+        "4044e534ad06b8faaa0da52629dcbeeafb31f42b"
+      ],
+      "bytes": 41213,
+      "sha256": "e8450058d9dad437a8bdec6b44812a59d99f1000519f89ff869e8dd1b2c648e6"
+    },
+    {
+      "path": "backend/tests/test_amasi_ai_scope_profile.py",
+      "record": [
+        "100644",
+        "blob",
+        "d2e0412359dc2e482515c48c687e986e76aba611"
+      ],
+      "bytes": 61229,
+      "sha256": "e4ba3bb2869e4456823eb538860d7b2cffd3fbcd411c1b0424a93defde9620a3"
+    },
+    {
+      "path": "backend/tests/test_google_ads_ai.py",
+      "record": [
+        "100644",
+        "blob",
+        "97c1c80f9408350ca6c29421ac6c8b0798e60b6c"
+      ],
+      "bytes": 43383,
+      "sha256": "6c1233f1d0f10711f70fca97f4e47606f2c5d722b8f7b486fff1c69455bc9489"
+    },
+    {
+      "path": "backend/tests/test_google_ads_campaign_builder.py",
+      "record": [
+        "100644",
+        "blob",
+        "4cd8e1dff3a9c1aff01b656b0da152131f218ed5"
+      ],
+      "bytes": 59379,
+      "sha256": "15065d713cdc498438b51b20964e49dcd9ae8594aba07a3fef661a1db874a97f"
+    },
+    {
+      "path": "backend/tests/test_google_ads_management.py",
+      "record": [
+        "100644",
+        "blob",
+        "6728a50929388fea2370e52ed8fbcb364c6589df"
+      ],
+      "bytes": 44917,
+      "sha256": "1accfadd680386c4e004be631c567a07c628bfe73265ac1c5e18aaef0c9e950f"
+    },
+    {
+      "path": "backend/tests/test_google_ads_workspace.py",
+      "record": [
+        "100644",
+        "blob",
+        "a1e7a9a25c7e175bdb16b7a29907cd227fd6c910"
+      ],
+      "bytes": 34676,
+      "sha256": "4bcdc565b855c2046844cb4893f80d98b73cfb3ea31194c1f66a15463fd00d62"
+    },
+    {
+      "path": "backend/tests/test_meta_dashboard_hourly_canonical_sync.py",
+      "record": [
+        "100644",
+        "blob",
+        "bed215061460a240f975dad7b7265f5190d6e531"
+      ],
+      "bytes": 13916,
+      "sha256": "3234ccc8d0b510582704718fbcc19883fdfda3c569381d05afeecf50cb14eaa1"
+    },
+    {
+      "path": "backend/tests/test_mezan_budget_catalogue_capacity.py",
+      "record": [
+        "100644",
+        "blob",
+        "3c4458ec52a7a1138c3ced37519b456cad0043c0"
+      ],
+      "bytes": 22233,
+      "sha256": "baab8f95137e9a51236d2905e7d9408b3c613d4255e0beb715b4cd72f1ce631b"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ads_decision_marketing.py",
+      "record": [
+        "100644",
+        "blob",
+        "2473ca686624c5610fb9d4cc752802423cde3172"
+      ],
+      "bytes": 61128,
+      "sha256": "d28a3cddb9a054d67320990d4ac1febfb9bad17cebba892c7ae151cea27ba59a"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ads_identity_integrity.py",
+      "record": [
+        "100644",
+        "blob",
+        "08e18a1a268a4d0e9d52276a5b82832171393203"
+      ],
+      "bytes": 8833,
+      "sha256": "0800351dc4746818f17f2003d945d04fb1ece3bc062c82065dae69fb2aee7923"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ads_order_identity_batches.py",
+      "record": [
+        "100644",
+        "blob",
+        "47940768ef284e44ff126d8d1ccbe4250e2d1787"
+      ],
+      "bytes": 5839,
+      "sha256": "632b62a78a1c298b5b33273ab835f9e348eae14ef1b5a9fa0d9f934851343030"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ads_shared_precision.py",
+      "record": [
+        "100644",
+        "blob",
+        "60adea76571cca042d755139dfe876c9cbb1c259"
+      ],
+      "bytes": 6524,
+      "sha256": "409df955668c0bbc9bcc9db532794e85541bb44ac3bccd382507bd24b48cd4b3"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_ai_team.py",
+      "record": [
+        "100644",
+        "blob",
+        "1afe32cb8e37a23cc8c66247ef4e16eae354ec11"
+      ],
+      "bytes": 42102,
+      "sha256": "6d531e5ce5d99db74dec25e6fa104cdad64af6de290a4de13f44093df7cfbe80"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_legacy_cost_breakdown.py",
+      "record": [
+        "100644",
+        "blob",
+        "5750c055ac0206827fabca13248dfd2064694d62"
+      ],
+      "bytes": 8417,
+      "sha256": "a99ef30b0bb366c118822e90175177e32b6fa43493ef8dba80c3bf1ef52c98d7"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_products_price_matrix.py",
+      "record": [
+        "100644",
+        "blob",
+        "2b934d5730d6263f7e2ae86b2a7528624aa224ca"
+      ],
+      "bytes": 3283,
+      "sha256": "2ef8dad152bc8c1a46042b5d3dcfd268b7803da3e949f358c5f5eb7758261389"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_products_write.py",
+      "record": [
+        "100644",
+        "blob",
+        "fcda3787ac8557b53e985c087863844b2d8d05d3"
+      ],
+      "bytes": 43889,
+      "sha256": "544c79aa25639efccfc39fe4eb3de22a0740758568c89c94cbe642f392108a20"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_profit_accuracy.py",
+      "record": [
+        "100644",
+        "blob",
+        "317271d44a670ce455870f682e971a2aa7594040"
+      ],
+      "bytes": 22008,
+      "sha256": "2850113df05b8b6fee722b43f8e722c48a8235191621284cc566836435e0e4b9"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_profit_guard_combination.py",
+      "record": [
+        "100644",
+        "blob",
+        "f250520526c2bdee83a60faa6364bcc65382fdbf"
+      ],
+      "bytes": 10466,
+      "sha256": "c02a0005db97c73bc19ee1cf45168427ca0bf9938d923a393d11069355294bbd"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_profit_status_conflicts.py",
+      "record": [
+        "100644",
+        "blob",
+        "f1e83bcdd404d2b50af07d36dbe3f59aca983748"
+      ],
+      "bytes": 12093,
+      "sha256": "f9b58cd05a92515c48bfaaef0056cd188fdae2104f8166677690b0fb1263d7af"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_refund_execution_counts.py",
+      "record": [
+        "100644",
+        "blob",
+        "4c31b35a069b19db89434246c1684e032f7199fc"
+      ],
+      "bytes": 4626,
+      "sha256": "b226b98f2a382578871e393710a8303158858bf80ddcee1d5aee3928bea54d8e"
+    },
+    {
+      "path": "backend/tests/test_mezan_mcp_snapchat_reporting_scope.py",
+      "record": [
+        "100644",
+        "blob",
+        "40ff685e68471fd2b1a6cf065678e890a6ccc901"
+      ],
+      "bytes": 8629,
+      "sha256": "6f0d25371829338ad6c25d04ba59157f9afe5db67d0d68b7b73ad7ee7231f419"
+    },
+    {
+      "path": "backend/tests/test_operational_order_charge_payload_encoding.py",
+      "record": [
+        "100644",
+        "blob",
+        "673eaa44f356f7d7b25ff9f3da061801c0d6d3a8"
+      ],
+      "bytes": 7420,
+      "sha256": "8a08f2b5f152716238b26eef2c998c91f82a7bebe5302cbe052bcfa216ac1740"
+    },
+    {
+      "path": "backend/tests/test_snapchat_decision_outcomes_v1.py",
+      "record": [
+        "100644",
+        "blob",
+        "82a45bfdce87f698880f79bedf90dc155e6db245"
+      ],
+      "bytes": 33931,
+      "sha256": "31411d03e16f339785f90cb66b3b6be0bff511b097c723847a42cc9658c0aaab"
+    },
+    {
+      "path": "frontend/src/components/marketing/GoogleAdsWorkspace.jsx",
+      "record": [
+        "100644",
+        "blob",
+        "e5ee4855347c8812fb97b983d99c1e341e57121f"
+      ],
+      "bytes": 55824,
+      "sha256": "4e56082681adf63a275c98e9efb980fa48b17227e90c0997b23c3325bcdbcb70"
+    },
+    {
+      "path": "frontend/src/components/marketing/GoogleAdsWorkspace.test.jsx",
+      "record": [
+        "100644",
+        "blob",
+        "ac09973fcb996093822fd456cd3ff2a9a2dd0c00"
+      ],
+      "bytes": 24299,
+      "sha256": "bf9b521647dd28281d03276beed71e09a3232511b75c335d8a326154a366d973"
+    },
+    {
+      "path": "frontend/src/components/marketing/GoogleCampaignComposer.jsx",
+      "record": [
+        "100644",
+        "blob",
+        "c3de5e4bfcc70c597ffbea24e299a561e23f37c5"
+      ],
+      "bytes": 118569,
+      "sha256": "a4b92823c144fbde9a4172330d072857e373b9a837e1208e8f8ce57a23c8a243"
+    },
+    {
+      "path": "frontend/src/components/marketing/GoogleCampaignComposer.test.jsx",
+      "record": [
+        "100644",
+        "blob",
+        "466e1305e4cfacda317c7a515bf72ab7ede7fc66"
+      ],
+      "bytes": 58102,
+      "sha256": "974d094539c200dc5ad6ffb46af8de74045d02076f8da3110490129a4c494d90"
+    },
+    {
+      "path": "scripts/amasi_ai_scope_profile.py",
+      "record": [
+        "100644",
+        "blob",
+        "c8867de6f71d76dbb7ba48e6bf45056a45099a37"
+      ],
+      "bytes": 32460,
+      "sha256": "c184c60ca36f0c3e10e6cadfc9ab0aed9099d461ce82647271005ec3d928109b"
+    }
+  ],
+  "new_Source_A": null,
+  "new_B": null,
+  "new_original_CI": null,
+  "old_CI_transferred": false,
+  "native_App_or_lease_or_publish": false
+}
